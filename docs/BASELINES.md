@@ -61,7 +61,7 @@ original K25 fixture and independently checks the fingerprint. The complete
 per-entry and manifest proof is in `K25_COMPARISON.json` on the
 [ep2-handoff-v2 release](https://github.com/mojeroshd/kit-builder/releases/tag/ep2-handoff-v2).
 The only two changed entries and three manifest fields are exactly those above;
-all other 34 entries are byte-identical. See `CLEANUP.md` for the removal audit.
+all other 34 entries are byte-identical. The removal audit is archived at tag `archive/pre-simplify3-2026-12-12`.
 
 > Historical status snapshot; current contract status is in TOOLCHAIN/SYSTEM/contracts/VERSIONS.md.
 

@@ -8,7 +8,7 @@ BASE=Path(__file__).resolve().parent
 def canonical_root(base):
  # parent chaining saturates at root; shallow standalone exports are valid.
  candidate=base.parent.parent.parent
- return candidate if (candidate/'SYSTEM/modules.json').is_file() else None
+ return candidate if (candidate/'SYSTEM/front_build.py').is_file() else None
 CANONICAL=canonical_root(BASE)
 DATA=CANONICAL/'SYSTEM/config/shared' if CANONICAL else BASE
 JOURNAL='EXPERIENCE_JOURNAL.jsonl'

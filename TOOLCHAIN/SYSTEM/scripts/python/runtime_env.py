@@ -13,7 +13,7 @@ def canonical_root():
     p=Path(__file__).resolve()
     if p.parent.parts[-3:]==('SYSTEM','scripts','python'):
         r=p.parents[3]
-        if (r/'SYSTEM/modules.json').is_file():return r
+        if (r/'SYSTEM/front_build.py').is_file():return r
     return None
 
 def asset_root():

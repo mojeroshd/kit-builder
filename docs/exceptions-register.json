@@ -1,38 +1,5 @@
 {
  "comment": "Exceptions register (owner decision, 2026-11-22; docs/DECISIONS.md). The machine-readable source for rule waivers: the episode-state gate (TOOLCHAIN/SYSTEM/scripts/python/episode_state.py) reads this file whenever a stage attestation is answered 'waived'. This file is the single source; docs/STAGE_RULES.md carries a pointer, not a markdown copy of the rows. A waiver of a stage rule exists only as a row here. Owner is a named human (the owner, Nikita), never the agent. Default lifetime 90 days from the owner's approval. Renewal is a NEW row with a new reason, never an edited expiry; at most one renewal row per (rule, path) — a third row requires fixing the underlying item instead.",
- "exceptions": [
-  {
-   "expires": "2027-02-20",
-   "id": "W1",
-   "owner": "Nikita",
-   "path": "docs/ledger/task/e1-1929/episode-state.json (text_lock stage only)",
-   "reason": "E1 review waiver 1 of 2: the pool \"underwater by Tuesday\" line (B9S3) is a spoken inference; basis declared in claim C09's limitations (arithmetic on C09+C10: pool bought above Thursday's market; Dow fell about 23% Mon-Tue); the reworded sentence carries its own quantification. Lapses earlier if E1's final seal lands first.",
-   "rule": "X2"
-  },
-  {
-   "expires": "2027-02-20",
-   "id": "W2",
-   "owner": "Nikita",
-   "path": "docs/ledger/task/e1-1929/episode-state.json (text_lock stage only)",
-   "reason": "E1 review waiver 2 of 2: \"Babson was right\" / \"mocked him\" (B3) are narration-voice verdicts on the documented C06 prediction and the documented dip-and-recovery; no new fact, quantity or cause asserted. Lapses earlier if E1's final seal lands first.",
-   "rule": "X2"
-  },
-  {
-   "expires": "2027-02-20",
-   "id": "W3",
-   "owner": "Nikita",
-   "path": "docs/ledger/task/e6-wildcat/episode-state.json (text_lock stage only)",
-   "reason": "E6 Oakland County figure ($5,000 x 3) is single-source: waived with basis recorded in claim C20 — Felch presents the example as drawn from the commissioners' report, and Pritchette's report (S3) independently documents the same machinery at the Oakland banks; the round-1 reviewer concurred with the waiver.",
-   "rule": "X2"
-  },
-  {
-   "expires": "2027-02-27",
-   "id": "W4",
-   "owner": "Nikita",
-   "path": "docs/ledger/task/e11-morgan-belmont/episode-state.json (scene_sample stage only)",
-   "reason": "E11 (the Morgan-Belmont gold syndicate) scene_sample: text-page flat backing measures 66.036% of runtime against the 40% cap. The episode's primary evidence is documents — the syndicate contract, the syndicate's own account book, U.S. Treasury annual reports — and every backing is bound to its spoken line by the validator's evidence check. Council (shora) decision 2026-11-29, 4 voices to 1 for the waiver (Xingchi Sol, Gemini Neon, Duck Opus 5.5, ML.ai Opus 5.5R for; ML.ai GPT 6.1R Sol against, after a classifier audit the coordinator ran: the frozen classifier re-derives 66.036% and buckets by register exactly as D15 defines), under the owner's standing delegated approval of 2026-11-23; full record in docs/ledger/task/e11-morgan-belmont/shora-d15-decision.md. Cold-review evidence: stills rounds found 7 defects, all fixed, no slideshow finding; two video cold-review routes on the samples returned zero accepted defects. Longest consecutive flat run measured at 96.5 s (E11_50-E11_59, the Ledger accounting sequence; templates and pages alternate inside it). Episode-scoped only; a future waiver needs the same independent-viewer evidence.",
-   "rule": "D15"
-  }
- ],
+ "exceptions": [],
  "version": 1
 }

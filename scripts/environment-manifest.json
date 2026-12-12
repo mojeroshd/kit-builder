@@ -8,12 +8,6 @@
         "openssl": "any"
     },
     "bootstrap": "python3 -B scripts/bootstrap_sandbox.py --workspace <existing dir outside any checkout> --token-file <owner token file> --git-name <agent name> --git-email <agent email>",
-    "node_test_dependencies": {
-        "zod": {
-            "supply": "Set LEDGER_TEST_ZOD to a directory containing the zod package (offline, no install). tests/test_owner_transcripts.py refuses to run without it. In the Muse sandbox: copy node_modules/zod from the sandbox bootstrap's installed runtime (dependencies/runtime/node/node_modules/zod).",
-            "version": "4 (verified 4.5.4 from the vendored runtime install, 2026-12-05)"
-        }
-    },
     "purpose": "The single recorded environment for this repo (workflow audit 01, F3). A fresh sandbox follows scripts/bootstrap_sandbox.py with these values, then proves the result with the acceptance command below. If a pinned input changes, update this manifest in the same commit (C25).",
     "python": {
         "acquisition": "Any CPython 3.13. In the Muse sandbox: extract the python-build-standalone install_only tarball under the workspace runtime directory and use its python3 for every command below.",

@@ -15,7 +15,16 @@ def safe(root,name):
  if any(x.is_symlink() for x in [out,*out.parents] if x.is_relative_to(root)):raise ValueError('Symlink prohibited')
  return out
 
-def load(root):return json.loads(safe(root,'SYSTEM/modules.json').read_text())
+def load(root):
+ # Simplify round 3 (2026-12-12): the modules.json
+ # registry and the legacy multi-role packaging route
+ # are deleted (archive tag
+ # archive/pre-simplify3-2026-12-12). Named run.py
+ # commands are the whole surface.
+ raise ValueError('Legacy packaging registry deleted '
+                  '(simplify round 3); use named run.py '
+                  'commands — front/test/friction — see '
+                  'docs/RUNBOOK.md')
 def section(raw,key):
  if '\n' in key or '-->' in key:raise ValueError('Invalid block ID')
  a=('<!-- MODULE: '+key+' -->\n').encode();b=('<!-- END MODULE: '+key+' -->\n').encode()
@@ -416,7 +425,7 @@ def export_agent(agent,out,root=ROOT):
     z.writestr(info,b)
  return {'status':'PASS','agent':agent,'archive':str(out),'purpose':'Standalone execution; source maintenance uses the current canonical package.'}
 
-CANONICAL_TEST_SUITES = ('test_restore_script_v30_2_3.py', 'test_restore_runlog_v30_2_2.py', 'test_scanner_staging_v30_2_1.py', 'test_runtime_pins_v30_2.py', 'test_scene_windows_v30_2.py', 'test_scene_templates_v30_2.py', 'test_routine_consent_v30_2.py', 'test_package_profiles_v30_2.py', 'test_owner_wiring_v30_2.py', 'test_runlog_v30_2.py', 'test_hygiene_v30_2.py', 'test_owner_audio_v30_2.py', 'test_demand_first.py', 'test_limited_timing_transition_lt01.py', 'test_source_distribution.py', 'test_offline_authoring.py', 'test_rc10_audio_replay.py', 'test_clean_base.py', 'test_bounded_execution.py', 'test_rc9_reaudit_repairs.py', 'test_discovery_remediation.py', 'test_brand_direction.py', 'test_silent_comprehension.py', 'test_story_motion.py', 'test_single_chat_operator.py', 'test_operator_two_chunk_consent.py', 'test_single_candidate.py', 'test_owner_transcripts.py', 'test_manual_chat.py', 'test_owner_runtime_setup.py', 'test_structural3_entry.py', 'test_structural2_reaudit.py', 'test_structural_repairs.py', 'test_research_reuse.py', 'test_rc2_reaudit_repairs.py', 'test_independent_audit_repairs.py', 'test_production_lessons.py', 'test_manager.py', 'test_production_readiness.py', 'test_real_samples.py', 'test_audioflow.py', 'test_audioflow_candidate.py', 'test_audioflow_existing_audio.py', 'test_project_workflow.py', 'test_channel_contract.py', 'test_production_profiles.py', 'test_reviewed_estimate.py', 'test_research_stop.py', 'test_research_autonomy.py', 'test_research_bridge.py', 'test_evidence_tools.py', 'test_release_routing.py', 'test_operational_boundaries.py', 'test_publishing.py', 'test_maintenance_v4.py', 'test_audit_repairs.py', 'test_regression_repair.py')
+CANONICAL_TEST_SUITES = ('test_restore_script_v30_2_3.py', 'test_restore_runlog_v30_2_2.py', 'test_scanner_staging_v30_2_1.py', 'test_runtime_pins_v30_2.py', 'test_scene_windows_v30_2.py', 'test_scene_templates_v30_2.py', 'test_routine_consent_v30_2.py', 'test_package_profiles_v30_2.py', 'test_owner_wiring_v30_2.py', 'test_runlog_v30_2.py', 'test_hygiene_v30_2.py', 'test_owner_audio_v30_2.py', 'test_demand_first.py', 'test_limited_timing_transition_lt01.py', 'test_source_distribution.py', 'test_offline_authoring.py', 'test_rc10_audio_replay.py', 'test_clean_base.py', 'test_bounded_execution.py', 'test_rc9_reaudit_repairs.py', 'test_discovery_remediation.py', 'test_brand_direction.py', 'test_silent_comprehension.py', 'test_story_motion.py', 'test_single_chat_operator.py', 'test_operator_two_chunk_consent.py', 'test_single_candidate.py', 'test_manual_chat.py', 'test_owner_runtime_setup.py', 'test_structural3_entry.py', 'test_structural2_reaudit.py', 'test_structural_repairs.py', 'test_research_reuse.py', 'test_rc2_reaudit_repairs.py', 'test_independent_audit_repairs.py', 'test_production_lessons.py', 'test_manager.py', 'test_production_readiness.py', 'test_real_samples.py', 'test_audioflow.py', 'test_audioflow_candidate.py', 'test_audioflow_existing_audio.py', 'test_project_workflow.py', 'test_channel_contract.py', 'test_production_profiles.py', 'test_reviewed_estimate.py', 'test_research_stop.py', 'test_research_autonomy.py', 'test_research_bridge.py', 'test_evidence_tools.py', 'test_release_routing.py', 'test_operational_boundaries.py', 'test_publishing.py', 'test_maintenance_v4.py', 'test_audit_repairs.py', 'test_regression_repair.py')
 
 def run_tests(root=ROOT):
  if load(root).get('unified_workflow'):
@@ -457,12 +466,9 @@ def quiet_setup(args):
  if code==0 and not str(status or '').startswith(('BLOCKED','INSTALL_PERMISSION_REQUIRED','FAIL')):print('READY');return 0
  print('SETUP FAILED: '+str(status or 'exit %d'%code)+(' - '+str(reason)[:200] if reason else '')+' (log: '+str(log)+')');return 2
 def main():
- if len(sys.argv)>1 and sys.argv[1]=='self-check':
-  from SYSTEM.runtime_selfcheck import main as selfcheck
-  return selfcheck(ROOT)
- if len(sys.argv)>1 and sys.argv[1]=='test' and load(ROOT).get('distribution_profile')=='production':
-  from SYSTEM.runtime_selfcheck import main as selfcheck
-  return selfcheck(ROOT)
+ if len(sys.argv)>1 and sys.argv[1] in ('self-check','test'):
+  print('Legacy self-check deleted (simplify round 3); '
+        'use run.py test',file=sys.stderr);return 2
 
  if len(sys.argv)>1 and sys.argv[1]=='quiet':
   sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
@@ -552,8 +558,8 @@ def main():
   elif a.cmd=='check':r=check()
   elif a.cmd in ['where','find']:r=locate(a.query)
   elif a.cmd=='impact':
-   if load(ROOT).get('distribution_profile')=='production':raise ValueError('Maintenance impact map requires the maintenance package; use workflow/self-check for production')
-   data=json.loads((ROOT/'SYSTEM/change-map.json').read_text())
+   raise ValueError('Legacy change-map deleted (simplify round 3)')
+   data={}
    if a.query not in data:raise ValueError('Topics: '+', '.join(data))
    r=data[a.query]
   elif a.cmd=='test':return run_tests()
@@ -561,9 +567,7 @@ def main():
   elif a.cmd=='regression':return regression()
   elif a.cmd=='export':r=export_agent(a.agent,a.out)
   elif a.cmd=='package':
-   check()
-   from SYSTEM.distribution import package
-   r=package(ROOT,a.out,profile=a.profile)
+   raise ValueError('Legacy packaging deleted (simplify round 3)')
   else:
    outputs=render()
    if a.target not in outputs or not a.target.endswith('.py'):raise ValueError('Use registered exported .py path; locate it with where')

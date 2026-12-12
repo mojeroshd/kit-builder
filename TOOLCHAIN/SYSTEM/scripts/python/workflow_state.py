@@ -75,7 +75,7 @@ def kit_config(name):
 
 def kit_workspace():
     for p in Path(__file__).resolve().parents:
-        if (p/'SYSTEM/modules.json').is_file(): return p.parent
+        if (p/'SYSTEM/front_build.py').is_file(): return p.parent
     return Path.cwd()
 
 def channel_dir():

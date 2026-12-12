@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,os,re,tempfile,math
 POLICY='timeledger.front.v31'
-ROOT=next((p for p in Path(__file__).resolve().parents if (p/'SYSTEM/modules.json').is_file()),Path(__file__).resolve().parents[3])
+ROOT=next((p for p in Path(__file__).resolve().parents if (p/'SYSTEM/front_build.py').is_file()),Path(__file__).resolve().parents[3])
 def require(ok,message):
  if not ok:raise ValueError(message)
 def sha(raw):return hashlib.sha256(raw).hexdigest()

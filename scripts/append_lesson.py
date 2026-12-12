@@ -18,7 +18,12 @@ LEGACY_INDEX = 'LESSONS.md'
 PINS = 'TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json'
 MODULES = 'TOOLCHAIN/SYSTEM/modules.json'
 LOCKS = 'TOOLCHAIN/tests/role-byte-locks.json'
-OUTPUTS = (JOURNAL, INDEX, PINS, MODULES, LOCKS)
+OUTPUTS = (JOURNAL, INDEX)
+# Historical append commits (before simplify round 3,
+# 2026-12-12) also carried the three pin/manifest
+# outputs; verify_commit still proves those commits
+# in their own form. New appends stage journal+index.
+LEGACY_OUTPUTS = (JOURNAL, INDEX, PINS, MODULES, LOCKS)
 FIELDS = {'stage', 'symptom', 'root_cause', 'tested_remedy', 'evidence',
           'applicability_conditions', 'resolution_status', 'evidence_availability', 'record_kind'}
 RECORD_KIND = 'REUSABLE_LESSON_NOT_OPERATIONAL_AUTHORITY'
@@ -89,12 +94,16 @@ def validate_new(entry):
             all(isinstance(x, str) and x.strip() for x in entry['evidence']), 'Evidence must be a nonempty list')
 
 
-def new_metadata(old, new_journal):
+def new_metadata(old, new_journal, outputs=OUTPUTS):
     previous = old[JOURNAL]; old_hash = digest(previous); new_hash = digest(new_journal)
     # Historical append commits carry the pre-archive journal path in the
     # index head; preserve whichever form the existing index uses.
     journal_path = JOURNAL if old[INDEX] == index_bytes(previous) else OLD_JOURNAL
     require(old[INDEX] == index_bytes(previous, journal_path), 'Existing generated index is out of sync')
+    derived = {JOURNAL: new_journal,
+               INDEX: index_bytes(new_journal, journal_path)}
+    if outputs == OUTPUTS:
+        return derived
     pins = load_json(old[PINS]); matches = [group[k] for group in pins['domains'].values() for k in (JOURNAL, OLD_JOURNAL) if k in group]
     require(len(matches) == 1 and matches[0] == {'sha256': old_hash, 'bytes': len(previous)}, 'Existing runtime journal pin is stale')
     matches[0].update(sha256=new_hash, bytes=len(new_journal))
@@ -106,11 +115,13 @@ def new_metadata(old, new_journal):
         key = role + '/EXPERIENCE_JOURNAL.jsonl'
         require(mapping[key] == old_hash, 'Existing role journal hash is stale: ' + role)
         mapping[key] = new_hash
-    return {JOURNAL: new_journal, INDEX: index_bytes(new_journal, journal_path), PINS: encode_json(pins),
-            MODULES: encode_json(modules), LOCKS: encode_json(locks)}
+    derived.update({PINS: encode_json(pins),
+                    MODULES: encode_json(modules),
+                    LOCKS: encode_json(locks)})
+    return derived
 
 
-def proof(old, new):
+def proof(old, new, outputs=OUTPUTS):
     previous, current = old[JOURNAL], new[JOURNAL]
     require(current.startswith(previous) and len(current) > len(previous), 'Prior journal bytes changed or nothing was appended')
     old_rows = journal_rows(previous); new_rows = journal_rows(current)
@@ -120,8 +131,8 @@ def proof(old, new):
         require(row.get('id') == 'L%02d' % expected, 'New lesson IDs are not next-free sequential IDs')
         validate_new({k: v for k, v in row.items() if k != 'id'})
         expected += 1
-    derived = new_metadata(old, current)
-    require(all(new[name] == derived[name] for name in OUTPUTS), 'Index or journal metadata differs from the intended derived outputs')
+    derived = new_metadata(old, current, outputs)
+    require(all(new[name] == derived[name] for name in outputs), 'Index or journal metadata differs from the intended derived outputs')
     return len(old_rows), len(new_rows) - len(old_rows)
 
 
@@ -131,7 +142,7 @@ def object_bytes(ref, path):
 
 def check_staged():
     changed = set(git('diff', '--cached', '--name-only', '-z').decode().split('\0')) - {''}
-    require(changed == set(OUTPUTS), 'All and only the five derived outputs must be staged together')
+    require(changed == set(OUTPUTS), 'All and only the derived outputs must be staged together')
     old = {n: object_bytes('HEAD', n) for n in OUTPUTS}
     new = {n: git('show', ':' + n) for n in OUTPUTS}
     return proof(old, new)
@@ -143,15 +154,24 @@ def verify_commit(commit):
     require(len(parents) == 2, 'Proof requires a single-parent append commit')
     parent = parents[1]
     changed = set(git('diff', '--name-only', '-z', parent, identity).decode().split('\0')) - {''}
-    legacy = (set(OUTPUTS) - {INDEX}) | {LEGACY_INDEX}
-    old_journal = (set(OUTPUTS) - {JOURNAL}) | {OLD_JOURNAL}
+    outputs = None
+    for candidate in (OUTPUTS, LEGACY_OUTPUTS):
+        legacy = (set(candidate) - {INDEX}) | {LEGACY_INDEX}
+        old_journal = (set(candidate) - {JOURNAL}) | {OLD_JOURNAL}
+        old_journal_legacy = (legacy - {JOURNAL}) | {OLD_JOURNAL}
+        if changed in (set(candidate), legacy, old_journal,
+                       old_journal_legacy):
+            outputs = candidate
+            break
+    require(outputs is not None, 'Append commit must contain all and only the derived outputs')
+    legacy = (set(outputs) - {INDEX}) | {LEGACY_INDEX}
+    old_journal = (set(outputs) - {JOURNAL}) | {OLD_JOURNAL}
     old_journal_legacy = (legacy - {JOURNAL}) | {OLD_JOURNAL}
-    require(changed in (set(OUTPUTS), legacy, old_journal, old_journal_legacy), 'Append commit must contain all and only the five derived outputs')
     source_index = LEGACY_INDEX if changed in (legacy, old_journal_legacy) else INDEX
     source_journal = OLD_JOURNAL if changed in (old_journal, old_journal_legacy) else JOURNAL
     def canonical_bytes(ref):
-        return {n: object_bytes(ref, source_index if n == INDEX else source_journal if n == JOURNAL else n) for n in OUTPUTS}
-    return identity, proof(canonical_bytes(parent), canonical_bytes(identity))
+        return {n: object_bytes(ref, source_index if n == INDEX else source_journal if n == JOURNAL else n) for n in outputs}
+    return identity, proof(canonical_bytes(parent), canonical_bytes(identity), outputs)
 
 
 
@@ -201,7 +221,7 @@ def verify_history():
 
 
 def check_unknown_hash_references(old):
-    known = {PINS, MODULES, LOCKS}
+    known = set()
     for name in (JOURNAL, INDEX):
         output = git('grep', '-I', '-l', '-F', digest(old[name]), '--', ok=(0, 1)).decode().splitlines()
         unknown = set(output) - (known if name == JOURNAL else set())

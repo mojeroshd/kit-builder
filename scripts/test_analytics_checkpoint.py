@@ -435,11 +435,7 @@ class OneProductionOrder(unittest.TestCase):
         # history, phase/legacy reports) are exempt, by
         # name, because they record the past verbatim.
         exempt = {"DECISIONS.md", "FRICTION_LOG.md",
-                  "LESSONS.md", "TOOLCHAIN_HISTORY.md",
-                  "PHASE1_ISOLATION_REPORT.md",
-                  "LEGACY_STUDIO_TESTS.md",
-                  "STUDIO_TEST_DEPENDENCIES.md",
-                  "BASELINES.md", "GROQ_WHISPER_LIVE_CHECK.md"}
+                  "LESSONS.md", "BASELINES.md"}
         # Round 2: docs/*.md top level only — a live
         # directive in a subdirectory doc, root doc, or
         # code comment was invisible. Scan root docs,

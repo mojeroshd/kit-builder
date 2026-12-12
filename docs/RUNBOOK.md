@@ -186,3 +186,82 @@ restart procedure and limits have one home:
 docs/CAPABILITIES.md "nanoMuse box agent". Its access URL
 and token live in agent memory/vault and on the box — never
 in this public repo.
+
+## Front route sections (autonomous route; simplify round 3, 2026-12-12)
+
+The front doctor route view reads these section headings and documented
+commands from this file only. The legacy v3.1 runbook body is archived at
+tag `archive/closed-packets-2026-12-11` and is not active rules: on the
+autonomous route there are no owner-consent stops (docs/RULES.md C16);
+v31 commands below remain for witnessed legacy projects only.
+
+### Owner-message formats
+
+python3 -B TOOLCHAIN/run.py front v31-topic prepare "$PROJECT" --topic "$TOPIC_REL" --brief "$BRIEF_REL" --limitations "$LIMITATIONS_REL"
+python3 -B TOOLCHAIN/run.py front v31-topic accept "$PROJECT" --packet-sha256 "$TOPIC_PACKET_SHA256" --message-file "$TOPIC_REPLY_FILE" --intent-ref "$TOPIC_INTENT_REF"
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$(cat "$TOPIC_REPLY_FILE")" --intent-ref "$TOPIC_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front research v31-plan "$PROJECT" --config "$CONFIG" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front research run "$PROJECT" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front research v31-topic-check-plan "$PROJECT" --config "$CONFIG" --topics "$TOPICS" --output "$TOPIC_OUT" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front research v31-topic-check-run "$PROJECT" --topic-receipt "$TOPIC_RECEIPT_SHA256" --topic-check-plan "$TOPIC_CHECK_PLAN_SHA256"
+python3 -B TOOLCHAIN/run.py front comments v31-plan "$PROJECT" --config "$CONFIG" --video-id "$VIDEO_ID" --topic-receipt "$TOPIC_RECEIPT_SHA256" --max-requests "$COMMENT_MAX_REQUESTS"
+python3 -B TOOLCHAIN/run.py front comments run "$PROJECT" --confirm-plan "$COMMENT_PLAN_SHA256" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front v31-consent-packet "$PROJECT" --scope topic --receipt "$RECEIPT_SHA256"
+
+### 1. **Research scope and quota — OWNER INPUT; free-tier external API only.**
+
+python3 -B TOOLCHAIN/run.py front research plan "$PROJECT" --config "$CONFIG"
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$OWNER_MESSAGE" --intent-ref "$INTENT_REF" --quota-units "$QUOTA_UNITS"
+python3 -B TOOLCHAIN/run.py front research run "$PROJECT"
+python3 -B TOOLCHAIN/run.py front research status "$PROJECT"
+python3 -B TOOLCHAIN/run.py front research reference "$PROJECT"
+
+### Topic-check and comment evidence
+
+
+### 2. **Topic and sources — OWNER INPUT.** Show candidates and have the owner
+
+python3 -B TOOLCHAIN/run.py project record "$PROJECT" --file "$EDITORIAL_DECISION" --role user --scope editorial-test-route --intent-ref "$EDITORIAL_INTENT_REF"
+python3 -B TOOLCHAIN/run.py research status "$PROJECT" --brief "$BRIEF"
+python3 -B TOOLCHAIN/run.py research select "$PROJECT" --brief "$BRIEF" --selection "$SELECTION_JSON"
+python3 -B TOOLCHAIN/run.py research import-transcript "$PROJECT" --brief "$BRIEF" --video-id "$VIDEO_ID" --file "$TRANSCRIPT" --language en --owner-supplied
+python3 -B TOOLCHAIN/run.py research bind-comparison "$PROJECT" --brief "$BRIEF" --file "$COMPARISON"
+python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF" --supply-date "$SUPPLY_DATE" --retrieval-method "$ACTUAL_RETRIEVAL_METHOD"
+python3 -B TOOLCHAIN/run.py front ledger create "$PROJECT" --spec "$CLAIMS"
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/research_bridge.py pack "$PACK_INPUTS" "$PACK" --project "$PROJECT"
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py episode-check "$PACK" --project "$PROJECT"
+python3 -B TOOLCHAIN/run.py front research bind "$PROJECT" --pack "$PACK"
+python3 -B TOOLCHAIN/run.py front draft "$PROJECT" --spec "$DRAFT"
+python3 -B TOOLCHAIN/run.py front draft "$PROJECT" --spec "$DRAFT" --source-rebind-from "$OLD_LEDGER"
+
+### Pre-Text Lock: asset availability
+
+
+### 3. **Script review — OWNER INPUT.** Send the generated `OWNER_REVIEW_PACKET.json`,
+
+python3 -B TOOLCHAIN/run.py front prepare-review "$PROJECT" --message-file owner-reply.txt --reviewer-id "$OWNER_ID" --intent-ref "$REVIEW_INTENT_REF" --out owner-answer.json
+python3 -B TOOLCHAIN/run.py front review "$PROJECT" --answer "$PROJECT/owner-answer.json"
+python3 -B TOOLCHAIN/run.py front text-lock "$PROJECT"
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export
+
+### 4. **Narration and listening — OWNER INPUT; free tiers only.** The default
+
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$AUDIO_CONSENT_MESSAGE" --intent-ref "$AUDIO_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-plan --asr-max-requests "$ASR_MAX_REQUESTS"
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$PLAN_REPLY" --intent-ref "$PLAN_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-run --asr-max-requests "$ASR_MAX_REQUESTS" --confirm-plan "$PLAN_HASH"
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export --route owner_manual
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" intake --package "$OWNER_AUDIO"
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" align
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LISTENING_MESSAGE" --all-pass
+
+### 5. **Directing and export.** Phase 1 supplies an exact sentence-matched
+
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LISTENING_MESSAGE" --results "$RESULTS"
+
+### Exact v3.1 export and release
+
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$EXPORT_REPLY" --intent-ref "$EXPORT_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v31_export.py consent --project "$PROJECT" --ledger "$LEDGER_CSV" --bindings "$BINDINGS" --message "$EXPORT_REPLY" --intent-ref "$EXPORT_INTENT_REF"
+python3 -B TOOLCHAIN/run.py front handoff-v31 "$PROJECT" --out "$OUT"
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_verify.py verify "$OUT/HANDOFF_V31.zip"

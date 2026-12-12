@@ -2212,7 +2212,9 @@ class ExceptionsRegisterDocs(unittest.TestCase):
             if old is not None:
                 os.environ[E.REGISTER_ENV] = old
         self.assertEqual(errors, [])
-        self.assertTrue(by_id)
+        # W1-W4 dead rows deleted simplify round 3;
+        # the register may legitimately be empty.
+        self.assertIsInstance(by_id, dict)
         text = (ROOT / 'docs/STAGE_RULES.md').read_text(encoding='utf-8')
         section = text.split('## Exceptions register', 1)[1]
         self.assertIn('docs/exceptions-register.json', section)
@@ -3112,20 +3114,30 @@ class AuditFixes(EpisodeStateFixture):
                            attestations=attest('voice'),
                        backfill_register='W-BF')
 
+    def _fixture_w1_register(self):
+        # W1-W4 shipped rows deleted (simplify round 3,
+        # closed episodes); scoping is judged on a
+        # fixture row of the same shape.
+        e1 = self.dir / 'e1-1929' / 'episode-state.json'
+        e1.parent.mkdir(parents=True, exist_ok=True)
+        rel = e1.resolve().relative_to(
+            self.register_path.resolve().parents[1]
+            ).as_posix()
+        rows = json.loads(
+            self.register_path.read_text(
+                encoding='utf-8'))['exceptions']
+        rows.append(register_row(
+            'W1', rule='X2',
+            path=rel + ' (text_lock stage only)'))
+        self.register_path.write_text(json.dumps(
+            {'version': 1, 'exceptions': rows}),
+            encoding='utf-8')
+        os.environ[E.REGISTER_ENV] = str(self.register_path)
+        return e1
+
     def test_waiver_path_must_match_the_record(self):
-        # Judged against the REAL register (W1 is E1's own
-        # path-scoped row), like its sibling below. The
-        # attestation form is deleted (era deletion);
-        # the register-waiver authority itself is judged
-        # directly, as its remaining consumers call it.
-        old = os.environ.get(E.REGISTER_ENV)
-        os.environ[E.REGISTER_ENV] = str(
-            ROOT / 'docs/exceptions-register.json')
-        self.addCleanup(lambda: os.environ.__setitem__(
-            E.REGISTER_ENV, old) if old is not None
-            else os.environ.pop(E.REGISTER_ENV, None))
-        e6 = ROOT / 'docs/ledger/task/e6-wildcat/episode-state.json'
-        e1 = ROOT / 'docs/ledger/task/e1-1929/episode-state.json'
+        e1 = self._fixture_w1_register()
+        e6 = self.dir / 'e6-wildcat' / 'episode-state.json'
         entry = {'date': '2026-11-20'}
         errors = E._waiver_errors(
             'text_lock', 'X2', {'waiver': 'W1'}, entry,
@@ -3145,12 +3157,9 @@ class AuditFixes(EpisodeStateFixture):
         # stage only) validated for any record at any stage.
         # Scoping must be identical with and without the override.
         entry = {'date': '2026-11-20'}
-        e1 = ROOT / 'docs/ledger/task/e1-1929/episode-state.json'
-        e9 = (ROOT / 'docs/ledger/task/e9-1971-gold-window'
-              / 'episode-state.json')
-        real_register = ROOT / 'docs/exceptions-register.json'
+        e1 = self._fixture_w1_register()
+        e9 = self.dir / 'e9-1971' / 'episode-state.json'
         old = os.environ.get(E.REGISTER_ENV)
-        os.environ[E.REGISTER_ENV] = str(real_register)
         try:
             # (1) e9 citing W1 at text_lock -> BLOCKED (wrong record)
             errors = E._waiver_errors(

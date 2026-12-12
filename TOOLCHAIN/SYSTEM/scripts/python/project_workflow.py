@@ -311,7 +311,7 @@ def guard_dir():
     # never run the unassembled scripts/python/production subtree as a complete export.
     if len(here.parents) > 2:
         canonical = here.parents[2]
-        if (canonical/"SYSTEM/modules.json").is_file():
+        if (canonical/"SYSTEM/front_build.py").is_file():
             candidates.insert(0, canonical/".work/AI2_Pipeline_Agent")
     for p in candidates:
         if (p/"production_guard.py").is_file() and (p/"tools/production-scan.cjs").is_file():

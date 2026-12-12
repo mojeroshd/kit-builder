@@ -62,7 +62,7 @@ sample is retained in `tests/fixtures/handoffs/EP2_HANDOFF_K25.zip`;
 `tests/fixtures/handoffs/EP2_HANDOFF_PRE_K25.zip` is the earlier pre-K25 sample.
 Acceptance also compares all handoff entries to historical K25, independently checks
 the fingerprint, and allows only the README/manifest differences documented in
-`docs/BASELINES.md`. See `tests/fixtures/README.md` and `docs/CLEANUP.md`. No paid API is called
+`docs/BASELINES.md`. See `tests/fixtures/README.md`. No paid API is called
 by the check. For the extended active selection, use `python3 -B TOOLCHAIN/run.py test --extended`; historical `--legacy` remains an alias and does not run quarantined tests. See the audit ledger (archive tag `archive/closed-packets-2026-12-11`) for the same-main failing baseline and exact scope.
 
 ## Handoff releases
@@ -89,8 +89,7 @@ copies. Old packages remain historical references, not live projects.
 
 ## New topic: Phase 1, start to handoff
 
-After the required reading in [Advisor entry](docs/ADVISOR_START.md), use the
-[episode runbook](docs/RUNBOOK.md) as the first operational read and follow its
+Use the [episode runbook](docs/RUNBOOK.md) as the first operational read and follow its
 state-specific commands and checkpoint instructions (no owner stops; the only owner act is the final viewing, docs/RULES.md C16). Select the top competitor videos for the target query (cap: 5 relevant + 2 outliers, docs/RULES.md K25);
 the agent fetches their transcripts directly (origin `agent_fetched`, K25 as
 amended 2026-11-19); when agent retrieval fails the failure is recorded and work continues — no owner wait (K25); files the owner volunteers are origin `owner_supplied`. The
