@@ -889,8 +889,8 @@
     "sha256": "e6e254fff4b206798ef757c5032aec1db58fd0478be3abef16ae8d3a4f7d25b2"
    },
    "TOOLCHAIN/FROZEN_FORMAT_V1/tools/catalogue_check.py": {
-    "bytes": 21474,
-    "sha256": "8f0a83d8e7e6854021cf828f08f87f7de4a80f82db5575b8bf79c72de703254b"
+    "bytes": 22402,
+    "sha256": "9b05d54d8e575d4500b6824eeeaa581ab27df6b9b826dafdf2891304b2db3255"
    },
    "TOOLCHAIN/FROZEN_FORMAT_V1/tools/chart_margin_fixtures/e14_35_manifest.json": {
     "bytes": 14591,
@@ -1765,8 +1765,8 @@
     "sha256": "bb56ef6de6765bbb2b7f5facb92938e8cdb89a8438658686ca5dfbdafbc173ef"
    },
    "TOOLCHAIN/SYSTEM/scripts/python/build_shotlist.py": {
-    "bytes": 25747,
-    "sha256": "d4cee9d13d1efc41e30bebddc392fc41da54dc48b6778da22853ef5eac43fe4b"
+    "bytes": 26109,
+    "sha256": "f680ad38cade5fa2f001a0f6e56f74ced2325affba307461599398c623549609"
    },
    "TOOLCHAIN/SYSTEM/scripts/python/channel_contract.py": {
     "bytes": 25047,
@@ -1813,8 +1813,8 @@
     "sha256": "9f822522300badb21b946ebb5e522fb2d7f0a485972f965893de82094ecc9459"
    },
    "TOOLCHAIN/SYSTEM/scripts/python/episode_state.py": {
-    "bytes": 559007,
-    "sha256": "36e2534e7317f70d4d5aa2b8becdbcb00b048a2708a53c551334a8a558c6f0a2"
+    "bytes": 559697,
+    "sha256": "78756bbc11eda2452eb1fb2a3d835bfd0079bd34ccfcf8bb7ca30479b558329d"
    },
    "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py": {
     "bytes": 21619,
