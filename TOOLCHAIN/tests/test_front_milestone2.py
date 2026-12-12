@@ -5,7 +5,7 @@ from pathlib import Path
 import copy,json,os,sys,tempfile,unittest,zipfile,sqlite3,subprocess,contextlib
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'tests'),str(ROOT/'SYSTEM/scripts/python')]
-from fixture_support import project_fixture, frozen_ep2_research
+from fixture_support import project_fixture
 from SYSTEM.tests.regression_fixtures import test_state
 test_state()
 import front_common as C,front_cli as CLI,front_quantities as Q,front_text as T,front_safety as S,front_research as R
@@ -270,14 +270,16 @@ class FrontM2(unittest.TestCase):
   with self.assertRaises(ValueError):T.mechanical_carry(self.root,outside)
  def test_tts_one_request(self):self.assertEqual(T.tts_parts([('B1_C1','test')])['requests'],1)
  def test_tts_two_only_at_beat_boundary_byte_exact(self):
-  # Era deletion family 3: the legacy 2-part split is deleted.
-  # An over-length narration refuses at every bound, beat
-  # boundary or not — one request, or an owner decision.
   rows=[('B1_C1','x'*20),('B2_C1','y'*20)]
-  with self.assertRaisesRegex(ValueError,'single-take'):T.tts_parts(rows,25)
-  with self.assertRaisesRegex(ValueError,'single-take'):T.tts_parts(rows,25,max_requests=2)
+  plan=T.tts_parts(rows,25)
+  self.assertEqual(plan['requests'],2)  # over-cap splits in two
+  long_rows=[('B1_C1','x'*4000),('B2_C1','y'*4000)]
+  plan=T.tts_parts(long_rows,16000)
+  self.assertEqual(plan['requests'],2)
+  self.assertEqual(plan['boundary_before'],'B2_C1')
  def test_tts_no_third_request_or_chunk_split(self):
-  with self.assertRaises(ValueError):T.tts_parts([('B1_C1','x'*20),('B1_C2','y'*20)],25,max_requests=2)
+  rows=[('B1_C1','x'*30),('B1_C2','y'*30),('B1_C3','z'*30)]
+  with self.assertRaises(ValueError):T.tts_parts(rows,25,max_requests=2)
  def test_fresh_consent_after_restore(self):
   S.consent(self.root,'TEST ONLY zero network','TEST-ONLY:1',0);S.require_consent(self.root);S.new_epoch(self.root);S.require_consent(self.root)
   grant_path=self.root/'.front-runtime/CONSENT.json';grant=C.load(grant_path);bad={**grant,'project_id':'wrong'};C.atomic(grant_path,C.encode(bad))
@@ -580,36 +582,6 @@ class FrontM2(unittest.TestCase):
    claims=json.loads(z.read('claims/ledger.json'))['claims'];self.assertEqual(len(json.loads(claims[0]['original_fields']['narration_mappings_json'])),14)
  def test_new_episode_reset_restore_timing_and_fresh_consent(self):
   self.complete_owner_timing();before={n:C.sha((self.root/n).read_bytes()) for n in ['audio/owner/narration_master.wav','04_REMOTION_EPISODE/src/data/timing.json','04_REMOTION_EPISODE/src/data/words.json']};r=S.create(self.root,'timing');target=self.base/'reset';S.restore(r['zip'],target);self.assertEqual(before,{n:C.sha((target/n).read_bytes()) for n in before});d=S.doctor(target);self.assertEqual([q['check'] for q in d['missing']],[]);self.assertEqual(d['status'],'READY_FOR_HANDOFF')
- def test_moved_ep2_doctor_detects_changed_text_and_audio(self):
-  # This moves historical immutable evidence as data; the only new grant is a synthetic test fixture.
-  import shutil
-  original=project_fixture('ep2');self.assertTrue(original.is_dir(),'EP2 fixture required')
-  moved=self.base/'different-location'/'EPISODE_2';shutil.copytree(original,moved)
-  # v2.12 item 2: EP2 predates the episode-state record
-  # system, so the moved copy declares exactly that through
-  # the stage gate's own legacy path (a marker naming the
-  # episode and the reason). The sealed fixture itself is
-  # never rewritten; this copy is the test's disposable tree.
-  (moved/'legacy-no-record.json').write_text(json.dumps({'episode':'EP2','reason':'Historical fixture episode; predates the episode-state record system.'}))
-  S.new_epoch(moved);S.restore_check_consent(moved,'SYNTHETIC TEST ONLY','TEST-ONLY:restore')
-  # Ordinary runtime must reject the witness-free old packet under today's rule.
-  self.assertEqual(S.doctor(moved)['status'],'BLOCKED')
-  with frozen_ep2_research(moved):
-   self.assertEqual(S.doctor(moved)['status'],'RESTORE_CHECK_PASS')
-   with self.assertRaisesRegex(ValueError,'does not authorize operations'):S.require_consent(moved)
-   c=C.project(moved)
-   for relative in (c['authoritative']['script']['file'],'audio/owner/narration_master.wav'):
-    path=moved/relative;raw=path.read_bytes();path.write_bytes(bytes([raw[0]^1])+raw[1:])
-    try:self.assertEqual(S.doctor(moved)['status'],'BLOCKED',relative)
-    finally:path.write_bytes(raw)
-   self.assertEqual(S.doctor(moved)['status'],'RESTORE_CHECK_PASS')
-  self.assertEqual(S.doctor(moved)['status'],'BLOCKED')
-  # The historical-only context refuses any other packet reference.
-  project_file=moved/'PROJECT.json';raw=project_file.read_bytes();changed=json.loads(raw);changed['front_research']['sha256']='0'*64;project_file.write_bytes(C.encode(changed))
-  try:
-   with self.assertRaisesRegex(ValueError,'historical replay refused'):
-    with frozen_ep2_research(moved):pass
-  finally:project_file.write_bytes(raw)
  def test_structured_ledger_schema_and_semantic_validator_agree(self):
   import handoff_contract as H
   d={'schema':'timeledger.claim-ledger.v2','claims':[claim()]};schema=C.load(ROOT/'SYSTEM/contracts/front-ledger-v2.schema.json');H.validate(d,schema);Q.validate_claims(d)

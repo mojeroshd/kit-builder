@@ -965,11 +965,8 @@ def main():
     # Render route: every job runs the gate; the inputs hash
     # is compared in every job.
     repo = HERE.parents[2]
-    wf_a = (HERE.parent / "workflows" / "render.yml") \
+    wf_a = (repo / ".github" / "workflows" / "render.yml") \
         .read_text()
-    wf_b = (repo / ".github" / "workflows" / "render.yml") \
-        .read_text()
-    expect("render.yml copies identical", wf_a == wf_b)
     expect("render.yml gate runs in plan+render+join",
            wf_a.count("--verify-inputs inputs") >= 3,
            str(wf_a.count("--verify-inputs inputs")))

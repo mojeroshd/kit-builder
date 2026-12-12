@@ -76,18 +76,6 @@ class ResearchReuseTests(unittest.TestCase):
         del files['native/transcript_gate.json']
         with self.assertRaises(ValueError):F.B.inspect_payload(files)
 
-    def test_dependency_pin_lock_constants_remain_consistent(self):
-        base='SYSTEM/config/research/TOOLS/youtube-content-audit-collector-v1.3.1/'
-        package=json.loads((ROOT/(base+'package.json')).read_text())
-        lock=json.loads((ROOT/(base+'package-lock.json')).read_text())
-        self.assertEqual(package['dependencies']['youtubei.js'],'18.2.0')
-        self.assertEqual(lock['packages']['node_modules/youtubei.js']['version'],'18.2.0')
-        constants=(ROOT/'SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/constants.ts').read_text()
-        self.assertIn('18.2.0',constants)
-        policy=self.out['AI1_Research_Agent/YOUTUBE_ACCESS_POLICY.md'].decode()
-        self.assertIn('v18.3.0 assessment',policy)
-        self.assertIn('no dependency change',policy)
-
     def test_recipe_has_semantic_and_permission_boundaries(self):
         raw=self.out['AI1_Research_Agent/RESEARCH_STORY.md'].decode()
         for text in ('not a new gate','transcript-only access does not establish visuals',

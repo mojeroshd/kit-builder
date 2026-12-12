@@ -2,14 +2,18 @@
 from front_common import *
 import argparse,datetime,sys,uuid,traceback
 
-def init(root,slug,episode,front_gate_model="v31"):
+def init(root,slug,episode,front_gate_model="autonomous"):
  require(re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*',slug) and episode>0,'Lowercase slug and positive episode number required')
  p=Path(root).absolute();require(not p.exists() or not any(p.iterdir()),'front init requires a new empty project; never relabel an existing episode')
  run='RUN-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d')+'-'+slug+'-e'+str(episode)
  from project_workflow import fresh_identity
  c={**fresh_identity(),'schema':'ledger.project-workflow.v1','front_policy':POLICY,'run_key':run,'language':'en','host':'04_REMOTION_EPISODE','storyboard':'AUDIO_HANDOFF/spans.json','inputs':[],'authoritative':{},'policy':{'automatic_paid_calls':False,'automatic_model_retry':False,'render_path':'RETIRED; use separate studio after verified handoff'}}
  if front_gate_model is not None:
-  require(front_gate_model=='v31','Unknown gate model');c['front_gate_model']=front_gate_model
+  # Autonomous route is the default (docs/RULES.md C16:
+  # no owner-consent stops; the only owner act is the
+  # final viewing). 'v31' remains selectable for a
+  # witnessed legacy project, never the default.
+  require(front_gate_model in ('v31','autonomous'),'Unknown gate model');c['front_gate_model']=front_gate_model
  publish_dir(p,{'PROJECT.json':encode(c)})
  from front_safety import finish_stage,new_epoch
  new_epoch(p);return finish_stage(p,'init',{'status':'CREATED','run_key':run,'project_id':c['authorization_origin']['project_id']})

@@ -1,6 +1,0 @@
-{
- "claim_ledger": "claim-ledger.csv",
- "quotes_plan": "quotes-plan.json",
- "proof_allowlist": "proof-allowlist.txt",
- "reviewer": "X8 claim-verification.json against preserved primary-source snapshots (research/sources/) + quotes-plan.json; no separate review sheet in packet"
-}

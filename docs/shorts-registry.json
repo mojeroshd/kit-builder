@@ -12,6 +12,64 @@
   "xHGMy0DYXFY",
   "-WEq_lGPDq8",
   "JtRrTRMeIdQ",
-  "k3jw5LxjOQ4"
- ]
+  "k3jw5LxjOQ4",
+  "FPxjoH2hwAU",
+  "IvquhuWks7c",
+  "rUWGabocJHY",
+  "PI6ZraIT6uQ",
+  "UmX2husk5Y0",
+  "LeJjCE-vEDw"
+ ],
+ "entries": [
+  {
+   "video_id": "AbHwYCpq5rM",
+   "date": "2026-12-10",
+   "hook": "Roosevelt closed the banks",
+   "views": 485,
+   "views_as_of": "2026-12-11"
+  },
+  {
+   "video_id": "gsDdvYzTe9w",
+   "date": "2026-12-11",
+   "episode": 13,
+   "hook": "In 1933, keeping your own gold became a federal crime"
+  },
+  {
+   "video_id": "FPxjoH2hwAU",
+   "date": "2026-12-12",
+   "episode": 16,
+   "hook": "Gold hit 162½ by noon. Minutes later it was 133"
+  },
+  {
+   "video_id": "IvquhuWks7c",
+   "date": "2026-12-13",
+   "episode": 12,
+   "hook": "Six men rode south with no last names — to design America's money"
+  },
+  {
+   "video_id": "rUWGabocJHY",
+   "date": "2026-12-14",
+   "episode": 11,
+   "hook": "Morgan's own book closed the account with one word: Closed"
+  },
+  {
+   "video_id": "PI6ZraIT6uQ",
+   "date": "2026-12-15",
+   "episode": 17,
+   "hook": "America certified $37,468,859.97 it could not move"
+  },
+  {
+   "video_id": "UmX2husk5Y0",
+   "date": "2026-12-16",
+   "episode": 14,
+   "hook": "Nobody stole the gold. It left through the front door"
+  },
+  {
+   "video_id": "LeJjCE-vEDw",
+   "date": "2026-12-17",
+   "episode": 15,
+   "hook": "Ford refused — and the bank rescue died on the table"
+  }
+ ],
+ "note": "shorts = claimed-upload id list (catalogue_check consumer); entries = verified hook/views only, views omitted where unmeasured. Source: docs/DECISIONS.md 2026-12-11 batch + 2026-12-10 Short 485 views."
 }

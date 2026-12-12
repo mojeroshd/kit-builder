@@ -21,17 +21,6 @@ INDEX = ROOT / 'docs/LESSONS.md'
 # Exact paths are deliberate: every newly introduced guidance file requires review.
 CLASSIFICATION = {
     'AGENTS.md': ('entry', 'agent entry'),
-    'TOOLCHAIN/SYSTEM/rules-live/START.md': ('rules', 'live toolchain rule consumer'),
-    'TOOLCHAIN/SYSTEM/rules-live/START_HERE_FA.md': ('rules', 'live toolchain rule consumer'),
-    'TOOLCHAIN/SYSTEM/rules-live/bounded-execution.md': ('rules', 'live toolchain rule consumer'),
-    'TOOLCHAIN/SYSTEM/rules-live/execution-readiness.md': ('rules', 'live toolchain rule consumer'),
-    'TOOLCHAIN/SYSTEM/rules-live/offline-authoring.md': ('rules', 'live toolchain rule consumer'),
-    'TOOLCHAIN/SYSTEM/rules-live/policies.md': ('rules', 'live toolchain rule consumer'),
-    'TOOLCHAIN/SYSTEM/rules-live/scoped-review.md': ('rules', 'live toolchain rule consumer'),
-    'TOOLCHAIN/SYSTEM/rules-live/shared-routing.md': ('rules', 'live toolchain rule consumer'),
-    'TOOLCHAIN/SYSTEM/rules-live/silent-comprehension.md': ('rules', 'live toolchain rule consumer'),
-    'TOOLCHAIN/SYSTEM/rules-live/visual-direction.md': ('rules', 'live toolchain rule consumer'),
-    'TOOLCHAIN/SYSTEM/rules-live/working-recipe.md': ('rules', 'live toolchain rule consumer'),
     'HANDOFF_SPEC.md': ('active', 'contract'),
     'PROJECT.md': ('active', 'roadmap'),
     'docs/LESSONS.md': ('generated', 'generated journal index'),
@@ -39,46 +28,29 @@ CLASSIFICATION = {
     'TOOLCHAIN/SYSTEM/contracts/VERSIONS.md': ('active', 'contract version status'),
     'docs/experience-journal.jsonl': ('journal', 'active lesson journal'),
     'TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/requirements.txt': ('data', 'dependency list'),
-    'TOOLCHAIN/SYSTEM/assets/shared/skills/explanatory-motion-examples/filetype-sort/LICENSE-LUCIDE.txt': ('data', 'license text'),
     'TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/manrope-OFL.txt': ('data', 'license text'),
     'TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/spacegrotesk-OFL.txt': ('data', 'license text'),
     'TOOLCHAIN/requirements-publication.txt': ('data', 'dependency list'),
-    'docs/TOOLCHAIN_HISTORY.md': ('history', 'Toolchain historical-location notice'),
     'docs/ADVISOR_HANDOFF.md': ('active', 'status'),
     'docs/DECISIONS.md': ('active', 'owner decisions'),
     'docs/growth-30day-plan-2026-12-10.md': ('history', 'historical growth-plan execution record'),
     'docs/CAPABILITIES.md': ('rules', 'capability registry'),
     'docs/PRODUCTION-LINE.md': ('rules', 'production line checklist'),
-    'docs/CONTROL-PLAN.md': ('contract', 'failure-mode control plan'),
     'docs/DELIVERABLE-SPEC.md': ('contract', 'deliverable specification'),
-    'docs/STYLE-AND-NICHE-CHANGE.md': ('rules', 'style and niche change playbook'),
-    'docs/ADVISOR_QUEUE.md': ('history', 'historical prompt queue'),
-    'docs/ADVISOR_START.md': ('entry', 'advisor entry'),
-    'docs/AGENT-DOCTRINE.md': ('rules', 'standing operating doctrines'),
     'docs/BASELINES.md': ('active', 'pins'),
     'docs/CHANNEL.md': ('active', 'creative direction'),
-    'docs/CLEANUP.md': ('history', 'historical cleanup evidence'),
     'docs/FRICTION_LOG.md': ('history', 'historical friction log'),
-    'docs/GROQ_WHISPER_LIVE_CHECK.md': ('history', 'historical live-check evidence'),
-    'docs/LEGACY_STUDIO_TESTS.md': ('history', 'historical legacy inventory'),
-    'docs/PHASE1_ISOLATION_REPORT.md': ('history', 'historical investigation'),
     'docs/RULES.md': ('rules', 'canonical active rules'),
     'docs/STAGE_RULES.md': ('rules', 'stage hard-rules checklists'),
-    'docs/FROZEN_FORMAT_V1.md': ('rules', 'frozen format method'),
     'docs/STORY_FORMAT.md': ('rules', 'locked story format'),
     'docs/story_craft.md': ('rules', 'story craft reference'),
     'docs/thumbnail-policy.md': ('rules', 'thumbnail contract'),
     'docs/RUNBOOK.md': ('active', 'episode operations'),
-    'docs/RUNBOOK-legacy-v31.md': ('history', 'legacy v3.1 route, front_route consumer'),
-    'docs/agent-skills/kit-builder-agent-SKILL.md': ('pointer', 'Kit Builder skill'),
-    'docs/agent-skills/studio-agent-SKILL.md': ('pointer', 'Studio skill'),
     'docs/ledger/handoff-v3-contract.md': ('history', 'task ledger, historical evidence'),
-    'docs/ledger/rehearsal-01-handoff-v3.md': ('history', 'task ledger, historical evidence'),
-    'docs/ledger/rehearsal-teapot-dome-resume.md': ('history', 'task ledger, historical evidence'),
 }
 
 
-ENTRY_PATHS = {'AGENTS.md', 'docs/ADVISOR_START.md'}
+ENTRY_PATHS = {'AGENTS.md'}
 SOURCES = ('docs/RULES.md', 'docs/experience-journal.jsonl', 'docs/ADVISOR_HANDOFF.md')
 ACTIVE_ROLE_PATHS = {'setup and commands': 'README.md', 'creative direction': 'docs/CHANNEL.md',
                      'contract': 'HANDOFF_SPEC.md', 'status': 'docs/ADVISOR_HANDOFF.md',
@@ -100,9 +72,7 @@ LOCATION_RULES = (
     ('scripts/fixtures/', 'fixture', 'test fixture data'),
     ('skills/', 'data', 'archived agent skill playbooks'),
 )
-HISTORY_NOTICES = {'TOOLCHAIN/': 'docs/TOOLCHAIN_HISTORY.md',
-                   'CHANNEL_CONCEPT_EN.txt': 'docs/TOOLCHAIN_HISTORY.md',
-}
+HISTORY_NOTICES = {'TOOLCHAIN/': 'AGENTS.md'}
 
 
 def location_covers(name, location):
@@ -256,7 +226,7 @@ def single_source_structure_errors(roadmap, handoff, rule_documents):
 
 # The scope is the owner's active operational documents, not code or records.
 CAP_DOCS = ('docs/RULES.md', 'docs/RUNBOOK.md', 'PROJECT.md',
-            'docs/ADVISOR_HANDOFF.md', 'AGENTS.md', 'docs/ADVISOR_START.md')
+            'docs/ADVISOR_HANDOFF.md', 'AGENTS.md')
 CAP_NUMBER = r'(?:[0-9۰-۹]+|one|two|three|four|five|six|seven|eight|nine|ten|fifty)'
 CAP_CONTEXT = r'(?:requests?|calls?|chunks?|synthesis|tts|asr|groq|درخواست)'
 CAP_PATTERNS = [
@@ -330,9 +300,9 @@ def cap_parity_errors(readme, rules, audio_source, comments_source, cli_source):
     patterns = (r'(\d+)\s+Groq ASR requests', r'(\d+)\s+requests per video')
     matches = [re.findall(pattern, readme, re.I) for pattern in patterns]
     rule_lines = re.findall(r'(?m)^- \[K06\] .*$', rules)
-    # The one voice cap is whole-take attempts (K06, audit sweep 2026-12-10);
+    # The one voice cap is attempts per part (K06, owner 2026-12-12);
     # a synthesis-parts number in prose is the superseded second cap.
-    attempts = re.findall(r'up to ([0-9]+) whole-take attempts', rule_lines[0], re.I) if len(rule_lines) == 1 else []
+    attempts = re.findall(r'up to ([0-9]+) attempts per part', rule_lines[0], re.I) if len(rule_lines) == 1 else []
     if any(len(values) != 1 for values in matches) or attempts != ['10'] or re.search(
             r'at most (?:one|two|three|four|five|six|seven|eight|nine|ten|[0-9]+) synthesis requests',
             rule_lines[0] if rule_lines else '', re.I) or re.search(
@@ -357,7 +327,6 @@ def cap_parity_errors(readme, rules, audio_source, comments_source, cli_source):
 # 'active wording replaced:' line); DECISIONS.md itself is excluded because
 # the register quotes the replaced wording as history.
 ACTIVE_PROSE_DOCS = ('docs/RULES.md', 'docs/STAGE_RULES.md', 'docs/RUNBOOK.md',
-                     'docs/CHANNEL.md', 'docs/AGENT-DOCTRINE.md', 'PROJECT.md',
                      'README.md', 'docs/ADVISOR_HANDOFF.md', 'AGENTS.md',
                      'docs/CAPABILITIES.md', 'docs/PRODUCTION-LINE.md',
                      'HANDOFF_SPEC.md')
@@ -509,21 +478,12 @@ class RulesDocumentation(unittest.TestCase):
                          'unclassified.jsonl'):
                 (root / name).write_text('Follow these instructions.', encoding='utf-8')
                 self.assertIn('Unclassified: ' + name, review_markdown(root, {}))
-            protected = root / 'CHANNEL_CONCEPT_EN.txt'
-            protected.write_text('Historical content without an editable header.', encoding='utf-8')
-            labels = {'CHANNEL_CONCEPT_EN.txt': ('history', 'protected historical channel concept')}
-            self.assertIn('Missing location history notice: CHANNEL_CONCEPT_EN.txt', review_markdown(root, labels))
-            notice = root / 'docs/TOOLCHAIN_HISTORY.md'
-            notice.write_text('Historical CHANNEL_CONCEPT_EN.txt docs/RULES.md AGENTS.md', encoding='utf-8')
-            self.assertIn('Missing location history notice: CHANNEL_CONCEPT_EN.txt', review_markdown(root, labels))
-            notice.write_text('Historical CHANNEL_CONCEPT_EN.txt docs/RULES.md AGENTS.md not the active rules', encoding='utf-8')
-            self.assertNotIn('Missing location history notice: CHANNEL_CONCEPT_EN.txt', review_markdown(root, labels))
             (root / 'history.txt').write_text('Old guidance without a notice', encoding='utf-8')
             self.assertIn('History requires an opening notice: history.txt',
-                          review_markdown(root, {**labels, 'history.txt': ('history', 'old guidance')}))
+                          review_markdown(root, {'history.txt': ('history', 'old guidance')}))
             (root / 'history.txt').write_text('Historical record: old guidance', encoding='utf-8')
             self.assertNotIn('History requires an opening notice: history.txt',
-                             review_markdown(root, {**labels, 'history.txt': ('history', 'old guidance')}))
+                             review_markdown(root, {'history.txt': ('history', 'old guidance')}))
         self.assertEqual('history', classify('TOOLCHAIN/arbitrary/new.md', {})[0])
         self.assertEqual('contract', classify('TOOLCHAIN/SYSTEM/contracts/handoff-v2/README.md', {})[0])
         self.assertEqual('fixture', classify('tests/fixtures/any.md', {})[0])
@@ -532,7 +492,6 @@ class RulesDocumentation(unittest.TestCase):
         self.assertEqual('fixture', classify('scripts/fixtures/closed-packets/e17/narration.md', {})[0])
         self.assertEqual('fixture', classify('tests/fixtures/new.txt', {})[0])
         self.assertEqual('journal', classify('docs/experience-journal.jsonl', CLASSIFICATION)[0])
-        self.assertFalse(location_covers('CHANNEL_CONCEPT_EN.txt.backup', 'CHANNEL_CONCEPT_EN.txt'))
         self.assertIsNone(classify('unexpected/new.md', {}))
         self.assertEqual([], obsolete_guidance_regressions('tests/fixtures/any.md', 'fixture', 'fixture', 'Never write it to a file'))
         self.assertTrue(document_errors('example.md', 'active', 'status',
@@ -564,13 +523,6 @@ class RulesDocumentation(unittest.TestCase):
         handoff = (ROOT / 'docs/ADVISOR_HANDOFF.md').read_text(encoding='utf-8')
         self.assertIn('[PROJECT.md](../PROJECT.md)', handoff)
         self.assertNotRegex(handoff, r'(?m)^## (?:Ordered open work|Backlog)$')
-        advisor = (ROOT / 'docs/ADVISOR_START.md').read_text(encoding='utf-8')
-        self.assertLess(advisor.index('docs/RULES.md'),
-                        advisor.index('docs/PRODUCTION-LINE.md'))
-        self.assertLess(advisor.index('docs/PRODUCTION-LINE.md'),
-                        advisor.index('docs/STAGE_RULES.md'))
-        self.assertLess(advisor.index('docs/STAGE_RULES.md'),
-                        advisor.index('docs/experience-journal.jsonl'))
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
         self.assertIn('a Step line (C42), a Reuse line (C41)', rules)
         self.assertIn('[C42] PROJECT.md is the single roadmap.', rules)
@@ -625,7 +577,7 @@ class RulesDocumentation(unittest.TestCase):
         comments = 'def plan(root, max_requests=1):\n if 1 <= max_requests <= 50: pass\n'
         cli = "parser.add_argument('--asr-max-requests', default=10)\n"
         readme = '10 Groq ASR requests; 50 requests per video'
-        rules = '- [K06] one whole take, up to 10 whole-take attempts, then rotate key.'
+        rules = '- [K06] two parts, up to 10 attempts per part, then rotate key.'
         self.assertEqual([], active_cap_literal_errors({'docs/RULES.md': rules}))
         self.assertTrue(active_cap_literal_errors({'docs/RULES.md': rules + ' maximum 11 Groq requests'}))
         self.assertEqual([], cap_parity_errors(readme, rules, audio, comments, cli))
@@ -682,7 +634,7 @@ class RulesDocumentation(unittest.TestCase):
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
         self.assertIn('[K25] Competitor transcripts are retrieved by the agent', rules)
-        self.assertIn('no three-video cap', ' '.join(readme.split()))
+        self.assertIn('cap: 5 relevant + 2 outliers', ' '.join(readme.split()))
         self.assertIn('agent_fetched', readme)
         self.assertIn('owner_supplied', readme)
         self.assertNotIn('do not download them yourself', readme)
@@ -776,32 +728,8 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('docs/experience-journal.jsonl', text)
         root_files = {p.name for p in ROOT.iterdir() if p.is_file() and not p.is_symlink()}
         tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))
-        self.assertEqual({'.gitignore', '.gitattributes', 'DISTRIBUTION.json', 'AGENTS.md', 'README.md', 'PROJECT.md', 'HANDOFF_SPEC.md'}, root_files & tracked)
+        self.assertEqual({'.gitignore', '.gitattributes', 'AGENTS.md', 'README.md', 'PROJECT.md', 'HANDOFF_SPEC.md'}, root_files & tracked)
         self.assertIn('docs/LESSONS.md', text)
-        # Legacy package member names must resolve to the archived source bytes
-        # in this repository and to root bytes in a standalone extracted kit.
-        sys.path.insert(0, str(ROOT / 'TOOLCHAIN'))
-        try:
-            from SYSTEM import profiles
-            with tempfile.TemporaryDirectory(prefix='archive-source-') as td:
-                kit=Path(td); system=kit/'TOOLCHAIN/SYSTEM'; system.mkdir(parents=True)
-                archive=kit/'TOOLCHAIN/SYSTEM/rules-live'; archive.mkdir(parents=True)
-                names=['CHANNEL_CONCEPT_EN.txt','START.md','START_HERE_FA.md']
-                for name in names: (archive/name).write_bytes(('archived '+name).encode())
-                (system/'modules.json').write_text('{"format":1}')
-                (system/'source-inventory.json').write_text(json.dumps(names+['TOOLCHAIN/SYSTEM/rules-live/'+n for n in names]+['TOOLCHAIN/SYSTEM/modules.json','TOOLCHAIN/SYSTEM/source-inventory.json']))
-                out=profiles.inventory(kit)
-                for name in names: self.assertEqual(out[name],(archive/name).read_bytes())
-                for name in names: (kit/name).write_bytes(('root '+name).encode())
-                out=profiles.inventory(kit)
-                for name in names: self.assertEqual(out[name],(kit/name).read_bytes())
-                (kit/'START.md').unlink()
-                (kit/'START.md').symlink_to(kit/'missing-target')
-                with self.assertRaisesRegex(ValueError, 'unsafe|symlink'):
-                    profiles.inventory(kit)
-        finally:
-            sys.path.pop(0)
-
     def test_archived_toolchain_rules_not_live(self):
         # Archive pruned to tag archive/closed-packets-2026-12-11;
         # no live doc may point into the deleted tree.
@@ -814,48 +742,22 @@ class RulesDocumentation(unittest.TestCase):
             self.assertNotIn('docs/archive/', text, name)
 
     def test_packaging_inventory_and_locks_match_tree(self):
-        # 2026-12-11: legacy packaging had rotted (682 absent inventory
-        # paths, 180 absent + 76 stale runtime pins, 216 dead module
-        # sources incl. Banner.jpg) because nothing in CI checked it.
-        # Inventory, membership, pins and module locks must match the tree.
-        import hashlib
-        def resolve(name):
-            archived = {'CHANNEL_CONCEPT_EN.txt':
-                        'TOOLCHAIN/SYSTEM/rules-live/CHANNEL_CONCEPT_EN.txt',
-                        'START.md': 'TOOLCHAIN/SYSTEM/rules-live/START.md',
-                        'START_HERE_FA.md':
-                        'TOOLCHAIN/SYSTEM/rules-live/START_HERE_FA.md'}
-            return ROOT / archived.get(name, name)
-        inventory = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/source-inventory.json').read_text())
-        membership = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/package-membership.json').read_text())
-        self.assertEqual(len(inventory), len(set(inventory)))
-        self.assertEqual(set(inventory), set(membership))
-        for name in inventory:
-            self.assertTrue(resolve(name).is_file(), 'absent inventory path: ' + name)
-        excluded = {'TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json',
-                    'TOOLCHAIN/SYSTEM/source-inventory.json',
-                    'TOOLCHAIN/SYSTEM/package-membership.json',
-                    'TOOLCHAIN/SYSTEM/modules.json', 'DISTRIBUTION.json',
-                    'TOOLCHAIN/BUILD_IDENTITY.json', 'TOOLCHAIN/REFERENCE_CLOSURE.json',
-                    'PACK_MANIFEST.json'}
-        pins = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json').read_text())
-        pinned = {}
-        for rows in pins['domains'].values():
-            pinned.update(rows)
-        expected = {n for n in inventory
-                    if membership[n] == 'runtime' and n not in excluded}
-        self.assertEqual(expected, set(pinned))
-        for name, lock in pinned.items():
-            raw = resolve(name).read_bytes()
-            self.assertEqual(lock['bytes'], len(raw), name)
-            self.assertEqual(lock['sha256'], hashlib.sha256(raw).hexdigest(), name)
-        modules = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/modules.json').read_text())
-        for row in modules['files']:
-            source = row['source']
-            path = ROOT / (source[3:] if source.startswith('../') else 'TOOLCHAIN/' + source)
-            self.assertTrue(path.is_file(), 'absent module source: ' + source)
-            self.assertEqual(row['release_sha256'],
-                             hashlib.sha256(path.read_bytes()).hexdigest(), source)
+        # Simplify round 3 (2026-12-12): the pin/inventory
+        # manifests (modules, source-inventory,
+        # package-membership, reference-nonkit, change-map,
+        # role-byte-locks, RUNTIME_INPUT_PINS) are deleted;
+        # nothing polices a manifest against the tree any
+        # more. Brand assets named in BRAND_DIRECTION must
+        # still exist.
+        for name in ('TOOLCHAIN/SYSTEM/modules.json',
+                     'TOOLCHAIN/SYSTEM/source-inventory.json',
+                     'TOOLCHAIN/SYSTEM/package-membership.json',
+                     'TOOLCHAIN/SYSTEM/reference-nonkit.json',
+                     'TOOLCHAIN/SYSTEM/change-map.json',
+                     'TOOLCHAIN/tests/role-byte-locks.json',
+                     'TOOLCHAIN/SYSTEM/config/shared/'
+                     'RUNTIME_INPUT_PINS.json'):
+            self.assertFalse((ROOT / name).exists(), name)
         brand = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/config/shared/BRAND_DIRECTION.json').read_text())
         for name in brand.get('brand_assets', {}):
             self.assertTrue((ROOT / 'TOOLCHAIN/SYSTEM/assets/shared/BRAND' / name).is_file(),
@@ -874,9 +776,7 @@ class RulesDocumentation(unittest.TestCase):
     def test_lesson_append_transaction_and_proof(self):
         script = ROOT / 'scripts/append_lesson.py'
         self.assertTrue(script.is_file(), 'Standalone lesson append/proof script is missing')
-        paths = ['docs/experience-journal.jsonl', 'docs/LESSONS.md',
-                 'TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json',
-                 'TOOLCHAIN/SYSTEM/modules.json', 'TOOLCHAIN/tests/role-byte-locks.json']
+        paths = ['docs/experience-journal.jsonl', 'docs/LESSONS.md']
         with tempfile.TemporaryDirectory(prefix='lesson-guard-test-') as td:
             base = Path(td); repo = base / 'repo'; repo.mkdir()
             for name in paths:

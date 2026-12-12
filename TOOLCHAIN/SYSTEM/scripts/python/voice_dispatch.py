@@ -8,19 +8,20 @@ runtime/e12/voice/gen.py) that voiced E11 and E12 — the route
 that actually wrote both packets' journals — canonicalized so
 no future episode needs an uncommitted script.
 
-The take ceiling lives HERE, at the dispatch door:
+The narration ceiling lives HERE, at the dispatch door
+(owner ruling 2026-12-12, from E20: two parts, split at a
+section/breath boundary near the middle, same voice/style,
+joined seamlessly — the single whole take turned robotic
+past halfway; E19 blind test, owner ear):
 
 - a plan (spec) holding more than two parts is refused
-  outright, before anything is dispatched (owner verdict
-  2026-12-12: single-take second half sounded robotic,
-  2-part split at a section/breath near the middle sounded
-  natural; one part remains allowed);
+  outright, before anything is dispatched;
 - a 'main' take is dispatched exactly once per part: once
   the journal holds a main DISPATCH for that part (let alone
-  a main OK), a second main dispatch for the same part is
-  refused — a re-synthesis is a repair take (r<n>), never a
-  second main (the checker's attempt discipline, Decision 2,
-  is the same rule read from the other side).
+  a main OK), a second main dispatch for it is refused — a
+  re-synthesis is a repair take (r<n>), never a second main
+  (the checker's attempt discipline is the same rule read
+  from the other side).
 
 One attempt per invocation; no automatic retries, ever. A
 provider refusal (429) is logged as a FAIL row — an attempt,
@@ -100,27 +101,26 @@ def refusal(spec, rows, take, part=None):
         return ('the voice plan holds ' +
                 (str(len(parts)) if isinstance(parts, list)
                  else 'no') +
-                ' part(s); the 2-part rule allows one or two '
-                'planned parts per episode (owner verdict '
-                '2026-12-12)')
+                ' part(s); the narration rule allows one or '
+                'two planned parts per episode (owner '
+                '2026-12-12: two from E20)')
     if take == 'main':
         prior = [r for r in rows
                  if r.get('take') == 'main'
-                 and r.get('part') == part
-                 and r.get('status') in ('DISPATCH', 'OK')]
+                 and r.get('status') in ('DISPATCH', 'OK')
+                 and (part is None or r.get('part') == part)]
         if prior:
             return ('a main take is already dispatched for '
-                    'part ' + str(part) + ' (the journal holds '
-                    'a main DISPATCH/OK row for that part); a '
-                    're-synthesis is a repair take (r<n>), '
-                    'never a second main (v2.12 item 6, '
-                    'Decisions 2 and 4)')
+                    'this part (the journal holds a main '
+                    'DISPATCH/OK row for it); a re-synthesis '
+                    'is a repair take (r<n>), never a second '
+                    'main')
     return None
 
 
 def dispatch(work, spec, part, take, key_label='unknown',
              send=None, dry_run=False, environ=None):
-    """Dispatch one take of the project's one-or-two-part plan.
+    """Dispatch one take of one part of the narration plan.
 
     `send` is the provider call (delivery_text, cfg, key) ->
     wav bytes; it defaults to the Gemini TTS provider the
@@ -188,8 +188,8 @@ def dispatch(work, spec, part, take, key_label='unknown',
 def main(argv=None):
     ap = argparse.ArgumentParser(
         prog='voice_dispatch',
-        description='Canonical voice dispatcher '
-                    '(v2.12 item 6, Decision 4).')
+        description='Canonical narration voice dispatcher '
+                    '(two parts from E20, owner 2026-12-12).')
     ap.add_argument('--work', required=True,
                     help='project voice work directory (holds '
                          'the spec and the tts journal)')
@@ -198,7 +198,7 @@ def main(argv=None):
     ap.add_argument('--part', type=int, required=True)
     ap.add_argument('--take', required=True,
                     help="'main' for the planned take, 'r<n>' "
-                         'for a whole-take repair')
+                         'for a part repair')
     ap.add_argument('--dry-run', action='store_true',
                     help='validate the plan and journal state; '
                          'dispatch nothing')

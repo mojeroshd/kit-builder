@@ -1,11 +1,10 @@
 """K25: exact directing anchors, quantities, vocabulary and additive export.
-All synthetic grants remain test-only. EP2 bytes are read, never repaired.
+All synthetic grants remain test-only.
 """
 from pathlib import Path
 import copy,hashlib,json,os,shutil,sys,tempfile,unittest,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'SYSTEM/scripts/python'),str(ROOT)]
-from fixture_support import FIXTURES, project_fixture, frozen_ep2_research
 import directing_inputs as D
 import front_handoff_v2 as H
 
@@ -176,62 +175,3 @@ class DirectingInputs(unittest.TestCase):
             ar=row['labels'][0]['anchor']['char_range'];row['labels'][0]['word_index_range']=D.anchor_range(self.shots,self.words,i,*ar)
         self.assertEqual(self.data['shots'][0]['labels'][0]['word_index_range'],[3,4]);self.assertEqual(self.check()['status'],'PASS')
 
-class EP2Directing(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.ep=project_fixture('ep2')
-        # v2.12 item 2: EP2 predates the episode-state
-        # record system; the disposable fixture copy
-        # declares that through the stage gate's own
-        # legacy path before the handoff is assembled.
-        (cls.ep/'legacy-no-record.json').write_text(json.dumps({'episode':'EP2','reason':'Historical fixture episode; predates the episode-state record system.'}))
-        pj=json.loads((cls.ep/'PROJECT.json').read_text());cls.ledger=pj['front_handoff_ledger']['file']
-        with frozen_ep2_research(cls.ep):
-            cls.rs,cls.payload,cls.manifest=H.assemble(cls.ep,cls.ledger)
-    def test_all_81_shots_23_boards_163_labels(self):
-        r=D.validate_payload(self.payload);self.assertEqual((r['shots'],r['boards'],r['labels'],r['missing_plates']),(81,23,163,2));self.assertEqual(len(r['warnings']),1)
-    def test_owner_three_labels_exception_is_exact(self):
-        d=json.loads(self.payload['directing_inputs.json']);r=next(r for r in d['shots'] if r['shot_id']=='B1_C5');self.assertEqual([l['text'] for l in r['labels']],D.EP2_THREE)
-    def test_every_unmatched_entry_excluded(self):
-        d=json.loads(self.payload['directing_inputs.json']);w=json.loads(self.payload['timing/words.json'])['words'];bad={i for i,x in enumerate(w) if x.get('matched') is False};self.assertEqual(len(bad),12);self.assertIn('Sassanese',[w[i]['word'] for i in bad])
-        for row in d['shots']:
-            self.assertNotEqual(row['visual_intent'],'none')
-            for l in row['labels']:self.assertFalse(bad.intersection(range(*l['word_index_range'])))
-    def test_style_reference_literal_objects(self):
-        d=json.loads(self.payload['directing_inputs.json']);links={l['label_id']:l for r in d['shots'] for l in r['entities']};labels={l['text']:links[l['label_id']]['plate'] for r in d['shots'] for l in r['labels']}
-        for text,plate in [('American oil group','bld_refinery_oil_34'),('German chemical company','bld_chemical_works_34'),('IG Farben','bld_chemical_works_34'),('the Jersey group','bld_refinery_oil_34'),('a company called SIG','bld_company_office_34'),('The federal court','obj_judge_gavel_unmarked_34')]:self.assertEqual(labels[text],plate)
-    def test_shot_schema_and_locked_assets_unchanged(self):
-        # Fixed historical digests; no dependency on a previous workspace path.
-        self.assertEqual(H.sha((H.CONTRACT/'shots.schema.json').read_bytes()),'2c97f6412027ecd9df89a7985221d88374a83b4509d19ae17221b48321079344')
-        old=FIXTURES/'handoffs/EP2_HANDOFF_PRE_K25.zip'
-        with zipfile.ZipFile(old) as z:
-            for name in ['script/locked-script.md','script/text-lock.json','audio/narration.wav','timing/words.json','timing/timing.json']:
-                self.assertEqual(self.payload[name],z.read(name))
-    def test_new_bundle_roundtrip_and_deterministic_zip(self):
-        with tempfile.TemporaryDirectory() as td:
-            a=Path(td)/'a.zip';b=Path(td)/'b.zip';H.write_zip(a,self.payload);H.write_zip(b,self.payload)
-            self.assertEqual(H.sha(a.read_bytes()),H.sha(b.read_bytes()));r=H.verify_bundle(a);self.assertEqual(r['directing_inputs']['shots'],81)
-    def test_missing_source_blocks_assembly(self):
-        from unittest.mock import patch
-        original=H.ReadSet.read
-        def read(rs,name):
-            if name=='DIRECTING_INPUTS.json':raise ValueError('Missing directing source')
-            return original(rs,name)
-        with frozen_ep2_research(self.ep),patch.object(H.ReadSet,'read',read),self.assertRaisesRegex(ValueError,'Missing directing source'):H.assemble(self.ep,self.ledger)
-    def test_invalid_sidecar_blocks_before_publication(self):
-        p=dict(self.payload);d=json.loads(p['directing_inputs.json']);d['shots'][0]['labels'][0]['text']='invented words';p['directing_inputs.json']=H.canonical(d)
-        with self.assertRaises(ValueError):D.validate_payload(p)
-    def test_saved_validation_report_cannot_lie(self):
-        p=dict(self.payload);p['directing/validation.json']=H.canonical({'status':'PASS','labels':0})
-        m=copy.deepcopy(self.manifest);m['files']['directing/validation.json']={'sha256':H.sha(p['directing/validation.json']),'bytes':len(p['directing/validation.json'])};p['manifest.json']=H.canonical(m)
-        with tempfile.TemporaryDirectory() as td:
-            archive=Path(td)/'bad.zip';H.write_zip(archive,p)
-            with self.assertRaisesRegex(ValueError,'validation report differs'):H.verify_bundle(archive)
-    def test_new_bundle_cannot_drop_sidecar(self):
-        p={k:v for k,v in self.payload.items() if k not in {'directing_inputs.json','directing/PLATE_CATALOG.txt','directing/validation.json'}}
-        m=copy.deepcopy(self.manifest);m['files']={k:v for k,v in m['files'].items() if k in p};p['manifest.json']=H.canonical(m)
-        with tempfile.TemporaryDirectory() as td:
-            archive=Path(td)/'bad.zip';H.write_zip(archive,p)
-            with self.assertRaisesRegex(ValueError,'Missing directing_inputs'):H.verify_bundle(archive)
-    def test_historical_pre_k25_bundle_remains_verifiable(self):
-        old=FIXTURES/'handoffs/EP2_HANDOFF_PRE_K25.zip';r=H.verify_bundle(old);self.assertEqual(r['shots'],81);self.assertEqual(r['directing_inputs'],'HISTORICAL_PRE_K25_NOT_INCLUDED')

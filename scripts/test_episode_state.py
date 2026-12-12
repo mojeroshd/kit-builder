@@ -114,8 +114,28 @@ def typed_line_checklist(packet, stage, entry,
         return {'status': 'done', 'evidence': binding}
 
     ticks = {}
-    for item in E.LINE_CHECKLIST_ITEMS[stage]:
-        if item == 'demand_evidence':
+    for item in E.line_items_for(stage, episode):
+        if item == 'packaging':
+            ticks[item] = write(
+                'packaging.md',
+                b'Title: "What Were Greenbacks?"\n'
+                b'Thumbnail: YouTube Thumbnail, '
+                b'greenback close-up, 18% text\n'
+                b'Hook: So who paid for the other '
+                b'sixty-five dollars?\n')
+        elif item == 'previous_distribution':
+            ticks[item] = write(
+                'distribution-48h.json',
+                {'schema':
+                 'timeledger.distribution-48h.v1',
+                 'previous_episode': episode - 1,
+                 'measured_at': day,
+                 'metrics': {'impressions': 1000,
+                             'ctr': 4.2,
+                             'views': 42, 'subs': 1},
+                 'shorts': ['short e%d-a' % (episode - 1)],
+                 'seeding': ['reddit r/EconomicHistory']})
+        elif item == 'demand_evidence':
             evidence = entry.get('demand_evidence')
             if not isinstance(evidence, dict) \
                     and create_derived:
@@ -2192,7 +2212,9 @@ class ExceptionsRegisterDocs(unittest.TestCase):
             if old is not None:
                 os.environ[E.REGISTER_ENV] = old
         self.assertEqual(errors, [])
-        self.assertTrue(by_id)
+        # W1-W4 dead rows deleted simplify round 3;
+        # the register may legitimately be empty.
+        self.assertIsInstance(by_id, dict)
         text = (ROOT / 'docs/STAGE_RULES.md').read_text(encoding='utf-8')
         section = text.split('## Exceptions register', 1)[1]
         self.assertIn('docs/exceptions-register.json', section)
@@ -3092,20 +3114,30 @@ class AuditFixes(EpisodeStateFixture):
                            attestations=attest('voice'),
                        backfill_register='W-BF')
 
+    def _fixture_w1_register(self):
+        # W1-W4 shipped rows deleted (simplify round 3,
+        # closed episodes); scoping is judged on a
+        # fixture row of the same shape.
+        e1 = self.dir / 'e1-1929' / 'episode-state.json'
+        e1.parent.mkdir(parents=True, exist_ok=True)
+        rel = e1.resolve().relative_to(
+            self.register_path.resolve().parents[1]
+            ).as_posix()
+        rows = json.loads(
+            self.register_path.read_text(
+                encoding='utf-8'))['exceptions']
+        rows.append(register_row(
+            'W1', rule='X2',
+            path=rel + ' (text_lock stage only)'))
+        self.register_path.write_text(json.dumps(
+            {'version': 1, 'exceptions': rows}),
+            encoding='utf-8')
+        os.environ[E.REGISTER_ENV] = str(self.register_path)
+        return e1
+
     def test_waiver_path_must_match_the_record(self):
-        # Judged against the REAL register (W1 is E1's own
-        # path-scoped row), like its sibling below. The
-        # attestation form is deleted (era deletion);
-        # the register-waiver authority itself is judged
-        # directly, as its remaining consumers call it.
-        old = os.environ.get(E.REGISTER_ENV)
-        os.environ[E.REGISTER_ENV] = str(
-            ROOT / 'docs/exceptions-register.json')
-        self.addCleanup(lambda: os.environ.__setitem__(
-            E.REGISTER_ENV, old) if old is not None
-            else os.environ.pop(E.REGISTER_ENV, None))
-        e6 = ROOT / 'docs/ledger/task/e6-wildcat/episode-state.json'
-        e1 = ROOT / 'docs/ledger/task/e1-1929/episode-state.json'
+        e1 = self._fixture_w1_register()
+        e6 = self.dir / 'e6-wildcat' / 'episode-state.json'
         entry = {'date': '2026-11-20'}
         errors = E._waiver_errors(
             'text_lock', 'X2', {'waiver': 'W1'}, entry,
@@ -3125,12 +3157,9 @@ class AuditFixes(EpisodeStateFixture):
         # stage only) validated for any record at any stage.
         # Scoping must be identical with and without the override.
         entry = {'date': '2026-11-20'}
-        e1 = ROOT / 'docs/ledger/task/e1-1929/episode-state.json'
-        e9 = (ROOT / 'docs/ledger/task/e9-1971-gold-window'
-              / 'episode-state.json')
-        real_register = ROOT / 'docs/exceptions-register.json'
+        e1 = self._fixture_w1_register()
+        e9 = self.dir / 'e9-1971' / 'episode-state.json'
         old = os.environ.get(E.REGISTER_ENV)
-        os.environ[E.REGISTER_ENV] = str(real_register)
         try:
             # (1) e9 citing W1 at text_lock -> BLOCKED (wrong record)
             errors = E._waiver_errors(
@@ -9863,7 +9892,8 @@ class ProductionLineChecklist(EpisodeStateFixture):
 
     def test_production_line_doc_matches_code(self):
         # Batch 3: docs/PRODUCTION-LINE.md enforced
-        # items are exactly the code table (19); the
+        # items are exactly the code table (23 from
+        # Episode 21; 21 through E20 grandfathered); the
         # judgement items are advisory notes named
         # there, and no line receipt schema remains.
         import re
@@ -9875,7 +9905,7 @@ class ProductionLineChecklist(EpisodeStateFixture):
                       for item in
                       E.LINE_CHECKLIST_ITEMS[stage]]
         self.assertEqual(doc_items, code_items)
-        self.assertEqual(len(code_items), 21)
+        self.assertEqual(len(code_items), 23)
         self.assertEqual(
             set(E.LINE_EVIDENCE_SCHEMAS), set(code_items))
         for schema in ('timeledger.gate1-outlier.v1',

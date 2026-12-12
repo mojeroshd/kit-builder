@@ -75,16 +75,11 @@ def main(argv=None):
     for field,key in [('ran','tests'),('failures','failures'),('errors','errors'),('skipped','skipped')]:stats[field]+=int(row.get(key,0))
   elif r.returncode:stats['errors']=1
   reports.append({'suite':registry['research_pytest_root'],**stats,'successful':r.returncode==0 and stats['ran']>0 and (stats['ran']==RESEARCH_COUNT and stats['skipped']==0),'returncode':r.returncode,'details':r.stdout+'\n'+r.stderr})
-  handoff_result=None
-  if not a.extended:
-   h=subprocess.run([sys.executable,'-B',str(ROOT/'SYSTEM/scripts/python/acceptance_rebuild.py')],cwd=ROOT,env=env,capture_output=True,text=True)
-   try:handoff_result=json.loads(h.stdout) if h.returncode==0 else {'status':'FAIL','details':h.stdout+'\n'+h.stderr}
-   except json.JSONDecodeError:handoff_result={'status':'FAIL','details':'Rebuild returned invalid JSON'}
-   if h.returncode:handoff_result['status']='FAIL'
+  handoff_result={'status':'RETIRED','details':'EP2 handoff rebuild deleted simplify round 3'}
  report={'scope':'Extended active suites (includes default; excludes quarantine)' if a.extended else 'Owner-approved Phase 1 default acceptance','suite_boundary':'SYSTEM/config/shared/front-test-boundary.json','registry_sha256':hashlib.sha256(registry_raw).hexdigest(),'selected_registry_tests':sum(map(len,groups.values())),'selected_research_tests':RESEARCH_COUNT,'selection_changes_after_failures':False,'reports':reports,'legacy_quarantined':sum(x['status']=='legacy_quarantined' for x in registry['tests']),'handoff':handoff_result}
  for k in ('ran','failures','errors','skipped'):report[k]=sum(x[k] for x in reports)
- report['successful']=all(x['successful'] for x in reports) and (a.extended or (len(reports)==len(ACCEPTED)+1 and handoff_result.get('status')=='PASS'))
+ report['successful']=all(x['successful'] for x in reports) and (a.extended or len(reports)==len(ACCEPTED)+1)
  target=Path(a.out) if a.out else ROOT/'.build/front-test-results'/ (datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'.json')
  target.parent.mkdir(parents=True,exist_ok=True);target.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
- print(json.dumps({**{k:report[k] for k in ('scope','selected_registry_tests','selected_research_tests','ran','failures','errors','skipped','successful')},'suites':len(reports),'suites_passed':sum(x['successful'] for x in reports),'handoff':handoff_result,'report':str(target)}))
+ print(json.dumps({**{k:report[k] for k in ('scope','selected_registry_tests','selected_research_tests','ran','failures','errors','skipped','successful')},'tests_passed':report['ran']-report['failures']-report['errors'],'tests_total':report['ran'],'suites':len(reports),'suites_passed':sum(x['successful'] for x in reports),'handoff':handoff_result,'report':str(target)}))
  return int(not report['successful'])

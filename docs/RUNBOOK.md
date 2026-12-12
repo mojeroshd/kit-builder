@@ -4,7 +4,7 @@
 
 ## Current route (2026-11-22)
 
-- **Production route: Frozen Format** (docs/FROZEN_FORMAT_V1.md). Episodes are JSON shot lists against the frozen template library, sealed stage by stage in the episode's `episode-state.json`. The v3.1/lean route is **legacy/reference only** — it produced E1–E5, is not the production route, and its body is archived in archive tag `archive/closed-packets-2026-12-11` (history, not instructions; nothing below restates it).
+- **Production route: Frozen Format** (library `TOOLCHAIN/FROZEN_FORMAT_V1/`, limits/contracts in its `src/*.json`; the 181KB method spec was deleted simplify round 3, archived at tag `archive/pre-simplify3-2026-12-12`). Episodes are JSON shot lists against the frozen template library, sealed stage by stage in the episode's `episode-state.json`. The v3.1/lean route is **legacy/reference only** — it produced E1–E5, is not the production route, and its body is archived in archive tag `archive/closed-packets-2026-12-11` (history, not instructions; nothing below restates it).
 - **Autonomy:** full autonomy was restored by the owner on 2026-11-23 and governs production: the production-line stations are internal quality checks, not owner approvals, and no stage waits for an owner stop (docs/RULES.md [C16]–[C17]). The only owner act is the final viewing, approval bound to the exact film hash. The owner-stop lines of the legacy route are archived history (archive tag `archive/closed-packets-2026-12-11`); they do not bind the Frozen Format production route.
 - **Captions:** delivered as a separate `captions.srt` whose word stream must equal the locked narration, uploaded with the video and verified by read-back (the uploader enforces the read-back); captions are never burned into the picture.
 - **State habit:** the episode-state record is committed and pushed with each stage's own commit — a stage that exists only in a local checkout does not exist.
@@ -19,7 +19,7 @@
 
 Locations only; values are never written in any repo, log or chat.
 
-- **GitHub + API keys:** the protected directory `~/workspace/user/files/` (mode 0600): `Token-Github.txt` (working copy `~/workspace/studio-work/.setup-token`), `API-Gemini*.txt` (four distinct projects; owner rule (2026-12-10): rotate Gemini keys without asking — after 10 whole-take attempts rotate to the next key (docs/RULES.md K06); a quota/rate-limit error follows the one provider-error rule, docs/RULES.md C18), `API-Groq.txt`, `API-YouTube.txt`.
+- **GitHub + API keys:** the protected directory `~/workspace/user/files/` (mode 0600): `Token-Github.txt` (working copy `~/workspace/studio-work/.setup-token`), `API-Gemini*.txt` (four distinct projects; owner rule (2026-12-10): rotate Gemini keys without asking — after 10 attempts per narration part rotate to the next key (docs/RULES.md K06); a quota/rate-limit error follows the one provider-error rule, docs/RULES.md C18), `API-Groq.txt`, `API-YouTube.txt`.
 - **YouTube OAuth:** the app is published **In production** (2026-11-20) and the token at `~/workspace/user/files/YouTube-OAuth-Token.json` is **permanent** — no weekly expiry; it persists unless revoked or unused for six months. Any older DECISIONS text about a weekly Testing-mode fallback is superseded by this section. Never click "Submit for verification" / "Verify Branding". On the account-picker screen always choose "What's going on?" first (it binds Time And Ledger); the token bound to Sir Papion is set aside as `YouTube-OAuth-Token-SirPapion-backup.json` and must never be used for uploads. Verify the channel with channels.list before any upload — the uploader now enforces the binding, the cadence slot and the state record itself.
 - **Cold-review access:** the independent cold pass on the exact delivered file is required (docs/RULES.md A15); no named external web route is mandatory — any independent reviewer route the agent can actually run counts, its route and triage are recorded with the stage record, and a re-render invalidates the pass. The agent runs the reviewers itself: one 480p ~17 MB review copy for every reviewer, uploaded by the agent, results brought back and triaged — the owner is never handed a link or a prompt to run himself. Any reviewer login lives in the Secure Vault, never in files or chat; the agent signs in itself and asks the owner only for a one-time code. If a chosen route is down, run another independent route and record the substitution in the triage — the evidence bar does not drop.
 - **Seal key:** the episode-state seal is an HMAC keyed from `~/workspace/user/files/Seal-HMAC-Key.txt` (mode 0600, inside the protected directory; the `TAL_SEAL_HMAC_KEY_FILE` environment variable overrides the location). Without it, sealing new stage entries is refused and keyed records cannot be verified — an absent key is a refusal, never a fallback. Recovery: restore the protected directory first (restore order step 1 below), before any stage work. The key's value is never written in any repo, log or chat.
@@ -158,6 +158,21 @@ Finally, add a short summary of points 7 and 8 in simple Persian.
 Deliver your entire answer, including the Persian summary, inside one single plain code block (``` with no language tag), so it can be copied in one piece.
 ````
 
+## Daily Short (distribution station)
+
+Cut from the exact film bytes, hook in the first two
+seconds, 25-40s vertical full-screen, no CTA ending:
+
+```sh
+python3 -B scripts/make_short.py FILM.mp4 OUT.mp4 --start HOOK_OFFSET_S --duration 35
+```
+
+The producer probes its own output (1080x1920, duration,
+audio) and refuses a bad cut. Upload/schedule in the
+16:20 ET rotation, then record the video id, hook and
+date in `docs/shorts-registry.json` (`entries`; keep the
+`shorts` id list in sync — catalogue_check claims them).
+
 ## Friction quick reference
 
 Lesson routing per gate lives in one home: the `LESSONS` table in
@@ -186,3 +201,82 @@ restart procedure and limits have one home:
 docs/CAPABILITIES.md "nanoMuse box agent". Its access URL
 and token live in agent memory/vault and on the box — never
 in this public repo.
+
+## Front route sections (autonomous route; simplify round 3, 2026-12-12)
+
+The front doctor route view reads these section headings and documented
+commands from this file only. The legacy v3.1 runbook body is archived at
+tag `archive/closed-packets-2026-12-11` and is not active rules: on the
+autonomous route there are no owner-consent stops (docs/RULES.md C16);
+v31 commands below remain for witnessed legacy projects only.
+
+### Owner-message formats
+
+python3 -B TOOLCHAIN/run.py front v31-topic prepare "$PROJECT" --topic "$TOPIC_REL" --brief "$BRIEF_REL" --limitations "$LIMITATIONS_REL"
+python3 -B TOOLCHAIN/run.py front v31-topic accept "$PROJECT" --packet-sha256 "$TOPIC_PACKET_SHA256" --message-file "$TOPIC_REPLY_FILE" --intent-ref "$TOPIC_INTENT_REF"
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$(cat "$TOPIC_REPLY_FILE")" --intent-ref "$TOPIC_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front research v31-plan "$PROJECT" --config "$CONFIG" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front research run "$PROJECT" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front research v31-topic-check-plan "$PROJECT" --config "$CONFIG" --topics "$TOPICS" --output "$TOPIC_OUT" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front research v31-topic-check-run "$PROJECT" --topic-receipt "$TOPIC_RECEIPT_SHA256" --topic-check-plan "$TOPIC_CHECK_PLAN_SHA256"
+python3 -B TOOLCHAIN/run.py front comments v31-plan "$PROJECT" --config "$CONFIG" --video-id "$VIDEO_ID" --topic-receipt "$TOPIC_RECEIPT_SHA256" --max-requests "$COMMENT_MAX_REQUESTS"
+python3 -B TOOLCHAIN/run.py front comments run "$PROJECT" --confirm-plan "$COMMENT_PLAN_SHA256" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front v31-consent-packet "$PROJECT" --scope topic --receipt "$RECEIPT_SHA256"
+
+### 1. **Research scope and quota — OWNER INPUT; free-tier external API only.**
+
+python3 -B TOOLCHAIN/run.py front research plan "$PROJECT" --config "$CONFIG"
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$OWNER_MESSAGE" --intent-ref "$INTENT_REF" --quota-units "$QUOTA_UNITS"
+python3 -B TOOLCHAIN/run.py front research run "$PROJECT"
+python3 -B TOOLCHAIN/run.py front research status "$PROJECT"
+python3 -B TOOLCHAIN/run.py front research reference "$PROJECT"
+
+### Topic-check and comment evidence
+
+
+### 2. **Topic and sources — OWNER INPUT.** Show candidates and have the owner
+
+python3 -B TOOLCHAIN/run.py project record "$PROJECT" --file "$EDITORIAL_DECISION" --role user --scope editorial-test-route --intent-ref "$EDITORIAL_INTENT_REF"
+python3 -B TOOLCHAIN/run.py research status "$PROJECT" --brief "$BRIEF"
+python3 -B TOOLCHAIN/run.py research select "$PROJECT" --brief "$BRIEF" --selection "$SELECTION_JSON"
+python3 -B TOOLCHAIN/run.py research import-transcript "$PROJECT" --brief "$BRIEF" --video-id "$VIDEO_ID" --file "$TRANSCRIPT" --language en --owner-supplied
+python3 -B TOOLCHAIN/run.py research bind-comparison "$PROJECT" --brief "$BRIEF" --file "$COMPARISON"
+python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF" --supply-date "$SUPPLY_DATE" --retrieval-method "$ACTUAL_RETRIEVAL_METHOD"
+python3 -B TOOLCHAIN/run.py front ledger create "$PROJECT" --spec "$CLAIMS"
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/research_bridge.py pack "$PACK_INPUTS" "$PACK" --project "$PROJECT"
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py episode-check "$PACK" --project "$PROJECT"
+python3 -B TOOLCHAIN/run.py front research bind "$PROJECT" --pack "$PACK"
+python3 -B TOOLCHAIN/run.py front draft "$PROJECT" --spec "$DRAFT"
+python3 -B TOOLCHAIN/run.py front draft "$PROJECT" --spec "$DRAFT" --source-rebind-from "$OLD_LEDGER"
+
+### Pre-Text Lock: asset availability
+
+
+### 3. **Script review — OWNER INPUT.** Send the generated `OWNER_REVIEW_PACKET.json`,
+
+python3 -B TOOLCHAIN/run.py front prepare-review "$PROJECT" --message-file owner-reply.txt --reviewer-id "$OWNER_ID" --intent-ref "$REVIEW_INTENT_REF" --out owner-answer.json
+python3 -B TOOLCHAIN/run.py front review "$PROJECT" --answer "$PROJECT/owner-answer.json"
+python3 -B TOOLCHAIN/run.py front text-lock "$PROJECT"
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export
+
+### 4. **Narration and listening — OWNER INPUT; free tiers only.** The default
+
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$AUDIO_CONSENT_MESSAGE" --intent-ref "$AUDIO_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-plan --asr-max-requests "$ASR_MAX_REQUESTS"
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$PLAN_REPLY" --intent-ref "$PLAN_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-run --asr-max-requests "$ASR_MAX_REQUESTS" --confirm-plan "$PLAN_HASH"
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export --route owner_manual
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" intake --package "$OWNER_AUDIO"
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" align
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LISTENING_MESSAGE" --all-pass
+
+### 5. **Directing and export.** Phase 1 supplies an exact sentence-matched
+
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LISTENING_MESSAGE" --results "$RESULTS"
+
+### Exact v3.1 export and release
+
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$EXPORT_REPLY" --intent-ref "$EXPORT_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v31_export.py consent --project "$PROJECT" --ledger "$LEDGER_CSV" --bindings "$BINDINGS" --message "$EXPORT_REPLY" --intent-ref "$EXPORT_INTENT_REF"
+python3 -B TOOLCHAIN/run.py front handoff-v31 "$PROJECT" --out "$OUT"
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_verify.py verify "$OUT/HANDOFF_V31.zip"

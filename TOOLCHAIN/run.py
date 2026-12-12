@@ -27,7 +27,8 @@ def environment_refusal(argv, version_info=None, cv2_ok=None):
 
     Python 3.13 is required for EVERY entry. cv2 is required for
     the entries in CV2_COMMANDS, the 'resume doctor' pair and the
-    default manager path. 'front', 'test', 'handoff' and
+    No/unknown command refuses the legacy default route
+    before any dependency need. 'front', 'test', 'handoff' and
     'friction' are exempt from the cv2 half: 'front setup'
     provisions the dependency target itself, and the acceptance
     runner assembles child environments from that target — CI's
@@ -44,7 +45,7 @@ def environment_refusal(argv, version_info=None, cv2_ok=None):
                 'use the sandbox runtime (see '
                 'scripts/bootstrap_sandbox.py)')
     cmd = argv[1] if len(argv) > 1 else None
-    needs_cv2 = (cmd in CV2_COMMANDS or cmd is None
+    needs_cv2 = (cmd in CV2_COMMANDS
                  or (cmd == 'resume' and len(argv) > 2
                      and argv[2] == 'doctor'))
     if needs_cv2:
@@ -83,7 +84,7 @@ def dispatch():
         return 2
     if len(sys.argv)>1 and sys.argv[1] in ('-h','--help'):
         print('Kit Builder Phase 1: front (episode workflow), test (default or --extended), friction (recorded stop search).')
-        print('Historical direct commands are retained but not certified; see TOOLCHAIN/README.md and docs/RUNBOOK-legacy-v31.md.')
+        print('Named commands only; no legacy default route. See TOOLCHAIN/README.md and docs/RUNBOOK.md.')
         return 0
     if len(sys.argv)>1 and sys.argv[1] in ('check','legacy'):
         # The legacy check's pinned runtime is absent from this
@@ -91,7 +92,7 @@ def dispatch():
         # (scatter-audit Batch B): point at the historical
         # recovery record and the archived legacy runbook
         # instead of advertising a command that only errors.
-        print('No legacy check in this checkout: its historical pinned runtime inputs are absent. Recovery history: archive tag archive/closed-packets-2026-12-11; archived legacy commands: docs/RUNBOOK-legacy-v31.md; current route: docs/RUNBOOK.md.',file=sys.stderr)
+        print('No legacy check in this checkout: its historical pinned runtime inputs are absent. Recovery history and archived legacy commands: archive tag archive/closed-packets-2026-12-11; current route: docs/RUNBOOK.md.',file=sys.stderr)
         return 2
     if len(sys.argv)>1 and sys.argv[1]=='friction':
         return friction_search(sys.argv[2:])
@@ -121,8 +122,19 @@ def dispatch():
     if len(sys.argv)>1 and sys.argv[1]=='channel':
         from channel_contract import main as channel_main
         return channel_main(sys.argv[2:])
-    from SYSTEM.manager import main
-    return main()
+    # Simplify round 3 (2026-12-12): no/unknown command
+    # refuses the legacy manager route instead of
+    # falling into it. Named commands above are the
+    # whole surface.
+    cmd = sys.argv[1] if len(sys.argv) > 1 else '(none)'
+    print('run.py refuses legacy default route for command '
+          + repr(cmd) + ': use a named command — front, '
+          'test, friction, handoff, studio-build, review, '
+          'render-host, channel, resume doctor '
+          '(see docs/RUNBOOK.md; archived legacy route: '
+          'archive tag archive/closed-packets-2026-12-11)',
+          file=sys.stderr)
+    return 2
 if __name__=='__main__':
     if len(sys.argv)>1 and sys.argv[1] in ('front','handoff','test','friction'):
         sys.exit(dispatch())

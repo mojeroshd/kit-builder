@@ -23,7 +23,7 @@ def state_draft(source,out):
     if type(calls)is not int or calls<0 or type(x['history_complete'])is not bool:raise ValueError('Nonnegative integer counter and explicit history status required')
     if not isinstance(x['basis'],str) or not x['basis'].strip() or not isinstance(x['records'],list):raise ValueError('Owner reconciliation basis and records required')
     if not x['history_complete'] and calls==0:raise ValueError('Unknown historical consumption must not silently become zero')
-    folder=Path(out).resolve();tool=next((x for x in Path(__file__).resolve().parents if (x/'SYSTEM/modules.json').is_file()),Path(__file__).resolve().parent)
+    folder=Path(out).resolve();tool=next((x for x in Path(__file__).resolve().parents if (x/'SYSTEM/front_build.py').is_file()),Path(__file__).resolve().parent)
     if folder.is_relative_to(tool):raise ValueError('State draft must be outside TOOLCHAIN')
     if folder.exists():raise ValueError('Use a fresh draft directory; never overwrite state')
     event={'seq':1,'previous_sha256':'0'*64,'kind':'migration','api_calls_delta':calls,'cumulative_api_calls':calls,'data':{'owner_reconciliation':x,'status':'UNSIGNED_OWNER_REVIEW_REQUIRED'}}

@@ -334,14 +334,20 @@ def owner_export(root,host,script,lock_state):
  for n,raw in files.items():atomic(hand/n,raw)
  rec={'schema':'ledger.narration-export.v1','converter':'verbatim-en@1','text_lock':lock_state,'script_file':str(Path(script).relative_to(root)),'script_sha256':sha(Path(script).read_bytes()),'narration_sha256':sha(files['NARRATION_SCRIPT.txt']),'shots_sha256':sha(files['NARRATION_SHOTS.json']),'voice_direction_sha256':sha(files['VOICE_DIRECTION.txt']),'aliases_sha256':sha(encode({})),'shots':[{'shot_id':sid,'narration':t} for sid,t in sentence_rows],'readings':[],'binding':'Reviewed wording retained verbatim; delivery metadata separate; no ASR/timing edits'}
  atomic(hand/'NARRATION_EXPORT.json',encode(rec));transition(root,'WAITING_OWNER_AUDIO','audio owner-export',['AUDIO_HANDOFF/NARRATION_EXPORT.json','AUDIO_HANDOFF/NARRATION_SCRIPT.txt','AUDIO_HANDOFF/VOICE_DIRECTION.txt']);return {'status':'PASS','line':'EXPORT PASS: reviewed wording preserved; '+str(parts['requests'])+' planned part(s) under the project synthesis ceiling. Owner supplies audio.'}
-def tts_parts(rows,max_chars=16000,max_requests=1):
+def tts_parts(rows,max_chars=16000,max_requests=2):
  texts=[t for _,t in rows];joined='\n\n'.join(texts)+'\n'
+ # Two-part narration from E20 (owner 2026-12-12): split at
+ # the row (section/breath) boundary nearest the middle.
+ if max_requests>=2 and len(texts)>=2 and (len(joined)>6000 or len(joined)>max_chars):
+  half=len(joined)/2;acc=0;cut=1;best=None
+  for i,t in enumerate(texts[:-1],1):
+   acc+=len(t)+2
+   if best is None or abs(acc-half)<best:best=abs(acc-half);cut=i
+  parts=['\n\n'.join(texts[:cut])+'\n','\n\n'.join(texts[cut:])+'\n']
+  if all(len(x)<=max_chars for x in parts):
+   return {'requests':2,'parts':parts,'boundary_before':rows[cut][0],'basis':'Two-part narration (owner 2026-12-12), split at the section boundary nearest the middle; no calls/retries executed'}
  if len(joined)<=max_chars:return {'requests':1,'parts':[joined],'basis':'Kit planning char cap, not a provider maximum; no calls/retries executed'}
- # Era deletion family 3 (2026-12-11): one request must
- # hold the whole script, always — the legacy two-part
- # split is deleted. An over-length narration is an owner
- # decision, never a silent split.
- require(False,'The locked narration is '+str(len(joined))+' characters, over the '+str(max_chars)+'-character single-request cap; the single-take rule allows exactly one synthesis request, so the narration is not split — shorten it or take the over-length case to the owner as a decision (v2.12 item 6, Decision 4)')
+ require(False,'The locked narration is '+str(len(joined))+' characters and a two-part split still exceeds the '+str(max_chars)+'-character per-request cap — shorten it or take the over-length case to the owner as a decision')
 def mechanical_carry(root,old_review):
  from front_safety import finish_stage
  c,folder,spec,raw,rows=current(root);old=receipt(root,old_review);oldfolder=old['bindings']['directory'];oldspec=load(safe(root,oldfolder+'/spec.json'));oldraw,oldrows,_=render(oldspec,c['run_key'])

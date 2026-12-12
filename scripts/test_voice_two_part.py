@@ -1,0 +1,50 @@
+"""Two-part narration (owner 2026-12-12, from E20).
+
+Blind E19 test: single-take second half robotic, two-part
+second half not. Dispatcher allows 1-2 parts, main once per
+part; three parts and a second main for a part refuse.
+"""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(
+    0, str(Path(__file__).resolve().parents[1]
+           / 'TOOLCHAIN/SYSTEM/scripts/python'))
+import voice_dispatch  # noqa: E402
+
+
+def spec(n):
+    return {'model': 'gemini-3.8-flash-tts', 'voice': 'Charon',
+            'max_characters_per_request': 16000,
+            'parts': [{'part': i + 1, 'delivery': 'x',
+                       'chars': 1, 'words': 1,
+                       'style': 'Investigative, conversational'}
+                      for i in range(n)]}
+
+
+class TwoPartNarration(unittest.TestCase):
+    def test_two_parts_allowed(self):
+        self.assertIsNone(
+            voice_dispatch.refusal(spec(2), [], 'main', 1))
+        self.assertIsNone(
+            voice_dispatch.refusal(spec(2), [], 'main', 2))
+
+    def test_three_parts_refused(self):
+        self.assertIsNotNone(
+            voice_dispatch.refusal(spec(3), [], 'main', 1))
+
+    def test_second_main_same_part_refused_other_part_ok(self):
+        rows = [{'take': 'main', 'status': 'OK', 'part': 1}]
+        self.assertIsNotNone(
+            voice_dispatch.refusal(spec(2), rows, 'main', 1))
+        self.assertIsNone(
+            voice_dispatch.refusal(spec(2), rows, 'main', 2))
+
+    def test_legacy_one_part_allowed(self):
+        self.assertIsNone(
+            voice_dispatch.refusal(spec(1), [], 'main', 1))
+
+
+if __name__ == '__main__':
+    unittest.main()

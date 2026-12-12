@@ -79,8 +79,13 @@ jobs:
         # entries suite imports yt_outlier.config (yaml) and
         # yt_outlier.api (requests) at module level.
         run: pip install --quiet Pillow PyYAML requests
-      - name: Pre-push gate suites (hook command list)
-        run: sh scripts/hooks/pre-push
+      - name: Full gate suites (episode_state + youtube_upload)
+        # Simplify round 3 (2026-12-12): the local
+        # pre-push hook is a fast smoke only; CI keeps
+        # the full suites explicitly here.
+        run: python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload
+      - name: Lesson-append history proof
+        run: python3 -B scripts/append_lesson.py verify-history
       - name: Rules-docs suite
         run: python3 -B TOOLCHAIN/tests/test_rules_docs.py
       - name: Lean-contract registry suite
@@ -118,15 +123,7 @@ jobs:
         # halves, shadow probation — explicit step.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/conversion_checks_negative_tests.py
       - name: Unit suites (REQUIRED — the suites the hook step does not run)
-        run: python3 -B -m unittest scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211 scripts.test_simplify_20261211 scripts.test_redteam_fix_20261211
-      - name: Provide offline Zod 4 (acceptance prerequisite)
-        # test_owner_transcripts requires an offline Zod 4 package
-        # directory via LEDGER_TEST_ZOD and attempts no installation
-        # itself (run 46876391947). Version matches the copy the
-        # suites pass against locally (Studio node_modules, 4.5.4).
-        run: |
-          npm --prefix "$RUNNER_TEMP/zod4" install --no-save --no-audit --no-fund zod@4.5.4
-          echo "LEDGER_TEST_ZOD=$RUNNER_TEMP/zod4/node_modules/zod" >> "$GITHUB_ENV"
+        run: python3 -B -m unittest scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211 scripts.test_simplify_20261211 scripts.test_redteam_fix_20261211 scripts.test_voice_two_part scripts.test_distribution_blocking
       - name: Acceptance command (K15 — TOOLCHAIN/run.py test)
         run: python3 -B TOOLCHAIN/run.py test --out acceptance-report.json
       - name: Skipped-test ceiling

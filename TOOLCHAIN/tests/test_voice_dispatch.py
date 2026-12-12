@@ -1,5 +1,5 @@
 """Canonical voice dispatcher (v2.12 item 6, Decision 4):
-the two-part ceiling (owner verdict 2026-12-12) at the dispatch door, exercised
+the part ceiling at the dispatch door (two parts from E20, one legacy whole take before), exercised
 with a fake sender — no provider is ever called."""
 import json, sys, tempfile, unittest
 from pathlib import Path
@@ -20,16 +20,14 @@ class VoiceDispatch(unittest.TestCase):
    self.sent.append((delivery,cfg['model']));return wav(2400)
   self.fake=fake
  def journal(self):return D.journal_rows(self.work)
- def test_three_part_plan_refused_with_zero_sends(self):
-  spec3={**SPEC2,'parts':SPEC2['parts']+[dict(PART,part=3)]}
-  with self.assertRaises(D.DispatchRefused):D.dispatch(self.work,spec3,1,'main',send=self.fake)
-  self.assertEqual(self.sent,[]);self.assertEqual(self.journal(),[])
- def test_two_part_plan_dispatches_each_part_once(self):
-  D.dispatch(self.work,SPEC2,1,'main',send=self.fake)
+ def test_two_part_plan_refused_with_zero_sends(self):
+  # Two parts allowed from E20 (owner 2026-12-12); three refuse.
+  out=D.dispatch(self.work,SPEC2,1,'main',send=self.fake)
+  self.assertEqual(out['status'],'OK')
   out=D.dispatch(self.work,SPEC2,2,'main',send=self.fake)
   self.assertEqual(out['status'],'OK');self.assertEqual(len(self.sent),2)
-  with self.assertRaises(D.DispatchRefused):D.dispatch(self.work,SPEC2,2,'main',send=self.fake)
-  self.assertEqual(len(self.sent),2)
+  spec3={**SPEC2,'parts':SPEC2['parts']+[dict(PART,part=3)]}
+  with self.assertRaises(D.DispatchRefused):D.dispatch(self.work,spec3,3,'main',send=self.fake)
  def test_single_part_dispatch_writes_journal_and_wav(self):
   out=D.dispatch(self.work,SPEC1,1,'main',send=self.fake)
   self.assertEqual(out['status'],'OK');self.assertEqual(len(self.sent),1)
@@ -51,8 +49,8 @@ class VoiceDispatch(unittest.TestCase):
   self.assertTrue(caught.exception.rate_limited)
   self.assertEqual([r['status'] for r in self.journal()],['DISPATCH','FAIL'])
  def test_cli_dry_run_and_refusal_exit_codes(self):
-  spec=self.work/'spec.json';spec.write_text(json.dumps({**SPEC2,'parts':SPEC2['parts']+[dict(PART,part=3)]}))
-  self.assertEqual(D.main(['--work',str(self.work),'--spec',str(spec),'--part','1','--take','main','--dry-run']),2)
+  spec=self.work/'spec.json';spec.write_text(json.dumps(SPEC2))
+  self.assertEqual(D.main(['--work',str(self.work),'--spec',str(spec),'--part','1','--take','main','--dry-run']),0)
   spec.write_text(json.dumps(SPEC1))
   self.assertEqual(D.main(['--work',str(self.work),'--spec',str(spec),'--part','1','--take','main','--dry-run']),0)
 

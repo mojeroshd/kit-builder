@@ -15,18 +15,13 @@
       "id": "classification",
       "reference": "icon-roles.md",
       "trigger": "Grouping/selection where a visible supported criterion determines correspondence",
-      "examples": [
-        "../explanatory-motion-examples/shape-sort",
-        "../explanatory-motion-examples/filetype-sort"
-      ]
+      "examples": []
     },
     {
       "id": "identity-change",
       "reference": "scene-grammar.md",
       "trigger": "Transformation/state change needing provenance and invariants",
-      "examples": [
-        "../explanatory-motion-examples/svg-reflow"
-      ]
+      "examples": []
     },
     {
       "id": "camera",

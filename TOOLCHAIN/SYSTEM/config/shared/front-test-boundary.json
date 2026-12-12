@@ -6251,46 +6251,6 @@
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
   {
-   "id": "test_owner_transcripts.OwnerTranscripts.test_actual_acquisition_body_touches_no_network_or_info",
-   "path": "tests/test_owner_transcripts.py",
-   "status": "active",
-   "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_owner_transcripts.OwnerTranscripts.test_src_and_runtime_owner_boundary_present",
-   "path": "tests/test_owner_transcripts.py",
-   "status": "active",
-   "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_owner_transcripts.OwnerTranscripts.test_imported_transcripts_remain_first",
-   "path": "tests/test_owner_transcripts.py",
-   "status": "active",
-   "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_owner_transcripts.OwnerTranscripts.test_actual_modules_validate_owner_pending_without_network",
-   "path": "tests/test_owner_transcripts.py",
-   "status": "active",
-   "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_owner_transcripts.OwnerTranscripts.test_owner_pending_present_in_actual_schema_source_runtime_and_declaration",
-   "path": "tests/test_owner_transcripts.py",
-   "status": "active",
-   "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
    "id": "test_rc10_audio_replay.LogicalReplay.test_alias_cannot_replay_whole_acquisition",
    "path": "tests/test_rc10_audio_replay.py",
    "status": "active",
@@ -7548,14 +7508,6 @@
   },
   {
    "id": "test_research_reuse.ResearchReuseTests.test_notes_do_not_replace_native_transcript_gate",
-   "path": "tests/test_research_reuse.py",
-   "status": "active",
-   "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
-   "profile": "extended_active",
-   "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
-  },
-  {
-   "id": "test_research_reuse.ResearchReuseTests.test_dependency_pin_lock_constants_remain_consistent",
    "path": "tests/test_research_reuse.py",
    "status": "active",
    "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
@@ -9043,14 +8995,6 @@
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
   {
-   "id": "test_front_milestone2.FrontM2.test_moved_ep2_doctor_detects_changed_text_and_audio",
-   "path": "tests/test_front_milestone2.py",
-   "status": "active",
-   "reason": "Portable EP2 integrity and scoped restore-only consent",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
    "id": "test_k23_visual_intent.VisualIntent.test_each_span_has_visual_intent",
    "path": "tests/test_k23_visual_intent.py",
    "status": "active",
@@ -9084,14 +9028,6 @@
   },
   {
    "id": "test_k23_visual_intent.VisualIntent.test_shot_schema_requires_intent",
-   "path": "tests/test_k23_visual_intent.py",
-   "status": "active",
-   "reason": "K23 exact sentence recipe mapping and dry-run-only consent boundary",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_k23_visual_intent.VisualIntent.test_ep2_exact_match_uses_real_recipe_labels",
    "path": "tests/test_k23_visual_intent.py",
    "status": "active",
    "reason": "K23 exact sentence recipe mapping and dry-run-only consent boundary",
@@ -9508,94 +9444,6 @@
   },
   {
    "id": "test_directing_inputs.DirectingInputs.test_compound_timing_entry_uses_global_entry_indices",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_all_81_shots_23_boards_163_labels",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_owner_three_labels_exception_is_exact",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_every_unmatched_entry_excluded",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_style_reference_literal_objects",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_shot_schema_and_locked_assets_unchanged",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_new_bundle_roundtrip_and_deterministic_zip",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_missing_source_blocks_assembly",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_invalid_sidecar_blocks_before_publication",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_saved_validation_report_cannot_lie",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_new_bundle_cannot_drop_sidecar",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_historical_pre_k25_bundle_remains_verifiable",
    "path": "tests/test_directing_inputs.py",
    "status": "active",
    "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
@@ -10795,14 +10643,6 @@
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
   {
-   "id": "test_front_route.RouteView.test_default_and_route_exit_match_without_route_writes",
-   "path": "tests/test_front_route.py",
-   "status": "active",
-   "reason": "Read-only route view, missing-tool and out-of-order diagnostics",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
    "id": "test_front_route.RouteView.test_documented_command_resolves_actual_dispatch_target",
    "path": "tests/test_front_route.py",
    "status": "active",
@@ -11065,54 +10905,6 @@
    "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
-  },
-  {
-   "id": "test_cleanup_fixtures.CleanupFixtures.test_one_stored_copy_per_master",
-   "path": "tests/test_cleanup_fixtures.py",
-   "status": "active",
-   "reason": "Existing offline Phase 1 cleanup, isolation or CLI regression; directly verified on the current checkout.",
-   "profile": "default_acceptance",
-   "profile_reason": "Previously unregistered current regression, now explicitly included in default acceptance."
-  },
-  {
-   "id": "test_cleanup_fixtures.CleanupFixtures.test_aliases_only_in_disposable_copy",
-   "path": "tests/test_cleanup_fixtures.py",
-   "status": "active",
-   "reason": "Existing offline Phase 1 cleanup, isolation or CLI regression; directly verified on the current checkout.",
-   "profile": "default_acceptance",
-   "profile_reason": "Previously unregistered current regression, now explicitly included in default acceptance."
-  },
-  {
-   "id": "test_cleanup_fixtures.CleanupFixtures.test_current_baseline_and_all_entries",
-   "path": "tests/test_cleanup_fixtures.py",
-   "status": "active",
-   "reason": "Existing offline Phase 1 cleanup, isolation or CLI regression; directly verified on the current checkout.",
-   "profile": "default_acceptance",
-   "profile_reason": "Previously unregistered current regression, now explicitly included in default acceptance."
-  },
-  {
-   "id": "test_cleanup_fixtures.CleanupFixtures.test_non_document_change_is_rejected",
-   "path": "tests/test_cleanup_fixtures.py",
-   "status": "active",
-   "reason": "Existing offline Phase 1 cleanup, isolation or CLI regression; directly verified on the current checkout.",
-   "profile": "default_acceptance",
-   "profile_reason": "Previously unregistered current regression, now explicitly included in default acceptance."
-  },
-  {
-   "id": "test_cleanup_fixtures.CleanupFixtures.test_other_manifest_field_is_rejected",
-   "path": "tests/test_cleanup_fixtures.py",
-   "status": "active",
-   "reason": "Existing offline Phase 1 cleanup, isolation or CLI regression; directly verified on the current checkout.",
-   "profile": "default_acceptance",
-   "profile_reason": "Previously unregistered current regression, now explicitly included in default acceptance."
-  },
-  {
-   "id": "test_cleanup_fixtures.CleanupFixtures.test_wrong_fingerprint_is_rejected",
-   "path": "tests/test_cleanup_fixtures.py",
-   "status": "active",
-   "reason": "Existing offline Phase 1 cleanup, isolation or CLI regression; directly verified on the current checkout.",
-   "profile": "default_acceptance",
-   "profile_reason": "Previously unregistered current regression, now explicitly included in default acceptance."
   },
   {
    "id": "test_phase1_isolation.IsolationChecks.test_pinned_recipe_passes_without_studio",
@@ -11497,22 +11289,6 @@
    "reason": "Receipt binding and current private-draft route regressions",
    "profile": "default_acceptance",
    "profile_reason": "Regression coverage for current five-gate work."
-  },
-  {
-   "id": "test_front_route.RouteView.test_studio_status_record_drives_route_signals",
-   "path": "tests/test_front_route.py",
-   "status": "active",
-   "reason": "Read-only route view, missing-tool and out-of-order diagnostics",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_front_route.RouteView.test_studio_status_visual_coverage_binds_current_draft",
-   "path": "tests/test_front_route.py",
-   "status": "active",
-   "reason": "Read-only route view, missing-tool and out-of-order diagnostics",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
   {
    "id": "test_front_route.RouteView.test_failure_log_default_lives_outside_any_checkout",
@@ -11987,62 +11763,6 @@
    "profile_reason": "Regression coverage for current five-gate work."
   },
   {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_sealed_fixture_doctor_passes",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
-  },
-  {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_flipped_cell_blocks",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
-  },
-  {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_single_lf_terminator_blocks",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
-  },
-  {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_unpinned_project_blocks",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
-  },
-  {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_changed_sealed_bytes_block",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
-  },
-  {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_repinned_terminator_shape_blocks",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
-  },
-  {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_repinned_cell_drift_blocks",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
-  },
-  {
    "id": "test_auto_audio_route.AutomaticRoute.test_synthesis_ceiling_always_one",
    "path": "tests/test_auto_audio_route.py",
    "status": "active",
@@ -12086,7 +11806,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_two_part_plan_refused_with_zero_sends",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
@@ -12094,7 +11814,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_single_part_dispatch_writes_journal_and_wav",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
@@ -12102,7 +11822,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_second_main_dispatch_refused",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
@@ -12110,7 +11830,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_repair_take_after_main_proceeds",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
@@ -12118,7 +11838,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_dry_run_validates_and_writes_nothing",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
@@ -12126,7 +11846,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_provider_429_logs_fail_row",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
@@ -12134,7 +11854,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_cli_dry_run_and_refusal_exit_codes",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
@@ -12142,7 +11862,7 @@
    "id": "test_pronounceability_lint.LintShapes.test_long_digit_and_decimal_tail_flagged",
    "path": "tests/test_pronounceability_lint.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12150,7 +11870,7 @@
    "id": "test_pronounceability_lint.LintShapes.test_season_year_phrase_flagged",
    "path": "tests/test_pronounceability_lint.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12158,7 +11878,7 @@
    "id": "test_pronounceability_lint.LintShapes.test_figure_cluster_flagged",
    "path": "tests/test_pronounceability_lint.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12166,7 +11886,7 @@
    "id": "test_pronounceability_lint.LintShapes.test_word_form_text_is_clean",
    "path": "tests/test_pronounceability_lint.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12174,7 +11894,7 @@
    "id": "test_pronounceability_lint.LintMarking.test_key_nonkey_quoted_unmarked",
    "path": "tests/test_pronounceability_lint.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12182,7 +11902,7 @@
    "id": "test_pronounceability_lint.LintMarking.test_spoken_form_missing_and_stale_key",
    "path": "tests/test_pronounceability_lint.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12190,7 +11910,7 @@
    "id": "test_pronounceability_lint.LintMarking.test_rounding_declared_not_applied",
    "path": "tests/test_pronounceability_lint.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12198,7 +11918,7 @@
    "id": "test_pronounceability_lint.LintMarking.test_applied_rounding_is_quiet",
    "path": "tests/test_pronounceability_lint.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12206,7 +11926,7 @@
    "id": "test_pronounceability_lint.LintCli.test_exit_codes",
    "path": "tests/test_pronounceability_lint.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12214,7 +11934,7 @@
    "id": "test_pronounceability_lint.E14Proof.test_all_six_measured_loci_flagged",
    "path": "tests/test_pronounceability_lint.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12222,7 +11942,7 @@
    "id": "test_pronounceability_lint.E14Proof.test_every_garbled_figure_was_called_for_rewrite",
    "path": "tests/test_pronounceability_lint.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12230,7 +11950,7 @@
    "id": "test_pronounceability_lint.E14Proof.test_marking_is_complete",
    "path": "tests/test_pronounceability_lint.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12238,7 +11958,7 @@
    "id": "test_pronounceability_lint.E14Proof.test_e12_control_is_clean",
    "path": "tests/test_pronounceability_lint.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12246,7 +11966,7 @@
    "id": "test_voice_dispositions.Adjudicate.test_defective_writes_gate_shaped_row",
    "path": "tests/test_voice_dispositions.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12254,7 +11974,7 @@
    "id": "test_voice_dispositions.Adjudicate.test_accepted_writes_row",
    "path": "tests/test_voice_dispositions.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12262,7 +11982,7 @@
    "id": "test_voice_dispositions.Adjudicate.test_refusals_write_nothing",
    "path": "tests/test_voice_dispositions.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12270,7 +11990,7 @@
    "id": "test_voice_dispositions.Adjudicate.test_recorded_once",
    "path": "tests/test_voice_dispositions.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12278,7 +11998,7 @@
    "id": "test_voice_dispositions.Render.test_sections_carry_both_blocks",
    "path": "tests/test_voice_dispositions.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12286,7 +12006,7 @@
    "id": "test_voice_dispositions.Render.test_render_refuses_a_recording_gap",
    "path": "tests/test_voice_dispositions.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12294,7 +12014,7 @@
    "id": "test_voice_dispositions.Render.test_cli_round_trip",
    "path": "tests/test_voice_dispositions.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12302,7 +12022,7 @@
    "id": "test_voice_dispositions.E14Proof.test_sealed_baseline_verifies",
    "path": "tests/test_voice_dispositions.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12310,7 +12030,7 @@
    "id": "test_voice_dispositions.E14Proof.test_generated_sections_verify",
    "path": "tests/test_voice_dispositions.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12318,7 +12038,7 @@
    "id": "test_voice_dispositions.E14Proof.test_every_take_accounted_for",
    "path": "tests/test_voice_dispositions.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12326,7 +12046,7 @@
    "id": "test_voice_dispositions.E14Proof.test_substance_matches_the_sealed_record",
    "path": "tests/test_voice_dispositions.py",
    "status": "active",
-   "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+   "reason": "Programme item (d): voice text-side — pronounceability lint and single-capture take dispositions",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12334,7 +12054,7 @@
    "id": "test_sample_path.SampleWindows.test_e14_windows_recomputed_from_cues",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12342,7 +12062,7 @@
    "id": "test_sample_path.SampleWindows.test_unsnapped_middle_when_no_boundary_on_a_side",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12350,7 +12070,7 @@
    "id": "test_sample_path.SampleWindows.test_too_short_episode_refused",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12358,7 +12078,7 @@
    "id": "test_sample_path.SampleWindows.test_malformed_spans_refused",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12366,7 +12086,7 @@
    "id": "test_sample_path.SampleWindows.test_validate_windows_rejects_hand_placed_middle",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12374,7 +12094,7 @@
    "id": "test_sample_path.SampleWindows.test_long_unbroken_cue_middle_validates",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12382,7 +12102,7 @@
    "id": "test_sample_path.SampleWindows.test_long_middle_hand_cut_to_20s_refused",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12390,7 +12110,7 @@
    "id": "test_sample_path.SampleWindows.test_long_middle_mid_cue_cut_refused",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12398,7 +12118,7 @@
    "id": "test_sample_path.SampleWindows.test_input_identity_binds_every_input",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12406,7 +12126,7 @@
    "id": "test_sample_path.SampleBuilder.test_happy_path_publishes_a_verifiable_set",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12414,7 +12134,7 @@
    "id": "test_sample_path.SampleBuilder.test_changed_input_changes_identity_and_stales",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12422,7 +12142,7 @@
    "id": "test_sample_path.SampleBuilder.test_interrupted_build_publishes_nothing",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12430,7 +12150,7 @@
    "id": "test_sample_path.SampleBuilder.test_narration_only_mix_is_refused",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12438,7 +12158,7 @@
    "id": "test_sample_path.SampleBuilder.test_declared_hash_mismatch_is_refused",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12446,7 +12166,7 @@
    "id": "test_sample_path.SampleBuilder.test_stale_window_video_is_refused",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12454,7 +12174,7 @@
    "id": "test_sample_path.SampleBuilder.test_free_space_guard_refuses_before_output",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12462,7 +12182,7 @@
    "id": "test_sample_path.SampleBuilder.test_deliverable_block_is_generated_from_manifest",
    "path": "tests/test_sample_path.py",
    "status": "active",
-   "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+   "reason": "Programme items (e)+(m): the one sample path — shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12470,7 +12190,7 @@
    "id": "test_design_precheck.E13Run1Reconstruction.test_five_classes_reproduced",
    "path": "tests/test_design_precheck.py",
    "status": "active",
-   "reason": "Programme item (f): authoring-time validation \u2014 the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
+   "reason": "Programme item (f): authoring-time validation — the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12478,7 +12198,7 @@
    "id": "test_design_precheck.E13Run1Reconstruction.test_corrected_twin_passes_clean",
    "path": "tests/test_design_precheck.py",
    "status": "active",
-   "reason": "Programme item (f): authoring-time validation \u2014 the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
+   "reason": "Programme item (f): authoring-time validation — the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12486,7 +12206,7 @@
    "id": "test_design_precheck.SyntheticBatch.test_all_classes_named_at_once",
    "path": "tests/test_design_precheck.py",
    "status": "active",
-   "reason": "Programme item (f): authoring-time validation \u2014 the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
+   "reason": "Programme item (f): authoring-time validation — the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12494,7 +12214,7 @@
    "id": "test_design_precheck.SyntheticBatch.test_batch_mode_scopes_and_names_unknown_ids",
    "path": "tests/test_design_precheck.py",
    "status": "active",
-   "reason": "Programme item (f): authoring-time validation \u2014 the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
+   "reason": "Programme item (f): authoring-time validation — the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12502,7 +12222,7 @@
    "id": "test_design_precheck.PoolSrcShape.test_list_shaped_pool_binds_the_same",
    "path": "tests/test_design_precheck.py",
    "status": "active",
-   "reason": "Programme item (f): authoring-time validation \u2014 the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
+   "reason": "Programme item (f): authoring-time validation — the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12510,7 +12230,7 @@
    "id": "test_design_precheck.CliEndToEnd.test_cli_fail_then_pass",
    "path": "tests/test_design_precheck.py",
    "status": "active",
-   "reason": "Programme item (f): authoring-time validation \u2014 the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
+   "reason": "Programme item (f): authoring-time validation — the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12518,7 +12238,7 @@
    "id": "test_episode_build_path.EpisodeBuildPath.test_end_to_end_fixture_packet",
    "path": "tests/test_episode_build_path.py",
    "status": "active",
-   "reason": "Programme item (n): per-episode build scripts promoted into the toolchain, parameterised by packet \u2014 the fixture packet drives cues -> corrected ASR -> face measurement -> pool-src -> shotlist end-to-end",
+   "reason": "Programme item (n): per-episode build scripts promoted into the toolchain, parameterised by packet — the fixture packet drives cues -> corrected ASR -> face measurement -> pool-src -> shotlist end-to-end",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12526,7 +12246,7 @@
    "id": "test_episode_build_path.EpisodeBuildPath.test_missing_build_spec_refused",
    "path": "tests/test_episode_build_path.py",
    "status": "active",
-   "reason": "Programme item (n): per-episode build scripts promoted into the toolchain, parameterised by packet \u2014 the fixture packet drives cues -> corrected ASR -> face measurement -> pool-src -> shotlist end-to-end",
+   "reason": "Programme item (n): per-episode build scripts promoted into the toolchain, parameterised by packet — the fixture packet drives cues -> corrected ASR -> face measurement -> pool-src -> shotlist end-to-end",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12534,7 +12254,7 @@
    "id": "test_episode_build_path.EpisodeBuildPath.test_pool_data_lives_in_the_spec_not_the_code",
    "path": "tests/test_episode_build_path.py",
    "status": "active",
-   "reason": "Programme item (n): per-episode build scripts promoted into the toolchain, parameterised by packet \u2014 the fixture packet drives cues -> corrected ASR -> face measurement -> pool-src -> shotlist end-to-end",
+   "reason": "Programme item (n): per-episode build scripts promoted into the toolchain, parameterised by packet — the fixture packet drives cues -> corrected ASR -> face measurement -> pool-src -> shotlist end-to-end",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
@@ -12542,7 +12262,7 @@
    "id": "test_episode_build_path.EpisodeBuildPath.test_corrected_asr_boundary_atom_cannot_steal_a_cue",
    "path": "tests/test_episode_build_path.py",
    "status": "active",
-   "reason": "E15 Gate 4 defect (2026-12-05): the next cue's opening atom, misfiled by build_cues' millisecond span rounding, stole E15_064's opening match and left the cue wordless \u2014 the corrected-ASR derivation drops the stray slice and the cue's own timed tokens carry its stamps",
+   "reason": "E15 Gate 4 defect (2026-12-05): the next cue's opening atom, misfiled by build_cues' millisecond span rounding, stole E15_064's opening match and left the cue wordless — the corrected-ASR derivation drops the stray slice and the cue's own timed tokens carry its stamps",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },

@@ -5,13 +5,12 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'tests'),str(ROOT/'SYSTEM/scripts/python')]
 import front_route as R, front_safety as S
-from fixture_support import copy_project
 
 class RouteView(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
   self.repo=Path(self.tmp.name)/'kit-builder';self.kit=self.repo/'TOOLCHAIN'
-  (self.repo/'docs').mkdir(parents=True);shutil.copy(ROOT.parent/'docs/RUNBOOK.md',self.repo/'docs/RUNBOOK.md');shutil.copy(ROOT.parent/'docs/RUNBOOK-legacy-v31.md',self.repo/'docs/RUNBOOK-legacy-v31.md')
+  (self.repo/'docs').mkdir(parents=True);shutil.copy(ROOT.parent/'docs/RUNBOOK.md',self.repo/'docs/RUNBOOK.md')
   def put(p):p.parent.mkdir(parents=True,exist_ok=True);p.write_text('# fixture only\n')
   put(self.kit/'run.py');put(self.kit/'SYSTEM/scripts/python/front_cli.py')
   for _,_,_,names in R.STEPS:
@@ -63,48 +62,8 @@ class RouteView(unittest.TestCase):
   out=self.view();self.assertEqual(next(x['status'] for x in out['steps'] if x['step']=='Text Lock'),'NEXT')
   self.assertTrue(any('OUT-OF-ORDER' in w and 'Narration' in w and 'Text Lock' in w for w in out['warnings']))
  def test_missing_runbook_section_is_visible(self):
-  p=self.repo/'docs/RUNBOOK-legacy-v31.md';p.write_text(p.read_text().replace('### Pre-Text Lock: asset availability','### Removed section'))
+  p=self.repo/'docs/RUNBOOK.md';p.write_text(p.read_text().replace('### Pre-Text Lock: asset availability','### Removed section'))
   self.assertEqual(next(x['status'] for x in self.view()['steps'] if x['step']=='Visual-coverage check'),'MISSING-TOOL')
- def test_default_and_route_exit_match_without_route_writes(self):
-  p=Path(self.tmp.name)/'ep2';copy_project('ep2',p)
-  def snapshot():return {x.relative_to(p).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in p.rglob('*') if x.is_file()}
-  expected=S.doctor(p);before=snapshot();log=Path(self.tmp.name)/'failure.jsonl'
-  env={**os.environ,'LEDGER_FRONT_FAILURE_LOG':str(log)}
-  proc=subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),'front','doctor',str(p),'--route'],env=env,capture_output=True,text=True)
-  result=json.loads(proc.stdout);route=result.pop('route');self.assertEqual(result,expected)
-  self.assertEqual(proc.returncode,2 if expected['status']=='BLOCKED' else 0)
-  self.assertEqual(snapshot(),before);self.assertFalse(log.exists());self.assertEqual(len(route['steps']),len(R.STEPS))
- def test_studio_status_record_drives_route_signals(self):
-  import studio_status as SS
-  p=Path(self.tmp.name)/'ep2-status';copy_project('ep2',p)
-  run_key=json.loads((p/'PROJECT.json').read_text())['run_key']
-  record=SS.empty(run_key);SS.record_step(record,'render','test-fixture-release','ab'*32)
-  SS.record_step(record,'video_review','owner verdict fixture')
-  (p/'STUDIO_STATUS.json').write_text(json.dumps(record))
-  signals,_,_=R.evidence(p,{'checks':[]})
-  self.assertTrue(signals['render']);self.assertTrue(signals['video_review']);self.assertFalse(signals['publication'])
-  record['steps']['render']['evidence']='tampered'
-  (p/'STUDIO_STATUS.json').write_text(json.dumps(record))
-  signals,_,_=R.evidence(p,{'checks':[]})
-  self.assertFalse(signals['render']);self.assertFalse(signals['video_review'])
-  other=SS.empty('RUN-OTHER');SS.record_step(other,'render','test-fixture-release')
-  (p/'STUDIO_STATUS.json').write_text(json.dumps(other))
-  signals,_,_=R.evidence(p,{'checks':[]})
-  self.assertFalse(signals['render'])
- def test_studio_status_visual_coverage_binds_current_draft(self):
-  import studio_status as SS
-  p=Path(self.tmp.name)/'ep2-coverage';copy_project('ep2',p)
-  project=json.loads((p/'PROJECT.json').read_text());run_key=project['run_key']
-  draft_sha=project['authoritative']['script']['sha256']
-  record=SS.empty(run_key);SS.record_step(record,'visual_coverage','availability fixture',draft_sha256=draft_sha)
-  (p/'STUDIO_STATUS.json').write_text(json.dumps(record))
-  signals,_,_=R.evidence(p,{'checks':[]})
-  self.assertTrue(signals['visual_coverage'])
-  record=SS.empty(run_key);SS.record_step(record,'visual_coverage','availability fixture',draft_sha256='0'*64)
-  record['seal']=SS.seal(record)
-  (p/'STUDIO_STATUS.json').write_text(json.dumps(record))
-  signals,_,_=R.evidence(p,{'checks':[]})
-  self.assertFalse(signals['visual_coverage'])
  def test_failure_log_default_lives_outside_any_checkout(self):
   import front_cli
   state=Path(self.tmp.name)/'state'
@@ -136,7 +95,7 @@ class RouteView(unittest.TestCase):
   (self.kit/'SYSTEM/scripts/python/front_research.py').unlink()
   self.assertTrue(any('front_research.py' in x for x in R.resolve_command(cmd,self.kit)))
  def test_embedded_documented_script_is_checked(self):
-  p=self.repo/'docs/RUNBOOK-legacy-v31.md';text=p.read_text().replace('### Exact v3.1 export and release','### Exact v3.1 export and release\n\nVALUE=$(python3 -B TOOLCHAIN/SYSTEM/scripts/python/missing_example.py inspect)')
+  p=self.repo/'docs/RUNBOOK.md';text=p.read_text().replace('### Exact v3.1 export and release','### Exact v3.1 export and release\n\nVALUE=$(python3 -B TOOLCHAIN/SYSTEM/scripts/python/missing_example.py inspect)')
   p.write_text(text);step=next(x for x in self.view()['steps'] if x['step']=='Private handoff export')
   self.assertEqual(step['status'],'MISSING-TOOL');self.assertTrue(any('missing_example.py' in x for x in step['missing_tools']))
  def test_exception_route_does_not_write_and_keeps_error_exit(self):
@@ -182,7 +141,7 @@ class RouteView(unittest.TestCase):
   cmd='python3 -B TOOLCHAIN/run.py front nonexistent "$PROJECT"'
   self.assertTrue(any('invalid front command' in x for x in R.resolve_command(cmd,self.kit)))
  def test_new_runbook_section_cannot_disappear_from_route(self):
-  p=self.repo/'docs/RUNBOOK-legacy-v31.md';p.write_text(p.read_text().replace('### 3. **Script review','### New unrecognized stage\n\nManual work.\n\n### 3. **Script review'))
+  p=self.repo/'docs/RUNBOOK.md';p.write_text(p.read_text().replace('### 3. **Script review','### New unrecognized stage\n\nManual work.\n\n### 3. **Script review'))
   rows=self.view()['steps'];i=next(i for i,x in enumerate(rows) if x['step']=='Unmapped RUNBOOK section: New unrecognized stage')
   self.assertEqual(rows[i]['status'],'MISSING-TOOL');self.assertEqual(rows[i+1]['step'],'Owner script review')
  def test_escaping_project_host_is_not_followed(self):

@@ -1,7 +1,7 @@
 """Pronounceability lint for narration text (programme
 item (d); whole-system synthesis §2d / §4, Option 1).
 
-The single-take rule makes a digit-dense script a lottery:
+The two-part narration rule (one legacy whole take before E20) makes a digit-dense script a lottery:
 E14 needed 13 whole takes for one clean master, and every
 proven defect sat on the same few text shapes — a long
 digit-form figure (the silver total 168,674,682.53 garbled

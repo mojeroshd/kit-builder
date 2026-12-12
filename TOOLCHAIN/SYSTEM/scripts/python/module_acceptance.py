@@ -37,7 +37,7 @@ def current(project_root):
     # the colocated manifest. Both must inspect the same built executable maps.
     if not manifest.is_file() and here.parts[-3:]==('SYSTEM','scripts','python'):
         canonical=here.parents[2]
-        if (canonical/'SYSTEM/modules.json').is_file():
+        if (canonical/'SYSTEM/front_build.py').is_file():
             here=canonical/'.work/AI2_Pipeline_Agent'
             if here.is_symlink() or here.parent.is_symlink():raise ValueError('Unsafe built module manifest path')
             manifest=here/'TOOLCHAIN_MODULES.json'

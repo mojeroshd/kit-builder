@@ -1,19 +1,16 @@
 #!/bin/sh
-# Pre-push gate hook (audit 2026-11-22, item R).
+# Pre-push smoke hook (simplify round 3, 2026-12-12).
 #
-# The gate suites must be green before this clone pushes:
-# the episode-state gate tests, the uploader boundary tests, and
-# the lesson-append history proof. Installed per clone via
-# core.hooksPath by scripts/bootstrap_sandbox.py — it binds only
-# clones on machines where that config ran; it is a local
-# tripwire, not a server-side guarantee (free private repos have
-# no branch protection; GitHub Actions CI — .github/workflows/
-# ci.yml — runs this same command list server-side on push to
-# main, and adds the rules-docs suite, the ledger self-check
-# and the edge grid).
+# Fast local tripwire only (<30s; measured ~1s): the
+# distribution-blocking and two-part narration standing
+# tests. The full gate suites — episode_state,
+# youtube_upload, append_lesson verify-history, rules-docs,
+# acceptance, ledger self-check, edge grid — run in CI
+# (.github/workflows/ci.yml) on every push; CI is the
+# verdict. Installed per clone via core.hooksPath by
+# scripts/bootstrap_sandbox.py; --no-verify skips it.
 set -e
 root=$(git rev-parse --show-toplevel)
 cd "$root"
-python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload
-python3 -B scripts/append_lesson.py verify-history
-echo "pre-push: gate suites green"
+python3 -B -m unittest scripts.test_distribution_blocking scripts.test_voice_two_part
+echo "pre-push: smoke green (full suites in CI)"

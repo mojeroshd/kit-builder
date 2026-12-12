@@ -4,7 +4,7 @@
 
 ## 2026-11-04 UTC — visual_intent contract clarification
 
-The change clarifies the `visual_intent` contract and does not change exporter logic, data, timing or schema. The original owner-supplied K25 archive is retained as [`../tests/fixtures/handoffs/EP2_HANDOFF_K25.zip`](../tests/fixtures/handoffs/EP2_HANDOFF_K25.zip). Its SHA-256 and size are pinned below; it was verified with its own tools at the time. The current verifier is not required to accept this historical K25 archive. The earlier pre-K25 archive remains byte-unchanged at `tests/fixtures/handoffs/EP2_HANDOFF_PRE_K25.zip`.
+The change clarifies the `visual_intent` contract and does not change exporter logic, data, timing or schema. The original owner-supplied K25 archive is retained as the archive tag `archive/pre-simplify3-2026-12-12` (EP2 fixtures deleted simplify round 3). Its SHA-256 and size are pinned below; it was verified with its own tools at the time. The current verifier is not required to accept this historical K25 archive. The earlier pre-K25 archive remains byte-unchanged at the pre-K25 archive at tag `archive/pre-simplify3-2026-12-12`.
 
 | Archive | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -61,7 +61,7 @@ original K25 fixture and independently checks the fingerprint. The complete
 per-entry and manifest proof is in `K25_COMPARISON.json` on the
 [ep2-handoff-v2 release](https://github.com/mojeroshd/kit-builder/releases/tag/ep2-handoff-v2).
 The only two changed entries and three manifest fields are exactly those above;
-all other 34 entries are byte-identical. See `CLEANUP.md` for the removal audit.
+all other 34 entries are byte-identical. The removal audit is archived at tag `archive/pre-simplify3-2026-12-12`.
 
 > Historical status snapshot; current contract status is in TOOLCHAIN/SYSTEM/contracts/VERSIONS.md.
 

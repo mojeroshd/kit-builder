@@ -36,7 +36,7 @@ def session_state():
     name=os.environ.get('LEDGER_OWNER_STATE');head=os.environ.get('LEDGER_OWNER_STATE_HEAD')
     if not name or not head:raise ValueError('Pass owner-held state and signed head to every research session; no export-local fallback')
     here=Path(__file__).resolve()
-    canonical_root=next((p for p in here.parents if (p/'SYSTEM/modules.json').is_file()),here.parent)
+    canonical_root=next((p for p in here.parents if (p/'SYSTEM/front_build.py').is_file()),here.parent)
     return validate(name,head,canonical_root)
 
 def registry_row(run_key,decision,brief_sha256,decision_sha256,project_root=None):

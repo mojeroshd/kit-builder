@@ -329,17 +329,14 @@ def main():
               (r.stdout + r.stderr)[:240])
 
     # 7 — the workflow verdict step, EXECUTED from both
-    # render.yml copies: a packaged master with no film
+    # the single render.yml: a packaged master with no film
     # FAILS; no master and no film keeps the mechanics
     # exit-0; a film with its bound PASS verdict passes; a
     # film without one fails.
     repo = HERE.parents[2]
     wf_texts = [
-        (HERE.parent / "workflows" / "render.yml").read_text(),
         (repo / ".github" / "workflows" / "render.yml")
         .read_text()]
-    check("render.yml copies still identical",
-          wf_texts[0] == wf_texts[1])
     seg = wf_texts[0].split(
         "Verify the final film's gate verdict", 1)[1]
     script = seg.split("python3 - <<'EOF'", 1)[1] \
