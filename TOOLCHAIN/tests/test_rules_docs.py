@@ -58,6 +58,7 @@ CLASSIFICATION = {
     'docs/story_craft.md': ('rules', 'story craft reference'),
     'docs/thumbnail-policy.md': ('rules', 'thumbnail contract'),
     'docs/RUNBOOK.md': ('active', 'episode operations'),
+    'docs/RUNBOOK-legacy-v31.md': ('history', 'legacy v3.1 route, front_route consumer'),
     'docs/agent-skills/kit-builder-agent-SKILL.md': ('pointer', 'Kit Builder skill'),
     'docs/agent-skills/studio-agent-SKILL.md': ('pointer', 'Studio skill'),
     'docs/ledger/handoff-v3-contract.md': ('history', 'task ledger, historical evidence'),

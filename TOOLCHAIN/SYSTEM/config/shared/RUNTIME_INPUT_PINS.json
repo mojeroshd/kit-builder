@@ -311,6 +311,10 @@
       "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py": {
         "bytes": 24589,
         "sha256": "77b76b850596b5fd004622c924e810904b07eadb5c239d1414e4d0fbbdba4252"
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/CHANNEL_VOICE_POLICY.json": {
+        "bytes": 1062,
+        "sha256": "15a3dbfcffb628851c2589d32cc5e5dbed1491db49ebdc534bd344b9693fc1e7"
       }
     },
     "audio": {
@@ -1777,8 +1781,8 @@
         "sha256": "f0068fbe90d6c0fb4d00d2f6ca420eabb5ca25262f86a100b99a6496b9835a8b"
       },
       "TOOLCHAIN/SYSTEM/scripts/python/client_profile.py": {
-        "bytes": 5431,
-        "sha256": "05fecf90fc7d6bab988ad0374e999f1f9254f615d061d140e0706a78d0ceaa99"
+        "bytes": 5396,
+        "sha256": "914b907861d8efe33745021d5b51215db33763c0657fc7c09cb4a27185be3170"
       },
       "TOOLCHAIN/SYSTEM/scripts/python/commercial_motion_contract.py": {
         "bytes": 467,
@@ -1889,8 +1893,8 @@
         "sha256": "50c3ff7d5d1e5701e48a69089f2e1b8992dd96b072d6c4a84d4b899959f36dcb"
       },
       "TOOLCHAIN/SYSTEM/scripts/python/front_route.py": {
-        "bytes": 16849,
-        "sha256": "885342979142e3ef75ada1b01242c7eaa5ad71fc7e22e5be61dd4f149a094f1e"
+        "bytes": 16829,
+        "sha256": "519aef5a15fa746270802d9c9e634f61e2851bece9fd3e5c21b3344ca9b0ad5f"
       },
       "TOOLCHAIN/SYSTEM/scripts/python/front_safety.py": {
         "bytes": 21298,

@@ -335,6 +335,7 @@
   "TOOLCHAIN/SYSTEM/config/shared/BACKLOG_STATUS.json": "runtime",
   "TOOLCHAIN/SYSTEM/config/shared/BRAND_DIRECTION.json": "runtime",
   "TOOLCHAIN/SYSTEM/config/shared/CHANNEL_PROFILE.json": "runtime",
+  "TOOLCHAIN/SYSTEM/config/shared/CHANNEL_VOICE_POLICY.json": "runtime",
   "TOOLCHAIN/SYSTEM/config/shared/CLEAN_START.json": "runtime",
   "TOOLCHAIN/SYSTEM/config/shared/CLIENT_PROFILE.example.json": "runtime",
   "TOOLCHAIN/SYSTEM/config/shared/LIMITS.json": "runtime",

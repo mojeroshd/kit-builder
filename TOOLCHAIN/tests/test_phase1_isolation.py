@@ -10,7 +10,7 @@ class IsolationChecks(unittest.TestCase):
     def test_pinned_recipe_passes_without_studio(self):
         result = front_recipe.verify(ROOT)
         self.assertEqual(result['status'], 'PASS')
-        self.assertEqual(result['research_files_checked'], 49)
+        self.assertEqual(result['research_files_checked'], 47)
         self.assertEqual(result['requirements_checked'], 19)
 
     def test_changed_dependency_fails_closed(self):

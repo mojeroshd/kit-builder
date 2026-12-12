@@ -1,0 +1,320 @@
+{
+  "schema": "ledger.optional-evidence-templates.v1",
+  "not_approvals": true,
+  "data_states": [
+    "NOT_REQUESTED",
+    "MISSING",
+    "UNAVAILABLE",
+    "INSUFFICIENT",
+    "UNTESTED",
+    "ZERO",
+    "FAIL",
+    "PASS"
+  ],
+  "demand_card": {
+    "candidate": null,
+    "video_id": null,
+    "channel_id": null,
+    "url": null,
+    "artifact_sha256": null,
+    "observed_at": null,
+    "provider": null,
+    "rule_version": null,
+    "eligibility_window": null,
+    "format_policy": null,
+    "numerator": null,
+    "denominator": null,
+    "baseline_ids": [],
+    "baseline_n": null,
+    "target_excluded": null,
+    "promise_match": null,
+    "allowed_promise_matches": [
+      "DIRECT",
+      "TRANSFERABLE_MECHANISM",
+      "ADJACENT"
+    ],
+    "source_excerpt_or_timestamp": null,
+    "editorial_origin_id": null,
+    "origin_evidence": null,
+    "contradictions": [],
+    "state": "NOT_REQUESTED",
+    "next_decision": null
+  },
+  "pattern": {
+    "examples": [],
+    "comparable_counterexamples": [],
+    "counterexamples_state": "NOT_COLLECTED",
+    "knowns": [],
+    "unknowns": [],
+    "next_falsifiable_test": null,
+    "causality": "NOT_ESTABLISHED"
+  },
+  "claim_review": {
+    "transcript_timestamp": null,
+    "exact_claim": null,
+    "source_locator": null,
+    "read_scope": null,
+    "units_period_basis": null,
+    "citation_fidelity": "UNTESTED",
+    "causal_support": "UNTESTED",
+    "version_comparability": null,
+    "uncertainty": null
+  },
+  "semantic_annotation": {
+    "source_cues": [],
+    "suggested_boundary_seconds": null,
+    "reviewer_decision": null,
+    "modality": "TEXT_ONLY",
+    "hook_or_payoff": "UNTESTED",
+    "not_fixed_15_seconds": true
+  },
+  "comment_annotation": {
+    "id": null,
+    "excerpt": null,
+    "source_reference": null,
+    "observed_at": null,
+    "video_timestamp": null,
+    "public_engagement": null,
+    "sampling_method": null,
+    "truncation_limits": null,
+    "labels": [],
+    "verification": "UNTESTED",
+    "verification_source_refs": [],
+    "audience_prevalence": null,
+    "review": {
+      "status": "UNTESTED",
+      "method": "NOT_REVIEWED",
+      "reviewer_id": null,
+      "limitations": "Not reviewed; structural validation is not factual verification or human review."
+    }
+  },
+  "coverage": {
+    "window": null,
+    "order": null,
+    "pages": null,
+    "returned": null,
+    "unique": null,
+    "metadata_available": null,
+    "missing_publication_dates": null,
+    "oldest_observed": null,
+    "newest_observed": null,
+    "truncated": null,
+    "full_market_census": false
+  },
+  "saturation": {
+    "collected_ids": [],
+    "batch_provenance": [],
+    "question_excerpts": [],
+    "chapter_candidates": [],
+    "novelty": null,
+    "independent_origins": null,
+    "gap_conclusion": null
+  },
+  "research_story": {
+    "schema": "ledger.research-story.v1",
+    "run_key": null,
+    "claim_ledger": null,
+    "sources": [],
+    "questions": [],
+    "concepts": [],
+    "comments": [],
+    "review": {
+      "status": "UNTESTED",
+      "method": "NOT_REVIEWED",
+      "reviewer_id": null,
+      "limitations": "Not reviewed; structural validation is not factual verification or human review."
+    }
+  },
+  "research_source": {
+    "id": null,
+    "kind": null,
+    "reference": null,
+    "locator": null,
+    "accessed": "unavailable",
+    "excerpt": null,
+    "evidence_file": null,
+    "sha256": null,
+    "limitations": null
+  },
+  "research_question": {
+    "id": null,
+    "question": null,
+    "origin": {
+      "kind": null,
+      "reference": null
+    },
+    "proposed_answer": null,
+    "claim_refs": [],
+    "payoff": null,
+    "placement": null,
+    "limitations": null,
+    "review": {
+      "status": "UNTESTED",
+      "method": "NOT_REVIEWED",
+      "reviewer_id": null,
+      "limitations": "Not reviewed; structural validation is not factual verification or human review."
+    }
+  },
+  "early_packaging_concept": {
+    "id": null,
+    "title": null,
+    "visual_concept": null,
+    "angle": null,
+    "curiosity_gap": null,
+    "audience_promise": null,
+    "payoff_placement": null,
+    "risk": null,
+    "thumbnail_text": "",
+    "claim_refs": [],
+    "question_refs": [],
+    "review": {
+      "status": "UNTESTED",
+      "method": "NOT_REVIEWED",
+      "reviewer_id": null,
+      "limitations": "Not reviewed; structural validation is not factual verification or human review."
+    }
+  },
+  "topic_decision": {
+    "schema": "ledger.topic-decision.v1",
+    "decision": null,
+    "eligibility": {
+      "channel_fit": {
+        "state": "UNKNOWN",
+        "basis": null
+      },
+      "evidence": {
+        "state": "UNKNOWN",
+        "basis": null
+      },
+      "permissions": {
+        "state": "UNKNOWN",
+        "basis": null
+      },
+      "production_feasibility": {
+        "state": "UNKNOWN",
+        "basis": null
+      }
+    },
+    "comparison": {
+      "demand": {
+        "state": "UNKNOWN",
+        "note": null,
+        "reference": null,
+        "value": null
+      },
+      "evidence_quality": {
+        "state": "UNKNOWN",
+        "note": null,
+        "reference": null,
+        "value": null
+      },
+      "differentiation": {
+        "state": "UNKNOWN",
+        "note": null,
+        "reference": null,
+        "value": null
+      },
+      "production_cost": {
+        "state": "UNKNOWN",
+        "note": null,
+        "reference": null,
+        "value": null
+      }
+    },
+    "unknowns": [],
+    "next_material_action": null,
+    "cumulative_budget_reference": null,
+    "selection": {
+      "policy": "audience-selection.v1",
+      "route": null,
+      "audience": null,
+      "viewing_context": "UNKNOWN",
+      "reason_to_choose": null,
+      "proof_claim_refs": [],
+      "market_basis": {
+        "confidence": "UNKNOWN",
+        "reference": null,
+        "relevance": null,
+        "basis": null,
+        "source_relationship": "UNKNOWN",
+        "audience_overlap": "UNKNOWN",
+        "overlap_reference": null,
+        "witness_videos": [
+          {
+            "video_id": null,
+            "channel_id": null,
+            "views": null,
+            "subscribers": null,
+            "published_at": null,
+            "transferability_basis": null
+          }
+        ],
+        "counter_examples": []
+      },
+      "test_plan": {
+        "resource_boundary": null,
+        "falsifier": null,
+        "post_publication_observation": null,
+        "stop_condition": null
+      },
+      "topic_check_topic": null,
+      "topic_check_evidence": {
+        "evidence/topic_check/topic_check.csv": null,
+        "evidence/topic_check/topic_check_videos.csv": null,
+        "evidence/topic_check/manifest.json": null
+      },
+      "editorial_exception_permission": null
+    }
+  },
+  "competitor_comparison_note": {
+    "purpose": "Optional writing scaffold in existing Episode_Research; not a validated schema or independent verification",
+    "read_scope": null,
+    "observations": [],
+    "observation_shape": {
+      "source_ref": null,
+      "locator": null,
+      "exact_excerpt": null,
+      "accessed_scope": null,
+      "limitations": null
+    },
+    "shared_treatment": [],
+    "apparent_conflicts": [],
+    "unanswered_questions": [],
+    "existing_claim_refs": [],
+    "existing_question_refs": [],
+    "decision_relevant_lesson": null,
+    "non_transferable_elements": [],
+    "limitations": null,
+    "review_status": "UNTESTED",
+    "requires_new_collection": false,
+    "factual_correctness": "NOT_PROVEN"
+  },
+  "opening_promise_payoff_note": {
+    "purpose": "Optional writing scaffold linked to an existing packaging concept; no fixed first-15-seconds rule",
+    "concept_ref": null,
+    "source_refs": [],
+    "actual_access_mode": "NOT_REVIEWED",
+    "observed_title_promise": null,
+    "observed_thumbnail": null,
+    "observed_opening_excerpt": null,
+    "opening_locator": null,
+    "opening_read_scope": null,
+    "observed_payoff": null,
+    "payoff_locator": null,
+    "our_opening_plan": null,
+    "our_existing_payoff_placement": null,
+    "existing_claim_refs": [],
+    "limitations": null,
+    "review_status": "UNTESTED",
+    "visual_quality": "NOT_VERIFIED",
+    "ctr_effect": "NOT_ESTABLISHED"
+  },
+  "editorial_exception_document": {
+    "run_key": null,
+    "scope": "editorial-test-route",
+    "decision": null,
+    "topic_check_topic": null,
+    "exception": null,
+    "owner_message_reference": null
+  }
+}

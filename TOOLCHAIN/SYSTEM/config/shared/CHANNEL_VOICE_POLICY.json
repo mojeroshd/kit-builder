@@ -1,0 +1,19 @@
+{
+  "schema": "time-and-ledger.owner-voice-policy.v1",
+  "channel": "Time And Ledger",
+  "authority": "Explicit owner instruction in current session",
+  "voice_provider": "Google Gemini TTS",
+  "voice": "Charon",
+  "style": "Investigative, conversational",
+  "style_location": "Separate speech_metadata.style; not prepended to verbatim narration",
+  "model_selection": "gemini-3.8-flash-tts; free tier only; explicit plan consent required",
+  "execution_constraints": [
+    "No silent fallback voice",
+    "No additional API/cost/render/publication authorization inferred",
+    "Do not replace existing accepted audio automatically",
+    "Keep future voice and style exact unless owner explicitly changes them"
+  ],
+  "effective_scope": "All new commissioned projects of this channel; no retroactive regeneration",
+  "audio_source": "gemini_tts_groq_whisper",
+  "audio_source_note": "Default: kit Gemini TTS synthesis and Groq Whisper alignment selected before synthesis. Owner-supplied WAV and words are an explicit alternative, never an automatic fallback."
+}

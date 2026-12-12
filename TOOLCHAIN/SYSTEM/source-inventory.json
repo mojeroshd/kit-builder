@@ -335,6 +335,7 @@
   "TOOLCHAIN/SYSTEM/config/shared/BACKLOG_STATUS.json",
   "TOOLCHAIN/SYSTEM/config/shared/BRAND_DIRECTION.json",
   "TOOLCHAIN/SYSTEM/config/shared/CHANNEL_PROFILE.json",
+  "TOOLCHAIN/SYSTEM/config/shared/CHANNEL_VOICE_POLICY.json",
   "TOOLCHAIN/SYSTEM/config/shared/CLEAN_START.json",
   "TOOLCHAIN/SYSTEM/config/shared/CLIENT_PROFILE.example.json",
   "TOOLCHAIN/SYSTEM/config/shared/LIMITS.json",
