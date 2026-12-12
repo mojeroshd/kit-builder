@@ -1,0 +1,908 @@
+{
+ "spans": [
+  {
+   "id": "E20_001",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "As this episode is made, in December two thousand twenty-six, the average thirty-year mortgage rate in America stands at seven point two three percent, and consumer prices are rising at three point seven percent a year.",
+   "span_start": 0.0,
+   "span_end": 12.2
+  },
+  {
+   "id": "E20_002",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "For many buyers, that already feels like a wall.",
+   "span_start": 12.2,
+   "span_end": 15.84
+  },
+  {
+   "id": "E20_003",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "Now hold that wall up against October nineteen eighty-one.",
+   "span_start": 15.84,
+   "span_end": 19.84
+  },
+  {
+   "id": "E20_004",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "In the week of the ninth of October, the average thirty-year mortgage rate reached eighteen point six three percent, the highest in Freddie Mac's weekly record.",
+   "span_start": 19.84,
+   "span_end": 28.94
+  },
+  {
+   "id": "E20_005",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "On a one hundred thousand dollar loan, principal and interest alone came to about one thousand five hundred and fifty-nine dollars a month.",
+   "span_start": 28.94,
+   "span_end": 36.26
+  },
+  {
+   "id": "E20_006",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "At today's seven point two three percent, the same loan costs about six hundred and eighty-one dollars.",
+   "span_start": 36.26,
+   "span_end": 42.4
+  },
+  {
+   "id": "E20_007",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "So the question is not only how America got rates that high.",
+   "span_start": 42.4,
+   "span_end": 46.32
+  },
+  {
+   "id": "E20_008",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "It is who paid for bringing inflation down, and who was positioned to gain.",
+   "span_start": 46.32,
+   "span_end": 51.32
+  },
+  {
+   "id": "E20_009",
+   "para": "Question",
+   "beat": "Question",
+   "text": "Here is the question of this episode.",
+   "span_start": 51.32,
+   "span_end": 53.6
+  },
+  {
+   "id": "E20_010",
+   "para": "Question",
+   "beat": "Question",
+   "text": "When a central bank decides that inflation itself is the emergency, and lets interest rates rise until borrowing breaks, where does the bill land?",
+   "span_start": 53.6,
+   "span_end": 62.1
+  },
+  {
+   "id": "E20_011",
+   "para": "Question",
+   "beat": "Question",
+   "text": "It does not land evenly.",
+   "span_start": 62.1,
+   "span_end": 63.76
+  },
+  {
+   "id": "E20_012",
+   "para": "Question",
+   "beat": "Question",
+   "text": "It lands first on people who must borrow, build, plant, or hire.",
+   "span_start": 63.76,
+   "span_end": 68.28
+  },
+  {
+   "id": "E20_013",
+   "para": "Question",
+   "beat": "Question",
+   "text": "It lands later, and differently, on people who hold cash, own bonds, or already locked in an old fixed rate.",
+   "span_start": 68.28,
+   "span_end": 75.154
+  },
+  {
+   "id": "E20_014",
+   "para": "Question",
+   "beat": "Question",
+   "text": "Follow the rate from the Federal Reserve to the mortgage desk, the farm gate, the savings book, and the factory floor, and the Volcker shock becomes a ledger.",
+   "span_start": 75.154,
+   "span_end": 84.654
+  },
+  {
+   "id": "E20_015",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "Paul Volcker was sworn in as chairman of the Federal Reserve on the sixth of August, nineteen seventy-nine.",
+   "span_start": 84.654,
+   "span_end": 90.094
+  },
+  {
+   "id": "E20_016",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "He inherited inflation that was already running at eleven point eight percent a year that month, measured by consumer prices, with unemployment at six percent.",
+   "span_start": 90.094,
+   "span_end": 98.554
+  },
+  {
+   "id": "E20_017",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "The old method had been to nudge the federal funds rate, the overnight rate between banks, and hope money growth followed.",
+   "span_start": 98.554,
+   "span_end": 105.234
+  },
+  {
+   "id": "E20_018",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "Volcker and the Federal Open Market Committee changed the method.",
+   "span_start": 105.234,
+   "span_end": 108.494
+  },
+  {
+   "id": "E20_019",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "On Saturday, the sixth of October, nineteen seventy-nine, in an unscheduled meeting announced that evening, they shifted the emphasis to controlling the supply of bank reserves and let the federal funds rate fluctuate far more widely.",
+   "span_start": 108.494,
+   "span_end": 120.694
+  },
+  {
+   "id": "E20_020",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "The same package raised the discount rate from eleven percent to twelve percent, and put an eight percent marginal reserve requirement on increases in managed liabilities, the wholesale funding banks had used to finance rapid credit growth.",
+   "span_start": 120.694,
+   "span_end": 133.834
+  },
+  {
+   "id": "E20_021",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "Markets called it the Saturday Night Special.",
+   "span_start": 133.834,
+   "span_end": 135.854
+  },
+  {
+   "id": "E20_022",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "The name was theater.",
+   "span_start": 135.854,
+   "span_end": 137.274
+  },
+  {
+   "id": "E20_023",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "The mechanism was arithmetic: make reserves scarce, and let the price of money go where it had to go.",
+   "span_start": 137.274,
+   "span_end": 144.429
+  },
+  {
+   "id": "E20_024",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "The setting matters.",
+   "span_start": 144.429,
+   "span_end": 146.009
+  },
+  {
+   "id": "E20_025",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "In the weeks before the meeting, the dollar had declined substantially against major currencies, gold had reached record highs, and money and bank credit were still expanding rapidly.",
+   "span_start": 146.009,
+   "span_end": 155.249
+  },
+  {
+   "id": "E20_026",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "Inflation was no longer only a price problem.",
+   "span_start": 155.249,
+   "span_end": 157.929
+  },
+  {
+   "id": "E20_027",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "It was an expectation built into wage demands, loan contracts, and the decision to buy now rather than later.",
+   "span_start": 157.929,
+   "span_end": 164.189
+  },
+  {
+   "id": "E20_028",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "That is why a merely firm rate was not enough.",
+   "span_start": 164.189,
+   "span_end": 166.849
+  },
+  {
+   "id": "E20_029",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "The Fed had to convince lenders that it would not retreat at the first rise in unemployment, because if lenders expected retreat, they would keep demanding compensation for future inflation, and long rates would stay high even while the economy weakened.",
+   "span_start": 166.849,
+   "span_end": 179.229
+  },
+  {
+   "id": "E20_030",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "It went up, then down, then up harder.",
+   "span_start": 179.229,
+   "span_end": 182.129
+  },
+  {
+   "id": "E20_031",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "The federal funds rate averaged eleven point four three percent in September nineteen seventy-nine.",
+   "span_start": 182.129,
+   "span_end": 187.129
+  },
+  {
+   "id": "E20_032",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "By April nineteen eighty it averaged seventeen point six one percent.",
+   "span_start": 187.129,
+   "span_end": 191.029
+  },
+  {
+   "id": "E20_033",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "Then came a sharp first recession, helped by credit controls imposed by the Carter administration in March nineteen eighty, and the Fed eased.",
+   "span_start": 191.029,
+   "span_end": 198.489
+  },
+  {
+   "id": "E20_034",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "That retreat is part of the story, not a footnote.",
+   "span_start": 198.489,
+   "span_end": 201.549
+  },
+  {
+   "id": "E20_035",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "In late nineteen eighty the Fed tightened again, and this time it stayed.",
+   "span_start": 201.549,
+   "span_end": 205.549
+  },
+  {
+   "id": "E20_036",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "The federal funds rate averaged nineteen point one zero percent in June nineteen eighty-one, its highest monthly average in the Board's record.",
+   "span_start": 205.549,
+   "span_end": 212.529
+  },
+  {
+   "id": "E20_037",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "The prime rate banks charged their best business borrowers averaged twenty point five zero percent in August nineteen eighty-one.",
+   "span_start": 212.529,
+   "span_end": 219.503
+  },
+  {
+   "id": "E20_038",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "Mortgages followed the same road.",
+   "span_start": 219.503,
+   "span_end": 221.623
+  },
+  {
+   "id": "E20_039",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "Their average for nineteen eighty-one as a whole was sixteen point six four percent, before the weekly peak of eighteen point six three.",
+   "span_start": 221.623,
+   "span_end": 229.023
+  },
+  {
+   "id": "E20_040",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "Inflation, meanwhile, refused to fall on command.",
+   "span_start": 229.023,
+   "span_end": 233.063
+  },
+  {
+   "id": "E20_041",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "Consumer prices rose fourteen point eight percent in the year to March nineteen eighty, and thirteen point five percent on average across nineteen eighty.",
+   "span_start": 233.063,
+   "span_end": 241.603
+  },
+  {
+   "id": "E20_042",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "Only later did the annual average fall to three point two percent in nineteen eighty-three.",
+   "span_start": 241.603,
+   "span_end": 246.603
+  },
+  {
+   "id": "E20_043",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "The cure worked.",
+   "span_start": 246.603,
+   "span_end": 247.883
+  },
+  {
+   "id": "E20_044",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "It did not work quickly, and it did not work for free.",
+   "span_start": 247.883,
+   "span_end": 251.463
+  },
+  {
+   "id": "E20_045",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Start with the homebuyer and the builder.",
+   "span_start": 251.463,
+   "span_end": 253.643
+  },
+  {
+   "id": "E20_046",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "New housing starts fell from just over two million in nineteen seventy-eight to one million and sixty-two thousand in nineteen eighty-two, a fall of about forty-seven percent.",
+   "span_start": 253.643,
+   "span_end": 263.103
+  },
+  {
+   "id": "E20_047",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Builders mailed pieces of two-by-four lumber to the Fed.",
+   "span_start": 263.103,
+   "span_end": 266.243
+  },
+  {
+   "id": "E20_048",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Car dealers sent coffins containing the keys of unsold cars.",
+   "span_start": 266.243,
+   "span_end": 270.523
+  },
+  {
+   "id": "E20_049",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Farmers protested at the Fed's headquarters.",
+   "span_start": 270.523,
+   "span_end": 273.383
+  },
+  {
+   "id": "E20_050",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Workers paid in a different currency: their jobs.",
+   "span_start": 273.383,
+   "span_end": 276.923
+  },
+  {
+   "id": "E20_051",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Goods-producing industries held about thirty percent of employment but suffered ninety percent of job losses in nineteen eighty-two.",
+   "span_start": 276.923,
+   "span_end": 284.403
+  },
+  {
+   "id": "E20_052",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "By the end of that year, unemployment stood at twenty-two percent in residential construction and twenty-four percent in autos.",
+   "span_start": 284.403,
+   "span_end": 291.257
+  },
+  {
+   "id": "E20_053",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "For the whole economy, unemployment reached ten point eight percent in November and December nineteen eighty-two.",
+   "span_start": 291.257,
+   "span_end": 296.958
+  },
+  {
+   "id": "E20_054",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Payrolls fell by two million eight hundred and thirty thousand between July nineteen eighty-one and December nineteen eighty-two.",
+   "span_start": 296.958,
+   "span_end": 303.438
+  },
+  {
+   "id": "E20_055",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Farmers paid on a slower fuse.",
+   "span_start": 303.438,
+   "span_end": 305.358
+  },
+  {
+   "id": "E20_056",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "They had borrowed in the nineteen seventies against rising land.",
+   "span_start": 305.358,
+   "span_end": 308.958
+  },
+  {
+   "id": "E20_057",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Then high rates, an overvalued dollar, and falling exports turned the collateral against them.",
+   "span_start": 308.958,
+   "span_end": 314.478
+  },
+  {
+   "id": "E20_058",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "The average real value of farmland fell twenty-nine percent between nineteen eighty and nineteen eighty-four.",
+   "span_start": 314.478,
+   "span_end": 319.758
+  },
+  {
+   "id": "E20_059",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "In Nebraska, it fell to half its nineteen eighty value.",
+   "span_start": 319.758,
+   "span_end": 323.438
+  },
+  {
+   "id": "E20_060",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Agricultural bank failures rose from seven in nineteen eighty-three to thirty-two in nineteen eighty-four and sixty-eight in nineteen eighty-five.",
+   "span_start": 323.438,
+   "span_end": 331.478
+  },
+  {
+   "id": "E20_061",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "The shock began in nineteen seventy-nine.",
+   "span_start": 331.478,
+   "span_end": 333.778
+  },
+  {
+   "id": "E20_062",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "On the farm, the worst of the bill arrived years later.",
+   "span_start": 333.778,
+   "span_end": 337.638
+  },
+  {
+   "id": "E20_063",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "The political bill arrived at once.",
+   "span_start": 337.638,
+   "span_end": 340.197
+  },
+  {
+   "id": "E20_064",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Members of Congress accused the Fed of destroying small business and Middle America.",
+   "span_start": 340.197,
+   "span_end": 345.138
+  },
+  {
+   "id": "E20_065",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "One threatened a bill to impeach Volcker and most of the other governors.",
+   "span_start": 345.138,
+   "span_end": 347.998
+  },
+  {
+   "id": "E20_066",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "By the summer of nineteen eighty-two, the House majority leader was calling for Volcker's resignation.",
+   "span_start": 347.998,
+   "span_end": 352.998
+  },
+  {
+   "id": "E20_067",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "This pressure is not decoration around the economics.",
+   "span_start": 352.998,
+   "span_end": 356.991
+  },
+  {
+   "id": "E20_068",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "It was the test of the policy.",
+   "span_start": 356.991,
+   "span_end": 359.451
+  },
+  {
+   "id": "E20_069",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Every earlier stop-and-go cycle had taught markets that pain would bring easing.",
+   "span_start": 359.451,
+   "span_end": 364.051
+  },
+  {
+   "id": "E20_070",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Holding course while unemployment climbed toward ten point eight percent was how the Fed proved this cycle was different, and also why the human cost cannot be separated from the credibility it purchased.",
+   "span_start": 364.051,
+   "span_end": 374.851
+  },
+  {
+   "id": "E20_071",
+   "para": "Break",
+   "beat": "Break",
+   "text": "The saver stood on both sides of the line.",
+   "span_start": 374.851,
+   "span_end": 378.291
+  },
+  {
+   "id": "E20_072",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Deposit-rate ceilings still limited what banks and thrifts could pay small savers, a system President Carter had called unfair to the small saver in nineteen seventy-nine.",
+   "span_start": 378.291,
+   "span_end": 386.351
+  },
+  {
+   "id": "E20_073",
+   "para": "Break",
+   "beat": "Break",
+   "text": "If your money stayed in a capped passbook account while inflation ran in double digits, you paid quietly, every month.",
+   "span_start": 386.351,
+   "span_end": 393.051
+  },
+  {
+   "id": "E20_074",
+   "para": "Break",
+   "beat": "Break",
+   "text": "If you moved, the new money market funds offered market rates.",
+   "span_start": 393.051,
+   "span_end": 396.691
+  },
+  {
+   "id": "E20_075",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Their number grew from thirty-six in nineteen seventy-five to ninety in nineteen eighty, and three-month Treasury bills averaged fifteen point five one percent in August nineteen eighty-one.",
+   "span_start": 396.691,
+   "span_end": 405.851
+  },
+  {
+   "id": "E20_076",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Congress began phasing out the ceilings in nineteen eighty, and in nineteen eighty-two it allowed deposit accounts that paid market rates outright.",
+   "span_start": 405.851,
+   "span_end": 414.651
+  },
+  {
+   "id": "E20_077",
+   "para": "Break",
+   "beat": "Break",
+   "text": "The same split divided borrowers.",
+   "span_start": 414.651,
+   "span_end": 415.891
+  },
+  {
+   "id": "E20_078",
+   "para": "Break",
+   "beat": "Break",
+   "text": "A family that had already locked a fixed mortgage at an old rate was protected, and its lender, often a thrift holding long loans funded by short deposits, took the squeeze.",
+   "span_start": 415.891,
+   "span_end": 426.385
+  },
+  {
+   "id": "E20_079",
+   "para": "Break",
+   "beat": "Break",
+   "text": "A buyer at the new rate paid the full price.",
+   "span_start": 426.385,
+   "span_end": 429.565
+  },
+  {
+   "id": "E20_080",
+   "para": "Break",
+   "beat": "Break",
+   "text": "And an investor who bought long Treasury bonds near the peak locked in yields that later looked extraordinary.",
+   "span_start": 429.565,
+   "span_end": 435.645
+  },
+  {
+   "id": "E20_081",
+   "para": "Break",
+   "beat": "Break",
+   "text": "The ten-year Treasury yield averaged fifteen point three two percent in September nineteen eighty-one.",
+   "span_start": 435.645,
+   "span_end": 441.365
+  },
+  {
+   "id": "E20_082",
+   "para": "Break",
+   "beat": "Break",
+   "text": "By December nineteen eighty-two it averaged ten point five four percent, so the bonds bought at the peak had gained in price as well as paying high interest.",
+   "span_start": 441.365,
+   "span_end": 450.465
+  },
+  {
+   "id": "E20_083",
+   "para": "Break",
+   "beat": "Break",
+   "text": "High rates punished debtors who had to refinance.",
+   "span_start": 450.465,
+   "span_end": 452.505
+  },
+  {
+   "id": "E20_084",
+   "para": "Break",
+   "beat": "Break",
+   "text": "They rewarded cash and long bonds bought at the moment of maximum fear.",
+   "span_start": 452.505,
+   "span_end": 456.685
+  },
+  {
+   "id": "E20_085",
+   "para": "Break",
+   "beat": "Break",
+   "text": "The strong dollar cut both ways as well.",
+   "span_start": 456.685,
+   "span_end": 458.925
+  },
+  {
+   "id": "E20_086",
+   "para": "Break",
+   "beat": "Break",
+   "text": "It made imports cheaper for American buyers and foreign travel cheaper for those with dollars, while it made American farm goods and factory goods dearer abroad.",
+   "span_start": 458.925,
+   "span_end": 467.565
+  },
+  {
+   "id": "E20_087",
+   "para": "Break",
+   "beat": "Break",
+   "text": "The same exchange rate that helped a shopper in Ohio hurt an exporter in Iowa.",
+   "span_start": 467.565,
+   "span_end": 472.445
+  },
+  {
+   "id": "E20_088",
+   "para": "Break",
+   "beat": "Break",
+   "text": "There was no single national interest hiding inside the rate.",
+   "span_start": 472.445,
+   "span_end": 476.065
+  },
+  {
+   "id": "E20_089",
+   "para": "Break",
+   "beat": "Break",
+   "text": "There were positions, and the rate repriced every one of them.",
+   "span_start": 476.065,
+   "span_end": 480.165
+  },
+  {
+   "id": "E20_090",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "By October nineteen eighty-two, consumer-price inflation had fallen to five point one percent over the year, and the federal funds rate averaged nine point seven one percent that month and nine point two zero percent in November.",
+   "span_start": 480.165,
+   "span_end": 491.105
+  },
+  {
+   "id": "E20_091",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The Fed let rates fall, housing starts rebounded to one million seven hundred and three thousand in nineteen eighty-three, and unemployment began its decline from the peak.",
+   "span_start": 491.105,
+   "span_end": 500.199
+  },
+  {
+   "id": "E20_092",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "In June nineteen eighty-three, President Reagan announced that he had asked Volcker to accept reappointment, and Volcker served until August nineteen eighty-seven.",
+   "span_start": 500.199,
+   "span_end": 508.159
+  },
+  {
+   "id": "E20_093",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "So settle the account.",
+   "span_start": 508.159,
+   "span_end": 510.019
+  },
+  {
+   "id": "E20_094",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "Who paid?",
+   "span_start": 510.019,
+   "span_end": 511.139
+  },
+  {
+   "id": "E20_095",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The new homebuyer at eighteen point six three percent.",
+   "span_start": 511.139,
+   "span_end": 514.259
+  },
+  {
+   "id": "E20_096",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The builder whose starts vanished.",
+   "span_start": 514.259,
+   "span_end": 516.279
+  },
+  {
+   "id": "E20_097",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The construction and auto worker inside the ninety percent.",
+   "span_start": 516.279,
+   "span_end": 520.199
+  },
+  {
+   "id": "E20_098",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The farmer whose land fell by twenty-nine percent in real terms while his debt stayed nominal.",
+   "span_start": 520.199,
+   "span_end": 526.379
+  },
+  {
+   "id": "E20_099",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The small saver trapped under a ceiling.",
+   "span_start": 526.379,
+   "span_end": 529.279
+  },
+  {
+   "id": "E20_100",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "Who gained?",
+   "span_start": 529.279,
+   "span_end": 530.579
+  },
+  {
+   "id": "E20_101",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The old fixed-rate borrower.",
+   "span_start": 530.579,
+   "span_end": 532.839
+  },
+  {
+   "id": "E20_102",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The saver who escaped into market rates.",
+   "span_start": 532.839,
+   "span_end": 535.259
+  },
+  {
+   "id": "E20_103",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The bond buyer at fifteen point three two percent.",
+   "span_start": 535.259,
+   "span_end": 537.319
+  },
+  {
+   "id": "E20_104",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "And, later, everyone who borrowed, hired, or planned in an economy where double-digit inflation no longer set the terms.",
+   "span_start": 537.319,
+   "span_end": 546.659
+  },
+  {
+   "id": "E20_105",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "That last gain was real, but it was bought with two recessions, and the receipt was not shared equally.",
+   "span_start": 546.659,
+   "span_end": 553.019
+  },
+  {
+   "id": "E20_106",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "That is why the present argument matters.",
+   "span_start": 553.019,
+   "span_end": 556.079
+  },
+  {
+   "id": "E20_107",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "A mortgage rate above seven percent, with inflation at three point seven percent, is not nineteen eighty-one.",
+   "span_start": 556.079,
+   "span_end": 562.199
+  },
+  {
+   "id": "E20_108",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "But the ledger question is the same.",
+   "span_start": 562.199,
+   "span_end": 565.459
+  },
+  {
+   "id": "E20_109",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "If inflation rises again, a central bank can protect the value of money, yet the cost will still be assigned by position: borrower or lender, worker or bondholder, capped saver or market saver, land-rich and cash-poor or liquid and patient.",
+   "span_start": 565.459,
+   "span_end": 583.473
+  },
+  {
+   "id": "E20_110",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "Volcker's lesson is not that pain proves virtue.",
+   "span_start": 583.473,
+   "span_end": 586.053
+  },
+  {
+   "id": "E20_111",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "It is that credibility has a price, and the price is paid by named people in a definite order.",
+   "span_start": 586.053,
+   "span_end": 593.573
+  },
+  {
+   "id": "E20_112",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "Before the next shock, ask who stands where.",
+   "span_start": 593.573,
+   "span_end": 597.453
+  },
+  {
+   "id": "E20_113",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "Next, on Time and Ledger: THE PETRODOLLAR.",
+   "span_start": 597.453,
+   "span_end": 599.97
+  }
+ ]
+}

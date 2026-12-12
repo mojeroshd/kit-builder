@@ -1,0 +1,6551 @@
+{
+ "episode": "E20",
+ "fps": 30,
+ "master_sha256": "772a087cc9afcef6443bacdc0065c656187dd3a14f7c4cddd5d69096d95e28ee",
+ "shots": [
+  {
+   "shot_id": "E20_01",
+   "start": 0.0,
+   "end": 12.2,
+   "duration_s": 12.2,
+   "narration": {
+    "cue_id": "E20_001"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "7.23%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.74,
+       "value": 0
+      },
+      {
+       "at": 7.52,
+       "value": 7.23
+      }
+     ],
+     "out": 12.2,
+     "claim": "C01"
+    },
+    "label": {
+     "text": "30-YEAR MORTGAGE · DECEMBER 2026",
+     "reveal": [
+      3.74,
+      4.44
+     ],
+     "out": 12.2
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "present-mortgage",
+   "asset": {
+    "file": "present-mortgage.jpg"
+   },
+   "credit": "Gabriel Picard"
+  },
+  {
+   "shot_id": "E20_02",
+   "start": 12.2,
+   "end": 19.84,
+   "duration_s": 7.64,
+   "narration": {
+    "cue_ids": [
+     "E20_002",
+     "E20_003"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "For many buyers, that already feels like a wall. Now hold that wall up against October nineteen eighty-one.",
+     "words": [
+      {
+       "text": "For",
+       "at": 0.0
+      },
+      {
+       "text": "many",
+       "at": 0.1
+      },
+      {
+       "text": "buyers,",
+       "at": 0.32
+      },
+      {
+       "text": "that",
+       "at": 0.88
+      },
+      {
+       "text": "already",
+       "at": 1.15
+      },
+      {
+       "text": "feels",
+       "at": 1.62
+      },
+      {
+       "text": "like",
+       "at": 2.04
+      },
+      {
+       "text": "a",
+       "at": 2.26
+      },
+      {
+       "text": "wall.",
+       "at": 2.42
+      },
+      {
+       "text": "Now",
+       "at": 3.64
+      },
+      {
+       "text": "hold",
+       "at": 3.84
+      },
+      {
+       "text": "that",
+       "at": 4.22
+      },
+      {
+       "text": "wall",
+       "at": 4.48
+      },
+      {
+       "text": "up",
+       "at": 4.82
+      },
+      {
+       "text": "against",
+       "at": 5.08
+      },
+      {
+       "text": "October",
+       "at": 5.48
+      },
+      {
+       "text": "nineteen",
+       "at": 6.02
+      },
+      {
+       "text": "eighty-one.",
+       "at": 7.54
+      }
+     ],
+     "zone": "center",
+     "out": 7.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "house-1981",
+   "asset": {
+    "file": "house-1981.jpg"
+   },
+   "credit": "Philip Mallis"
+  },
+  {
+   "shot_id": "E20_03",
+   "start": 19.84,
+   "end": 28.94,
+   "duration_s": 9.1,
+   "narration": {
+    "cue_id": "E20_004"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "18.63%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.42,
+       "value": 7.23
+      },
+      {
+       "at": 5.52,
+       "value": 18.63
+      }
+     ],
+     "out": 9.1,
+     "claim": "C10"
+    },
+    "label": {
+     "text": "30-YEAR MORTGAGE · WEEK OF 9 OCTOBER 1981",
+     "reveal": [
+      3.42,
+      4.12
+     ],
+     "out": 9.1
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "mortgage-house-2",
+   "asset": {
+    "file": "mortgage-house-2.jpg"
+   },
+   "credit": "Rick Obst"
+  },
+  {
+   "shot_id": "E20_04",
+   "start": 28.94,
+   "end": 36.26,
+   "duration_s": 7.32,
+   "narration": {
+    "cue_id": "E20_005"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$1,559",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.68,
+       "value": 0
+      },
+      {
+       "at": 5.98,
+       "value": 1559
+      }
+     ],
+     "out": 7.32,
+     "claim": "C11"
+    },
+    "label": {
+     "text": "$100,000 LOAN · 18.63%",
+     "reveal": [
+      3.68,
+      4.38
+     ],
+     "out": 7.32
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "loan-calc",
+   "asset": {
+    "file": "loan-calc.jpg"
+   },
+   "credit": "Joe Haupt from USA"
+  },
+  {
+   "shot_id": "E20_05",
+   "start": 36.26,
+   "end": 46.32,
+   "duration_s": 10.06,
+   "narration": {
+    "cue_ids": [
+     "E20_006",
+     "E20_007"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$681",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.22,
+       "value": 1559
+      },
+      {
+       "at": 6.14,
+       "value": 681
+      }
+     ],
+     "out": 10.06,
+     "claim": "C11"
+    },
+    "label": {
+     "text": "SAME LOAN AT 7.23% · ABOUT",
+     "reveal": [
+      3.22,
+      3.92
+     ],
+     "out": 10.06
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "present-rate",
+   "asset": {
+    "file": "present-rate.jpg"
+   },
+   "credit": "Rick Obst"
+  },
+  {
+   "shot_id": "E20_06",
+   "start": 46.32,
+   "end": 51.32,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_id": "E20_008"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It is who paid for bringing inflation down, and who was positioned to gain.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "is",
+       "at": 0.1
+      },
+      {
+       "text": "who",
+       "at": 0.22
+      },
+      {
+       "text": "paid",
+       "at": 0.42
+      },
+      {
+       "text": "for",
+       "at": 0.78
+      },
+      {
+       "text": "bringing",
+       "at": 0.96
+      },
+      {
+       "text": "inflation",
+       "at": 1.22
+      },
+      {
+       "text": "down,",
+       "at": 1.64
+      },
+      {
+       "text": "and",
+       "at": 1.98
+      },
+      {
+       "text": "who",
+       "at": 2.76
+      },
+      {
+       "text": "was",
+       "at": 3.04
+      },
+      {
+       "text": "positioned",
+       "at": 3.3
+      },
+      {
+       "text": "to",
+       "at": 3.7
+      },
+      {
+       "text": "gain.",
+       "at": 3.92
+      }
+     ],
+     "zone": "center",
+     "out": 5.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "pressure-fed",
+   "asset": {
+    "file": "pressure-fed.jpg"
+   },
+   "credit": "Tim Evanson"
+  },
+  {
+   "shot_id": "E20_07",
+   "start": 51.32,
+   "end": 62.1,
+   "duration_s": 10.78,
+   "narration": {
+    "cue_ids": [
+     "E20_009",
+     "E20_010"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Here is the question of this episode. When a central bank decides that inflation itself is the emergency, and lets interest rates rise until borrowing breaks, where does the bill land?",
+     "words": [
+      {
+       "text": "Here",
+       "at": 0.0
+      },
+      {
+       "text": "is",
+       "at": 0.18
+      },
+      {
+       "text": "the",
+       "at": 0.34
+      },
+      {
+       "text": "question",
+       "at": 0.46
+      },
+      {
+       "text": "of",
+       "at": 0.86
+      },
+      {
+       "text": "this",
+       "at": 1.04
+      },
+      {
+       "text": "episode.",
+       "at": 1.2
+      },
+      {
+       "text": "When",
+       "at": 2.28
+      },
+      {
+       "text": "a",
+       "at": 2.44
+      },
+      {
+       "text": "central",
+       "at": 2.58
+      },
+      {
+       "text": "bank",
+       "at": 2.88
+      },
+      {
+       "text": "decides",
+       "at": 3.08
+      },
+      {
+       "text": "that",
+       "at": 3.52
+      },
+      {
+       "text": "inflation",
+       "at": 3.7
+      },
+      {
+       "text": "itself",
+       "at": 4.12
+      },
+      {
+       "text": "is",
+       "at": 4.54
+      },
+      {
+       "text": "the",
+       "at": 4.8
+      },
+      {
+       "text": "emergency,",
+       "at": 4.92
+      },
+      {
+       "text": "and",
+       "at": 5.4
+      },
+      {
+       "text": "lets",
+       "at": 6.06
+      },
+      {
+       "text": "interest",
+       "at": 6.26
+      },
+      {
+       "text": "rates",
+       "at": 6.56
+      },
+      {
+       "text": "rise",
+       "at": 6.82
+      },
+      {
+       "text": "until",
+       "at": 7.12
+      },
+      {
+       "text": "borrowing",
+       "at": 7.4
+      },
+      {
+       "text": "breaks,",
+       "at": 7.78
+      },
+      {
+       "text": "where",
+       "at": 9.0
+      },
+      {
+       "text": "does",
+       "at": 9.14
+      },
+      {
+       "text": "the",
+       "at": 9.32
+      },
+      {
+       "text": "bill",
+       "at": 9.48
+      },
+      {
+       "text": "land?",
+       "at": 9.6
+      }
+     ],
+     "zone": "center",
+     "out": 10.78
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "central-bank",
+   "asset": {
+    "file": "central-bank.jpg"
+   },
+   "credit": "Beyond My Ken"
+  },
+  {
+   "shot_id": "E20_08",
+   "start": 62.1,
+   "end": 68.28,
+   "duration_s": 6.18,
+   "narration": {
+    "cue_ids": [
+     "E20_011",
+     "E20_012"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It does not land evenly. It lands first on people who must borrow, build, plant, or hire.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "does",
+       "at": 0.1
+      },
+      {
+       "text": "not",
+       "at": 0.26
+      },
+      {
+       "text": "land",
+       "at": 0.42
+      },
+      {
+       "text": "evenly.",
+       "at": 0.66
+      },
+      {
+       "text": "It",
+       "at": 1.66
+      },
+      {
+       "text": "lands",
+       "at": 1.74
+      },
+      {
+       "text": "first",
+       "at": 1.96
+      },
+      {
+       "text": "on",
+       "at": 2.26
+      },
+      {
+       "text": "people",
+       "at": 2.46
+      },
+      {
+       "text": "who",
+       "at": 2.72
+      },
+      {
+       "text": "must",
+       "at": 2.92
+      },
+      {
+       "text": "borrow,",
+       "at": 3.26
+      },
+      {
+       "text": "build,",
+       "at": 4.0
+      },
+      {
+       "text": "plant,",
+       "at": 4.78
+      },
+      {
+       "text": "or",
+       "at": 5.06
+      },
+      {
+       "text": "hire.",
+       "at": 5.16
+      }
+     ],
+     "zone": "center",
+     "out": 6.18
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "builder-frame",
+   "asset": {
+    "file": "builder-frame.jpg"
+   },
+   "credit": "CEphoto, Uwe Aranas"
+  },
+  {
+   "shot_id": "E20_09",
+   "start": 68.28,
+   "end": 75.154,
+   "duration_s": 6.874,
+   "narration": {
+    "cue_id": "E20_013"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It lands later, and differently, on people who hold cash, own bonds, or already locked in an old fixed rate.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "lands",
+       "at": 0.12
+      },
+      {
+       "text": "later,",
+       "at": 0.32
+      },
+      {
+       "text": "and",
+       "at": 0.89
+      },
+      {
+       "text": "differently,",
+       "at": 1.06
+      },
+      {
+       "text": "on",
+       "at": 1.86
+      },
+      {
+       "text": "people",
+       "at": 1.96
+      },
+      {
+       "text": "who",
+       "at": 2.22
+      },
+      {
+       "text": "hold",
+       "at": 2.38
+      },
+      {
+       "text": "cash,",
+       "at": 2.64
+      },
+      {
+       "text": "own",
+       "at": 3.48
+      },
+      {
+       "text": "bonds,",
+       "at": 3.6
+      },
+      {
+       "text": "or",
+       "at": 4.334
+      },
+      {
+       "text": "already",
+       "at": 4.414
+      },
+      {
+       "text": "locked",
+       "at": 4.774
+      },
+      {
+       "text": "in",
+       "at": 5.154
+      },
+      {
+       "text": "an",
+       "at": 5.274
+      },
+      {
+       "text": "old",
+       "at": 5.454
+      },
+      {
+       "text": "fixed",
+       "at": 5.674
+      },
+      {
+       "text": "rate.",
+       "at": 5.954
+      }
+     ],
+     "zone": "center",
+     "out": 6.874
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "old-borrower",
+   "asset": {
+    "file": "old-borrower.jpg"
+   },
+   "credit": "Frank John Aleksandrowicz"
+  },
+  {
+   "shot_id": "E20_10",
+   "start": 75.154,
+   "end": 84.654,
+   "duration_s": 9.5,
+   "narration": {
+    "cue_id": "E20_014"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Follow the rate from the Federal Reserve to the mortgage desk, the farm gate, the savings book, and the factory floor, and the Volcker shock becomes a ledger.",
+     "words": [
+      {
+       "text": "Follow",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.26
+      },
+      {
+       "text": "rate",
+       "at": 0.44
+      },
+      {
+       "text": "from",
+       "at": 0.6
+      },
+      {
+       "text": "the",
+       "at": 0.78
+      },
+      {
+       "text": "Federal",
+       "at": 0.96
+      },
+      {
+       "text": "Reserve",
+       "at": 1.16
+      },
+      {
+       "text": "to",
+       "at": 1.42
+      },
+      {
+       "text": "the",
+       "at": 1.86
+      },
+      {
+       "text": "mortgage",
+       "at": 2.0
+      },
+      {
+       "text": "desk,",
+       "at": 2.28
+      },
+      {
+       "text": "the",
+       "at": 3.14
+      },
+      {
+       "text": "farm",
+       "at": 3.3
+      },
+      {
+       "text": "gate,",
+       "at": 3.54
+      },
+      {
+       "text": "the",
+       "at": 4.26
+      },
+      {
+       "text": "savings",
+       "at": 4.4
+      },
+      {
+       "text": "book,",
+       "at": 4.68
+      },
+      {
+       "text": "and",
+       "at": 5.386
+      },
+      {
+       "text": "the",
+       "at": 5.52
+      },
+      {
+       "text": "factory",
+       "at": 5.6
+      },
+      {
+       "text": "floor,",
+       "at": 5.9
+      },
+      {
+       "text": "and",
+       "at": 6.766
+      },
+      {
+       "text": "the",
+       "at": 6.86
+      },
+      {
+       "text": "Volcker",
+       "at": 7.08
+      },
+      {
+       "text": "shock",
+       "at": 7.28
+      },
+      {
+       "text": "becomes",
+       "at": 7.796
+      },
+      {
+       "text": "a",
+       "at": 8.1
+      },
+      {
+       "text": "ledger.",
+       "at": 8.42
+      }
+     ],
+     "zone": "center",
+     "out": 9.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "factory-floor",
+   "asset": {
+    "file": "factory-floor.jpg"
+   },
+   "credit": "David Hiser"
+  },
+  {
+   "shot_id": "E20_11",
+   "start": 84.654,
+   "end": 90.094,
+   "duration_s": 5.44,
+   "narration": {
+    "cue_id": "E20_015"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "band_none": "contact sheet as document evidence; narration quotes no line from this page",
+    "caption": {
+     "text": "SWEARING IN CEREMONY · 6 AUGUST 1979",
+     "reveal": [
+      1.54,
+      2.34
+     ],
+     "out": 5.44
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.9705
+   },
+   "asset_id": "carter-volcker",
+   "asset": {
+    "file": "carter-volcker.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E20_12",
+   "start": 90.094,
+   "end": 98.554,
+   "duration_s": 8.46,
+   "narration": {
+    "cue_id": "E20_016"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "11.8%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.58,
+       "value": 0
+      },
+      {
+       "at": 3.04,
+       "value": 11.8
+      }
+     ],
+     "out": 8.46,
+     "claim": "C04"
+    },
+    "label": {
+     "text": "INFLATION · AUGUST 1979 · CPI YEAR OVER YEAR",
+     "reveal": [
+      1.58,
+      2.2800000000000002
+     ],
+     "out": 8.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "gas-line-1979",
+   "asset": {
+    "file": "gas-line-1979.jpg"
+   },
+   "credit": "Warren K. Leffler"
+  },
+  {
+   "shot_id": "E20_13",
+   "start": 98.554,
+   "end": 105.234,
+   "duration_s": 6.68,
+   "narration": {
+    "cue_id": "E20_017"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The old method had been to nudge the federal funds rate, the overnight rate between banks, and hope money growth followed.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "old",
+       "at": 0.14
+      },
+      {
+       "text": "method",
+       "at": 0.34
+      },
+      {
+       "text": "had",
+       "at": 0.62
+      },
+      {
+       "text": "been",
+       "at": 0.82
+      },
+      {
+       "text": "to",
+       "at": 0.98
+      },
+      {
+       "text": "nudge",
+       "at": 1.24
+      },
+      {
+       "text": "the",
+       "at": 1.6
+      },
+      {
+       "text": "federal",
+       "at": 1.76
+      },
+      {
+       "text": "funds",
+       "at": 2.04
+      },
+      {
+       "text": "rate,",
+       "at": 2.36
+      },
+      {
+       "text": "the",
+       "at": 2.92
+      },
+      {
+       "text": "overnight",
+       "at": 2.98
+      },
+      {
+       "text": "rate",
+       "at": 3.24
+      },
+      {
+       "text": "between",
+       "at": 3.48
+      },
+      {
+       "text": "banks,",
+       "at": 3.72
+      },
+      {
+       "text": "and",
+       "at": 4.52
+      },
+      {
+       "text": "hope",
+       "at": 4.6
+      },
+      {
+       "text": "money",
+       "at": 4.9
+      },
+      {
+       "text": "growth",
+       "at": 5.26
+      },
+      {
+       "text": "followed.",
+       "at": 5.5
+      }
+     ],
+     "zone": "center",
+     "out": 6.68
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "bank-exterior",
+   "asset": {
+    "file": "bank-exterior.jpg"
+   },
+   "credit": "Ceeseven"
+  },
+  {
+   "shot_id": "E20_14",
+   "start": 105.234,
+   "end": 108.494,
+   "duration_s": 3.26,
+   "narration": {
+    "cue_id": "E20_018"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Volcker and the Federal Open Market Committee changed the method.",
+     "words": [
+      {
+       "text": "Volcker",
+       "at": 0.0
+      },
+      {
+       "text": "and",
+       "at": 0.24
+      },
+      {
+       "text": "the",
+       "at": 0.46
+      },
+      {
+       "text": "Federal",
+       "at": 0.58
+      },
+      {
+       "text": "Open",
+       "at": 0.86
+      },
+      {
+       "text": "Market",
+       "at": 1.02
+      },
+      {
+       "text": "Committee",
+       "at": 1.3
+      },
+      {
+       "text": "changed",
+       "at": 1.62
+      },
+      {
+       "text": "the",
+       "at": 2.18
+      },
+      {
+       "text": "method.",
+       "at": 2.36
+      }
+     ],
+     "zone": "center",
+     "out": 3.26
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "fomc-room",
+   "asset": {
+    "file": "fomc-room.jpg"
+   },
+   "credit": "Federalreserve"
+  },
+  {
+   "shot_id": "E20_15",
+   "start": 108.494,
+   "end": 120.694,
+   "duration_s": 12.2,
+   "narration": {
+    "cue_id": "E20_019"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "6 OCTOBER 1979",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 12.2,
+     "subline": "UNSCHEDULED FOMC MEETING"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "fed-building",
+   "asset": {
+    "file": "fed-building.jpg"
+   },
+   "credit": "Federalreserve"
+  },
+  {
+   "shot_id": "E20_16",
+   "start": 120.694,
+   "end": 133.834,
+   "duration_s": 13.14,
+   "narration": {
+    "cue_id": "E20_020"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "12%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.56,
+       "value": 11
+      },
+      {
+       "at": 3.26,
+       "value": 12
+      }
+     ],
+     "out": 13.14,
+     "claim": "C06"
+    },
+    "label": {
+     "text": "DISCOUNT RATE · 6 OCTOBER 1979",
+     "reveal": [
+      1.56,
+      2.26
+     ],
+     "out": 13.14
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "congress-law",
+   "asset": {
+    "file": "congress-law.jpg"
+   },
+   "credit": "Noclip"
+  },
+  {
+   "shot_id": "E20_17",
+   "start": 133.834,
+   "end": 135.854,
+   "duration_s": 2.02,
+   "narration": {
+    "cue_id": "E20_021"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"Saturday Night Special\"",
+     "reveal": [
+      0.05,
+      0.35
+     ],
+     "out": 2.02
+    },
+    "attribution": {
+     "text": "MARKETS · OCTOBER 1979",
+     "reveal": [
+      0.2,
+      0.4
+     ],
+     "out": 2.02
+    }
+   }
+  },
+  {
+   "shot_id": "E20_18",
+   "start": 135.854,
+   "end": 144.429,
+   "duration_s": 8.575,
+   "narration": {
+    "cue_ids": [
+     "E20_022",
+     "E20_023"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The name was theater. The mechanism was arithmetic: make reserves scarce, and let the price of money go where it had to go.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.556
+      },
+      {
+       "text": "name",
+       "at": 0.64
+      },
+      {
+       "text": "was",
+       "at": 0.86
+      },
+      {
+       "text": "theater.",
+       "at": 1.06
+      },
+      {
+       "text": "The",
+       "at": 1.886
+      },
+      {
+       "text": "mechanism",
+       "at": 2.0
+      },
+      {
+       "text": "was",
+       "at": 2.46
+      },
+      {
+       "text": "arithmetic:",
+       "at": 2.78
+      },
+      {
+       "text": "make",
+       "at": 3.926
+      },
+      {
+       "text": "reserves",
+       "at": 4.1
+      },
+      {
+       "text": "scarce,",
+       "at": 4.46
+      },
+      {
+       "text": "and",
+       "at": 4.9
+      },
+      {
+       "text": "let",
+       "at": 5.36
+      },
+      {
+       "text": "the",
+       "at": 5.5
+      },
+      {
+       "text": "price",
+       "at": 5.64
+      },
+      {
+       "text": "of",
+       "at": 5.88
+      },
+      {
+       "text": "money",
+       "at": 5.98
+      },
+      {
+       "text": "go",
+       "at": 6.2
+      },
+      {
+       "text": "where",
+       "at": 6.48
+      },
+      {
+       "text": "it",
+       "at": 6.695
+      },
+      {
+       "text": "had",
+       "at": 6.855
+      },
+      {
+       "text": "to",
+       "at": 7.035
+      },
+      {
+       "text": "go.",
+       "at": 7.195
+      }
+     ],
+     "zone": "center",
+     "out": 8.575
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "eccles-1",
+   "asset": {
+    "file": "eccles-1.jpg"
+   },
+   "credit": "AgnosticPreachersKid"
+  },
+  {
+   "shot_id": "E20_19",
+   "start": 144.429,
+   "end": 155.249,
+   "duration_s": 10.82,
+   "narration": {
+    "cue_ids": [
+     "E20_024",
+     "E20_025"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The setting matters. In the weeks before the meeting, the dollar had declined substantially against major currencies, gold had reached record highs, and money and bank credit were still expanding rapidly.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "setting",
+       "at": 0.16
+      },
+      {
+       "text": "matters.",
+       "at": 0.46
+      },
+      {
+       "text": "In",
+       "at": 1.58
+      },
+      {
+       "text": "the",
+       "at": 1.68
+      },
+      {
+       "text": "weeks",
+       "at": 1.78
+      },
+      {
+       "text": "before",
+       "at": 1.96
+      },
+      {
+       "text": "the",
+       "at": 2.36
+      },
+      {
+       "text": "meeting,",
+       "at": 2.5
+      },
+      {
+       "text": "the",
+       "at": 3.02
+      },
+      {
+       "text": "dollar",
+       "at": 3.06
+      },
+      {
+       "text": "had",
+       "at": 3.3
+      },
+      {
+       "text": "declined",
+       "at": 3.48
+      },
+      {
+       "text": "substantially",
+       "at": 3.88
+      },
+      {
+       "text": "against",
+       "at": 4.52
+      },
+      {
+       "text": "major",
+       "at": 4.86
+      },
+      {
+       "text": "currencies,",
+       "at": 5.2
+      },
+      {
+       "text": "gold",
+       "at": 6.26
+      },
+      {
+       "text": "had",
+       "at": 6.44
+      },
+      {
+       "text": "reached",
+       "at": 6.62
+      },
+      {
+       "text": "record",
+       "at": 6.84
+      },
+      {
+       "text": "highs,",
+       "at": 7.16
+      },
+      {
+       "text": "and",
+       "at": 7.48
+      },
+      {
+       "text": "money",
+       "at": 7.9
+      },
+      {
+       "text": "and",
+       "at": 8.14
+      },
+      {
+       "text": "bank",
+       "at": 8.34
+      },
+      {
+       "text": "credit",
+       "at": 8.56
+      },
+      {
+       "text": "were",
+       "at": 8.86
+      },
+      {
+       "text": "still",
+       "at": 9.0
+      },
+      {
+       "text": "expanding",
+       "at": 9.24
+      },
+      {
+       "text": "rapidly.",
+       "at": 9.62
+      }
+     ],
+     "zone": "center",
+     "out": 10.82
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "gold-bars-1",
+   "asset": {
+    "file": "gold-bars-1.jpg"
+   },
+   "credit": "Unknown author Unknown author or not provided"
+  },
+  {
+   "shot_id": "E20_20",
+   "start": 155.249,
+   "end": 164.189,
+   "duration_s": 8.94,
+   "narration": {
+    "cue_ids": [
+     "E20_026",
+     "E20_027"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Inflation was no longer only a price problem. It was an expectation built into wage demands, loan contracts, and the decision to buy now rather than later.",
+     "words": [
+      {
+       "text": "Inflation",
+       "at": 0.0
+      },
+      {
+       "text": "was",
+       "at": 0.36
+      },
+      {
+       "text": "no",
+       "at": 0.6
+      },
+      {
+       "text": "longer",
+       "at": 0.74
+      },
+      {
+       "text": "only",
+       "at": 1.02
+      },
+      {
+       "text": "a",
+       "at": 1.32
+      },
+      {
+       "text": "price",
+       "at": 1.5
+      },
+      {
+       "text": "problem.",
+       "at": 1.76
+      },
+      {
+       "text": "It",
+       "at": 2.73
+      },
+      {
+       "text": "was",
+       "at": 2.73
+      },
+      {
+       "text": "an",
+       "at": 2.82
+      },
+      {
+       "text": "expectation",
+       "at": 2.94
+      },
+      {
+       "text": "built",
+       "at": 3.6
+      },
+      {
+       "text": "into",
+       "at": 3.94
+      },
+      {
+       "text": "wage",
+       "at": 4.14
+      },
+      {
+       "text": "demands,",
+       "at": 4.48
+      },
+      {
+       "text": "loan",
+       "at": 5.18
+      },
+      {
+       "text": "contracts,",
+       "at": 5.36
+      },
+      {
+       "text": "and",
+       "at": 6.38
+      },
+      {
+       "text": "the",
+       "at": 6.46
+      },
+      {
+       "text": "decision",
+       "at": 6.56
+      },
+      {
+       "text": "to",
+       "at": 6.9
+      },
+      {
+       "text": "buy",
+       "at": 7.06
+      },
+      {
+       "text": "now",
+       "at": 7.22
+      },
+      {
+       "text": "rather",
+       "at": 7.54
+      },
+      {
+       "text": "than",
+       "at": 7.82
+      },
+      {
+       "text": "later.",
+       "at": 8.02
+      }
+     ],
+     "zone": "center",
+     "out": 8.94
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "treasury-bill",
+   "asset": {
+    "file": "treasury-bill.jpg"
+   },
+   "credit": "JHerbstman"
+  },
+  {
+   "shot_id": "E20_21",
+   "start": 164.189,
+   "end": 166.849,
+   "duration_s": 2.66,
+   "narration": {
+    "cue_id": "E20_028"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "That is why a merely firm rate was not enough.",
+     "words": [
+      {
+       "text": "That",
+       "at": 0.0
+      },
+      {
+       "text": "is",
+       "at": 0.14
+      },
+      {
+       "text": "why",
+       "at": 0.28
+      },
+      {
+       "text": "a",
+       "at": 0.44
+      },
+      {
+       "text": "merely",
+       "at": 0.64
+      },
+      {
+       "text": "firm",
+       "at": 0.86
+      },
+      {
+       "text": "rate",
+       "at": 1.24
+      },
+      {
+       "text": "was",
+       "at": 1.48
+      },
+      {
+       "text": "not",
+       "at": 1.66
+      },
+      {
+       "text": "enough.",
+       "at": 1.78
+      }
+     ],
+     "zone": "center",
+     "out": 2.66
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "lender-desk",
+   "asset": {
+    "file": "lender-desk.jpg"
+   },
+   "credit": "Hibbard, Charles J"
+  },
+  {
+   "shot_id": "E20_22",
+   "start": 166.849,
+   "end": 172.8888,
+   "duration_s": 6.04,
+   "narration": {
+    "cue_id": "E20_029"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The Fed had to convince lenders that it would not retreat at the first rise in unemployment, because if lenders expected retreat,",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "Fed",
+       "at": 0.1
+      },
+      {
+       "text": "had",
+       "at": 0.26
+      },
+      {
+       "text": "to",
+       "at": 0.44
+      },
+      {
+       "text": "convince",
+       "at": 0.58
+      },
+      {
+       "text": "lenders",
+       "at": 0.9
+      },
+      {
+       "text": "that",
+       "at": 1.24
+      },
+      {
+       "text": "it",
+       "at": 1.46
+      },
+      {
+       "text": "would",
+       "at": 1.5
+      },
+      {
+       "text": "not",
+       "at": 1.62
+      },
+      {
+       "text": "retreat",
+       "at": 1.78
+      },
+      {
+       "text": "at",
+       "at": 2.12
+      },
+      {
+       "text": "the",
+       "at": 2.32
+      },
+      {
+       "text": "first",
+       "at": 2.44
+      },
+      {
+       "text": "rise",
+       "at": 2.66
+      },
+      {
+       "text": "in",
+       "at": 2.96
+      },
+      {
+       "text": "unemployment,",
+       "at": 3.08
+      },
+      {
+       "text": "because",
+       "at": 4.18
+      },
+      {
+       "text": "if",
+       "at": 4.38
+      },
+      {
+       "text": "lenders",
+       "at": 4.58
+      },
+      {
+       "text": "expected",
+       "at": 4.84
+      },
+      {
+       "text": "retreat,",
+       "at": 5.32
+      }
+     ],
+     "zone": "center",
+     "out": 6.04
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "market-trading",
+   "asset": {
+    "file": "market-trading.jpg"
+   },
+   "credit": "Alexandra Studios"
+  },
+  {
+   "shot_id": "E20_23",
+   "start": 172.8888,
+   "end": 179.229,
+   "duration_s": 6.34,
+   "narration": {
+    "cue_id": "E20_029"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "they would keep demanding compensation for future inflation, and long rates would stay high even while the economy weakened.",
+     "words": [
+      {
+       "text": "they",
+       "at": 0.0
+      },
+      {
+       "text": "would",
+       "at": 0.06
+      },
+      {
+       "text": "keep",
+       "at": 0.2
+      },
+      {
+       "text": "demanding",
+       "at": 0.42
+      },
+      {
+       "text": "compensation",
+       "at": 0.76
+      },
+      {
+       "text": "for",
+       "at": 1.32
+      },
+      {
+       "text": "future",
+       "at": 1.68
+      },
+      {
+       "text": "inflation,",
+       "at": 2.0
+      },
+      {
+       "text": "and",
+       "at": 2.9
+      },
+      {
+       "text": "long",
+       "at": 3.06
+      },
+      {
+       "text": "rates",
+       "at": 3.24
+      },
+      {
+       "text": "would",
+       "at": 3.44
+      },
+      {
+       "text": "stay",
+       "at": 3.6
+      },
+      {
+       "text": "high",
+       "at": 3.8
+      },
+      {
+       "text": "even",
+       "at": 4.14
+      },
+      {
+       "text": "while",
+       "at": 4.44
+      },
+      {
+       "text": "the",
+       "at": 4.6
+      },
+      {
+       "text": "economy",
+       "at": 4.76
+      },
+      {
+       "text": "weakened.",
+       "at": 5.16
+      }
+     ],
+     "zone": "center",
+     "out": 6.34
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "prime-bank",
+   "asset": {
+    "file": "prime-bank.jpg"
+   },
+   "credit": "Jim Evans"
+  },
+  {
+   "shot_id": "E20_24",
+   "start": 179.229,
+   "end": 182.129,
+   "duration_s": 2.9,
+   "narration": {
+    "cue_id": "E20_030"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It went up, then down, then up harder.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "went",
+       "at": 0.12
+      },
+      {
+       "text": "up,",
+       "at": 0.28
+      },
+      {
+       "text": "then",
+       "at": 0.651
+      },
+      {
+       "text": "down,",
+       "at": 0.94
+      },
+      {
+       "text": "then",
+       "at": 1.66
+      },
+      {
+       "text": "up",
+       "at": 1.8
+      },
+      {
+       "text": "harder.",
+       "at": 1.98
+      }
+     ],
+     "zone": "center",
+     "out": 2.9
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "retreat-road",
+   "asset": {
+    "file": "retreat-road.jpg"
+   },
+   "credit": "Famartin"
+  },
+  {
+   "shot_id": "E20_25",
+   "start": 182.129,
+   "end": 187.129,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_id": "E20_031"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "11.43%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.98,
+       "value": 0
+      },
+      {
+       "at": 2.9,
+       "value": 11.43
+      }
+     ],
+     "out": 5.0,
+     "claim": "C08"
+    },
+    "label": {
+     "text": "FEDERAL FUNDS · SEPTEMBER 1979",
+     "reveal": [
+      0.98,
+      1.68
+     ],
+     "out": 5.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "bank-interior-70s",
+   "asset": {
+    "file": "bank-interior-70s.jpg"
+   },
+   "credit": "Farragutful"
+  },
+  {
+   "shot_id": "E20_26",
+   "start": 187.129,
+   "end": 191.029,
+   "duration_s": 3.9,
+   "narration": {
+    "cue_id": "E20_032"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "17.61%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 11.43
+      },
+      {
+       "at": 1.56,
+       "value": 17.61
+      }
+     ],
+     "out": 3.9,
+     "claim": "C08"
+    },
+    "label": {
+     "text": "FUNDS · APRIL 1980",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 3.9
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "economy-city",
+   "asset": {
+    "file": "economy-city.jpg"
+   },
+   "credit": "John H. White"
+  },
+  {
+   "shot_id": "E20_27",
+   "start": 191.029,
+   "end": 198.489,
+   "duration_s": 7.46,
+   "narration": {
+    "cue_id": "E20_033"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "JIMMY CARTER",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 7.46,
+     "subline": "PRESIDENT · CREDIT CONTROLS, MARCH 1980"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.28
+    }
+   },
+   "asset_id": "carter-portrait",
+   "asset": {
+    "file": "carter-portrait.jpg"
+   },
+   "credit": "The White House"
+  },
+  {
+   "shot_id": "E20_28",
+   "start": 198.489,
+   "end": 205.549,
+   "duration_s": 7.06,
+   "narration": {
+    "cue_ids": [
+     "E20_034",
+     "E20_035"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "PAUL VOLCKER",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 7.06,
+     "subline": "FEDERAL RESERVE CHAIRMAN"
+    },
+    "focal": {
+     "x": 0.72,
+     "y": 0.3
+    }
+   },
+   "asset_id": "volcker-hero",
+   "asset": {
+    "file": "volcker-hero.jpg"
+   },
+   "credit": "Edmond J. Safra Center for Ethics"
+  },
+  {
+   "shot_id": "E20_29",
+   "start": 205.549,
+   "end": 212.529,
+   "duration_s": 6.98,
+   "narration": {
+    "cue_id": "E20_036"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "19.10%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.96,
+       "value": 17.61
+      },
+      {
+       "at": 2.92,
+       "value": 19.1
+      }
+     ],
+     "out": 6.98,
+     "claim": "C08"
+    },
+    "label": {
+     "text": "FEDERAL FUNDS · JUNE 1981 · HIGHEST MONTHLY AVERAGE",
+     "reveal": [
+      0.96,
+      1.66
+     ],
+     "out": 6.98
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "fed-steps",
+   "asset": {
+    "file": "fed-steps.jpg"
+   },
+   "credit": "Azamus2011"
+  },
+  {
+   "shot_id": "E20_30",
+   "start": 212.529,
+   "end": 219.503,
+   "duration_s": 6.974,
+   "narration": {
+    "cue_id": "E20_037"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "20.50%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.814,
+       "value": 0
+      },
+      {
+       "at": 5.014,
+       "value": 20.5
+      }
+     ],
+     "out": 6.974,
+     "claim": "C09"
+    },
+    "label": {
+     "text": "PRIME RATE · AUGUST 1981",
+     "reveal": [
+      2.814,
+      3.5140000000000002
+     ],
+     "out": 6.974
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "thrift-bank",
+   "asset": {
+    "file": "thrift-bank.jpg"
+   },
+   "credit": "Jeffrey Beall"
+  },
+  {
+   "shot_id": "E20_31",
+   "start": 219.503,
+   "end": 229.023,
+   "duration_s": 9.52,
+   "narration": {
+    "cue_ids": [
+     "E20_038",
+     "E20_039"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "16.64%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 6.6,
+       "value": 16.64
+      }
+     ],
+     "out": 9.52,
+     "claim": "C10"
+    },
+    "label": {
+     "text": "MORTGAGES · 1981 AVERAGE",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 9.52
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "buyer-new-rate",
+   "asset": {
+    "file": "buyer-new-rate.jpg"
+   },
+   "credit": "L Maule"
+  },
+  {
+   "shot_id": "E20_32",
+   "start": 229.023,
+   "end": 241.603,
+   "duration_s": 12.58,
+   "narration": {
+    "cue_ids": [
+     "E20_040",
+     "E20_041"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "13.5%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 6.38,
+       "value": 14.8
+      },
+      {
+       "at": 9.98,
+       "value": 13.5
+      }
+     ],
+     "out": 12.58,
+     "claim": "C12"
+    },
+    "label": {
+     "text": "CPI · 1980 AVERAGE",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 12.58
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "cpi-groceries",
+   "asset": {
+    "file": "cpi-groceries.jpg"
+   },
+   "credit": "Erik Calonius"
+  },
+  {
+   "shot_id": "E20_33",
+   "start": 241.603,
+   "end": 246.603,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_id": "E20_042"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "3.2%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.58,
+       "value": 13.5
+      },
+      {
+       "at": 3.02,
+       "value": 3.2
+      }
+     ],
+     "out": 5.0,
+     "claim": "C12"
+    },
+    "label": {
+     "text": "CPI · 1983 ANNUAL AVERAGE",
+     "reveal": [
+      1.58,
+      2.2800000000000002
+     ],
+     "out": 5.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "supermarket-70s",
+   "asset": {
+    "file": "supermarket-70s.jpg"
+   },
+   "credit": "Erik Calonius"
+  },
+  {
+   "shot_id": "E20_34",
+   "start": 246.603,
+   "end": 251.463,
+   "duration_s": 4.86,
+   "narration": {
+    "cue_ids": [
+     "E20_043",
+     "E20_044"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The cure worked. It did not work quickly, and it did not work for free.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "cure",
+       "at": 0.14
+      },
+      {
+       "text": "worked.",
+       "at": 0.28
+      },
+      {
+       "text": "It",
+       "at": 1.28
+      },
+      {
+       "text": "did",
+       "at": 1.38
+      },
+      {
+       "text": "not",
+       "at": 1.52
+      },
+      {
+       "text": "work",
+       "at": 1.66
+      },
+      {
+       "text": "quickly,",
+       "at": 1.8
+      },
+      {
+       "text": "and",
+       "at": 2.507
+      },
+      {
+       "text": "it",
+       "at": 2.68
+      },
+      {
+       "text": "did",
+       "at": 2.8
+      },
+      {
+       "text": "not",
+       "at": 2.94
+      },
+      {
+       "text": "work",
+       "at": 3.08
+      },
+      {
+       "text": "for",
+       "at": 3.32
+      },
+      {
+       "text": "free.",
+       "at": 3.46
+      }
+     ],
+     "zone": "center",
+     "out": 4.86
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "cure-city",
+   "asset": {
+    "file": "cure-city.jpg"
+   },
+   "credit": "Warren LeMay"
+  },
+  {
+   "shot_id": "E20_35",
+   "start": 251.463,
+   "end": 253.643,
+   "duration_s": 2.18,
+   "narration": {
+    "cue_id": "E20_045"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Start with the homebuyer and the builder.",
+     "words": [
+      {
+       "text": "Start",
+       "at": 0.0
+      },
+      {
+       "text": "with",
+       "at": 0.16
+      },
+      {
+       "text": "the",
+       "at": 0.3
+      },
+      {
+       "text": "homebuyer",
+       "at": 0.42
+      },
+      {
+       "text": "and",
+       "at": 0.88
+      },
+      {
+       "text": "the",
+       "at": 1.0
+      },
+      {
+       "text": "builder.",
+       "at": 1.12
+      }
+     ],
+     "zone": "center",
+     "out": 2.18
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "homebuyer-keys",
+   "asset": {
+    "file": "homebuyer-keys.jpg"
+   },
+   "credit": "Shixart1985"
+  },
+  {
+   "shot_id": "E20_36",
+   "start": 253.643,
+   "end": 263.103,
+   "duration_s": 9.46,
+   "narration": {
+    "cue_id": "E20_046"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "1,062,200",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.16,
+       "value": 2020300
+      },
+      {
+       "at": 5.42,
+       "value": 1062200
+      }
+     ],
+     "out": 9.46,
+     "claim": "C16"
+    },
+    "label": {
+     "text": "HOUSING STARTS · 1982 · DOWN FROM 1978",
+     "reveal": [
+      1.16,
+      1.8599999999999999
+     ],
+     "out": 9.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "housing-starts",
+   "asset": {
+    "file": "housing-starts.jpg"
+   },
+   "credit": "David E. Lucas"
+  },
+  {
+   "shot_id": "E20_37",
+   "start": 263.103,
+   "end": 266.243,
+   "duration_s": 3.14,
+   "narration": {
+    "cue_id": "E20_047"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Builders mailed pieces of two-by-four lumber to the Fed.",
+     "words": [
+      {
+       "text": "Builders",
+       "at": 0.117
+      },
+      {
+       "text": "mailed",
+       "at": 0.5
+      },
+      {
+       "text": "pieces",
+       "at": 0.7
+      },
+      {
+       "text": "of",
+       "at": 0.98
+      },
+      {
+       "text": "two-by-four",
+       "at": 1.18
+      },
+      {
+       "text": "lumber",
+       "at": 1.68
+      },
+      {
+       "text": "to",
+       "at": 1.98
+      },
+      {
+       "text": "the",
+       "at": 2.12
+      },
+      {
+       "text": "Fed.",
+       "at": 2.26
+      }
+     ],
+     "zone": "center",
+     "out": 3.14
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "lumber-2x4",
+   "asset": {
+    "file": "lumber-2x4.jpg"
+   },
+   "credit": "Chris Light"
+  },
+  {
+   "shot_id": "E20_38",
+   "start": 266.243,
+   "end": 270.523,
+   "duration_s": 4.28,
+   "narration": {
+    "cue_id": "E20_048"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Car dealers sent coffins containing the keys of unsold cars.",
+     "words": [
+      {
+       "text": "Car",
+       "at": 0.0
+      },
+      {
+       "text": "dealers",
+       "at": 0.24
+      },
+      {
+       "text": "sent",
+       "at": 0.48
+      },
+      {
+       "text": "coffins",
+       "at": 0.96
+      },
+      {
+       "text": "containing",
+       "at": 1.48
+      },
+      {
+       "text": "the",
+       "at": 1.9
+      },
+      {
+       "text": "keys",
+       "at": 2.14
+      },
+      {
+       "text": "of",
+       "at": 2.38
+      },
+      {
+       "text": "unsold",
+       "at": 2.637
+      },
+      {
+       "text": "cars.",
+       "at": 2.98
+      }
+     ],
+     "zone": "center",
+     "out": 4.28
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "car-lot",
+   "asset": {
+    "file": "car-lot.jpg"
+   },
+   "credit": "Seattle Municipal Archives from Seattle, WA"
+  },
+  {
+   "shot_id": "E20_39",
+   "start": 270.523,
+   "end": 273.383,
+   "duration_s": 2.86,
+   "narration": {
+    "cue_id": "E20_049"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Farmers protested at the Fed's headquarters.",
+     "words": [
+      {
+       "text": "Farmers",
+       "at": 0.0
+      },
+      {
+       "text": "protested",
+       "at": 0.527
+      },
+      {
+       "text": "at",
+       "at": 1.12
+      },
+      {
+       "text": "the",
+       "at": 1.12
+      },
+      {
+       "text": "Fed's",
+       "at": 1.32
+      },
+      {
+       "text": "headquarters.",
+       "at": 1.52
+      }
+     ],
+     "zone": "center",
+     "out": 2.86
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "tractor-protest",
+   "asset": {
+    "file": "tractor-protest.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E20_40",
+   "start": 273.383,
+   "end": 276.923,
+   "duration_s": 3.54,
+   "narration": {
+    "cue_id": "E20_050"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Workers paid in a different currency: their jobs.",
+     "words": [
+      {
+       "text": "Workers",
+       "at": 0.0
+      },
+      {
+       "text": "paid",
+       "at": 0.18
+      },
+      {
+       "text": "in",
+       "at": 0.48
+      },
+      {
+       "text": "a",
+       "at": 0.64
+      },
+      {
+       "text": "different",
+       "at": 0.8
+      },
+      {
+       "text": "currency:",
+       "at": 0.94
+      },
+      {
+       "text": "their",
+       "at": 2.08
+      },
+      {
+       "text": "jobs.",
+       "at": 2.22
+      }
+     ],
+     "zone": "center",
+     "out": 3.54
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "workers-jobs",
+   "asset": {
+    "file": "workers-jobs.jpg"
+   },
+   "credit": "John H. White"
+  },
+  {
+   "shot_id": "E20_41",
+   "start": 276.923,
+   "end": 284.403,
+   "duration_s": 7.48,
+   "narration": {
+    "cue_id": "E20_051"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "90%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.32,
+       "value": 30
+      },
+      {
+       "at": 4.38,
+       "value": 90
+      }
+     ],
+     "out": 7.48,
+     "claim": "C18"
+    },
+    "label": {
+     "text": "SHARE OF 1982 JOB LOSSES · GOODS PRODUCERS",
+     "reveal": [
+      1.32,
+      2.02
+     ],
+     "out": 7.48
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "goods-industry",
+   "asset": {
+    "file": "goods-industry.jpg"
+   },
+   "credit": "European Coal and Steel Community"
+  },
+  {
+   "shot_id": "E20_42",
+   "start": 284.403,
+   "end": 291.257,
+   "duration_s": 6.854,
+   "narration": {
+    "cue_id": "E20_052"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "24%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.374,
+       "value": 22
+      },
+      {
+       "at": 2.894,
+       "value": 24
+      }
+     ],
+     "out": 6.854,
+     "claim": "C18"
+    },
+    "label": {
+     "text": "UNEMPLOYMENT · AUTOS · END OF 1982",
+     "reveal": [
+      1.374,
+      2.074
+     ],
+     "out": 6.854
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "auto-plant",
+   "asset": {
+    "file": "auto-plant.jpg"
+   },
+   "credit": "Joe Clark"
+  },
+  {
+   "shot_id": "E20_43",
+   "start": 291.257,
+   "end": 296.958,
+   "duration_s": 5.701,
+   "narration": {
+    "cue_id": "E20_053"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "10.8%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.44,
+       "value": 0
+      },
+      {
+       "at": 2.68,
+       "value": 10.8
+      }
+     ],
+     "out": 5.701,
+     "claim": "C13"
+    },
+    "label": {
+     "text": "UNEMPLOYMENT · NOVEMBER + DECEMBER 1982",
+     "reveal": [
+      1.44,
+      2.1399999999999997
+     ],
+     "out": 5.701
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "unemployment-line",
+   "asset": {
+    "file": "unemployment-line.jpg"
+   },
+   "credit": "John H. White"
+  },
+  {
+   "shot_id": "E20_44",
+   "start": 296.958,
+   "end": 303.438,
+   "duration_s": 6.48,
+   "narration": {
+    "cue_id": "E20_054"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "2.83M",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.539,
+       "value": 0
+      },
+      {
+       "at": 2.839,
+       "value": 2.83
+      }
+     ],
+     "out": 6.48,
+     "claim": "C14"
+    },
+    "label": {
+     "text": "PAYROLLS FELL · JULY 1981 TO DECEMBER 1982",
+     "reveal": [
+      0.539,
+      1.2389999999999999
+     ],
+     "out": 6.48
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "payroll-office",
+   "asset": {
+    "file": "payroll-office.jpg"
+   },
+   "credit": "Tyne & Wear Archives & Museums"
+  },
+  {
+   "shot_id": "E20_45",
+   "start": 303.438,
+   "end": 308.958,
+   "duration_s": 5.52,
+   "narration": {
+    "cue_ids": [
+     "E20_055",
+     "E20_056"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Farmers paid on a slower fuse. They had borrowed in the nineteen seventies against rising land.",
+     "words": [
+      {
+       "text": "Farmers",
+       "at": 0.0
+      },
+      {
+       "text": "paid",
+       "at": 0.3
+      },
+      {
+       "text": "on",
+       "at": 0.6
+      },
+      {
+       "text": "a",
+       "at": 0.76
+      },
+      {
+       "text": "slower",
+       "at": 0.92
+      },
+      {
+       "text": "fuse.",
+       "at": 1.18
+      },
+      {
+       "text": "They",
+       "at": 1.92
+      },
+      {
+       "text": "had",
+       "at": 1.98
+      },
+      {
+       "text": "borrowed",
+       "at": 2.139
+      },
+      {
+       "text": "in",
+       "at": 2.5
+      },
+      {
+       "text": "the",
+       "at": 2.68
+      },
+      {
+       "text": "nineteen",
+       "at": 2.82
+      },
+      {
+       "text": "seventies",
+       "at": 2.82
+      },
+      {
+       "text": "against",
+       "at": 3.72
+      },
+      {
+       "text": "rising",
+       "at": 4.079
+      },
+      {
+       "text": "land.",
+       "at": 4.48
+      }
+     ],
+     "zone": "center",
+     "out": 5.52
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "nebraska-field",
+   "asset": {
+    "file": "nebraska-field.jpg"
+   },
+   "credit": "Tequask"
+  },
+  {
+   "shot_id": "E20_46",
+   "start": 308.958,
+   "end": 314.478,
+   "duration_s": 5.52,
+   "narration": {
+    "cue_id": "E20_057"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Then high rates, an overvalued dollar, and falling exports turned the collateral against them.",
+     "words": [
+      {
+       "text": "Then",
+       "at": 0.0
+      },
+      {
+       "text": "high",
+       "at": 0.179
+      },
+      {
+       "text": "rates,",
+       "at": 0.419
+      },
+      {
+       "text": "an",
+       "at": 1.039
+      },
+      {
+       "text": "overvalued",
+       "at": 1.259
+      },
+      {
+       "text": "dollar,",
+       "at": 1.719
+      },
+      {
+       "text": "and",
+       "at": 2.279
+      },
+      {
+       "text": "falling",
+       "at": 2.319
+      },
+      {
+       "text": "exports",
+       "at": 2.859
+      },
+      {
+       "text": "turned",
+       "at": 3.339
+      },
+      {
+       "text": "the",
+       "at": 3.679
+      },
+      {
+       "text": "collateral",
+       "at": 3.839
+      },
+      {
+       "text": "against",
+       "at": 4.2
+      },
+      {
+       "text": "them.",
+       "at": 4.559
+      }
+     ],
+     "zone": "center",
+     "out": 5.52
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "export-port",
+   "asset": {
+    "file": "export-port.jpg"
+   },
+   "credit": "Nathan.cima"
+  },
+  {
+   "shot_id": "E20_47",
+   "start": 314.478,
+   "end": 319.758,
+   "duration_s": 5.28,
+   "narration": {
+    "cue_id": "E20_058"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "29%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.099,
+       "value": 0
+      },
+      {
+       "at": 2.719,
+       "value": 29
+      }
+     ],
+     "out": 5.28,
+     "claim": "C19"
+    },
+    "label": {
+     "text": "REAL FARMLAND VALUE · 1980 TO 1984",
+     "reveal": [
+      0.099,
+      0.7989999999999999
+     ],
+     "out": 5.28
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "farm-field2",
+   "asset": {
+    "file": "farm-field2.jpg"
+   },
+   "credit": "Luc Viatour"
+  },
+  {
+   "shot_id": "E20_48",
+   "start": 319.758,
+   "end": 323.438,
+   "duration_s": 3.68,
+   "narration": {
+    "cue_id": "E20_059"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In Nebraska, it fell to half its nineteen eighty value.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.0
+      },
+      {
+       "text": "Nebraska,",
+       "at": 0.079
+      },
+      {
+       "text": "it",
+       "at": 0.82
+      },
+      {
+       "text": "fell",
+       "at": 0.94
+      },
+      {
+       "text": "to",
+       "at": 1.18
+      },
+      {
+       "text": "half",
+       "at": 1.32
+      },
+      {
+       "text": "its",
+       "at": 1.68
+      },
+      {
+       "text": "nineteen",
+       "at": 1.769
+      },
+      {
+       "text": "eighty",
+       "at": 1.86
+      },
+      {
+       "text": "value.",
+       "at": 2.34
+      }
+     ],
+     "zone": "center",
+     "out": 3.68
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "farmhouse-old",
+   "asset": {
+    "file": "farmhouse-old.jpg"
+   },
+   "credit": "Rdg01"
+  },
+  {
+   "shot_id": "E20_49",
+   "start": 323.438,
+   "end": 331.478,
+   "duration_s": 8.04,
+   "narration": {
+    "cue_id": "E20_060"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "68",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.48,
+       "value": 7
+      },
+      {
+       "at": 4.899,
+       "value": 32
+      },
+      {
+       "at": 5.899,
+       "value": 68
+      }
+     ],
+     "out": 8.04,
+     "claim": "C19"
+    },
+    "label": {
+     "text": "AG BANK FAILURES · 1985",
+     "reveal": [
+      1.48,
+      2.1799999999999997
+     ],
+     "out": 8.04
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "bank-failure",
+   "asset": {
+    "file": "bank-failure.jpg"
+   },
+   "credit": "Sarri & Forrai Photography for HABS"
+  },
+  {
+   "shot_id": "E20_50",
+   "start": 331.478,
+   "end": 337.638,
+   "duration_s": 6.16,
+   "narration": {
+    "cue_ids": [
+     "E20_061",
+     "E20_062"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The shock began in nineteen seventy-nine. On the farm, the worst of the bill arrived years later.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "shock",
+       "at": 0.18
+      },
+      {
+       "text": "began",
+       "at": 0.38
+      },
+      {
+       "text": "in",
+       "at": 0.68
+      },
+      {
+       "text": "nineteen",
+       "at": 0.82
+      },
+      {
+       "text": "seventy-nine.",
+       "at": 1.56
+      },
+      {
+       "text": "On",
+       "at": 2.299
+      },
+      {
+       "text": "the",
+       "at": 2.419
+      },
+      {
+       "text": "farm,",
+       "at": 2.519
+      },
+      {
+       "text": "the",
+       "at": 3.219
+      },
+      {
+       "text": "worst",
+       "at": 3.38
+      },
+      {
+       "text": "of",
+       "at": 3.579
+      },
+      {
+       "text": "the",
+       "at": 3.739
+      },
+      {
+       "text": "bill",
+       "at": 3.859
+      },
+      {
+       "text": "arrived",
+       "at": 4.099
+      },
+      {
+       "text": "years",
+       "at": 4.579
+      },
+      {
+       "text": "later.",
+       "at": 4.979
+      }
+     ],
+     "zone": "center",
+     "out": 6.16
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "farmland-fall",
+   "asset": {
+    "file": "farmland-fall.jpg"
+   },
+   "credit": "Valtino44"
+  },
+  {
+   "shot_id": "E20_51",
+   "start": 337.638,
+   "end": 345.138,
+   "duration_s": 7.5,
+   "narration": {
+    "cue_ids": [
+     "E20_063",
+     "E20_064"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The political bill arrived at once. Members of Congress accused the Fed of destroying small business and Middle America.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "political",
+       "at": 0.2
+      },
+      {
+       "text": "bill",
+       "at": 0.54
+      },
+      {
+       "text": "arrived",
+       "at": 0.84
+      },
+      {
+       "text": "at",
+       "at": 1.3
+      },
+      {
+       "text": "once.",
+       "at": 1.44
+      },
+      {
+       "text": "Members",
+       "at": 2.56
+      },
+      {
+       "text": "of",
+       "at": 2.74
+      },
+      {
+       "text": "Congress",
+       "at": 2.94
+      },
+      {
+       "text": "accused",
+       "at": 3.24
+      },
+      {
+       "text": "the",
+       "at": 3.62
+      },
+      {
+       "text": "Fed",
+       "at": 3.8
+      },
+      {
+       "text": "of",
+       "at": 3.94
+      },
+      {
+       "text": "destroying",
+       "at": 4.06
+      },
+      {
+       "text": "small",
+       "at": 4.52
+      },
+      {
+       "text": "business",
+       "at": 4.96
+      },
+      {
+       "text": "and",
+       "at": 5.54
+      },
+      {
+       "text": "Middle",
+       "at": 5.74
+      },
+      {
+       "text": "America.",
+       "at": 6.22
+      }
+     ],
+     "zone": "center",
+     "out": 7.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "capitol-congress",
+   "asset": {
+    "file": "capitol-congress.jpg"
+   },
+   "credit": "Diliff"
+  },
+  {
+   "shot_id": "E20_52",
+   "start": 345.138,
+   "end": 352.998,
+   "duration_s": 7.86,
+   "narration": {
+    "cue_ids": [
+     "E20_065",
+     "E20_066"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "THE POLITICAL BILL",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 7.86,
+     "subline": "CONGRESS ACCUSES THE FED"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "congress-hearing",
+   "asset": {
+    "file": "congress-hearing.jpg"
+   },
+   "credit": "US Congress - House Foreign Affairs Committee"
+  },
+  {
+   "shot_id": "E20_53",
+   "start": 352.998,
+   "end": 356.991,
+   "duration_s": 3.993,
+   "narration": {
+    "cue_id": "E20_067"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "This pressure is not decoration around the economics.",
+     "words": [
+      {
+       "text": "This",
+       "at": 0.0
+      },
+      {
+       "text": "pressure",
+       "at": 1.219
+      },
+      {
+       "text": "is",
+       "at": 1.579
+      },
+      {
+       "text": "not",
+       "at": 1.82
+      },
+      {
+       "text": "decoration",
+       "at": 2.04
+      },
+      {
+       "text": "around",
+       "at": 2.62
+      },
+      {
+       "text": "the",
+       "at": 2.893
+      },
+      {
+       "text": "economics.",
+       "at": 3.053
+      }
+     ],
+     "zone": "center",
+     "out": 3.993
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "capitol-dome2",
+   "asset": {
+    "file": "capitol-dome2.jpg"
+   },
+   "credit": "Diego Delso"
+  },
+  {
+   "shot_id": "E20_54",
+   "start": 356.991,
+   "end": 359.451,
+   "duration_s": 2.46,
+   "narration": {
+    "cue_id": "E20_068"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It was the test of the policy.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "was",
+       "at": 0.08
+      },
+      {
+       "text": "the",
+       "at": 0.24
+      },
+      {
+       "text": "test",
+       "at": 0.44
+      },
+      {
+       "text": "of",
+       "at": 0.82
+      },
+      {
+       "text": "the",
+       "at": 1.04
+      },
+      {
+       "text": "policy.",
+       "at": 1.12
+      }
+     ],
+     "zone": "center",
+     "out": 2.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "house-leader",
+   "asset": {
+    "file": "house-leader.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E20_55",
+   "start": 359.451,
+   "end": 364.051,
+   "duration_s": 4.6,
+   "narration": {
+    "cue_id": "E20_069"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Every earlier stop-and-go cycle had taught markets that pain would bring easing.",
+     "words": [
+      {
+       "text": "Every",
+       "at": 0.0
+      },
+      {
+       "text": "earlier",
+       "at": 0.16
+      },
+      {
+       "text": "stop-and-go",
+       "at": 0.58
+      },
+      {
+       "text": "cycle",
+       "at": 1.1
+      },
+      {
+       "text": "had",
+       "at": 1.44
+      },
+      {
+       "text": "taught",
+       "at": 1.66
+      },
+      {
+       "text": "markets",
+       "at": 1.92
+      },
+      {
+       "text": "that",
+       "at": 2.3
+      },
+      {
+       "text": "pain",
+       "at": 2.54
+      },
+      {
+       "text": "would",
+       "at": 2.88
+      },
+      {
+       "text": "bring",
+       "at": 3.22
+      },
+      {
+       "text": "easing.",
+       "at": 3.44
+      }
+     ],
+     "zone": "center",
+     "out": 4.6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "rate-chart-back",
+   "asset": {
+    "file": "rate-chart-back.jpg"
+   },
+   "credit": "Arild Vågen"
+  },
+  {
+   "shot_id": "E20_56",
+   "start": 364.051,
+   "end": 374.851,
+   "duration_s": 10.8,
+   "narration": {
+    "cue_id": "E20_070"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "10.8%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.6,
+       "value": 0
+      },
+      {
+       "at": 2.96,
+       "value": 10.8
+      }
+     ],
+     "out": 10.8,
+     "claim": "C13"
+    },
+    "label": {
+     "text": "UNEMPLOYMENT · THE TEST OF THE POLICY",
+     "reveal": [
+      1.6,
+      2.3
+     ],
+     "out": 10.8
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "unemp-claims",
+   "asset": {
+    "file": "unemp-claims.jpg"
+   },
+   "credit": "Harris & Ewing, photographer"
+  },
+  {
+   "shot_id": "E20_57",
+   "start": 374.851,
+   "end": 378.291,
+   "duration_s": 3.44,
+   "narration": {
+    "cue_id": "E20_071"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The saver stood on both sides of the line.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.109
+      },
+      {
+       "text": "saver",
+       "at": 0.24
+      },
+      {
+       "text": "stood",
+       "at": 0.5
+      },
+      {
+       "text": "on",
+       "at": 0.76
+      },
+      {
+       "text": "both",
+       "at": 0.94
+      },
+      {
+       "text": "sides",
+       "at": 1.18
+      },
+      {
+       "text": "of",
+       "at": 1.46
+      },
+      {
+       "text": "the",
+       "at": 1.58
+      },
+      {
+       "text": "line.",
+       "at": 1.72
+      }
+     ],
+     "zone": "center",
+     "out": 3.44
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "saver-book",
+   "asset": {
+    "file": "saver-book.jpg"
+   },
+   "credit": "Wainuiomartian"
+  },
+  {
+   "shot_id": "E20_58",
+   "start": 378.291,
+   "end": 386.351,
+   "duration_s": 8.06,
+   "narration": {
+    "cue_id": "E20_072"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"unfair to the small saver\"",
+     "reveal": [
+      0.05,
+      0.35
+     ],
+     "out": 8.06
+    },
+    "attribution": {
+     "text": "PRESIDENT CARTER · 1979",
+     "reveal": [
+      0.2,
+      0.4
+     ],
+     "out": 8.06
+    }
+   }
+  },
+  {
+   "shot_id": "E20_59",
+   "start": 386.351,
+   "end": 393.051,
+   "duration_s": 6.7,
+   "narration": {
+    "cue_id": "E20_073"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "If your money stayed in a capped passbook account while inflation ran in double digits, you paid quietly, every month.",
+     "words": [
+      {
+       "text": "If",
+       "at": 0.0
+      },
+      {
+       "text": "your",
+       "at": 0.12
+      },
+      {
+       "text": "money",
+       "at": 0.24
+      },
+      {
+       "text": "stayed",
+       "at": 0.46
+      },
+      {
+       "text": "in",
+       "at": 0.72
+      },
+      {
+       "text": "a",
+       "at": 0.86
+      },
+      {
+       "text": "capped",
+       "at": 1.04
+      },
+      {
+       "text": "passbook",
+       "at": 1.26
+      },
+      {
+       "text": "account",
+       "at": 1.66
+      },
+      {
+       "text": "while",
+       "at": 2.0
+      },
+      {
+       "text": "inflation",
+       "at": 2.22
+      },
+      {
+       "text": "ran",
+       "at": 2.66
+      },
+      {
+       "text": "in",
+       "at": 2.96
+      },
+      {
+       "text": "double",
+       "at": 3.12
+      },
+      {
+       "text": "digits,",
+       "at": 3.42
+      },
+      {
+       "text": "you",
+       "at": 4.22
+      },
+      {
+       "text": "paid",
+       "at": 4.36
+      },
+      {
+       "text": "quietly,",
+       "at": 4.56
+      },
+      {
+       "text": "every",
+       "at": 5.459
+      },
+      {
+       "text": "month.",
+       "at": 5.66
+      }
+     ],
+     "zone": "center",
+     "out": 6.7
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "saver-ceiling",
+   "asset": {
+    "file": "saver-ceiling.jpg"
+   },
+   "credit": "Rocco S Cetera"
+  },
+  {
+   "shot_id": "E20_60",
+   "start": 393.051,
+   "end": 396.691,
+   "duration_s": 3.64,
+   "narration": {
+    "cue_id": "E20_074"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "If you moved, the new money market funds offered market rates.",
+     "words": [
+      {
+       "text": "If",
+       "at": 0.0
+      },
+      {
+       "text": "you",
+       "at": 0.12
+      },
+      {
+       "text": "moved,",
+       "at": 0.24
+      },
+      {
+       "text": "the",
+       "at": 0.86
+      },
+      {
+       "text": "new",
+       "at": 0.98
+      },
+      {
+       "text": "money",
+       "at": 1.14
+      },
+      {
+       "text": "market",
+       "at": 1.36
+      },
+      {
+       "text": "funds",
+       "at": 1.62
+      },
+      {
+       "text": "offered",
+       "at": 1.98
+      },
+      {
+       "text": "market",
+       "at": 2.3
+      },
+      {
+       "text": "rates.",
+       "at": 2.66
+      }
+     ],
+     "zone": "center",
+     "out": 3.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "capped-saver",
+   "asset": {
+    "file": "capped-saver.jpg"
+   },
+   "credit": "stevepb"
+  },
+  {
+   "shot_id": "E20_61",
+   "start": 396.691,
+   "end": 405.851,
+   "duration_s": 9.16,
+   "narration": {
+    "cue_id": "E20_075"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "90",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.48,
+       "value": 36
+      },
+      {
+       "at": 3.98,
+       "value": 90
+      }
+     ],
+     "out": 9.16,
+     "claim": "C21"
+    },
+    "label": {
+     "text": "MONEY MARKET FUNDS · 1980",
+     "reveal": [
+      0.48,
+      1.18
+     ],
+     "out": 9.16
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bond-cert",
+   "asset": {
+    "file": "bond-cert.jpg"
+   },
+   "credit": "Charles Gordon"
+  },
+  {
+   "shot_id": "E20_62",
+   "start": 405.851,
+   "end": 414.651,
+   "duration_s": 8.8,
+   "narration": {
+    "cue_id": "E20_076"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Congress began phasing out the ceilings in nineteen eighty, and in nineteen eighty-two it allowed deposit accounts that paid market rates outright.",
+     "words": [
+      {
+       "text": "Congress",
+       "at": 0.0
+      },
+      {
+       "text": "began",
+       "at": 1.08
+      },
+      {
+       "text": "phasing",
+       "at": 1.48
+      },
+      {
+       "text": "out",
+       "at": 1.82
+      },
+      {
+       "text": "the",
+       "at": 2.06
+      },
+      {
+       "text": "ceilings",
+       "at": 2.22
+      },
+      {
+       "text": "in",
+       "at": 2.62
+      },
+      {
+       "text": "nineteen",
+       "at": 2.75
+      },
+      {
+       "text": "eighty,",
+       "at": 2.84
+      },
+      {
+       "text": "and",
+       "at": 3.879
+      },
+      {
+       "text": "in",
+       "at": 4.22
+      },
+      {
+       "text": "nineteen",
+       "at": 4.32
+      },
+      {
+       "text": "eighty-two",
+       "at": 4.97
+      },
+      {
+       "text": "it",
+       "at": 5.62
+      },
+      {
+       "text": "allowed",
+       "at": 5.64
+      },
+      {
+       "text": "deposit",
+       "at": 5.92
+      },
+      {
+       "text": "accounts",
+       "at": 6.32
+      },
+      {
+       "text": "that",
+       "at": 6.68
+      },
+      {
+       "text": "paid",
+       "at": 6.92
+      },
+      {
+       "text": "market",
+       "at": 7.12
+      },
+      {
+       "text": "rates",
+       "at": 7.42
+      },
+      {
+       "text": "outright.",
+       "at": 7.7
+      }
+     ],
+     "zone": "center",
+     "out": 8.8
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "house-wall",
+   "asset": {
+    "file": "house-wall.jpg"
+   },
+   "credit": "The Library of Congress"
+  },
+  {
+   "shot_id": "E20_63",
+   "start": 414.651,
+   "end": 426.385,
+   "duration_s": 11.734,
+   "narration": {
+    "cue_ids": [
+     "E20_077",
+     "E20_078"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The same split divided borrowers. A family that had already locked a fixed mortgage at an old rate was protected, and its lender, often a thrift holding long loans funded by short deposits, took the squeeze.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "same",
+       "at": 0.16
+      },
+      {
+       "text": "split",
+       "at": 0.44
+      },
+      {
+       "text": "divided",
+       "at": 0.78
+      },
+      {
+       "text": "borrowers.",
+       "at": 1.16
+      },
+      {
+       "text": "A",
+       "at": 1.24
+      },
+      {
+       "text": "family",
+       "at": 2.42
+      },
+      {
+       "text": "that",
+       "at": 2.7
+      },
+      {
+       "text": "had",
+       "at": 2.88
+      },
+      {
+       "text": "already",
+       "at": 3.119
+      },
+      {
+       "text": "locked",
+       "at": 3.46
+      },
+      {
+       "text": "a",
+       "at": 3.74
+      },
+      {
+       "text": "fixed",
+       "at": 3.88
+      },
+      {
+       "text": "mortgage",
+       "at": 4.16
+      },
+      {
+       "text": "at",
+       "at": 4.6
+      },
+      {
+       "text": "an",
+       "at": 4.78
+      },
+      {
+       "text": "old",
+       "at": 4.94
+      },
+      {
+       "text": "rate",
+       "at": 5.16
+      },
+      {
+       "text": "was",
+       "at": 5.38
+      },
+      {
+       "text": "protected,",
+       "at": 5.6
+      },
+      {
+       "text": "and",
+       "at": 6.309
+      },
+      {
+       "text": "its",
+       "at": 6.66
+      },
+      {
+       "text": "lender,",
+       "at": 6.78
+      },
+      {
+       "text": "often",
+       "at": 7.399
+      },
+      {
+       "text": "a",
+       "at": 7.64
+      },
+      {
+       "text": "thrift",
+       "at": 7.82
+      },
+      {
+       "text": "holding",
+       "at": 8.14
+      },
+      {
+       "text": "long",
+       "at": 8.42
+      },
+      {
+       "text": "loans",
+       "at": 8.74
+      },
+      {
+       "text": "funded",
+       "at": 9.1
+      },
+      {
+       "text": "by",
+       "at": 9.4
+      },
+      {
+       "text": "short",
+       "at": 9.62
+      },
+      {
+       "text": "deposits,",
+       "at": 9.96
+      },
+      {
+       "text": "took",
+       "at": 10.9
+      },
+      {
+       "text": "the",
+       "at": 10.98
+      },
+      {
+       "text": "squeeze.",
+       "at": 11.12
+      }
+     ],
+     "zone": "center",
+     "out": 11.734
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "house-suburb",
+   "asset": {
+    "file": "house-suburb.jpg"
+   },
+   "credit": "Lastking1101"
+  },
+  {
+   "shot_id": "E20_64",
+   "start": 426.385,
+   "end": 429.565,
+   "duration_s": 3.18,
+   "narration": {
+    "cue_id": "E20_079"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A buyer at the new rate paid the full price.",
+     "words": [
+      {
+       "text": "A",
+       "at": 0.525
+      },
+      {
+       "text": "buyer",
+       "at": 0.62
+      },
+      {
+       "text": "at",
+       "at": 0.84
+      },
+      {
+       "text": "the",
+       "at": 0.98
+      },
+      {
+       "text": "new",
+       "at": 1.12
+      },
+      {
+       "text": "rate",
+       "at": 1.3
+      },
+      {
+       "text": "paid",
+       "at": 1.665
+      },
+      {
+       "text": "the",
+       "at": 1.78
+      },
+      {
+       "text": "full",
+       "at": 1.94
+      },
+      {
+       "text": "price.",
+       "at": 2.3
+      }
+     ],
+     "zone": "center",
+     "out": 3.18
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "homebuyer-18",
+   "asset": {
+    "file": "homebuyer-18.jpg"
+   },
+   "credit": "Shixart1985"
+  },
+  {
+   "shot_id": "E20_65",
+   "start": 429.565,
+   "end": 435.645,
+   "duration_s": 6.08,
+   "narration": {
+    "cue_id": "E20_080"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And an investor who bought long Treasury bonds near the peak locked in yields that later looked extraordinary.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.195
+      },
+      {
+       "text": "an",
+       "at": 0.32
+      },
+      {
+       "text": "investor",
+       "at": 0.4
+      },
+      {
+       "text": "who",
+       "at": 0.84
+      },
+      {
+       "text": "bought",
+       "at": 1.02
+      },
+      {
+       "text": "long",
+       "at": 1.22
+      },
+      {
+       "text": "Treasury",
+       "at": 1.62
+      },
+      {
+       "text": "bonds",
+       "at": 2.02
+      },
+      {
+       "text": "near",
+       "at": 2.34
+      },
+      {
+       "text": "the",
+       "at": 2.56
+      },
+      {
+       "text": "peak",
+       "at": 2.74
+      },
+      {
+       "text": "locked",
+       "at": 3.02
+      },
+      {
+       "text": "in",
+       "at": 3.56
+      },
+      {
+       "text": "yields",
+       "at": 3.72
+      },
+      {
+       "text": "that",
+       "at": 4.06
+      },
+      {
+       "text": "later",
+       "at": 4.3
+      },
+      {
+       "text": "looked",
+       "at": 4.6
+      },
+      {
+       "text": "extraordinary.",
+       "at": 4.84
+      }
+     ],
+     "zone": "center",
+     "out": 6.08
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bond-buyer",
+   "asset": {
+    "file": "bond-buyer.jpg"
+   },
+   "credit": "JHerbstman"
+  },
+  {
+   "shot_id": "E20_66",
+   "start": 435.645,
+   "end": 441.365,
+   "duration_s": 5.72,
+   "narration": {
+    "cue_id": "E20_081"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "15.32%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.56,
+       "value": 0
+      },
+      {
+       "at": 3.64,
+       "value": 15.32
+      }
+     ],
+     "out": 5.72,
+     "claim": "C22"
+    },
+    "label": {
+     "text": "10-YEAR TREASURY YIELD · SEPTEMBER 1981",
+     "reveal": [
+      1.56,
+      2.26
+     ],
+     "out": 5.72
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "discount-window",
+   "asset": {
+    "file": "discount-window.jpg"
+   },
+   "credit": "SMU Libraries Digital Collections"
+  },
+  {
+   "shot_id": "E20_67",
+   "start": 441.365,
+   "end": 450.465,
+   "duration_s": 9.1,
+   "narration": {
+    "cue_id": "E20_082"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "10.54%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.12,
+       "value": 15.32
+      },
+      {
+       "at": 4.24,
+       "value": 10.54
+      }
+     ],
+     "out": 9.1,
+     "claim": "C22"
+    },
+    "label": {
+     "text": "10-YEAR TREASURY YIELD · DECEMBER 1982",
+     "reveal": [
+      2.12,
+      2.8200000000000003
+     ],
+     "out": 9.1
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "treasury-bond",
+   "asset": {
+    "file": "treasury-bond.jpg"
+   },
+   "credit": "JHerbstman"
+  },
+  {
+   "shot_id": "E20_68",
+   "start": 450.465,
+   "end": 452.505,
+   "duration_s": 2.04,
+   "narration": {
+    "cue_id": "E20_083"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "High rates punished debtors who had to refinance.",
+     "words": [
+      {
+       "text": "High",
+       "at": 0.0
+      },
+      {
+       "text": "rates",
+       "at": 0.18
+      },
+      {
+       "text": "punished",
+       "at": 0.26
+      },
+      {
+       "text": "debtors",
+       "at": 0.62
+      },
+      {
+       "text": "who",
+       "at": 0.96
+      },
+      {
+       "text": "had",
+       "at": 1.1
+      },
+      {
+       "text": "to",
+       "at": 1.24
+      },
+      {
+       "text": "refinance.",
+       "at": 1.38
+      }
+     ],
+     "zone": "center",
+     "out": 2.04
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "refinance-desk",
+   "asset": {
+    "file": "refinance-desk.jpg"
+   },
+   "credit": "Dannel Malloy"
+  },
+  {
+   "shot_id": "E20_69",
+   "start": 452.505,
+   "end": 456.685,
+   "duration_s": 4.18,
+   "narration": {
+    "cue_id": "E20_084"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "They rewarded cash and long bonds bought at the moment of maximum fear.",
+     "words": [
+      {
+       "text": "They",
+       "at": 0.405
+      },
+      {
+       "text": "rewarded",
+       "at": 0.54
+      },
+      {
+       "text": "cash",
+       "at": 0.92
+      },
+      {
+       "text": "and",
+       "at": 1.42
+      },
+      {
+       "text": "long",
+       "at": 1.62
+      },
+      {
+       "text": "bonds",
+       "at": 1.84
+      },
+      {
+       "text": "bought",
+       "at": 2.2
+      },
+      {
+       "text": "at",
+       "at": 2.42
+      },
+      {
+       "text": "the",
+       "at": 2.54
+      },
+      {
+       "text": "moment",
+       "at": 2.62
+      },
+      {
+       "text": "of",
+       "at": 2.88
+      },
+      {
+       "text": "maximum",
+       "at": 3.06
+      },
+      {
+       "text": "fear.",
+       "at": 3.54
+      }
+     ],
+     "zone": "center",
+     "out": 4.18
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "cash-bonds",
+   "asset": {
+    "file": "cash-bonds.jpg"
+   },
+   "credit": "Edward Betts"
+  },
+  {
+   "shot_id": "E20_70",
+   "start": 456.685,
+   "end": 467.565,
+   "duration_s": 10.88,
+   "narration": {
+    "cue_ids": [
+     "E20_085",
+     "E20_086"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The strong dollar cut both ways as well. It made imports cheaper for American buyers and foreign travel cheaper for those with dollars, while it made American farm goods and factory goods dearer abroad.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.455
+      },
+      {
+       "text": "strong",
+       "at": 0.56
+      },
+      {
+       "text": "dollar",
+       "at": 0.8
+      },
+      {
+       "text": "cut",
+       "at": 1.08
+      },
+      {
+       "text": "both",
+       "at": 1.28
+      },
+      {
+       "text": "ways",
+       "at": 1.52
+      },
+      {
+       "text": "as",
+       "at": 1.74
+      },
+      {
+       "text": "well.",
+       "at": 1.9
+      },
+      {
+       "text": "It",
+       "at": 2.655
+      },
+      {
+       "text": "made",
+       "at": 2.78
+      },
+      {
+       "text": "imports",
+       "at": 2.96
+      },
+      {
+       "text": "cheaper",
+       "at": 3.38
+      },
+      {
+       "text": "for",
+       "at": 3.76
+      },
+      {
+       "text": "American",
+       "at": 4.0
+      },
+      {
+       "text": "buyers",
+       "at": 4.4
+      },
+      {
+       "text": "and",
+       "at": 4.82
+      },
+      {
+       "text": "foreign",
+       "at": 5.12
+      },
+      {
+       "text": "travel",
+       "at": 5.46
+      },
+      {
+       "text": "cheaper",
+       "at": 5.86
+      },
+      {
+       "text": "for",
+       "at": 6.16
+      },
+      {
+       "text": "those",
+       "at": 6.36
+      },
+      {
+       "text": "with",
+       "at": 6.52
+      },
+      {
+       "text": "dollars,",
+       "at": 6.66
+      },
+      {
+       "text": "while",
+       "at": 7.46
+      },
+      {
+       "text": "it",
+       "at": 7.58
+      },
+      {
+       "text": "made",
+       "at": 7.7
+      },
+      {
+       "text": "American",
+       "at": 7.84
+      },
+      {
+       "text": "farm",
+       "at": 8.22
+      },
+      {
+       "text": "goods",
+       "at": 8.66
+      },
+      {
+       "text": "and",
+       "at": 8.84
+      },
+      {
+       "text": "factory",
+       "at": 9.02
+      },
+      {
+       "text": "goods",
+       "at": 9.42
+      },
+      {
+       "text": "dearer",
+       "at": 9.84
+      },
+      {
+       "text": "abroad.",
+       "at": 10.22
+      }
+     ],
+     "zone": "center",
+     "out": 10.88
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "dollar-imports",
+   "asset": {
+    "file": "dollar-imports.jpg"
+   },
+   "credit": "H. Zell"
+  },
+  {
+   "shot_id": "E20_71",
+   "start": 467.565,
+   "end": 472.445,
+   "duration_s": 4.88,
+   "narration": {
+    "cue_id": "E20_087"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The same exchange rate that helped a shopper in Ohio hurt an exporter in Iowa.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.455
+      },
+      {
+       "text": "same",
+       "at": 0.56
+      },
+      {
+       "text": "exchange",
+       "at": 0.8
+      },
+      {
+       "text": "rate",
+       "at": 1.26
+      },
+      {
+       "text": "that",
+       "at": 1.42
+      },
+      {
+       "text": "helped",
+       "at": 1.56
+      },
+      {
+       "text": "a",
+       "at": 1.72
+      },
+      {
+       "text": "shopper",
+       "at": 1.84
+      },
+      {
+       "text": "in",
+       "at": 2.26
+      },
+      {
+       "text": "Ohio",
+       "at": 2.36
+      },
+      {
+       "text": "hurt",
+       "at": 2.86
+      },
+      {
+       "text": "an",
+       "at": 3.1
+      },
+      {
+       "text": "exporter",
+       "at": 3.3
+      },
+      {
+       "text": "in",
+       "at": 3.84
+      },
+      {
+       "text": "Iowa.",
+       "at": 4.08
+      }
+     ],
+     "zone": "center",
+     "out": 4.88
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "ohio-store",
+   "asset": {
+    "file": "ohio-store.jpg"
+   },
+   "credit": "Warren LeMay"
+  },
+  {
+   "shot_id": "E20_72",
+   "start": 472.445,
+   "end": 480.165,
+   "duration_s": 7.72,
+   "narration": {
+    "cue_ids": [
+     "E20_088",
+     "E20_089"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "There was no single national interest hiding inside the rate. There were positions, and the rate repriced every one of them.",
+     "words": [
+      {
+       "text": "There",
+       "at": 0.405
+      },
+      {
+       "text": "was",
+       "at": 0.5
+      },
+      {
+       "text": "no",
+       "at": 0.62
+      },
+      {
+       "text": "single",
+       "at": 0.88
+      },
+      {
+       "text": "national",
+       "at": 1.48
+      },
+      {
+       "text": "interest",
+       "at": 2.06
+      },
+      {
+       "text": "hiding",
+       "at": 2.56
+      },
+      {
+       "text": "inside",
+       "at": 2.84
+      },
+      {
+       "text": "the",
+       "at": 3.18
+      },
+      {
+       "text": "rate.",
+       "at": 3.36
+      },
+      {
+       "text": "There",
+       "at": 4.045
+      },
+      {
+       "text": "were",
+       "at": 4.16
+      },
+      {
+       "text": "positions,",
+       "at": 4.28
+      },
+      {
+       "text": "and",
+       "at": 5.165
+      },
+      {
+       "text": "the",
+       "at": 5.26
+      },
+      {
+       "text": "rate",
+       "at": 5.38
+      },
+      {
+       "text": "repriced",
+       "at": 5.56
+      },
+      {
+       "text": "every",
+       "at": 6.02
+      },
+      {
+       "text": "one",
+       "at": 6.5
+      },
+      {
+       "text": "of",
+       "at": 6.62
+      },
+      {
+       "text": "them.",
+       "at": 6.78
+      }
+     ],
+     "zone": "center",
+     "out": 7.72
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "ledger-positions",
+   "asset": {
+    "file": "ledger-positions.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E20_73",
+   "start": 480.165,
+   "end": 491.105,
+   "duration_s": 10.94,
+   "narration": {
+    "cue_id": "E20_090"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "5.1%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.68,
+       "value": 14.8
+      },
+      {
+       "at": 4.22,
+       "value": 5.1
+      }
+     ],
+     "out": 10.94,
+     "claim": "C25"
+    },
+    "label": {
+     "text": "CPI · OCTOBER 1982 · YEAR OVER YEAR",
+     "reveal": [
+      2.68,
+      3.38
+     ],
+     "out": 10.94
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "credibility-fed",
+   "asset": {
+    "file": "credibility-fed.jpg"
+   },
+   "credit": "AgnosticPreachersKid"
+  },
+  {
+   "shot_id": "E20_74",
+   "start": 491.105,
+   "end": 500.199,
+   "duration_s": 9.094,
+   "narration": {
+    "cue_id": "E20_091"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "1,703,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.58,
+       "value": 1062200
+      },
+      {
+       "at": 4.934,
+       "value": 1703000
+      }
+     ],
+     "out": 9.094,
+     "claim": "C16"
+    },
+    "label": {
+     "text": "HOUSING STARTS · 1983",
+     "reveal": [
+      2.58,
+      3.2800000000000002
+     ],
+     "out": 9.094
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "housing-rebound",
+   "asset": {
+    "file": "housing-rebound.jpg"
+   },
+   "credit": "Kgacs"
+  },
+  {
+   "shot_id": "E20_75",
+   "start": 500.199,
+   "end": 508.159,
+   "duration_s": 7.96,
+   "narration": {
+    "cue_id": "E20_092"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "RONALD REAGAN",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 7.96,
+     "subline": "PRESIDENT · REAPPOINTED VOLCKER, JUNE 1983"
+    },
+    "focal": {
+     "x": 0.55,
+     "y": 0.3
+    }
+   },
+   "asset_id": "reagan-portrait",
+   "asset": {
+    "file": "reagan-portrait.jpg"
+   },
+   "credit": "Michael Evans"
+  },
+  {
+   "shot_id": "E20_76",
+   "start": 508.159,
+   "end": 511.139,
+   "duration_s": 2.98,
+   "narration": {
+    "cue_ids": [
+     "E20_093",
+     "E20_094"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "So settle the account. Who paid?",
+     "words": [
+      {
+       "text": "So",
+       "at": 0.0
+      },
+      {
+       "text": "settle",
+       "at": 0.441
+      },
+      {
+       "text": "the",
+       "at": 0.72
+      },
+      {
+       "text": "account.",
+       "at": 0.88
+      },
+      {
+       "text": "Who",
+       "at": 1.86
+      },
+      {
+       "text": "paid?",
+       "at": 2.0
+      }
+     ],
+     "zone": "center",
+     "out": 2.98
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "ledger-settle",
+   "asset": {
+    "file": "ledger-settle.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E20_77",
+   "start": 511.139,
+   "end": 516.279,
+   "duration_s": 5.14,
+   "narration": {
+    "cue_ids": [
+     "E20_095",
+     "E20_096"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "18.63%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 2.92,
+       "value": 18.63
+      }
+     ],
+     "out": 5.14,
+     "claim": "C10"
+    },
+    "label": {
+     "text": "NEW HOMEBUYER · 1981",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 5.14
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "modern-house",
+   "asset": {
+    "file": "modern-house.jpg"
+   },
+   "credit": "Shixart1985"
+  },
+  {
+   "shot_id": "E20_78",
+   "start": 516.279,
+   "end": 520.199,
+   "duration_s": 3.92,
+   "narration": {
+    "cue_id": "E20_097"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The construction and auto worker inside the ninety percent.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "construction",
+       "at": 0.12
+      },
+      {
+       "text": "and",
+       "at": 0.76
+      },
+      {
+       "text": "auto",
+       "at": 1.1
+      },
+      {
+       "text": "worker",
+       "at": 1.56
+      },
+      {
+       "text": "inside",
+       "at": 1.76
+      },
+      {
+       "text": "the",
+       "at": 2.36
+      },
+      {
+       "text": "ninety",
+       "at": 2.54
+      },
+      {
+       "text": "percent.",
+       "at": 2.54
+      }
+     ],
+     "zone": "center",
+     "out": 3.92
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "construction-frame",
+   "asset": {
+    "file": "construction-frame.jpg"
+   },
+   "credit": "Lutz Maertens Trendy64"
+  },
+  {
+   "shot_id": "E20_79",
+   "start": 520.199,
+   "end": 526.379,
+   "duration_s": 6.18,
+   "narration": {
+    "cue_id": "E20_098"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The farmer whose land fell by twenty-nine percent in real terms while his debt stayed nominal.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "farmer",
+       "at": 0.06
+      },
+      {
+       "text": "whose",
+       "at": 0.38
+      },
+      {
+       "text": "land",
+       "at": 0.6
+      },
+      {
+       "text": "fell",
+       "at": 0.92
+      },
+      {
+       "text": "by",
+       "at": 1.22
+      },
+      {
+       "text": "twenty-nine",
+       "at": 1.31
+      },
+      {
+       "text": "percent",
+       "at": 1.581
+      },
+      {
+       "text": "in",
+       "at": 2.56
+      },
+      {
+       "text": "real",
+       "at": 2.86
+      },
+      {
+       "text": "terms",
+       "at": 3.14
+      },
+      {
+       "text": "while",
+       "at": 3.52
+      },
+      {
+       "text": "his",
+       "at": 4.1
+      },
+      {
+       "text": "debt",
+       "at": 4.24
+      },
+      {
+       "text": "stayed",
+       "at": 4.52
+      },
+      {
+       "text": "nominal.",
+       "at": 4.86
+      }
+     ],
+     "zone": "center",
+     "out": 6.18
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "farmer-land",
+   "asset": {
+    "file": "farmer-land.jpg"
+   },
+   "credit": "Jonas Dovydenas"
+  },
+  {
+   "shot_id": "E20_80",
+   "start": 526.379,
+   "end": 529.279,
+   "duration_s": 2.9,
+   "narration": {
+    "cue_id": "E20_099"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The small saver trapped under a ceiling.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "small",
+       "at": 0.16
+      },
+      {
+       "text": "saver",
+       "at": 0.5
+      },
+      {
+       "text": "trapped",
+       "at": 1.131
+      },
+      {
+       "text": "under",
+       "at": 1.36
+      },
+      {
+       "text": "a",
+       "at": 1.58
+      },
+      {
+       "text": "ceiling.",
+       "at": 1.74
+      }
+     ],
+     "zone": "center",
+     "out": 2.9
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "farm-borrow",
+   "asset": {
+    "file": "farm-borrow.jpg"
+   },
+   "credit": "State Government Photographer"
+  },
+  {
+   "shot_id": "E20_81",
+   "start": 529.279,
+   "end": 532.839,
+   "duration_s": 3.56,
+   "narration": {
+    "cue_ids": [
+     "E20_100",
+     "E20_101"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Who gained? The old fixed-rate borrower.",
+     "words": [
+      {
+       "text": "Who",
+       "at": 0.0
+      },
+      {
+       "text": "gained?",
+       "at": 0.14
+      },
+      {
+       "text": "The",
+       "at": 1.3
+      },
+      {
+       "text": "old",
+       "at": 1.46
+      },
+      {
+       "text": "fixed-rate",
+       "at": 1.86
+      },
+      {
+       "text": "borrower.",
+       "at": 2.44
+      }
+     ],
+     "zone": "center",
+     "out": 3.56
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "saver-passbook",
+   "asset": {
+    "file": "saver-passbook.jpg"
+   },
+   "credit": "unknown"
+  },
+  {
+   "shot_id": "E20_82",
+   "start": 532.839,
+   "end": 537.319,
+   "duration_s": 4.48,
+   "narration": {
+    "cue_ids": [
+     "E20_102",
+     "E20_103"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The saver who escaped into market rates. The bond buyer at fifteen point three two percent.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "saver",
+       "at": 0.14
+      },
+      {
+       "text": "who",
+       "at": 0.42
+      },
+      {
+       "text": "escaped",
+       "at": 0.58
+      },
+      {
+       "text": "into",
+       "at": 0.96
+      },
+      {
+       "text": "market",
+       "at": 1.16
+      },
+      {
+       "text": "rates.",
+       "at": 1.54
+      },
+      {
+       "text": "The",
+       "at": 2.42
+      },
+      {
+       "text": "bond",
+       "at": 2.54
+      },
+      {
+       "text": "buyer",
+       "at": 2.98
+      },
+      {
+       "text": "at",
+       "at": 3.24
+      },
+      {
+       "text": "fifteen",
+       "at": 3.38
+      },
+      {
+       "text": "point",
+       "at": 3.38
+      },
+      {
+       "text": "three",
+       "at": 3.38
+      },
+      {
+       "text": "two",
+       "at": 3.38
+      },
+      {
+       "text": "percent.",
+       "at": 3.38
+      }
+     ],
+     "zone": "center",
+     "out": 4.48
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "family-house-old",
+   "asset": {
+    "file": "family-house-old.jpg"
+   },
+   "credit": "Joe Mabel"
+  },
+  {
+   "shot_id": "E20_83",
+   "start": 537.319,
+   "end": 546.659,
+   "duration_s": 9.34,
+   "narration": {
+    "cue_id": "E20_104"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And, later, everyone who borrowed, hired, or planned in an economy where double-digit inflation no longer set the terms.",
+     "words": [
+      {
+       "text": "And,",
+       "at": 0.0
+      },
+      {
+       "text": "later,",
+       "at": 1.28
+      },
+      {
+       "text": "everyone",
+       "at": 2.061
+      },
+      {
+       "text": "who",
+       "at": 2.32
+      },
+      {
+       "text": "borrowed,",
+       "at": 2.671
+      },
+      {
+       "text": "hired,",
+       "at": 3.24
+      },
+      {
+       "text": "or",
+       "at": 3.54
+      },
+      {
+       "text": "planned",
+       "at": 3.76
+      },
+      {
+       "text": "in",
+       "at": 4.16
+      },
+      {
+       "text": "an",
+       "at": 4.32
+      },
+      {
+       "text": "economy",
+       "at": 4.44
+      },
+      {
+       "text": "where",
+       "at": 5.22
+      },
+      {
+       "text": "double-digit",
+       "at": 5.4
+      },
+      {
+       "text": "inflation",
+       "at": 5.98
+      },
+      {
+       "text": "no",
+       "at": 6.58
+      },
+      {
+       "text": "longer",
+       "at": 6.82
+      },
+      {
+       "text": "set",
+       "at": 7.18
+      },
+      {
+       "text": "the",
+       "at": 7.38
+      },
+      {
+       "text": "terms.",
+       "at": 7.5
+      }
+     ],
+     "zone": "center",
+     "out": 9.34
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "saver-market",
+   "asset": {
+    "file": "saver-market.jpg"
+   },
+   "credit": "nattanan"
+  },
+  {
+   "shot_id": "E20_84",
+   "start": 546.659,
+   "end": 553.019,
+   "duration_s": 6.36,
+   "narration": {
+    "cue_id": "E20_105"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "That last gain was real, but it was bought with two recessions, and the receipt was not shared equally.",
+     "words": [
+      {
+       "text": "That",
+       "at": 0.0
+      },
+      {
+       "text": "last",
+       "at": 0.04
+      },
+      {
+       "text": "gain",
+       "at": 0.4
+      },
+      {
+       "text": "was",
+       "at": 0.68
+      },
+      {
+       "text": "real,",
+       "at": 0.88
+      },
+      {
+       "text": "but",
+       "at": 1.76
+      },
+      {
+       "text": "it",
+       "at": 1.78
+      },
+      {
+       "text": "was",
+       "at": 1.88
+      },
+      {
+       "text": "bought",
+       "at": 2.02
+      },
+      {
+       "text": "with",
+       "at": 2.22
+      },
+      {
+       "text": "two",
+       "at": 2.4
+      },
+      {
+       "text": "recessions,",
+       "at": 2.66
+      },
+      {
+       "text": "and",
+       "at": 3.78
+      },
+      {
+       "text": "the",
+       "at": 3.82
+      },
+      {
+       "text": "receipt",
+       "at": 3.92
+      },
+      {
+       "text": "was",
+       "at": 4.24
+      },
+      {
+       "text": "not",
+       "at": 4.8
+      },
+      {
+       "text": "shared",
+       "at": 5.02
+      },
+      {
+       "text": "equally.",
+       "at": 5.26
+      }
+     ],
+     "zone": "center",
+     "out": 6.36
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "receipt-ledger",
+   "asset": {
+    "file": "receipt-ledger.jpg"
+   },
+   "credit": "Burney, David"
+  },
+  {
+   "shot_id": "E20_85",
+   "start": 553.019,
+   "end": 562.199,
+   "duration_s": 9.18,
+   "narration": {
+    "cue_ids": [
+     "E20_106",
+     "E20_107"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "That is why the present argument matters. A mortgage rate above seven percent, with inflation at three point seven percent, is not nineteen eighty-one.",
+     "words": [
+      {
+       "text": "That",
+       "at": 0.661
+      },
+      {
+       "text": "is",
+       "at": 0.78
+      },
+      {
+       "text": "why",
+       "at": 0.92
+      },
+      {
+       "text": "the",
+       "at": 1.04
+      },
+      {
+       "text": "present",
+       "at": 1.18
+      },
+      {
+       "text": "argument",
+       "at": 1.52
+      },
+      {
+       "text": "matters.",
+       "at": 1.94
+      },
+      {
+       "text": "A",
+       "at": 3.06
+      },
+      {
+       "text": "mortgage",
+       "at": 3.14
+      },
+      {
+       "text": "rate",
+       "at": 3.52
+      },
+      {
+       "text": "above",
+       "at": 3.74
+      },
+      {
+       "text": "seven",
+       "at": 3.98
+      },
+      {
+       "text": "percent,",
+       "at": 3.98
+      },
+      {
+       "text": "with",
+       "at": 4.64
+      },
+      {
+       "text": "inflation",
+       "at": 5.26
+      },
+      {
+       "text": "at",
+       "at": 5.72
+      },
+      {
+       "text": "three",
+       "at": 5.94
+      },
+      {
+       "text": "point",
+       "at": 5.94
+      },
+      {
+       "text": "seven",
+       "at": 5.94
+      },
+      {
+       "text": "percent,",
+       "at": 5.94
+      },
+      {
+       "text": "is",
+       "at": 6.74
+      },
+      {
+       "text": "not",
+       "at": 7.72
+      },
+      {
+       "text": "nineteen",
+       "at": 7.98
+      },
+      {
+       "text": "eighty-one.",
+       "at": 8.58
+      }
+     ],
+     "zone": "center",
+     "out": 9.18
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "ledger-question",
+   "asset": {
+    "file": "ledger-question.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E20_86",
+   "start": 562.199,
+   "end": 565.459,
+   "duration_s": 3.26,
+   "narration": {
+    "cue_id": "E20_108"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "But the ledger question is the same.",
+     "words": [
+      {
+       "text": "But",
+       "at": 0.301
+      },
+      {
+       "text": "the",
+       "at": 0.44
+      },
+      {
+       "text": "ledger",
+       "at": 0.62
+      },
+      {
+       "text": "question",
+       "at": 0.88
+      },
+      {
+       "text": "is",
+       "at": 1.761
+      },
+      {
+       "text": "the",
+       "at": 1.9
+      },
+      {
+       "text": "same.",
+       "at": 2.08
+      }
+     ],
+     "zone": "center",
+     "out": 3.26
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "capitol-west",
+   "asset": {
+    "file": "capitol-west.jpg"
+   },
+   "credit": "Acroterion"
+  },
+  {
+   "shot_id": "E20_87",
+   "start": 565.459,
+   "end": 573.2932,
+   "duration_s": 7.834,
+   "narration": {
+    "cue_id": "E20_109"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "If inflation rises again, a central bank can protect the value of money, yet the cost will still be assigned by position:",
+     "words": [
+      {
+       "text": "If",
+       "at": 0.0
+      },
+      {
+       "text": "inflation",
+       "at": 0.1
+      },
+      {
+       "text": "rises",
+       "at": 0.56
+      },
+      {
+       "text": "again,",
+       "at": 0.96
+      },
+      {
+       "text": "a",
+       "at": 1.854
+      },
+      {
+       "text": "central",
+       "at": 1.934
+      },
+      {
+       "text": "bank",
+       "at": 2.234
+      },
+      {
+       "text": "can",
+       "at": 2.534
+      },
+      {
+       "text": "protect",
+       "at": 2.754
+      },
+      {
+       "text": "the",
+       "at": 3.201
+      },
+      {
+       "text": "value",
+       "at": 3.274
+      },
+      {
+       "text": "of",
+       "at": 3.514
+      },
+      {
+       "text": "money,",
+       "at": 3.694
+      },
+      {
+       "text": "yet",
+       "at": 4.574
+      },
+      {
+       "text": "the",
+       "at": 4.634
+      },
+      {
+       "text": "cost",
+       "at": 4.794
+      },
+      {
+       "text": "will",
+       "at": 5.441
+      },
+      {
+       "text": "still",
+       "at": 5.514
+      },
+      {
+       "text": "be",
+       "at": 5.774
+      },
+      {
+       "text": "assigned",
+       "at": 5.934
+      },
+      {
+       "text": "by",
+       "at": 6.274
+      },
+      {
+       "text": "position:",
+       "at": 6.514
+      }
+     ],
+     "zone": "center",
+     "out": 7.834
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "farm-land-1",
+   "asset": {
+    "file": "farm-land-1.jpg"
+   },
+   "credit": "Charles O'Rear"
+  },
+  {
+   "shot_id": "E20_88",
+   "start": 573.2932,
+   "end": 583.473,
+   "duration_s": 10.18,
+   "narration": {
+    "cue_id": "E20_109"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "borrower or lender, worker or bondholder, capped saver or market saver, land-rich and cash-poor or liquid and patient.",
+     "words": [
+      {
+       "text": "borrower",
+       "at": 0.0
+      },
+      {
+       "text": "or",
+       "at": 0.597
+      },
+      {
+       "text": "lender,",
+       "at": 0.7
+      },
+      {
+       "text": "worker",
+       "at": 1.58
+      },
+      {
+       "text": "or",
+       "at": 1.86
+      },
+      {
+       "text": "bondholder,",
+       "at": 2.34
+      },
+      {
+       "text": "capped",
+       "at": 3.54
+      },
+      {
+       "text": "saver",
+       "at": 3.86
+      },
+      {
+       "text": "or",
+       "at": 4.627
+      },
+      {
+       "text": "market",
+       "at": 4.72
+      },
+      {
+       "text": "saver,",
+       "at": 5.16
+      },
+      {
+       "text": "land-rich",
+       "at": 6.04
+      },
+      {
+       "text": "and",
+       "at": 6.52
+      },
+      {
+       "text": "cash-poor",
+       "at": 6.76
+      },
+      {
+       "text": "or",
+       "at": 7.96
+      },
+      {
+       "text": "liquid",
+       "at": 8.1
+      },
+      {
+       "text": "and",
+       "at": 8.5
+      },
+      {
+       "text": "patient.",
+       "at": 8.86
+      }
+     ],
+     "zone": "center",
+     "out": 10.18
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "positions-people",
+   "asset": {
+    "file": "positions-people.jpg"
+   },
+   "credit": "Yann Kemper"
+  },
+  {
+   "shot_id": "E20_89",
+   "start": 583.473,
+   "end": 593.573,
+   "duration_s": 10.1,
+   "narration": {
+    "cue_ids": [
+     "E20_110",
+     "E20_111"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "PAUL VOLCKER",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 10.1,
+     "subline": "FEDERAL RESERVE CHAIRMAN · 1979-1987"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.22
+    }
+   },
+   "asset_id": "volcker-painting",
+   "asset": {
+    "file": "volcker-painting.jpg"
+   },
+   "credit": "Alvarezroure"
+  },
+  {
+   "shot_id": "E20_90",
+   "start": 593.573,
+   "end": 599.97,
+   "duration_s": 6.397,
+   "narration": {
+    "cue_ids": [
+     "E20_112",
+     "E20_113"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Before the next shock, ask who stands where. Next, on Time and Ledger: THE PETRODOLLAR.",
+     "words": [
+      {
+       "text": "Before",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.12
+      },
+      {
+       "text": "next",
+       "at": 0.34
+      },
+      {
+       "text": "shock,",
+       "at": 0.54
+      },
+      {
+       "text": "ask",
+       "at": 1.44
+      },
+      {
+       "text": "who",
+       "at": 1.62
+      },
+      {
+       "text": "stands",
+       "at": 1.82
+      },
+      {
+       "text": "where.",
+       "at": 2.12
+      },
+      {
+       "text": "Next,",
+       "at": 3.88
+      },
+      {
+       "text": "on",
+       "at": 4.14
+      },
+      {
+       "text": "Time",
+       "at": 4.44
+      },
+      {
+       "text": "and",
+       "at": 4.7
+      },
+      {
+       "text": "Ledger:",
+       "at": 4.82
+      },
+      {
+       "text": "THE",
+       "at": 5.66
+      },
+      {
+       "text": "PETRODOLLAR.",
+       "at": 5.78
+      }
+     ],
+     "zone": "center",
+     "out": 6.397
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "fed-exterior",
+   "asset": {
+    "file": "fed-exterior.jpg"
+   },
+   "credit": "AlwaysAwakePR"
+  },
+  {
+   "shot_id": "E20_91",
+   "start": 599.97,
+   "end": 606.47,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "THE PETRODOLLAR",
+     "subline": "Another American fight over the value of money.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 6.5
+    }
+   }
+  }
+ ]
+}
