@@ -1,0 +1,37 @@
+{
+ "competitor_transcripts_comments": {
+  "status": "done",
+  "evidence": {
+   "artifact": "comparison/comments/8PPXIQRB_4g/comments.json",
+   "sha256": "5a5ac0399b18dea421c2dcca7e2e95e90b2f93899e74c69e1734ef285e27105b"
+  }
+ },
+ "content_gap": {
+  "status": "done",
+  "evidence": {
+   "artifact": "content-gap.md",
+   "sha256": "b4012060c9d6b72be74ecfd4dd1b8e85b5f49ee246e09de596cdcd0f8324da1f"
+  }
+ },
+ "angle_hook": {
+  "status": "done",
+  "evidence": {
+   "artifact": "angle-hook.md",
+   "sha256": "83ff6bdfcd09b21568bfc69e79edcb76fc0ed913162ad3c24cdd0d1c526d7c6d"
+  }
+ },
+ "title": {
+  "status": "done",
+  "evidence": {
+   "artifact": "publication/title.md",
+   "sha256": "8e2c71d4b795785712aceb93e4f6aa6b7914a77a7e717f9dc414459dc67af86b"
+  }
+ },
+ "thumbnail": {
+  "status": "done",
+  "evidence": {
+   "artifact": "publication/T1.jpg",
+   "sha256": "47019fc44c1bbe16a2a9f74a7634b79b1ca6d51ad57b1298c6c3125a3d59ab26"
+  }
+ }
+}
