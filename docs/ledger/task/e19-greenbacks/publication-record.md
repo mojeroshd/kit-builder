@@ -1,3 +1,0 @@
-# E19 publication record
-
-Scheduled 2026-12-12 via set-visibility (production line all stages + six-category recompute PASS, final_gates Actions run 48905682219). Video V7eh9OKzb54, private until 2026-12-19T21:00:00Z (Sat 2026-12-19 16:00 ET), read-back verified publishAt/title/channel/captions en standard 116 cues/thumbnail T1. Playlists Gold & Silver + Panics & Crashes inserted + read-back verified. Owner approved verbatim 2026-12-12 «قسمت ۱۹ رو دیدم تاییده.»; defects ship as-is. Shorts scheduled Dec 18 -WEq_lGPDq8, Dec 19 JtRrTRMeIdQ, Dec 20 k3jw5LxjOQ4 (16:20 ET). Studio pending publication day: location United States, recording date, pinned guide comment, end screen, Short related-video (crons e19-publication-verify/quora/reddit set). File closed 2026-12-12.
