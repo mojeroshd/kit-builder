@@ -1,0 +1,702 @@
+{
+ "schema": "timeledger.claim-verification.v1",
+ "date": "2026-12-12",
+ "episode": "E20 Volcker Shock",
+ "narration_sha256": "4484db4c235ec98c7d34eedd41a79234e892fc048fc8a8e62fe244feca8f9365",
+ "claim_ledger": {
+  "artifact": "claim-ledger.csv",
+  "sha256": "9980da6e2e0c7c54e9f2e4d8742569ad3b6a30413b4319d992b490588c7e9f92"
+ },
+ "sources": [
+  {
+   "id": "S-C01",
+   "locator": "Freddie Mac PMMS page Dec 2026 (research/sources/freddie-pmms-current.excerpt.txt)",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c01.txt",
+    "sha256": "3524ee7849d8f1373270b16241bebca4191a6f73e1d8659811da47d9b4fdaee7"
+   },
+   "pinpoint": "averaged 7.23% as of December 10, 2026",
+   "provenance": {
+    "artifact": "research/sources/provenance-c01.json",
+    "sha256": "98c0d5fba8d9a09007c1083659893305e2513b526aaeccf1adccfab7db0e31be"
+   }
+  },
+  {
+   "id": "S-C02",
+   "locator": "BLS API CUUR0000SA0 2025-26 (research/sources/bls-cpi-2025-26.excerpt.txt)",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c02.txt",
+    "sha256": "912904c5c74807d3f76070146b621fd28b97a4db2a30ffc7db65b8e23992de36"
+   },
+   "pinpoint": "CPI-U series CUUR0000SA0 November 2026 index value 336.040 (latest), October 2026 value 337.511. November 2025 index 324.122 in the same response",
+   "provenance": {
+    "artifact": "research/sources/provenance-c02.json",
+    "sha256": "4743a89ff8c04019e51e45234616a0e036c667cfb070da757b1e670a6c32cc41"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c02.txt",
+    "sha256": "77c53927b6cb7a2ad65db4054f83a1a6564c1d5eb1b55c7d9fd51914a5da4360"
+   }
+  },
+  {
+   "id": "S-C03",
+   "locator": "Dallas Fed in memoriam 2019 (research/sources/dallasfed-volcker.excerpt.txt); Fed History anti-inflation essay",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c03.txt",
+    "sha256": "ac56e0366d2e02a9cee832d11cd7ecefc548771e6a29578208499c8b944b687d"
+   },
+   "pinpoint": "was sworn in on Aug. 6, 1979",
+   "provenance": {
+    "artifact": "research/sources/provenance-c03.json",
+    "sha256": "9828b16e172811e2b2a1a17de7c36d571817a9a69476c3761c302b8dc5171475"
+   }
+  },
+  {
+   "id": "S-C04",
+   "locator": "BLS API CUUR0000SA0 1978-84 derived; Fed History anti-inflation essay",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c04.txt",
+    "sha256": "2678c7f3af120029ace6bbf042e04f725aa10fa624d71447011d31393d1d6fe1"
+   },
+   "pinpoint": "CPI-U series CUUR0000SA0 August 1979 monthly index in the 1978-84 response",
+   "provenance": {
+    "artifact": "research/sources/provenance-c04.json",
+    "sha256": "d5f20429bd08991d901cca05f27a8f61dc6c49b1a59a2008ff57dbef901b5d3b"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c04.txt",
+    "sha256": "8e974e81e8f9d3d099cbc960a93f553d62aecc051929962157f38ec89b8a4c37"
+   }
+  },
+  {
+   "id": "S-C05",
+   "locator": "FOMC Record of Policy Actions Oct 6 1979 (research/sources/fed-fomc-record-1979-10-06.snapshot.pdf); Fed History anti-inflation essay; SF Fed Economic Letter 2004-35",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c05.bin",
+    "sha256": "dea2f8f53fd9e18f22f8bb21c5f11822ba40687fb49f7c904b7d1aeb1f46746e"
+   },
+   "pinpoint": "placing emphasis on supplying the volume of bank reserves",
+   "provenance": {
+    "artifact": "research/sources/provenance-c05.json",
+    "sha256": "edb8bea61e3869dd8c696f7b77dd26ebdcad673cad1c35a46ae0ad4eb5a826c5"
+   },
+   "transcription": {
+    "artifact": "research/sources/fed-fomc-record-1979-10-06.transcription.txt",
+    "sha256": "c65ca637cbe1758348550d17e98962e82198cfb882da0a6a1b89f253b269a07d"
+   }
+  },
+  {
+   "id": "S-C06",
+   "locator": "FOMC Record of Policy Actions Oct 6 1979 transcription lines 365-373",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c06.bin",
+    "sha256": "7c4eea25e74086ce7c442a1d984c930fc621aa7720fcab7a15072c8568fd57b6"
+   },
+   "pinpoint": "requirement of 8 percent on increases in the total of managed liabilities",
+   "provenance": {
+    "artifact": "research/sources/provenance-c06.json",
+    "sha256": "362577fd029241c19ef6f83e9523fca0d28e832be321c87db3133a509c021e26"
+   },
+   "transcription": {
+    "artifact": "research/sources/fed-fomc-record-1979-10-06.transcription.txt",
+    "sha256": "c65ca637cbe1758348550d17e98962e82198cfb882da0a6a1b89f253b269a07d"
+   }
+  },
+  {
+   "id": "S-C07",
+   "locator": "SF Fed Economic Letter Jan 18 1980 via FRASER fulltext read in search (snapshot gap flagged in claims.md)",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c07.txt",
+    "sha256": "3695d48f73a92ea3c9bf8e0ade84a47b1f4c6566b54693d5f559dafe284d789b"
+   },
+   "pinpoint": "announced what became known as his",
+   "provenance": {
+    "artifact": "research/sources/provenance-c07.json",
+    "sha256": "363cf87871f7b12148b3619f002c72054636c8f9b2912d0828adca3fd7d26989"
+   }
+  },
+  {
+   "id": "S-C08",
+   "locator": "Board H.15 monthly package RIFSPFF_N.M (research/sources/fed-h15-monthly.excerpt.txt)",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c08.txt",
+    "sha256": "df35cb671084c5c4c3686b6d7b9ee535b1f4b11374947f04038059896173a000"
+   },
+   "pinpoint": "federal funds effective rate monthly average June 1981 was 19.10 percent, the highest monthly average in the package",
+   "provenance": {
+    "artifact": "research/sources/provenance-c08.json",
+    "sha256": "8b2d0317e383fb27666f386de13d8180b5b284c286a89b5e3543e2089c2ef045"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c08.txt",
+    "sha256": "33f22aaa067784ca85d5e7f2e79c4b84cfe6bbdfbfceddd9bdf0f8fbe012b95d"
+   }
+  },
+  {
+   "id": "S-C09",
+   "locator": "Board H.15 monthly package RIFSPBLP_N.M",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c09.txt",
+    "sha256": "36ff203850c0ef71dae9cab41d16dea7fdf3386edb1b271b8cc98987f09e6977"
+   },
+   "pinpoint": "prime rate monthly average August 1981 was 20.50 percent in the H.15 package row for 1981-08",
+   "provenance": {
+    "artifact": "research/sources/provenance-c09.json",
+    "sha256": "6856f12c2c04ae14238c317464bb75a8b11e6207d2d99b525c9bf184194a8d7c"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c09.txt",
+    "sha256": "1f58233add0c04b81b3fa880a43c423b9eb089de0da8a8c09dc25c6b1e8fef0a"
+   }
+  },
+  {
+   "id": "S-C10",
+   "locator": "Freddie Mac PMMS historical weekly 1971-2026 xlsx snapshot + transcription",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c10.bin",
+    "sha256": "0713f7f846d5a5bf2abdaace31ba7547abfe18d15b20f65be345c4a68a2191ea"
+   },
+   "pinpoint": "peak (datetime.date(1981, 10, 9), 18.63)",
+   "provenance": {
+    "artifact": "research/sources/provenance-c10.json",
+    "sha256": "53a9833d9563fa495ca3ea255e7c6f57d1836a221bf56fa1609c683ec95fac6c"
+   },
+   "transcription": {
+    "artifact": "research/sources/freddie-pmms-history.transcription.txt",
+    "sha256": "c4351c5071bc112b2ee4ec05ea381058d24187955ccf5400cb483237140f8d7b"
+   }
+  },
+  {
+   "id": "S-C11",
+   "locator": "Derived standard amortisation from C01 C10",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c11.bin",
+    "sha256": "501b3994e6c8771e4cc3f127844e65503d3d682a1162e4a501d17df296807185"
+   },
+   "pinpoint": "1981 annual average 16.64 max 18.63",
+   "provenance": {
+    "artifact": "research/sources/provenance-c11.json",
+    "sha256": "17dc19e82f0e916ec19a1947c2f91cbcbbd26bf7a824e68a37bb760006ee5c66"
+   },
+   "transcription": {
+    "artifact": "research/sources/freddie-pmms-history.transcription.txt",
+    "sha256": "c4351c5071bc112b2ee4ec05ea381058d24187955ccf5400cb483237140f8d7b"
+   }
+  },
+  {
+   "id": "S-C12",
+   "locator": "BLS API CUUR0000SA0 1978-84 derived annual averages",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c12.txt",
+    "sha256": "a282ae3f711d044250137af5adc540624df1b38d71d04bd6d6820c1a6278af47"
+   },
+   "pinpoint": "CPI-U March 1980 monthly index in the 1978-84 response",
+   "provenance": {
+    "artifact": "research/sources/provenance-c12.json",
+    "sha256": "c055838d8f8a924a18f6db90b5cff4d3c6a7cd4b3e781e70985e10be4ce81c12"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c12.txt",
+    "sha256": "a762c783faa1dbc251406b3811d109fdd4946762a39e4c3012fd50e890707d53"
+   }
+  },
+  {
+   "id": "S-C13",
+   "locator": "BLS API LNS14000000 (research/sources/bls-unrate-1978-84.excerpt.txt)",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c13.txt",
+    "sha256": "6e2e2df488f8f19bc676c0725cf642c573477db9c9892530f3aec33368f7bf6e"
+   },
+   "pinpoint": "unemployment rate December 1982 value 10.8 percent, November 1982 also 10.8 percent, series LNS14000000",
+   "provenance": {
+    "artifact": "research/sources/provenance-c13.json",
+    "sha256": "25e83f837a6a8c882370e5d59e684e236489239e28faad124812d691a26fb29b"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c13.txt",
+    "sha256": "5cf7d3dae366e18dcb6d40cc5413eaa5e104236890dc7092988a6e2940c446b3"
+   }
+  },
+  {
+   "id": "S-C14",
+   "locator": "BLS API CES0000000001 (research/sources/bls-payems-1978-84.excerpt.txt)",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c14.txt",
+    "sha256": "9aa9b545db67bc8b40bbf9c9b1240f7f79ba2ee8ac39fa85b0ec980e5b4b034a"
+   },
+   "pinpoint": "payroll employment July 1981 level in series CES0000000001, falling to December 1982 level",
+   "provenance": {
+    "artifact": "research/sources/provenance-c14.json",
+    "sha256": "91b84a4fdc8bcb41962b48cf753edcd17a213671380e9acd3cb8706f982ec511"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c14.txt",
+    "sha256": "8068cf513f20a976bf6a0cbed6a6ebb8a6cfe4e445b3e257be890d22fdf449da"
+   }
+  },
+  {
+   "id": "S-C15",
+   "locator": "Fed History recession of 1981-82 essay; Fed History anti-inflation essay",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c15.txt",
+    "sha256": "4f96f08816504ca0c1512d6bd8b436a56afcc165b16eed8acdf9733f615ddbf6"
+   },
+   "pinpoint": "Lasting from July 1981 to November 1982, this economic downturn was triggered by tight monetary policy",
+   "provenance": {
+    "artifact": "research/sources/provenance-c15.json",
+    "sha256": "3f71c33924285ef393a9c0364ca3f0383c02e845fb9b046b75770a887ea16ed3"
+   }
+  },
+  {
+   "id": "S-C16",
+   "locator": "Census housing starts annual table 1978-1983 snapshot + transcription",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c16.bin",
+    "sha256": "6afd629c6fa7ad6dc7bf6fa4000f8922154657860b28298745563e5cc9dde63a"
+   },
+   "pinpoint": "1978     2,020.3   1,433.3      125.1",
+   "provenance": {
+    "artifact": "research/sources/provenance-c16.json",
+    "sha256": "b9ab6feffc2338e2c4684cc5666620c14c872956dc926199737c3b6db09ca294"
+   },
+   "transcription": {
+    "artifact": "research/sources/census-housing-starts.transcription.txt",
+    "sha256": "de491446984edc0f5bb424849dbe9a91c7de61ea48f5dfbdf1790a925278068a"
+   }
+  },
+  {
+   "id": "S-C17",
+   "locator": "Fed History anti-inflation essay; FRASER wood 2x4 artifact title record via search",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c17.txt",
+    "sha256": "60a83c4040cb62cb89786f97668d8aea7b6d3e6a247b0d87d6e5d7e2200e3c4c"
+   },
+   "pinpoint": "Home builders put postage stamps on bricks and on 2-by-4 wooden planks",
+   "provenance": {
+    "artifact": "research/sources/provenance-c17.json",
+    "sha256": "4fdbde1014a3f68e3909817dbe773cffc14db93491db5cc7d58b6c798066a4b2"
+   }
+  },
+  {
+   "id": "S-C18",
+   "locator": "Fed History recession of 1981-82 essay citing Urquhart and Hewson 1983",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c18.txt",
+    "sha256": "b35714e4dd21c4ddfc7eec138b1cfa26c52e775457c9abcf1bf28ac3d71e58d0"
+   },
+   "pinpoint": "goods producers accounted for only 30 percent of total employment",
+   "provenance": {
+    "artifact": "research/sources/provenance-c18.json",
+    "sha256": "12482a342e630c7fdd923c13535d189f3e26d915648a59ab7e15ac8da70689f3"
+   }
+  },
+  {
+   "id": "S-C19",
+   "locator": "Calomiris Hubbard Stock Brookings Papers 1986 snapshot + transcription",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c19.bin",
+    "sha256": "a5e54492b3f0f3a5e11bca28cafb8655156231b60a0945d47a1fa92057022a9b"
+   },
+   "pinpoint": "average real value of U.S. farmlanddropped by 29 percent",
+   "provenance": {
+    "artifact": "research/sources/provenance-c19.json",
+    "sha256": "781eb8de16aacacc1517e55e67a9e04833389e7aa0748976db7f2c00b78b6387"
+   },
+   "transcription": {
+    "artifact": "research/sources/brookings-farm-debt.transcription.txt",
+    "sha256": "e0b763b323dc6ad564908c0f99788fc54cb7d3ceac9e391f24e4beab3cfc4eca"
+   }
+  },
+  {
+   "id": "S-C20",
+   "locator": "Fed History Regulation Q essay 1933-1986 (research/sources/fedhist-regulation-q.excerpt.txt)",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c20.txt",
+    "sha256": "82f70ffc2573169d356d53e6b9402c8dcea5a619a35e50130546e863c7adfe22"
+   },
+   "pinpoint": "President Carter called the controls \"unfair to the small saver\"",
+   "provenance": {
+    "artifact": "research/sources/provenance-c20.json",
+    "sha256": "79658284c31c8e1e9fe1f2cc72d44ec3be0b09dd022ecaa32297ad3a986a8181"
+   }
+  },
+  {
+   "id": "S-C21",
+   "locator": "Fed History money market mutual funds essay; Board H.15 RIFSGFSM03_N.M",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c21.txt",
+    "sha256": "2b88fb01ab4e50e588ec3b80e03134e2200b35bf1013d0038107d1729fee14f0"
+   },
+   "pinpoint": "The number of funds grew to 36 in 1975, 90 in 1980",
+   "provenance": {
+    "artifact": "research/sources/provenance-c21.json",
+    "sha256": "a5e3900402c12efceb08b051f37b666f9d7a40a18962800897d4241295bcc9e4"
+   }
+  },
+  {
+   "id": "S-C22",
+   "locator": "Board H.15 RIFLGFCY10_N.M",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c22.txt",
+    "sha256": "f6cb567850f2254bfaca7eedff010c8214fcce46fb7e1ec82c06504d0b76baea"
+   },
+   "pinpoint": "ten-year Treasury yield monthly average September 1981 was 15.32 percent in the H.15 package row for 1981-09",
+   "provenance": {
+    "artifact": "research/sources/provenance-c22.json",
+    "sha256": "b064941e67e0d55e431097c1475cceca4fda1cb192f9599363add5ae5f9fe96f"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c22.txt",
+    "sha256": "912b53c50b8cea3a071aed40d59894c8021303436291f3dabde073c342741f64"
+   }
+  },
+  {
+   "id": "S-C23",
+   "locator": "Derived from C10 C20 C21 rate structure; Fed History Regulation Q essay",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c23.txt",
+    "sha256": "d5a490da207fa5e21c82c9d0c519ce5e384478d4e5520fc714c2f136155c8bc3"
+   },
+   "pinpoint": "maximum rates would converge to market rates by 1986",
+   "provenance": {
+    "artifact": "research/sources/provenance-c23.json",
+    "sha256": "e225302fd5a4dc1e67651e9c1760672fc0dd616248e26ae97d62569f9b4d2371"
+   }
+  },
+  {
+   "id": "S-C24",
+   "locator": "FOMC Record Oct 6 1979; Brookings farm debt paper",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c24.bin",
+    "sha256": "381791b5fa7967359dd6d6b59d9abe065bda6560ac03b083c630b938bfbd8693"
+   },
+   "pinpoint": "considerably from record highs, apparently in anticipation",
+   "provenance": {
+    "artifact": "research/sources/provenance-c24.json",
+    "sha256": "008ac3cb9ff18618fbd76ab8e5f14c625c2cf2068ac8c0f0b06333f2c3e038cb"
+   },
+   "transcription": {
+    "artifact": "research/sources/fed-fomc-record-1979-10-06.transcription.txt",
+    "sha256": "c65ca637cbe1758348550d17e98962e82198cfb882da0a6a1b89f253b269a07d"
+   }
+  },
+  {
+   "id": "S-C25",
+   "locator": "BLS API CUUR0000SA0 derived; Board H.15 monthly",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c25.txt",
+    "sha256": "34646e589c180b62f11f917be0042a49ed71a52fc262a8fda1b60dc5ad17ea3c"
+   },
+   "pinpoint": "federal funds effective rate monthly average October 1982 was 9.71 percent, November 1982 was 9.20 percent",
+   "provenance": {
+    "artifact": "research/sources/provenance-c25.json",
+    "sha256": "3fc8e67f751088ffdac460451ef2fd3f3113ca149b33d51f8869c23ef5d37548"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c25.txt",
+    "sha256": "339774e72e6cabc04190b3b4af4b4da1c0784042fc72d19aab49f070c42486c1"
+   }
+  },
+  {
+   "id": "S-C26",
+   "locator": "Reagan Presidential Radio Address June 18 1983 (research/sources/reagan-radio-1983-06-18.excerpt.txt); Dallas Fed",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c26.txt",
+    "sha256": "9ebf669f512fdb23a8c6e01db79a81deb51c119078a89c7654e6c3cca9174584"
+   },
+   "pinpoint": "I have today asked Chairman Paul Volcker to accept reappointment",
+   "provenance": {
+    "artifact": "research/sources/provenance-c26.json",
+    "sha256": "19be6f5d0dad6f7152aad48b1e5204985e7e480d2dc0f32d604b4430937642e9"
+   }
+  },
+  {
+   "id": "S-C27",
+   "locator": "Fed History anti-inflation essay 1979-1982",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c27.txt",
+    "sha256": "e08334fa43546c07d585520f420b2c6a5f5f8ba607ff46685ca9bfc10bfd22d4"
+   },
+   "pinpoint": "the Fed re-established credibility for low inflation",
+   "provenance": {
+    "artifact": "research/sources/provenance-c27.json",
+    "sha256": "9a868380eb16a70fa7e0c6a6f42fd6eb367f6c6d3f267f897ec707c46993cbd7"
+   }
+  },
+  {
+   "id": "S-C28",
+   "locator": "Fed History recession essay; FOMC Record Oct 6 1979",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c28.txt",
+    "sha256": "83f723bc4e0db527bad1aab11846d66832492d1a7646d81ba70a2c7a33dea53e"
+   },
+   "pinpoint": "triggered by tight monetary policy in an effort to fight mounting inflation",
+   "provenance": {
+    "artifact": "research/sources/provenance-c28.json",
+    "sha256": "588c59c8e0f2c92551a3897b38c75b51dca1ae1e9ce2f2884aad1e8dd0a31c35"
+   }
+  }
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "verdict": "confirmed",
+   "source": "Freddie Mac PMMS page Dec 2026 (research/sources/freddie-pmms-current.excerpt.txt)",
+   "source_evidence": "S-C01",
+   "note": "Present-day hook: Freddie Mac 30-year fixed averaged 7.23% as of Dec 10 2026 (7.21% prior week; 6.22% a year earlier)"
+  },
+  {
+   "id": "C02",
+   "verdict": "confirmed",
+   "source": "BLS API CUUR0000SA0 2025-26 (research/sources/bls-cpi-2025-26.excerpt.txt)",
+   "source_evidence": "S-C02",
+   "note": "Present-day inflation: CPI-U Nov 2026 index 336.040 vs Nov 2025 324.122 = 3.7% year over year derived"
+  },
+  {
+   "id": "C03",
+   "verdict": "confirmed",
+   "source": "Dallas Fed in memoriam 2019 (research/sources/dallasfed-volcker.excerpt.txt); Fed History anti-inflation essay",
+   "source_evidence": "S-C03",
+   "note": "Volcker sworn in Aug 6 1979 as chairman (Carter appointee ex-New York Fed president); served until Aug 11 1987"
+  },
+  {
+   "id": "C04",
+   "verdict": "corrected",
+   "source": "BLS API CUUR0000SA0 1978-84 derived; Fed History anti-inflation essay",
+   "source_evidence": "S-C04",
+   "note": "Inherited inflation Aug 1979 was 11.8% year over year CPI-U derived; Fed History quotes about 9% annual pace at July hearing and PCE 7.7% Jan 1979 - measures differ and must be named"
+  },
+  {
+   "id": "C05",
+   "verdict": "confirmed",
+   "source": "FOMC Record of Policy Actions Oct 6 1979 (research/sources/fed-fomc-record-1979-10-06.snapshot.pdf); Fed History anti-inflation essay; SF Fed Economic Letter 2004-35",
+   "source_evidence": "S-C05",
+   "note": "Saturday Oct 6 1979 unscheduled FOMC meeting; shift to controlling bank reserves volume and letting federal funds rate fluctuate much more widely; announced that evening"
+  },
+  {
+   "id": "C06",
+   "verdict": "confirmed",
+   "source": "FOMC Record of Policy Actions Oct 6 1979 transcription lines 365-373",
+   "source_evidence": "S-C06",
+   "note": "Oct 6 package: discount rate raised 11% to 12%; 8% marginal reserve requirement on increases in managed liabilities"
+  },
+  {
+   "id": "C07",
+   "verdict": "corrected",
+   "source": "SF Fed Economic Letter Jan 18 1980 via FRASER fulltext read in search (snapshot gap flagged in claims.md)",
+   "source_evidence": "S-C07",
+   "note": "Nickname Saturday Night Special in use by Jan 1980 SF Fed Economic Letter; direct FRASER fetch timed out in this pass so no provenance snapshot bound - nickname only no figure rests on it"
+  },
+  {
+   "id": "C08",
+   "verdict": "corrected",
+   "source": "Board H.15 monthly package RIFSPFF_N.M (research/sources/fed-h15-monthly.excerpt.txt)",
+   "source_evidence": "S-C08",
+   "note": "Federal funds monthly average peak 19.10% June 1981 (19.08% Jan 1981; 11.43% Sep 1979; 17.61% Apr 1980); brief form about 20% in 1981 corrected to monthly record plus target/daily spikes not stated"
+  },
+  {
+   "id": "C09",
+   "verdict": "corrected",
+   "source": "Board H.15 monthly package RIFSPBLP_N.M",
+   "source_evidence": "S-C09",
+   "note": "Prime rate monthly average peak 20.50% Aug 1981 in H.15; exact daily 21.5% form removed at C34"
+  },
+  {
+   "id": "C10",
+   "verdict": "confirmed",
+   "source": "Freddie Mac PMMS historical weekly 1971-2026 xlsx snapshot + transcription",
+   "source_evidence": "S-C10",
+   "note": "Mortgage peak 18.63% week of Oct 9 1981 highest in Freddie Mac weekly record since 1971; 1981 annual average 16.64%"
+  },
+  {
+   "id": "C11",
+   "verdict": "confirmed",
+   "source": "Derived standard amortisation from C01 C10",
+   "source_evidence": "S-C11",
+   "note": "Payment derived: $100000 30-year principal+interest about $1559/month at 18.63% vs about $681 at 7.23% ratio about 2.29"
+  },
+  {
+   "id": "C12",
+   "verdict": "corrected",
+   "source": "BLS API CUUR0000SA0 1978-84 derived annual averages",
+   "source_evidence": "S-C12",
+   "note": "Inflation labels: CPI annual-average 13.5% in 1980 and 3.2% in 1983; year-over-year peak 14.8% Mar 1980; Dec-to-Dec differs - brief figures confirmed only as annual averages"
+  },
+  {
+   "id": "C13",
+   "verdict": "corrected",
+   "source": "BLS API LNS14000000 (research/sources/bls-unrate-1978-84.excerpt.txt)",
+   "source_evidence": "S-C13",
+   "note": "Unemployment peak 10.8% in both Nov and Dec 1982 (brief Dec only corrected); 6.0% Aug 1979"
+  },
+  {
+   "id": "C14",
+   "verdict": "confirmed",
+   "source": "BLS API CES0000000001 (research/sources/bls-payems-1978-84.excerpt.txt)",
+   "source_evidence": "S-C14",
+   "note": "Payrolls 91.601M July 1981 to 88.771M Dec 1982 fall of 2.830M derived"
+  },
+  {
+   "id": "C15",
+   "verdict": "corrected",
+   "source": "Fed History recession of 1981-82 essay; Fed History anti-inflation essay",
+   "source_evidence": "S-C15",
+   "note": "Two recessions not one straight squeeze: 1980 recession precipitated by Carter credit controls Mar 1980 then Fed eased; retightened late 1980; 1981-82 recession July 1981-Nov 1982 triggered by tight m"
+  },
+  {
+   "id": "C16",
+   "verdict": "confirmed",
+   "source": "Census housing starts annual table 1978-1983 snapshot + transcription",
+   "source_evidence": "S-C16",
+   "note": "Housing starts 2.0203M 1978 to 1.0622M 1982 fall about 47% derived; rebound 1.7030M 1983"
+  },
+  {
+   "id": "C17",
+   "verdict": "corrected",
+   "source": "Fed History anti-inflation essay; FRASER wood 2x4 artifact title record via search",
+   "source_evidence": "S-C17",
+   "note": "Protests: farmers at Fed headquarters and car dealers coffins of keys per Fed History; builders mailed two-by-fours per circa-1980 artifact record and secondary reports - no count stated"
+  },
+  {
+   "id": "C18",
+   "verdict": "confirmed",
+   "source": "Fed History recession of 1981-82 essay citing Urquhart and Hewson 1983",
+   "source_evidence": "S-C18",
+   "note": "Worker incidence: goods producers about 30% of employment but 90% of 1982 job losses; residential construction unemployment 22% and autos 24% at end 1982"
+  },
+  {
+   "id": "C19",
+   "verdict": "corrected",
+   "source": "Calomiris Hubbard Stock Brookings Papers 1986 snapshot + transcription",
+   "source_evidence": "S-C19",
+   "note": "Farmers: average real farmland value fell 29% 1980-84 Nebraska to half of 1980; shocks were foreign output overvalued dollar high US rates; agricultural bank failures 7 in 1983 32 in 1984 68 in 1985; "
+  },
+  {
+   "id": "C20",
+   "verdict": "confirmed",
+   "source": "Fed History Regulation Q essay 1933-1986 (research/sources/fedhist-regulation-q.excerpt.txt)",
+   "source_evidence": "S-C20",
+   "note": "Savers capped: Regulation Q ceilings; Carter called controls unfair to the small saver May 1979; DIDMCA 1980 phase-out converging to market by 1986; Garn-St Germain 1982 market-rate money market depos"
+  },
+  {
+   "id": "C21",
+   "verdict": "confirmed",
+   "source": "Fed History money market mutual funds essay; Board H.15 RIFSGFSM03_N.M",
+   "source_evidence": "S-C21",
+   "note": "Saver escape: money market funds numbered 36 in 1975 and 90 in 1980 paying market rates; 3-month T-bill monthly average 15.51% Aug 1981"
+  },
+  {
+   "id": "C22",
+   "verdict": "confirmed",
+   "source": "Board H.15 RIFLGFCY10_N.M",
+   "source_evidence": "S-C22",
+   "note": "Long-bond gain: 10-year Treasury monthly average yield 15.32% Sep 1981 to 10.54% Dec 1982; peak buyers locked high yield and gained price as yields fell derived"
+  },
+  {
+   "id": "C23",
+   "verdict": "corrected",
+   "source": "Derived from C10 C20 C21 rate structure; Fed History Regulation Q essay",
+   "source_evidence": "S-C23",
+   "note": "Old fixed-rate borrowers protected while thrift lenders holding long loans funded short took squeeze - qualitative incidence only; exact S&L loss totals not stated in this episode"
+  },
+  {
+   "id": "C24",
+   "verdict": "corrected",
+   "source": "FOMC Record Oct 6 1979; Brookings farm debt paper",
+   "source_evidence": "S-C24",
+   "note": "Dollar both ways: dollar had declined substantially and gold at record highs before Oct 6 1979; later overvalued dollar hurt farm exports while cheaper imports helped buyers"
+  },
+  {
+   "id": "C25",
+   "verdict": "confirmed",
+   "source": "BLS API CUUR0000SA0 derived; Board H.15 monthly",
+   "source_evidence": "S-C25",
+   "note": "Pivot: CPI year over year 5.1% Oct 1982 derived; federal funds monthly average 9.71% Oct 1982 and 9.20% Nov 1982"
+  },
+  {
+   "id": "C26",
+   "verdict": "confirmed",
+   "source": "Reagan Presidential Radio Address June 18 1983 (research/sources/reagan-radio-1983-06-18.excerpt.txt); Dallas Fed",
+   "source_evidence": "S-C26",
+   "note": "Reappointment: Reagan radio address June 18 1983 asked Volcker to accept reappointment term expiring Aug 5; Volcker agreed and served to Aug 1987"
+  },
+  {
+   "id": "C27",
+   "verdict": "corrected",
+   "source": "Fed History anti-inflation essay 1979-1982",
+   "source_evidence": "S-C27",
+   "note": "Credibility claim narrowed: Fed History assesses perseverance re-established credibility and laid groundwork for Great Moderation - not sole-cause proof and not stated as such"
+  },
+  {
+   "id": "C28",
+   "verdict": "corrected",
+   "source": "Fed History recession essay; FOMC Record Oct 6 1979",
+   "source_evidence": "S-C28",
+   "note": "Intent wording corrected: tight policy triggered recessions per Fed History; stated aim was restraining money/credit and inflation expectations - deliberate-recession-as-goal form not used"
+  },
+  {
+   "id": "C29",
+   "verdict": "removed",
+   "note": "Federal funds rate hit 20% in June 1981"
+  },
+  {
+   "id": "C30",
+   "verdict": "removed",
+   "note": "Inflation peaked at 13.5%"
+  },
+  {
+   "id": "C31",
+   "verdict": "removed",
+   "note": "300000 farmers defaulted and Iowa farmland lost 60% as episode figures"
+  },
+  {
+   "id": "C32",
+   "verdict": "removed",
+   "note": "Volcker alone raised interest rates"
+  },
+  {
+   "id": "C33",
+   "verdict": "removed",
+   "note": "Gold reached $850 and Volcker needed bodyguard against death threats as stated figures"
+  },
+  {
+   "id": "C34",
+   "verdict": "removed",
+   "note": "Prime rate peaked at exactly 21.5% in December 1980"
+  }
+ ],
+ "unresolved": [],
+ "spoken_figures": [
+  {
+   "exact": 2020300,
+   "spoken": 2000000,
+   "claim_id": "C16",
+   "note": "\"just over two million\" housing starts 1978 (2,020,300)"
+  }
+ ],
+ "figure_exemptions": [
+  {
+   "figure": "20",
+   "reason_code": "episode-number"
+  },
+  {
+   "figure": "two thousand twenty-six",
+   "reason_code": "date"
+  }
+ ],
+ "comparisons": [
+  {
+   "phrase": "over two million",
+   "claim_id": "C16"
+  },
+  {
+   "phrase": "fell by two million",
+   "claim_id": "C14"
+  },
+  {
+   "phrase": "fell by twenty-nine percent",
+   "claim_id": "C19"
+  }
+ ],
+ "notes": "34 claims: 15 confirmed, 13 corrected, 6 removed (claims.md). Per-claim excerpt snapshots verbatim from preserved full responses in research/sources/full/, each bound by scripts/source_fetch.py provenance fetched 2026-12-12. C07 nickname bound to Reuters obituary excerpt (FRASER direct fetch timed out twice); C17 builders 2x4 bound to Reuters obituary excerpt, farmers/coffins in Fed History essay. C11 payment derived arithmetic from C01/C10 rates. Present-day figures dated Dec 2026 in narration."
+}

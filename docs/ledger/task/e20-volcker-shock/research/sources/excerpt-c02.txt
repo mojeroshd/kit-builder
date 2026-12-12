@@ -1,0 +1,2 @@
+ies":
+[{"seriesID":"CUUR0000SA0","data":[{"year":"2026","period":"M11","periodName":"November","latest":"true","value":"336.040","footnotes":[{}]},{"year":"2026","period":"M10","periodName":"October","value":"337.511","footnotes":[{}]},{"year":"2026","period":"M09","periodName":"September","value":"336.940","footnotes":[{}]},{"year":"2026","period":"M08","periodName":"August","value":"334.980","footnotes":[{}]},{"yea

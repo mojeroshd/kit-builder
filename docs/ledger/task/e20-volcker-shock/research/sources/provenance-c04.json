@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1978&endyear=1984",
+  "final_url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1978&endyear=1984",
+  "http_status": 200,
+  "response_sha256": "8d801559f628d83b0ac1420bb086fc5a0d963cd36659a2a1d8aee779e633d7cd",
+  "response_bytes": 7294,
+  "snapshot_sha256": "2678c7f3af120029ace6bbf042e04f725aa10fa624d71447011d31393d1d6fe1",
+  "excerpt": true,
+  "excerpt_offset": 4994,
+  "fetched_at": "2026-12-12T10:47:29.691476+00:00"
+}

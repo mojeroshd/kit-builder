@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://En.Wikisource.org/wiki/Presidential_Radio_Address_-_18_June_1983",
+  "final_url": "https://En.Wikisource.org/wiki/Presidential_Radio_Address_-_18_June_1983",
+  "http_status": 200,
+  "response_sha256": "4002a62e6cbc47e12c003ba4a3b0bc851fb0420909c68abd247b61605fe9e3ae",
+  "response_bytes": 67538,
+  "snapshot_sha256": "9ebf669f512fdb23a8c6e01db79a81deb51c119078a89c7654e6c3cca9174584",
+  "excerpt": true,
+  "excerpt_offset": 41449,
+  "fetched_at": "2026-12-12T10:47:24.960088+00:00"
+}

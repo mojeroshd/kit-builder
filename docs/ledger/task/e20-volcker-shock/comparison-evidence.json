@@ -40,7 +40,8 @@
    "no_captions": {
     "method": "yt-dlp captions -> Innertube/timedtext (scripts/transcript_fetch.py)",
     "date": "2026-12-12",
-    "note": "no captions obtained; gap recorded plainly"
+    "note": "no captions obtained; gap recorded plainly",
+    "detail": "FAILED: no captions obtained for 8jm5xLDJY5s via yt-dlp or Innertube/timedtext (scripts/transcript_fetch.py); gap recorded plainly, spoken content unverified; only stats and comments used."
    },
    "comments": {
     "artifact": "comparison/comments/8jm5xLDJY5s/comments.json",
@@ -55,7 +56,8 @@
    "no_captions": {
     "method": "yt-dlp captions -> Innertube/timedtext (scripts/transcript_fetch.py)",
     "date": "2026-12-12",
-    "note": "no captions obtained; gap recorded plainly"
+    "note": "no captions obtained; gap recorded plainly",
+    "detail": "FAILED: no captions obtained for wZDE-SWZAuE via yt-dlp or Innertube/timedtext (scripts/transcript_fetch.py); gap recorded plainly, spoken content unverified; only stats and comments used."
    },
    "comments": {
     "artifact": "comparison/comments/wZDE-SWZAuE/comments.json",

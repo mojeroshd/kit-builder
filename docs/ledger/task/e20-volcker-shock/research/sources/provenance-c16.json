@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www2.census.gov/programs-surveys/nrc/tables/time-series/historical-nrc/startsan.pdf",
+  "final_url": "https://www2.census.gov/programs-surveys/nrc/tables/time-series/historical-nrc/startsan.pdf",
+  "http_status": 200,
+  "response_sha256": "6d4398b4b0a34097f8f93742225c613d8046436b42e8ce00dafa5cb89c6541c1",
+  "response_bytes": 11972,
+  "snapshot_sha256": "6afd629c6fa7ad6dc7bf6fa4000f8922154657860b28298745563e5cc9dde63a",
+  "excerpt": true,
+  "excerpt_offset": 7124,
+  "fetched_at": "2026-12-12T10:47:21.440116+00:00"
+}

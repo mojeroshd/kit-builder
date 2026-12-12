@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.federalreservehistory.org/essays/money-market-mutual-funds",
+  "final_url": "https://www.federalreservehistory.org/essays/money-market-mutual-funds",
+  "http_status": 200,
+  "response_sha256": "923b453582627ae4baea25a5ad02b179d776cb90551005ece3a5f9d39863cf92",
+  "response_bytes": 48812,
+  "snapshot_sha256": "2b88fb01ab4e50e588ec3b80e03134e2200b35bf1013d0038107d1729fee14f0",
+  "excerpt": true,
+  "excerpt_offset": 20002,
+  "fetched_at": "2026-12-12T10:47:23.282061+00:00"
+}

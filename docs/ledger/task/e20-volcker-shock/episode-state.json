@@ -3,6 +3,219 @@
   "schema": "timeledger.episode-state.v1",
   "stage_rules": "stage-rules.v1",
   "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [],
+      "comparison_evidence": {
+        "competitors": [
+          {
+            "comments": {
+              "artifact": "comparison/comments/8PPXIQRB_4g/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "5a5ac0399b18dea421c2dcca7e2e95e90b2f93899e74c69e1734ef285e27105b"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/8PPXIQRB_4g.txt",
+              "date": "2026-12-12",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "d217cb2e5d88f7bd16e93875a205d5e414b221881d6988776f3981b866f1d622"
+            },
+            "video_id": "8PPXIQRB_4g"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/k50nRM6qUxQ/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "ce4a4f24eec71f356f5e936d15b56ce474db9761546d87a94b8d4cc935d9027c"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/k50nRM6qUxQ.txt",
+              "date": "2026-12-12",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "4d0da468ead55c526baf09cdf46d28d9316b11d4e08beee6acf554d948f5231f"
+            },
+            "video_id": "k50nRM6qUxQ"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/8jm5xLDJY5s/comments.json",
+              "count": 36,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "9da55ed6d2fb60fc06ab60a4c7f2a019edb1e04426dc54d03c53d169ea4edd8a"
+            },
+            "no_captions": {
+              "date": "2026-12-12",
+              "detail": "FAILED: no captions obtained for 8jm5xLDJY5s via yt-dlp or Innertube/timedtext (scripts/transcript_fetch.py); gap recorded plainly, spoken content unverified; only stats and comments used.",
+              "method": "yt-dlp captions -> Innertube/timedtext (scripts/transcript_fetch.py)",
+              "note": "no captions obtained; gap recorded plainly"
+            },
+            "role": "relevant",
+            "video_id": "8jm5xLDJY5s"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/wZDE-SWZAuE/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "c3db4cad4951d379a22c73b928a10ca42ce20d88845da69c1a36aaf7525506e1"
+            },
+            "no_captions": {
+              "date": "2026-12-12",
+              "detail": "FAILED: no captions obtained for wZDE-SWZAuE via yt-dlp or Innertube/timedtext (scripts/transcript_fetch.py); gap recorded plainly, spoken content unverified; only stats and comments used.",
+              "method": "yt-dlp captions -> Innertube/timedtext (scripts/transcript_fetch.py)",
+              "note": "no captions obtained; gap recorded plainly"
+            },
+            "role": "relevant",
+            "video_id": "wZDE-SWZAuE"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/5A3KCaaTT2I/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "027fbaf7dfe3394eef19251feb7e901c23c243068d24258b3afc8a4b334c8fca"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/5A3KCaaTT2I.txt",
+              "date": "2026-12-12",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "b9e3d7570d9e37a5a5ba61384ba4b5b5848217220abbfef5dd05e08f98a9df56"
+            },
+            "video_id": "5A3KCaaTT2I"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/cDjFE6CTTZY/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "8ab96a7881bea103b2adba60d194854004be4043faec45f59fef87664a4297bb"
+            },
+            "role": "outlier",
+            "transcript": {
+              "artifact": "comparison/transcripts/cDjFE6CTTZY.txt",
+              "date": "2026-12-12",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "5998f15f0b8ecad630d46ec1eefd678b17df579170e4e4e8ba578c2ac096e201"
+            },
+            "video_id": "cDjFE6CTTZY"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/XZDe9mr_pLU/comments.json",
+              "count": 26,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "5319bb1ef5565ddeb6e7ca7d43f6a6f23bde42dd1a88e5922feb1c06299f8074"
+            },
+            "role": "outlier",
+            "transcript": {
+              "artifact": "comparison/transcripts/XZDe9mr_pLU.txt",
+              "date": "2026-12-12",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "fdfd2574ee85039731692ef53a567468764a79e46c1fe3e71188877a02953128"
+            },
+            "video_id": "XZDe9mr_pLU"
+          }
+        ]
+      },
+      "date": "2026-12-12",
+      "line_checklist": {
+        "angle_hook": {
+          "evidence": {
+            "artifact": "angle-hook.md",
+            "sha256": "83ff6bdfcd09b21568bfc69e79edcb76fc0ed913162ad3c24cdd0d1c526d7c6d"
+          },
+          "status": "done"
+        },
+        "competitor_transcripts_comments": {
+          "evidence": {
+            "artifact": "comparison/comments/8PPXIQRB_4g/comments.json",
+            "sha256": "5a5ac0399b18dea421c2dcca7e2e95e90b2f93899e74c69e1734ef285e27105b"
+          },
+          "status": "done"
+        },
+        "content_gap": {
+          "evidence": {
+            "artifact": "content-gap.md",
+            "sha256": "b4012060c9d6b72be74ecfd4dd1b8e85b5f49ee246e09de596cdcd0f8324da1f"
+          },
+          "status": "done"
+        },
+        "thumbnail": {
+          "evidence": {
+            "artifact": "publication/T1.jpg",
+            "sha256": "2672f41b941a00f1ddeb22c1034f34410ec19cb22b784233d23e598f83ac2496"
+          },
+          "status": "done"
+        },
+        "title": {
+          "evidence": {
+            "artifact": "publication/title.md",
+            "sha256": "8e2c71d4b795785712aceb93e4f6aa6b7914a77a7e717f9dc414459dc67af86b"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "c9c21866c70ada137271d12ac74f3d162c46c70f3459c54aea259c46013bb4be",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-12T10:48:28+00:00",
+      "sha256": "d0bebece42bf2e047513ca3bfd6c2ba602996b8f9e34e265f00b52a766bc0622"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [],
+      "claim_verification": {
+        "artifact": "claim-verification.json",
+        "sha256": "e1d37e29c0289ebf45b58e50c4b1a37b741dd9f304bdcfa30a5caedf89f54cf8"
+      },
+      "date": "2026-12-12",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "9980da6e2e0c7c54e9f2e4d8742569ad3b6a30413b4319d992b490588c7e9f92"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "d927fb81b199bd276e717f5dd64e15ebcc10f3575bfd3376a945c3b16163aa9a"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "2b49075ddb7f198fd7b8ea8f99b31298ca02f581db3336e3b26ede54f40033ee"
+          }
+        },
+        "reviewer": "X8 claim-verification.json against preserved primary-source snapshots (research/sources/) + quotes-plan.json"
+      },
+      "line_checklist": {
+        "claims_verified": {
+          "evidence": {
+            "artifact": "claim-verification.json",
+            "sha256": "e1d37e29c0289ebf45b58e50c4b1a37b741dd9f304bdcfa30a5caedf89f54cf8"
+          },
+          "status": "done"
+        },
+        "quotes_verified": {
+          "evidence": {
+            "artifact": "quotes-plan.json",
+            "sha256": "2b49075ddb7f198fd7b8ea8f99b31298ca02f581db3336e3b26ede54f40033ee"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "1aead0767170648033abc0b0b709011bcc52f2bc82da4ec26e2b51039f17e93d",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-12T10:57:24+00:00",
+      "sha256": "4484db4c235ec98c7d34eedd41a79234e892fc048fc8a8e62fe244feca8f9365"
+    },
     "topic": {
       "artifact": "research-brief.md",
       "attestations": [],
@@ -40,5 +253,5 @@
       "sha256": "2ec6e924f62682031e2f5822361647aad1d2ced4433252b673551f739585918a"
     }
   },
-  "state_sha256": "f7946a765c91c88d46c4d6788120b2cbbc27582a1a0db08a54072a0439176d7d"
+  "state_sha256": "7d4b2cc7f5ef0df875b0efcbb0a1efd0c4e6a359458e41779ab334d0a38f1a9b"
 }

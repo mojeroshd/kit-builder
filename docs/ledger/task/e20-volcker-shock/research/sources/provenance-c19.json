@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.brookings.edu/wp-content/uploads/1986/06/1986b_bpea_calomiris_hubbard_stock_friedman.pdf",
+  "final_url": "https://www.brookings.edu/wp-content/uploads/1986/06/1986b_bpea_calomiris_hubbard_stock_friedman.pdf",
+  "http_status": 200,
+  "response_sha256": "5083266f52206857b71178443f5abebf354b196516cb2adfd8323e606c2557e7",
+  "response_bytes": 4094037,
+  "snapshot_sha256": "a5e54492b3f0f3a5e11bca28cafb8655156231b60a0945d47a1fa92057022a9b",
+  "excerpt": true,
+  "excerpt_offset": 150461,
+  "fetched_at": "2026-12-12T10:47:25.122989+00:00"
+}

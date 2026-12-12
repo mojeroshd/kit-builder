@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.freddiemac.com/pmms/docs/historicalweeklydata.xlsx",
+  "final_url": "https://www.freddiemac.com/pmms/docs/historicalweeklydata.xlsx",
+  "http_status": 200,
+  "response_sha256": "c48c7ef9361fd6c828f14ad8d59fb82fcfcdad9851a75feb1367084731504ff7",
+  "response_bytes": 219078,
+  "snapshot_sha256": "0713f7f846d5a5bf2abdaace31ba7547abfe18d15b20f65be345c4a68a2191ea",
+  "excerpt": true,
+  "excerpt_offset": 79190,
+  "fetched_at": "2026-12-12T10:47:20.860131+00:00"
+}

@@ -1,0 +1,6 @@
+-4">
+                
+                <div class="row richtext-component">
+<div class="large-15 component">
+<p>Prior to the <a href="/essays/great-recession-of-200709">2007-09 recession</a>, the 1981-82 recession was the worst economic downturn in the United States since the Great Depression. Indeed, the nearly 11 percent unemployment rate reached late in 1982 remains the apex of the post-World War II era (Federal Reserve Bank of St. Louis). Unemployment during the 1981-82 recession was widespread, but manufacturing, construction, and the auto industries were particularly affected. Although goods producers accounted for only 30 percent of total employment at the time, they suffered 90 percent of job losses in 1982. Three-fourths of all job losses in the goods-producing sector were in manufacturing, and the residential construction industry and auto manufacturers ended the year with 22 percent and 24 percent unemployment, respectively (Urquhart and Hewson 1983, 4-7).</p>
+<p>The economy was already in weak shape coming into the downturn, as a recession in 1980 had left unemployment at about 7.5 percent. Both the 1980 and 1981-82 recessions were triggered by tight monetary policy in an effort to fight mounting inflation. During the 1960s and 1970

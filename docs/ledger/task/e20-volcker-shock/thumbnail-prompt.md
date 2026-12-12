@@ -11,3 +11,6 @@ DONE 2026-12-12: owner images received; best
 Paul_Volcker_portrait_with_arrow_7c6e4853.jpg (no text/numbers),
 typeset "18% MORTGAGES" exact 1280x720, viewed legible.
 Packet copy: publication/T1.jpg; source: publication/source-best.jpg.
+CORRECTION 2026-12-12: horizontal thumbnail replaces vertical
+composite: best horizontal f2493254, "18% MORTGAGES", viewed
+legible, exact 1280x720, packet publication/T1.jpg.

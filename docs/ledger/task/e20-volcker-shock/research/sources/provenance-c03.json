@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.dallasfed.org/news/releases/2019/191209volcker",
+  "final_url": "https://www.dallasfed.org/news/releases/2019/191209volcker",
+  "http_status": 200,
+  "response_sha256": "19b4e85cc922dd18e1b44d3da7b08419116fccbf399160a2a03dc374515afd94",
+  "response_bytes": 31131,
+  "snapshot_sha256": "ac56e0366d2e02a9cee832d11cd7ecefc548771e6a29578208499c8b944b687d",
+  "excerpt": true,
+  "excerpt_offset": 22273,
+  "fetched_at": "2026-12-12T10:47:18.672023+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=d7e27b7b09a3a7feae95b9c61781fcd8&lastobs=1000&from=&to=&filetype=csv&label=include&layout=seriescolumn&type=package",
+  "final_url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=d7e27b7b09a3a7feae95b9c61781fcd8&lastobs=1000&from=&to=&filetype=csv&label=include&layout=seriescolumn&type=package",
+  "http_status": 200,
+  "response_sha256": "eeb58f095d8a26ad5fd6f3c04d39ead0300d436ef05f4ebb086ae268af14b0f9",
+  "response_bytes": 110692,
+  "snapshot_sha256": "df35cb671084c5c4c3686b6d7b9ee535b1f4b11374947f04038059896173a000",
+  "excerpt": true,
+  "excerpt_offset": 36766,
+  "fetched_at": "2026-12-12T10:47:29.980852+00:00"
+}

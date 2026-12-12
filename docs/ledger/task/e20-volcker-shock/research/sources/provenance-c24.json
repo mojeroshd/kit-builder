@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcropa19791006.pdf",
+  "final_url": "https://www.federalreserve.gov/monetarypolicy/files/fomcropa19791006.pdf",
+  "http_status": 200,
+  "response_sha256": "5e158efface8c7b5b75a8988aa2205240f690000e79d5ce7addb9c84cb831024",
+  "response_bytes": 436700,
+  "snapshot_sha256": "381791b5fa7967359dd6d6b59d9abe065bda6560ac03b083c630b938bfbd8693",
+  "excerpt": true,
+  "excerpt_offset": 190056,
+  "fetched_at": "2026-12-12T10:47:24.792500+00:00"
+}
