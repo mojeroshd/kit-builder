@@ -322,7 +322,7 @@ class NewProjectRouting(unittest.TestCase):
   with tempfile.TemporaryDirectory() as tmp,patch.dict('os.environ',{'LEDGER_CHANNEL_DIR':str(Path(tmp)/'channel'),'LEDGER_FRONT_CHECKPOINT_DIR':str(Path(tmp)/'checkpoints')}):
    root=Path(tmp)/'project';parse=CLI.parser().parse_args
    CLI.dispatch(parse(['init',str(root),'--slug','new-route','--episode','1']))
-   self.assertEqual(C.project(root).get('front_gate_model'),'v31')
+   self.assertEqual(C.project(root).get('front_gate_model'),'autonomous')
    for command in (['research','plan',str(root),'--config','unused'],['comments','plan',str(root),'--config','unused','--video-id','abcdefghijk'],['audio',str(root),'auto-run','--confirm-plan','0'*64],['handoff',str(root),'--out',str(Path(tmp)/'out')]):
     with self.subTest(command=command),self.assertRaises(ValueError):CLI.dispatch(parse(command))
 

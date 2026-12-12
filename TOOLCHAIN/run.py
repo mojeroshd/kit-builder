@@ -27,7 +27,8 @@ def environment_refusal(argv, version_info=None, cv2_ok=None):
 
     Python 3.13 is required for EVERY entry. cv2 is required for
     the entries in CV2_COMMANDS, the 'resume doctor' pair and the
-    default manager path. 'front', 'test', 'handoff' and
+    No/unknown command refuses the legacy default route
+    before any dependency need. 'front', 'test', 'handoff' and
     'friction' are exempt from the cv2 half: 'front setup'
     provisions the dependency target itself, and the acceptance
     runner assembles child environments from that target — CI's
@@ -44,7 +45,7 @@ def environment_refusal(argv, version_info=None, cv2_ok=None):
                 'use the sandbox runtime (see '
                 'scripts/bootstrap_sandbox.py)')
     cmd = argv[1] if len(argv) > 1 else None
-    needs_cv2 = (cmd in CV2_COMMANDS or cmd is None
+    needs_cv2 = (cmd in CV2_COMMANDS
                  or (cmd == 'resume' and len(argv) > 2
                      and argv[2] == 'doctor'))
     if needs_cv2:
