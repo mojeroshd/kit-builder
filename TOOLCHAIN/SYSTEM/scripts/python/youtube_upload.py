@@ -2466,13 +2466,6 @@ def plan_shorts(manifest, results, batch_dir):
         elif not (Path(batch_dir) / item["file"]).is_file():
             raise UploadError(
                 f"shorts file missing from batch dir: {item['file']}")
-        elif True:
-            _err = _probe_short_file(
-                Path(batch_dir) / item["file"])
-            if _err:
-                raise UploadError(
-                    f"shorts file {item['file']} refused: "
-                    f"{_err}")
         else:
             plan.append((item, "upload"))
     return plan
@@ -2504,6 +2497,12 @@ def cmd_shorts(args):
             validate_publish_slot(publish_at, taken, lane="short")
             taken.append(publish_at)
     for item, action in plan:
+        if action == "upload" and not args.dry_run:
+            _err = _probe_short_file(batch / item["file"])
+            if _err:
+                raise UploadError(
+                    f"shorts file {item['file']} refused: "
+                    f"{_err}")
         meta = short_metadata(item, tags)
         publish_at = short_publish_at(item["date"])
         print(action, item["file"], publish_at, meta["title"])

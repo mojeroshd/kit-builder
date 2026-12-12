@@ -2117,8 +2117,8 @@
     "sha256": "a63ce403fa1462e3db7e3634aecb5cf0c39a89e44e83fccc8ab9c46da3c25e38"
    },
    "TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py": {
-    "bytes": 121735,
-    "sha256": "f2ee53d9218a732cbec152d4c7a87b27ec725d9741bd42ee77fd528aca43ce8e"
+    "bytes": 121741,
+    "sha256": "45d29ca2aaae1913099a7742334f75a77c5ae422af9d76e31f89e2d468b238ae"
    },
    "TOOLCHAIN/SYSTEM/unified_workflow.py": {
     "bytes": 4986,
