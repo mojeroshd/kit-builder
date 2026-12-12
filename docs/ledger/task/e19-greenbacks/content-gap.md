@@ -5,7 +5,7 @@ Exact query: `what were greenbacks`. Evidence: comparison.md
 
 | Topic | Covered by field | Missed by field | Our primary-source angle |
 |---|---|---|---|
-| What greenbacks were | All: Legal Tender Act 1862, $450M authorised | — | Statute page on screen (12 Stat. 345-346, govinfo) |
+| What greenbacks were | All: Legal Tender Act 1862, $450M authorised | Nobody shows the statute page itself; the act is paraphrased | Statute page on screen (12 Stat. 345-346, govinfo) |
 | July 1864 low | Leader says ~$39 gold per $100 paper, unreconciled; Money Vault gives 285 premium | Sourced peak figure with date | 11 July 1864: $100 gold = $285 greenbacks, paper worth about $35 in gold (Mitchell 1908) |
 | Two coin doors | Legends & Ledgers + Money Vault state customs + bond interest in gold | Dollar size of the doors | FY1864 customs about $102M vs total interest about $54M, upper-bound framing from Treasury record |
 | Who bore the cost | Legends & Ledgers ending; HPB creditor/debtor framing | Incidence split by hand with figures | $100 through four hands: soldier, wage-earner (wages +55% vs retail +79%), farmer-debtor, bondholder paid coin interest |

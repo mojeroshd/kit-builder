@@ -14,7 +14,8 @@
     "sha256": "d8b8daf37c69025a02af1fafde861247f1615b3bfb37c2b456be8a44c6b8ffd4",
     "count": 50,
     "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
-   }
+   },
+   "role": "outlier"
   },
   {
    "video_id": "yrw8hqQTTtA",
@@ -30,7 +31,8 @@
     "sha256": "7af2ed6854f04f7106d7034b819ebc414805ff3ed79be4c4c9ddd06025f725dc",
     "count": 21,
     "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
-   }
+   },
+   "role": "relevant"
   },
   {
    "video_id": "aXYmBDHC1b8",
@@ -46,7 +48,8 @@
     "sha256": "cb0dc71af39d4beb0990add020a5631fcf7f0349be7e63660a961ed4026db4c5",
     "count": 16,
     "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
-   }
+   },
+   "role": "relevant"
   },
   {
    "video_id": "DAj5KiPOh2E",
@@ -62,7 +65,8 @@
     "sha256": "9175bf683384387ccd280037fb668d2073e2d0ac511176968c162ee4ae4caa5c",
     "count": 7,
     "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
-   }
+   },
+   "role": "relevant"
   },
   {
    "video_id": "EPr09qdoj4s",
@@ -76,7 +80,8 @@
     "sha256": "898ff54781afcfac8e7077216dbbe44c22662b8192885b39398c6743d2c68870",
     "count": 2,
     "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
-   }
+   },
+   "role": "outlier"
   },
   {
    "video_id": "QWkVZDHq-64",
@@ -92,7 +97,8 @@
     "sha256": "5fa91dfd478ac4ab306ae8aef6d9afe1cfe37c66144aec740728eb7b31bc8c7a",
     "count": 1,
     "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
-   }
+   },
+   "role": "relevant"
   },
   {
    "video_id": "mcnSl80y_Bk",
@@ -108,7 +114,8 @@
     "sha256": "d442ed43e0f634f92bbb1a39e6cca4a9b96a2de6f98ea11c484111803610d976",
     "count": 4,
     "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
-   }
+   },
+   "role": "relevant"
   }
  ]
 }
