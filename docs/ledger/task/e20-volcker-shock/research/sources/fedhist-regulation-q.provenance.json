@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.federalreservehistory.org/essays/regulation-q",
+  "final_url": "https://www.federalreservehistory.org/essays/regulation-q",
+  "http_status": 200,
+  "response_sha256": "f6248f88741b9148d22b9c93cb6f903f1adf26527298eb03d40a25e8bba034fa",
+  "response_bytes": 47301,
+  "snapshot_sha256": "4a8539acc63bed5dc8e69cb27140f2a56f46e04f6e5ea8487a256e801989eda3",
+  "excerpt": true,
+  "excerpt_offset": 31479,
+  "fetched_at": "2026-12-12T09:38:46.331800+00:00"
+}

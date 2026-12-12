@@ -1,0 +1,23 @@
+{
+ "episode": "e20-volcker-shock",
+ "source": "claims.md section 3, banned list B1-B8 (research station, 2026-12-12)",
+ "patterns": [
+  {"id": "B1", "match": "twenty percent in June", "negated_by": []},
+  {"id": "B1", "match": "funds rate hit twenty", "negated_by": []},
+  {"id": "B2", "match": "peaked at thirteen point five", "negated_by": []},
+  {"id": "B2", "match": "inflation peaked at 13.5", "negated_by": []},
+  {"id": "B3", "match": "twenty-one point five", "negated_by": []},
+  {"id": "B3", "match": "21.5", "negated_by": []},
+  {"id": "B4", "match": "three hundred thousand farmers", "negated_by": []},
+  {"id": "B4", "match": "300,000 farmers", "negated_by": []},
+  {"id": "B5", "match": "single-handedly", "negated_by": []},
+  {"id": "B5", "match": "Volcker alone raised", "negated_by": []},
+  {"id": "B6", "match": "eight hundred and fifty dollars", "negated_by": []},
+  {"id": "B6", "match": "death threats", "negated_by": []},
+  {"id": "B6", "match": "bodyguard", "negated_by": []},
+  {"id": "B7", "match": "deliberately caused a recession", "negated_by": []},
+  {"id": "B7", "match": "deliberately induced the recession", "negated_by": []},
+  {"id": "B8", "match": "five point two five percent", "negated_by": []},
+  {"id": "B8", "match": "5.25 percent", "negated_by": []}
+ ]
+}

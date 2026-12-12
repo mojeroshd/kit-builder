@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.federalreservehistory.org/essays/anti-inflation-measures",
+  "final_url": "https://www.federalreservehistory.org/essays/anti-inflation-measures",
+  "http_status": 200,
+  "response_sha256": "df0a7c82900dd97771d18cb9bc2a668191576d7c904e0c719517db08bdc138d0",
+  "response_bytes": 40161,
+  "snapshot_sha256": "db5eaf77768078430858509f46417dd4b7ca10dd0d417f80094049a5f3f6d8a5",
+  "excerpt": true,
+  "excerpt_offset": 22049,
+  "fetched_at": "2026-12-12T09:38:42.846393+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.frbsf.org/research-and-insights/publications/economic-letter/2004/12/october-6-1979/",
+  "final_url": "https://www.frbsf.org/research-and-insights/publications/economic-letter/2004/12/october-6-1979/",
+  "http_status": 200,
+  "response_sha256": "9398a027ac37c8212318981926a357b2aac5115ebc9c7d628d1ddc6578eb4b67",
+  "response_bytes": 130407,
+  "snapshot_sha256": "a63742247024e0a03eca9c65c5968739f787740b366da463fb6a77e984799e79",
+  "excerpt": true,
+  "excerpt_offset": 98509,
+  "fetched_at": "2026-12-12T09:39:46.099999+00:00"
+}

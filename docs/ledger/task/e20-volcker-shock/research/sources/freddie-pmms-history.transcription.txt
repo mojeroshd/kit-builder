@@ -1,0 +1,18 @@
+Freddie Mac PMMS historical weekly data (parsed transcription of snapshot xlsx)
+rows 2907 first (datetime.date(1971, 4, 2), 7.33) last (datetime.date(2026, 12, 10), 7.23) peak (datetime.date(1981, 10, 9), 18.63)
+1978 annual average 9.64 max 10.38 weeks 52
+1979 annual average 11.20 max 12.9 weeks 52
+1980 annual average 13.74 max 16.35 weeks 52
+1981 annual average 16.64 max 18.63 weeks 53
+1982 annual average 16.04 max 17.66 weeks 52
+1983 annual average 13.24 max 13.89 weeks 52
+1984 annual average 13.88 max 14.68 weeks 52
+1979-10-05 11.35
+1979-10-12 11.45
+1979-10-19 11.75
+1979-10-26 12.0
+1981-10-02 18.28
+1981-10-09 18.63
+1981-10-16 18.53
+1981-10-21 18.39
+1981-10-30 18.44

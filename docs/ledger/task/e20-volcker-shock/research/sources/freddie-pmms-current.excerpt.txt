@@ -1,0 +1,98 @@
+
+
+      </div>
+
+  </div>
+  </div>
+
+  </div>
+          <div class="cell large-6 medium-12 small-12">
+    
+
+  <div class="paragraph paragraph--type--wysiwyg paragraph--view-mode--default">
+          
+  
+    
+      
+        <h3 class="h2">Mortgage Rates Remain in Narrow Range at 7.23%</h3><p>For the fourth week in a row, mortgage rates remain in a narrow range as markets continue to digest incoming economic data.</p><ul><li data-list-item-id="ee9eee9baa6b95a91205a41a44d5312ab"><strong>The 30-year fixed-rate mortgage</strong>&nbsp;averaged 7.23% as of December 10, 2026, up from last week when it averaged 7.21%. A year ago at this time, the 30-year FRM averaged 6.22%.</li><li data-list-item-id="e94006552decf8346c26be3cc7a9918a3"><strong>The 15-year fixed-rate mortgage</strong>&nbsp;averaged 6.51%, up from last week when it averaged 6.50%. A year ago at this time, the 15-year FRM averaged 5.54%.</li></ul>
+
+      
+    
+  
+
+      </div>
+
+  </div>
+  </div>
+
+
+                
+      
+                
+        <div style="height:1.00rem;"></div>
+
+
+                
+      
+                
+        
+
+  <div class="paragraph paragraph--type--wysiwyg paragraph--view-mode--default">
+          
+  
+    
+      
+        <p class="no-margin"><em>PMMS results are released weekly on Thursdays at 12 p.m. ET. and are an average of loan rates offered the prior Thursday through Wednesday.&nbsp;</em></p><p class="no-margin"><a href="/pmms/docs/PMMS_Publication_Calendar.pdf"><em>See our publication calendar</em></a><em>.</em></p>
+
+      
+    
+  
+
+      </div>
+
+
+                
+      
+        
+  
+
+  </div>
+</div>
+
+
+                
+      
+                
+          
+
+<div class="medium-content-band">
+  <div class="grid-container">
+    
+  
+    
+      
+                
+        
+
+  <div class="paragraph paragraph--type--wysiwyg paragraph--view-mode--default">
+          
+  
+    
+      
+        <h2 class="no-margin">Compare Historical PMMS Results</h2>
+
+      
+    
+  
+
+      </div>
+
+
+                
+      
+                
+        
+<div
+style="position: relative; z-index: 2"
+data-freddiemac-chart="pmms"
+data-xls="/pmms/docs/histori

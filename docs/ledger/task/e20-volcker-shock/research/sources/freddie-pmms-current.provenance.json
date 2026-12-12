@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.freddiemac.com/pmms",
+  "final_url": "https://www.freddiemac.com/pmms",
+  "http_status": 200,
+  "response_sha256": "838726df24a14c4ccb117c6ba280d587f17a5e6c3f4753d8335e9b98ef57b187",
+  "response_bytes": 101754,
+  "snapshot_sha256": "1271d60cc611867422c807a24cc1ad137e1a33875e0406bd400c6065dad95cfc",
+  "excerpt": true,
+  "excerpt_offset": 69739,
+  "fetched_at": "2026-12-12T09:38:59.783299+00:00"
+}
