@@ -1,11 +1,547 @@
 {
  "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
  "archive_tag": "archive/closed-packets-2026-12-11",
- "claim_rows": 0,
+ "claim_rows": 38,
  "claim_sources": [],
  "episode": 14,
+ "evidence_files": [
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e14-panic-1893/claim-ledger.csv",
+   "sha256": "3aece626cb16b705ae79b9495fc193db977ce8fa2e66f6386aa7ed240b7fbc2d",
+   "source_branch": "episode/e14",
+   "source_commit": "a01d04b88f724d19bf61842d70334cf7c5af56f3"
+  },
+  {
+   "kind": "pool",
+   "path": "docs/ledger/task/e14-panic-1893/pool.json",
+   "sha256": "10a29074395ab77e4fef6e296b7bf3f742381434f0f8143351ceff9e623fbbdb",
+   "source_branch": "episode/e14",
+   "source_commit": "a01d04b88f724d19bf61842d70334cf7c5af56f3"
+  }
+ ],
+ "evidence_note": "licence/claim files recovered from episode/e14 @ a01d04b88f72",
  "film_sha256": null,
- "licences": [],
+ "licences": [
+  {
+   "credit": "Grover Cleveland \u00b7 Library of Congress",
+   "file": "photo-cleveland.jpg",
+   "id": "photo-cleveland",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895",
+   "file": "doc-ar1895-contract.jpg",
+   "id": "doc-ar1895-contract",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "A Twenty-Dollar Gold Piece \u00b7 National Numismatic Collection",
+   "file": "photo-double-eagle.jpg",
+   "id": "photo-double-eagle",
+   "license": "Public domain (National Numismatic Collection, Smithsonian Institution)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895",
+   "file": "doc-ar1895-reserve.jpg",
+   "id": "doc-ar1895-reserve",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Treasury Building \u00b7 Library of Congress",
+   "file": "photo-treasury-bldg.jpg",
+   "id": "photo-treasury-bldg",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Capitol \u00b7 Library of Congress",
+   "file": "photo-capitol.jpg",
+   "id": "photo-capitol",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "An American Main Street \u00b7 c.1893",
+   "file": "photo-main-street.jpg",
+   "id": "photo-main-street",
+   "license": "Public domain (Detroit Publishing Co., Library of Congress)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "The Reserve Vault \u00b7 U.S. Treasury",
+   "file": "photo-gold-vault.jpg",
+   "id": "photo-gold-vault",
+   "license": "No known restrictions (Library of Congress)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "National Numismatic Collection",
+   "file": "photo-note-1890-1.jpg",
+   "id": "photo-note-1890-1",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Gold Bullion \u00b7 U.S. Assay Office",
+   "file": "photo-gold-bars.jpg",
+   "id": "photo-gold-bars",
+   "license": "Public domain (Library of Congress, Prints & Photographs Division)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. House of Representatives \u00b7 Library of Congress",
+   "file": "photo-congress.jpg",
+   "id": "photo-congress",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "John Sherman \u00b7 Library of Congress",
+   "file": "photo-sherman.jpg",
+   "id": "photo-sherman",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Treasury Building \u00b7 Library of Congress",
+   "file": "photo-treasury-bldg-2.jpg",
+   "id": "photo-treasury-bldg-2",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "United States Note (National Numismatic Collection)",
+   "file": "photo-greenback.jpg",
+   "id": "photo-greenback",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "A Twenty-Dollar Gold Piece \u00b7 National Numismatic Collection",
+   "file": "photo-double-eagle-rev.jpg",
+   "id": "photo-double-eagle-rev",
+   "license": "Public domain (National Numismatic Collection, Smithsonian Institution)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Treasury Annual Report \u00b7 1893",
+   "file": "doc-ar1893-reserve-table.jpg",
+   "id": "doc-ar1893-reserve-table",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Grover Cleveland \u00b7 Library of Congress",
+   "file": "photo-cleveland-2.jpg",
+   "id": "photo-cleveland-2",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Senate \u00b7 Library of Congress",
+   "file": "photo-senate.jpg",
+   "id": "photo-senate",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Sherman Silver Purchase Act \u00b7 26 Stat. 289",
+   "file": "doc-sherman-act.jpg",
+   "id": "doc-sherman-act",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "John G. Carlisle \u00b7 Library of Congress",
+   "file": "photo-carlisle.jpg",
+   "id": "photo-carlisle",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Mint \u00b7 Library of Congress",
+   "file": "photo-mint.jpg",
+   "id": "photo-mint",
+   "license": "Public domain (Library of Congress, Prints & Photographs Division)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Silver in the Vaults \u00b7 U.S. Treasury",
+   "file": "photo-silver-vault.jpg",
+   "id": "photo-silver-vault",
+   "license": "Public domain (Library of Congress, Prints & Photographs Division)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "National Numismatic Collection",
+   "file": "photo-note-1890-20.jpg",
+   "id": "photo-note-1890-20",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Subtreasury, New York \u00b7 Library of Congress",
+   "file": "photo-subtreasury.jpg",
+   "id": "photo-subtreasury",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Gold Coin of the United States (National Numismatic Collection)",
+   "file": "photo-gold-coins.jpg",
+   "id": "photo-gold-coins",
+   "license": "CC BY-SA 4.0 (Portable Antiquities Scheme, via Wikimedia Commons)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Gold Eagle \u00b7 $10 (National Numismatic Collection)",
+   "file": "photo-gold-eagle.jpg",
+   "id": "photo-gold-eagle",
+   "license": "CC0 (photograph by Daderot, Wikimedia Commons; coin held by the National Museum of American History)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Treasury Note of 1890 \u00b7 $20, reverse (National Numismatic Collection)",
+   "file": "photo-note-1890-20-rev.jpg",
+   "id": "photo-note-1890-20-rev",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "President Cleveland \u00b7 Message to the Special Session, August 1893",
+   "file": "doc-cleveland-message-1893.jpg",
+   "id": "doc-cleveland-message-1893",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Coining Press \u00b7 United States Mint",
+   "file": "photo-mint-press.jpg",
+   "id": "photo-mint-press",
+   "license": "Public domain (Library of Congress, Prints & Photographs Division)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1894",
+   "file": "doc-ar1894-silver.jpg",
+   "id": "doc-ar1894-silver",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "President Cleveland \u00b7 Message of August 8, 1893",
+   "file": "doc-ar1893-notes.jpg",
+   "id": "doc-ar1893-notes",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Treasury Note of 1890 \u00b7 $100 (National Numismatic Collection)",
+   "file": "photo-note-1890-100.jpg",
+   "id": "photo-note-1890-100",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Morgan Dollar \u00b7 1890s (National Numismatic Collection)",
+   "file": "photo-silver-dollar.jpg",
+   "id": "photo-silver-dollar",
+   "license": "Public domain (Wikimedia Commons)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1894",
+   "file": "doc-ar1894-reserve.jpg",
+   "id": "doc-ar1894-reserve",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "President Cleveland \u00b7 Annual Message, December 1894",
+   "file": "doc-cleveland-message-1894.jpg",
+   "id": "doc-cleveland-message-1894",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Treasury Vault \u00b7 Library of Congress",
+   "file": "photo-gold-vault-bags.jpg",
+   "id": "photo-gold-vault-bags",
+   "license": "Public domain (Library of Congress, Prints & Photographs Division)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "The Reserve Vault \u00b7 U.S. Treasury",
+   "file": "photo-gold-vault-crop.jpg",
+   "id": "photo-gold-vault-crop",
+   "license": "No known restrictions (Library of Congress)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "London \u00b7 c.1890",
+   "file": "photo-london.jpg",
+   "id": "photo-london",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Bank of England \u00b7 London",
+   "file": "photo-bank-of-england.jpg",
+   "id": "photo-bank-of-england",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Philadelphia & Reading Railroad",
+   "file": "photo-reading-rr.jpg",
+   "id": "photo-reading-rr",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "New-York Tribune \u00b7 February 1893",
+   "file": "doc-reading-news.jpg",
+   "id": "doc-reading-news",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "A Bank Interior \u00b7 Detroit Publishing Co.",
+   "file": "photo-country-bank.jpg",
+   "id": "photo-country-bank",
+   "license": "Public domain (Detroit Publishing Co., Library of Congress)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "At the Bank Counter \u00b7 c.1893",
+   "file": "photo-teller.jpg",
+   "id": "photo-teller",
+   "license": "Public domain (Library of Congress, Prints & Photographs Division)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "New York Stock Exchange \u00b7 c.1893",
+   "file": "photo-nyse.jpg",
+   "id": "photo-nyse",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "New-York Tribune \u00b7 May 1893",
+   "file": "doc-newspaper-crash.jpg",
+   "id": "doc-newspaper-crash",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Wall Street \u00b7 c.1893",
+   "file": "photo-wall-street.jpg",
+   "id": "photo-wall-street",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Run on a Bank \u00b7 c. 1890",
+   "file": "photo-bank-run.jpg",
+   "id": "photo-bank-run",
+   "license": "Public domain (Library of Congress)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Report of the Comptroller of the Currency \u00b7 1893",
+   "file": "doc-occ-1893-p3.jpg",
+   "id": "doc-occ-1893-p3",
+   "license": "Public domain (U.S. Government Printing Office, 1893)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Comptroller of the Currency \u00b7 Annual Report 1893",
+   "file": "doc-occ-1893.jpg",
+   "id": "doc-occ-1893",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Wicker \u00b7 EH.net Encyclopedia",
+   "file": "doc-occ-1893-p2.jpg",
+   "id": "doc-occ-1893-p2",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Winter \u00b7 1893\u201394",
+   "file": "photo-frozen.jpg",
+   "id": "photo-frozen",
+   "license": "Public domain (Detroit Publishing Co., Library of Congress)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "New York Clearing House",
+   "file": "photo-clearinghouse.jpg",
+   "id": "photo-clearinghouse",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "New-York Tribune \u00b7 1893",
+   "file": "doc-newspaper-banks.jpg",
+   "id": "doc-newspaper-banks",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Map of the United States \u00b7 c.1893 (Library of Congress)",
+   "file": "map-us-1893.jpg",
+   "id": "map-us-1893",
+   "license": "Public domain (Library of Congress, Geography & Map Division)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "A Banker's Ledger \u00b7 1890s",
+   "file": "photo-ledger-book.jpg",
+   "id": "photo-ledger-book",
+   "license": "No restrictions (Flickr Commons, Deseronto Archives, via Wikimedia Commons)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Repeal Act \u00b7 November 1, 1893",
+   "file": "doc-repeal.jpg",
+   "id": "doc-repeal",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "The Depression Years \u00b7 1893\u201394",
+   "file": "photo-depression.jpg",
+   "id": "photo-depression",
+   "license": "Public domain (DPLA, via Wikimedia Commons)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Treasury Note of 1890 \u00b7 $1,000, reverse (National Numismatic Collection)",
+   "file": "photo-note-1890-1000-rev.jpg",
+   "id": "photo-note-1890-1000-rev",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895",
+   "file": "doc-ar1895-table.jpg",
+   "id": "doc-ar1895-table",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "J. P. Morgan \u00b7 Library of Congress",
+   "file": "photo-morgan.jpg",
+   "id": "photo-morgan",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895",
+   "file": "doc-ar1895-syndicate.jpg",
+   "id": "doc-ar1895-syndicate",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "The Syndicate's Own Book \u00b7 Folio 21",
+   "file": "doc-book-f21.jpg",
+   "id": "doc-book-f21",
+   "license": "Syndicate book scan (Morgan Library ARC 108), as carried in Episode 11's pool",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "The Syndicate's Own Book \u00b7 Folio 24",
+   "file": "doc-book-088.jpg",
+   "id": "doc-book-088",
+   "license": "Syndicate book scan (Morgan Library ARC 108), as carried in Episode 11's pool",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "An Atlantic Steamer \u00b7 c.1893",
+   "file": "photo-steamer.jpg",
+   "id": "photo-steamer",
+   "license": "Public domain (Detroit Photographic Co., Library of Congress)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Out of Work \u00b7 1894",
+   "file": "photo-unemployed.jpg",
+   "id": "photo-unemployed",
+   "license": "Public domain (DPLA, via Wikimedia Commons)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "An American Main Street \u00b7 c.1893",
+   "file": "photo-main-street-bank.jpg",
+   "id": "photo-main-street-bank",
+   "license": "Public domain (Detroit Publishing Co., Library of Congress)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "J. P. Morgan \u00b7 Library of Congress",
+   "file": "photo-morgan-2.jpg",
+   "id": "photo-morgan-2",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Treasury Report \u00b7 1895",
+   "file": "doc-ar1895-text3.jpg",
+   "id": "doc-ar1895-text3",
+   "license": "Public domain (U.S. Government Printing Office, 1895)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Gold Delivered \u00b7 U.S. Treasury",
+   "file": "photo-gold-delivery.jpg",
+   "id": "photo-gold-delivery",
+   "license": "Public domain (Detroit Publishing Co., Library of Congress)",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "William Jennings Bryan \u00b7 Library of Congress",
+   "file": "photo-bryan.jpg",
+   "id": "photo-bryan",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Treasury Note of 1890 \u00b7 $5 (National Numismatic Collection)",
+   "file": "photo-note-1890-5.jpg",
+   "id": "photo-note-1890-5",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Gold Standard Act \u00b7 31 Stat. 45",
+   "file": "doc-gold-standard-act.jpg",
+   "id": "doc-gold-standard-act",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "United States Note (National Numismatic Collection)",
+   "file": "photo-greenback-2.jpg",
+   "id": "photo-greenback-2",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "U.S. Treasury Cash Room",
+   "file": "photo-cash-room.jpg",
+   "id": "photo-cash-room",
+   "license": "No known restrictions (Library of Congress)",
+   "verdict": "PASS"
+  }
+ ],
  "manifest": {
   "docs/ledger/task/e14-panic-1893/build/scene-sample-record.json": "67924d338b0b0681cedfc1035aa5d87613346d13c181e324f19f3ba584aed0c2",
   "docs/ledger/task/e14-panic-1893/comparison.md": "bbb01512460c582ebb610640b8186c7109ee0243253983cc59e65c87d581932d",

@@ -147,7 +147,7 @@
       "inputs": [
         "Actual candidate",
         "Independent whole-file AV review and owner approval bound to exact candidate/scope",
-        "Three title alternatives and three real 1920x1080 JPEGs; copy, captions and sources"
+        "One title and one real thumbnail JPEG (three only for Test & Compare at >=3,000 expected impressions); copy, captions and sources"
       ],
       "preflight": [
         "research_stage.py must report SUBTITLES_AND_COMPARISON_READY from current actual Brief/pack before dependent work; readiness never substitutes for independent reviews or authority",

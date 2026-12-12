@@ -1,11 +1,309 @@
 {
  "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
  "archive_tag": "archive/closed-packets-2026-12-11",
- "claim_rows": 0,
+ "claim_rows": 36,
  "claim_sources": [],
  "episode": 15,
+ "evidence_files": [
+  {
+   "kind": "pool",
+   "path": "docs/ledger/task/e15-bank-holiday/build/pool-src.json",
+   "sha256": "ee25fab0a59f81620714c73964fcf06c323082ac3896de46d5ab32257b614223",
+   "source_branch": "episode/e15",
+   "source_commit": "b10d8f03dcf930ceed087a270b39a8817d3f45e7"
+  },
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e15-bank-holiday/claim-ledger.csv",
+   "sha256": "4bda5f189ccecab9985fb5fc621aab4ae6cb88e7023dbf4ad22106f864f1171b",
+   "source_branch": "episode/e15",
+   "source_commit": "b10d8f03dcf930ceed087a270b39a8817d3f45e7"
+  },
+  {
+   "kind": "pool",
+   "path": "docs/ledger/task/e15-bank-holiday/pool.json",
+   "sha256": "7b552fd2b94aa34bd78bfc63fa7b7d42e703fe150bcd1617e8fdc61d2489962e",
+   "source_branch": "episode/e15",
+   "source_commit": "b10d8f03dcf930ceed087a270b39a8817d3f45e7"
+  }
+ ],
+ "evidence_note": "licence/claim files recovered from episode/e15 @ b10d8f03dcf9",
  "film_sha256": null,
- "licences": [],
+ "licences": [
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain (U.S. National Archives)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public Domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public Domain"
+  },
+  {
+   "license": "Public domain (Library of Congress)"
+  },
+  {
+   "license": "Public domain (Library of Congress)"
+  },
+  {
+   "license": "Public domain (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain (photograph dated ca. 1930, held by University of Nevada, Reno Libraries; no restrictions stated on the source page)"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain (photograph dated ca. 1915, held by the Nevada Historical Society; no restrictions stated on the source page)"
+  },
+  {
+   "license": "Public domain (early automobile-era photograph, ca. 1920s, held by University of Nevada, Reno Libraries; no restrictions stated on the source page)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "CC BY-SA 2.0 (Wikimedia Commons)"
+  },
+  {
+   "license": "CC BY-SA 3.0"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain (NARA, via Wikimedia Commons)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public Domain (no known restrictions, per LOC rights advisory for FSA/OWI photographs)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public Domain (no known restrictions, per LOC rights advisory for FSA/OWI photographs)"
+  },
+  {
+   "license": "No restrictions"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "CC BY-SA 3.0"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "CC0 (National Portrait Gallery, Smithsonian Institution, object S/NPG.84.298 \u2014 CC0 stated on the object page)"
+  },
+  {
+   "license": "Public domain (Library of Congress, Chronicling America)"
+  },
+  {
+   "license": "Public domain (U.S. National Archives and Records Administration, NAID 6728517 \u2014 Unrestricted)"
+  }
+ ],
  "manifest": {
   "docs/ledger/task/e15-bank-holiday/build/scene-sample-record.json": "e265f333e57dd56c6d232fbec9d2c4479ae44a778e89ac7d523d1488425c212f",
   "docs/ledger/task/e15-bank-holiday/comparison.md": "c0f2158554d7670e8865f3bfc2750009d1543383f64ab2efaa590bc7174c0248",

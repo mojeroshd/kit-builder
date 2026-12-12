@@ -83,7 +83,7 @@ def dispatch():
         return 2
     if len(sys.argv)>1 and sys.argv[1] in ('-h','--help'):
         print('Kit Builder Phase 1: front (episode workflow), test (default or --extended), friction (recorded stop search).')
-        print('Historical direct commands are retained but not certified; see TOOLCHAIN/README.md and docs/archive/RUNBOOK-legacy-v31.md.')
+        print('Historical direct commands are retained but not certified; see TOOLCHAIN/README.md and docs/RUNBOOK-legacy-v31.md.')
         return 0
     if len(sys.argv)>1 and sys.argv[1] in ('check','legacy'):
         # The legacy check's pinned runtime is absent from this
@@ -91,7 +91,7 @@ def dispatch():
         # (scatter-audit Batch B): point at the historical
         # recovery record and the archived legacy runbook
         # instead of advertising a command that only errors.
-        print('No legacy check in this checkout: its historical pinned runtime inputs are absent. Recovery history: docs/ledger/task/external-static-audit.md; archived legacy commands: docs/archive/RUNBOOK-legacy-v31.md; current route: docs/RUNBOOK.md.',file=sys.stderr)
+        print('No legacy check in this checkout: its historical pinned runtime inputs are absent. Recovery history: archive tag archive/closed-packets-2026-12-11; archived legacy commands: docs/RUNBOOK-legacy-v31.md; current route: docs/RUNBOOK.md.',file=sys.stderr)
         return 2
     if len(sys.argv)>1 and sys.argv[1]=='friction':
         return friction_search(sys.argv[2:])

@@ -31,7 +31,7 @@ def render(root=ROOT):
  if m.get('format')!=2 or m.get('managed_roots')!=['AI1_Research_Agent','AI2_Pipeline_Agent']:raise ValueError('Unsupported registry')
  frags={}
  for k,x in m.get('fragments',{}).items():
-  if not x['source'].startswith('../docs/archive/TOOLCHAIN-RULES/'):raise ValueError('Invalid fragment source')
+  if not x['source'].startswith('SYSTEM/rules-live/'):raise ValueError('Invalid fragment source')
   frags[k]=section(safe(root,x['source']).read_bytes(),x['section'])
   if b'{{shared:' in frags[k]:raise ValueError('Recursive fragment')
  def expand(raw):
@@ -85,7 +85,7 @@ def render(root=ROOT):
  # Production dispatch still requires the complete signed executable manifest.
  if not m.get('scoped_review'):return result
  # Generated brief and executable module manifests are derived, never hand-authored exports.
- briefs=json.loads(safe(root,'../docs/archive/TOOLCHAIN-RULES/task-briefs.json').read_text())
+ briefs=json.loads(safe(root,'SYSTEM/rules-live/task-briefs.json').read_text())
  for role in m['managed_roots']:
   for task,brief in briefs.items():
    if m.get('unified_workflow'):
@@ -120,11 +120,11 @@ def render(root=ROOT):
  return result
 
 def validate_offline_authoring(out,root=ROOT):
- concept=safe(root,'../docs/archive/TOOLCHAIN-RULES/channel-concept-en.txt').read_bytes()
+ concept=safe(root,'SYSTEM/rules-live/channel-concept-en.txt').read_bytes()
  for token in (b'US-connected history',b'in English',b'primarily American audience',b'investigative history explainers'):
   if token not in concept:raise ValueError('Incomplete channel scope/concept')
  for role in ('AI1_Research_Agent','AI2_Pipeline_Agent'):
-  for name,source in [('OFFLINE_AUTHORING.md','../docs/archive/TOOLCHAIN-RULES/offline-authoring.md'),('offline_authoring.py','SYSTEM/scripts/python/offline_authoring.py'),('CHANNEL_CONCEPT_EN.txt','../docs/archive/TOOLCHAIN-RULES/channel-concept-en.txt')]:
+  for name,source in [('OFFLINE_AUTHORING.md','SYSTEM/rules-live/offline-authoring.md'),('offline_authoring.py','SYSTEM/scripts/python/offline_authoring.py'),('CHANNEL_CONCEPT_EN.txt','SYSTEM/rules-live/channel-concept-en.txt')]:
    if out.get(role+'/'+name)!=safe(root,source).read_bytes():raise ValueError('Missing/stale offline branch or concept: '+role+'/'+name)
   for entry in ('START_PROMPT.md','WORKFLOW.md'):
    for pointer in (b'`OFFLINE_AUTHORING.md`',b'`CHANNEL_CONCEPT_EN.txt`'):
@@ -143,7 +143,7 @@ def validate_brand_direction(out,root=ROOT):
  if preset.get('base_brand_profile')!=canonical['profile'] or preset.get('palette')!={('focus' if k=='accent' else k):v for k,v in expected.items() if k!='secondary'}:raise ValueError('Motion preset palette drift')
  for role in ('AI1_Research_Agent','AI2_Pipeline_Agent'):
   def get(n):return out.get(role+'/'+n,b'')
-  if get('BRAND_DIRECTION.json')!=safe(root,'SYSTEM/config/shared/BRAND_DIRECTION.json').read_bytes() or get('CHANNEL_CONCEPT_EN.txt')!=safe(root,'../docs/archive/TOOLCHAIN-RULES/channel-concept-en.txt').read_bytes():raise ValueError('Brand/concept export drift')
+  if get('BRAND_DIRECTION.json')!=safe(root,'SYSTEM/config/shared/BRAND_DIRECTION.json').read_bytes() or get('CHANNEL_CONCEPT_EN.txt')!=safe(root,'SYSTEM/rules-live/channel-concept-en.txt').read_bytes():raise ValueError('Brand/concept export drift')
   if not get('CHANNEL_CONCEPT_EN.txt'):raise ValueError('Missing channel concept')
   for n in ('START_PROMPT.md','BRAND_STYLE.md','VISUAL_DIRECTION.md','SILENT_COMPREHENSION.md'):
    if any(x not in get(n) for x in (b'BRAND_STYLE.md',b'BRAND_DIRECTION.json',b'CHANNEL_CONCEPT_EN.txt',b'motion-craft-only-not-palette-or-permission')):raise ValueError('Missing joint brand routing: '+n)
@@ -155,7 +155,7 @@ def validate_brand_direction(out,root=ROOT):
 
 def validate_silent_comprehension(out,root=ROOT):
  for role in ('AI1_Research_Agent','AI2_Pipeline_Agent'):
-  if out.get(role+'/SILENT_COMPREHENSION.md')!=safe(root,'../docs/archive/TOOLCHAIN-RULES/silent-comprehension.md').read_bytes():raise ValueError('Missing/changed silent comprehension policy')
+  if out.get(role+'/SILENT_COMPREHENSION.md')!=safe(root,'SYSTEM/rules-live/silent-comprehension.md').read_bytes():raise ValueError('Missing/changed silent comprehension policy')
   if b'SILENT_COMPREHENSION.md' not in out.get(role+'/START_PROMPT.md',b''):raise ValueError('Silent comprehension missing from actual entry')
   if out.get(role+'/silent_comprehension.py')!=safe(root,'SYSTEM/scripts/python/silent_comprehension.py').read_bytes():raise ValueError('Missing/changed silent comprehension runtime')
   expected={'policy':'ledger.silent-comprehension.v1','required_read':'SILENT_COMPREHENSION.md','core_meaning_without_narrator':True,'full_narration_on_screen_is_substitute':False,'extra_routine_renders':0,'extra_owner_approval_rounds':0}
@@ -164,7 +164,7 @@ def validate_silent_comprehension(out,root=ROOT):
 
 def validate_visual_direction(out,root=ROOT):
  for role in ('AI1_Research_Agent','AI2_Pipeline_Agent'):
-  if out.get(role+'/VISUAL_DIRECTION.md')!=safe(root,'../docs/archive/TOOLCHAIN-RULES/visual-direction.md').read_bytes():raise ValueError('Missing/changed visual direction policy')
+  if out.get(role+'/VISUAL_DIRECTION.md')!=safe(root,'SYSTEM/rules-live/visual-direction.md').read_bytes():raise ValueError('Missing/changed visual direction policy')
   entry=out.get(role+'/START_PROMPT.md',b'')
   if b'VISUAL_DIRECTION.md' not in entry or b'ledger.story-motion.v1' not in entry:raise ValueError('Visual direction absent from actual entry')
   p=json.loads(out[role+'/OWNER_PREFERENCES.json'])
@@ -181,7 +181,7 @@ def validate_scoped_review(out,root=ROOT):
    data=out.get(role+'/'+entry,b'')
    if b'TASK_BRIEFS/' not in data or b'SCOPED_REVIEW.md' not in data:raise ValueError('Missing task-scoped review routing: '+role+'/'+entry)
   detail=out.get(role+'/SCOPED_REVIEW.md',b'')
-  if detail!=safe(root,'../docs/archive/TOOLCHAIN-RULES/scoped-review.md').read_bytes():raise ValueError('Changed/incomplete canonical scoped review policy')
+  if detail!=safe(root,'SYSTEM/rules-live/scoped-review.md').read_bytes():raise ValueError('Changed/incomplete canonical scoped review policy')
   for token in (b'AI-mediated PRELISTEN',b'already GRANTED',b'Checkpoint B remains a separate'):
    if token not in detail:raise ValueError('Incomplete scoped review policy')
   for name in ('OWNER_PREFERENCES.json','review_evidence.py','PRELISTEN_REVIEW.template.json'):
@@ -206,10 +206,10 @@ def validate_single_chat_operator(out):
 
 def validate_bounded_execution(out,root=ROOT):
  """Build-time routing/declaration checks only; never grants execution authority."""
- canonical=safe(root,'../docs/archive/TOOLCHAIN-RULES/bounded-execution.md').read_bytes()
+ canonical=safe(root,'SYSTEM/rules-live/bounded-execution.md').read_bytes()
  required=(b'ledger.decision-economy.v1',b'Scope before suggestions',b'No retroactive widening',b'BRANCH BLOCKED',b'not tasks to shuttle between chats')
  if any(t not in canonical for t in required):raise ValueError('Incomplete bounded execution policy')
- concept=safe(root,'../docs/archive/TOOLCHAIN-RULES/channel-concept-en.txt').read_bytes()
+ concept=safe(root,'SYSTEM/rules-live/channel-concept-en.txt').read_bytes()
  if b'US-connected history' not in concept or b'primarily American audience' not in concept:raise ValueError('Missing early US concept scope')
  for name in ('ASSISTANT_BOOTSTRAP.md','START_HERE_FA.md','CONTINUE_HERE_FA.md'):
   p=root.parent/name

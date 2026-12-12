@@ -143,7 +143,7 @@ def typed_line_checklist(packet, stage, entry,
                         doc['direction'] = 'flat'
                     if kind == 'outlier':
                         doc['videos'] = [{
-                            'video_id': 'aaaaaaaaaaa',
+                            'video_id': 'aaaaaaaaaaa', 'title': 'What were greenbacks explained',
                             'views': 500000,
                             'subscribers': 10000,
                             'views_per_subscriber': 50.0,
@@ -211,7 +211,7 @@ def typed_line_checklist(packet, stage, entry,
                      'comments': [{'text': 'why?'}]})
                 entry['comparison_evidence'] = {
                     'competitors': [{
-                        'video_id': 'competitor1',
+                        'video_id': 'competitor1', 'role': 'relevant',
                         'transcript': dict(
                             transcript['evidence'],
                             origin='agent_fetched',
@@ -9004,7 +9004,7 @@ class ComparisonFloorGate(EpisodeStateFixture):
 
     def _evidence(self, rows=None):
         if rows is None:
-            rows = [{'video_id': vid,
+            rows = [{'video_id': vid, 'role': 'relevant',
                      'transcript': self._transcript(vid),
                      'comments': self._comments(
                          vid, ['why?', 'source?'])}
@@ -9033,7 +9033,7 @@ class ComparisonFloorGate(EpisodeStateFixture):
     def test_floor_no_captions_record_passes(self):
         rows = self._evidence()['competitors']
         rows[1] = {
-            'video_id': self.VIDS[1],
+            'video_id': self.VIDS[1], 'role': 'relevant',
             'no_captions': {
                 'method': 'yt-dlp captions + Innertube '
                           'timedtext',
@@ -9079,7 +9079,7 @@ class ComparisonFloorGate(EpisodeStateFixture):
         errs = self._errors(self._entry(
             {'competitors': rows}))
         self.assertTrue(any(
-            'names neither the standing commentThreads' in e for e in errs), errs)
+            'is not exactly commentThreads' in e for e in errs), errs)
         # The artifact's own source must name it too, and
         # the artifact must be this competitor's.
         rows = self._evidence()['competitors']
@@ -9166,7 +9166,7 @@ class DemandEvidenceGate(EpisodeStateFixture):
             'outlier': {
                 'schema': 'timeledger.gate1-outlier.v1',
                 'date': '2026-12-10', 'query': self.QUERY,
-                'videos': [{'video_id': 'x', 'views': 500000, 'subscribers': 10000, 'views_per_subscriber': 50.0}],
+                'videos': [{'video_id': 'x', 'title': 'What were greenbacks', 'views': 500000, 'subscribers': 10000, 'views_per_subscriber': 50.0}],
                 'small_channel_outliers': []},
         }
         for kind, doc in docs.items():
@@ -9232,12 +9232,16 @@ class DemandEvidenceGate(EpisodeStateFixture):
                     for e in errs), errs)
 
     def test_hand_written_demand_artifact_refuses(self):
-        # Audit 2026-12-11: right schema + made-up item,
-        # no producer record — refused.
-        evidence = self._evidence(autocomplete={
-            'schema': 'timeledger.gate1-autocomplete.v1',
-            'date': '2026-12-10', 'query': 'what were',
-            'suggestions': ['made up item']})
+        # Hand-written OUTLIER (blocking signal) refuses;
+        # broken advisory autocomplete never blocks.
+        evidence = self._evidence(outlier={
+            'schema': 'timeledger.gate1-outlier.v1',
+            'date': '2026-12-10', 'query': self.QUERY,
+            'videos': [{'video_id': 'x',
+                        'title': 'greenbacks',
+                        'views': 500000,
+                        'subscribers': 10000}],
+            'small_channel_outliers': []})
         errs = self._errors(self._entry(evidence))
         self.assertTrue(any(
             'no producer record' in e for e in errs), errs)
@@ -9246,7 +9250,7 @@ class DemandEvidenceGate(EpisodeStateFixture):
         self.assertEqual(
             self._errors(self._entry(self._evidence())), [])
 
-    def test_register_waiver_passes(self):
+    def test_register_waiver_no_longer_bypasses(self):
         doc = json.loads(
             self.register_path.read_text(encoding='utf-8'))
         rel = self.state.resolve().relative_to(
@@ -9256,7 +9260,9 @@ class DemandEvidenceGate(EpisodeStateFixture):
             path=rel + ' (topic stage only)'))
         self.register_path.write_text(json.dumps(doc),
                                       encoding='utf-8')
-        self.assertEqual(self._errors(self._entry()), [])
+        # Red-team 2026-12-11: register row cannot waive
+        # proven-audience demand.
+        self.assertTrue(self._errors(self._entry()))
 
     def test_t6_binds_every_open_entry(self):
         # Family 6: no pre-E19 exemption; identity-less
@@ -9275,21 +9281,13 @@ class DemandEvidenceGate(EpisodeStateFixture):
                         errs)
 
     def test_attack_shapes_refuse(self):
-        # Hash drift after binding.
+        # Broken advisory Trends binding never blocks
+        # (red-team 2026-12-11).
         evidence = self._evidence()
         (self.packet / 'trends-2026-12-10.json').write_text(
             '{}', encoding='utf-8')
-        errs = self._errors(self._entry(evidence))
-        self.assertTrue(any('trends artifact SHA-256' in e
-                            for e in errs), errs)
-        # Untyped artifact (right hash, wrong schema).
-        evidence = self._evidence(trends={
-            'schema': 'notes', 'date': '2026-12-10',
-            'query': self.QUERY, 'direction': 'flat',
-            'values': [1]})
-        errs = self._errors(self._entry(evidence))
-        self.assertTrue(any('not typed' in e for e in errs),
-                        errs)
+        self.assertEqual(
+            self._errors(self._entry(evidence)), [])
         # Evidence for a different query.
         evidence = self._evidence(outlier={
             'schema': 'timeledger.gate1-outlier.v1',
@@ -9300,13 +9298,16 @@ class DemandEvidenceGate(EpisodeStateFixture):
                             in e for e in errs), errs)
         # Undated / postdated evidence.
         for day in ('not-a-date', '2026-12-11'):
-            evidence = self._evidence(autocomplete={
-                'schema':
-                    'timeledger.gate1-autocomplete.v1',
-                'date': day, 'query': 'what were',
-                'suggestions': []})
+            evidence = self._evidence(outlier={
+                'schema': 'timeledger.gate1-outlier.v1',
+                'date': day, 'query': self.QUERY,
+                'videos': [{'video_id': 'x',
+                            'title': 'greenbacks',
+                            'views': 500000,
+                            'subscribers': 10000}],
+                'small_channel_outliers': []})
             errs = self._errors(self._entry(evidence))
-            self.assertTrue(any('autocomplete artifact' in e
+            self.assertTrue(any('outlier artifact' in e
                                 and 'date' in e
                                 for e in errs), (day, errs))
 

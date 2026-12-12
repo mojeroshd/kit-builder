@@ -120,7 +120,7 @@ docs/PRODUCTION-LINE.md (station 1).
   and a live pull verified the fix the same day (30 days: 41
   views, 180 watch minutes, 0 subscribers gained). The dated
   blocker record, annotated with this resolution, is committed at
-  `docs/evidence/analytics-blocker-2026-12-10.json` (no
+  the analytics-blocker record (archive tag `archive/closed-packets-2026-12-11`) (no
   credentials). The script needed no change; if access ever
   regresses it still records a refusal per metric in its dated
   output.

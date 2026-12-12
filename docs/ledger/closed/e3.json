@@ -1,9 +1,17 @@
 {
  "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
  "archive_tag": "archive/closed-packets-2026-12-11",
- "claim_rows": 0,
+ "claim_rows": 31,
  "claim_sources": [],
  "episode": 3,
+ "evidence_files": [
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e3-1907/Episode_Claim_Ledger_1907-panic_E3.csv",
+   "sha256": "4e74831a0bda9307537be8982d868745887cd1a61b4c2dd60367a6c36667e0a1",
+   "source": "archive/closed-packets-2026-12-11"
+  }
+ ],
  "film_sha256": null,
  "licences": [],
  "manifest": {

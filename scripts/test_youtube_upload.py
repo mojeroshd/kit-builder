@@ -2503,7 +2503,7 @@ class PublishLaneTests(unittest.TestCase):
                                    return_value={}), \
                     mock.patch.object(up, "access_token",
                                       return_value="tok"), \
-                    mock.patch.object(up, "verify_channel"), \
+                    mock.patch.object(up, "verify_channel"), mock.patch.object(up, "_probe_short_file", return_value=None), \
                     mock.patch.object(
                         up, "_scheduled_publish_ats",
                         return_value=list(scheduled)), \

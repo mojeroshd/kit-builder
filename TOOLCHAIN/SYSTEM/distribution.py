@@ -63,7 +63,7 @@ def inventory(kit):
     member='TOOLCHAIN/SYSTEM/assets/shared/'+local
     videos=[n for n in result if n.startswith('TOOLCHAIN/SYSTEM/assets/shared/STYLE_REFERENCE/') and n.lower().endswith('.mp4')]
     if videos!=[member] or not result.get(member) or digest(result[member])!=reference.get('video_sha256'):raise ValueError('Actual single motion reference changed/missing')
-    if result['CHANNEL_CONCEPT_EN.txt']!=result['docs/archive/TOOLCHAIN-RULES/channel-concept-en.txt']:raise ValueError('Root concept drift')
+    if result['CHANNEL_CONCEPT_EN.txt']!=result['TOOLCHAIN/SYSTEM/rules-live/channel-concept-en.txt']:raise ValueError('Root concept drift')
     for forbidden in ('ROLES/','RUNTIME_ARCHIVES/','HISTORY/','PROJECT_CONTINUATION/'):
         if any(n.startswith(forbidden) for n in result):raise ValueError('Derived/runtime/history/project in clean source kit')
     return result

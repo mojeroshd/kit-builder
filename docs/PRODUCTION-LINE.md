@@ -54,9 +54,9 @@ not ticks**: `story_review`, `listening_check`,
 `seeding_shorts_plan` and `distribution_loop`. The audience
 items `content_gap` and `angle_hook` DO block (owner
 topic-first ruling, 2026-12-11): structured packet files,
-quality judged by the شورا/owner viewing, absence refuses. They are recorded
-as notes in the packet (an entry may carry `line_advisory`
-text) and never block a seal or publication — an
+quality judged by the شورا/owner viewing, absence or an
+empty shell refuses the seal. The advisory judgement items
+above are recorded as notes and never block — an
 agent-authored receipt for a judgement is self-attestation.
 The same applies to the former `[attestation]` stage rules:
 zero attestation rules block for every open entry; each is either

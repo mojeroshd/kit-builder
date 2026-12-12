@@ -147,8 +147,15 @@ def rebuild_yield_ledger(packet_dir, repo_root=REPO_ROOT,
                / 'tools' / 'build_yield_ledger.py')
     record_paths = [str(p) for p in (records or [])]
     if not record_paths:
-        record_paths = [str(repo_root / 'docs' / 'ledger'
-                            / 'task'), str(packet_dir)]
+        # Closed packets were pruned to summaries
+        # (2026-12-11); docs/ledger/task no longer exists
+        # on main and must not block an episode close.
+        # Records = this packet, plus the task tree only
+        # when it actually exists (open packet home).
+        record_paths = [str(packet_dir)]
+        task_tree = repo_root / 'docs' / 'ledger' / 'task'
+        if task_tree.is_dir():
+            record_paths.insert(0, str(task_tree))
     conf = Path(confirmations) if confirmations else (
         repo_root / 'docs' / 'ledger'
         / 'yield-confirmations.json')
@@ -167,6 +174,23 @@ def rebuild_yield_ledger(packet_dir, repo_root=REPO_ROOT,
             / 'historical-catches.json')
     if hist.is_file():
         cmd += ['--historical-catches', str(hist)]
+    # Sunset caller (red-team 2026-12-11): pass
+    # closed-through from the catalogue so the E20
+    # sunset can actually fire at episode close.
+    try:
+        cat = json.loads((repo_root / 'docs'
+                          / 'series-catalogue.json')
+                         .read_text(encoding='utf-8'))
+        closed_ns = [e.get('n') for kind in
+                     ('published', 'scheduled')
+                     for e in (cat.get(kind) or [])
+                     if isinstance(e, dict)
+                     and isinstance(e.get('n'), int)]
+        if closed_ns:
+            cmd += ['--closed-through',
+                    str(max(closed_ns))]
+    except (OSError, ValueError):
+        pass
     run = runner or (lambda c: subprocess.run(
         c, capture_output=True, text=True))
     r = run(cmd)

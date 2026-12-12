@@ -1,9 +1,17 @@
 {
  "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
  "archive_tag": "archive/closed-packets-2026-12-11",
- "claim_rows": 0,
+ "claim_rows": 33,
  "claim_sources": [],
  "episode": 6,
+ "evidence_files": [
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e6-wildcat/Episode_Claim_Ledger_1837-wildcat_E6.csv",
+   "sha256": "86c9cd3c9ab1c6bfbf4b567bec68ef2f2c52b353f107081ae232b83749f2b3a4",
+   "source": "archive/closed-packets-2026-12-11"
+  }
+ ],
  "film_sha256": "2d18936c1405a83488243960a9ddf3f2f1bcd0f35c3a64e776df8b311e27ec4a",
  "licences": [],
  "manifest": {

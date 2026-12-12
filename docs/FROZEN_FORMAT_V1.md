@@ -1696,7 +1696,7 @@ full-rubric moving review). W2 Read every new document image's printed
 text against its scene (identity). W3 Listen: music audible in gaps,
 nothing draws attention under narration, voice joins natural. W4 Read
 the package text (titles, description, captions, credits). W5 Judge the
-three title/thumbnail pairs as a viewer. W6 Hero moments land; the
+one title/thumbnail pair as a viewer (three only for Test & Compare at >=3,000 expected impressions, RULES K24). W6 Hero moments land; the
 end-card hook is clear. W7 Spot-check the topic and three numbers
 against the claim ledger.
 

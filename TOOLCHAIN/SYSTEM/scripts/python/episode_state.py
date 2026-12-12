@@ -1301,6 +1301,9 @@ def _cross_stage_identity_errors(record, base):
     return errors
 
 
+_MANIFEST_VERIFY_CACHE = {}
+
+
 def closed_packet_proof_errors(rows, root=None, catalogue=None,
                                today=None, now=None):
     """Proof errors for a proposed closed-packet list.
@@ -1450,6 +1453,14 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None,
                 '(with video_id and publish_at read-back) in '
                 'docs/series-catalogue.json')
             continue
+        if pruned is not None and n >= 19:
+            errors.append(
+                'closed packet ' + row + ' episode '
+                + str(n) + ' claims pruned-summary proof '
+                '— pruned proof is only for episodes '
+                '<=18; from 19 closure requires the full '
+                'sealed line, never a summary bypass')
+            continue
         if pruned is not None:
             # Pruned closed packet (owner-approved 2026-12-11):
             # full bytes live at the archive tag; main keeps the
@@ -1483,6 +1494,8 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None,
             except (UnicodeDecodeError, ValueError):
                 summary = None
             cat_entry = published.get(n) or scheduled.get(n) or {}
+            manifest = summary.get('manifest') \
+                if isinstance(summary, dict) else None
             if not isinstance(summary, dict) \
                     or summary.get('episode') != n \
                     or summary.get('record') != row \
@@ -1490,12 +1503,79 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None,
                     cat_entry.get('video_id') \
                     or not summary.get('archive_tag') \
                     or not summary.get('archive_commit') \
-                    or row not in (summary.get('manifest')
-                                   or {}):
+                    or not isinstance(manifest, dict) \
+                    or row not in manifest:
                 errors.append('closed packet ' + row + ' summary '
                               'does not prove episode, record, '
                               'video, archive location and '
                               'manifest')
+                continue
+            # Verify archive anchor against git itself
+            # (red-team: bogus tag/commit + stub manifest
+            # passed). When git/tag unavailable in a
+            # scratch tree, that is an error, not a pass —
+            # unless root is not a git worktree at all
+            # (unit fixtures), where catalogue+hash stand.
+            import subprocess as _sp
+            def _git(*args):
+                return _sp.run(['git', '-C', str(root),
+                                *args],
+                               capture_output=True)
+            if _git('rev-parse', '--git-dir').returncode == 0:
+                tag = str(summary['archive_tag'])
+                commit = str(summary['archive_commit'])
+                resolved = _git('rev-parse', '--verify',
+                                tag + '^{commit}')
+                if resolved.returncode != 0:
+                    errors.append(
+                        'closed packet ' + row
+                        + ' archive tag ' + tag
+                        + ' does not exist in git')
+                    continue
+                if not resolved.stdout.decode().strip() \
+                        .startswith(commit[:12]) \
+                        and commit not in \
+                        resolved.stdout.decode():
+                    errors.append(
+                        'closed packet ' + row
+                        + ' archive_commit ' + commit
+                        + ' does not match tag ' + tag)
+                    continue
+                _cache_key = (str(root), tag,
+                              tuple(sorted(
+                                  manifest.items())))
+                _cached = _MANIFEST_VERIFY_CACHE.get(
+                    _cache_key)
+                if _cached is not None:
+                    if _cached:
+                        errors.append(
+                            'closed packet ' + row + ' '
+                            + _cached)
+                    continue
+                _manifest_error = None
+                for _path, _sha in manifest.items():
+                    if not isinstance(_sha, str) or \
+                            len(_sha) != 64:
+                        errors.append(
+                            'closed packet ' + row
+                            + ' manifest entry ' + _path
+                            + ' is not a sha256')
+                        break
+                    blob = _git('show',
+                                tag + ':' + _path)
+                    if blob.returncode != 0 or hashlib \
+                            .sha256(blob.stdout) \
+                            .hexdigest() != _sha:
+                        errors.append(
+                            'closed packet ' + row
+                            + ' manifest bytes for '
+                            + _path + ' do not match '
+                            'archive tag ' + tag)
+                        break
+                _MANIFEST_VERIFY_CACHE[_cache_key] = (
+                    errors[-1].split(' summary ',1)[-1]
+                    if errors and row in errors[-1]
+                    and 'manifest' in errors[-1] else '')
             continue
         record_path = root / row
         try:
@@ -2308,6 +2388,16 @@ def _comparison_floor_problems(entry, base=None):
                         + str(len(competitors)) + ' rows, over '
                         'the cap of 5 relevant + 2 outliers '
                         '(simplification 2026-12-11)')
+    _roles = [r.get('role') for r in competitors
+              if isinstance(r, dict)]
+    if _roles.count('relevant') > 5 \
+            or _roles.count('outlier') > 2 \
+            or any(r not in ('relevant', 'outlier')
+                   for r in _roles):
+        problems.append(
+            'competitor roles must be at most 5 relevant '
+            '+ 2 outliers, each row role=relevant|outlier; '
+            'got ' + repr(_roles))
     seen = set()
     for row in competitors:
         if not isinstance(row, dict):
@@ -2383,14 +2473,26 @@ def _comparison_floor_problems(entry, base=None):
                 'artifact {artifact, sha256, count, route}')
             continue
         route = comments.get('route')
-        if not isinstance(route, str) or not (
-                'commentThreads' in route
-                or 'permitted_fallback' in route):
+        if not (isinstance(route, str) and (
+                route == 'permitted_fallback'
+                or re.match(r'commentThreads(\.list)?'
+                            r'(\s|\(|$)', route))):
             problems.append(
                 'competitor ' + vid + ' comments route '
-                + repr(route) + ' names neither the '
-                'standing commentThreads route nor a '
-                'permitted_fallback route')
+                + repr(route) + ' is not exactly '
+                'commentThreads or permitted_fallback')
+        if route == 'permitted_fallback':
+            _fb = comments.get('fallback_evidence')
+            if not isinstance(_fb, dict) or not all(
+                    isinstance(_fb.get(k), str)
+                    and _fb[k].strip() for k in
+                    ('primary_failure', 'permission',
+                     'quota', 'bounds')):
+                problems.append(
+                    'competitor ' + vid
+                    + ' permitted_fallback carries no '
+                    'fallback_evidence {primary_failure, '
+                    'permission, quota, bounds}')
         count = comments.get('count')
         if not isinstance(count, int) \
                 or isinstance(count, bool) or count < 0:
@@ -2436,14 +2538,20 @@ def _comparison_floor_problems(entry, base=None):
                 + repr(doc.get('video_id'))
                 + ', not this competitor')
         source = doc.get('route') or doc.get('source')
-        if not isinstance(source, str) or not (
-                'commentThreads' in source
-                or 'permitted_fallback' in source):
+        if not (isinstance(source, str) and (
+                source == 'permitted_fallback'
+                or 'commentThreads' in source
+                and not source.startswith('NOT'))):
             problems.append(
                 'competitor ' + vid + ' comments artifact '
-                'source ' + repr(source) + ' names neither '
-                'the standing commentThreads route nor a '
-                'permitted_fallback route')
+                'source ' + repr(source) + ' is not '
+                'exactly commentThreads or '
+                'permitted_fallback')
+        elif (route == 'permitted_fallback') != \
+                (source == 'permitted_fallback'):
+            problems.append(
+                'competitor ' + vid + ' comments route '
+                'disagrees with artifact source')
         rows = doc.get('comments')
         if not isinstance(rows, list):
             problems.append(
@@ -3456,21 +3564,10 @@ def _demand_evidence_errors(entry, base=None,
     record's topic stage stands in place of all three
     artifacts.
     """
-    by_id, register_errors = _load_register()
-    if register_errors:
-        return ["stage 'topic' T6 demand evidence cannot be "
-                'judged: the exceptions register is '
-                'defective: ' + '; '.join(register_errors)
-                + ' (docs/STAGE_RULES.md, T6)']
-    for row_id in sorted(by_id or {}):
-        if (by_id[row_id] or {}).get('rule') \
-                != DEMAND_EVIDENCE_RULE:
-            continue
-        _row, problems, _errs = _applicable_rows(
-            row_id, DEMAND_EVIDENCE_RULE, record_path,
-            'topic', _applicability_date(entry))
-        if not problems:
-            return []
+    # Red-team 2026-12-11: an agent-written T6 register
+    # row waived demand with no evidence. Topic-first is
+    # the owner's supreme rule — no register row bypasses
+    # proven-audience evidence.
     prefix = "stage 'topic' T6 demand evidence: "
     suffix = (' — the topic seal requires one strong '
               'signal: a dated, typed, hash-bound outlier '
@@ -3489,6 +3586,7 @@ def _demand_evidence_errors(entry, base=None,
         return [prefix + 'the topic entry carries no '
                 'demand_evidence record {query, outlier}' + suffix]
     problems = []
+    _kind_marks = []
     query = evidence.get('query')
     if not isinstance(query, str) or not query.strip():
         problems.append('demand_evidence records no exact '
@@ -3499,6 +3597,7 @@ def _demand_evidence_errors(entry, base=None,
     outlier_doc = None
     for kind, (schema, content_field) in \
             _DEMAND_EVIDENCE_KINDS.items():
+        _kind_marks.append((kind, len(problems)))
         binding = evidence.get(kind)
         if not isinstance(binding, dict):
             if kind == 'outlier':
@@ -3647,18 +3746,46 @@ def _demand_evidence_errors(entry, base=None,
                 problems.append(
                     'outlier artifact carries no '
                     'small_channel_outliers list')
+    # Advisory Trends/autocomplete problems never block.
+    if _kind_marks:
+        _keep = problems[:_kind_marks[0][1]]
+        for _i, (_kind, _start) in enumerate(_kind_marks):
+            _end = (_kind_marks[_i + 1][1]
+                    if _i + 1 < len(_kind_marks)
+                    else len(problems))
+            if _kind == 'outlier':
+                _keep += problems[_start:_end]
+        problems = _keep
     if outlier_doc is not None:
         rows = [r for r in outlier_doc.get('videos') or []
                 if isinstance(r, dict)]
+        import math as _math
+        def _pos_int(v):
+            return v if isinstance(v, int) \
+                and not isinstance(v, bool) \
+                and 0 < v < 10**12 else None
         def _views(r):
-            v = r.get('views')
-            return v if isinstance(v, (int, float)) \
-                and not isinstance(v, bool) else 0
-        proven = any(_views(r) >= 45000 for r in rows) or any(
-            _views(r) >= 20000
-            and (r.get('views_per_subscriber') or 0) >= 3
-            and (r.get('subscribers') or 10**9) < 100000
-            for r in rows)
+            return _pos_int(r.get('views')) or 0
+        _terms = [w for w in re.findall(
+            r'[a-z0-9]+', query.lower())
+            if len(w) > 2 and w not in (
+                'the', 'what', 'were', 'was', 'how',
+                'why', 'did', 'does')]
+        def _relevant(r):
+            title = str(r.get('title') or '').lower()
+            return bool(title) and (
+                not _terms or any(
+                    w in title for w in _terms))
+        def _small(r):
+            v, s = _pos_int(r.get('views')), \
+                _pos_int(r.get('subscribers'))
+            return bool(v and s and v >= 20000
+                        and s < 100000
+                        and v / s >= 3)  # computed, never declared
+        proven = any(_relevant(r)
+                     and _views(r) >= 45000
+                     for r in rows) or any(
+            _relevant(r) and _small(r) for r in rows)
         if not proven:
             problems.append(
                 'outlier evidence meets no proven-audience '
@@ -3907,22 +4034,13 @@ def _producer_problems(item, evidences, entry, base,
              'ships by default (owner 2026-12-11); three '
              'only for Test & Compare at >=3,000 expected '
              'impressions')
+        # One validator (red-team 2026-12-11): the seal
+        # delegates to thumbnail_contract — 16:9 +-1%,
+        # <=2MB, JPG/PNG, full decode. No duplicate logic.
+        import thumbnail_contract as _tc
         for artifact, raw in evidences:
-            dims = _image_dimensions(raw)
-            need(dims is not None and dims[0] >= 1280
-                 and dims[1] >= 720,
-                 'thumbnail ' + artifact + ' measures '
-                 + repr(dims) + ', below 1280x720 '
-                 'PNG/JPEG')
-            try:
-                from PIL import Image
-                import io
-                with Image.open(io.BytesIO(raw)) as im:
-                    im.verify()
-            except Exception:
-                problems.append(
-                    'thumbnail ' + artifact + ' is not a '
-                    'decodable image')
+            problems.extend(
+                _tc.validate_thumbnail_bytes(artifact, raw))
         return problems
     if len(evidences) != 1:
         return ['item ' + item + ' binds '
@@ -3937,33 +4055,53 @@ def _producer_problems(item, evidences, entry, base,
         if isinstance(entry.get('checks'), dict) else {}
 
     if item in ('content_gap', 'angle_hook'):
-        # Audience items block from 2026-12-11 (owner
-        # topic-first ruling): structured packet files,
-        # not free prose. Quality stays judgement; absence
-        # or an empty shell refuses the seal.
         text = raw.decode('utf-8', errors='replace')
         if item == 'content_gap':
             need(artifact.endswith('content-gap.md'),
                  'content_gap evidence must be '
                  'content-gap.md, not ' + artifact)
+            rows = []
+            for ln in text.splitlines():
+                s = ln.strip()
+                if s.startswith('|') and s.endswith('|'):
+                    cells = [c.strip() for c in
+                             s.strip('|').split('|')]
+                    if cells and not all(
+                            set(c) <= set('-: ')
+                            for c in cells):
+                        rows.append(cells)
+            header = [c.lower() for c in rows[0]] \
+                if rows else []
             for label in ('covered', 'missed', 'angle'):
-                need(label in text.lower(),
-                     'content-gap.md carries no '
-                     + label + ' row')
-            need(len([ln for ln in text.splitlines()
-                      if ln.strip().startswith('|')]) >= 3,
-                 'content-gap.md gap table needs at '
-                 'least a header and two rows')
+                need(any(label in c for c in header),
+                     'content-gap.md table header carries '
+                     'no ' + label + ' column')
+            body = rows[1:]
+            need(len(body) >= 2,
+                 'content-gap.md needs at least two '
+                 'gap rows')
+            for cells in body:
+                need(len(cells) >= 3 and all(
+                    len(c) >= 3 for c in cells[:3]),
+                    'content-gap.md row has an empty '
+                    'or shell cell: ' + repr(cells))
         else:
             need(artifact.endswith('angle-hook.md'),
                  'angle_hook evidence must be '
                  'angle-hook.md, not ' + artifact)
-            need('angle:' in text.lower(),
-                 'angle-hook.md carries no Angle: line')
-            need('hook:' in text.lower(),
-                 'angle-hook.md carries no Hook: line')
-            need(len(text.strip()) >= 80,
-                 'angle-hook.md is an empty shell')
+            vals = {}
+            for ln in text.splitlines():
+                m = re.match(r'\s*(Angle|Hook)\s*:\s*(.+)',
+                             ln, re.I)
+                if m:
+                    vals[m.group(1).lower()] = \
+                        m.group(2).strip()
+            for label in ('angle', 'hook'):
+                v = vals.get(label, '')
+                need(len(v) >= 20
+                     and sum(c.isalpha() for c in v) >= 15,
+                     'angle-hook.md ' + label
+                     + ': line is missing or a shell')
         return problems
     if item == 'catalogue_updated':
         need(doc is not None
@@ -4015,12 +4153,16 @@ def _producer_problems(item, evidences, entry, base,
                 r'"(.+?)"(?:\*\*)?\s*$', line.strip())
             if m:
                 titles.append(m.group(2).strip())
-        need(len(set(titles)) == 1,
-             'titles file records ' + str(len(set(titles)))
-             + ' distinct numbered title(s), not 1 — '
+        need(len(titles) == 1,
+             'titles file records ' + str(len(titles))
+             + ' numbered title line(s), not exactly 1 — '
              'one title ships by default (owner '
              '2026-12-11); three only for Test & '
              'Compare at >=3,000 expected impressions')
+        for _title in titles:
+            need(0 < len(_title) <= 100,
+                 'title is ' + str(len(_title))
+                 + ' chars, outside 1-100 (YouTube limit)')
     elif item == 'quotes_verified':
         try:
             plan = json.loads(raw.decode('utf-8'))

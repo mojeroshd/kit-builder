@@ -1,11 +1,266 @@
 {
  "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
  "archive_tag": "archive/closed-packets-2026-12-11",
- "claim_rows": 0,
+ "claim_rows": 36,
  "claim_sources": [],
  "episode": 17,
+ "evidence_files": [
+  {
+   "kind": "pool",
+   "path": "docs/ledger/task/e17-panic-1837/build/pool-src.json",
+   "sha256": "25d4faf0feac9c7a8a166805ef11f35e57b696584598060b69101cf7ba332337",
+   "source_branch": "episode/e17",
+   "source_commit": "8757cc2c9b1ef4b90a97be90dbbbf2dc990aa0f7"
+  },
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e17-panic-1837/build/research/claims.md",
+   "sha256": "eff9e48c124301137bb570ddacef0150bd431eb686cff1d04510eb7b09d319e3",
+   "source_branch": "episode/e17",
+   "source_commit": "8757cc2c9b1ef4b90a97be90dbbbf2dc990aa0f7"
+  },
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e17-panic-1837/claim-ledger.csv",
+   "sha256": "1a0d4958ac44a174a71c03caf4190731bfd4dc512cd7d224876702727b04c5ea",
+   "source_branch": "episode/e17",
+   "source_commit": "8757cc2c9b1ef4b90a97be90dbbbf2dc990aa0f7"
+  },
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e17-panic-1837/claims.md",
+   "sha256": "eff9e48c124301137bb570ddacef0150bd431eb686cff1d04510eb7b09d319e3",
+   "source_branch": "episode/e17",
+   "source_commit": "8757cc2c9b1ef4b90a97be90dbbbf2dc990aa0f7"
+  },
+  {
+   "kind": "pool",
+   "path": "docs/ledger/task/e17-panic-1837/pool.json",
+   "sha256": "ab435dce68230e0cc0787b2047b460d8aa6c9e619d02fcbb1422462791596965",
+   "source_branch": "episode/e17",
+   "source_commit": "8757cc2c9b1ef4b90a97be90dbbbf2dc990aa0f7"
+  }
+ ],
+ "evidence_note": "licence/claim files recovered from episode/e17 @ 8757cc2c9b1e",
  "film_sha256": null,
- "licences": [],
+ "licences": [
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "CC BY"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "CC0"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "CC0"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "CC0"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "CC BY"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "CC BY"
+  },
+  {
+   "license": "CC0"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "CC BY-SA 3.0"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "CC BY-SA 2.0"
+  },
+  {
+   "license": "Public domain"
+  }
+ ],
  "manifest": {
   "docs/ledger/task/e17-panic-1837/build/scene-sample-record.json": "cef0fb91b0f426dd3583f64721c8302a44612c5e06234df1a9f1be4ab2e4282b",
   "docs/ledger/task/e17-panic-1837/comparison.md": "fda95752420ffa6a17f35a94750559a07f54b7e3d4aa69d89c944d13f5462b54",
