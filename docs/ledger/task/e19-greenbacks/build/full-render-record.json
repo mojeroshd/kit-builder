@@ -55,8 +55,8 @@
  },
  "captions": {
   "file": "build/captions.srt",
-  "file_sha256": "9df1226c7189d61ba83b57d1bc2d128193bb321cabec20a98cf402fcc35c937e",
+  "file_sha256": "6fb9524e76dc8fb44ce37dffe744774ad3fe14d99ab23577d5733b1249655a29",
   "language": "en",
-  "cues": 120
+  "cues": 116
  }
 }

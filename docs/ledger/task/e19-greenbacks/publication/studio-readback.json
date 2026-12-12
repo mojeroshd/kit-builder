@@ -1,0 +1,45 @@
+{
+  "kind": "youtube_studio_readback",
+  "video_id": "V7eh9OKzb54",
+  "title": "What Were Greenbacks? The $100 That Bought $35 in Gold",
+  "channel_id": "UC60bHFNe0g4hlUEC1dyTdog",
+  "privacyStatus": "private",
+  "publishAt": null,
+  "recordingDate": null,
+  "thumbnails": {
+    "default": {
+      "url": "https://i9.ytimg.com/vi/V7eh9OKzb54/default.jpg?sqp=CNjs8tgG&rs=AOn4CLD7iqnQSoskL9T4YcS2X8KFOW3XWQ",
+      "width": 120,
+      "height": 90
+    },
+    "medium": {
+      "url": "https://i9.ytimg.com/vi/V7eh9OKzb54/mqdefault.jpg?sqp=CNjs8tgG&rs=AOn4CLBhcMS8INRVEXOs67WRaNfMCcA4OA",
+      "width": 320,
+      "height": 180
+    },
+    "high": {
+      "url": "https://i9.ytimg.com/vi/V7eh9OKzb54/hqdefault.jpg?sqp=CNjs8tgG&rs=AOn4CLD7RAzldPgWPS-LQ_xtFqBPytZyWw",
+      "width": 480,
+      "height": 360
+    },
+    "standard": {
+      "url": "https://i9.ytimg.com/vi/V7eh9OKzb54/sddefault.jpg?sqp=CNjs8tgG&rs=AOn4CLAFenikq6VZuYVMSwgSvOwEKf6-tw",
+      "width": 640,
+      "height": 480
+    },
+    "maxres": {
+      "url": "https://i9.ytimg.com/vi/V7eh9OKzb54/maxresdefault.jpg?sqp=CNjs8tgG&rs=AOn4CLDQ0MSmb0Jo1cFZeSmoHC7zJ5Os1w",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "captions": [
+    {
+      "id": "AUieDabB_lF-PH3xMJiBSjhq-2TnPyNwv9HIhryLDFZMaBRIb0fdi4gL",
+      "language": "en",
+      "trackKind": "standard",
+      "isDraft": false
+    }
+  ],
+  "duration_seconds": null
+}

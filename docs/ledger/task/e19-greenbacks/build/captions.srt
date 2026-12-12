@@ -1,479 +1,464 @@
 1
-00:00:00,000 --> 00:00:02,040
+00:00:00,000 --> 00:00:01,320
 What were greenbacks?
 
 2
-00:00:02,040 --> 00:00:07,540
+00:00:02,040 --> 00:00:06,680
 In July eighteen sixty-four, a hundred paper dollars bought about thirty-five dollars in gold.
 
 3
-00:00:07,540 --> 00:00:10,000
+00:00:07,540 --> 00:00:08,920
 So who paid for the other sixty-five?
 
 4
-00:00:10,000 --> 00:00:15,100
+00:00:10,000 --> 00:00:14,720
 No one person paid it in one handful, and that is exactly why the story matters.
 
 5
-00:00:15,100 --> 00:00:17,880
+00:00:15,100 --> 00:00:17,740
 The missing sixty-five was not stolen from a vault.
 
 6
-00:00:17,880 --> 00:00:25,860
+00:00:17,880 --> 00:00:25,240
 It was spread, unevenly, across everyone paid in paper, everyone who owed in paper, and the few still paid in coin.
 
 7
-00:00:25,860 --> 00:00:31,280
+00:00:25,860 --> 00:00:29,980
 Follow one hundred paper dollars through four hands, and the greenback becomes a ledger.
 
 8
-00:00:31,280 --> 00:00:33,420
+00:00:31,280 --> 00:00:33,060
 Here is the question of this episode.
 
 9
-00:00:33,420 --> 00:00:40,920
+00:00:33,420 --> 00:00:39,980
 When a government pays its bills with paper that the market values below gold, who bears the cost, and who is protected from it?
 
 10
-00:00:40,920 --> 00:00:43,800
+00:00:40,920 --> 00:00:43,340
 The answer is written into the law itself.
 
 11
-00:00:43,800 --> 00:00:50,020
+00:00:43,800 --> 00:00:49,740
 Congress made the notes good for almost every debt in the country, then carved out two doors where only coin would do.
 
 12
-00:00:50,020 --> 00:00:50,780
-One let gold in.
+00:00:50,020 --> 00:00:52,300
+One let gold in. The other paid gold out.
 
 13
-00:00:50,780 --> 00:00:53,080
-The other paid gold out.
-
-14
-00:00:53,080 --> 00:00:55,640
+00:00:53,080 --> 00:00:55,160
 Everyone else lived on the paper side.
 
-15
-00:00:55,640 --> 00:01:01,400
+14
+00:00:55,640 --> 00:01:00,280
 This is the greenback: how it worked, who it paid, and who paid for it.
 
-16
-00:01:01,400 --> 00:01:03,340
+15
+00:01:01,400 --> 00:01:02,860
 Start where the paper starts.
 
-17
-00:01:03,340 --> 00:01:11,060
+16
+00:01:03,340 --> 00:01:10,740
 At the end of December eighteen sixty-one, the New York banks suspended payment in coin, and gold at once commanded a premium in paper.
 
-18
-00:01:11,060 --> 00:01:13,440
+17
+00:01:11,060 --> 00:01:13,180
 The Treasury still had a war to pay for.
 
-19
+18
 00:01:13,440 --> 00:01:17,135
 Secretary Salmon Chase would have preferred national banks and bonds.
 
-20
+19
 00:01:17,135 --> 00:01:23,955
 Elbridge Spaulding drafted the legal-tender bill, and President Lincoln signed it on the twenty-fifth of February, eighteen sixty-two.
 
-21
+20
 00:01:23,955 --> 00:01:34,515
 It authorized one hundred and fifty million dollars in United States notes, bearing no interest, in denominations of five dollars and up, fifty million of them replacing the previous year's demand notes.
 
-22
+21
 00:01:34,515 --> 00:01:36,815
 The first notes were issued that April.
 
-23
-00:01:36,815 --> 00:01:46,395
+22
+00:01:36,815 --> 00:01:45,855
 Two more acts followed, in July eighteen sixty-two and March eighteen sixty-three, one hundred and fifty million each: four hundred and fifty million authorized in all.
 
-24
-00:01:46,395 --> 00:01:56,035
+23
+00:01:46,395 --> 00:01:55,235
 The greatest amount outstanding at any period was four hundred and forty-seven million, three hundred thousand, two hundred and three dollars and ten cents, excluding reissues and exchanges.
 
-25
+24
 00:01:56,035 --> 00:01:59,755
 Now read the sentence that runs this whole episode.
 
+25
+00:01:59,755 --> 00:02:13,175
+The notes were, in the statute's words, "lawful money and a legal tender in payment of all debts, public and private" — and then come the exceptions: "except duties on imports and interest as aforesaid."
+
 26
-00:01:59,755 --> 00:02:25,395
-The notes were, in the statute's words, "lawful money and a legal tender in payment of all debts, public and private" — and then come the exceptions: "except duties on imports and interest as aforesaid." Interest on bonds and notes, the act says, "shall be paid in coin." Duties on imports had to be paid in coin too, and that coin was set apart, first to pay the coin interest.
+00:02:13,895 --> 00:02:17,315
+Interest on bonds and notes, the act says, "shall be paid in coin."
 
 27
-00:02:25,395 --> 00:02:28,495
-Paper for your rent, your wages, and your debts.
+00:02:18,035 --> 00:02:24,555
+Duties on imports had to be paid in coin too, and that coin was set apart, first to pay the coin interest.
 
 28
+00:02:25,395 --> 00:02:27,935
+Paper for your rent, your wages, and your debts.
+
+29
 00:02:28,495 --> 00:02:31,989
 Coin at the customs house, and coin for the bondholder.
 
-29
+30
 00:02:31,989 --> 00:02:34,229
 That was the design.
 
-30
+31
 00:02:34,229 --> 00:02:41,309
 Now put the same one hundred paper dollars in four hands, in July eighteen sixty-four, the month the paper touched bottom.
 
-31
+32
 00:02:41,309 --> 00:02:46,989
 On the eleventh of July, one hundred dollars in gold cost two hundred and eighty-five dollars in greenbacks.
 
-32
+33
 00:02:46,989 --> 00:02:50,829
 Turn it around, and one hundred paper dollars bought about thirty-five dollars in gold.
 
-33
+34
 00:02:50,829 --> 00:02:53,849
 But hold on to one distinction.
 
-34
-00:02:53,849 --> 00:02:59,669
+35
+00:02:53,849 --> 00:02:59,109
 Thirty-five cents was the price against gold, not against bread, rent, or cloth.
 
-35
-00:02:59,669 --> 00:03:05,609
+36
+00:02:59,669 --> 00:03:05,389
 Prices at home rose too, but not by the gold measure, and wages rose as well, only by less.
 
-36
+37
 00:03:05,609 --> 00:03:08,089
 Each hand tells a different story.
 
-37
+38
 00:03:08,089 --> 00:03:09,749
 First, the soldier.
 
-38
+39
 00:03:09,749 --> 00:03:14,089
 His pay came in paper, fixed in paper, while prices at home kept moving.
 
-39
+40
 00:03:14,089 --> 00:03:16,709
 The government had settled at face value.
 
-40
+41
 00:03:16,709 --> 00:03:19,669
 The loss sat with the man who took the note.
 
-41
-00:03:19,669 --> 00:03:21,609
+42
+00:03:19,669 --> 00:03:20,869
 Second, the wage-earner.
 
-42
+43
 00:03:21,609 --> 00:03:27,009
 By July eighteen sixty-five, wages stood about fifty-five percent above their pre-war level.
 
-43
-00:03:27,009 --> 00:03:32,609
+44
+00:03:27,009 --> 00:03:32,229
 Retail prices stood about seventy-nine percent above eighteen sixty, and wholesale prices higher still.
 
-44
+45
 00:03:32,609 --> 00:03:35,949
 The bases differ, so no single percentage can name his loss.
 
-45
+46
 00:03:35,949 --> 00:03:42,749
 The ordering is the finding: wages rose materially less than prices, and the gap was his share.
 
-46
-00:03:42,749 --> 00:03:45,044
+47
+00:03:42,749 --> 00:03:44,624
 Third, the farmer who owed money.
 
-47
+48
 00:03:45,044 --> 00:03:47,524
 For him, the same paper ran the other way.
 
-48
+49
 00:03:47,524 --> 00:03:55,364
 A debt contracted before the war could now be paid in depreciated notes, at face value, because the law made those notes legal tender.
 
-49
+50
 00:03:55,364 --> 00:03:58,964
 His creditor took the loss that the debtor escaped.
 
-50
+51
 00:03:58,964 --> 00:04:01,224
 Fourth, the bondholder.
 
-51
+52
 00:04:01,224 --> 00:04:10,604
 He could buy a government bond at par, paying in greenbacks, and its interest was paid in coin, through the second door.
 
-52
-00:04:10,604 --> 00:04:23,584
-Notes could at first be exchanged at par for six percent bonds, and for loans they were, in the act's words, "received the same as coin, at their par value." Spare paper could become a claim that paid in gold.
-
 53
+00:04:10,604 --> 00:04:20,964
+Notes could at first be exchanged at par for six percent bonds, and for loans they were, in the act's words, "received the same as coin, at their par value."
+
+54
+00:04:20,964 --> 00:04:23,584
+Spare paper could become a claim that paid in gold.
+
+55
 00:04:23,584 --> 00:04:27,884
 And the gold for that interest came through the first door.
 
-54
-00:04:27,884 --> 00:04:37,844
-In the fiscal year ending in June eighteen sixty-four, customs receipts came to about one hundred and two million dollars, against total interest expenditure of about fifty-four million.
-
-55
-00:04:37,844 --> 00:04:43,924
-Not every dollar of that interest was coin interest, so that comparison is an upper bound, not a coin ledger.
-
 56
-00:04:43,924 --> 00:04:46,464
-Still, the shape is plain.
+00:04:27,884 --> 00:04:54,524
+In the fiscal year ending in June eighteen sixty-four, customs receipts came to about one hundred and two million dollars, against total interest expenditure of about fifty-four million. Not every dollar of that interest was coin interest, so that comparison is an upper bound, not a coin ledger. Still, the shape is plain. Importers paid gold in. Bondholders were paid gold out. Soldiers, wage-earners, and creditors settled in paper.
 
 57
-00:04:46,464 --> 00:04:47,964
-Importers paid gold in.
-
-58
-00:04:47,964 --> 00:04:50,124
-Bondholders were paid gold out.
-
-59
-00:04:50,124 --> 00:04:54,524
-Soldiers, wage-earners, and creditors settled in paper.
-
-60
-00:04:54,524 --> 00:04:57,799
+00:04:54,524 --> 00:04:57,544
 The sixty-five was never paid by one hand.
 
-61
-00:04:57,799 --> 00:05:02,939
+58
+00:04:57,799 --> 00:05:02,099
 It was divided by the rules about who had to accept paper, and who did not.
 
-62
-00:05:02,939 --> 00:05:06,919
+59
+00:05:02,939 --> 00:05:06,599
 The warning was visible in the market price, year by year.
 
-63
-00:05:06,919 --> 00:05:11,159
+60
+00:05:06,919 --> 00:05:11,019
 Across eighteen sixty-two, the greenback averaged about eighty-eight gold cents.
 
-64
-00:05:11,159 --> 00:05:14,459
+61
+00:05:11,159 --> 00:05:13,439
 Across eighteen sixty-four, it averaged about forty-nine.
 
-65
-00:05:14,459 --> 00:05:20,199
+62
+00:05:14,459 --> 00:05:18,899
 The July low, about thirty-five cents, was the extreme of a slide everyone could watch.
 
-66
-00:05:20,199 --> 00:05:22,839
+63
+00:05:20,199 --> 00:05:21,999
 A second warning sat inside the statute.
 
-67
-00:05:22,839 --> 00:05:29,859
+64
+00:05:22,839 --> 00:05:29,699
 After paying interest, the customs coin was supposed to set apart one percent of the entire debt each year as a sinking fund.
 
-68
-00:05:29,859 --> 00:05:31,279
+65
+00:05:29,859 --> 00:05:31,059
 It never happened.
 
-69
-00:05:31,279 --> 00:05:39,659
-A Treasury letter of December eighteen sixty-seven admits that "no special fund has ever been actually set apart." The promise was in the law.
+66
+00:05:31,279 --> 00:05:37,599
+A Treasury letter of December eighteen sixty-seven admits that "no special fund has ever been actually set apart."
 
-70
-00:05:39,659 --> 00:05:42,259
+67
+00:05:37,959 --> 00:05:39,579
+The promise was in the law.
+
+68
+00:05:39,659 --> 00:05:41,579
 The fund was not in the Treasury.
 
-71
-00:05:42,259 --> 00:05:45,359
+69
+00:05:42,259 --> 00:05:44,339
 And the borrowing itself was the third warning.
 
-72
-00:05:45,359 --> 00:05:48,699
-Interest-bearing debt had been about sixty-five million dollars in eighteen sixty.
+70
+00:05:45,359 --> 00:06:01,739
+Interest-bearing debt had been about sixty-five million dollars in eighteen sixty. By August eighteen sixty-five it stood at more than two billion, with an annual interest charge of about one hundred and fifty-one million. The coin doors were how a government that paid in paper persuaded lenders to keep lending.
 
-73
-00:05:48,699 --> 00:05:56,199
-By August eighteen sixty-five it stood at more than two billion, with an annual interest charge of about one hundred and fifty-one million.
-
-74
-00:05:56,199 --> 00:06:01,739
-The coin doors were how a government that paid in paper persuaded lenders to keep lending.
-
-75
+71
 00:06:01,739 --> 00:06:06,199
 Then the argument moved to the courts, and to the long road back to par.
 
-76
-00:06:06,199 --> 00:06:16,708
+72
+00:06:06,199 --> 00:06:16,468
 In February eighteen seventy, the Supreme Court held, by one vote, that the legal-tender provision was unconstitutional as applied to debts contracted before the act.
 
-77
-00:06:16,708 --> 00:06:20,828
+73
+00:06:16,708 --> 00:06:20,768
 Read that scope carefully: the court did not void the notes or the issue.
 
-78
-00:06:20,828 --> 00:06:26,248
+74
+00:06:20,828 --> 00:06:25,728
 It protected old contracts, the very creditors our farmer had paid in cheap paper.
 
-79
-00:06:26,248 --> 00:06:34,528
+75
+00:06:26,248 --> 00:06:34,368
 A year later, in May eighteen seventy-one, a five-to-four court reversed it and upheld the acts for contracts before and after passage.
 
+76
+00:06:34,528 --> 00:06:42,108
+Salmon Chase, who had run the Treasury when the notes were issued, dissented, and said of his own earlier opinion that "this opinion was erroneous."
+
+77
+00:06:43,208 --> 00:06:45,408
+Congress had already promised the ending.
+
+78
+00:06:45,768 --> 00:06:54,908
+In March eighteen sixty-nine, the Public Credit Act pledged the faith of the United States to pay the notes in coin, and redeem them in coin "at the earliest practicable period."
+
+79
+00:06:56,148 --> 00:06:58,848
+What followed was contraction, then retreat.
+
 80
-00:06:34,528 --> 00:06:45,768
-Salmon Chase, who had run the Treasury when the notes were issued, dissented, and said of his own earlier opinion that "this opinion was erroneous." Congress had already promised the ending.
-
-81
-00:06:45,768 --> 00:06:59,268
-In March eighteen sixty-nine, the Public Credit Act pledged the faith of the United States to pay the notes in coin, and redeem them in coin "at the earliest practicable period." What followed was contraction, then retreat.
-
-82
-00:06:59,268 --> 00:07:09,628
+00:06:59,268 --> 00:07:09,228
 From eighteen sixty-six, the Treasury retired notes, bringing the total down to three hundred and fifty-six million dollars by February eighteen sixty-eight, when Congress suspended the reduction.
 
-83
-00:07:09,628 --> 00:07:15,268
+81
+00:07:09,628 --> 00:07:14,768
 After the panic of eighteen seventy-three, notes went back out, to three hundred and eighty-two million dollars.
 
-84
-00:07:15,268 --> 00:07:23,108
-The politics of paper would not die quietly: in eighteen seventy-eight the Greenback Party took more than a million votes and sent fourteen men to Congress.
+82
+00:07:15,268 --> 00:07:32,237
+The politics of paper would not die quietly: in eighteen seventy-eight the Greenback Party took more than a million votes and sent fourteen men to Congress. That year Congress halted the contraction for good, at about three hundred and forty-seven million dollars outstanding, and required redeemed notes to be paid out again.
 
-85
-00:07:23,108 --> 00:07:32,696
-That year Congress halted the contraction for good, at about three hundred and forty-seven million dollars outstanding, and required redeemed notes to be paid out again.
-
-86
-00:07:32,696 --> 00:07:34,876
+83
+00:07:32,697 --> 00:07:34,237
 The greenback would not be abolished.
 
-87
-00:07:34,876 --> 00:07:37,216
+84
+00:07:34,877 --> 00:07:36,077
 It would be made good.
 
-88
-00:07:37,216 --> 00:07:39,256
+85
+00:07:37,217 --> 00:07:38,737
 Now settle the account.
 
-89
-00:07:39,256 --> 00:07:48,016
+86
+00:07:39,257 --> 00:07:47,477
 On the first of January, eighteen seventy-nine, the Treasury began redeeming the notes in coin, at par, in New York, in sums of not less than fifty dollars.
 
-90
-00:07:48,016 --> 00:07:52,276
+87
+00:07:48,017 --> 00:07:51,297
 The fund behind that promise had two parts, and the parts matter.
 
-91
-00:07:52,276 --> 00:07:56,696
+88
+00:07:52,277 --> 00:07:56,517
 About ninety-two million dollars was the net proceeds of bonds sold for gold.
 
-92
-00:07:56,696 --> 00:08:00,596
+89
+00:07:56,697 --> 00:08:00,117
 About forty-one million more was accumulated surplus.
 
-93
-00:08:00,596 --> 00:08:07,756
+90
+00:08:00,597 --> 00:08:06,697
 Together, about one hundred and thirty-three million dollars stood earmarked, roughly forty percent of the notes outstanding.
 
-94
-00:08:07,756 --> 00:08:11,116
+91
+00:08:07,757 --> 00:08:10,537
 And then almost nobody came.
 
-95
-00:08:11,116 --> 00:08:16,857
+92
+00:08:11,117 --> 00:08:16,057
 By May eighteen seventy-nine, only about four million dollars had been redeemed in coin.
 
-96
-00:08:16,857 --> 00:08:19,056
+93
+00:08:16,057 --> 00:08:19,037
 Par restored the note instead of killing it.
 
-97
-00:08:19,056 --> 00:08:23,936
+94
+00:08:19,057 --> 00:08:23,417
 But the road back had its own ledger, running in reverse.
 
-98
-00:08:23,936 --> 00:08:35,256
+95
+00:08:23,937 --> 00:08:33,737
 Wholesale prices averaged an index of one hundred and eighty-five across eighteen sixty-five, and averaged ninety across eighteen seventy-nine, a fall of about half.
 
-99
-00:08:35,256 --> 00:08:42,125
+96
+00:08:35,257 --> 00:08:42,125
 A fixed debt therefore cost about double, measured in wholesale goods, at the end of the road as at the start.
 
-100
+97
 00:08:42,125 --> 00:08:48,605
 The farmer with a mortgage now paid in money that kept growing heavier, and his creditor collected the gain.
 
-101
+98
 00:08:48,605 --> 00:08:56,025
 Not all of that fall belongs to resumption alone; output was growing, and prices had been falling before eighteen seventy-five.
 
-102
+99
 00:08:56,025 --> 00:08:59,905
 But the direction of the transfer is not in doubt.
 
-103
-00:08:59,905 --> 00:09:02,125
+100
+00:08:59,905 --> 00:09:01,165
 So who paid?
 
-104
-00:09:02,125 --> 00:09:11,545
+101
+00:09:02,125 --> 00:09:10,885
 In the war years, the soldier, the wage-earner, the salary earner, and the old creditor paid, in paper that bought less than its face.
 
-105
-00:09:11,545 --> 00:09:12,845
-Who gained?
+102
+00:09:11,545 --> 00:09:23,045
+Who gained? The debtor who settled in cheap notes, the bondholder who paid par in paper for interest in coin, and the government itself, which fought the war and kept its credit at the customs house.
 
-106
-00:09:12,845 --> 00:09:24,125
-The debtor who settled in cheap notes, the bondholder who paid par in paper for interest in coin, and the government itself, which fought the war and kept its credit at the customs house.
-
-107
-00:09:24,125 --> 00:09:25,905
+103
+00:09:24,125 --> 00:09:25,545
 Who walked away clean?
 
-108
-00:09:25,905 --> 00:09:31,205
+104
+00:09:25,905 --> 00:09:30,505
 The holder who could wait, or convert, until paper and gold were equal again.
 
-109
-00:09:31,205 --> 00:09:33,765
+105
+00:09:31,205 --> 00:09:32,905
 And mark the unknown honestly.
 
-110
-00:09:33,765 --> 00:09:42,985
+106
+00:09:33,765 --> 00:09:42,165
 That greatest figure stands in the Treasury record; the exact date on which the peak was reached is not proven, so this episode states the figure and no peak date.
 
-111
-00:09:42,985 --> 00:09:47,145
+107
+00:09:42,985 --> 00:09:45,245
 An honest ledger states its unknowns in words.
 
-112
-00:09:47,145 --> 00:09:51,125
+108
+00:09:47,145 --> 00:09:50,885
 The greenback's lesson is not that paper money always fails.
 
-113
-00:09:51,125 --> 00:09:55,434
+109
+00:09:51,125 --> 00:09:54,565
 This paper was redeemed at par, and then kept in circulation by law.
 
-114
-00:09:55,434 --> 00:09:59,014
+110
+00:09:55,434 --> 00:09:58,554
 The lesson is narrower, and it is still live.
 
-115
-00:09:59,014 --> 00:10:06,294
+111
+00:09:59,014 --> 00:10:05,534
 Whenever a government pays in one kind of money and promises another kind to its lenders, the difference lands somewhere.
 
-116
-00:10:06,294 --> 00:10:13,034
+112
+00:10:06,294 --> 00:10:12,114
 It lands on the people who must accept the paper at face value, and it spares the people standing at the coin doors.
 
-117
-00:10:13,034 --> 00:10:17,894
+113
+00:10:13,034 --> 00:10:17,514
 So ask of any new money, in any century, the question of this episode.
 
-118
-00:10:17,894 --> 00:10:23,854
+114
+00:10:17,894 --> 00:10:22,974
 Who is paid in what, who may refuse, and who is protected by an exception in the law?
 
-119
-00:10:23,854 --> 00:10:33,134
+115
+00:10:23,854 --> 00:10:32,754
 A century after resumption, another American fight over the value of money would again divide its cost by rules, and again the rules would name who paid.
 
-120
-00:10:33,134 --> 00:10:35,660
+116
+00:10:33,134 --> 00:10:36,094
 Next, on Time and Ledger: THE VOLCKER SHOCK.
+
