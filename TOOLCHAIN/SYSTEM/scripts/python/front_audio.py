@@ -111,14 +111,11 @@ def asr_run(root,package,config,confirm):
 
 
 def synthesis_ceiling(root):
- """The planned-main synthesis ceiling for this project:
- exactly 1, always (era deletion family 3, 2026-12-11).
- The legacy five-request tier for voice entries sealed
- before the single-take era is deleted — closed packets
- are hash-only and never re-planned, and every open
- episode plans one main take. `root` is kept for call-site
- compatibility."""
- return 1
+ """The planned-main synthesis ceiling: exactly 2 from
+ E20 (owner 2026-12-12, two-part narration). Closed
+ packets are hash-only and never re-planned. `root` is
+ kept for call-site compatibility."""
+ return 2
 
 
 def _locked_tts_parts(root, script):

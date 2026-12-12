@@ -147,12 +147,16 @@ Advisory note: `story_review` (independent story-craft
 review sheet, every FAIL fixed/re-reviewed or waived; X1/X2).
 
 ### 4. Narration (`voice`)
-- [ ] `single_take` — one whole take, Charon, style exactly
+- [ ] `single_take` — narration in two parts from E20
+      (owner 2026-12-12; split at a section/breath boundary
+      near the middle, joined seamlessly, alignment on the
+      joined file), Charon, style exactly
       "Investigative, conversational" (V1–V4; evidence: the
       `tts-journal.jsonl` dispatch journal bound in
-      `checks.tts_journal` — exactly one main DISPATCH
-      naming model `gemini-3.8-flash-tts`, voice Charon and
-      the settled style, exactly one completed main take).
+      `checks.tts_journal` — one main DISPATCH + one
+      completed main take per part, parts [1, 2] from E20
+      ([1] legacy whole take before E20), each naming model
+      `gemini-3.8-flash-tts`, voice Charon, settled style).
 - [ ] `alignment_checked` — alignment verified, impossible
       ASR words excluded and counted (V7; evidence: the
       sealed `narration-alignment/1` artifact bound in
