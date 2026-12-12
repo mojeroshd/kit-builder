@@ -35,7 +35,10 @@ class AuditScope(unittest.TestCase):
  def test_legacy_check_is_explicitly_isolated(self):
   for argv in (['check'],['legacy','check']):
    result=subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),*argv],capture_output=True,text=True,cwd=ROOT)
-   self.assertEqual(result.returncode,2);self.assertIn('docs/RUNBOOK-legacy-v31.md',result.stdout+result.stderr);self.assertIn('archive/closed-packets-2026-12-11',result.stdout+result.stderr);self.assertNotIn('FileNotFoundError',result.stdout+result.stderr)
+   self.assertEqual(result.returncode,2);self.assertIn('docs/RUNBOOK.md',result.stdout+result.stderr);self.assertIn('archive/closed-packets-2026-12-11',result.stdout+result.stderr);self.assertNotIn('FileNotFoundError',result.stdout+result.stderr)
+  for argv in ([],['bogus-command']):
+   result=subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),*argv],capture_output=True,text=True,cwd=ROOT)
+   self.assertEqual(result.returncode,2);self.assertIn('refuses legacy default route',result.stdout+result.stderr)
   help_result=subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),'--help'],capture_output=True,text=True,cwd=ROOT)
   self.assertEqual(help_result.returncode,0);self.assertNotIn('legacy check',help_result.stdout+help_result.stderr)
  def test_runbook_and_k08_explain_exact_boundaries(self):

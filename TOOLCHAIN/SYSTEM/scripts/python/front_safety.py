@@ -228,7 +228,14 @@ def doctor(root):
  from front_research import require_research
  check('original_research',lambda:require_research(root),'front research bind PROJECT --pack ORIGINAL_EPISODE_PACK.zip')
  check('draft_mechanical',lambda:current(root)[1],'front draft PROJECT --spec draft.json')
- check('owner_text_review',lambda:verify_review(root,c)['result'],'front review PROJECT --answer actual_owner_answer.json')
+ autonomous=c.get('front_gate_model')=='autonomous'
+ if autonomous:
+  # No owner-consent stops on the autonomous route
+  # (docs/RULES.md C16); story review is the council's,
+  # recorded in the packet, not an owner answer.
+  checks.append({'check':'owner_text_review','status':'PASS','detail':'autonomous route: no owner text-review stop (RULES C16)'})
+ else:
+  check('owner_text_review',lambda:verify_review(root,c)['result'],'front review PROJECT --answer actual_owner_answer.json')
  def locked():
   from audioflow.owner_audio import _verify_text_lock
   return _verify_text_lock(safe(root,c['authoritative']['script']['file']))
@@ -238,7 +245,10 @@ def doctor(root):
  grant={}
  def grant_check():
   grant.update(require_consent(root,'doctor'));return grant['intent_ref']
- check('fresh_consent',grant_check,'front consent PROJECT --message OWNER_MESSAGE --intent-ref CHAT_REFERENCE --quota-units N')
+ if autonomous:
+  checks.append({'check':'fresh_consent','status':'PASS','detail':'autonomous route: no fresh-consent stop (RULES C16)'})
+ else:
+  check('fresh_consent',grant_check,'front consent PROJECT --message OWNER_MESSAGE --intent-ref CHAT_REFERENCE --quota-units N')
  import workflow_state as W
  state=W.verify(root)
  if state.get('state')=='TIMING_ACCEPTED':check('accepted_timing',lambda:require(state['consistent'],'Timing evidence mismatch') or 'TIMING_ACCEPTED','audio owner-confirm PROJECT (only after actual owner listening)')

@@ -79,8 +79,13 @@ jobs:
         # entries suite imports yt_outlier.config (yaml) and
         # yt_outlier.api (requests) at module level.
         run: pip install --quiet Pillow PyYAML requests
-      - name: Pre-push gate suites (hook command list)
-        run: sh scripts/hooks/pre-push
+      - name: Full gate suites (episode_state + youtube_upload)
+        # Simplify round 3 (2026-12-12): the local
+        # pre-push hook is a fast smoke only; CI keeps
+        # the full suites explicitly here.
+        run: python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload
+      - name: Lesson-append history proof
+        run: python3 -B scripts/append_lesson.py verify-history
       - name: Rules-docs suite
         run: python3 -B TOOLCHAIN/tests/test_rules_docs.py
       - name: Lean-contract registry suite
