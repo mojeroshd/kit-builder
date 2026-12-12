@@ -345,7 +345,7 @@ def tts_parts(rows,max_chars=16000,max_requests=2):
    if best is None or abs(acc-half)<best:best=abs(acc-half);cut=i
   parts=['\n\n'.join(texts[:cut])+'\n','\n\n'.join(texts[cut:])+'\n']
   if all(len(x)<=max_chars for x in parts):
-   return {'requests':2,'parts':parts,'basis':'Two-part narration (owner 2026-12-12), split at the section boundary nearest the middle; no calls/retries executed'}
+   return {'requests':2,'parts':parts,'boundary_before':rows[cut][0],'basis':'Two-part narration (owner 2026-12-12), split at the section boundary nearest the middle; no calls/retries executed'}
  if len(joined)<=max_chars:return {'requests':1,'parts':[joined],'basis':'Kit planning char cap, not a provider maximum; no calls/retries executed'}
  require(False,'The locked narration is '+str(len(joined))+' characters and a two-part split still exceeds the '+str(max_chars)+'-character per-request cap — shorten it or take the over-length case to the owner as a decision')
 def mechanical_carry(root,old_review):
