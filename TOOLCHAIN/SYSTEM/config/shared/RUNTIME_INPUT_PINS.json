@@ -1429,8 +1429,8 @@
     "sha256": "4d0317c754f1cd4e791f97480eaab9a43480b878b79027ae66f1c8bc3afb9b0e"
    },
    "TOOLCHAIN/SYSTEM/config/shared/front-test-boundary.json": {
-    "bytes": 672453,
-    "sha256": "534d59ca7b96f31def458aa072b0f8fbcf17baac57f1940b5bdf492232afe6a7"
+    "bytes": 698160,
+    "sha256": "5346d7761a5459b6c1cced5a38eb20c57690eb852b4b235f1b10ac2707eda012"
    },
    "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/filetype-sort/package.json": {
     "bytes": 365,

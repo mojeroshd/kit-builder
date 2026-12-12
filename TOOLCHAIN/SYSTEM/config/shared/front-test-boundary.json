@@ -12553,6 +12553,504 @@
    "reason": "Gate fix round 8 (re-attack 4, J-NEW): a next-cue opener stamped 0.6/2/10 ms early escaped the old BOUNDARY_EPS rounding carve-out and its cue went wordless; the text-first ASR partition (one alignment of the sealed unit stream against the whole form stream) keeps every opener on its own atom",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+  },
+  {
+   "id": "test_adaptive_duration_v17.AdaptiveDuration.test_new_host_marker_and_legacy_host_not_auto_migrated",
+   "path": "tests/test_adaptive_duration_v17.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired render-host/runtime startup integration"
+  },
+  {
+   "id": "test_adaptive_duration_v17.AdaptiveDuration.test_new_host_cannot_fall_back_to_old_runtime_window",
+   "path": "tests/test_adaptive_duration_v17.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired render-host/runtime startup integration"
+  },
+  {
+   "id": "test_adaptive_duration_v17.AdaptiveDuration.test_actual_runtime_routes_adaptive_instead_of_15min_floor",
+   "path": "tests/test_adaptive_duration_v17.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired render-host/runtime startup integration"
+  },
+  {
+   "id": "test_adaptive_duration_v17.AdaptiveDuration.test_missing_duration_reported_at_common_startup",
+   "path": "tests/test_adaptive_duration_v17.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired render-host/runtime startup integration"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_install_diagnostic",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_install_protects_final_timing",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_install_needs_explicit_replace",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_install_does_not_silently_scale",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_install_preserves_review_owner",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_install_stale_proposal",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_install_rejects_edited_timings",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_install_fps_mismatch",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_install_other_transitions_block",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_install_rolls_back_failed_write",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_install_diagnostic_audio_not_silently_wired",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_failed_new_import_cannot_install_old_latest",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_changed_import_without_rerun_blocks_install",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_missing_current_import_blocks_install",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_audioflow.AudioFlow.test_current_model_content_rechecked_at_install",
+   "path": "tests/test_audioflow.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion diagnostic-host installer, not audio acquisition"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_new_init_adopts_without_owner_form",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_missing_and_mismatched_markers_rejected",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_legacy_not_auto_migrated",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_blank_and_old_reference_treatments_block",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_full_episode_treatment_passes_structure_not_art",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_host_requires_every_beat_and_all_scene_markers",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_fake_fps_cannot_hide_static_gap",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_missing_actual_beat_cannot_pass",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_arrow_only_legacy_shortcut_now_rejected",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_primary_action_cannot_invent_source_motion",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_real_finite_object_action_and_earned_hold",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_long_freeze_requires_comprehension_reason_not_loops",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_static_card_not_a_primary_action",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_linked_payoff_hold_uses_existing_mechanism",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_decorative_unchanged_state_blocked",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_existing_source_receipt_extra_findings_accept_structure",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_entire_candidate_not_only_opening",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_prediction_not_playback",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_generic_pass_not_findings",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_current_owner_opening_benchmark_without_inherited_approval",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_all_parent_contracts_unchanged_after_exact_insertions",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_reference_real_bytes_and_both_export_consumers",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_startup_projection_exposes_required_baseline",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_actual_enclosing_channel_blocks_missing_commercial_treatment_before_dispatch",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_canonical_template_and_current_brand_refinement",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_commercial_motion_v27.Contract.test_exact_adapter_execution",
+   "path": "tests/test_commercial_motion_v27.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use; file retained because active test_offline_authoring imports setup_contract"
+  },
+  {
+   "id": "test_current_consent_v22.CurrentConsent.test_native_final_dispatch_refuses_absent_consent_even_without_signature_gate",
+   "path": "tests/test_current_consent_v22.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired render dispatch/whole-release snapshot; research/audio consent negatives remain active"
+  },
+  {
+   "id": "test_current_consent_v22.CurrentConsent.test_actual_review_and_native_dispatch_boundary_use_new_contract",
+   "path": "tests/test_current_consent_v22.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired render dispatch/whole-release snapshot; research/audio consent negatives remain active"
+  },
+  {
+   "id": "test_current_consent_v22.CurrentConsent.test_changed_source_invalidates_record_at_native_boundary",
+   "path": "tests/test_current_consent_v22.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired render dispatch/whole-release snapshot; research/audio consent negatives remain active"
+  },
+  {
+   "id": "test_current_consent_v22.CurrentConsent.test_publication_not_granted_by_render_consent",
+   "path": "tests/test_current_consent_v22.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired render dispatch/whole-release snapshot; research/audio consent negatives remain active"
+  },
+  {
+   "id": "test_current_consent_v22.CurrentConsent.test_expired_acceptance_remains_evidence_but_not_dispatch_authority",
+   "path": "tests/test_current_consent_v22.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired render dispatch/whole-release snapshot; research/audio consent negatives remain active"
+  },
+  {
+   "id": "test_current_consent_v22.CurrentConsent.test_expired_render_consent_blocks_native_dispatch",
+   "path": "tests/test_current_consent_v22.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired render dispatch/whole-release snapshot; research/audio consent negatives remain active"
+  },
+  {
+   "id": "test_current_consent_v22.CurrentConsent.test_all_preserved_budget_runtime_quality_bytes_match",
+   "path": "tests/test_current_consent_v22.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired render dispatch/whole-release snapshot; research/audio consent negatives remain active"
+  },
+  {
+   "id": "test_demand_first.ExactPreservation.test_v30_edits_reverse_to_supplied_parent",
+   "path": "tests/test_demand_first.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use"
+  },
+  {
+   "id": "test_demand_first.ExactPreservation.test_unrelated_source_mutation_is_not_hidden",
+   "path": "tests/test_demand_first.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use"
+  },
+  {
+   "id": "test_discovery_remediation.ReviewTests.test_source_requirements_are_prediction_not_playback",
+   "path": "tests/test_discovery_remediation.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use"
+  },
+  {
+   "id": "test_discovery_remediation.ReviewTests.test_opening_only_actual_window_keys",
+   "path": "tests/test_discovery_remediation.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use"
+  },
+  {
+   "id": "test_discovery_remediation.ReviewTests.test_candidate_matches_real_silent_validator_contract",
+   "path": "tests/test_discovery_remediation.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use"
+  },
+  {
+   "id": "test_discovery_remediation.ReviewTests.test_existing_file_rubric_has_no_legacy_render_ladder",
+   "path": "tests/test_discovery_remediation.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use"
+  },
+  {
+   "id": "test_discovery_remediation.ReviewTests.test_checkpoint_packet_requests_no_fabricated_viewing",
+   "path": "tests/test_discovery_remediation.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use"
+  },
+  {
+   "id": "test_discovery_remediation.PacketIntegrationTests.test_actual_source_packet_is_prediction_all_windows",
+   "path": "tests/test_discovery_remediation.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use"
+  },
+  {
+   "id": "test_discovery_remediation.PacketIntegrationTests.test_actual_candidate_packet_binds_existing_bytes_and_all_windows",
+   "path": "tests/test_discovery_remediation.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use"
+  },
+  {
+   "id": "test_discovery_remediation.PacketIntegrationTests.test_actual_opening_packet_uses_immutable_covered_prefix_only",
+   "path": "tests/test_discovery_remediation.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use"
+  },
+  {
+   "id": "test_discovery_remediation.PacketIntegrationTests.test_actual_opening_packet_refuses_invented_future_coverage",
+   "path": "tests/test_discovery_remediation.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired integrated render/visual/operator/distribution contract; source retained unchanged for legacy use"
+  },
+  {
+   "id": "test_full_workflow_v25.FullWorkflow.test_compact_is_projection_not_alternate_preflight",
+   "path": "tests/test_full_workflow_v25.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired combined render workflow/operator/distribution contract; transport and research negatives stay active"
+  },
+  {
+   "id": "test_full_workflow_v25.FullWorkflow.test_compact_cli_preserves_blocked_exit",
+   "path": "tests/test_full_workflow_v25.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired combined render workflow/operator/distribution contract; transport and research negatives stay active"
+  },
+  {
+   "id": "test_full_workflow_v25.FullWorkflow.test_explicit_build_required_not_implicit",
+   "path": "tests/test_full_workflow_v25.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired combined render workflow/operator/distribution contract; transport and research negatives stay active"
+  },
+  {
+   "id": "test_full_workflow_v25.FullWorkflow.test_render_frontdoor_delegates_native_guard",
+   "path": "tests/test_full_workflow_v25.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired combined render workflow/operator/distribution contract; transport and research negatives stay active"
+  },
+  {
+   "id": "test_full_workflow_v25.FullWorkflow.test_render_help_needs_no_build",
+   "path": "tests/test_full_workflow_v25.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired combined render workflow/operator/distribution contract; transport and research negatives stay active"
+  },
+  {
+   "id": "test_full_workflow_v25.FullWorkflow.test_status_cli_writes_nothing",
+   "path": "tests/test_full_workflow_v25.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired combined render workflow/operator/distribution contract; transport and research negatives stay active"
+  },
+  {
+   "id": "test_full_workflow_v25.FullWorkflow.test_start_preserves_full_workflow",
+   "path": "tests/test_full_workflow_v25.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired combined render workflow/operator/distribution contract; transport and research negatives stay active"
+  },
+  {
+   "id": "test_full_workflow_v25.FullWorkflow.test_current_preservation_manifest",
+   "path": "tests/test_full_workflow_v25.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired combined render workflow/operator/distribution contract; transport and research negatives stay active"
+  },
+  {
+   "id": "test_hygiene_v30_2.Hygiene.test_opening_and_candidate_acceptance_checkpoint_immediate",
+   "path": "tests/test_hygiene_v30_2.py",
+   "status": "legacy_quarantined",
+   "reason": "retired render acceptance lifecycle"
+  },
+  {
+   "id": "test_hygiene_v30_2.Hygiene.test_acceptance_state_requires_evidence_and_owner_message",
+   "path": "tests/test_hygiene_v30_2.py",
+   "status": "legacy_quarantined",
+   "reason": "retired render acceptance state"
+  },
+  {
+   "id": "test_hygiene_v30_2.Hygiene.test_legacy_acceptance_hook_does_not_create_new_state",
+   "path": "tests/test_hygiene_v30_2.py",
+   "status": "legacy_quarantined",
+   "reason": "retired render acceptance hook"
+  },
+  {
+   "id": "test_hygiene_v30_2.Hygiene.test_quiet_render_one_launch_and_no_progress_in_chat",
+   "path": "tests/test_hygiene_v30_2.py",
+   "status": "legacy_quarantined",
+   "reason": "retired guarded renderer"
+  },
+  {
+   "id": "test_importer_safety_local3.ImporterSafety.test_actual_legacy_skeleton_placeholder_remains_usable",
+   "path": "tests/test_importer_safety_local3.py",
+   "status": "legacy_quarantined",
+   "reason": "Retired Remotion skeleton producer; audio importer safety remains active"
+  },
+  {
+   "id": "test_owner_audio_v30_2.OwnerAudio.test_exact_delta_rejects_unrelated_mutation",
+   "path": "tests/test_owner_audio_v30_2.py",
+   "status": "legacy_quarantined",
+   "reason": "historical V30.2 whole-kit byte delta, not the new active interface"
+  },
+  {
+   "id": "test_owner_audio_v30_2.OwnerAudio.test_cannot_remove_render_policy",
+   "path": "tests/test_owner_audio_v30_2.py",
+   "status": "legacy_quarantined",
+   "reason": "retired render-policy gate"
+  },
+  {
+   "id": "test_restore_runlog_v30_2_2.RestoreRunlog.test_runtime_scanner_staging_timing_and_pins_unchanged",
+   "path": "tests/test_restore_runlog_v30_2_2.py",
+   "status": "legacy_quarantined",
+   "reason": "historical whole-render byte-preservation snapshot"
+  },
+  {
+   "id": "test_restore_script_v30_2_3.RestoreScript.test_new_error_names_real_restore_command_not_routine_script_flag",
+   "path": "tests/test_restore_script_v30_2_3.py",
+   "status": "legacy_quarantined",
+   "reason": "retired routine-consent error wording"
+  },
+  {
+   "id": "test_restore_script_v30_2_3.RestoreScript.test_unrelated_scanner_timing_commit_and_pins_byte_exact",
+   "path": "tests/test_restore_script_v30_2_3.py",
+   "status": "legacy_quarantined",
+   "reason": "historical whole-render byte-preservation snapshot"
+  },
+  {
+   "id": "test_runlog_v30_2.Runlog.test_publish_pack_binds_actual_project_root",
+   "path": "tests/test_runlog_v30_2.py",
+   "status": "legacy_quarantined",
+   "reason": "retired publishing command"
+  },
+  {
+   "id": "test_runlog_v30_2.Runlog.test_recipe_check_remains_read_only",
+   "path": "tests/test_runlog_v30_2.py",
+   "status": "legacy_quarantined",
+   "reason": "legacy whole-kit runtime recipe route"
   }
  ],
  "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",
