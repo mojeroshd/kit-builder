@@ -31,7 +31,7 @@ import front_handoff_v2 as handoff
 # as at the item-2 pin), size unchanged, fingerprint matches.
 # Re-pinned 2026-12-12 (two-part narration, owner ruling):
 # producer sources changed again; manifest fingerprint only.
-EXPECTED_SHA256 = '36afa2ea008fea99cd5c8cc59e5d92a61f54301f67506e5345a3230ac7d60c3c'
+EXPECTED_SHA256 = 'fccab98b2970a6e95e853f60fe31f068b9bfdc6bcd7fd02fa0bdd7ea8790a648'
 EXPECTED_SIZE = 19633404
 OWNER_MESSAGE = 'Accept Phase 1 on evidence: the byte-identical offline handoff rebuild plus the 13 passing suites.'
 OWNER_INTENT = 'https://app.notion.com/chat?t=40e1da1f5d7b80d9966200a9a9766fef'
