@@ -5066,6 +5066,7 @@ class RepairLogBinding(EpisodeStateFixture):
 
 
     def test_e11_real_record_passes_compatible_verification(self):
+        self._restore_register_env()
         summary = closed_summary(11)
         self.assertTrue(E._is_closed_packet(
             ROOT / summary['record']))
@@ -5073,6 +5074,7 @@ class RepairLogBinding(EpisodeStateFixture):
 
 
     def test_e12_real_record_passes_on_count_only(self):
+        self._restore_register_env()
         summary = closed_summary(12)
         self.assertTrue(E._is_closed_packet(
             ROOT / summary['record']))
