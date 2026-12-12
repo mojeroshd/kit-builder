@@ -269,12 +269,12 @@ class FrontM2(unittest.TestCase):
   self.reviewed();p=self.root/C.project(self.root)['front_review']['file'];outside=self.base/'forged.json';outside.write_bytes(p.read_bytes())
   with self.assertRaises(ValueError):T.mechanical_carry(self.root,outside)
  def test_tts_one_request(self):self.assertEqual(T.tts_parts([('B1_C1','test')])['requests'],1)
- def test_tts_two_parts_at_boundary(self):
+ def test_tts_two_only_at_beat_boundary_byte_exact(self):
   rows=[('B1_C1','x'*20),('B2_C1','y'*20)]
   plan=T.tts_parts(rows,25)
   self.assertEqual(plan['requests'],2)
   self.assertEqual(plan['parts'],['x'*20+'\n','y'*20+'\n'])
- def test_tts_no_third_request(self):
+ def test_tts_no_third_request_or_chunk_split(self):
   rows=[('B1_C1','x'*30),('B1_C2','y'*30),('B1_C3','z'*30)]
   with self.assertRaises(ValueError):T.tts_parts(rows,25,max_requests=2)
  def test_fresh_consent_after_restore(self):
