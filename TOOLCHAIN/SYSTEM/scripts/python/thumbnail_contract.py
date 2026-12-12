@@ -6,13 +6,13 @@ authority for thumbnails but declared its own checker missing.
 This is the minimal checker the policy's contract needs — it
 validates a thumbnails directory against the recorded contract:
 
-- the directory holds exactly three files, all of them images
+- the directory holds exactly one file, all of them images
   (no extra files of any kind);
 - each image is a genuine, decodable JPG or PNG;
 - each is 16:9 within 1% and at least 1280x720;
 - each is at most 2,000,000 bytes;
-- the three files are byte-distinct (three real pairings, not
-  one image under three names).
+- one thumbnail ships by default (owner 2026-12-11);
+  three only for Test & Compare at >=3,000 expected impressions.
 
 "No artificial enlargement" cannot be proven from pixels (the
 same limit publication_step.validate_owner_image records); this
@@ -28,7 +28,7 @@ from pathlib import Path
 
 MAX_BYTES = 2_000_000
 MIN_WIDTH, MIN_HEIGHT = 1280, 720
-EXPECTED_COUNT = 3
+EXPECTED_COUNT = 1
 
 
 def validate_thumbnails(directory):
@@ -48,7 +48,7 @@ def validate_thumbnails(directory):
     for path in entries:
         if path.is_symlink() or not path.is_file():
             errors.append(f"{path.name}: not a regular file — "
-                          "thumbnails/ holds only the three images")
+                          "thumbnails/ holds only the one image")
     digests = {}
     for path in files:
         name = path.name
@@ -74,7 +74,7 @@ def validate_thumbnails(directory):
         if digest in digests:
             errors.append(
                 f"{name}: byte-identical to {digests[digest]} — the "
-                "three pairings must be three distinct images")
+                "duplicate thumbnail bytes")
         digests[digest] = name
     return errors
 
@@ -91,7 +91,7 @@ def main(argv=None):
         for error in errors:
             print("  - " + error)
         return 1
-    print("THUMBNAIL CONTRACT: PASS (3 distinct images, JPG/PNG, "
+    print("THUMBNAIL CONTRACT: PASS (1 image, JPG/PNG, "
           "16:9 within 1%, >=1280x720, <=2,000,000 bytes each; "
           "no-artificial-enlargement is not pixel-provable and "
           "remains an attestation)")

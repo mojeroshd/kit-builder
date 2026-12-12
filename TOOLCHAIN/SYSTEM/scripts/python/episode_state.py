@@ -365,7 +365,7 @@ CLAIM_VERIFICATION_RULE = 'X8'
 LINE_CHECKLIST_ITEMS = {
     'topic': ('demand_evidence', 'catalogue_updated'),
     'comparison': ('competitor_transcripts_comments',
-                   'titles_3', 'thumbnails_3'),
+                   'title', 'thumbnail'),
     'text_lock': ('claims_verified', 'quotes_verified'),
     'voice': ('single_take', 'alignment_checked'),
     'scene_sample': ('images_licences', 'scenes_built',
@@ -379,7 +379,7 @@ LINE_ADVISORY_ITEMS = {
     'comparison': ('content_gap', 'angle_hook'),
     'text_lock': ('story_review',),
     'voice': ('listening_check',),
-    'final_package': ('seeding_shorts_plan',),
+    'final_package': ('seeding_shorts_plan', 'distribution_loop'),
 }
 LINE_ADVISORY_REASONS = {
     'content_gap': 'gap/angle synthesis is judgement; '
@@ -396,6 +396,10 @@ LINE_ADVISORY_REASONS = {
                            'is conditional channel '
                            'work with no per-episode '
                            'producer at seal time',
+    'distribution_loop': 'Shorts + seeding + 48h metrics '
+                         'row is the final distribution '
+                         'station; advisory, never a '
+                         'release blocker',
 }
 
 # The zoom-framing / EndCard root-fix bindings (gate repair
@@ -484,8 +488,8 @@ LINE_COVERED_ATTESTATION_RULES = {
     # full-render record + run record; F6 moving
     # review -> cold_review triage (F7).
     'full_render': ('F2', 'F3', 'F6'),
-    # P4 titles/thumbnails/Studio -> titles_3 +
-    # thumbnails_3 files + studio_order API
+    # P4 titles/thumbnails/Studio -> title +
+    # thumbnail file + studio_order API
     # read-back; P5 final checks + cold pass ->
     # final_checks run record + cold_review +
     # owner_viewing_approval.
@@ -1237,7 +1241,7 @@ def _cross_stage_identity_errors(record, base):
     titles = []
     comparison = stages.get('comparison') or {}
     tick = ((comparison.get('line_checklist') or {})
-            .get('titles_3') or {})
+            .get('title') or {})
     evidence = tick.get('evidence') or {}
     path = _packet_file(base, evidence.get('artifact')) \
         if isinstance(evidence, dict) \
@@ -2227,6 +2231,11 @@ def _comparison_floor_problems(entry, base=None):
                 '{competitors: [{video_id, transcript | '
                 'no_captions, comments}]}']
     problems = []
+    if len(competitors) > 7:
+        problems.append('selected competitor set carries '
+                        + str(len(competitors)) + ' rows, over '
+                        'the cap of 5 relevant + 2 outliers '
+                        '(simplification 2026-12-11)')
     seen = set()
     for row in competitors:
         if not isinstance(row, dict):
@@ -2302,12 +2311,14 @@ def _comparison_floor_problems(entry, base=None):
                 'artifact {artifact, sha256, count, route}')
             continue
         route = comments.get('route')
-        if not isinstance(route, str) \
-                or 'commentThreads' not in route:
+        if not isinstance(route, str) or not (
+                'commentThreads' in route
+                or 'permitted_fallback' in route):
             problems.append(
                 'competitor ' + vid + ' comments route '
-                + repr(route) + ' does not name the '
-                'standing commentThreads route')
+                + repr(route) + ' names neither the '
+                'standing commentThreads route nor a '
+                'permitted_fallback route')
         count = comments.get('count')
         if not isinstance(count, int) \
                 or isinstance(count, bool) or count < 0:
@@ -2353,12 +2364,14 @@ def _comparison_floor_problems(entry, base=None):
                 + repr(doc.get('video_id'))
                 + ', not this competitor')
         source = doc.get('route') or doc.get('source')
-        if not isinstance(source, str) \
-                or 'commentThreads' not in source:
+        if not isinstance(source, str) or not (
+                'commentThreads' in source
+                or 'permitted_fallback' in source):
             problems.append(
                 'competitor ' + vid + ' comments artifact '
-                'source ' + repr(source) + ' does not name '
-                'the standing commentThreads route')
+                'source ' + repr(source) + ' names neither '
+                'the standing commentThreads route nor a '
+                'permitted_fallback route')
         rows = doc.get('comments')
         if not isinstance(rows, list):
             problems.append(
@@ -3387,9 +3400,13 @@ def _demand_evidence_errors(entry, base=None,
         if not problems:
             return []
     prefix = "stage 'topic' T6 demand evidence: "
-    suffix = (' — the topic seal requires dated, typed, '
-              'hash-bound autocomplete + Trends + outlier '
-              'artifacts for the exact target query, or an '
+    suffix = (' — the topic seal requires one strong '
+              'signal: a dated, typed, hash-bound outlier '
+              'artifact for the exact target query meeting '
+              'the proven-audience floor (any comparable '
+              '>=45,000 views, or a small-channel outlier '
+              '>=20,000 views at >=3 views/subscriber; '
+              'autocomplete/Trends are advisory), or an '
               'exceptions-register row waiving T6 for this '
               'record (docs/STAGE_RULES.md, T6; '
               'docs/DECISIONS.md, 2026-12-10 demand '
@@ -3398,8 +3415,7 @@ def _demand_evidence_errors(entry, base=None,
         if isinstance(entry, dict) else None
     if not isinstance(evidence, dict):
         return [prefix + 'the topic entry carries no '
-                'demand_evidence record {query, autocomplete, '
-                'trends, outlier}' + suffix]
+                'demand_evidence record {query, outlier}' + suffix]
     problems = []
     query = evidence.get('query')
     if not isinstance(query, str) or not query.strip():
@@ -3408,14 +3424,16 @@ def _demand_evidence_errors(entry, base=None,
         query = ''
     query = query.strip()
     entry_date = _applicability_date(entry)
+    outlier_doc = None
     for kind, (schema, content_field) in \
             _DEMAND_EVIDENCE_KINDS.items():
         binding = evidence.get(kind)
         if not isinstance(binding, dict):
-            problems.append(
-                'no ' + kind + ' artifact is bound '
-                '(demand_evidence.' + kind
-                + ' {artifact, sha256})')
+            if kind == 'outlier':
+                problems.append(
+                    'no outlier artifact is bound '
+                    '(demand_evidence.outlier '
+                    '{artifact, sha256})')
             continue
         artifact = binding.get('artifact')
         path = _packet_file(base, artifact) \
@@ -3550,11 +3568,36 @@ def _demand_evidence_errors(entry, base=None,
                 and doc['direction'].strip()):
             problems.append(
                 'trends artifact records no direction')
-        if kind == 'outlier' and not isinstance(
-                doc.get('small_channel_outliers'), list):
+        if kind == 'outlier':
+            outlier_doc = doc
+            if not isinstance(
+                    doc.get('small_channel_outliers'), list):
+                problems.append(
+                    'outlier artifact carries no '
+                    'small_channel_outliers list')
+    if outlier_doc is not None:
+        rows = [r for r in outlier_doc.get('videos') or []
+                if isinstance(r, dict)]
+        def _views(r):
+            v = r.get('views')
+            return v if isinstance(v, (int, float)) \
+                and not isinstance(v, bool) else 0
+        proven = any(_views(r) >= 45000 for r in rows) or any(
+            _views(r) >= 20000
+            and (r.get('views_per_subscriber') or 0) >= 3
+            and (r.get('subscribers') or 10**9) < 100000
+            for r in rows)
+        if not proven:
             problems.append(
-                'outlier artifact carries no '
-                'small_channel_outliers list')
+                'outlier evidence meets no proven-audience '
+                'floor (best comparable '
+                + str(max([_views(r) for r in rows],
+                          default=0))
+                + ' views; floor is >=45,000 views, or a '
+                'small-channel outlier >=20,000 views at '
+                '>=3 views/subscriber) — a topic without '
+                'proven large audience does not enter '
+                'production')
     return [prefix + p + suffix for p in problems]
 
 
@@ -3569,8 +3612,10 @@ def _demand_evidence_errors(entry, base=None,
 #   demand_evidence   Gate-1 script outputs (T6)
 #   catalogue_updated series-catalogue snapshot
 #   competitor_*      M1 transcript/comments binding
-#   titles_3          titles / publication-package file
-#   thumbnails_3      3 thumbnail image files 1280x720
+#   title             titles / publication-package file (1 title;
+#                     3 only for Test & Compare >=3,000 expected impressions)
+#   thumbnail         1 thumbnail image >=1280x720 decodable
+#                     (3 only for Test & Compare, owner 2026-12-11)
 #   claims_verified   X8 claim-verification artifact
 #   quotes_verified   quotes_plan file
 #   single_take       tts-journal.jsonl, the exact file
@@ -3611,16 +3656,14 @@ LINE_SHARED_EVIDENCE = {}
 # every validator below.
 LINE_EVIDENCE_SCHEMAS = {
     'demand_evidence': (
-        'timeledger.gate1-autocomplete.v1',
-        'timeledger.gate1-trends.v1',
-        'timeledger.gate1-outlier.v1'),
+        'timeledger.gate1-outlier.v1',),
     'catalogue_updated':
         ('series-catalogue snapshot',),
     'competitor_transcripts_comments':
         ('comparison_evidence binding (M1)',),
-    'titles_3': ('titles file (3 numbered titles)',),
-    'thumbnails_3':
-        ('thumbnail image files (3 x 1280x720)',),
+    'title': ('titles file (1 numbered title)',),
+    'thumbnail':
+        ('thumbnail image file (>=1280x720 decodable)',),
     'claims_verified':
         ('timeledger.claim-verification.v1',),
     'quotes_verified': ('quotes_plan JSON list',),
@@ -3773,7 +3816,7 @@ def _producer_problems(item, evidences, entry, base,
     """Producer-artifact validation for one done tick.
 
     `evidences` is [(artifact, raw)]; every item binds
-    exactly one file except thumbnails_3 (three image
+    exactly one file (thumbnail: one image
     files). Returns problem strings (unprefixed)."""
     problems = []
 
@@ -3781,22 +3824,29 @@ def _producer_problems(item, evidences, entry, base,
         if not cond:
             problems.append(msg)
 
-    if item == 'thumbnails_3':
-        need(len(evidences) == 3,
-             'thumbnails_3 binds ' + str(len(evidences))
-             + ' image file(s), not 3 — the three '
-             'thumbnail files themselves are the '
-             'evidence')
-        shas = [_digest(raw) for _a, raw in evidences]
-        need(len(set(shas)) == len(shas),
-             'thumbnails_3 binds the same image bytes '
-             'twice — three distinct thumbnails')
+    if item == 'thumbnail':
+        need(len(evidences) == 1,
+             'thumbnail binds ' + str(len(evidences))
+             + ' image file(s), not 1 — one thumbnail '
+             'ships by default (owner 2026-12-11); three '
+             'only for Test & Compare at >=3,000 expected '
+             'impressions')
         for artifact, raw in evidences:
             dims = _image_dimensions(raw)
-            need(dims == (1280, 720),
+            need(dims is not None and dims[0] >= 1280
+                 and dims[1] >= 720,
                  'thumbnail ' + artifact + ' measures '
-                 + repr(dims) + ', not 1280x720 '
+                 + repr(dims) + ', below 1280x720 '
                  'PNG/JPEG')
+            try:
+                from PIL import Image
+                import io
+                with Image.open(io.BytesIO(raw)) as im:
+                    im.verify()
+            except Exception:
+                problems.append(
+                    'thumbnail ' + artifact + ' is not a '
+                    'decodable image')
         return problems
     if len(evidences) != 1:
         return ['item ' + item + ' binds '
@@ -3850,7 +3900,7 @@ def _producer_problems(item, evidences, entry, base,
                          'catalogue queue head still '
                          'names the in-production topic '
                          '— the catalogue was not updated')
-    elif item == 'titles_3':
+    elif item == 'title':
         text = raw.decode('utf-8', errors='replace')
         titles = []
         for line in text.splitlines():
@@ -3860,11 +3910,12 @@ def _producer_problems(item, evidences, entry, base,
                 r'"(.+?)"(?:\*\*)?\s*$', line.strip())
             if m:
                 titles.append(m.group(2).strip())
-        need(len(set(titles)) >= 3,
+        need(len(set(titles)) == 1,
              'titles file records ' + str(len(set(titles)))
-             + ' distinct numbered title(s), not 3 — '
-             'the titles file itself (publication '
-             'package section 1 shape) is the evidence')
+             + ' distinct numbered title(s), not 1 — '
+             'one title ships by default (owner '
+             '2026-12-11); three only for Test & '
+             'Compare at >=3,000 expected impressions')
     elif item == 'quotes_verified':
         try:
             plan = json.loads(raw.decode('utf-8'))
@@ -4376,7 +4427,7 @@ def _line_checklist_errors(stage, entry, base=None,
     producer / read-back artifact (Batch 3: no
     agent-authored line receipt is evidence; see
     LINE_EVIDENCE_SCHEMAS; one file or hash ticking two
-    items refuses; thumbnails_3 binds a list of three
+    items refuses; thumbnail binds one image
     image-file bindings), or {'status': 'waived', 'register':
     row_id} standing on an applicable exceptions-register
     row (rule 'LINE:<stage>:<item>'). Anything else —

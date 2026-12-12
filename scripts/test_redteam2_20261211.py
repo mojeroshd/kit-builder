@@ -50,7 +50,7 @@ class CrossStageIdentity(unittest.TestCase):
             'topic': {'demand_evidence': {
                 'query': 'what were greenbacks'}},
             'comparison': {'line_checklist': {
-                'titles_3': {'status': 'done', 'evidence': {
+                'title': {'status': 'done', 'evidence': {
                     'artifact': 'titles.md',
                     'sha256': sha(
                         titles_text.encode())}}}}}}

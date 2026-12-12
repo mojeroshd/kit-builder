@@ -1,35 +1,26 @@
-> **Implementation status (updated 2026-11-22, audit item P).** The contract checker is restored: `TOOLCHAIN/SYSTEM/scripts/python/thumbnail_contract.py` validates a `thumbnails/` directory against the measurable contract below (exactly three distinct decodable JPG/PNG files and nothing else, 16:9 within 1%, at least 1280×720, at most 2,000,000 bytes each; tests in `scripts/test_thumbnail_contract.py`). The documented `publishing.py` and EP2 publication example remain absent from the current checkout and private release catalog, and the old pack/check commands still cannot be treated as available. See [publication draft and next-step backlog](../../docs/ledger/task/silver-publication-package.md). The editorial requirements below remain requirements; the checker proves the measurable contract only — never provenance, complementarity or angle distinctness.
+# Thumbnail contract — one agent-made thumbnail (Google Flow)
 
-# Mandatory thumbnail contract — three agent-made thumbnails (Google Flow)
+Owner decision 2026-12-11 («اوکی یدونه کن»): **one title + one
+thumbnail by default.** The agent makes the thumbnail itself in
+Google Flow (flow.google.com, Nano Banana 2.1, 16:9, outputs x4;
+the prompt contains "YouTube Thumbnail"; 1 prompt = 4 images,
+best image picked — re-roll or revise if none fit, generation is
+free — text typeset by the agent crisp at exactly 1280×720).
+Three concepts and Test & Compare only at ≥3,000 expected
+impressions. E19 already built three: ship the best one, no
+rework.
 
-## Authority and scope
-The owner decision of 2026-12-02 (recorded in [DECISIONS](../../docs/DECISIONS.md), 2026-12-10 December-orders entry) applies to every future video, irrespective of topic; no 1/2-thumbnail default. **The agent makes the thumbnails itself in Google Flow** (flow.google.com, the Flow/Gemini Pro account, Nano Banana 2.1, 16:9, outputs x4; every prompt contains the phrase "YouTube Thumbnail"; 3 prompts = 12 images, best image per thumbnail picked, text typeset by the agent at exactly 1280×720). This supersedes the 2026-11-10 owner-made arrangement, the 2026-11-19 programmatic-compositing arrangement, and the 2026-11-30 owner-made rule; the owner no longer renders thumbnails himself. [YouTube thumbnail guidance](https://support.google.com/youtube/answer/72431) is referenced for context; the owner’s minimum and size cap are the contract. Prior handoffs are not bundled or automatically rebuilt. This does not authorize public upload, spending, audio/video edits or any other production gate waiver.
+Validator (one contract everywhere):
+`TOOLCHAIN/SYSTEM/scripts/python/thumbnail_contract.py` and the
+production-line `thumbnail` item both require exactly one
+genuine decodable JPG/PNG, 16:9 within 1%, at least 1280×720,
+at most 2,000,000 bytes. Typesetting at exactly 1280×720 stays
+production practice. A technical pass never proves provenance,
+title complementarity or CTR.
 
-## Final deliverable — exact contract
-- Exactly THREE final thumbnails per video.
-- Each is a genuine decodable JPG or PNG, 16:9 (at most 1% aspect-ratio tolerance), at least 1280×720 pixels, and at most 2,000,000 bytes. Artificial enlargement is prohibited. Dimensions alone cannot prove an image was not upscaled; record provenance and reject detectable enlargement.
-- Final lowercase `thumbnails/` directory contains exactly these THREE JPG or PNG image files, nothing else: no extra resolutions, fourth alternative, README/manifest/brief/source/preview/hidden file/subdirectory/symlink.
-- Suggested names: `01_A.jpg`, `02_B.png`, `03_C.jpg`; names and per-image format choice are not additional owner constraints.
-- Editing sources and internal preview/QA evidence stay OUTSIDE this folder. They are not extra public thumbnail versions; do not ship additional image formats/resolutions by default. Keep technical manifests in quality/ or package root.
-
-## Editorial contract — all three required
-1. Lock/read the actual episode title and source-supported content before thumbnail work. Read the paired title+thumbnail together.
-2. Plan THREE genuinely different angles from THAT SAME episode: e.g. who paid, who bore risk, the surprising mechanism/outcome. These examples are not mandatory labels and not permission to invent a hook.
-3. Each design must be relevant to the title and complementary, not simply repeat/paraphrase its promise or paste the whole title. Limited shared anchor words such as Enron are allowed when useful; complementarity is semantic, not a ban on every shared word.
-4. Create a clear, honest curiosity hook: a supported question, contrast, tension or consequence that the episode actually explains. No irrelevant clickbait, fake documents/logos, invented amounts, unsupported fraud/theft/final-judgment claims or deceptive cash/risk paths. Preserve all existing source/graphics/legal qualifiers.
-5. Different angle means a different editorial reason to click AND a meaningfully different visual concept; changing only color, crop, font or a word is not three concepts. Do not split one weak design into cosmetic duplicates to reach three.
-6. Pair each with the actual locked title in a short external review note: angle, episode evidence/section, complementary information, hook/payoff, final image SHA256, and actual visual-review scope. Notes are not inside thumbnails/.
-
-## Workflow integration
-AI1 research/title stage: propose three supported angles and paired titles tied to episode evidence. Since the owner decision of 2026-12-02 (docs/DECISIONS.md), the agent makes the images itself in Google Flow: New Project, model Nano Banana 2.1, aspect 16:9, outputs x4 (change the x2 default), one prompt per thumbnail containing "YouTube Thumbnail", prompts queued back-to-back, Download Project zip, best of the four picked per thumbnail (re-roll or revise if none fit — generation is free), text typeset by the agent crisp at exactly 1280×720. The earlier owner-made and programmatic-compositing arrangements are superseded. Inspect the ACTUAL files and internal 320×180/160×90 mobile previews for legibility, clipping, overlap, hierarchy and honest promise. Internal previews remain outside thumbnails/. If tools fail, provenance is unclear, or an angle has no evidence, report the specific limitation, not a fake PASS.
-
-Run available technical validation on supplied images after copying and before any later authorized packaging. The historic `python run.py publish check` command is absent and must not be presented as a working route. A technical pass never proves native provenance, title complementarity, three different content angles, actual visual review or CTR. Those require separate evidence and editorial/visual review. Existing publication, source and independent-review gates remain separate and unchanged.
-
-No automatic memory promise: load current PROJECT_MEMORY and this current policy in future sessions. No older instruction supersedes this current contract. No external-host installation is claimed.
-
-## Actual integrated final publication pack command
-The historic `python run.py publish pack` route and its former JPEG validator are absent, as noted above. Do not claim that command currently works or that it enforces this revised contract. A private offline draft step can validate supplied images, but cannot establish their provenance or grant publication approval. Existing publication and source gates remain unchanged.
-
-
-## Three title alternatives (owner update)
-Always provide exactly THREE distinct, source-supported video title alternatives plus one recommendation. Pair each title with its corresponding thumbnail as an honest, compelling complementary promise; when one upload title is selected, review it with each candidate thumbnail as well. Avoid duplicate wording, unsupported clickbait and guaranteed CTR claims. Three title alternatives and three thumbnail images are separate requirements; the actual upload still selects ONE title and ONE thumbnail. The current publishing-text gate enforces title count/duplicates, not click appeal or semantic complementarity.
+Editorial: the thumbnail and title are one honest, compelling
+complementary promise, legible at mobile size (inspect actual
+320×180/160×90 previews for legibility, clipping, overlap,
+hierarchy). No unsupported clickbait, no guaranteed CTR claims.
+If tools fail or provenance is unclear, report the specific
+limitation, not a fake PASS.

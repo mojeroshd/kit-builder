@@ -90,11 +90,18 @@ def typed_line_checklist(packet, stage, entry,
                         raw).hexdigest()}}
 
     def png(width=1280, height=720, tag=b''):
-        return (b'\x89PNG\r\n\x1a\n'
-                + (13).to_bytes(4, 'big') + b'IHDR'
-                + width.to_bytes(4, 'big')
-                + height.to_bytes(4, 'big')
-                + b'\x08\x02\x00\x00\x00' + tag)
+        import struct, zlib
+        def chunk(kind, data):
+            return (struct.pack('>I', len(data)) + kind + data
+                    + struct.pack('>I', zlib.crc32(kind + data)
+                                  & 0xffffffff))
+        ihdr = struct.pack('>IIBBBBB', width, height,
+                           8, 2, 0, 0, 0)
+        raw = b''.join(b'\x00' + b'\x10\x20\x30' * width
+                       for _ in range(height))
+        return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', ihdr)
+                + chunk(b'IDAT', zlib.compress(raw))
+                + chunk(b'IEND', b''))
 
     def binding_tick(binding):
         return {'status': 'done', 'evidence': binding}
@@ -128,7 +135,13 @@ def typed_line_checklist(packet, stage, entry,
                     if kind == 'trends':
                         doc['direction'] = 'flat'
                     if kind == 'outlier':
-                        doc['small_channel_outliers'] = []
+                        doc['videos'] = [{
+                            'video_id': 'aaaaaaaaaaa',
+                            'views': 500000,
+                            'subscribers': 10000,
+                            'views_per_subscriber': 50.0,
+                            'small_channel': True}]
+                        doc['small_channel_outliers'] = doc['videos']
                     doc['producer'] = {
                         'tool': 'scripts/gate1_'
                                 + kind + '.py',
@@ -150,15 +163,15 @@ def typed_line_checklist(packet, stage, entry,
                 entry['demand_evidence'] = evidence
             bound = None
             if isinstance(evidence, dict):
-                for kind in ('trends', 'autocomplete',
-                             'outlier'):
+                for kind in ('outlier', 'trends',
+                             'autocomplete'):
                     if isinstance(evidence.get(kind), dict):
                         bound = evidence[kind]
                         break
             ticks[item] = binding_tick(bound) if bound \
                 else write('line-demand-unbound.json',
                            {'schema':
-                            'timeledger.gate1-trends.v1',
+                            'timeledger.gate1-outlier.v1',
                             'date': day, 'query': 'x',
                             'direction': 'flat',
                             'values': []})
@@ -318,19 +331,13 @@ def typed_line_checklist(packet, stage, entry,
                         'topic': 'panic of 1873',
                         'card_title': 'Panic of 1873'}],
                     'published': [], 'scheduled': []})
-        elif item == 'titles_3':
+        elif item == 'title':
             ticks[item] = write(
                 'line-titles.md',
-                ('1. "What Were Greenbacks?"\n'
-                 '2. "Greenbacks Explained"\n'
-                 '3. "The Greenback Story"\n').encode())
-        elif item == 'thumbnails_3':
-            ticks[item] = {
-                'status': 'done',
-                'evidence': [
-                    write('line-thumbnail-%d.png' % i,
-                          png(tag=bytes([i])))['evidence']
-                    for i in (1, 2, 3)]}
+                '1. "What Were Greenbacks?"\n'.encode())
+        elif item == 'thumbnail':
+            ticks[item] = write(
+                'line-thumbnail.png', png())
         elif item == 'quotes_verified':
             tick = write('line-quotes-plan.json', [])
             if create_derived:
@@ -9087,8 +9094,7 @@ class ComparisonFloorGate(EpisodeStateFixture):
         errs = self._errors(self._entry(
             {'competitors': rows}))
         self.assertTrue(any(
-            'does not name the standing commentThreads '
-            'route' in e for e in errs), errs)
+            'names neither the standing commentThreads' in e for e in errs), errs)
         # The artifact's own source must name it too, and
         # the artifact must be this competitor's.
         rows = self._evidence()['competitors']
@@ -9175,7 +9181,7 @@ class DemandEvidenceGate(EpisodeStateFixture):
             'outlier': {
                 'schema': 'timeledger.gate1-outlier.v1',
                 'date': '2026-12-10', 'query': self.QUERY,
-                'videos': [{'video_id': 'x'}],
+                'videos': [{'video_id': 'x', 'views': 500000, 'subscribers': 10000, 'views_per_subscriber': 50.0}],
                 'small_channel_outliers': []},
         }
         for kind, doc in docs.items():
@@ -9225,13 +9231,19 @@ class DemandEvidenceGate(EpisodeStateFixture):
                             and 'no demand_evidence' in e
                             for e in errs), errs)
 
-    def test_missing_each_artifact_refuses(self):
-        for kind in ('autocomplete', 'trends', 'outlier'):
+    def test_missing_outlier_refuses_advisory_absent_ok(self):
+        # Simplification 2026-12-11: one strong signal
+        # (outlier) blocks; autocomplete/Trends advisory.
+        errs = self._errors(self._entry(
+            self._evidence(outlier=None)))
+        self.assertTrue(any('no outlier artifact' in e
+                            for e in errs), errs)
+        for kind in ('autocomplete', 'trends'):
             with self.subTest(kind=kind):
                 errs = self._errors(self._entry(
                     self._evidence(**{kind: None})))
-                self.assertTrue(any(
-                    'no ' + kind + ' artifact' in e
+                self.assertFalse(any(
+                    'T6 demand evidence' in e
                     for e in errs), errs)
 
     def test_hand_written_demand_artifact_refuses(self):
@@ -9795,7 +9807,7 @@ class ProductionLineChecklist(EpisodeStateFixture):
         self.assertEqual(len(code_items), 19)
         self.assertEqual(
             set(E.LINE_EVIDENCE_SCHEMAS), set(code_items))
-        for schema in ('timeledger.gate1-autocomplete',
+        for schema in ('timeledger.gate1-outlier.v1',
                        'timeledger.claim-verification.v1',
                        'timeledger.samples-completion-'
                        'manifest.v1',
@@ -9845,7 +9857,7 @@ class ProductionLineChecklist(EpisodeStateFixture):
 
     def test_same_file_two_items_refuses(self):
         checklist = self._full('comparison')
-        checklist['titles_3'] = dict(
+        checklist['title'] = dict(
             checklist['competitor_transcripts_comments'])
         errs = self._errors('comparison', checklist)
         self.assertTrue(any('same evidence' in e
@@ -9900,19 +9912,19 @@ class ProductionLineChecklist(EpisodeStateFixture):
         # nothing — the deleted schema refuses.
         checklist = self._full('comparison')
         raw = (json.dumps({
-            'schema': 'timeledger.line-titles_3.v1',
+            'schema': 'timeledger.line-title.v1',
             'episode': 19, 'date': '2026-12-10',
             'recorded_by': 'test',
             'titles': ['a', 'b', 'c']}) + '\n').encode()
         (self.packet / 'wrong-schema.json').write_bytes(raw)
-        checklist['titles_3'] = {
+        checklist['title'] = {
             'status': 'done',
             'evidence': {
                 'artifact': 'wrong-schema.json',
                 'sha256': hashlib.sha256(
                     raw).hexdigest()}}
         errs = self._errors('comparison', checklist)
-        self.assertTrue(any('titles_3' in e
+        self.assertTrue(any('title' in e
                             for e in errs), errs)
         # Advisory judgement item as a tick refuses
         # (unknown checklist item).

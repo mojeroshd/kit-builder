@@ -19,9 +19,9 @@ New hosts use `duration_policy=adaptive-understanding.v1`. Actual decoded narrat
 ## Written for the ear
 One idea per sentence; clear referents; purposeful variation of sentence length; numbers with sourced units/comparisons; no padded clauses or generic suspense. Existing check.py advisories remain advisories. Treat minimum words as a planning proxy, not a reason to damage an accepted narrative. For all new episodes, use the independently reviewed adaptive pre-audio plan at Checkpoint B, whether shorter or longer. The old planned-short contract is legacy-only; no fabricated review or automatic duration-driven regeneration. Exact decoded runtime remains separate.
 
-## Story-craft review sheet — mandatory Gate 2 artifact (owner decision, 2026-11-19)
+## Story-craft review sheet — advisory review artifact
 
-For EVERY episode, the independent reviewer of the narration text (a reviewer who did not write the draft) records a story-craft review sheet in the episode packet before the text may be delivered for the owner's Gate 2 approval. The sheet replaces free-form review notes; it is a recorded artifact of the existing independent review, not an extra gate. Each of the eight items requires a PASS or FAIL verdict PLUS quoted evidence from the script itself; a bare tick, or a verdict without quoted evidence, is invalid.
+For EVERY episode, the independent reviewer of the narration text (a reviewer who did not write the draft) records a story-craft review sheet in the episode packet before text lock (advisory; no owner approval is sought at this station — C16, the only owner act is final viewing). The sheet replaces free-form review notes; it is a recorded artifact of the existing independent review, not an extra gate. Each of the eight items requires a PASS or FAIL verdict PLUS quoted evidence from the script itself; a bare tick, or a verdict without quoted evidence, is invalid.
 
 1. **Hook.** The hook opens with the most consequential unresolved fact; no greeting, topic announcement or call to action. Evidence: quote the opening lines.
 2. **Payoff.** The hook's promise is paid off. Evidence: quote the closing lines that pay it off.
@@ -34,7 +34,7 @@ For EVERY episode, the independent reviewer of the narration text (a reviewer wh
 
 **Section map — recorded field of the sheet (owner decision, 2026-11-22).** Alongside the eight verdict items, the sheet records a section map of the script against the locked story format (docs/STORY_FORMAT.md): every beat of the narration is assigned to exactly one of the eight sections (The Exhibit, The Question, The Rules, The Machine, The Warning, The Break, The Ledger, The Echo), with the approximate share of the whole narration each section occupies. The map is a recorded field, not a ninth verdict item: it carries no PASS/FAIL of its own, but it must be present and complete — a beat assigned to no section, or a section with no beat, is flagged on the sheet. A skipped section is a defect like any other: the narration may omit a section only under a waiver recorded as a row in the Exceptions register (docs/STAGE_RULES.md, rule X6), and shares must sit within the format's flex rule (±5 points by story type).
 
-Any FAIL means the author fixes the script and the reviewer re-reviews the changed material before delivery. The completed sheet is stored with the episode packet and accompanies the narration when it is presented for owner text approval. Presentation additionally requires the bound competitor content comparison (research-story.md v16) — for ledger packets this is mechanically guarded by `scripts/stage_preflight.py --gate 2 --review-ready --packet PACKET_DIR`, which fails without a hash-bound comparison record or a recorded owner waiver.
+Any FAIL means the author fixes the script and the reviewer re-reviews the changed material before delivery. The completed sheet is stored with the episode packet and accompanies the narration in the packet. Presentation additionally requires the bound competitor content comparison (research-story.md v16) — for ledger packets this is mechanically guarded by `scripts/stage_preflight.py --gate 2 --review-ready --packet PACKET_DIR`, which fails without a hash-bound comparison record or a recorded owner waiver.
 
 ### Rationalizations and red flags — read before signing the sheet
 
@@ -46,7 +46,7 @@ The sheet fails in predictable ways. These are the skip modes already paid for i
 | "The owner already approved a similar packet." | An approval binds the exact packet and hash shown. A similar packet is a different packet; a changed input requires that gate again. |
 | "The mechanical check is just a formality." | Mechanical gates verify integrity, not quality; their pass never replaces this sheet — and their failure is a real stop, not paperwork to route around. |
 | "The draft reads well; the sheet is a formality." | A verdict without quoted evidence is invalid by the sheet's own rule. If the evidence cannot be quoted from the script, the item fails. |
-| "We can fix it after the owner sees the text." | Fix and re-review happen before delivery. The owner's approval is a decision on finished work, not the review step. |
+| "We can fix it after the owner sees the text." | Fix and re-review happen before delivery. Final viewing is a decision on finished work, not the review step. |
 | "That number is just a rounding of the source value." | A rounding passes only when it is declared in the claim ledger and mechanically verified against the sourced precise value (owner decision, option B, 2026-11-19). An undeclared rounding fails like any unmapped number. |
 | "The reviewer can be the author; they know the material best." | The sheet requires a reviewer who did not write the draft. Self-review is the configuration that let the E3 comparison skip through. |
 

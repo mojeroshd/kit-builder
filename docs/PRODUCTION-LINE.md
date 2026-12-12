@@ -37,8 +37,7 @@ product file itself, or the platform's read-back:
   bytes hash to the bound value, AND it validates as that
   item's producer artifact (schema + identity + binding to
   what it checked; `LINE_EVIDENCE_SCHEMAS` in
-  `episode_state.py`). `thumbnails_3` binds a list of three
-  such bindings, one per thumbnail image file. One generic
+  `episode_state.py`). `thumbnail` binds one image file. One generic
   file ticks nothing; the same artifact file or the same
   sha256 bound to two distinct items refuses the seal,
   packet-wide across all stages. No producer is two items'
@@ -52,7 +51,7 @@ product file itself, or the platform's read-back:
 
 Judgement items with no tool producer are **advisory notes,
 not ticks**: `content_gap`, `angle_hook`, `story_review`,
-`listening_check`, `seeding_shorts_plan`. They are recorded
+`listening_check`, `seeding_shorts_plan` and `distribution_loop`. They are recorded
 as notes in the packet (an entry may carry `line_advisory`
 text) and never block a seal or publication — an
 agent-authored receipt for a judgement is self-attestation.
@@ -72,13 +71,13 @@ file is the one ordered line and names the evidence each tick
 must bind.
 
 ### 1. Topic + demand (`topic`)
-- [ ] `demand_evidence` — exact target query + dated, typed,
-      hash-bound autocomplete / Trends / outlier artifacts
-      (rule T6; evidence: one of the station-1 script outputs
-      `timeledger.gate1-autocomplete.v1` /
-      `timeledger.gate1-trends.v1` /
-      `timeledger.gate1-outlier.v1` bound in the topic
-      entry's `demand_evidence`).
+- [ ] `demand_evidence` — exact target query + one strong
+      signal: dated, typed, hash-bound outlier artifact
+      meeting the proven-audience floor (any comparable
+      >=45,000 views, or small-channel outlier >=20,000
+      views at >=3 views/subscriber; rule T6).
+      Autocomplete/Trends are advisory evidence only
+      (evidence schema: `timeledger.gate1-outlier.v1`).
       Routes: `scripts/gate1_autocomplete.py`,
       `scripts/gate1_trends.py`, `scripts/gate1_outlier.py`
       (small-channel videos far above their subscriber base)
@@ -92,7 +91,7 @@ must bind.
 
 ### 2. Competitor audit (`comparison`)
 - [ ] `competitor_transcripts_comments` — top competitor
-      videos for the exact query (no three-video cap); every
+      videos for the exact query (cap: 5 relevant + 2 outliers); every
       selected competitor's transcript (or recorded
       no-captions; `scripts/transcript_fetch.py` into the
       packet, typed SHA-256 manifest) + top comments read
@@ -102,19 +101,16 @@ must bind.
       recorded as such. Per-competitor floor (M1; evidence:
       a transcript/comments artifact bound in the
       `comparison_evidence` record).
-- [ ] `titles_3` — 3 query-first titles (evidence: the titles
-      file itself — publication-package section 1 shape,
-      3 distinct numbered quoted titles).
-- [ ] `thumbnails_3` — 3 thumbnails made by the agent in
-      Google Flow (Nano Banana 2.1, 16:9, x4; every prompt
-      contains "YouTube Thumbnail"; 3 prompts = 12 images;
-      best image per thumbnail picked; text typeset by the
-      agent at exactly 1280×720). Three concepts are always
-      prepared; Test & Compare only at ≥3,000 expected
-      impressions, else the single best query-first
-      title+thumbnail pair ships (evidence: the 3 thumbnail
-      image files themselves, each measured 1280×720
-      PNG/JPEG from its header).
+- [ ] `title` — 1 query-first title (evidence: the titles
+      file itself, 1 distinct numbered quoted title).
+- [ ] `thumbnail` — 1 thumbnail made by the agent in
+      Google Flow (Nano Banana 2.1, 16:9, x4; prompt
+      contains "YouTube Thumbnail"; 1 prompt = 4 images;
+      best image picked; text typeset by the agent at
+      exactly 1280×720). Owner 2026-12-11: one by default;
+      three concepts + Test & Compare only at ≥3,000
+      expected impressions (evidence: the 1 thumbnail
+      image file, >=1280×720 decodable PNG/JPEG).
 
 Advisory notes at this station (never ticks): `content_gap`
 (gap table: covered / missed / our primary-source angle) and
@@ -246,9 +242,12 @@ before any visibility change.
       all Studio work is the agent's, the owner is never
       asked to click these.
 
-Advisory note: `seeding_shorts_plan` (Quora/Reddit seeding
-scheduled browse-wait-post + Shorts planned from this
-episode in the daily 16:20 ET rotation).
+### 8. Distribution (advisory, never a release blocker)
+Advisory notes: `seeding_shorts_plan` and `distribution_loop`
+— daily Shorts in the 16:20 ET rotation, Quora/Reddit
+seeding (browse-wait-post, disclosure), and a 48h metrics
+row (impressions/CTR/views/subs) feeding the next topic
+choice. Recorded after publication; never blocks release.
 
 Evidence/design packs for external agents are not a line
 item (conditional work, no per-episode producer); the rule's

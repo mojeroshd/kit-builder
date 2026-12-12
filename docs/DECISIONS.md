@@ -4408,3 +4408,38 @@ scripts/test_redteam2_20261211.py (CI unit suites):
   exemption, delta-frame comparisons, source_fetch
   --verify); ci.yml unit suites add
   scripts.test_redteam2_20261211.
+
+## 2026-12-11 — Simplification program (owner-commissioned audit)
+
+- Dead weight deleted with scratch/CI proof: FILE_ACCESS_INVENTORY,
+  orphan v211/non-CI test scripts, redteam_fixtures, docs/audit +
+  docs/evidence, repo skills/ (custom skills live in workspace),
+  stale legacy docs. Ledger closed packets NOT wholesale-deleted
+  (hash-bound); orphan transcripts proved referenced, kept.
+- T6: one strong signal blocks (outlier + exact query);
+  autocomplete/Trends advisory. Proven-audience floor in code:
+  any comparable >=45,000 views, or small-channel outlier
+  >=20,000 views at >=3 views/subscriber (queue gap: kept min
+  47,412, dropped max 41,639).
+- Thumbnails 3->1 (owner «اوکی یدونه کن»): one title + one
+  thumbnail default, Flow 1 prompt x4, typeset exactly
+  1280x720, validator >=1280x720 decodable everywhere; three
+  concepts + Test & Compare only at >=3,000 expected
+  impressions. E19 ships its best of three, no rework.
+- Competitor cap 5 relevant + 2 outliers; comment
+  permitted_fallback accepted at seal; preflight once at
+  episode start + on friction; distribution station advisory
+  (Shorts + seeding + 48h metrics), never a release blocker.
+- Freeze: no new checks/audit rounds until day-30 checkpoint
+  2027-01-09 except demonstrated correctness/security.
+  Effort ~70% topic/packaging/distribution.
+- Counts: current honest counts are 88 block release / 95
+  block something (RULES C03, registry-pinned); older 89/96
+  entries above are historical, superseded.
+- active wording replaced: RULES C01/K24/K25/S41,
+  PRODUCTION-LINE demand/competitor/title/thumbnail +
+  distribution station, STAGE_RULES T6/M1/P4,
+  thumbnail-policy rewritten single, RUNBOOK publish/hash-only,
+  story_craft owner-approval, DISTRIBUTION font/execution,
+  yield-ledger E18 pending; code titles_3/thumbnails_3 ->
+  title/thumbnail, T6 floor, competitor cap, comment fallback.

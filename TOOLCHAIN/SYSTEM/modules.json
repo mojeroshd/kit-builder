@@ -3154,7 +3154,7 @@
         "AI1_Research_Agent/THUMBNAIL_POLICY.md",
         "AI2_Pipeline_Agent/THUMBNAIL_POLICY.md"
       ],
-      "release_sha256": "98484d382688e4f7b1386c141c7fd8c0c9874ce143b6cceb22bf790d76932cb5"
+      "release_sha256": "fc0f33a55824f1b3dd4f3fb0d758f9aeac690e328a13f25873a3093a32f1c3ac"
     },
     {
       "source": "SYSTEM/config/shared/BACKLOG_STATUS.json",
@@ -3525,7 +3525,7 @@
         "AI1_Research_Agent/STORY_CRAFT.md",
         "AI2_Pipeline_Agent/STORY_CRAFT.md"
       ],
-      "release_sha256": "3c27d09c10fc9ed9ba67e6477d72d74d4c725ac65aac02a4ead2196e0665aa8b"
+      "release_sha256": "e7302780c786269835dc509a3444cefe548cd63813a3154621482193cbe52e81"
     },
     {
       "source": "../docs/experience-journal.jsonl",
