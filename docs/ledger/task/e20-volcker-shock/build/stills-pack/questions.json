@@ -1,0 +1,301 @@
+{
+ "questions": [
+  {
+   "qid": "Q-E20_01",
+   "shot_id": "E20_01",
+   "template": "NumberCard2",
+   "key_still": "E20_01__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "7.23%",
+    "line": "30-YEAR MORTGAGE · DECEMBER 2026"
+   }
+  },
+  {
+   "qid": "Q-E20_04",
+   "shot_id": "E20_04",
+   "template": "NumberCard2",
+   "key_still": "E20_04__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "18.63%",
+    "line": "30-YEAR MORTGAGE · WEEK OF 9 OCTOBER 1981"
+   }
+  },
+  {
+   "qid": "Q-E20_05",
+   "shot_id": "E20_05",
+   "template": "NumberCard2",
+   "key_still": "E20_05__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$1,559",
+    "line": "$100,000 LOAN · 18.63%"
+   }
+  },
+  {
+   "qid": "Q-E20_06",
+   "shot_id": "E20_06",
+   "template": "NumberCard2",
+   "key_still": "E20_06__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$681",
+    "line": "SAME LOAN AT 7.23% · ABOUT"
+   }
+  },
+  {
+   "qid": "Q-E20_13",
+   "shot_id": "E20_13",
+   "template": "NumberCard2",
+   "key_still": "E20_13__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "11.8%",
+    "line": "INFLATION · AUGUST 1979 · CPI YEAR OVER YEAR"
+   }
+  },
+  {
+   "qid": "Q-E20_17",
+   "shot_id": "E20_17",
+   "template": "NumberCard2",
+   "key_still": "E20_17__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "12%",
+    "line": "DISCOUNT RATE · 6 OCTOBER 1979"
+   }
+  },
+  {
+   "qid": "Q-E20_26",
+   "shot_id": "E20_26",
+   "template": "NumberCard2",
+   "key_still": "E20_26__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "11.43%",
+    "line": "FEDERAL FUNDS · SEPTEMBER 1979"
+   }
+  },
+  {
+   "qid": "Q-E20_27",
+   "shot_id": "E20_27",
+   "template": "NumberCard2",
+   "key_still": "E20_27__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "17.61%",
+    "line": "FUNDS · APRIL 1980"
+   }
+  },
+  {
+   "qid": "Q-E20_30",
+   "shot_id": "E20_30",
+   "template": "NumberCard2",
+   "key_still": "E20_30__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "19.10%",
+    "line": "FEDERAL FUNDS · JUNE 1981 · HIGHEST MONTHLY AVERAGE"
+   }
+  },
+  {
+   "qid": "Q-E20_31",
+   "shot_id": "E20_31",
+   "template": "NumberCard2",
+   "key_still": "E20_31__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "20.50%",
+    "line": "PRIME RATE · AUGUST 1981"
+   }
+  },
+  {
+   "qid": "Q-E20_32",
+   "shot_id": "E20_32",
+   "template": "NumberCard2",
+   "key_still": "E20_32__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "16.64%",
+    "line": "MORTGAGES · 1981 AVERAGE"
+   }
+  },
+  {
+   "qid": "Q-E20_33",
+   "shot_id": "E20_33",
+   "template": "NumberCard2",
+   "key_still": "E20_33__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "13.5%",
+    "line": "CPI · 1980 AVERAGE · PEAK 14.8%"
+   }
+  },
+  {
+   "qid": "Q-E20_34",
+   "shot_id": "E20_34",
+   "template": "NumberCard2",
+   "key_still": "E20_34__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "3.2%",
+    "line": "CPI · 1983 ANNUAL AVERAGE"
+   }
+  },
+  {
+   "qid": "Q-E20_37",
+   "shot_id": "E20_37",
+   "template": "NumberCard2",
+   "key_still": "E20_37__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "1,062,200",
+    "line": "HOUSING STARTS · 1982 · DOWN FROM 1978"
+   }
+  },
+  {
+   "qid": "Q-E20_42",
+   "shot_id": "E20_42",
+   "template": "NumberCard2",
+   "key_still": "E20_42__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "90%",
+    "line": "SHARE OF 1982 JOB LOSSES · GOODS PRODUCERS"
+   }
+  },
+  {
+   "qid": "Q-E20_43",
+   "shot_id": "E20_43",
+   "template": "NumberCard2",
+   "key_still": "E20_43__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "24%",
+    "line": "UNEMPLOYMENT · AUTOS · END OF 1982"
+   }
+  },
+  {
+   "qid": "Q-E20_44",
+   "shot_id": "E20_44",
+   "template": "NumberCard2",
+   "key_still": "E20_44__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "10.8%",
+    "line": "UNEMPLOYMENT · NOVEMBER + DECEMBER 1982"
+   }
+  },
+  {
+   "qid": "Q-E20_45",
+   "shot_id": "E20_45",
+   "template": "NumberCard2",
+   "key_still": "E20_45__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "2.83M",
+    "line": "PAYROLLS FELL · JULY 1981 TO DECEMBER 1982"
+   }
+  },
+  {
+   "qid": "Q-E20_48",
+   "shot_id": "E20_48",
+   "template": "NumberCard2",
+   "key_still": "E20_48__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "29%",
+    "line": "REAL FARMLAND VALUE · 1980 TO 1984"
+   }
+  },
+  {
+   "qid": "Q-E20_50",
+   "shot_id": "E20_50",
+   "template": "NumberCard2",
+   "key_still": "E20_50__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "68",
+    "line": "AG BANK FAILURES · 1985"
+   }
+  },
+  {
+   "qid": "Q-E20_57",
+   "shot_id": "E20_57",
+   "template": "NumberCard2",
+   "key_still": "E20_57__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "10.8%",
+    "line": "UNEMPLOYMENT · THE TEST OF THE POLICY"
+   }
+  },
+  {
+   "qid": "Q-E20_62",
+   "shot_id": "E20_62",
+   "template": "NumberCard2",
+   "key_still": "E20_62__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "90",
+    "line": "MONEY MARKET FUNDS · 1980"
+   }
+  },
+  {
+   "qid": "Q-E20_67",
+   "shot_id": "E20_67",
+   "template": "NumberCard2",
+   "key_still": "E20_67__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "15.32%",
+    "line": "10-YEAR TREASURY YIELD · SEPTEMBER 1981"
+   }
+  },
+  {
+   "qid": "Q-E20_68",
+   "shot_id": "E20_68",
+   "template": "NumberCard2",
+   "key_still": "E20_68__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "10.54%",
+    "line": "10-YEAR TREASURY YIELD · DECEMBER 1982"
+   }
+  },
+  {
+   "qid": "Q-E20_74",
+   "shot_id": "E20_74",
+   "template": "NumberCard2",
+   "key_still": "E20_74__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "5.1%",
+    "line": "CPI · OCTOBER 1982 · YEAR OVER YEAR"
+   }
+  },
+  {
+   "qid": "Q-E20_75",
+   "shot_id": "E20_75",
+   "template": "NumberCard2",
+   "key_still": "E20_75__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "1,703,000",
+    "line": "HOUSING STARTS · 1983"
+   }
+  },
+  {
+   "qid": "Q-E20_78",
+   "shot_id": "E20_78",
+   "template": "NumberCard2",
+   "key_still": "E20_78__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "18.63%",
+    "line": "NEW HOMEBUYER · 1981"
+   }
+  }
+ ]
+}

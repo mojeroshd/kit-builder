@@ -1,0 +1,1162 @@
+{
+ "tool": "build_stills_pack.py",
+ "inputs": {
+  "manifest_sha256": "049e41a80995bdaa7c140f18b9a689351d7b75b1d0d2743c4c6ad21b21705b97",
+  "shotlist_sha256": "a5be165d8c3a4f75fdedfaf3aa6ab419dbd4bcbc2d0a87931c6b06f64486f42a"
+ },
+ "shots": 93,
+ "shots_detail": [
+  {
+   "shot_id": "E20_01",
+   "template": "NumberCard2",
+   "span": "0.0s\u201312.2s",
+   "says": "As this episode is made, in December two thousand twenty-six, the average thirty-year mortgage rate in America stands at seven point two three percent, and consumer prices are rising at three point seven percent a year.",
+   "stills": [
+    "E20_01__start.jpg",
+    "E20_01__mid.jpg",
+    "E20_01__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_02",
+   "template": "KineticStatement",
+   "span": "12.2s\u201315.8s",
+   "says": "For many buyers, that already feels like a wall.",
+   "stills": [
+    "E20_02__start.jpg",
+    "E20_02__mid.jpg",
+    "E20_02__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_03",
+   "template": "PhotoCard",
+   "span": "15.8s\u201319.8s",
+   "says": "Now hold that wall up against October nineteen eighty-one.",
+   "stills": [
+    "E20_03__start.jpg",
+    "E20_03__mid.jpg",
+    "E20_03__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_04",
+   "template": "NumberCard2",
+   "span": "19.8s\u201328.9s",
+   "says": "In the week of the ninth of October, the average thirty-year mortgage rate reached eighteen point six three percent, the highest in Freddie Mac's weekly record.",
+   "stills": [
+    "E20_04__start.jpg",
+    "E20_04__mid.jpg",
+    "E20_04__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_05",
+   "template": "NumberCard2",
+   "span": "28.9s\u201336.3s",
+   "says": "On a one hundred thousand dollar loan, principal and interest alone came to about one thousand five hundred and fifty-nine dollars a month.",
+   "stills": [
+    "E20_05__start.jpg",
+    "E20_05__mid.jpg",
+    "E20_05__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_06",
+   "template": "NumberCard2",
+   "span": "36.3s\u201346.3s",
+   "says": "At today's seven point two three percent, the same loan costs about six hundred and eighty-one dollars. So the question is not only how America got rates that high.",
+   "stills": [
+    "E20_06__start.jpg",
+    "E20_06__mid.jpg",
+    "E20_06__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_07",
+   "template": "KineticStatement",
+   "span": "46.3s\u201351.3s",
+   "says": "It is who paid for bringing inflation down, and who was positioned to gain.",
+   "stills": [
+    "E20_07__start.jpg",
+    "E20_07__mid.jpg",
+    "E20_07__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_08",
+   "template": "KineticStatement",
+   "span": "51.3s\u201362.1s",
+   "says": "Here is the question of this episode. When a central bank decides that inflation itself is the emergency, and lets interest rates rise until borrowing breaks, where does the bill land?",
+   "stills": [
+    "E20_08__start.jpg",
+    "E20_08__mid.jpg",
+    "E20_08__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_09",
+   "template": "KineticStatement",
+   "span": "62.1s\u201368.3s",
+   "says": "It does not land evenly. It lands first on people who must borrow, build, plant, or hire.",
+   "stills": [
+    "E20_09__start.jpg",
+    "E20_09__mid.jpg",
+    "E20_09__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_10",
+   "template": "KineticStatement",
+   "span": "68.3s\u201375.2s",
+   "says": "It lands later, and differently, on people who hold cash, own bonds, or already locked in an old fixed rate.",
+   "stills": [
+    "E20_10__start.jpg",
+    "E20_10__mid.jpg",
+    "E20_10__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_11",
+   "template": "KineticStatement",
+   "span": "75.2s\u201384.7s",
+   "says": "Follow the rate from the Federal Reserve to the mortgage desk, the farm gate, the savings book, and the factory floor, and the Volcker shock becomes a ledger.",
+   "stills": [
+    "E20_11__start.jpg",
+    "E20_11__mid.jpg",
+    "E20_11__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_12",
+   "template": "DocPage",
+   "span": "84.7s\u201390.1s",
+   "says": "Paul Volcker was sworn in as chairman of the Federal Reserve on the sixth of August, nineteen seventy-nine.",
+   "stills": [
+    "E20_12__start.jpg",
+    "E20_12__mid.jpg",
+    "E20_12__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_13",
+   "template": "NumberCard2",
+   "span": "90.1s\u201398.6s",
+   "says": "He inherited inflation that was already running at eleven point eight percent a year that month, measured by consumer prices, with unemployment at six percent.",
+   "stills": [
+    "E20_13__start.jpg",
+    "E20_13__mid.jpg",
+    "E20_13__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_14",
+   "template": "KineticStatement",
+   "span": "98.6s\u2013105.2s",
+   "says": "The old method had been to nudge the federal funds rate, the overnight rate between banks, and hope money growth followed.",
+   "stills": [
+    "E20_14__start.jpg",
+    "E20_14__mid.jpg",
+    "E20_14__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_15",
+   "template": "KineticStatement",
+   "span": "105.2s\u2013108.5s",
+   "says": "Volcker and the Federal Open Market Committee changed the method.",
+   "stills": [
+    "E20_15__start.jpg",
+    "E20_15__mid.jpg",
+    "E20_15__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_16",
+   "template": "PhotoCard",
+   "span": "108.5s\u2013120.7s",
+   "says": "On Saturday, the sixth of October, nineteen seventy-nine, in an unscheduled meeting announced that evening, they shifted the emphasis to controlling the supply of bank reserves and let the federal funds rate fluctuate far more widely.",
+   "stills": [
+    "E20_16__start.jpg",
+    "E20_16__mid.jpg",
+    "E20_16__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_17",
+   "template": "NumberCard2",
+   "span": "120.7s\u2013133.8s",
+   "says": "The same package raised the discount rate from eleven percent to twelve percent, and put an eight percent marginal reserve requirement on increases in managed liabilities, the wholesale funding banks had used to finance rapid credit growth.",
+   "stills": [
+    "E20_17__start.jpg",
+    "E20_17__mid.jpg",
+    "E20_17__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_18",
+   "template": "QuoteCard",
+   "span": "133.8s\u2013137.3s",
+   "says": "Markets called it the Saturday Night Special. The name was theater.",
+   "stills": [
+    "E20_18__start.jpg",
+    "E20_18__mid.jpg",
+    "E20_18__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_19",
+   "template": "KineticStatement",
+   "span": "137.3s\u2013144.4s",
+   "says": "The mechanism was arithmetic: make reserves scarce, and let the price of money go where it had to go.",
+   "stills": [
+    "E20_19__start.jpg",
+    "E20_19__mid.jpg",
+    "E20_19__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_20",
+   "template": "KineticStatement",
+   "span": "144.4s\u2013155.2s",
+   "says": "The setting matters. In the weeks before the meeting, the dollar had declined substantially against major currencies, gold had reached record highs, and money and bank credit were still expanding rapidly.",
+   "stills": [
+    "E20_20__start.jpg",
+    "E20_20__mid.jpg",
+    "E20_20__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_21",
+   "template": "KineticStatement",
+   "span": "155.2s\u2013164.2s",
+   "says": "Inflation was no longer only a price problem. It was an expectation built into wage demands, loan contracts, and the decision to buy now rather than later.",
+   "stills": [
+    "E20_21__start.jpg",
+    "E20_21__mid.jpg",
+    "E20_21__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_22",
+   "template": "KineticStatement",
+   "span": "164.2s\u2013166.8s",
+   "says": "That is why a merely firm rate was not enough.",
+   "stills": [
+    "E20_22__start.jpg",
+    "E20_22__mid.jpg",
+    "E20_22__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_23",
+   "template": "KineticStatement",
+   "span": "166.8s\u2013172.9s",
+   "says": "The Fed had to convince lenders that it would not retreat at the first rise in unemployment, because if lenders expected retreat, they would keep demanding compensation for future inflation, and long rates would stay high even while the economy weakened.",
+   "stills": [
+    "E20_23__start.jpg",
+    "E20_23__mid.jpg",
+    "E20_23__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_24",
+   "template": "KineticStatement",
+   "span": "172.9s\u2013179.2s",
+   "says": "The Fed had to convince lenders that it would not retreat at the first rise in unemployment, because if lenders expected retreat, they would keep demanding compensation for future inflation, and long rates would stay high even while the economy weakened.",
+   "stills": [
+    "E20_24__start.jpg",
+    "E20_24__mid.jpg",
+    "E20_24__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_25",
+   "template": "KineticStatement",
+   "span": "179.2s\u2013182.1s",
+   "says": "It went up, then down, then up harder.",
+   "stills": [
+    "E20_25__start.jpg",
+    "E20_25__mid.jpg",
+    "E20_25__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_26",
+   "template": "NumberCard2",
+   "span": "182.1s\u2013187.1s",
+   "says": "The federal funds rate averaged eleven point four three percent in September nineteen seventy-nine.",
+   "stills": [
+    "E20_26__start.jpg",
+    "E20_26__mid.jpg",
+    "E20_26__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_27",
+   "template": "NumberCard2",
+   "span": "187.1s\u2013191.0s",
+   "says": "By April nineteen eighty it averaged seventeen point six one percent.",
+   "stills": [
+    "E20_27__start.jpg",
+    "E20_27__mid.jpg",
+    "E20_27__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_28",
+   "template": "PhotoCard",
+   "span": "191.0s\u2013198.5s",
+   "says": "Then came a sharp first recession, helped by credit controls imposed by the Carter administration in March nineteen eighty, and the Fed eased.",
+   "stills": [
+    "E20_28__start.jpg",
+    "E20_28__mid.jpg",
+    "E20_28__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_29",
+   "template": "PhotoCard",
+   "span": "198.5s\u2013205.5s",
+   "says": "That retreat is part of the story, not a footnote. In late nineteen eighty the Fed tightened again, and this time it stayed.",
+   "stills": [
+    "E20_29__start.jpg",
+    "E20_29__mid.jpg",
+    "E20_29__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_30",
+   "template": "NumberCard2",
+   "span": "205.5s\u2013212.5s",
+   "says": "The federal funds rate averaged nineteen point one zero percent in June nineteen eighty-one, its highest monthly average in the Board's record.",
+   "stills": [
+    "E20_30__start.jpg",
+    "E20_30__mid.jpg",
+    "E20_30__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_31",
+   "template": "NumberCard2",
+   "span": "212.5s\u2013219.5s",
+   "says": "The prime rate banks charged their best business borrowers averaged twenty point five zero percent in August nineteen eighty-one.",
+   "stills": [
+    "E20_31__start.jpg",
+    "E20_31__mid.jpg",
+    "E20_31__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_32",
+   "template": "NumberCard2",
+   "span": "219.5s\u2013229.0s",
+   "says": "Mortgages followed the same road. Their average for nineteen eighty-one as a whole was sixteen point six four percent, before the weekly peak of eighteen point six three.",
+   "stills": [
+    "E20_32__start.jpg",
+    "E20_32__mid.jpg",
+    "E20_32__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_33",
+   "template": "NumberCard2",
+   "span": "229.0s\u2013241.6s",
+   "says": "Inflation, meanwhile, refused to fall on command. Consumer prices rose fourteen point eight percent in the year to March nineteen eighty, and thirteen point five percent on average across nineteen eighty.",
+   "stills": [
+    "E20_33__start.jpg",
+    "E20_33__mid.jpg",
+    "E20_33__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_34",
+   "template": "NumberCard2",
+   "span": "241.6s\u2013246.6s",
+   "says": "Only later did the annual average fall to three point two percent in nineteen eighty-three.",
+   "stills": [
+    "E20_34__start.jpg",
+    "E20_34__mid.jpg",
+    "E20_34__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_35",
+   "template": "KineticStatement",
+   "span": "246.6s\u2013251.5s",
+   "says": "The cure worked. It did not work quickly, and it did not work for free.",
+   "stills": [
+    "E20_35__start.jpg",
+    "E20_35__mid.jpg",
+    "E20_35__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_36",
+   "template": "KineticStatement",
+   "span": "251.5s\u2013253.6s",
+   "says": "Start with the homebuyer and the builder.",
+   "stills": [
+    "E20_36__start.jpg",
+    "E20_36__mid.jpg",
+    "E20_36__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_37",
+   "template": "NumberCard2",
+   "span": "253.6s\u2013263.1s",
+   "says": "New housing starts fell from just over two million in nineteen seventy-eight to one million and sixty-two thousand in nineteen eighty-two, a fall of about forty-seven percent.",
+   "stills": [
+    "E20_37__start.jpg",
+    "E20_37__mid.jpg",
+    "E20_37__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_38",
+   "template": "KineticStatement",
+   "span": "263.1s\u2013266.2s",
+   "says": "Builders mailed pieces of two-by-four lumber to the Fed.",
+   "stills": [
+    "E20_38__start.jpg",
+    "E20_38__mid.jpg",
+    "E20_38__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_39",
+   "template": "KineticStatement",
+   "span": "266.2s\u2013270.5s",
+   "says": "Car dealers sent coffins containing the keys of unsold cars.",
+   "stills": [
+    "E20_39__start.jpg",
+    "E20_39__mid.jpg",
+    "E20_39__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_40",
+   "template": "KineticStatement",
+   "span": "270.5s\u2013273.4s",
+   "says": "Farmers protested at the Fed's headquarters.",
+   "stills": [
+    "E20_40__start.jpg",
+    "E20_40__mid.jpg",
+    "E20_40__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_41",
+   "template": "KineticStatement",
+   "span": "273.4s\u2013276.9s",
+   "says": "Workers paid in a different currency: their jobs.",
+   "stills": [
+    "E20_41__start.jpg",
+    "E20_41__mid.jpg",
+    "E20_41__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_42",
+   "template": "NumberCard2",
+   "span": "276.9s\u2013284.4s",
+   "says": "Goods-producing industries held about thirty percent of employment but suffered ninety percent of job losses in nineteen eighty-two.",
+   "stills": [
+    "E20_42__start.jpg",
+    "E20_42__mid.jpg",
+    "E20_42__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_43",
+   "template": "NumberCard2",
+   "span": "284.4s\u2013291.3s",
+   "says": "By the end of that year, unemployment stood at twenty-two percent in residential construction and twenty-four percent in autos.",
+   "stills": [
+    "E20_43__start.jpg",
+    "E20_43__mid.jpg",
+    "E20_43__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_44",
+   "template": "NumberCard2",
+   "span": "291.3s\u2013297.0s",
+   "says": "For the whole economy, unemployment reached ten point eight percent in November and December nineteen eighty-two.",
+   "stills": [
+    "E20_44__start.jpg",
+    "E20_44__mid.jpg",
+    "E20_44__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_45",
+   "template": "NumberCard2",
+   "span": "297.0s\u2013303.4s",
+   "says": "Payrolls fell by two million eight hundred and thirty thousand between July nineteen eighty-one and December nineteen eighty-two.",
+   "stills": [
+    "E20_45__start.jpg",
+    "E20_45__mid.jpg",
+    "E20_45__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_46",
+   "template": "KineticStatement",
+   "span": "303.4s\u2013309.0s",
+   "says": "Farmers paid on a slower fuse. They had borrowed in the nineteen seventies against rising land.",
+   "stills": [
+    "E20_46__start.jpg",
+    "E20_46__mid.jpg",
+    "E20_46__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_47",
+   "template": "KineticStatement",
+   "span": "309.0s\u2013314.5s",
+   "says": "Then high rates, an overvalued dollar, and falling exports turned the collateral against them.",
+   "stills": [
+    "E20_47__start.jpg",
+    "E20_47__mid.jpg",
+    "E20_47__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_48",
+   "template": "NumberCard2",
+   "span": "314.5s\u2013319.8s",
+   "says": "The average real value of farmland fell twenty-nine percent between nineteen eighty and nineteen eighty-four.",
+   "stills": [
+    "E20_48__start.jpg",
+    "E20_48__mid.jpg",
+    "E20_48__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_49",
+   "template": "KineticStatement",
+   "span": "319.8s\u2013323.4s",
+   "says": "In Nebraska, it fell to half its nineteen eighty value.",
+   "stills": [
+    "E20_49__start.jpg",
+    "E20_49__mid.jpg",
+    "E20_49__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_50",
+   "template": "NumberCard2",
+   "span": "323.4s\u2013331.5s",
+   "says": "Agricultural bank failures rose from seven in nineteen eighty-three to thirty-two in nineteen eighty-four and sixty-eight in nineteen eighty-five.",
+   "stills": [
+    "E20_50__start.jpg",
+    "E20_50__mid.jpg",
+    "E20_50__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_51",
+   "template": "KineticStatement",
+   "span": "331.5s\u2013337.6s",
+   "says": "The shock began in nineteen seventy-nine. On the farm, the worst of the bill arrived years later.",
+   "stills": [
+    "E20_51__start.jpg",
+    "E20_51__mid.jpg",
+    "E20_51__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_52",
+   "template": "KineticStatement",
+   "span": "337.6s\u2013345.1s",
+   "says": "The political bill arrived at once. Members of Congress accused the Fed of destroying small business and Middle America.",
+   "stills": [
+    "E20_52__start.jpg",
+    "E20_52__mid.jpg",
+    "E20_52__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_53",
+   "template": "PhotoCard",
+   "span": "345.1s\u2013353.0s",
+   "says": "One threatened a bill to impeach Volcker and most of the other governors. By the summer of nineteen eighty-two, the House majority leader was calling for Volcker's resignation.",
+   "stills": [
+    "E20_53__start.jpg",
+    "E20_53__mid.jpg",
+    "E20_53__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_54",
+   "template": "KineticStatement",
+   "span": "353.0s\u2013357.0s",
+   "says": "This pressure is not decoration around the economics.",
+   "stills": [
+    "E20_54__start.jpg",
+    "E20_54__mid.jpg",
+    "E20_54__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_55",
+   "template": "KineticStatement",
+   "span": "357.0s\u2013359.5s",
+   "says": "It was the test of the policy.",
+   "stills": [
+    "E20_55__start.jpg",
+    "E20_55__mid.jpg",
+    "E20_55__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_56",
+   "template": "KineticStatement",
+   "span": "359.5s\u2013364.1s",
+   "says": "Every earlier stop-and-go cycle had taught markets that pain would bring easing.",
+   "stills": [
+    "E20_56__start.jpg",
+    "E20_56__mid.jpg",
+    "E20_56__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_57",
+   "template": "NumberCard2",
+   "span": "364.1s\u2013374.9s",
+   "says": "Holding course while unemployment climbed toward ten point eight percent was how the Fed proved this cycle was different, and also why the human cost cannot be separated from the credibility it purchased.",
+   "stills": [
+    "E20_57__start.jpg",
+    "E20_57__mid.jpg",
+    "E20_57__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_58",
+   "template": "KineticStatement",
+   "span": "374.9s\u2013378.3s",
+   "says": "The saver stood on both sides of the line.",
+   "stills": [
+    "E20_58__start.jpg",
+    "E20_58__mid.jpg",
+    "E20_58__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_59",
+   "template": "QuoteCard",
+   "span": "378.3s\u2013386.4s",
+   "says": "Deposit-rate ceilings still limited what banks and thrifts could pay small savers, a system President Carter had called unfair to the small saver in nineteen seventy-nine.",
+   "stills": [
+    "E20_59__start.jpg",
+    "E20_59__mid.jpg",
+    "E20_59__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_60",
+   "template": "KineticStatement",
+   "span": "386.4s\u2013393.1s",
+   "says": "If your money stayed in a capped passbook account while inflation ran in double digits, you paid quietly, every month.",
+   "stills": [
+    "E20_60__start.jpg",
+    "E20_60__mid.jpg",
+    "E20_60__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_61",
+   "template": "KineticStatement",
+   "span": "393.1s\u2013396.7s",
+   "says": "If you moved, the new money market funds offered market rates.",
+   "stills": [
+    "E20_61__start.jpg",
+    "E20_61__mid.jpg",
+    "E20_61__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_62",
+   "template": "NumberCard2",
+   "span": "396.7s\u2013405.9s",
+   "says": "Their number grew from thirty-six in nineteen seventy-five to ninety in nineteen eighty, and three-month Treasury bills averaged fifteen point five one percent in August nineteen eighty-one.",
+   "stills": [
+    "E20_62__start.jpg",
+    "E20_62__mid.jpg",
+    "E20_62__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_63",
+   "template": "KineticStatement",
+   "span": "405.9s\u2013414.7s",
+   "says": "Congress began phasing out the ceilings in nineteen eighty, and in nineteen eighty-two it allowed deposit accounts that paid market rates outright.",
+   "stills": [
+    "E20_63__start.jpg",
+    "E20_63__mid.jpg",
+    "E20_63__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_64",
+   "template": "KineticStatement",
+   "span": "414.7s\u2013426.4s",
+   "says": "The same split divided borrowers. A family that had already locked a fixed mortgage at an old rate was protected, and its lender, often a thrift holding long loans funded by short deposits, took the squeeze.",
+   "stills": [
+    "E20_64__start.jpg",
+    "E20_64__mid.jpg",
+    "E20_64__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_65",
+   "template": "KineticStatement",
+   "span": "426.4s\u2013429.6s",
+   "says": "A buyer at the new rate paid the full price.",
+   "stills": [
+    "E20_65__start.jpg",
+    "E20_65__mid.jpg",
+    "E20_65__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_66",
+   "template": "KineticStatement",
+   "span": "429.6s\u2013435.6s",
+   "says": "And an investor who bought long Treasury bonds near the peak locked in yields that later looked extraordinary.",
+   "stills": [
+    "E20_66__start.jpg",
+    "E20_66__mid.jpg",
+    "E20_66__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_67",
+   "template": "NumberCard2",
+   "span": "435.6s\u2013441.4s",
+   "says": "The ten-year Treasury yield averaged fifteen point three two percent in September nineteen eighty-one.",
+   "stills": [
+    "E20_67__start.jpg",
+    "E20_67__mid.jpg",
+    "E20_67__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_68",
+   "template": "NumberCard2",
+   "span": "441.4s\u2013450.5s",
+   "says": "By December nineteen eighty-two it averaged ten point five four percent, so the bonds bought at the peak had gained in price as well as paying high interest.",
+   "stills": [
+    "E20_68__start.jpg",
+    "E20_68__mid.jpg",
+    "E20_68__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_69",
+   "template": "KineticStatement",
+   "span": "450.5s\u2013452.5s",
+   "says": "High rates punished debtors who had to refinance.",
+   "stills": [
+    "E20_69__start.jpg",
+    "E20_69__mid.jpg",
+    "E20_69__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_70",
+   "template": "KineticStatement",
+   "span": "452.5s\u2013456.7s",
+   "says": "They rewarded cash and long bonds bought at the moment of maximum fear.",
+   "stills": [
+    "E20_70__start.jpg",
+    "E20_70__mid.jpg",
+    "E20_70__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_71",
+   "template": "KineticStatement",
+   "span": "456.7s\u2013467.6s",
+   "says": "The strong dollar cut both ways as well. It made imports cheaper for American buyers and foreign travel cheaper for those with dollars, while it made American farm goods and factory goods dearer abroad.",
+   "stills": [
+    "E20_71__start.jpg",
+    "E20_71__mid.jpg",
+    "E20_71__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_72",
+   "template": "KineticStatement",
+   "span": "467.6s\u2013472.4s",
+   "says": "The same exchange rate that helped a shopper in Ohio hurt an exporter in Iowa.",
+   "stills": [
+    "E20_72__start.jpg",
+    "E20_72__mid.jpg",
+    "E20_72__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_73",
+   "template": "KineticStatement",
+   "span": "472.4s\u2013480.2s",
+   "says": "There was no single national interest hiding inside the rate. There were positions, and the rate repriced every one of them.",
+   "stills": [
+    "E20_73__start.jpg",
+    "E20_73__mid.jpg",
+    "E20_73__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_74",
+   "template": "NumberCard2",
+   "span": "480.2s\u2013491.1s",
+   "says": "By October nineteen eighty-two, consumer-price inflation had fallen to five point one percent over the year, and the federal funds rate averaged nine point seven one percent that month and nine point two zero percent in November.",
+   "stills": [
+    "E20_74__start.jpg",
+    "E20_74__mid.jpg",
+    "E20_74__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_75",
+   "template": "NumberCard2",
+   "span": "491.1s\u2013500.2s",
+   "says": "The Fed let rates fall, housing starts rebounded to one million seven hundred and three thousand in nineteen eighty-three, and unemployment began its decline from the peak.",
+   "stills": [
+    "E20_75__start.jpg",
+    "E20_75__mid.jpg",
+    "E20_75__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_76",
+   "template": "PhotoCard",
+   "span": "500.2s\u2013508.2s",
+   "says": "In June nineteen eighty-three, President Reagan announced that he had asked Volcker to accept reappointment, and Volcker served until August nineteen eighty-seven.",
+   "stills": [
+    "E20_76__start.jpg",
+    "E20_76__mid.jpg",
+    "E20_76__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_77",
+   "template": "KineticStatement",
+   "span": "508.2s\u2013511.1s",
+   "says": "So settle the account. Who paid?",
+   "stills": [
+    "E20_77__start.jpg",
+    "E20_77__mid.jpg",
+    "E20_77__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_78",
+   "template": "NumberCard2",
+   "span": "511.1s\u2013516.3s",
+   "says": "The new homebuyer at eighteen point six three percent. The builder whose starts vanished.",
+   "stills": [
+    "E20_78__start.jpg",
+    "E20_78__mid.jpg",
+    "E20_78__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_79",
+   "template": "KineticStatement",
+   "span": "516.3s\u2013520.2s",
+   "says": "The construction and auto worker inside the ninety percent.",
+   "stills": [
+    "E20_79__start.jpg",
+    "E20_79__mid.jpg",
+    "E20_79__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_80",
+   "template": "KineticStatement",
+   "span": "520.2s\u2013526.4s",
+   "says": "The farmer whose land fell by twenty-nine percent in real terms while his debt stayed nominal.",
+   "stills": [
+    "E20_80__start.jpg",
+    "E20_80__mid.jpg",
+    "E20_80__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_81",
+   "template": "KineticStatement",
+   "span": "526.4s\u2013529.3s",
+   "says": "The small saver trapped under a ceiling.",
+   "stills": [
+    "E20_81__start.jpg",
+    "E20_81__mid.jpg",
+    "E20_81__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_82",
+   "template": "KineticStatement",
+   "span": "529.3s\u2013532.8s",
+   "says": "Who gained? The old fixed-rate borrower.",
+   "stills": [
+    "E20_82__start.jpg",
+    "E20_82__mid.jpg",
+    "E20_82__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_83",
+   "template": "KineticStatement",
+   "span": "532.8s\u2013537.3s",
+   "says": "The saver who escaped into market rates. The bond buyer at fifteen point three two percent.",
+   "stills": [
+    "E20_83__start.jpg",
+    "E20_83__mid.jpg",
+    "E20_83__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_84",
+   "template": "KineticStatement",
+   "span": "537.3s\u2013546.7s",
+   "says": "And, later, everyone who borrowed, hired, or planned in an economy where double-digit inflation no longer set the terms.",
+   "stills": [
+    "E20_84__start.jpg",
+    "E20_84__mid.jpg",
+    "E20_84__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_85",
+   "template": "KineticStatement",
+   "span": "546.7s\u2013553.0s",
+   "says": "That last gain was real, but it was bought with two recessions, and the receipt was not shared equally.",
+   "stills": [
+    "E20_85__start.jpg",
+    "E20_85__mid.jpg",
+    "E20_85__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_86",
+   "template": "KineticStatement",
+   "span": "553.0s\u2013562.2s",
+   "says": "That is why the present argument matters. A mortgage rate above seven percent, with inflation at three point seven percent, is not nineteen eighty-one.",
+   "stills": [
+    "E20_86__start.jpg",
+    "E20_86__mid.jpg",
+    "E20_86__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_87",
+   "template": "KineticStatement",
+   "span": "562.2s\u2013565.5s",
+   "says": "But the ledger question is the same.",
+   "stills": [
+    "E20_87__start.jpg",
+    "E20_87__mid.jpg",
+    "E20_87__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_88",
+   "template": "KineticStatement",
+   "span": "565.5s\u2013573.3s",
+   "says": "If inflation rises again, a central bank can protect the value of money, yet the cost will still be assigned by position: borrower or lender, worker or bondholder, capped saver or market saver, land-rich and cash-poor or liquid and patient.",
+   "stills": [
+    "E20_88__start.jpg",
+    "E20_88__mid.jpg",
+    "E20_88__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_89",
+   "template": "KineticStatement",
+   "span": "573.3s\u2013583.5s",
+   "says": "If inflation rises again, a central bank can protect the value of money, yet the cost will still be assigned by position: borrower or lender, worker or bondholder, capped saver or market saver, land-rich and cash-poor or liquid and patient.",
+   "stills": [
+    "E20_89__start.jpg",
+    "E20_89__mid.jpg",
+    "E20_89__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_90",
+   "template": "PhotoCard",
+   "span": "583.5s\u2013593.6s",
+   "says": "Volcker's lesson is not that pain proves virtue. It is that credibility has a price, and the price is paid by named people in a definite order.",
+   "stills": [
+    "E20_90__start.jpg",
+    "E20_90__mid.jpg",
+    "E20_90__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_91",
+   "template": "KineticStatement",
+   "span": "593.6s\u2013597.5s",
+   "says": "Before the next shock, ask who stands where.",
+   "stills": [
+    "E20_91__start.jpg",
+    "E20_91__mid.jpg",
+    "E20_91__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_92",
+   "template": "PhotoCard",
+   "span": "597.5s\u2013600.0s",
+   "says": "Next, on Time and Ledger: THE PETRODOLLAR.",
+   "stills": [
+    "E20_92__start.jpg",
+    "E20_92__mid.jpg",
+    "E20_92__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E20_93",
+   "template": "EndCard",
+   "span": "600.0s\u2013606.5s",
+   "says": "",
+   "stills": [
+    "E20_93__start.jpg",
+    "E20_93__mid.jpg",
+    "E20_93__final.jpg"
+   ]
+  }
+ ],
+ "sheets": [
+  {
+   "file": "sheet-00.jpg",
+   "sha256": "e9fc469cdb74b78fc222fa916360da7f5bed0115de6d7c182cf63cabe4399092"
+  },
+  {
+   "file": "sheet-01.jpg",
+   "sha256": "d237e5d35b21d1c1705ded899c8719c3737d5a4c5e64d215881651eb6afbd03f"
+  },
+  {
+   "file": "sheet-02.jpg",
+   "sha256": "74962f419e74cfb7c4d87516c9b6084a19eb04e1bf32c82812cb893567905a0f"
+  },
+  {
+   "file": "sheet-03.jpg",
+   "sha256": "f3198a9beb19e930431c591b628033ab9c831537282b7748cc5d90cb803f74af"
+  },
+  {
+   "file": "sheet-04.jpg",
+   "sha256": "4139c2c143d020627f33255280c140ad2b7c52ec59f092672197466d7f25cc10"
+  },
+  {
+   "file": "sheet-05.jpg",
+   "sha256": "42d2f86057d691335597faa93d67162a8e9658f43a9978bfb73a98952ec08f36"
+  },
+  {
+   "file": "sheet-06.jpg",
+   "sha256": "97576fe8a2bf30be7f5e2f31d0a40327ded154d69503384315fc944840d32e61"
+  },
+  {
+   "file": "sheet-07.jpg",
+   "sha256": "6cca042ebd70d5855ae244b4476436c36c2134df12ed095854cbdbcb8eaba6d7"
+  },
+  {
+   "file": "sheet-08.jpg",
+   "sha256": "7253211be43b33079974be94ba277fabed63a4372897360e068ee1eae9e0b373"
+  },
+  {
+   "file": "sheet-09.jpg",
+   "sha256": "49e6529fb377a24c9af6a2642f2cfbe0959c3ef599e724e3bac7a0eb5085fac8"
+  },
+  {
+   "file": "sheet-10.jpg",
+   "sha256": "cb082c965ffe99bc7b83bfeae56c276dac200a9f4647c27cb3142f3652bf7658"
+  },
+  {
+   "file": "sheet-11.jpg",
+   "sha256": "e9f38705f410bf296b1915d386518f12bba07d8306bdac8f47330419b6de2fdc"
+  },
+  {
+   "file": "sheet-12.jpg",
+   "sha256": "55cbebebb4b918a42ccaaf425cd4ba1476502c5fddce5ad7c33ec0a65fa4d99b"
+  },
+  {
+   "file": "sheet-13.jpg",
+   "sha256": "7e126ba8d67e3dbf1086a2857282424131d5958ad43f81d43ef4591350cb0941"
+  },
+  {
+   "file": "sheet-14.jpg",
+   "sha256": "1aff90eaeadd1d2d5427997740d9ccffba43d68081d2ddab19e23d71c2db5e26"
+  },
+  {
+   "file": "sheet-15.jpg",
+   "sha256": "610c4e78426e3b023be5ca503592dbc7017d31e73d8a56608dc56c2f2f66f06e"
+  },
+  {
+   "file": "sheet-16.jpg",
+   "sha256": "393061fe82e8df357a14e0dc69a31cfbc6f3058a719fd1f67927eb0c8cdeeb39"
+  },
+  {
+   "file": "sheet-17.jpg",
+   "sha256": "b59a41eefebc0e93e0c2628bc91f870599060feef51c29c9be56531ce8ae5960"
+  },
+  {
+   "file": "sheet-18.jpg",
+   "sha256": "cd84c1324e44ad8a99af0e2354cb5210cfd6575124765427b965ec067062a9ed"
+  },
+  {
+   "file": "sheet-19.jpg",
+   "sha256": "a12b8c4aa28bb7d2a1c8e4b05c64e2bc78c03832ea8037f5cd4c653fc11128ff"
+  },
+  {
+   "file": "sheet-20.jpg",
+   "sha256": "fcbd960ae6f643134b70e6356e33e1261cc90e0171aec821979c29fcc8dcfdbd"
+  },
+  {
+   "file": "sheet-21.jpg",
+   "sha256": "ba619bff2be5533be21fe0c937eff6b05e2ecdc7cbd6731401233bee71687461"
+  },
+  {
+   "file": "sheet-22.jpg",
+   "sha256": "4246c38ea4dcca1ad8a145bbd852734d141243ca63ad1d2a94afc0596121bb37"
+  },
+  {
+   "file": "sheet-23.jpg",
+   "sha256": "681a26287cf8ac89eadae789b25cbc82f0c59e926b5c7ff861150166053016fc"
+  },
+  {
+   "file": "sheet-24.jpg",
+   "sha256": "3c6f90831c9f0ee37a56c26d54ffba50fb65b1c59c1d2e8a9cf1bf2d84b1082a"
+  },
+  {
+   "file": "sheet-25.jpg",
+   "sha256": "52404a9c66099f8b561a045a93112dc4d2e5bcba003ede906b7ecc99d0481065"
+  },
+  {
+   "file": "sheet-26.jpg",
+   "sha256": "224788ab4c06f79fd6b60bd7237682f71a1dbbf6ad26856a08724a6921b60b02"
+  },
+  {
+   "file": "sheet-27.jpg",
+   "sha256": "b5b089ccd0b467eabd44d90057b98d06608bd7c98c459363811b110da4103191"
+  },
+  {
+   "file": "sheet-28.jpg",
+   "sha256": "e03fc11b3f6ff3c7af4debd26d59afa88ae131218407f4e8458f246bf994476b"
+  },
+  {
+   "file": "sheet-29.jpg",
+   "sha256": "9bd4b3bb5687c6ce8576dd6c4cd65acc09855e8e3e1be2f4c3325448767e502d"
+  },
+  {
+   "file": "sheet-30.jpg",
+   "sha256": "9195f81129c77e0255ce0cafcffa1c278a02fa43cfa83261efa230eb76480ab5"
+  }
+ ],
+ "questions_file": "questions.json",
+ "questions_sha256": "1b6470b44213b64e7809890a9af4e92ad7b1aea7ec6e98d9445519ce9d7ecc5c",
+ "questions": 27
+}
