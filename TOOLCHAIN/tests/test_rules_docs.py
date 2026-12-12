@@ -43,7 +43,6 @@ CLASSIFICATION = {
     'docs/FRICTION_LOG.md': ('history', 'historical friction log'),
     'docs/RULES.md': ('rules', 'canonical active rules'),
     'docs/STAGE_RULES.md': ('rules', 'stage hard-rules checklists'),
-    'docs/FROZEN_FORMAT_V1.md': ('rules', 'frozen format method'),
     'docs/STORY_FORMAT.md': ('rules', 'locked story format'),
     'docs/story_craft.md': ('rules', 'story craft reference'),
     'docs/thumbnail-policy.md': ('rules', 'thumbnail contract'),
@@ -730,7 +729,7 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('docs/experience-journal.jsonl', text)
         root_files = {p.name for p in ROOT.iterdir() if p.is_file() and not p.is_symlink()}
         tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))
-        self.assertEqual({'.gitignore', '.gitattributes', 'DISTRIBUTION.json', 'AGENTS.md', 'README.md', 'PROJECT.md', 'HANDOFF_SPEC.md'}, root_files & tracked)
+        self.assertEqual({'.gitignore', '.gitattributes', 'AGENTS.md', 'README.md', 'PROJECT.md', 'HANDOFF_SPEC.md'}, root_files & tracked)
         self.assertIn('docs/LESSONS.md', text)
     def test_archived_toolchain_rules_not_live(self):
         # Archive pruned to tag archive/closed-packets-2026-12-11;

@@ -81,5 +81,5 @@ def main(argv=None):
  report['successful']=all(x['successful'] for x in reports) and (a.extended or len(reports)==len(ACCEPTED)+1)
  target=Path(a.out) if a.out else ROOT/'.build/front-test-results'/ (datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'.json')
  target.parent.mkdir(parents=True,exist_ok=True);target.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
- print(json.dumps({**{k:report[k] for k in ('scope','selected_registry_tests','selected_research_tests','ran','failures','errors','skipped','successful')},'suites':len(reports),'suites_passed':sum(x['successful'] for x in reports),'handoff':handoff_result,'report':str(target)}))
+ print(json.dumps({**{k:report[k] for k in ('scope','selected_registry_tests','selected_research_tests','ran','failures','errors','skipped','successful')},'tests_passed':report['ran']-report['failures']-report['errors'],'tests_total':report['ran'],'suites':len(reports),'suites_passed':sum(x['successful'] for x in reports),'handoff':handoff_result,'report':str(target)}))
  return int(not report['successful'])

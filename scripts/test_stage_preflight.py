@@ -26,9 +26,9 @@ class Preflight(unittest.TestCase):
    r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),'--station',station],capture_output=True,text=True,timeout=5)
    self.assertEqual(r.returncode,0,r.stderr)
    self.assertIn('Station '+station,r.stdout)
-  self.assertEqual(P.resolve_station(type('A',(),{'station':'render'})()),'render')
-  self.assertEqual(P.resolve_station(type('A',(),{'gate':4})()),'scene')
-  for flags in (['--station','text','--gate','2'],['--station','bogus'],[]):
+  self.assertEqual(P.resolve_station(type('A',(),{'station':'render'})()),'full_render')
+  self.assertEqual(P.resolve_station(type('A',(),{'gate':4})()),'scene_sample')
+  for flags in (['--station','text_lock','--gate','2'],['--station','bogus'],[]):
    r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),*flags],capture_output=True,text=True)
    self.assertEqual(r.returncode,2,(flags,r.stdout,r.stderr))
  def test_future_lessons_route_to_relevant_or_all_gates(self):

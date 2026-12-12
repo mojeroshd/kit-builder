@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Fast, offline station-specific friction checks. Not consent, a gate, or a sandbox.
 
-Stations are the production-line stations (docs/PRODUCTION-LINE.md):
-topic, comparison, text, voice, scene, render, publish. The legacy
---gate <1-5> spelling parses as an alias for old records only;
-new work uses --station. Lesson routing keeps its five historical
-route sets, mapped from stations by STATION_ROUTE.
+Stations are the ONE canonical production-line list
+(docs/PRODUCTION-LINE.md, episode_state stage names):
+topic, comparison, text_lock, voice, scene_sample,
+full_render, final_package. Legacy spellings text/scene/
+render/publish and --gate <1-5> parse as aliases for old
+records only; new work uses the canonical --station names.
+Lesson routing keeps its five historical route sets,
+mapped from stations by STATION_ROUTE.
 """
 import argparse
 import hashlib
@@ -21,16 +24,18 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 JOURNAL = ROOT / 'docs/experience-journal.jsonl'
 NATIVE = ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'
-STATIONS = ('topic', 'comparison', 'text', 'voice', 'scene',
-            'render', 'publish')
+STATIONS = ('topic', 'comparison', 'text_lock', 'voice',
+            'scene_sample', 'full_render', 'final_package')
+STATION_ALIASES = {'text': 'text_lock', 'scene': 'scene_sample',
+                   'render': 'full_render', 'publish': 'final_package'}
 # Station -> historical lesson-route set. Comparison shares the
 # topic/research route; render shares the scene/visual route.
-STATION_ROUTE = {'topic': 1, 'comparison': 1, 'text': 2,
-                 'voice': 3, 'scene': 4, 'render': 4,
-                 'publish': 5}
+STATION_ROUTE = {'topic': 1, 'comparison': 1, 'text_lock': 2,
+                 'voice': 3, 'scene_sample': 4, 'full_render': 4,
+                 'final_package': 5}
 # Legacy --gate numbers -> station (old records only).
-LEGACY_GATE_STATION = {1: 'topic', 2: 'text', 3: 'voice',
-                       4: 'scene', 5: 'publish'}
+LEGACY_GATE_STATION = {1: 'topic', 2: 'text_lock', 3: 'voice',
+                       4: 'scene_sample', 5: 'final_package'}
 LESSONS = {
     1: (307, 310, 312, 319, 320, 321, 322, 323),
     2: (310, 312, 318, 320, 321, 324, 325, 326),
@@ -456,7 +461,7 @@ def check_packet_review(packet):
 
 def check_packet_state_only(packet):
     # --packet without --review-ready (2026-12-05): the honest
-    # split — the competitor-comparison guard is a text-station
+    # split — the competitor-comparison guard is a text_lock-station
     # presentation check and runs only there; the episode-state
     # staleness report is station-independent and runs at any
     # station. This mode says loudly that the comparison guard
@@ -464,7 +469,7 @@ def check_packet_state_only(packet):
     # the draft checks.
     root = packet_root(packet)
     print('DIAGNOSTIC-ONLY — competitor-comparison guard NOT '
-          'RUN: it is a text-station presentation check and runs '
+          'RUN: it is a text_lock-station presentation check and runs '
           'only with --packet --review-ready at the text '
           'station. This run reports the packet episode state '
           'only.')
@@ -492,6 +497,7 @@ def check_test_environment(check_tests):
 def resolve_station(a):
     station = getattr(a, 'station', None)
     if station:
+        station = STATION_ALIASES.get(station, station)
         if station not in STATION_ROUTE:
             fail('Unknown station: ' + str(station))
         return station
@@ -516,8 +522,8 @@ def run(a):
     if a.confirm_plan and (station not in ('topic', 'comparison') or not a.project): fail('--confirm-plan requires the topic/comparison station and --project')
     if (a.run_key or a.project_id) and not a.project: fail('Expected project identity requires --project')
     packet = getattr(a, 'packet', None)
-    if packet and a.review_ready and station != 'text': fail('--packet with --review-ready requires the text station (the competitor-comparison guard is a text-station presentation check); drop --review-ready for the station-independent packet state report')
-    if a.review_ready and (station != 'text' or not (a.project or packet)): fail('--review-ready requires the text station and --project (or --packet for a ledger packet)')
+    if packet and a.review_ready and station != 'text_lock': fail('--packet with --review-ready requires the text station (the competitor-comparison guard is a text_lock-station presentation check); drop --review-ready for the station-independent packet state report')
+    if a.review_ready and (station != 'text_lock' or not (a.project or packet)): fail('--review-ready requires the text station and --project (or --packet for a ledger packet)')
     if a.release_target:
         if not re.fullmatch('[0-9a-f]{40}', a.release_target): fail('Release target must be a full lowercase 40-character commit SHA')
         v = subprocess.run(['git','cat-file','-e',a.release_target+'^{commit}'],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -533,7 +539,7 @@ def run(a):
         print('Run key:',c.get('run_key','UNKNOWN'),'| project ID:',c.get('authorization_origin',{}).get('project_id','UNKNOWN'))
         if station in ('topic', 'comparison') and (root/'FRONT/COMMENTS_PLAN.json').is_file(): check_comment(root,a.confirm_plan)
         elif a.confirm_plan: fail('Active comment plan is missing')
-        if station == 'text': check_draft(root,c,a.review_ready)
+        if station == 'text_lock': check_draft(root,c,a.review_ready)
     else: print('Project-specific checks NOT RUN; supply --project before project operations.')
     if packet:
         if a.review_ready: check_packet_review(packet)
@@ -549,12 +555,12 @@ def run(a):
     if found != ids: fail('Required journal lessons missing: '+str(sorted(ids-found)))
     print('Standing: production-line stations are internal checks (docs/RULES.md C16); the only owner act is the final viewing; no fabricated approvals.')
     if station in ('topic', 'comparison'): print('Competitor transcripts: the agent fetches them directly (K25) and records origin agent_fetched with method, date and SHA-256. A retrieval failure is recorded and work continues — never an owner wait; files the owner volunteers are origin owner_supplied.')
-    if station == 'text': print('For spoken converter use month-day-year dates when ISO produces unresolved forms; retain and review date-style advisories. Author and bind plan; independent story review remains required.')
-    if station in ('voice', 'scene', 'render', 'publish'): print('Private releases: --target needs the full 40-character SHA; verify remote target and downloads. Existing rights and hash-bound receipts still apply; render privacy is docs/RULES.md K09.')
+    if station == 'text_lock': print('For spoken converter use month-day-year dates when ISO produces unresolved forms; retain and review date-style advisories. Author and bind plan; independent story review remains required.')
+    if station in ('voice', 'scene_sample', 'full_render', 'final_package'): print('Private releases: --target needs the full 40-character SHA; verify remote target and downloads. Existing rights and hash-bound receipts still apply; render privacy is docs/RULES.md K09.')
     print('Preflight is diagnostic only: it neither authorizes nor intercepts later commands.')
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--station',choices=STATIONS);g.add_argument('--gate',type=int,choices=range(1,6),help='legacy alias for old records; new work uses --station');p.add_argument('--project');p.add_argument('--packet');p.add_argument('--run-key');p.add_argument('--project-id');p.add_argument('--confirm-plan');p.add_argument('--release-target');p.add_argument('--check-tests',action='store_true');p.add_argument('--review-ready',action='store_true');a=p.parse_args(argv)
+    p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--station',choices=STATIONS+tuple(STATION_ALIASES));g.add_argument('--gate',type=int,choices=range(1,6),help='legacy alias for old records; new work uses --station');p.add_argument('--project');p.add_argument('--packet');p.add_argument('--run-key');p.add_argument('--project-id');p.add_argument('--confirm-plan');p.add_argument('--release-target');p.add_argument('--check-tests',action='store_true');p.add_argument('--review-ready',action='store_true');a=p.parse_args(argv)
     try: run(a);return 0
     except (ValueError,OSError,KeyError,TypeError,json.JSONDecodeError) as e: print('BLOCKED:',str(e),file=sys.stderr);return 2
 if __name__=='__main__': sys.exit(main())
