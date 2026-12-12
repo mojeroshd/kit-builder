@@ -3,39 +3,38 @@
  "date": "2026-12-12",
  "render": {
   "workflow": "render",
-  "run_id": 48977858382,
+  "run_id": 48997388644,
   "branch": "episode/e20",
   "chunk_frames": 900,
-  "conclusion": "plan + 21 chunks success; join determinism 93/93 + check_render PASS; final_gates refused caller plan-frames on Actions, run locally on exact bytes (PASS)",
-  "note": "Packaging passed three SEG=N plan-frames values, only SegC=6019 kept; correct single value is final total 18194. Inputs prerelease and all 23 artifacts deleted after pull (remaining 0, prerelease 404)."
+  "inputs_sha256": "d2ec5fd001dda8a15ab5236e5e534ca3306e6b3053909ba6abe42eff72f47101",
+  "conclusion": "success",
+  "note": "Re-render of run 48977858382 after its packaging plan-frames error (three SEG=N values, only SegC=6019 kept) kept final_gates from running and left no machine run record. Inputs prerelease and run artifacts deleted after pull, remaining count 0 (privacy, owner 2026-12-10)."
  },
  "deliverable": {
   "file": "final.mp4",
-  "sha256": "43739d57b1e57e5054dfbd62cd843bff1b01ddc57c1fdb2d6c2fce49c8a6ad2d",
-  "bytes": 749706413,
+  "sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6",
+  "bytes": 749596732,
   "duration_s": 606.485,
   "frames": 18194,
   "resolution": "1920x1080",
   "fps": 30
  },
- "evidence": {
-  "actions": "build/actions-render-evidence.json",
-  "actions_sha256": "0eae0c3a0f2c741b338cd9fbc0c8eed3ec497c1ea4a06f3c8813300a78f36f33",
-  "final_gates": "build/final-gates-evidence.json",
-  "final_gates_sha256": "ba5dbec1d4489dbb392a40d1922314df3572d937ca394f6397c5395c0755b2fc"
+ "run_record": {
+  "artifact": "build/run-record.json",
+  "sha256": "43b5b944e0c4c3049d1c3268dda88df0c33e15e4b1287b4b9f7a9b6a7dcbf3d9"
  },
  "inputs": {
-  "preflight_record_sha256": "2fdf5ef7cfe0021e2a128bb28577cafe20ab83a27c46ee040ae40729f031a814"
+  "preflight_record_sha256": "01419f45889759e6ed19ab7b3af49b981b09d051b2516808b575d91db7c96967"
  },
  "gates": {
-  "determinism": "93/93 PASS",
-  "check_render": "PASS (0 blocking)",
+  "determinism": "93/93 PASS (spot-check)",
+  "check_render": "PASS",
   "final_gates": "PASS bound to film sha256 (flash ADVISORY-FAIL report-only)"
  },
  "review_copy": {
   "file": "review-480p.mp4",
-  "bytes": 27825629,
-  "sha256": "eabc6c7a6dcf7a5baf455c4289bfec7e65814cf00ba07832eb0f8ece1eb2e70a",
+  "bytes": 19265197,
+  "sha256": "99ae0b8281a1865be7e9528ff6dd8b8775fed4746f16e95a4247a1f3e22b2689",
   "resolution": "854x480"
  },
  "cold_review": {
@@ -43,8 +42,8 @@
    "gemini-api"
   ],
   "triage_ref": "build/cold-review-triage.json",
-  "triage_sha256": "f4ab228992837a2d4580fa6428ca7bd12a8d04879a8f380916f1b0b5ead4bf1f",
-  "accepted_defects": 8,
+  "triage_sha256": "61ba75d1dd909cd0294cade1188b77c08a0e292d628b14373315e160362ea55e",
+  "accepted_defects": 9,
   "factual_defects": 0
  },
  "stills_review": {

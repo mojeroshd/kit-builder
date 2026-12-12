@@ -1,19 +1,20 @@
 # E20 defects list — for owner viewing (2026-12-12)
 
-Film: Actions run 48977858382 (plan + 21 chunks success, join:
-determinism 93/93 probes matched, check_render 0 blocking).
-final_gates did not run on Actions: packaging passed three SEG=N
-plan-frames values and only the last (SegC=6019) was kept, so the
-gate refused the caller plan against data.json's 18194 frames.
-The film carries exactly 18194 frames; final_gates was run locally
-on the exact film bytes with --plan-frames 18194 and the rebuilt
-audio master (mix sha 4b77cddb, identical to the packaged mix).
-See build/actions-render-evidence.json and
-build/final-gates-evidence.json. Inputs prerelease and all 23 run
-artifacts deleted after pull (remaining 0, prerelease 404).
+Film: Actions run 48997388644 success (plan + 21 chunks + join:
+determinism 93/93 probes matched, check_render 0 blocking,
+final_gates PASS bound to film sha256
+511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6,
+flash ADVISORY-FAIL report-only). First run 48977858382 was
+superseded: packaging passed three SEG=N plan-frames values and
+only SegC=6019 was kept, so final_gates refused the caller plan
+against data.json's 18194 frames and no machine run record
+existed; re-rendered with the corrected single value after a
+preflight re-run on film-extracted stills (pack identical).
+Inputs prerelease and all 23 run artifacts deleted after pull
+(remaining 0, prerelease 404, both runs).
 
-Advisory (non-blocking, lean contract): face_overlap 87 findings,
-zoom_framing 46 findings in still_preflight.
+Advisory (non-blocking, lean contract): face_overlap 57 findings,
+zoom_framing 29 findings in still_preflight (re-run).
 
 Cold review (Gemini, 480p copy) + stills review (Gemini, 31 sheets,
 muted probe 27/27 amounts and lines read correctly). No factual
