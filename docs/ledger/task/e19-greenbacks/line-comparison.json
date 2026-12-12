@@ -19,5 +19,19 @@
    "artifact": "publication/T1.jpg",
    "sha256": "50fe1afde41cf16a9a3bd3e824fde7c77ef11787cb33fc0e90dcdd5b4b20663f"
   }
+ },
+ "content_gap": {
+  "status": "done",
+  "evidence": {
+   "artifact": "content-gap.md",
+   "sha256": "a3f40c48556348bad80bdd99b4b4c12e27aad341a67c08979e438086c5ce826b"
+  }
+ },
+ "angle_hook": {
+  "status": "done",
+  "evidence": {
+   "artifact": "angle-hook.md",
+   "sha256": "3ba5de515d681e28982d58c7ee54c6769ecd1da21f9dd66f68afd86481797c2e"
+  }
  }
 }
