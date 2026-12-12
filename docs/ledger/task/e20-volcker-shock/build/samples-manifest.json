@@ -1,7 +1,7 @@
 {
  "schema": "timeledger.samples-completion-manifest.v1",
  "builder": "build_samples.py",
- "input_identity": "9e54240fa791ecddeb270d9192f9df1a5126a14d0c1527885ea2a5ba777d40b1",
+ "input_identity": "70916b8da272ab8581d4d59ab5a125aeb886fd0cf14b846ac03867ddba18d793",
  "episode_duration_s": 606.47,
  "inputs": {
   "mix": {
@@ -14,7 +14,7 @@
   },
   "cues": {
    "file": "cues.json",
-   "sha256": "d4668a25cb4f79d2c7a5d4dc137ed362e98fac48400a78681d0a474b664fc53d",
+   "sha256": "4a001854ce27dda33deec1c3abc300aaf9626ffd7e3c33f4d67cfc925b094e52",
    "spans": [
     {
      "id": "E20_001",
@@ -198,30 +198,30 @@
      "beat": "Rules",
      "text": "The mechanism was arithmetic: make reserves scarce, and let the price of money go where it had to go.",
      "span_start": 137.274,
-     "span_end": 144.429
+     "span_end": 144.4288
     },
     {
      "id": "E20_024",
      "para": "Rules",
      "beat": "Rules",
      "text": "The setting matters.",
-     "span_start": 144.429,
-     "span_end": 146.009
+     "span_start": 144.4288,
+     "span_end": 146.0088
     },
     {
      "id": "E20_025",
      "para": "Rules",
      "beat": "Rules",
      "text": "In the weeks before the meeting, the dollar had declined substantially against major currencies, gold had reached record highs, and money and bank credit were still expanding rapidly.",
-     "span_start": 146.009,
-     "span_end": 155.249
+     "span_start": 146.0088,
+     "span_end": 155.2488
     },
     {
      "id": "E20_026",
      "para": "Rules",
      "beat": "Rules",
      "text": "Inflation was no longer only a price problem.",
-     "span_start": 155.249,
+     "span_start": 155.2488,
      "span_end": 157.929
     },
     {
@@ -230,86 +230,86 @@
      "beat": "Rules",
      "text": "It was an expectation built into wage demands, loan contracts, and the decision to buy now rather than later.",
      "span_start": 157.929,
-     "span_end": 164.189
+     "span_end": 164.1887
     },
     {
      "id": "E20_028",
      "para": "Rules",
      "beat": "Rules",
      "text": "That is why a merely firm rate was not enough.",
-     "span_start": 164.189,
-     "span_end": 166.849
+     "span_start": 164.1887,
+     "span_end": 166.8487
     },
     {
      "id": "E20_029",
      "para": "Rules",
      "beat": "Rules",
      "text": "The Fed had to convince lenders that it would not retreat at the first rise in unemployment, because if lenders expected retreat, they would keep demanding compensation for future inflation, and long rates would stay high even while the economy weakened.",
-     "span_start": 166.849,
-     "span_end": 179.229
+     "span_start": 166.8487,
+     "span_end": 179.2288
     },
     {
      "id": "E20_030",
      "para": "Machine",
      "beat": "Machine",
      "text": "It went up, then down, then up harder.",
-     "span_start": 179.229,
-     "span_end": 182.129
+     "span_start": 179.2288,
+     "span_end": 182.1287
     },
     {
      "id": "E20_031",
      "para": "Machine",
      "beat": "Machine",
      "text": "The federal funds rate averaged eleven point four three percent in September nineteen seventy-nine.",
-     "span_start": 182.129,
-     "span_end": 187.129
+     "span_start": 182.1287,
+     "span_end": 187.1287
     },
     {
      "id": "E20_032",
      "para": "Machine",
      "beat": "Machine",
      "text": "By April nineteen eighty it averaged seventeen point six one percent.",
-     "span_start": 187.129,
-     "span_end": 191.029
+     "span_start": 187.1287,
+     "span_end": 191.0288
     },
     {
      "id": "E20_033",
      "para": "Machine",
      "beat": "Machine",
      "text": "Then came a sharp first recession, helped by credit controls imposed by the Carter administration in March nineteen eighty, and the Fed eased.",
-     "span_start": 191.029,
-     "span_end": 198.489
+     "span_start": 191.0288,
+     "span_end": 198.4888
     },
     {
      "id": "E20_034",
      "para": "Machine",
      "beat": "Machine",
      "text": "That retreat is part of the story, not a footnote.",
-     "span_start": 198.489,
-     "span_end": 201.549
+     "span_start": 198.4888,
+     "span_end": 201.5488
     },
     {
      "id": "E20_035",
      "para": "Machine",
      "beat": "Machine",
      "text": "In late nineteen eighty the Fed tightened again, and this time it stayed.",
-     "span_start": 201.549,
-     "span_end": 205.549
+     "span_start": 201.5488,
+     "span_end": 205.5488
     },
     {
      "id": "E20_036",
      "para": "Machine",
      "beat": "Machine",
      "text": "The federal funds rate averaged nineteen point one zero percent in June nineteen eighty-one, its highest monthly average in the Board's record.",
-     "span_start": 205.549,
-     "span_end": 212.529
+     "span_start": 205.5488,
+     "span_end": 212.5288
     },
     {
      "id": "E20_037",
      "para": "Machine",
      "beat": "Machine",
      "text": "The prime rate banks charged their best business borrowers averaged twenty point five zero percent in August nineteen eighty-one.",
-     "span_start": 212.529,
+     "span_start": 212.5288,
      "span_end": 219.503
     },
     {
@@ -438,86 +438,86 @@
      "beat": "Warning",
      "text": "For the whole economy, unemployment reached ten point eight percent in November and December nineteen eighty-two.",
      "span_start": 291.257,
-     "span_end": 296.958
+     "span_end": 296.9575
     },
     {
      "id": "E20_054",
      "para": "Warning",
      "beat": "Warning",
      "text": "Payrolls fell by two million eight hundred and thirty thousand between July nineteen eighty-one and December nineteen eighty-two.",
-     "span_start": 296.958,
-     "span_end": 303.438
+     "span_start": 296.9575,
+     "span_end": 303.4375
     },
     {
      "id": "E20_055",
      "para": "Warning",
      "beat": "Warning",
      "text": "Farmers paid on a slower fuse.",
-     "span_start": 303.438,
-     "span_end": 305.358
+     "span_start": 303.4375,
+     "span_end": 305.3575
     },
     {
      "id": "E20_056",
      "para": "Warning",
      "beat": "Warning",
      "text": "They had borrowed in the nineteen seventies against rising land.",
-     "span_start": 305.358,
-     "span_end": 308.958
+     "span_start": 305.3575,
+     "span_end": 308.9575
     },
     {
      "id": "E20_057",
      "para": "Warning",
      "beat": "Warning",
      "text": "Then high rates, an overvalued dollar, and falling exports turned the collateral against them.",
-     "span_start": 308.958,
-     "span_end": 314.478
+     "span_start": 308.9575,
+     "span_end": 314.4775
     },
     {
      "id": "E20_058",
      "para": "Warning",
      "beat": "Warning",
      "text": "The average real value of farmland fell twenty-nine percent between nineteen eighty and nineteen eighty-four.",
-     "span_start": 314.478,
-     "span_end": 319.758
+     "span_start": 314.4775,
+     "span_end": 319.7575
     },
     {
      "id": "E20_059",
      "para": "Warning",
      "beat": "Warning",
      "text": "In Nebraska, it fell to half its nineteen eighty value.",
-     "span_start": 319.758,
-     "span_end": 323.438
+     "span_start": 319.7575,
+     "span_end": 323.4375
     },
     {
      "id": "E20_060",
      "para": "Warning",
      "beat": "Warning",
      "text": "Agricultural bank failures rose from seven in nineteen eighty-three to thirty-two in nineteen eighty-four and sixty-eight in nineteen eighty-five.",
-     "span_start": 323.438,
-     "span_end": 331.478
+     "span_start": 323.4375,
+     "span_end": 331.4775
     },
     {
      "id": "E20_061",
      "para": "Warning",
      "beat": "Warning",
      "text": "The shock began in nineteen seventy-nine.",
-     "span_start": 331.478,
-     "span_end": 333.778
+     "span_start": 331.4775,
+     "span_end": 333.7775
     },
     {
      "id": "E20_062",
      "para": "Warning",
      "beat": "Warning",
      "text": "On the farm, the worst of the bill arrived years later.",
-     "span_start": 333.778,
-     "span_end": 337.638
+     "span_start": 333.7775,
+     "span_end": 337.6375
     },
     {
      "id": "E20_063",
      "para": "Warning",
      "beat": "Warning",
      "text": "The political bill arrived at once.",
-     "span_start": 337.638,
+     "span_start": 337.6375,
      "span_end": 340.197
     },
     {
@@ -526,30 +526,30 @@
      "beat": "Warning",
      "text": "Members of Congress accused the Fed of destroying small business and Middle America.",
      "span_start": 340.197,
-     "span_end": 345.138
+     "span_end": 345.1375
     },
     {
      "id": "E20_065",
      "para": "Warning",
      "beat": "Warning",
      "text": "One threatened a bill to impeach Volcker and most of the other governors.",
-     "span_start": 345.138,
-     "span_end": 347.998
+     "span_start": 345.1375,
+     "span_end": 347.9975
     },
     {
      "id": "E20_066",
      "para": "Warning",
      "beat": "Warning",
      "text": "By the summer of nineteen eighty-two, the House majority leader was calling for Volcker's resignation.",
-     "span_start": 347.998,
-     "span_end": 352.998
+     "span_start": 347.9975,
+     "span_end": 352.9975
     },
     {
      "id": "E20_067",
      "para": "Warning",
      "beat": "Warning",
      "text": "This pressure is not decoration around the economics.",
-     "span_start": 352.998,
+     "span_start": 352.9975,
      "span_end": 356.991
     },
     {
@@ -930,12 +930,12 @@
    },
    {
     "label": "middle",
-    "sha256": "fa11f3524c875a06c23c69f5422e0b53ec7e001ef325e9c5571aaa8fcc9c0faf",
+    "sha256": "fd0b397a19064df5adddb70133b0968e56156735f13aac1127285b8f7f3b30da",
     "provenance": "rendered-fresh"
    },
    {
     "label": "end",
-    "sha256": "4bfdc4c27685384e130d55b5c05cc2f9b0a22584eaaa4ad5029cec32866766d0",
+    "sha256": "a246967c623c0f3a8234024655dbb98932948cf2dce45a23e2eeddc3432f6eca",
     "provenance": "rendered-fresh"
    }
   ]
@@ -953,7 +953,7 @@
   {
    "label": "middle",
    "start_s": 291.257,
-   "end_s": 314.478
+   "end_s": 314.4775
   },
   {
    "label": "end",
@@ -974,8 +974,8 @@
  "outputs": {
   "samples": {
    "file": "samples.mp4",
-   "sha256": "fec8f89d0fd1147469bca6b5394761272b07e5965c75252d5754437387eb39c4",
-   "size_bytes": 15606489,
+   "sha256": "c69be649fbad73b94990ce58b9a222818856d5823d30e4bc8add7a38e49b59c8",
+   "size_bytes": 15855176,
    "probe": {
     "width": 960,
     "height": 540,
@@ -986,7 +986,7 @@
   },
   "excerpt_map": {
    "file": "excerpt-map.md",
-   "sha256": "2e0357b8d91de187a8248c23e90fefc1246638c6cdb18e9b52584f84153c3199"
+   "sha256": "edbfffa358695f6ec1519e820499e5f97f845341178618834ce33b15d775b1c6"
   }
  },
  "verification": {
@@ -1004,7 +1004,7 @@
    {
     "window": "end",
     "master_rms_db": -16.52,
-    "decoded_rms_db": -16.54
+    "decoded_rms_db": -16.53
    }
   ]
  }

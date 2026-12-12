@@ -226,7 +226,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "The Marriner S. Eccles Federal Reserve Board Building (commonly known as the Eccles Building or Federal Reserve Building) located at 20th Street &amp; Constitution Avenue NW in the Foggy Bottom neighborhood of Washington, D.C. Designed by architect Paul Philippe Cret in 1935, construction of the Art",
-   "narration_line": "E20_022 \u2014 The name was theater. The mechanism was arithmetic: make reserves scarce, and let the price of money go where it had to go.",
+   "narration_line": "E20_023 \u2014 The mechanism was arithmetic: make reserves scarce, and let the price of money go where it had to go.",
    "credit": "AgnosticPreachersKid",
    "content_class": "photograph",
    "license": "CC BY-SA 3.0",
@@ -1158,10 +1158,10 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3APortrait_of_Paul_A._Volcker_by_Luis_Alvarez_Roure.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3APortrait_of_Paul_A._Volcker_by_Luis_Alvarez_Roure.jpg",
    "face": {
-    "x0": 0.4,
-    "y0": 0.1,
-    "x1": 0.6,
-    "y1": 0.3
+    "x0": 0.42,
+    "y0": 0.02,
+    "x1": 0.66,
+    "y1": 0.22
    }
   },
   "fed-exterior": {
@@ -1169,12 +1169,25 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Marriner S. Eccles Federal Reserve Board Building HQ of the tax-exempt Delaware private closed corporation fractional reserve central banking cartel monopoly, Board of Governors &amp; Federal Open Market Committee (FOMC) of the Federal Reserve System of Banks",
-   "narration_line": "E20_112 \u2014 Before the next shock, ask who stands where. Next, on Time and Ledger: THE PETRODOLLAR.",
+   "narration_line": "E20_112 \u2014 Before the next shock, ask who stands where.",
    "credit": "AlwaysAwakePR",
    "content_class": "photograph",
    "license": "CC BY-SA 3.0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3AMarriner_S._Eccles_Federal_Reserve_Board_Building_HQ_of_the_tax-exempt_Delaware_private_closed_corporation_fractional_reserve_central_banking_cartel_monopoly%2C_Board_of_Governors_%5E_Federal_Open_Market_Committee_%28FOMC%29_o_-_panoramio.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarriner_S._Eccles_Federal_Reserve_Board_Building_HQ_of_the_tax-exempt_Delaware_private_closed_corporation_fractional_reserve_central_banking_cartel_monopoly%2C_Board_of_Governors_%5E_Federal_Open_Market_Committee_%28FOMC%29_o_-_panoramio.jpg",
+   "face_none": true
+  },
+  "hearing-room": {
+   "file": "hearing-room.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Pictured from left to right: Vice Chief of Staff of the U.S. Air Force General Stephen Wilson, Senator John McCain (R-AZ), Rep. Kevin Brady, Rep. Sam Johnson, Speaker Paul Ryan, Rep. Sander Levin (D-MI), and Democratic Leader Nancy Pelosi (D-CA) Today, Ways and Means Committee Chairman Kevin Brady (",
+   "narration_line": "E20_113 \u2014 Next, on Time and Ledger: THE PETRODOLLAR.",
+   "credit": "U.S. House",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ACongressional_Leaders_Rename_Hearing_Room_to_Honor_Sam_Johnson.png",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACongressional_Leaders_Rename_Hearing_Room_to_Honor_Sam_Johnson.png",
    "face_none": true
   }
  }

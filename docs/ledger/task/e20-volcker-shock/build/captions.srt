@@ -207,11 +207,11 @@ Goods-producing industries held about thirty percent of employment but suffered 
 By the end of that year, unemployment stood at twenty-two percent in residential construction and twenty-four percent in autos.
 
 53
-00:04:51,257 --> 00:04:56,958
+00:04:51,257 --> 00:04:56,957
 For the whole economy, unemployment reached ten point eight percent in November and December nineteen eighty-two.
 
 54
-00:04:56,958 --> 00:05:03,438
+00:04:56,957 --> 00:05:03,438
 Payrolls fell by two million eight hundred and thirty thousand between July nineteen eighty-one and December nineteen eighty-two.
 
 55
@@ -219,19 +219,19 @@ Payrolls fell by two million eight hundred and thirty thousand between July nine
 Farmers paid on a slower fuse.
 
 56
-00:05:05,358 --> 00:05:08,958
+00:05:05,358 --> 00:05:08,957
 They had borrowed in the nineteen seventies against rising land.
 
 57
-00:05:08,958 --> 00:05:14,478
+00:05:08,957 --> 00:05:14,478
 Then high rates, an overvalued dollar, and falling exports turned the collateral against them.
 
 58
-00:05:14,478 --> 00:05:19,758
+00:05:14,478 --> 00:05:19,757
 The average real value of farmland fell twenty-nine percent between nineteen eighty and nineteen eighty-four.
 
 59
-00:05:19,758 --> 00:05:23,438
+00:05:19,757 --> 00:05:23,438
 In Nebraska, it fell to half its nineteen eighty value.
 
 60
@@ -239,23 +239,23 @@ In Nebraska, it fell to half its nineteen eighty value.
 Agricultural bank failures rose from seven in nineteen eighty-three to thirty-two in nineteen eighty-four and sixty-eight in nineteen eighty-five.
 
 61
-00:05:31,478 --> 00:05:33,778
+00:05:31,478 --> 00:05:33,777
 The shock began in nineteen seventy-nine.
 
 62
-00:05:33,778 --> 00:05:37,638
+00:05:33,777 --> 00:05:37,637
 On the farm, the worst of the bill arrived years later.
 
 63
-00:05:37,638 --> 00:05:40,197
+00:05:37,637 --> 00:05:40,197
 The political bill arrived at once.
 
 64
-00:05:40,197 --> 00:05:45,138
+00:05:40,197 --> 00:05:45,137
 Members of Congress accused the Fed of destroying small business and Middle America.
 
 65
-00:05:45,138 --> 00:05:47,998
+00:05:45,137 --> 00:05:47,998
 One threatened a bill to impeach Volcker and most of the other governors.
 
 66

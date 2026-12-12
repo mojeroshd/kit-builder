@@ -183,7 +183,8 @@ def build_spec(H):
         "S85": KSEG("farm-land-1", 'E20_109', 0, 22),
         "S85B": KSEG("positions-people", 'E20_109', 22, 40),
         "S86": PC("volcker-painting", 'PAUL VOLCKER', 'FEDERAL RESERVE CHAIRMAN · 1979-1987'),
-        "S87": KSW("fed-exterior", ['E20_112', 'E20_113']),
+        "S87": KSW("fed-exterior", ['E20_112']),
+        "S87B": PC("hearing-room", 'THE PETRODOLLAR', 'NEXT EPISODE'),
         "S88": lambda s, e: {"template": "EndCard", "props": {
             "card": {"kicker": "NEXT", "title": "THE PETRODOLLAR",
                      "subline": "Another American fight over the value of money.",
@@ -236,5 +237,5 @@ DESIGN = [
     ("S81", [_c(104)]), ("S82", [_c(105)]),
     ("S83", [_c(106), _c(107)]), ("S84", [_c(108)]),
     ("S85", [_t(109, 0)]), ("S85B", [_t(109, 22)]), ("S86", [_c(110), _c(111)]),
-    ("S87", [_c(112), _c(113)]), ("S88", []),
+    ("S87", [_c(112)]), ("S87B", [_c(113)]), ("S88", []),
 ]

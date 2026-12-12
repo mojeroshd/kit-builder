@@ -6395,8 +6395,8 @@
      "subline": "FEDERAL RESERVE CHAIRMAN · 1979-1987"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.22
+     "x": 0.55,
+     "y": 0.1
     }
    },
    "asset_id": "volcker-painting",
@@ -6408,18 +6408,15 @@
   {
    "shot_id": "E20_91",
    "start": 593.573,
-   "end": 599.97,
-   "duration_s": 6.397,
+   "end": 597.453,
+   "duration_s": 3.88,
    "narration": {
-    "cue_ids": [
-     "E20_112",
-     "E20_113"
-    ]
+    "cue_id": "E20_112"
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Before the next shock, ask who stands where. Next, on Time and Ledger: THE PETRODOLLAR.",
+     "text": "Before the next shock, ask who stands where.",
      "words": [
       {
        "text": "Before",
@@ -6452,38 +6449,10 @@
       {
        "text": "where.",
        "at": 2.12
-      },
-      {
-       "text": "Next,",
-       "at": 3.88
-      },
-      {
-       "text": "on",
-       "at": 4.14
-      },
-      {
-       "text": "Time",
-       "at": 4.44
-      },
-      {
-       "text": "and",
-       "at": 4.7
-      },
-      {
-       "text": "Ledger:",
-       "at": 4.82
-      },
-      {
-       "text": "THE",
-       "at": 5.66
-      },
-      {
-       "text": "PETRODOLLAR.",
-       "at": 5.78
       }
      ],
      "zone": "center",
-     "out": 6.397
+     "out": 3.88
     },
     "focal": {
      "x": 0.5,
@@ -6498,6 +6467,36 @@
   },
   {
    "shot_id": "E20_92",
+   "start": 597.453,
+   "end": 599.97,
+   "duration_s": 2.517,
+   "narration": {
+    "cue_id": "E20_113"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "THE PETRODOLLAR",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 2.517,
+     "subline": "NEXT EPISODE"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "hearing-room",
+   "asset": {
+    "file": "hearing-room.jpg"
+   },
+   "credit": "U.S. House"
+  },
+  {
+   "shot_id": "E20_93",
    "start": 599.97,
    "end": 606.47,
    "duration_s": 6.5,

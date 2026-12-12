@@ -44,12 +44,12 @@ def main():
                       "final": w["from"] + dur - 13}
             for label, frame in probes.items():
                 dst = OUT / f"{sid}__{label}.png"
-                if dst.exists() or (only and sid != only):
+                if dst.exists() or dst.with_suffix(".jpg").exists() or (only and sid != only):
                     continue
                 jobs.append((seg["id"], frame, dst))
     print(f"{len(jobs)} stills to render", flush=True)
     fails = []
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:
         for i, err in enumerate(ex.map(run, jobs), 1):
             if err:
                 fails.append(err)

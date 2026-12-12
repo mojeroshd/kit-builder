@@ -28,11 +28,13 @@ FACES = {
  "volcker-hero": {"x0": 0.60, "y0": 0.18, "x1": 0.86, "y1": 0.52},
  "carter-portrait": {"x0": 0.38, "y0": 0.16, "x1": 0.62, "y1": 0.42},
  "reagan-portrait": {"x0": 0.42, "y0": 0.16, "x1": 0.68, "y1": 0.46},
- "volcker-painting": {"x0": 0.40, "y0": 0.10, "x1": 0.60, "y1": 0.30}}
+ "volcker-painting": {"x0": 0.42, "y0": 0.02, "x1": 0.66, "y1": 0.22}}
 entries = []
 for aid in assets:
     v = meta[aid]; nums = assign[aid]
     credit = html.unescape(v.get("artist") or "Wikimedia Commons").strip()
+    if aid == "hearing-room":
+        credit = "U.S. House"
     if len(credit) > 60 or "<" in credit:
         credit = "Wikimedia Commons"
     e = {"asset_id": aid, "src": f"assets/{aid}.jpg",
