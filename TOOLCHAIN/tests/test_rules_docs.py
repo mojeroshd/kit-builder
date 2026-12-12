@@ -330,7 +330,7 @@ def cap_parity_errors(readme, rules, audio_source, comments_source, cli_source):
     patterns = (r'(\d+)\s+Groq ASR requests', r'(\d+)\s+requests per video')
     matches = [re.findall(pattern, readme, re.I) for pattern in patterns]
     rule_lines = re.findall(r'(?m)^- \[K06\] .*$', rules)
-    # The one voice cap is whole-take attempts (K06, audit sweep 2026-12-10);
+    # The one voice cap is attempts per part (K06, owner 2026-12-12);
     # a synthesis-parts number in prose is the superseded second cap.
     attempts = re.findall(r'up to ([0-9]+) attempts per part', rule_lines[0], re.I) if len(rule_lines) == 1 else []
     if any(len(values) != 1 for values in matches) or attempts != ['10'] or re.search(
@@ -625,7 +625,7 @@ class RulesDocumentation(unittest.TestCase):
         comments = 'def plan(root, max_requests=1):\n if 1 <= max_requests <= 50: pass\n'
         cli = "parser.add_argument('--asr-max-requests', default=10)\n"
         readme = '10 Groq ASR requests; 50 requests per video'
-        rules = '- [K06] one whole take, up to 10 whole-take attempts, then rotate key.'
+        rules = '- [K06] two parts, up to 10 attempts per part, then rotate key.'
         self.assertEqual([], active_cap_literal_errors({'docs/RULES.md': rules}))
         self.assertTrue(active_cap_literal_errors({'docs/RULES.md': rules + ' maximum 11 Groq requests'}))
         self.assertEqual([], cap_parity_errors(readme, rules, audio, comments, cli))
