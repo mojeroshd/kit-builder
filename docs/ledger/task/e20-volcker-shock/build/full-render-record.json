@@ -1,0 +1,64 @@
+{
+ "episode": "E20 \u2014 Volcker Shock",
+ "date": "2026-12-12",
+ "render": {
+  "workflow": "render",
+  "run_id": 48977858382,
+  "branch": "episode/e20",
+  "chunk_frames": 900,
+  "conclusion": "plan + 21 chunks success; join determinism 93/93 + check_render PASS; final_gates refused caller plan-frames on Actions, run locally on exact bytes (PASS)",
+  "note": "Packaging passed three SEG=N plan-frames values, only SegC=6019 kept; correct single value is final total 18194. Inputs prerelease and all 23 artifacts deleted after pull (remaining 0, prerelease 404)."
+ },
+ "deliverable": {
+  "file": "final.mp4",
+  "sha256": "43739d57b1e57e5054dfbd62cd843bff1b01ddc57c1fdb2d6c2fce49c8a6ad2d",
+  "bytes": 749706413,
+  "duration_s": 606.485,
+  "frames": 18194,
+  "resolution": "1920x1080",
+  "fps": 30
+ },
+ "evidence": {
+  "actions": "build/actions-render-evidence.json",
+  "actions_sha256": "0eae0c3a0f2c741b338cd9fbc0c8eed3ec497c1ea4a06f3c8813300a78f36f33",
+  "final_gates": "build/final-gates-evidence.json",
+  "final_gates_sha256": "ba5dbec1d4489dbb392a40d1922314df3572d937ca394f6397c5395c0755b2fc"
+ },
+ "inputs": {
+  "preflight_record_sha256": "2fdf5ef7cfe0021e2a128bb28577cafe20ab83a27c46ee040ae40729f031a814"
+ },
+ "gates": {
+  "determinism": "93/93 PASS",
+  "check_render": "PASS (0 blocking)",
+  "final_gates": "PASS bound to film sha256 (flash ADVISORY-FAIL report-only)"
+ },
+ "review_copy": {
+  "file": "review-480p.mp4",
+  "bytes": 27825629,
+  "sha256": "eabc6c7a6dcf7a5baf455c4289bfec7e65814cf00ba07832eb0f8ece1eb2e70a",
+  "resolution": "854x480"
+ },
+ "cold_review": {
+  "routes": [
+   "gemini-api"
+  ],
+  "triage_ref": "build/cold-review-triage.json",
+  "triage_sha256": "f4ab228992837a2d4580fa6428ca7bd12a8d04879a8f380916f1b0b5ead4bf1f",
+  "accepted_defects": 8,
+  "factual_defects": 0
+ },
+ "stills_review": {
+  "routes": [
+   "gemini-api"
+  ],
+  "pack_sha256": "4b414b5191c0d86f6ca384c27f89eab2b288e1ee3e256a81f15bf8b7f7a40a74",
+  "muted_probe": "27/27 match",
+  "accepted_defects": 5
+ },
+ "captions": {
+  "file": "build/captions.srt",
+  "file_sha256": "1a88727b888e1c381f26c11ac8ba910a24e5d58016e5a374b0b7829e81d6dd52",
+  "language": "en",
+  "cues": 113
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "kind": "final_gates_evidence",
+ "schema": 1,
+ "episode": 20,
+ "run": "local (Actions join gate refused caller plan-frames 6019 vs data.json 18194; gate did not run there)",
+ "command": "final_gates.py final.mp4 --plan-frames 18194 --audio-master mix-mastered.wav",
+ "film_sha256": "43739d57b1e57e5054dfbd62cd843bff1b01ddc57c1fdb2d6c2fce49c8a6ad2d",
+ "spec_sha256": "27ddbd02ba95c5185cb9159631d1227e21c9d74d5eb3939beb75048a4563f68e",
+ "audio_master_sha256": "4b77cddbaee6c92a4b250b6f4f5060a22f8660ec3b96e69be79f5e560f854399",
+ "plan_frames": 18194,
+ "frames": "18194/18194",
+ "vdur": 606.47,
+ "adur": 606.49,
+ "silence_events": 0,
+ "black_events": 0,
+ "lufs": -14.72,
+ "tp": -1.37,
+ "checks_line": "checks: frame_count=PASS av_parity=PASS silence=PASS black=PASS loudness=PASS media=PASS flash=ADVISORY-FAIL sync_offset=PASS",
+ "sync_offset": "243 speech-active windows; worst lag +0.0000s",
+ "flash_advisory": "4 non-exempt flashes within 0.300s (edges 155.267-155.567s); report-only per owner ruling 2026-11-30",
+ "verdict": "FINAL GATES PASS",
+ "exit_code": 0
+}
