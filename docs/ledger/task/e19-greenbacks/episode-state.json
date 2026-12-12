@@ -15,6 +15,7 @@
               "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
               "sha256": "d8b8daf37c69025a02af1fafde861247f1615b3bfb37c2b456be8a44c6b8ffd4"
             },
+            "role": "outlier",
             "transcript": {
               "artifact": "comparison/transcripts/JdbHktGgztY.txt",
               "date": "2026-12-11",
@@ -31,6 +32,7 @@
               "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
               "sha256": "7af2ed6854f04f7106d7034b819ebc414805ff3ed79be4c4c9ddd06025f725dc"
             },
+            "role": "relevant",
             "transcript": {
               "artifact": "comparison/transcripts/yrw8hqQTTtA.txt",
               "date": "2026-12-11",
@@ -47,6 +49,7 @@
               "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
               "sha256": "cb0dc71af39d4beb0990add020a5631fcf7f0349be7e63660a961ed4026db4c5"
             },
+            "role": "relevant",
             "transcript": {
               "artifact": "comparison/transcripts/aXYmBDHC1b8.txt",
               "date": "2026-12-11",
@@ -63,6 +66,7 @@
               "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
               "sha256": "9175bf683384387ccd280037fb668d2073e2d0ac511176968c162ee4ae4caa5c"
             },
+            "role": "relevant",
             "transcript": {
               "artifact": "comparison/transcripts/DAj5KiPOh2E.txt",
               "date": "2026-12-11",
@@ -84,6 +88,7 @@
               "detail": "FAILED: no captions obtained for EPr09qdoj4s via yt-dlp or Innertube/timedtext; record the gap plainly or supply the transcript with --owner-file (never substitute the description). Spoken content unverified; only its stats and 2 comments are used. This is a title-clone of the leader JdbHktGgztY (640 views / 48 subscribers at fetch), included to document the clone field, not as a content source.",
               "method": "yt-dlp captions -> Innertube/timedtext (scripts/transcript_fetch.py --video-id EPr09qdoj4s --packet docs/ledger/task/e19-greenbacks/comparison)"
             },
+            "role": "outlier",
             "video_id": "EPr09qdoj4s"
           },
           {
@@ -93,6 +98,7 @@
               "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
               "sha256": "5fa91dfd478ac4ab306ae8aef6d9afe1cfe37c66144aec740728eb7b31bc8c7a"
             },
+            "role": "relevant",
             "transcript": {
               "artifact": "comparison/transcripts/QWkVZDHq-64.txt",
               "date": "2026-12-11",
@@ -109,6 +115,7 @@
               "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
               "sha256": "d442ed43e0f634f92bbb1a39e6cca4a9b96a2de6f98ea11c484111803610d976"
             },
+            "role": "relevant",
             "transcript": {
               "artifact": "comparison/transcripts/mcnSl80y_Bk.txt",
               "date": "2026-12-11",
@@ -139,7 +146,7 @@
         "content_gap": {
           "evidence": {
             "artifact": "content-gap.md",
-            "sha256": "a3f40c48556348bad80bdd99b4b4c12e27aad341a67c08979e438086c5ce826b"
+            "sha256": "0c86fc9ed958a2fa2ab0bfeaac453d4474c0734f92961fe73eeca8556b26c59c"
           },
           "status": "done"
         },
@@ -198,7 +205,7 @@
           "status": "done"
         }
       },
-      "prev_digest": "40e5fb92dc65970e33a09ead39fd3f21b295b8dbe229cb90a6cca2c9ed7c8a4d",
+      "prev_digest": "9e92cfaad86a4c0e7a1a6b1ba26108064311717b21378013b2c58dc0ec17ccc8",
       "recorded_by": "main-agent",
       "sealed_on": "2026-12-12T02:33:30+00:00",
       "sha256": "2d77a46cdcae5b470cb3fb219af79615bad4c05d390f8545810d32dfcda47a04",
@@ -351,7 +358,7 @@
         "artifact": "build/preflight-record.json",
         "sha256": "951e406ca14c454418e4bf628614733a978a6a409b5eda307b1696da378eac7a"
       },
-      "prev_digest": "d7d405e1b07608ff5ab3d3b86f769a4ac276ed9a8108cc56623a560995755285",
+      "prev_digest": "6ce4e5c0e9ea22013594ef6a336bd2966be15dc756176d38070fb289b50b88d9",
       "recorded_by": "main-agent",
       "seal_diff": {
         "asset_overrides": [],
@@ -420,7 +427,7 @@
           "status": "done"
         }
       },
-      "prev_digest": "7db56e96d33f1c83bbbcabffed1ed672cd430fcc73f83a3b5330fc8bca9fd69b",
+      "prev_digest": "3c714009bd26afd83a3fc2e6640740bd56c5acf4d0718ad9e60e34b4c982a06a",
       "recorded_by": "main-agent",
       "sealed_on": "2026-12-11T19:48:09+00:00",
       "sha256": "4fb925cdb4135f98d690cf575b28e8921545ab3e2c42edc6fea4e65416e42e42"
@@ -497,11 +504,11 @@
           "status": "done"
         }
       },
-      "prev_digest": "c89d25c4c934ed95abea04c0bcbc06d176b27d99b286c09203a181c655048674",
+      "prev_digest": "29eab043dc82760da58827a2ec114100bb14fc2f76fb9c7efdf1f3667bc097c6",
       "recorded_by": "main-agent",
       "sealed_on": "2026-12-11T19:55:22+00:00",
       "sha256": "35e78f3789f57a1b2a05538724829f59beef4c7ca51a20bbd3086b61704f499d"
     }
   },
-  "state_sha256": "73fee99a30a1b7bbb4e33ff1178b248aac85ef9006bf3472589b29a425dbba99"
+  "state_sha256": "6e1dd5310412d176a40e53e186a658a57064832eceb15c0150a49c2c928806f8"
 }
