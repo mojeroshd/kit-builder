@@ -1,0 +1,1077 @@
+{
+ "tool": "build_stills_pack.py",
+ "inputs": {
+  "manifest_sha256": "ae00da2cad3c58b7a9f49284e2dbd752270ec33b1cf6447c4b4a1fd21985feb1",
+  "shotlist_sha256": "9c400f9608f157974e609257fd34a004c5a4ba81c901ad75c14a3cb77758803a"
+ },
+ "shots": 86,
+ "shots_detail": [
+  {
+   "shot_id": "E19_01",
+   "template": "NumberCard2",
+   "span": "0.0s\u20137.5s",
+   "says": "What were greenbacks? In July eighteen sixty-four, a hundred paper dollars bought about thirty-five dollars in gold.",
+   "stills": [
+    "E19_01__start.png",
+    "E19_01__mid.png",
+    "E19_01__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_02",
+   "template": "NumberCard2",
+   "span": "7.5s\u201315.1s",
+   "says": "So who paid for the other sixty-five? No one person paid it in one handful, and that is exactly why the story matters.",
+   "stills": [
+    "E19_02__start.png",
+    "E19_02__mid.png",
+    "E19_02__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_03",
+   "template": "KineticStatement",
+   "span": "15.1s\u201317.9s",
+   "says": "The missing sixty-five was not stolen from a vault.",
+   "stills": [
+    "E19_03__start.png",
+    "E19_03__mid.png",
+    "E19_03__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_04",
+   "template": "KineticStatement",
+   "span": "17.9s\u201325.9s",
+   "says": "It was spread, unevenly, across everyone paid in paper, everyone who owed in paper, and the few still paid in coin.",
+   "stills": [
+    "E19_04__start.png",
+    "E19_04__mid.png",
+    "E19_04__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_05",
+   "template": "KineticStatement",
+   "span": "25.9s\u201331.3s",
+   "says": "Follow one hundred paper dollars through four hands, and the greenback becomes a ledger.",
+   "stills": [
+    "E19_05__start.png",
+    "E19_05__mid.png",
+    "E19_05__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_06",
+   "template": "KineticStatement",
+   "span": "31.3s\u201340.9s",
+   "says": "Here is the question of this episode. When a government pays its bills with paper that the market values below gold, who bears the cost, and who is protected from it?",
+   "stills": [
+    "E19_06__start.png",
+    "E19_06__mid.png",
+    "E19_06__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_07",
+   "template": "DocPage",
+   "span": "40.9s\u201350.0s",
+   "says": "The answer is written into the law itself. Congress made the notes good for almost every debt in the country, then carved out two doors where only coin would do.",
+   "stills": [
+    "E19_07__start.png",
+    "E19_07__mid.png",
+    "E19_07__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_08",
+   "template": "KineticStatement",
+   "span": "50.0s\u201353.1s",
+   "says": "One let gold in. The other paid gold out.",
+   "stills": [
+    "E19_08__start.png",
+    "E19_08__mid.png",
+    "E19_08__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_09",
+   "template": "KineticStatement",
+   "span": "53.1s\u201355.6s",
+   "says": "Everyone else lived on the paper side.",
+   "stills": [
+    "E19_09__start.png",
+    "E19_09__mid.png",
+    "E19_09__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_10",
+   "template": "KineticStatement",
+   "span": "55.6s\u201361.4s",
+   "says": "This is the greenback: how it worked, who it paid, and who paid for it.",
+   "stills": [
+    "E19_10__start.png",
+    "E19_10__mid.png",
+    "E19_10__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_11",
+   "template": "KineticStatement",
+   "span": "61.4s\u201371.1s",
+   "says": "Start where the paper starts. At the end of December eighteen sixty-one, the New York banks suspended payment in coin, and gold at once commanded a premium in paper.",
+   "stills": [
+    "E19_11__start.png",
+    "E19_11__mid.png",
+    "E19_11__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_12",
+   "template": "KineticStatement",
+   "span": "71.1s\u201373.4s",
+   "says": "The Treasury still had a war to pay for.",
+   "stills": [
+    "E19_12__start.png",
+    "E19_12__mid.png",
+    "E19_12__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_13",
+   "template": "PhotoCard",
+   "span": "73.4s\u201377.1s",
+   "says": "Secretary Salmon Chase would have preferred national banks and bonds.",
+   "stills": [
+    "E19_13__start.png",
+    "E19_13__mid.png",
+    "E19_13__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_14",
+   "template": "PhotoCard",
+   "span": "77.1s\u201384.0s",
+   "says": "Elbridge Spaulding drafted the legal-tender bill, and President Lincoln signed it on the twenty-fifth of February, eighteen sixty-two.",
+   "stills": [
+    "E19_14__start.png",
+    "E19_14__mid.png",
+    "E19_14__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_15",
+   "template": "NumberCard2",
+   "span": "84.0s\u201394.5s",
+   "says": "It authorized one hundred and fifty million dollars in United States notes, bearing no interest, in denominations of five dollars and up, fifty million of them replacing the previous year's demand notes.",
+   "stills": [
+    "E19_15__start.png",
+    "E19_15__mid.png",
+    "E19_15__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_16",
+   "template": "KineticStatement",
+   "span": "94.5s\u201396.8s",
+   "says": "The first notes were issued that April.",
+   "stills": [
+    "E19_16__start.png",
+    "E19_16__mid.png",
+    "E19_16__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_17",
+   "template": "NumberCard2",
+   "span": "96.8s\u2013106.4s",
+   "says": "Two more acts followed, in July eighteen sixty-two and March eighteen sixty-three, one hundred and fifty million each: four hundred and fifty million authorized in all.",
+   "stills": [
+    "E19_17__start.png",
+    "E19_17__mid.png",
+    "E19_17__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_18",
+   "template": "KineticStatement",
+   "span": "106.4s\u2013116.0s",
+   "says": "The greatest amount outstanding at any period was four hundred and forty-seven million, three hundred thousand, two hundred and three dollars and ten cents, excluding reissues and exchanges.",
+   "stills": [
+    "E19_18__start.png",
+    "E19_18__mid.png",
+    "E19_18__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_19",
+   "template": "KineticStatement",
+   "span": "116.0s\u2013119.8s",
+   "says": "Now read the sentence that runs this whole episode.",
+   "stills": [
+    "E19_19__start.png",
+    "E19_19__mid.png",
+    "E19_19__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_20",
+   "template": "DocPage",
+   "span": "119.8s\u2013127.5s",
+   "says": "The notes were, in the statute's words, \"lawful money and a legal tender in payment of all debts, public and private\" \u2014 and then come the exceptions: \"except duties on imports and interest as aforesaid.\" Interest on bonds and notes, the act says, \"shall be paid in coin.\" Duties on imports had to be paid in coin too, and that coin was set apart, first to pay the coin interest.",
+   "stills": [
+    "E19_20__start.png",
+    "E19_20__mid.png",
+    "E19_20__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_21",
+   "template": "KineticStatement",
+   "span": "127.5s\u2013138.0s",
+   "says": "The notes were, in the statute's words, \"lawful money and a legal tender in payment of all debts, public and private\" \u2014 and then come the exceptions: \"except duties on imports and interest as aforesaid.\" Interest on bonds and notes, the act says, \"shall be paid in coin.\" Duties on imports had to be paid in coin too, and that coin was set apart, first to pay the coin interest.",
+   "stills": [
+    "E19_21__start.png",
+    "E19_21__mid.png",
+    "E19_21__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_22",
+   "template": "KineticStatement",
+   "span": "138.0s\u2013145.4s",
+   "says": "The notes were, in the statute's words, \"lawful money and a legal tender in payment of all debts, public and private\" \u2014 and then come the exceptions: \"except duties on imports and interest as aforesaid.\" Interest on bonds and notes, the act says, \"shall be paid in coin.\" Duties on imports had to be paid in coin too, and that coin was set apart, first to pay the coin interest.",
+   "stills": [
+    "E19_22__start.png",
+    "E19_22__mid.png",
+    "E19_22__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_23",
+   "template": "KineticStatement",
+   "span": "145.4s\u2013148.5s",
+   "says": "Paper for your rent, your wages, and your debts.",
+   "stills": [
+    "E19_23__start.png",
+    "E19_23__mid.png",
+    "E19_23__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_24",
+   "template": "KineticStatement",
+   "span": "148.5s\u2013154.2s",
+   "says": "Coin at the customs house, and coin for the bondholder. That was the design.",
+   "stills": [
+    "E19_24__start.png",
+    "E19_24__mid.png",
+    "E19_24__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_25",
+   "template": "KineticStatement",
+   "span": "154.2s\u2013161.3s",
+   "says": "Now put the same one hundred paper dollars in four hands, in July eighteen sixty-four, the month the paper touched bottom.",
+   "stills": [
+    "E19_25__start.png",
+    "E19_25__mid.png",
+    "E19_25__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_26",
+   "template": "NumberCard2",
+   "span": "161.3s\u2013167.0s",
+   "says": "On the eleventh of July, one hundred dollars in gold cost two hundred and eighty-five dollars in greenbacks.",
+   "stills": [
+    "E19_26__start.png",
+    "E19_26__mid.png",
+    "E19_26__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_27",
+   "template": "NumberCard2",
+   "span": "167.0s\u2013173.8s",
+   "says": "Turn it around, and one hundred paper dollars bought about thirty-five dollars in gold. But hold on to one distinction.",
+   "stills": [
+    "E19_27__start.png",
+    "E19_27__mid.png",
+    "E19_27__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_28",
+   "template": "KineticStatement",
+   "span": "173.8s\u2013179.7s",
+   "says": "Thirty-five cents was the price against gold, not against bread, rent, or cloth.",
+   "stills": [
+    "E19_28__start.png",
+    "E19_28__mid.png",
+    "E19_28__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_29",
+   "template": "KineticStatement",
+   "span": "179.7s\u2013188.1s",
+   "says": "Prices at home rose too, but not by the gold measure, and wages rose as well, only by less. Each hand tells a different story.",
+   "stills": [
+    "E19_29__start.png",
+    "E19_29__mid.png",
+    "E19_29__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_30",
+   "template": "KineticStatement",
+   "span": "188.1s\u2013194.1s",
+   "says": "First, the soldier. His pay came in paper, fixed in paper, while prices at home kept moving.",
+   "stills": [
+    "E19_30__start.png",
+    "E19_30__mid.png",
+    "E19_30__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_31",
+   "template": "KineticStatement",
+   "span": "194.1s\u2013199.7s",
+   "says": "The government had settled at face value. The loss sat with the man who took the note.",
+   "stills": [
+    "E19_31__start.png",
+    "E19_31__mid.png",
+    "E19_31__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_32",
+   "template": "NumberCard2",
+   "span": "199.7s\u2013207.0s",
+   "says": "Second, the wage-earner. By July eighteen sixty-five, wages stood about fifty-five percent above their pre-war level.",
+   "stills": [
+    "E19_32__start.png",
+    "E19_32__mid.png",
+    "E19_32__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_33",
+   "template": "NumberCard2",
+   "span": "207.0s\u2013212.6s",
+   "says": "Retail prices stood about seventy-nine percent above eighteen sixty, and wholesale prices higher still.",
+   "stills": [
+    "E19_33__start.png",
+    "E19_33__mid.png",
+    "E19_33__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_34",
+   "template": "KineticStatement",
+   "span": "212.6s\u2013222.7s",
+   "says": "The bases differ, so no single percentage can name his loss. The ordering is the finding: wages rose materially less than prices, and the gap was his share.",
+   "stills": [
+    "E19_34__start.png",
+    "E19_34__mid.png",
+    "E19_34__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_35",
+   "template": "KineticStatement",
+   "span": "222.7s\u2013227.5s",
+   "says": "Third, the farmer who owed money. For him, the same paper ran the other way.",
+   "stills": [
+    "E19_35__start.png",
+    "E19_35__mid.png",
+    "E19_35__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_36",
+   "template": "KineticStatement",
+   "span": "227.5s\u2013235.4s",
+   "says": "A debt contracted before the war could now be paid in depreciated notes, at face value, because the law made those notes legal tender.",
+   "stills": [
+    "E19_36__start.png",
+    "E19_36__mid.png",
+    "E19_36__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_37",
+   "template": "KineticStatement",
+   "span": "235.4s\u2013239.0s",
+   "says": "His creditor took the loss that the debtor escaped.",
+   "stills": [
+    "E19_37__start.png",
+    "E19_37__mid.png",
+    "E19_37__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_38",
+   "template": "KineticStatement",
+   "span": "239.0s\u2013250.6s",
+   "says": "Fourth, the bondholder. He could buy a government bond at par, paying in greenbacks, and its interest was paid in coin, through the second door.",
+   "stills": [
+    "E19_38__start.png",
+    "E19_38__mid.png",
+    "E19_38__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_39",
+   "template": "QuoteCard",
+   "span": "250.6s\u2013263.6s",
+   "says": "Notes could at first be exchanged at par for six percent bonds, and for loans they were, in the act's words, \"received the same as coin, at their par value.\" Spare paper could become a claim that paid in gold.",
+   "stills": [
+    "E19_39__start.png",
+    "E19_39__mid.png",
+    "E19_39__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_40",
+   "template": "KineticStatement",
+   "span": "263.6s\u2013267.9s",
+   "says": "And the gold for that interest came through the first door.",
+   "stills": [
+    "E19_40__start.png",
+    "E19_40__mid.png",
+    "E19_40__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_41",
+   "template": "NumberCard2",
+   "span": "267.9s\u2013283.9s",
+   "says": "In the fiscal year ending in June eighteen sixty-four, customs receipts came to about one hundred and two million dollars, against total interest expenditure of about fifty-four million. Not every dollar of that interest was coin interest, so that comparison is an upper bound, not a coin ledger.",
+   "stills": [
+    "E19_41__start.png",
+    "E19_41__mid.png",
+    "E19_41__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_42",
+   "template": "KineticStatement",
+   "span": "283.9s\u2013294.5s",
+   "says": "Still, the shape is plain. Importers paid gold in. Bondholders were paid gold out. Soldiers, wage-earners, and creditors settled in paper.",
+   "stills": [
+    "E19_42__start.png",
+    "E19_42__mid.png",
+    "E19_42__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_43",
+   "template": "NumberCard2",
+   "span": "294.5s\u2013297.8s",
+   "says": "The sixty-five was never paid by one hand.",
+   "stills": [
+    "E19_43__start.png",
+    "E19_43__mid.png",
+    "E19_43__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_44",
+   "template": "KineticStatement",
+   "span": "297.8s\u2013302.9s",
+   "says": "It was divided by the rules about who had to accept paper, and who did not.",
+   "stills": [
+    "E19_44__start.png",
+    "E19_44__mid.png",
+    "E19_44__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_45",
+   "template": "KineticStatement",
+   "span": "302.9s\u2013306.9s",
+   "says": "The warning was visible in the market price, year by year.",
+   "stills": [
+    "E19_45__start.png",
+    "E19_45__mid.png",
+    "E19_45__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_46",
+   "template": "AnimatedLineChart",
+   "span": "306.9s\u2013320.2s",
+   "says": "Across eighteen sixty-two, the greenback averaged about eighty-eight gold cents. Across eighteen sixty-four, it averaged about forty-nine. The July low, about thirty-five cents, was the extreme of a slide everyone could watch.",
+   "stills": [
+    "E19_46__start.png",
+    "E19_46__mid.png",
+    "E19_46__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_47",
+   "template": "DocPage",
+   "span": "320.2s\u2013331.3s",
+   "says": "A second warning sat inside the statute. After paying interest, the customs coin was supposed to set apart one percent of the entire debt each year as a sinking fund. It never happened.",
+   "stills": [
+    "E19_47__start.png",
+    "E19_47__mid.png",
+    "E19_47__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_48",
+   "template": "QuoteCard",
+   "span": "331.3s\u2013339.7s",
+   "says": "A Treasury letter of December eighteen sixty-seven admits that \"no special fund has ever been actually set apart.\" The promise was in the law.",
+   "stills": [
+    "E19_48__start.png",
+    "E19_48__mid.png",
+    "E19_48__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_49",
+   "template": "KineticStatement",
+   "span": "339.7s\u2013345.4s",
+   "says": "The fund was not in the Treasury. And the borrowing itself was the third warning.",
+   "stills": [
+    "E19_49__start.png",
+    "E19_49__mid.png",
+    "E19_49__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_50",
+   "template": "NumberCard2",
+   "span": "345.4s\u2013348.7s",
+   "says": "Interest-bearing debt had been about sixty-five million dollars in eighteen sixty.",
+   "stills": [
+    "E19_50__start.png",
+    "E19_50__mid.png",
+    "E19_50__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_51",
+   "template": "NumberCard2",
+   "span": "348.7s\u2013356.2s",
+   "says": "By August eighteen sixty-five it stood at more than two billion, with an annual interest charge of about one hundred and fifty-one million.",
+   "stills": [
+    "E19_51__start.png",
+    "E19_51__mid.png",
+    "E19_51__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_52",
+   "template": "KineticStatement",
+   "span": "356.2s\u2013361.7s",
+   "says": "The coin doors were how a government that paid in paper persuaded lenders to keep lending.",
+   "stills": [
+    "E19_52__start.png",
+    "E19_52__mid.png",
+    "E19_52__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_53",
+   "template": "KineticStatement",
+   "span": "361.7s\u2013366.2s",
+   "says": "Then the argument moved to the courts, and to the long road back to par.",
+   "stills": [
+    "E19_53__start.png",
+    "E19_53__mid.png",
+    "E19_53__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_54",
+   "template": "DocPage",
+   "span": "366.2s\u2013376.7s",
+   "says": "In February eighteen seventy, the Supreme Court held, by one vote, that the legal-tender provision was unconstitutional as applied to debts contracted before the act.",
+   "stills": [
+    "E19_54__start.png",
+    "E19_54__mid.png",
+    "E19_54__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_55",
+   "template": "KineticStatement",
+   "span": "376.7s\u2013386.2s",
+   "says": "Read that scope carefully: the court did not void the notes or the issue. It protected old contracts, the very creditors our farmer had paid in cheap paper.",
+   "stills": [
+    "E19_55__start.png",
+    "E19_55__mid.png",
+    "E19_55__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_56",
+   "template": "PhotoCard",
+   "span": "386.2s\u2013394.5s",
+   "says": "A year later, in May eighteen seventy-one, a five-to-four court reversed it and upheld the acts for contracts before and after passage.",
+   "stills": [
+    "E19_56__start.png",
+    "E19_56__mid.png",
+    "E19_56__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_57",
+   "template": "PhotoCard",
+   "span": "394.5s\u2013397.6s",
+   "says": "Salmon Chase, who had run the Treasury when the notes were issued, dissented, and said of his own earlier opinion that \"this opinion was erroneous.\" Congress had already promised the ending.",
+   "stills": [
+    "E19_57__start.png",
+    "E19_57__mid.png",
+    "E19_57__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_58",
+   "template": "QuoteCard",
+   "span": "397.6s\u2013405.8s",
+   "says": "Salmon Chase, who had run the Treasury when the notes were issued, dissented, and said of his own earlier opinion that \"this opinion was erroneous.\" Congress had already promised the ending.",
+   "stills": [
+    "E19_58__start.png",
+    "E19_58__mid.png",
+    "E19_58__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_59",
+   "template": "QuoteCard",
+   "span": "405.8s\u2013419.3s",
+   "says": "In March eighteen sixty-nine, the Public Credit Act pledged the faith of the United States to pay the notes in coin, and redeem them in coin \"at the earliest practicable period.\" What followed was contraction, then retreat.",
+   "stills": [
+    "E19_59__start.png",
+    "E19_59__mid.png",
+    "E19_59__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_60",
+   "template": "NumberCard2",
+   "span": "419.3s\u2013429.6s",
+   "says": "From eighteen sixty-six, the Treasury retired notes, bringing the total down to three hundred and fifty-six million dollars by February eighteen sixty-eight, when Congress suspended the reduction.",
+   "stills": [
+    "E19_60__start.png",
+    "E19_60__mid.png",
+    "E19_60__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_61",
+   "template": "NumberCard2",
+   "span": "429.6s\u2013443.1s",
+   "says": "After the panic of eighteen seventy-three, notes went back out, to three hundred and eighty-two million dollars. The politics of paper would not die quietly: in eighteen seventy-eight the Greenback Party took more than a million votes and sent fourteen men to Congress.",
+   "stills": [
+    "E19_61__start.png",
+    "E19_61__mid.png",
+    "E19_61__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_62",
+   "template": "NumberCard2",
+   "span": "443.1s\u2013452.7s",
+   "says": "That year Congress halted the contraction for good, at about three hundred and forty-seven million dollars outstanding, and required redeemed notes to be paid out again.",
+   "stills": [
+    "E19_62__start.png",
+    "E19_62__mid.png",
+    "E19_62__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_63",
+   "template": "KineticStatement",
+   "span": "452.7s\u2013459.3s",
+   "says": "The greenback would not be abolished. It would be made good. Now settle the account.",
+   "stills": [
+    "E19_63__start.png",
+    "E19_63__mid.png",
+    "E19_63__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_64",
+   "template": "PhotoCard",
+   "span": "459.3s\u2013468.0s",
+   "says": "On the first of January, eighteen seventy-nine, the Treasury began redeeming the notes in coin, at par, in New York, in sums of not less than fifty dollars.",
+   "stills": [
+    "E19_64__start.png",
+    "E19_64__mid.png",
+    "E19_64__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_65",
+   "template": "KineticStatement",
+   "span": "468.0s\u2013472.3s",
+   "says": "The fund behind that promise had two parts, and the parts matter.",
+   "stills": [
+    "E19_65__start.png",
+    "E19_65__mid.png",
+    "E19_65__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_66",
+   "template": "NumberCard2",
+   "span": "472.3s\u2013476.7s",
+   "says": "About ninety-two million dollars was the net proceeds of bonds sold for gold.",
+   "stills": [
+    "E19_66__start.png",
+    "E19_66__mid.png",
+    "E19_66__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_67",
+   "template": "NumberCard2",
+   "span": "476.7s\u2013480.6s",
+   "says": "About forty-one million more was accumulated surplus.",
+   "stills": [
+    "E19_67__start.png",
+    "E19_67__mid.png",
+    "E19_67__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_68",
+   "template": "NumberCard2",
+   "span": "480.6s\u2013487.8s",
+   "says": "Together, about one hundred and thirty-three million dollars stood earmarked, roughly forty percent of the notes outstanding.",
+   "stills": [
+    "E19_68__start.png",
+    "E19_68__mid.png",
+    "E19_68__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_69",
+   "template": "NumberCard2",
+   "span": "487.8s\u2013496.9s",
+   "says": "And then almost nobody came. By May eighteen seventy-nine, only about four million dollars had been redeemed in coin.",
+   "stills": [
+    "E19_69__start.png",
+    "E19_69__mid.png",
+    "E19_69__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_70",
+   "template": "KineticStatement",
+   "span": "496.9s\u2013503.9s",
+   "says": "Par restored the note instead of killing it. But the road back had its own ledger, running in reverse.",
+   "stills": [
+    "E19_70__start.png",
+    "E19_70__mid.png",
+    "E19_70__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_71",
+   "template": "AnimatedLineChart",
+   "span": "503.9s\u2013515.3s",
+   "says": "Wholesale prices averaged an index of one hundred and eighty-five across eighteen sixty-five, and averaged ninety across eighteen seventy-nine, a fall of about half.",
+   "stills": [
+    "E19_71__start.png",
+    "E19_71__mid.png",
+    "E19_71__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_72",
+   "template": "NumberCard2",
+   "span": "515.3s\u2013522.1s",
+   "says": "A fixed debt therefore cost about double, measured in wholesale goods, at the end of the road as at the start.",
+   "stills": [
+    "E19_72__start.png",
+    "E19_72__mid.png",
+    "E19_72__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_73",
+   "template": "KineticStatement",
+   "span": "522.1s\u2013528.6s",
+   "says": "The farmer with a mortgage now paid in money that kept growing heavier, and his creditor collected the gain.",
+   "stills": [
+    "E19_73__start.png",
+    "E19_73__mid.png",
+    "E19_73__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_74",
+   "template": "KineticStatement",
+   "span": "528.6s\u2013539.9s",
+   "says": "Not all of that fall belongs to resumption alone; output was growing, and prices had been falling before eighteen seventy-five. But the direction of the transfer is not in doubt.",
+   "stills": [
+    "E19_74__start.png",
+    "E19_74__mid.png",
+    "E19_74__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_75",
+   "template": "KineticStatement",
+   "span": "539.9s\u2013551.5s",
+   "says": "So who paid? In the war years, the soldier, the wage-earner, the salary earner, and the old creditor paid, in paper that bought less than its face.",
+   "stills": [
+    "E19_75__start.png",
+    "E19_75__mid.png",
+    "E19_75__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_76",
+   "template": "KineticStatement",
+   "span": "551.5s\u2013564.1s",
+   "says": "Who gained? The debtor who settled in cheap notes, the bondholder who paid par in paper for interest in coin, and the government itself, which fought the war and kept its credit at the customs house.",
+   "stills": [
+    "E19_76__start.png",
+    "E19_76__mid.png",
+    "E19_76__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_77",
+   "template": "KineticStatement",
+   "span": "564.1s\u2013571.2s",
+   "says": "Who walked away clean? The holder who could wait, or convert, until paper and gold were equal again.",
+   "stills": [
+    "E19_77__start.png",
+    "E19_77__mid.png",
+    "E19_77__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_78",
+   "template": "KineticStatement",
+   "span": "571.2s\u2013583.0s",
+   "says": "And mark the unknown honestly. That greatest figure stands in the Treasury record; the exact date on which the peak was reached is not proven, so this episode states the figure and no peak date.",
+   "stills": [
+    "E19_78__start.png",
+    "E19_78__mid.png",
+    "E19_78__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_79",
+   "template": "KineticStatement",
+   "span": "583.0s\u2013587.1s",
+   "says": "An honest ledger states its unknowns in words.",
+   "stills": [
+    "E19_79__start.png",
+    "E19_79__mid.png",
+    "E19_79__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_80",
+   "template": "KineticStatement",
+   "span": "587.1s\u2013595.4s",
+   "says": "The greenback's lesson is not that paper money always fails. This paper was redeemed at par, and then kept in circulation by law.",
+   "stills": [
+    "E19_80__start.png",
+    "E19_80__mid.png",
+    "E19_80__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_81",
+   "template": "KineticStatement",
+   "span": "595.4s\u2013606.3s",
+   "says": "The lesson is narrower, and it is still live. Whenever a government pays in one kind of money and promises another kind to its lenders, the difference lands somewhere.",
+   "stills": [
+    "E19_81__start.png",
+    "E19_81__mid.png",
+    "E19_81__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_82",
+   "template": "KineticStatement",
+   "span": "606.3s\u2013613.0s",
+   "says": "It lands on the people who must accept the paper at face value, and it spares the people standing at the coin doors.",
+   "stills": [
+    "E19_82__start.png",
+    "E19_82__mid.png",
+    "E19_82__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_83",
+   "template": "KineticStatement",
+   "span": "613.0s\u2013623.9s",
+   "says": "So ask of any new money, in any century, the question of this episode. Who is paid in what, who may refuse, and who is protected by an exception in the law?",
+   "stills": [
+    "E19_83__start.png",
+    "E19_83__mid.png",
+    "E19_83__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_84",
+   "template": "KineticStatement",
+   "span": "623.9s\u2013633.1s",
+   "says": "A century after resumption, another American fight over the value of money would again divide its cost by rules, and again the rules would name who paid.",
+   "stills": [
+    "E19_84__start.png",
+    "E19_84__mid.png",
+    "E19_84__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_85",
+   "template": "PhotoCard",
+   "span": "633.1s\u2013635.7s",
+   "says": "Next, on Time and Ledger: THE VOLCKER SHOCK.",
+   "stills": [
+    "E19_85__start.png",
+    "E19_85__mid.png",
+    "E19_85__final.png"
+   ]
+  },
+  {
+   "shot_id": "E19_86",
+   "template": "EndCard",
+   "span": "635.7s\u2013642.2s",
+   "says": "",
+   "stills": [
+    "E19_86__start.png",
+    "E19_86__mid.png",
+    "E19_86__final.png"
+   ]
+  }
+ ],
+ "sheets": [
+  {
+   "file": "sheet-00.jpg",
+   "sha256": "0db8d09d2fe7a497131b86b2dd713bb048def724cb2d25220b5e88aacb53fb8b"
+  },
+  {
+   "file": "sheet-01.jpg",
+   "sha256": "95c07fcc2123f5dace27aad92f2dac2452a9992396027a12ae59ac83c7a46364"
+  },
+  {
+   "file": "sheet-02.jpg",
+   "sha256": "c44a77bf8e55722d3a679c7120afe790a7054ff34c92bb0989fb92a917860470"
+  },
+  {
+   "file": "sheet-03.jpg",
+   "sha256": "25f3a3326db632d246793190c78ae630762a86057f30c34f6b1ed3da4eedaa66"
+  },
+  {
+   "file": "sheet-04.jpg",
+   "sha256": "8c60d4c1dfeacef4c8ee04c6afdd5936e94af7d76ad10fe9e7b8022e82deb4fd"
+  },
+  {
+   "file": "sheet-05.jpg",
+   "sha256": "fad75ee7135ccca276c6e5ab04b404a6c4ed7b644632f8fd95ac1ff9ae77f4c6"
+  },
+  {
+   "file": "sheet-06.jpg",
+   "sha256": "bcc49738ff55330646662e8e249cc9e02cd4947e58e6eb6fb6aa1dabc9bd1d64"
+  },
+  {
+   "file": "sheet-07.jpg",
+   "sha256": "407a36811f9207f0e3cbefbd3c991d9d658633587468b4bbc8159fb1118d8810"
+  },
+  {
+   "file": "sheet-08.jpg",
+   "sha256": "daa6c648b2448c2bce1dec79fe21784b136b2231506ee51da6e4fe171380adfe"
+  },
+  {
+   "file": "sheet-09.jpg",
+   "sha256": "4480a11a22ef8d44195f6b62bccc2862223105ac474eb515812aa5aed027a15a"
+  },
+  {
+   "file": "sheet-10.jpg",
+   "sha256": "2d4fbbdc6830dd92d98379bfc08bfc6c9a2103e42d70f5fb89a39cc2bf6dd8a8"
+  },
+  {
+   "file": "sheet-11.jpg",
+   "sha256": "0e358c3c1987b101f1f8af5fa28e58cbb832b08953f37596e0eeb3fb04750143"
+  },
+  {
+   "file": "sheet-12.jpg",
+   "sha256": "d0bddb601a0ac7f75b9a0076c0d1fa156761ba404aa1368d8089b34b5ff2dc22"
+  },
+  {
+   "file": "sheet-13.jpg",
+   "sha256": "6951ac8da6c83b8ed71711607a10554d96b19fffed86e0b8de64f4804a12031d"
+  },
+  {
+   "file": "sheet-14.jpg",
+   "sha256": "51026c47c22daab05021e741f2a21e6510b45036fed6d065f40c7ed29fd2a0ca"
+  },
+  {
+   "file": "sheet-15.jpg",
+   "sha256": "3c49e8fe41c040f0818be82af92f83fb2201b2995976721c19f05c86f9cfca91"
+  },
+  {
+   "file": "sheet-16.jpg",
+   "sha256": "332e6b777f07e665ecb3060e4e8785daac52de1afb7dfb2520b27f6246f0c87d"
+  },
+  {
+   "file": "sheet-17.jpg",
+   "sha256": "eec50f793dd01928a199116eacfade670e796c766493f53c7a1db14d1fa23631"
+  },
+  {
+   "file": "sheet-18.jpg",
+   "sha256": "5ae71fa27f562ef988d9f6c1ce6bffed56542bde9deaef7c3d6ea3e3e8863251"
+  },
+  {
+   "file": "sheet-19.jpg",
+   "sha256": "5f240e3ec90758a886e0393a1345a993bbfa0c687fb89a8ea5e6dec105f4076f"
+  },
+  {
+   "file": "sheet-20.jpg",
+   "sha256": "700be3775d9744a6020dbe613ea4fa21597c5368e1bc95a02d0de5f1c714083e"
+  },
+  {
+   "file": "sheet-21.jpg",
+   "sha256": "01ad116b3e7d47105ed7622d9a348895676b9b830c572fd928bfdad23c0d7add"
+  },
+  {
+   "file": "sheet-22.jpg",
+   "sha256": "a7d062ef03780d4da647438d24c1b400935440e811f9f05484158c6e80f1d9c7"
+  },
+  {
+   "file": "sheet-23.jpg",
+   "sha256": "bddf80c762a914c20af077fbdd89c52aa540e4d36ca4ee10ec2751ed76dc89fd"
+  },
+  {
+   "file": "sheet-24.jpg",
+   "sha256": "1436748efd8bd7a136c5c7d943091fce4b45cf11d919cb6d23f628149a7331bd"
+  },
+  {
+   "file": "sheet-25.jpg",
+   "sha256": "6c6f8f54d07b426ad950d0a970657c837620f78b6364f0f1ef57faddac2f40c6"
+  },
+  {
+   "file": "sheet-26.jpg",
+   "sha256": "e7a00d126335dd616ddf9de79dd333961e94f426aa492f26769f4b0e9a4065ac"
+  },
+  {
+   "file": "sheet-27.jpg",
+   "sha256": "4a8514aa583164ff40c2cf5d8e13491cca365f538e558ab91443d00831b2438e"
+  },
+  {
+   "file": "sheet-28.jpg",
+   "sha256": "01ccbad778cf0521d3a89b144831cc22a35d380a4dfe44512a98e900a13e2eb5"
+  }
+ ],
+ "questions_file": "questions.json",
+ "questions_sha256": "d5693d9cb07b931da993851658f55435a0475daeb68ec1bb3c45a053828aee5e",
+ "questions": 22
+}

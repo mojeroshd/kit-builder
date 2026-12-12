@@ -109,22 +109,6 @@
     "count": 4,
     "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
    }
-  },
-  {
-   "video_id": "DawbL3gTHMA",
-   "transcript": {
-    "artifact": "comparison/transcripts/DawbL3gTHMA.txt",
-    "sha256": "82609523dbffbe4f40d572be61c2f41b7485daa708f958845739bba56317595e",
-    "origin": "agent_fetched",
-    "method": "yt-dlp captions",
-    "date": "2026-12-11"
-   },
-   "comments": {
-    "artifact": "comparison/comments/DawbL3gTHMA/comments.json",
-    "sha256": "179f4ad37d567f3159a0e9fee62862f0cafbd2d7cdbebb4bb762dd3a635c3130",
-    "count": 0,
-    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
-   }
   }
  ]
 }

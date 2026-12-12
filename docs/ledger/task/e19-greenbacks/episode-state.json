@@ -117,22 +117,6 @@
               "sha256": "68e66d8d2d173bbf062890b6a265aecd0bcd68a54a73e4377f047f03d1f5df42"
             },
             "video_id": "mcnSl80y_Bk"
-          },
-          {
-            "comments": {
-              "artifact": "comparison/comments/DawbL3gTHMA/comments.json",
-              "count": 0,
-              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
-              "sha256": "179f4ad37d567f3159a0e9fee62862f0cafbd2d7cdbebb4bb762dd3a635c3130"
-            },
-            "transcript": {
-              "artifact": "comparison/transcripts/DawbL3gTHMA.txt",
-              "date": "2026-12-11",
-              "method": "yt-dlp captions",
-              "origin": "agent_fetched",
-              "sha256": "82609523dbffbe4f40d572be61c2f41b7485daa708f958845739bba56317595e"
-            },
-            "video_id": "DawbL3gTHMA"
           }
         ]
       },
@@ -145,32 +129,22 @@
           },
           "status": "done"
         },
-        "thumbnails_3": {
-          "evidence": [
-            {
-              "artifact": "publication/T1.jpg",
-              "sha256": "50fe1afde41cf16a9a3bd3e824fde7c77ef11787cb33fc0e90dcdd5b4b20663f"
-            },
-            {
-              "artifact": "publication/T2.jpg",
-              "sha256": "13068c017b6d89f53db7f88866f9323c4b1cf8e5c5c2e82ed417c157c089da5b"
-            },
-            {
-              "artifact": "publication/T3.jpg",
-              "sha256": "9118876a82cea73721f8cfbca5145e4ea35717258f434bb41143959f45bbe046"
-            }
-          ],
+        "thumbnail": {
+          "evidence": {
+            "artifact": "publication/T1.jpg",
+            "sha256": "50fe1afde41cf16a9a3bd3e824fde7c77ef11787cb33fc0e90dcdd5b4b20663f"
+          },
           "status": "done"
         },
-        "titles_3": {
+        "title": {
           "evidence": {
-            "artifact": "publication/titles.md",
-            "sha256": "7579200b0e0bd9450afedaacc9090264ad5da8ef5403be0e581acc373648f892"
+            "artifact": "publication/title.md",
+            "sha256": "10285bce22f5a4d0c87fd1931a4075c4b9236e11f14a7f151a1b30b54117d6b3"
           },
           "status": "done"
         }
       },
-      "prev_digest": "d69dff74136c56fb347d8024d20650a14e1935d4d35b3b39249dc7ae3d9e2dc1",
+      "prev_digest": "071b154d2ccf92aad1c16e5eca885d303aea45ca1d81ce0f2785de77df8193e5",
       "recorded_by": "main-agent",
       "sealed_on": "2026-12-11T19:47:24+00:00",
       "sha256": "375ddfdc3f45677f8967bc49891ed37ac85fe19d4a50d836f61409a714599c1e"
@@ -222,7 +196,7 @@
         "artifact": "build/preflight-record.json",
         "sha256": "951e406ca14c454418e4bf628614733a978a6a409b5eda307b1696da378eac7a"
       },
-      "prev_digest": "841ef33755104d77ecbe56b5ed85b26c22ea6367957d54a5a444e65651647b08",
+      "prev_digest": "58c477142cb13537f9bf69d2f487700bd3fbf91198a2c475bb46d9705343a26f",
       "recorded_by": "main-agent",
       "seal_diff": {
         "asset_overrides": [],
@@ -291,7 +265,7 @@
           "status": "done"
         }
       },
-      "prev_digest": "45620c084a36a641cc7185d123df71076da6bdf5b4cf03816b404280d8e19603",
+      "prev_digest": "19c98ac1f80cb3e2ca46fc09fc6d324c6ecef641fc7612b558e81293bcb4b4b2",
       "recorded_by": "main-agent",
       "sealed_on": "2026-12-11T19:48:09+00:00",
       "sha256": "4fb925cdb4135f98d690cf575b28e8921545ab3e2c42edc6fea4e65416e42e42"
@@ -325,8 +299,8 @@
         },
         "demand_evidence": {
           "evidence": {
-            "artifact": "demand/trends-what-were-greenbacks/trends-2026-12-11.json",
-            "sha256": "bf017155a92d0e26629938cf7f9fb935b33edc140e1fe37625ac2f0732b7c277"
+            "artifact": "demand/outlier-what-were-greenbacks/outlier-2026-12-11.json",
+            "sha256": "61bd9506f20854b5bd32b6e8674e89214b44666145e444f0fc4130922f97c1cd"
           },
           "status": "done"
         }
@@ -368,11 +342,11 @@
           "status": "done"
         }
       },
-      "prev_digest": "61f4c415b7e2ca3e87008b66ea1bd619b14af5539e88a22de095c5f441ae8b67",
+      "prev_digest": "6bbe840ca4586ab599f403ea22179d2058b39c766c2aef559c6495128a2699c5",
       "recorded_by": "main-agent",
       "sealed_on": "2026-12-11T19:55:22+00:00",
       "sha256": "35e78f3789f57a1b2a05538724829f59beef4c7ca51a20bbd3086b61704f499d"
     }
   },
-  "state_sha256": "f5971522d62b4c38b45cf56006ecf2276ac65ef3e6d329d902a87538defae658"
+  "state_sha256": "550014ed70f108a5857b378888ac75183856942bdc86d1c043592b034d46dda8"
 }
