@@ -163,6 +163,147 @@
       "sealed_on": "2026-12-11T19:47:24+00:00",
       "sha256": "375ddfdc3f45677f8967bc49891ed37ac85fe19d4a50d836f61409a714599c1e"
     },
+    "full_render": {
+      "artifact": "build/full-render-record.json",
+      "attestations": [],
+      "cold_review": {
+        "file_sha256": "7a34ec087c47c78733c8ea80e413d2c78774e5a3c6eebee3b603de77d68f1fb5",
+        "routes": [
+          "gemini-api"
+        ],
+        "triage_ref": "build/cold-review-triage.json",
+        "triage_sha256": "7a3b6d86c1a17d8264866213ee0181fa34476830d0b2a56101a95bec96f0725a"
+      },
+      "date": "2026-12-11",
+      "line_checklist": {
+        "cold_review": {
+          "evidence": {
+            "artifact": "build/cold-review-triage.json",
+            "sha256": "7a3b6d86c1a17d8264866213ee0181fa34476830d0b2a56101a95bec96f0725a"
+          },
+          "status": "done"
+        },
+        "final_checks": {
+          "evidence": {
+            "artifact": "build/run-record.json",
+            "sha256": "ac441d3c72544d65036b3094d4f32527ac5f287bcac7ff570ab1fc77388257ed"
+          },
+          "status": "done"
+        },
+        "render_complete": {
+          "evidence": {
+            "artifact": "build/full-render-record.json",
+            "sha256": "bbd9f50bb95b4b08b2a9fe5fe6e277177ffbbc3b65a32ec5b50520b021c0d8b0"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "40e5fb92dc65970e33a09ead39fd3f21b295b8dbe229cb90a6cca2c9ed7c8a4d",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-12T02:33:30+00:00",
+      "sha256": "bbd9f50bb95b4b08b2a9fe5fe6e277177ffbbc3b65a32ec5b50520b021c0d8b0",
+      "stills_review": {
+        "muted_probe": {
+          "questions": 22,
+          "results": [
+            {
+              "qid": "Q-E19_01",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_02",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_15",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_17",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_26",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_27",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_32",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_33",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_41",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_43",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_46",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_50",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_51",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_60",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_61",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_62",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_66",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_67",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_68",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_69",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_71",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E19_72",
+              "verdict": "match"
+            }
+          ]
+        },
+        "pack_ref": "build/stills-pack/pack.json",
+        "pack_sha256": "8ba3ad4f6fde6524d485f8fcb4907a25c14853e44c56becaa933336af86ff47d",
+        "routes": [
+          "gemini-api"
+        ],
+        "triage_ref": "build/stills-review-triage.json"
+      }
+    },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
       "attestations": [],
@@ -362,5 +503,5 @@
       "sha256": "35e78f3789f57a1b2a05538724829f59beef4c7ca51a20bbd3086b61704f499d"
     }
   },
-  "state_sha256": "e800f1bf70e089c64d513f21e6bb65315b329b74ae7b355e6bd63253ce9274bf"
+  "state_sha256": "7888f346ce13211b0457c810d40876627ec2184806155a515e8a4abf04492db2"
 }

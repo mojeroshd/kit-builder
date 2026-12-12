@@ -1,0 +1,62 @@
+{
+ "episode": "E19 \u2014 The Greenbacks",
+ "date": "2026-12-11",
+ "render": {
+  "workflow": "render",
+  "run_id": 48905682219,
+  "branch": "episode/e19",
+  "chunk_frames": 900,
+  "inputs_sha256": "5cb3ce2c3c280f76034fcab6da59e405e0189489c901df95213a8bea98078cbb",
+  "conclusion": "success",
+  "note": "Re-render of run 48891455908 (also success, film 9950644a\u2026) after its artifacts were deleted before the run-record pull; same mistake as E18. Inputs prerelease and run artifacts deleted after pull, remaining count 0 (privacy, owner 2026-12-10)."
+ },
+ "deliverable": {
+  "file": "final.mp4",
+  "sha256": "7a34ec087c47c78733c8ea80e413d2c78774e5a3c6eebee3b603de77d68f1fb5",
+  "bytes": 825894064,
+  "duration_s": 642.176,
+  "frames": 19265,
+  "resolution": "1920x1080",
+  "fps": 30
+ },
+ "run_record": {
+  "artifact": "build/run-record.json",
+  "sha256": "ac441d3c72544d65036b3094d4f32527ac5f287bcac7ff570ab1fc77388257ed"
+ },
+ "inputs": {
+  "preflight_record_sha256": "63320f984900b6eafa1d5cb7f2f1ae00dc08b2c971f0a1d863cd84f6514cf2dd"
+ },
+ "gates": {
+  "determinism": "86/86 PASS (spot-check)",
+  "check_render": "PASS",
+  "final_gates": "PASS bound to film sha256"
+ },
+ "review_copy": {
+  "file": "review-480p.mp4",
+  "bytes": 16249163,
+  "sha256": "a380684628e3acd9993b6b02ff739282170d77f18d403e32095642abd16c22cb",
+  "resolution": "854x480"
+ },
+ "cold_review": {
+  "routes": [
+   "gemini-api"
+  ],
+  "triage_ref": "build/cold-review-triage.json",
+  "triage_sha256": "7a3b6d86c1a17d8264866213ee0181fa34476830d0b2a56101a95bec96f0725a",
+  "accepted_defects": 3
+ },
+ "stills_review": {
+  "routes": [
+   "gemini-api"
+  ],
+  "pack_sha256": "8ba3ad4f6fde6524d485f8fcb4907a25c14853e44c56becaa933336af86ff47d",
+  "muted_probe": "22/22 match",
+  "accepted_defects": 4
+ },
+ "captions": {
+  "file": "build/captions.srt",
+  "file_sha256": "9df1226c7189d61ba83b57d1bc2d128193bb321cabec20a98cf402fcc35c937e",
+  "language": "en",
+  "cues": 120
+ }
+}
