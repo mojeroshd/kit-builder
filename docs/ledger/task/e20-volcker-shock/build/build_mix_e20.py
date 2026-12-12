@@ -129,6 +129,8 @@ def loudnorm_two_pass_wav(src, dst):
         run(["ffmpeg", "-y", "-v", "error", "-i", str(cur), "-af", args,
              "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(out)])
         i_db, _ = measure_loudness(out)
+        if cur != src and cur != out:
+            cur.unlink(missing_ok=True)
         if abs(i_db - LOUDNORM_TARGET) <= 0.25:
             if out != dst:
                 shutil.move(str(out), str(dst))
@@ -193,6 +195,8 @@ def main():
 
     narr_cat = narr_full
     bed_cat = bed_full
+    for _f in (BED_WAV, narr_full_w, bed_full_w):
+        _f.unlink(missing_ok=True)
     hop = int(0.05 * SR)
     nh = len(narr_cat) // hop
     nw_ = np.array([rms_db(narr_cat[i * hop:(i + 1) * hop])

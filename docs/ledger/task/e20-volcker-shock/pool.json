@@ -18,12 +18,25 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "House on suburban street in Sunshine, Victoria",
-   "narration_line": "E20_002 \u2014 For many buyers, that already feels like a wall. Now hold that wall up against October nineteen eighty-one.",
+   "narration_line": "E20_002 \u2014 For many buyers, that already feels like a wall.",
    "credit": "Philip Mallis",
    "content_class": "photograph",
    "license": "CC BY-SA 2.0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3AHouse_on_suburban_street_in_Sunshine%2C_Victoria.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AHouse_on_suburban_street_in_Sunshine%2C_Victoria.jpg",
+   "face_none": true
+  },
+  "fed-gate": {
+   "file": "fed-gate.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The Federal Reserve headquarters in Washington, DC",
+   "narration_line": "E20_003 \u2014 Now hold that wall up against October nineteen eighty-one.",
+   "credit": "Dan Smith",
+   "content_class": "photograph",
+   "license": "CC BY-SA 2.5",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFederal_Reserve.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFederal_Reserve.jpg",
    "face_none": true
   },
   "mortgage-house-2": {

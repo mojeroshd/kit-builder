@@ -264,7 +264,7 @@
         "synthesis_requests": 2,
         "tts_journal": {
           "artifact": "build/voice/tts-journal.jsonl",
-          "sha256": "ec4e7f40343ea75b5d54feae35425c35d98639f9335e2253d01bb9d06bcbde36"
+          "sha256": "022e18d599aff2d99b5521092039cfa55aa912f0119da9fbc81796539d41e5cc"
         }
       },
       "date": "2026-12-12",
@@ -279,7 +279,7 @@
         "single_take": {
           "evidence": {
             "artifact": "build/voice/tts-journal.jsonl",
-            "sha256": "ec4e7f40343ea75b5d54feae35425c35d98639f9335e2253d01bb9d06bcbde36"
+            "sha256": "022e18d599aff2d99b5521092039cfa55aa912f0119da9fbc81796539d41e5cc"
           },
           "status": "done"
         }
@@ -290,5 +290,5 @@
       "sha256": "be66657d1b2c4f1ebe5f7f317f7e34936bdbfcafcc838068230ad2e0644a55ea"
     }
   },
-  "state_sha256": "f6e1f0914695be8bece720a37978d57bd86e086f9f7c78ebdb186f3304820f9b"
+  "state_sha256": "1505beb5a1f4d12e58a889a9022de1c21bd787bbb984f324dcb0ed565b215477"
 }

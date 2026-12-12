@@ -51,18 +51,15 @@
   {
    "shot_id": "E20_02",
    "start": 12.2,
-   "end": 19.84,
-   "duration_s": 7.64,
+   "end": 15.84,
+   "duration_s": 3.64,
    "narration": {
-    "cue_ids": [
-     "E20_002",
-     "E20_003"
-    ]
+    "cue_id": "E20_002"
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "For many buyers, that already feels like a wall. Now hold that wall up against October nineteen eighty-one.",
+     "text": "For many buyers, that already feels like a wall.",
      "words": [
       {
        "text": "For",
@@ -99,46 +96,10 @@
       {
        "text": "wall.",
        "at": 2.42
-      },
-      {
-       "text": "Now",
-       "at": 3.64
-      },
-      {
-       "text": "hold",
-       "at": 3.84
-      },
-      {
-       "text": "that",
-       "at": 4.22
-      },
-      {
-       "text": "wall",
-       "at": 4.48
-      },
-      {
-       "text": "up",
-       "at": 4.82
-      },
-      {
-       "text": "against",
-       "at": 5.08
-      },
-      {
-       "text": "October",
-       "at": 5.48
-      },
-      {
-       "text": "nineteen",
-       "at": 6.02
-      },
-      {
-       "text": "eighty-one.",
-       "at": 7.54
       }
      ],
      "zone": "center",
-     "out": 7.64
+     "out": 3.64
     },
     "focal": {
      "x": 0.5,
@@ -153,6 +114,36 @@
   },
   {
    "shot_id": "E20_03",
+   "start": 15.84,
+   "end": 19.84,
+   "duration_s": 4.0,
+   "narration": {
+    "cue_id": "E20_003"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "OCTOBER 1981",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 4.0,
+     "subline": "THE WALL, HIGHER"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "fed-gate",
+   "asset": {
+    "file": "fed-gate.jpg"
+   },
+   "credit": "Dan Smith"
+  },
+  {
+   "shot_id": "E20_04",
    "start": 19.84,
    "end": 28.94,
    "duration_s": 9.1,
@@ -197,7 +188,7 @@
    "credit": "Rick Obst"
   },
   {
-   "shot_id": "E20_04",
+   "shot_id": "E20_05",
    "start": 28.94,
    "end": 36.26,
    "duration_s": 7.32,
@@ -242,7 +233,7 @@
    "credit": "Joe Haupt from USA"
   },
   {
-   "shot_id": "E20_05",
+   "shot_id": "E20_06",
    "start": 36.26,
    "end": 46.32,
    "duration_s": 10.06,
@@ -290,7 +281,7 @@
    "credit": "Rick Obst"
   },
   {
-   "shot_id": "E20_06",
+   "shot_id": "E20_07",
    "start": 46.32,
    "end": 51.32,
    "duration_s": 5.0,
@@ -374,7 +365,7 @@
    "credit": "Tim Evanson"
   },
   {
-   "shot_id": "E20_07",
+   "shot_id": "E20_08",
    "start": 51.32,
    "end": 62.1,
    "duration_s": 10.78,
@@ -529,7 +520,7 @@
    "credit": "Beyond My Ken"
   },
   {
-   "shot_id": "E20_08",
+   "shot_id": "E20_09",
    "start": 62.1,
    "end": 68.28,
    "duration_s": 6.18,
@@ -628,7 +619,7 @@
    "credit": "CEphoto, Uwe Aranas"
   },
   {
-   "shot_id": "E20_09",
+   "shot_id": "E20_10",
    "start": 68.28,
    "end": 75.154,
    "duration_s": 6.874,
@@ -736,7 +727,7 @@
    "credit": "Frank John Aleksandrowicz"
   },
   {
-   "shot_id": "E20_10",
+   "shot_id": "E20_11",
    "start": 75.154,
    "end": 84.654,
    "duration_s": 9.5,
@@ -876,7 +867,7 @@
    "credit": "David Hiser"
   },
   {
-   "shot_id": "E20_11",
+   "shot_id": "E20_12",
    "start": 84.654,
    "end": 90.094,
    "duration_s": 5.44,
@@ -910,7 +901,7 @@
    "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E20_12",
+   "shot_id": "E20_13",
    "start": 90.094,
    "end": 98.554,
    "duration_s": 8.46,
@@ -955,7 +946,7 @@
    "credit": "Warren K. Leffler"
   },
   {
-   "shot_id": "E20_13",
+   "shot_id": "E20_14",
    "start": 98.554,
    "end": 105.234,
    "duration_s": 6.68,
@@ -1067,7 +1058,7 @@
    "credit": "Ceeseven"
   },
   {
-   "shot_id": "E20_14",
+   "shot_id": "E20_15",
    "start": 105.234,
    "end": 108.494,
    "duration_s": 3.26,
@@ -1135,7 +1126,7 @@
    "credit": "Federalreserve"
   },
   {
-   "shot_id": "E20_15",
+   "shot_id": "E20_16",
    "start": 108.494,
    "end": 120.694,
    "duration_s": 12.2,
@@ -1165,7 +1156,7 @@
    "credit": "Federalreserve"
   },
   {
-   "shot_id": "E20_16",
+   "shot_id": "E20_17",
    "start": 120.694,
    "end": 133.834,
    "duration_s": 13.14,
@@ -1210,144 +1201,128 @@
    "credit": "Noclip"
   },
   {
-   "shot_id": "E20_17",
+   "shot_id": "E20_18",
    "start": 133.834,
-   "end": 135.854,
-   "duration_s": 2.02,
+   "end": 137.274,
+   "duration_s": 3.44,
    "narration": {
-    "cue_id": "E20_021"
+    "cue_ids": [
+     "E20_021",
+     "E20_022"
+    ]
    },
    "template": "QuoteCard",
    "props": {
     "quote": {
-     "text": "\"Saturday Night Special\"",
+     "text": "\"Markets called it the Saturday Night Special.\"",
      "reveal": [
       0.05,
       0.35
      ],
-     "out": 2.02
+     "out": 3.44
     },
     "attribution": {
-     "text": "MARKETS · OCTOBER 1979",
+     "text": "OCTOBER 1979",
      "reveal": [
       0.2,
       0.4
      ],
-     "out": 2.02
+     "out": 3.44
     }
    }
   },
   {
-   "shot_id": "E20_18",
-   "start": 135.854,
-   "end": 144.429,
-   "duration_s": 8.575,
+   "shot_id": "E20_19",
+   "start": 137.274,
+   "end": 144.4288,
+   "duration_s": 7.155,
    "narration": {
-    "cue_ids": [
-     "E20_022",
-     "E20_023"
-    ]
+    "cue_id": "E20_023"
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The name was theater. The mechanism was arithmetic: make reserves scarce, and let the price of money go where it had to go.",
+     "text": "The mechanism was arithmetic: make reserves scarce, and let the price of money go where it had to go.",
      "words": [
       {
        "text": "The",
-       "at": 0.556
-      },
-      {
-       "text": "name",
-       "at": 0.64
-      },
-      {
-       "text": "was",
-       "at": 0.86
-      },
-      {
-       "text": "theater.",
-       "at": 1.06
-      },
-      {
-       "text": "The",
-       "at": 1.886
+       "at": 0.466
       },
       {
        "text": "mechanism",
-       "at": 2.0
+       "at": 0.58
       },
       {
        "text": "was",
-       "at": 2.46
+       "at": 1.04
       },
       {
        "text": "arithmetic:",
-       "at": 2.78
+       "at": 1.36
       },
       {
        "text": "make",
-       "at": 3.926
+       "at": 2.506
       },
       {
        "text": "reserves",
-       "at": 4.1
+       "at": 2.68
       },
       {
        "text": "scarce,",
-       "at": 4.46
+       "at": 3.04
       },
       {
        "text": "and",
-       "at": 4.9
+       "at": 3.48
       },
       {
        "text": "let",
-       "at": 5.36
+       "at": 3.94
       },
       {
        "text": "the",
-       "at": 5.5
+       "at": 4.08
       },
       {
        "text": "price",
-       "at": 5.64
+       "at": 4.22
       },
       {
        "text": "of",
-       "at": 5.88
+       "at": 4.46
       },
       {
        "text": "money",
-       "at": 5.98
+       "at": 4.56
       },
       {
        "text": "go",
-       "at": 6.2
+       "at": 4.78
       },
       {
        "text": "where",
-       "at": 6.48
+       "at": 5.06
       },
       {
        "text": "it",
-       "at": 6.695
+       "at": 5.275
       },
       {
        "text": "had",
-       "at": 6.855
+       "at": 5.435
       },
       {
        "text": "to",
-       "at": 7.035
+       "at": 5.615
       },
       {
        "text": "go.",
-       "at": 7.195
+       "at": 5.775
       }
      ],
      "zone": "center",
-     "out": 8.575
+     "out": 7.155
     },
     "focal": {
      "x": 0.5,
@@ -1361,9 +1336,9 @@
    "credit": "AgnosticPreachersKid"
   },
   {
-   "shot_id": "E20_19",
-   "start": 144.429,
-   "end": 155.249,
+   "shot_id": "E20_20",
+   "start": 144.4288,
+   "end": 155.2488,
    "duration_s": 10.82,
    "narration": {
     "cue_ids": [
@@ -1516,9 +1491,9 @@
    "credit": "Unknown author Unknown author or not provided"
   },
   {
-   "shot_id": "E20_20",
-   "start": 155.249,
-   "end": 164.189,
+   "shot_id": "E20_21",
+   "start": 155.2488,
+   "end": 164.1887,
    "duration_s": 8.94,
    "narration": {
     "cue_ids": [
@@ -1656,9 +1631,9 @@
    "credit": "JHerbstman"
   },
   {
-   "shot_id": "E20_21",
-   "start": 164.189,
-   "end": 166.849,
+   "shot_id": "E20_22",
+   "start": 164.1887,
+   "end": 166.8487,
    "duration_s": 2.66,
    "narration": {
     "cue_id": "E20_028"
@@ -1724,8 +1699,8 @@
    "credit": "Hibbard, Charles J"
   },
   {
-   "shot_id": "E20_22",
-   "start": 166.849,
+   "shot_id": "E20_23",
+   "start": 166.8487,
    "end": 172.8888,
    "duration_s": 6.04,
    "narration": {
@@ -1840,9 +1815,9 @@
    "credit": "Alexandra Studios"
   },
   {
-   "shot_id": "E20_23",
+   "shot_id": "E20_24",
    "start": 172.8888,
-   "end": 179.229,
+   "end": 179.2288,
    "duration_s": 6.34,
    "narration": {
     "cue_id": "E20_029"
@@ -1944,9 +1919,9 @@
    "credit": "Jim Evans"
   },
   {
-   "shot_id": "E20_24",
-   "start": 179.229,
-   "end": 182.129,
+   "shot_id": "E20_25",
+   "start": 179.2288,
+   "end": 182.1287,
    "duration_s": 2.9,
    "narration": {
     "cue_id": "E20_030"
@@ -2004,9 +1979,9 @@
    "credit": "Famartin"
   },
   {
-   "shot_id": "E20_25",
-   "start": 182.129,
-   "end": 187.129,
+   "shot_id": "E20_26",
+   "start": 182.1287,
+   "end": 187.1287,
    "duration_s": 5.0,
    "narration": {
     "cue_id": "E20_031"
@@ -2049,9 +2024,9 @@
    "credit": "Farragutful"
   },
   {
-   "shot_id": "E20_26",
-   "start": 187.129,
-   "end": 191.029,
+   "shot_id": "E20_27",
+   "start": 187.1287,
+   "end": 191.0288,
    "duration_s": 3.9,
    "narration": {
     "cue_id": "E20_032"
@@ -2094,9 +2069,9 @@
    "credit": "John H. White"
   },
   {
-   "shot_id": "E20_27",
-   "start": 191.029,
-   "end": 198.489,
+   "shot_id": "E20_28",
+   "start": 191.0288,
+   "end": 198.4888,
    "duration_s": 7.46,
    "narration": {
     "cue_id": "E20_033"
@@ -2124,9 +2099,9 @@
    "credit": "The White House"
   },
   {
-   "shot_id": "E20_28",
-   "start": 198.489,
-   "end": 205.549,
+   "shot_id": "E20_29",
+   "start": 198.4888,
+   "end": 205.5488,
    "duration_s": 7.06,
    "narration": {
     "cue_ids": [
@@ -2157,9 +2132,9 @@
    "credit": "Edmond J. Safra Center for Ethics"
   },
   {
-   "shot_id": "E20_29",
-   "start": 205.549,
-   "end": 212.529,
+   "shot_id": "E20_30",
+   "start": 205.5488,
+   "end": 212.5288,
    "duration_s": 6.98,
    "narration": {
     "cue_id": "E20_036"
@@ -2202,8 +2177,8 @@
    "credit": "Azamus2011"
   },
   {
-   "shot_id": "E20_30",
-   "start": 212.529,
+   "shot_id": "E20_31",
+   "start": 212.5288,
    "end": 219.503,
    "duration_s": 6.974,
    "narration": {
@@ -2247,7 +2222,7 @@
    "credit": "Jeffrey Beall"
   },
   {
-   "shot_id": "E20_31",
+   "shot_id": "E20_32",
    "start": 219.503,
    "end": 229.023,
    "duration_s": 9.52,
@@ -2295,7 +2270,7 @@
    "credit": "L Maule"
   },
   {
-   "shot_id": "E20_32",
+   "shot_id": "E20_33",
    "start": 229.023,
    "end": 241.603,
    "duration_s": 12.58,
@@ -2316,10 +2291,6 @@
        "value": 0
       },
       {
-       "at": 6.38,
-       "value": 14.8
-      },
-      {
        "at": 9.98,
        "value": 13.5
       }
@@ -2328,7 +2299,7 @@
      "claim": "C12"
     },
     "label": {
-     "text": "CPI · 1980 AVERAGE",
+     "text": "CPI · 1980 AVERAGE · PEAK 14.8%",
      "reveal": [
       0.0,
       0.7
@@ -2347,7 +2318,7 @@
    "credit": "Erik Calonius"
   },
   {
-   "shot_id": "E20_33",
+   "shot_id": "E20_34",
    "start": 241.603,
    "end": 246.603,
    "duration_s": 5.0,
@@ -2392,7 +2363,7 @@
    "credit": "Erik Calonius"
   },
   {
-   "shot_id": "E20_34",
+   "shot_id": "E20_35",
    "start": 246.603,
    "end": 251.463,
    "duration_s": 4.86,
@@ -2483,7 +2454,7 @@
    "credit": "Warren LeMay"
   },
   {
-   "shot_id": "E20_35",
+   "shot_id": "E20_36",
    "start": 251.463,
    "end": 253.643,
    "duration_s": 2.18,
@@ -2539,7 +2510,7 @@
    "credit": "Shixart1985"
   },
   {
-   "shot_id": "E20_36",
+   "shot_id": "E20_37",
    "start": 253.643,
    "end": 263.103,
    "duration_s": 9.46,
@@ -2584,7 +2555,7 @@
    "credit": "David E. Lucas"
   },
   {
-   "shot_id": "E20_37",
+   "shot_id": "E20_38",
    "start": 263.103,
    "end": 266.243,
    "duration_s": 3.14,
@@ -2648,7 +2619,7 @@
    "credit": "Chris Light"
   },
   {
-   "shot_id": "E20_38",
+   "shot_id": "E20_39",
    "start": 266.243,
    "end": 270.523,
    "duration_s": 4.28,
@@ -2716,7 +2687,7 @@
    "credit": "Seattle Municipal Archives from Seattle, WA"
   },
   {
-   "shot_id": "E20_39",
+   "shot_id": "E20_40",
    "start": 270.523,
    "end": 273.383,
    "duration_s": 2.86,
@@ -2768,7 +2739,7 @@
    "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E20_40",
+   "shot_id": "E20_41",
    "start": 273.383,
    "end": 276.923,
    "duration_s": 3.54,
@@ -2828,7 +2799,7 @@
    "credit": "John H. White"
   },
   {
-   "shot_id": "E20_41",
+   "shot_id": "E20_42",
    "start": 276.923,
    "end": 284.403,
    "duration_s": 7.48,
@@ -2873,7 +2844,7 @@
    "credit": "European Coal and Steel Community"
   },
   {
-   "shot_id": "E20_42",
+   "shot_id": "E20_43",
    "start": 284.403,
    "end": 291.257,
    "duration_s": 6.854,
@@ -2918,10 +2889,10 @@
    "credit": "Joe Clark"
   },
   {
-   "shot_id": "E20_43",
+   "shot_id": "E20_44",
    "start": 291.257,
-   "end": 296.958,
-   "duration_s": 5.701,
+   "end": 296.9575,
+   "duration_s": 5.7,
    "narration": {
     "cue_id": "E20_053"
    },
@@ -2940,7 +2911,7 @@
        "value": 10.8
       }
      ],
-     "out": 5.701,
+     "out": 5.7,
      "claim": "C13"
     },
     "label": {
@@ -2949,7 +2920,7 @@
       1.44,
       2.1399999999999997
      ],
-     "out": 5.701
+     "out": 5.7
     },
     "focal": {
      "x": 0.5,
@@ -2963,9 +2934,9 @@
    "credit": "John H. White"
   },
   {
-   "shot_id": "E20_44",
-   "start": 296.958,
-   "end": 303.438,
+   "shot_id": "E20_45",
+   "start": 296.9575,
+   "end": 303.4375,
    "duration_s": 6.48,
    "narration": {
     "cue_id": "E20_054"
@@ -2977,11 +2948,11 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.539,
+       "at": 0.54,
        "value": 0
       },
       {
-       "at": 2.839,
+       "at": 2.84,
        "value": 2.83
       }
      ],
@@ -2991,8 +2962,8 @@
     "label": {
      "text": "PAYROLLS FELL · JULY 1981 TO DECEMBER 1982",
      "reveal": [
-      0.539,
-      1.2389999999999999
+      0.54,
+      1.24
      ],
      "out": 6.48
     },
@@ -3008,9 +2979,9 @@
    "credit": "Tyne & Wear Archives & Museums"
   },
   {
-   "shot_id": "E20_45",
-   "start": 303.438,
-   "end": 308.958,
+   "shot_id": "E20_46",
+   "start": 303.4375,
+   "end": 308.9575,
    "duration_s": 5.52,
    "narration": {
     "cue_ids": [
@@ -3057,7 +3028,7 @@
       },
       {
        "text": "borrowed",
-       "at": 2.139
+       "at": 2.14
       },
       {
        "text": "in",
@@ -3081,7 +3052,7 @@
       },
       {
        "text": "rising",
-       "at": 4.079
+       "at": 4.08
       },
       {
        "text": "land.",
@@ -3103,9 +3074,9 @@
    "credit": "Tequask"
   },
   {
-   "shot_id": "E20_46",
-   "start": 308.958,
-   "end": 314.478,
+   "shot_id": "E20_47",
+   "start": 308.9575,
+   "end": 314.4775,
    "duration_s": 5.52,
    "narration": {
     "cue_id": "E20_057"
@@ -3121,47 +3092,47 @@
       },
       {
        "text": "high",
-       "at": 0.179
+       "at": 0.18
       },
       {
        "text": "rates,",
-       "at": 0.419
+       "at": 0.42
       },
       {
        "text": "an",
-       "at": 1.039
+       "at": 1.04
       },
       {
        "text": "overvalued",
-       "at": 1.259
+       "at": 1.26
       },
       {
        "text": "dollar,",
-       "at": 1.719
+       "at": 1.72
       },
       {
        "text": "and",
-       "at": 2.279
+       "at": 2.28
       },
       {
        "text": "falling",
-       "at": 2.319
+       "at": 2.32
       },
       {
        "text": "exports",
-       "at": 2.859
+       "at": 2.86
       },
       {
        "text": "turned",
-       "at": 3.339
+       "at": 3.34
       },
       {
        "text": "the",
-       "at": 3.679
+       "at": 3.68
       },
       {
        "text": "collateral",
-       "at": 3.839
+       "at": 3.84
       },
       {
        "text": "against",
@@ -3169,7 +3140,7 @@
       },
       {
        "text": "them.",
-       "at": 4.559
+       "at": 4.56
       }
      ],
      "zone": "center",
@@ -3187,9 +3158,9 @@
    "credit": "Nathan.cima"
   },
   {
-   "shot_id": "E20_47",
-   "start": 314.478,
-   "end": 319.758,
+   "shot_id": "E20_48",
+   "start": 314.4775,
+   "end": 319.7575,
    "duration_s": 5.28,
    "narration": {
     "cue_id": "E20_058"
@@ -3201,11 +3172,11 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.099,
+       "at": 0.1,
        "value": 0
       },
       {
-       "at": 2.719,
+       "at": 2.72,
        "value": 29
       }
      ],
@@ -3215,8 +3186,8 @@
     "label": {
      "text": "REAL FARMLAND VALUE · 1980 TO 1984",
      "reveal": [
-      0.099,
-      0.7989999999999999
+      0.1,
+      0.7999999999999999
      ],
      "out": 5.28
     },
@@ -3232,9 +3203,9 @@
    "credit": "Luc Viatour"
   },
   {
-   "shot_id": "E20_48",
-   "start": 319.758,
-   "end": 323.438,
+   "shot_id": "E20_49",
+   "start": 319.7575,
+   "end": 323.4375,
    "duration_s": 3.68,
    "narration": {
     "cue_id": "E20_059"
@@ -3250,7 +3221,7 @@
       },
       {
        "text": "Nebraska,",
-       "at": 0.079
+       "at": 0.08
       },
       {
        "text": "it",
@@ -3274,7 +3245,7 @@
       },
       {
        "text": "nineteen",
-       "at": 1.769
+       "at": 1.77
       },
       {
        "text": "eighty",
@@ -3300,9 +3271,9 @@
    "credit": "Rdg01"
   },
   {
-   "shot_id": "E20_49",
-   "start": 323.438,
-   "end": 331.478,
+   "shot_id": "E20_50",
+   "start": 323.4375,
+   "end": 331.4775,
    "duration_s": 8.04,
    "narration": {
     "cue_id": "E20_060"
@@ -3318,11 +3289,11 @@
        "value": 7
       },
       {
-       "at": 4.899,
+       "at": 4.9,
        "value": 32
       },
       {
-       "at": 5.899,
+       "at": 5.9,
        "value": 68
       }
      ],
@@ -3349,9 +3320,9 @@
    "credit": "Sarri & Forrai Photography for HABS"
   },
   {
-   "shot_id": "E20_50",
-   "start": 331.478,
-   "end": 337.638,
+   "shot_id": "E20_51",
+   "start": 331.4775,
+   "end": 337.6375,
    "duration_s": 6.16,
    "narration": {
     "cue_ids": [
@@ -3390,19 +3361,19 @@
       },
       {
        "text": "On",
-       "at": 2.299
+       "at": 2.3
       },
       {
        "text": "the",
-       "at": 2.419
+       "at": 2.42
       },
       {
        "text": "farm,",
-       "at": 2.519
+       "at": 2.52
       },
       {
        "text": "the",
-       "at": 3.219
+       "at": 3.22
       },
       {
        "text": "worst",
@@ -3410,27 +3381,27 @@
       },
       {
        "text": "of",
-       "at": 3.579
+       "at": 3.58
       },
       {
        "text": "the",
-       "at": 3.739
+       "at": 3.74
       },
       {
        "text": "bill",
-       "at": 3.859
+       "at": 3.86
       },
       {
        "text": "arrived",
-       "at": 4.099
+       "at": 4.1
       },
       {
        "text": "years",
-       "at": 4.579
+       "at": 4.58
       },
       {
        "text": "later.",
-       "at": 4.979
+       "at": 4.98
       }
      ],
      "zone": "center",
@@ -3448,9 +3419,9 @@
    "credit": "Valtino44"
   },
   {
-   "shot_id": "E20_51",
-   "start": 337.638,
-   "end": 345.138,
+   "shot_id": "E20_52",
+   "start": 337.6375,
+   "end": 345.1375,
    "duration_s": 7.5,
    "narration": {
     "cue_ids": [
@@ -3555,9 +3526,9 @@
    "credit": "Diliff"
   },
   {
-   "shot_id": "E20_52",
-   "start": 345.138,
-   "end": 352.998,
+   "shot_id": "E20_53",
+   "start": 345.1375,
+   "end": 352.9975,
    "duration_s": 7.86,
    "narration": {
     "cue_ids": [
@@ -3588,8 +3559,8 @@
    "credit": "US Congress - House Foreign Affairs Committee"
   },
   {
-   "shot_id": "E20_53",
-   "start": 352.998,
+   "shot_id": "E20_54",
+   "start": 352.9975,
    "end": 356.991,
    "duration_s": 3.993,
    "narration": {
@@ -3606,11 +3577,11 @@
       },
       {
        "text": "pressure",
-       "at": 1.219
+       "at": 1.22
       },
       {
        "text": "is",
-       "at": 1.579
+       "at": 1.58
       },
       {
        "text": "not",
@@ -3626,11 +3597,11 @@
       },
       {
        "text": "the",
-       "at": 2.893
+       "at": 2.894
       },
       {
        "text": "economics.",
-       "at": 3.053
+       "at": 3.054
       }
      ],
      "zone": "center",
@@ -3648,7 +3619,7 @@
    "credit": "Diego Delso"
   },
   {
-   "shot_id": "E20_54",
+   "shot_id": "E20_55",
    "start": 356.991,
    "end": 359.451,
    "duration_s": 2.46,
@@ -3704,7 +3675,7 @@
    "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E20_55",
+   "shot_id": "E20_56",
    "start": 359.451,
    "end": 364.051,
    "duration_s": 4.6,
@@ -3780,7 +3751,7 @@
    "credit": "Arild Vågen"
   },
   {
-   "shot_id": "E20_56",
+   "shot_id": "E20_57",
    "start": 364.051,
    "end": 374.851,
    "duration_s": 10.8,
@@ -3825,7 +3796,7 @@
    "credit": "Harris & Ewing, photographer"
   },
   {
-   "shot_id": "E20_57",
+   "shot_id": "E20_58",
    "start": 374.851,
    "end": 378.291,
    "duration_s": 3.44,
@@ -3890,7 +3861,7 @@
    "credit": "Wainuiomartian"
   },
   {
-   "shot_id": "E20_58",
+   "shot_id": "E20_59",
    "start": 378.291,
    "end": 386.351,
    "duration_s": 8.06,
@@ -3918,7 +3889,7 @@
    }
   },
   {
-   "shot_id": "E20_59",
+   "shot_id": "E20_60",
    "start": 386.351,
    "end": 393.051,
    "duration_s": 6.7,
@@ -4026,7 +3997,7 @@
    "credit": "Rocco S Cetera"
   },
   {
-   "shot_id": "E20_60",
+   "shot_id": "E20_61",
    "start": 393.051,
    "end": 396.691,
    "duration_s": 3.64,
@@ -4098,7 +4069,7 @@
    "credit": "stevepb"
   },
   {
-   "shot_id": "E20_61",
+   "shot_id": "E20_62",
    "start": 396.691,
    "end": 405.851,
    "duration_s": 9.16,
@@ -4144,7 +4115,7 @@
    "credit": "Charles Gordon"
   },
   {
-   "shot_id": "E20_62",
+   "shot_id": "E20_63",
    "start": 405.851,
    "end": 414.651,
    "duration_s": 8.8,
@@ -4260,7 +4231,7 @@
    "credit": "The Library of Congress"
   },
   {
-   "shot_id": "E20_63",
+   "shot_id": "E20_64",
    "start": 414.651,
    "end": 426.385,
    "duration_s": 11.734,
@@ -4435,7 +4406,7 @@
    "credit": "Lastking1101"
   },
   {
-   "shot_id": "E20_64",
+   "shot_id": "E20_65",
    "start": 426.385,
    "end": 429.565,
    "duration_s": 3.18,
@@ -4503,7 +4474,7 @@
    "credit": "Shixart1985"
   },
   {
-   "shot_id": "E20_65",
+   "shot_id": "E20_66",
    "start": 429.565,
    "end": 435.645,
    "duration_s": 6.08,
@@ -4604,7 +4575,7 @@
    "credit": "JHerbstman"
   },
   {
-   "shot_id": "E20_66",
+   "shot_id": "E20_67",
    "start": 435.645,
    "end": 441.365,
    "duration_s": 5.72,
@@ -4649,7 +4620,7 @@
    "credit": "SMU Libraries Digital Collections"
   },
   {
-   "shot_id": "E20_67",
+   "shot_id": "E20_68",
    "start": 441.365,
    "end": 450.465,
    "duration_s": 9.1,
@@ -4695,7 +4666,7 @@
    "credit": "JHerbstman"
   },
   {
-   "shot_id": "E20_68",
+   "shot_id": "E20_69",
    "start": 450.465,
    "end": 452.505,
    "duration_s": 2.04,
@@ -4755,7 +4726,7 @@
    "credit": "Dannel Malloy"
   },
   {
-   "shot_id": "E20_69",
+   "shot_id": "E20_70",
    "start": 452.505,
    "end": 456.685,
    "duration_s": 4.18,
@@ -4835,7 +4806,7 @@
    "credit": "Edward Betts"
   },
   {
-   "shot_id": "E20_70",
+   "shot_id": "E20_71",
    "start": 456.685,
    "end": 467.565,
    "duration_s": 10.88,
@@ -5002,7 +4973,7 @@
    "credit": "H. Zell"
   },
   {
-   "shot_id": "E20_71",
+   "shot_id": "E20_72",
    "start": 467.565,
    "end": 472.445,
    "duration_s": 4.88,
@@ -5090,7 +5061,7 @@
    "credit": "Warren LeMay"
   },
   {
-   "shot_id": "E20_72",
+   "shot_id": "E20_73",
    "start": 472.445,
    "end": 480.165,
    "duration_s": 7.72,
@@ -5206,7 +5177,7 @@
    "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E20_73",
+   "shot_id": "E20_74",
    "start": 480.165,
    "end": 491.105,
    "duration_s": 10.94,
@@ -5251,7 +5222,7 @@
    "credit": "AgnosticPreachersKid"
   },
   {
-   "shot_id": "E20_74",
+   "shot_id": "E20_75",
    "start": 491.105,
    "end": 500.199,
    "duration_s": 9.094,
@@ -5296,7 +5267,7 @@
    "credit": "Kgacs"
   },
   {
-   "shot_id": "E20_75",
+   "shot_id": "E20_76",
    "start": 500.199,
    "end": 508.159,
    "duration_s": 7.96,
@@ -5326,7 +5297,7 @@
    "credit": "Michael Evans"
   },
   {
-   "shot_id": "E20_76",
+   "shot_id": "E20_77",
    "start": 508.159,
    "end": 511.139,
    "duration_s": 2.98,
@@ -5382,7 +5353,7 @@
    "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E20_77",
+   "shot_id": "E20_78",
    "start": 511.139,
    "end": 516.279,
    "duration_s": 5.14,
@@ -5430,7 +5401,7 @@
    "credit": "Shixart1985"
   },
   {
-   "shot_id": "E20_78",
+   "shot_id": "E20_79",
    "start": 516.279,
    "end": 520.199,
    "duration_s": 3.92,
@@ -5494,7 +5465,7 @@
    "credit": "Lutz Maertens Trendy64"
   },
   {
-   "shot_id": "E20_79",
+   "shot_id": "E20_80",
    "start": 520.199,
    "end": 526.379,
    "duration_s": 6.18,
@@ -5586,7 +5557,7 @@
    "credit": "Jonas Dovydenas"
   },
   {
-   "shot_id": "E20_80",
+   "shot_id": "E20_81",
    "start": 526.379,
    "end": 529.279,
    "duration_s": 2.9,
@@ -5642,7 +5613,7 @@
    "credit": "State Government Photographer"
   },
   {
-   "shot_id": "E20_81",
+   "shot_id": "E20_82",
    "start": 529.279,
    "end": 532.839,
    "duration_s": 3.56,
@@ -5698,7 +5669,7 @@
    "credit": "unknown"
   },
   {
-   "shot_id": "E20_82",
+   "shot_id": "E20_83",
    "start": 532.839,
    "end": 537.319,
    "duration_s": 4.48,
@@ -5793,7 +5764,7 @@
    "credit": "Joe Mabel"
   },
   {
-   "shot_id": "E20_83",
+   "shot_id": "E20_84",
    "start": 537.319,
    "end": 546.659,
    "duration_s": 9.34,
@@ -5897,7 +5868,7 @@
    "credit": "nattanan"
   },
   {
-   "shot_id": "E20_84",
+   "shot_id": "E20_85",
    "start": 546.659,
    "end": 553.019,
    "duration_s": 6.36,
@@ -6002,7 +5973,7 @@
    "credit": "Burney, David"
   },
   {
-   "shot_id": "E20_85",
+   "shot_id": "E20_86",
    "start": 553.019,
    "end": 562.199,
    "duration_s": 9.18,
@@ -6130,7 +6101,7 @@
    "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E20_86",
+   "shot_id": "E20_87",
    "start": 562.199,
    "end": 565.459,
    "duration_s": 3.26,
@@ -6186,7 +6157,7 @@
    "credit": "Acroterion"
   },
   {
-   "shot_id": "E20_87",
+   "shot_id": "E20_88",
    "start": 565.459,
    "end": 573.2932,
    "duration_s": 7.834,
@@ -6302,7 +6273,7 @@
    "credit": "Charles O'Rear"
   },
   {
-   "shot_id": "E20_88",
+   "shot_id": "E20_89",
    "start": 573.2932,
    "end": 583.473,
    "duration_s": 10.18,
@@ -6402,7 +6373,7 @@
    "credit": "Yann Kemper"
   },
   {
-   "shot_id": "E20_89",
+   "shot_id": "E20_90",
    "start": 583.473,
    "end": 593.573,
    "duration_s": 10.1,
@@ -6435,7 +6406,7 @@
    "credit": "Alvarezroure"
   },
   {
-   "shot_id": "E20_90",
+   "shot_id": "E20_91",
    "start": 593.573,
    "end": 599.97,
    "duration_s": 6.397,
@@ -6526,7 +6497,7 @@
    "credit": "AlwaysAwakePR"
   },
   {
-   "shot_id": "E20_91",
+   "shot_id": "E20_92",
    "start": 599.97,
    "end": 606.47,
    "duration_s": 6.5,

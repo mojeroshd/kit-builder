@@ -94,7 +94,8 @@ def build_spec(H):
 
     return {
         "S1": NC2("present-mortgage", 7.23, 2, '30-YEAR MORTGAGE · DECEMBER 2026', "C01", [('E20_001', 'average', 'at', 0), ('E20_001', 'percent', 'end', 7.23)], unit='%'),
-        "S2": KSW("house-1981", ['E20_002', 'E20_003']),
+        "S2": KSW("house-1981", ['E20_002']),
+        "S2B": PC("fed-gate", 'OCTOBER 1981', 'THE WALL, HIGHER'),
         "S3": NC2("mortgage-house-2", 18.63, 2, '30-YEAR MORTGAGE · WEEK OF 9 OCTOBER 1981', "C10", [('E20_004', 'reached', 'at', 7.23), ('E20_004', 'percent', 'end', 18.63)], unit='%'),
         "S4": NC2("loan-calc", 1559, 0, '$100,000 LOAN · 18.63%', "C11", [('E20_005', 'about', 'at', 0), ('E20_005', 'dollars', 'end', 1559)], prefix='$'),
         "S5": NC2("present-rate", 681, 0, 'SAME LOAN AT 7.23% · ABOUT', "C11", [('E20_006', 'about', 'at', 1559), ('E20_006', 'dollars.', 'end', 681)], prefix='$'),
@@ -109,8 +110,8 @@ def build_spec(H):
         "S14": KSW("fomc-room", ['E20_018']),
         "S15": PC("fed-building", '6 OCTOBER 1979', 'UNSCHEDULED FOMC MEETING'),
         "S16": NC2("congress-law", 12, 0, 'DISCOUNT RATE · 6 OCTOBER 1979', "C06", [('E20_020', 'raised', 'at', 11), ('E20_020', 'percent,', 'end', 12)], unit='%'),
-        "S17": QC('"Saturday Night Special"', 'MARKETS · OCTOBER 1979'),
-        "S18": KSW("eccles-1", ['E20_022', 'E20_023']),
+        "S17": QC('"Markets called it the Saturday Night Special."', 'OCTOBER 1979'),
+        "S18": KSW("eccles-1", ['E20_023']),
         "S19": KSW("gold-bars-1", ['E20_024', 'E20_025']),
         "S20": KSW("treasury-bill", ['E20_026', 'E20_027']),
         "S21": KSW("lender-desk", ['E20_028']),
@@ -124,7 +125,7 @@ def build_spec(H):
         "S27": NC2("fed-steps", 19.10, 2, 'FEDERAL FUNDS · JUNE 1981 · HIGHEST MONTHLY AVERAGE', "C08", [('E20_036', 'averaged', 'at', 17.61), ('E20_036', 'percent', 'end', 19.10)], unit='%'),
         "S28": NC2("thrift-bank", 20.50, 2, 'PRIME RATE · AUGUST 1981', "C09", [('E20_037', 'averaged', 'at', 0), ('E20_037', 'percent', 'end', 20.50)], unit='%'),
         "S29": NC2("buyer-new-rate", 16.64, 2, 'MORTGAGES · 1981 AVERAGE', "C10", [('E20_038', 'Mortgages', 'at', 0), ('E20_039', 'percent,', 'end', 16.64)], unit='%'),
-        "S30": NC2("cpi-groceries", 13.5, 1, 'CPI · 1980 AVERAGE', "C12", [('E20_040', 'Inflation,', 'at', 0), ('E20_041', 'percent', 'end', 14.8), ('E20_041', 'percent', 'end', 13.5, 10)], unit='%'),
+        "S30": NC2("cpi-groceries", 13.5, 1, 'CPI · 1980 AVERAGE · PEAK 14.8%', "C12", [('E20_040', 'Inflation,', 'at', 0), ('E20_041', 'percent', 'end', 13.5, 10)], unit='%'),
         "S31": NC2("supermarket-70s", 3.2, 1, 'CPI · 1983 ANNUAL AVERAGE', "C12", [('E20_042', 'fall', 'at', 13.5), ('E20_042', 'percent', 'end', 3.2)], unit='%'),
         "S32": KSW("cure-city", ['E20_043', 'E20_044']),
         "S33": KSW("homebuyer-keys", ['E20_045']),
@@ -199,13 +200,13 @@ def _t(n, idx):
 
 
 DESIGN = [
-    ("S1", [_c(1)]), ("S2", [_c(2), _c(3)]), ("S3", [_c(4)]),
+    ("S1", [_c(1)]), ("S2", [_c(2)]), ("S2B", [_c(3)]), ("S3", [_c(4)]),
     ("S4", [_c(5)]), ("S5", [_c(6), _c(7)]), ("S6", [_c(8)]),
     ("S7", [_c(9), _c(10)]), ("S8", [_c(11), _c(12)]),
     ("S9", [_c(13)]), ("S10", [_c(14)]), ("S11", [_c(15)]),
     ("S12", [_c(16)]), ("S13", [_c(17)]), ("S14", [_c(18)]),
-    ("S15", [_c(19)]), ("S16", [_c(20)]), ("S17", [_c(21)]),
-    ("S18", [_c(22), _c(23)]), ("S19", [_c(24), _c(25)]),
+    ("S15", [_c(19)]), ("S16", [_c(20)]), ("S17", [_c(21), _c(22)]),
+    ("S18", [_c(23)]), ("S19", [_c(24), _c(25)]),
     ("S20", [_c(26), _c(27)]), ("S21", [_c(28)]), ("S21B", [_t(29, 0)]), ("S21C", [_t(29, 22)]),
     ("S22", [_c(30)]), ("S23", [_c(31)]), ("S24", [_c(32)]),
     ("S25", [_c(33)]), ("S26", [_c(34), _c(35)]),
