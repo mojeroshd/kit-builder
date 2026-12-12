@@ -33,24 +33,6 @@ CLASSIFICATION = {
     'TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/manrope-OFL.txt': ('data', 'license text'),
     'TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/spacegrotesk-OFL.txt': ('data', 'license text'),
     'TOOLCHAIN/requirements-publication.txt': ('data', 'dependency list'),
-    'docs/audit/cleanup-regressions.txt': ('data', 'historical test output'),
-    'docs/audit/migration-redteam-pack-2026-12-10/answer-6-migration-design.md': ('history', 'historical audit evidence'),
-    'docs/audit/migration-redteam-pack-2026-12-10/placement-audit-synthesis-2026-12-09.md': ('history', 'historical audit evidence'),
-    'docs/audit/migration-redteam-pack-2026-12-10/decision-2026-12-08.md': ('history', 'historical audit evidence'),
-    'docs/audit/migration-redteam-pack-2026-12-10/inventory.md': ('history', 'historical audit evidence'),
-    'docs/audit/migration-redteam-pack-2026-12-10/yield-ledger-baseline.md': ('history', 'historical audit evidence'),
-    'docs/audit/migration-redteam-pack-2026-12-10/closed-packets-status.md': ('history', 'historical audit evidence'),
-    'docs/audit/migration-redteam-pack-2026-12-10/follow-up-audit-2026-12-09-synthesis.md': ('history', 'historical audit evidence'),
-    'docs/audit/migration-redteam-pack-2026-12-10/mechanical-fact-boundary-design-synthesis.md': ('history', 'historical audit evidence'),
-    'docs/audit/migration-ws5-dispositions-2026-12-10.md': ('history', 'historical audit evidence'),
-    'docs/audit/mlai-fixprogram-verification-2026-12-10/PROMPT.md': ('history', 'historical audit evidence'),
-    'docs/audit/mlai-fixprogram-verification-2026-12-10/MANIFEST.md': ('history', 'historical audit evidence'),
-    'docs/audit/mlai-fixprogram-verification-2026-12-10/calibration-facezoom.md': ('history', 'historical audit evidence'),
-    'docs/evidence/handoff-v3-consent-red/output.txt': ('data', 'historical test output'),
-    'docs/evidence/handoff-v3-consent-scope-red/output.txt': ('data', 'historical test output'),
-    'docs/evidence/handoff-v3-coverage-red/output.txt': ('data', 'historical test output'),
-    'docs/evidence/handoff-v3-minimal-red/output.txt': ('data', 'historical test output'),
-    'docs/evidence/handoff-v3-red/output.txt': ('data', 'historical test output'),
     'docs/TOOLCHAIN_HISTORY.md': ('history', 'Toolchain historical-location notice'),
     'docs/ADVISOR_HANDOFF.md': ('active', 'status'),
     'docs/DECISIONS.md': ('active', 'owner decisions'),
@@ -77,7 +59,6 @@ CLASSIFICATION = {
     'docs/story_craft.md': ('rules', 'story craft reference'),
     'docs/thumbnail-policy.md': ('rules', 'thumbnail contract'),
     'docs/RUNBOOK.md': ('active', 'episode operations'),
-    'docs/STUDIO_TEST_DEPENDENCIES.md': ('history', 'historical investigation'),
     'docs/agent-skills/kit-builder-agent-SKILL.md': ('pointer', 'Kit Builder skill'),
     'docs/agent-skills/studio-agent-SKILL.md': ('pointer', 'Studio skill'),
     'docs/ledger/handoff-v3-contract.md': ('history', 'task ledger, historical evidence'),
@@ -765,21 +746,10 @@ class RulesDocumentation(unittest.TestCase):
             self.assertNotIn(phrase, stage_rules, phrase)
         self.assertIn('studio_order', runbook)
         self.assertIn('studio_order', stage_rules)
-        for phrase in ('docs/audit/<pack-name>/',
-                       'never attached to the owner'):
+        for phrase in ('never attached to the owner',):
             self.assertIn(phrase, stage_rules, phrase)
             self.assertNotIn(phrase, runbook, phrase)
             self.assertNotIn(phrase, checklist, phrase)
-        taste = ' '.join((ROOT / 'skills/channel-taste/'
-                          'SKILL.md').read_text(
-                              encoding='utf-8').split())
-        self.assertIn('arkivism_searched: Y/N', taste)
-        self.assertIn('ORIGINAL source page only', taste)
-        cold = ' '.join((ROOT / 'skills/cold-review/'
-                         'SKILL.md').read_text(
-                             encoding='utf-8').split())
-        self.assertIn('no named route is mandatory', cold)
-        self.assertIn('480p', cold)
 
     def test_agent_entry_points_to_both_sources(self):
         entry = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')

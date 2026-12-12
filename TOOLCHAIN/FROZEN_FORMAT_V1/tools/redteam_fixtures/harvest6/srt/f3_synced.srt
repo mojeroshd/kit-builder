@@ -1,7 +1,0 @@
-1
-00:00:00,500 --> 00:00:02,100
-the bank paid gold
-
-2
-00:00:02,100 --> 00:00:04,000
-and then the doors shut

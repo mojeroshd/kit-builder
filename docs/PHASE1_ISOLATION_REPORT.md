@@ -95,4 +95,4 @@ The 33 active registry entries are classified by intent and direct dependencies.
 
 The original runner still invokes the global build for every suite. The separate optional Studio build and method-level split are not implemented; no tests have been deleted or waived. Some Phase 1 suites fail because they share fixtures/imports with Studio-oriented checks. The diagnostic runner did not change the production test boundary and is not an acceptance pass.
 
-Reference: `STUDIO_TEST_DEPENDENCIES.md` and `FILE_ACCESS_INVENTORY.json`.
+Reference: historical inventories deleted 2026-12-11 simplification (git history).

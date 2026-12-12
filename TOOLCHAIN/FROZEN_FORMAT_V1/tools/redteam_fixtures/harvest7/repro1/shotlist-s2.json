@@ -1,1 +1,0 @@
-{"shots": [{"shot_id": "S2-DocPage", "template": "DocPage", "start": 6.0, "end": 12.0, "duration_s": 6.0, "narration": {"cue_id": "C2"}, "asset_id": "A1", "asset": {"file": "doc.jpg"}, "credit": "Public domain", "props": {"band": {"x0": 0.15, "y0": 0.3, "x1": 0.85}}}]}

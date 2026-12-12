@@ -1,9 +1,0 @@
-{"episode":"rt","fps":30,
- "shots":[{"shot_id":"S1","start":0,"end":10,"duration_s":10,
-  "narration":{"cue_id":"C1"},"template":"KineticStatement",
-  "props":{"statement":{"text":"it cost $1,300 that day",
-    "words":[{"text":"it","at":0.50},{"text":"cost","at":0.80},
-             {"text":"$1,300","at":1.10},{"text":"that","at":1.40},
-             {"text":"day","at":1.70}],
-    "out":9.0}},
-  "asset_id":"A1","asset":{"file":"a.jpg"}}]}
