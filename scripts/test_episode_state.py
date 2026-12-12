@@ -230,6 +230,22 @@ def typed_line_checklist(packet, stage, entry,
                             'date': day,
                             'video_id': 'competitor1',
                             'comments': []})
+        elif item == 'content_gap':
+            ticks[item] = write(
+                'content-gap.md',
+                b'# Content gap\n\n'
+                b'| covered | missed | angle |\n'
+                b'|---|---|---|\n'
+                b'| dates | who paid | follow the money |\n'
+                b'| names | documents | primary source |\n')
+        elif item == 'angle_hook':
+            ticks[item] = write(
+                'angle-hook.md',
+                b'# Angle and hook\n\n'
+                b'Angle: follow one hundred dollars through '
+                b'four hands in July 1864.\n'
+                b'Hook: So who paid for the other '
+                b'sixty-five?\n')
         elif item == 'claims_verified':
             binding = entry.get('claim_verification')
             if not isinstance(binding, dict) \
@@ -9771,7 +9787,7 @@ class ProductionLineChecklist(EpisodeStateFixture):
                       for item in
                       E.LINE_CHECKLIST_ITEMS[stage]]
         self.assertEqual(doc_items, code_items)
-        self.assertEqual(len(code_items), 19)
+        self.assertEqual(len(code_items), 21)
         self.assertEqual(
             set(E.LINE_EVIDENCE_SCHEMAS), set(code_items))
         for schema in ('timeledger.gate1-outlier.v1',
@@ -9783,11 +9799,12 @@ class ProductionLineChecklist(EpisodeStateFixture):
                        'youtube_studio_readback',
                        'LINE_SHARED_EVIDENCE'):
             self.assertIn(schema, text)
-        for item in ('content_gap', 'angle_hook',
-                     'story_review', 'listening_check',
+        for item in ('story_review', 'listening_check',
                      'seeding_shorts_plan'):
             self.assertIn(item, text)
             self.assertNotIn(item, code_items)
+        for item in ('content_gap', 'angle_hook'):
+            self.assertIn(item, code_items)
         # The deleted receipt pattern is named only as
         # deleted history, never as evidence.
         self.assertIn('former `timeledger.line-'
@@ -9896,11 +9913,24 @@ class ProductionLineChecklist(EpisodeStateFixture):
         # Advisory judgement item as a tick refuses
         # (unknown checklist item).
         checklist = self._full('comparison')
-        checklist['content_gap'] = self._tick()
+        checklist['story_review'] = self._tick()
         errs = self._errors('comparison', checklist)
         self.assertTrue(any(
-            'unknown checklist item content_gap' in e
+            'unknown checklist item story_review' in e
             for e in errs), errs)
+        # content_gap blocks: an empty shell refuses.
+        checklist = self._full('comparison')
+        raw = b'# Content gap\n'
+        (self.packet / 'content-gap.md').write_bytes(raw)
+        checklist['content_gap'] = {
+            'status': 'done',
+            'evidence': {
+                'artifact': 'content-gap.md',
+                'sha256': hashlib.sha256(
+                    raw).hexdigest()}}
+        errs = self._errors('comparison', checklist)
+        self.assertTrue(any(
+            'content_gap' in e for e in errs), errs)
         # Owner approval without the verbatim owner
         # message refuses; wrong film hash refuses.
         checklist = self._full('final_package')

@@ -881,8 +881,8 @@
         "sha256": "162a68a5f8f2e7fb77bcfa080498b6a2b02180276278c6236d20d094fb4504f5"
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/build_yield_ledger.py": {
-        "bytes": 24782,
-        "sha256": "7b098a6ef7052d2fd007ec31aa15ee9b794462797bce3704ae2a65b30f56813e"
+        "bytes": 26505,
+        "sha256": "ef56cd2b8d306e24b56607465b343f8625d3fc6673bf2d6ab62031ad49e3fb02"
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/catalogue_check.py": {
         "bytes": 21474,
@@ -1349,8 +1349,8 @@
         "sha256": "d9797e22cd8ca40a3d46bcd3118168290f823280e3233f1dc5ea37a8b85d8e6d"
       },
       "TOOLCHAIN/START.md": {
-        "bytes": 505,
-        "sha256": "00daf3b6f89508b5dc968fa828a2a09d0912bce2c85c428bbe23274e95f30fba"
+        "bytes": 315,
+        "sha256": "5a555ff2107dc4590078e62c27db671e1c151a22d534701b6d4d20de03e7369a"
       },
       "TOOLCHAIN/SYSTEM/assets/shared/STYLE_REFERENCE/CRAFT_GUIDE.md": {
         "bytes": 164,
@@ -1809,8 +1809,8 @@
         "sha256": "9f822522300badb21b946ebb5e522fb2d7f0a485972f965893de82094ecc9459"
       },
       "TOOLCHAIN/SYSTEM/scripts/python/episode_state.py": {
-        "bytes": 547230,
-        "sha256": "d293691c59b0ef90e1589ef1db490946a79ac9da834b8bf2a1a86ccf18db643e"
+        "bytes": 549093,
+        "sha256": "b04ab924d0e1a52d382a0b2c6c1477675decb22a17c2eaff2aa4bb346328c008"
       },
       "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py": {
         "bytes": 21619,
@@ -1882,7 +1882,7 @@
       },
       "TOOLCHAIN/SYSTEM/scripts/python/front_recipe.py": {
         "bytes": 1951,
-        "sha256": "ee40c572bb855f7e7d2d84162370bfd5daa6e6fec2b1eaeac816271ca262eb6c"
+        "sha256": "be14f4fec8a6460b35250dad206aa02e43bf31c908041d68237a0b6a1190f778"
       },
       "TOOLCHAIN/SYSTEM/scripts/python/front_research.py": {
         "bytes": 15822,

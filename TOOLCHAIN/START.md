@@ -1,11 +1,3 @@
-# V31 ACTIVE FRONT HALF — milestone 2
+# Start — pointer
 
-Use ../README.md and `python -B run.py front --help` from TOOLCHAIN. The old scene/render/publishing instructions below are LEGACY, UNMAINTAINED, retained only for history. Do not use them as the active path. The frozen milestone-1 studio handoff is unchanged.
-
----
-
-# LEGACY — historical instructions below; do not use for Phase 1
-
-# Internal entry
-
-Use ../README.md, then the existing compact workflow command. This is a pointer, not another operating prompt.
+Reading order: ../AGENTS.md (one home). Active rules: ../docs/RULES.md. Production line: ../docs/PRODUCTION-LINE.md. Front commands: `python3 -B run.py front --help` from TOOLCHAIN. The legacy v3.1 body lives at archive tag `archive/closed-packets-2026-12-11`; it is history, not instructions.

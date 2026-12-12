@@ -452,6 +452,32 @@ class PendingAndEpisodeCloseTests(unittest.TestCase):
     in the ledger, and the episode-close rebuild is wired
     into the final_package record so it cannot be skipped."""
 
+    def test_sunset_makes_retirement_possible(self):
+        # Zero-catch checks delete at Episode 20 close even
+        # with no exposures/minutes; before that, HOLD.
+        prod = {14: {"preflight.window_gates": {
+            "verdicts": {"PASS": 0, "FAIL": 0,
+                         "INCOMPLETE": 0,
+                         "NOT_APPLICABLE": 0},
+            "other_verdicts": {}, "runs": 0,
+            "exposures": 0, "seconds": 0.0, "timed": 0,
+            "judged": 0, "confirmed_catches": 1,
+            "unconfirmed_fails": 0,
+            "confirmed_not_catches": 0,
+            "approved_exceptions": 0,
+            "episodes": set(), "minutes": None}}}
+        before = byl.render(prod, {}, 0, 0,
+                            closed_through=19)
+        self.assertNotIn("DELETE-BY-SUNSET", before)
+        after = byl.render(prod, {}, 0, 0,
+                           closed_through=20)
+        self.assertIn("DELETE-BY-SUNSET", after)
+        # The check WITH a catch survives the sunset.
+        for line in after.splitlines():
+            if line.startswith(
+                    "| preflight.window_gates |"):
+                self.assertNotIn("DELETE-BY-SUNSET", line)
+
     def test_pending_episode_claims_no_evidence(self):
         text = byl.render({}, {}, 0, 0, pending=[18])
         self.assertIn("Episode 18: PENDING", text)

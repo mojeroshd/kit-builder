@@ -367,7 +367,8 @@ def _evidence_cell(row):
         and row["exposures"] else "incomplete"
 
 
-def render(prod, replay, n_records, n_skipped, pending=()):
+def render(prod, replay, n_records, n_skipped, pending=(),
+           closed_through=None, sunset_episode=20):
     # Episodes named pending are in production / not yet
     # closed: the ledger says so plainly instead of letting
     # a zero reconciled count read as "nothing happened"
@@ -498,11 +499,35 @@ def render(prod, replay, n_records, n_skipped, pending=()):
             _registry = _lc.CHECK_REGISTRY
         except Exception:
             _registry = {}
+        sunset_reached = (closed_through is not None
+                          and closed_through
+                          >= sunset_episode)
+        if sunset_reached:
+            # Sunset (owner simplification, 2026-12-11):
+            # retirement must be possible. At Episode 20
+            # close every registry check with zero
+            # confirmed catches is DELETE-BY-SUNSET,
+            # exposures/minutes or not — a check that
+            # never caught anything in 20 episodes has
+            # not earned its cost. Claim/licence exempt.
+            for _name in _registry:
+                totals.setdefault(_name, {
+                    "exposures": 0, "minutes_known": True,
+                    "catches": 0, "exceptions": 0,
+                    "episodes": set(), "unconfirmed": 0})
         for name in sorted(totals, key=_check_sort):
             t = totals[name]
             _cat = (_registry.get(name) or {}).get(
                 "category")
-            if _cat in ("claim_binding",
+            if sunset_reached and not t["catches"] \
+                    and _cat not in ("claim_binding",
+                                     "licence_record"):
+                verdict = ("DELETE-BY-SUNSET (zero "
+                           "confirmed catches by "
+                           "Episode "
+                           + str(sunset_episode)
+                           + " close)")
+            elif _cat in ("claim_binding",
                         "licence_record"):
                 # Neon: claim/licence rows print EXEMPT,
                 # never eligible.
@@ -553,6 +578,13 @@ def main():
                     help="episode in production / not yet "
                          "closed; recorded PENDING in the "
                          "ledger, claiming no evidence")
+    ap.add_argument("--closed-through", type=int,
+                    default=None, metavar="EPISODE",
+                    help="highest closed episode; at the "
+                         "sunset episode zero-catch checks "
+                         "read DELETE-BY-SUNSET")
+    ap.add_argument("--sunset-episode", type=int,
+                    default=20)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     records, skipped = load_records(a.records)
@@ -579,7 +611,9 @@ def main():
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render(prod, replay, len(records), skipped,
-                          pending=a.pending),
+                          pending=a.pending,
+                          closed_through=a.closed_through,
+                          sunset_episode=a.sunset_episode),
                    encoding="utf-8")
     print(f"yield ledger -> {out} ({len(records)} run "
           f"record(s), {skipped} skipped line(s))")

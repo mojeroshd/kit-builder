@@ -356,8 +356,8 @@ CLAIM_VERIFICATION_RULE = 'X8'
 # Verification round-2 Batch 3 (2026-12-11): the
 # enforced line carries ONLY items with a tool
 # producer or read-back artifact. Judgement items
-# with no producer (content_gap, angle_hook,
-# story_review, listening_check, seeding_shorts_plan)
+# with no producer (story_review, listening_check,
+# seeding_shorts_plan)
 # are advisory notes (LINE_ADVISORY_ITEMS), never
 # ticks: an agent-authored receipt claiming a
 # judgement was made is self-attestation, and no
@@ -365,6 +365,7 @@ CLAIM_VERIFICATION_RULE = 'X8'
 LINE_CHECKLIST_ITEMS = {
     'topic': ('demand_evidence', 'catalogue_updated'),
     'comparison': ('competitor_transcripts_comments',
+                   'content_gap', 'angle_hook',
                    'title', 'thumbnail'),
     'text_lock': ('claims_verified', 'quotes_verified'),
     'voice': ('single_take', 'alignment_checked'),
@@ -376,17 +377,11 @@ LINE_CHECKLIST_ITEMS = {
                       'publish_scheduled', 'studio_order'),
 }
 LINE_ADVISORY_ITEMS = {
-    'comparison': ('content_gap', 'angle_hook'),
     'text_lock': ('story_review',),
     'voice': ('listening_check',),
     'final_package': ('seeding_shorts_plan', 'distribution_loop'),
 }
 LINE_ADVISORY_REASONS = {
-    'content_gap': 'gap/angle synthesis is judgement; '
-                   'the competitor transcripts/comments '
-                   'it reads are the enforced evidence',
-    'angle_hook': 'angle and hook are creative '
-                  'judgement with no tool producer',
     'story_review': 'story-craft review is judgement; '
                     'no producer verdict exists to bind',
     'listening_check': 'listening is a human/agent '
@@ -2054,6 +2049,19 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None,
             "stage '" + stage + "' cold_review.routes must list the "
             'independent routes that actually ran'
             ' (docs/STAGE_RULES.md, ' + rule + ')')
+    elif isinstance(entry.get('recorded_by'), str) and \
+            entry['recorded_by'].strip().lower() in \
+            [r.strip().lower() for r in routes]:
+        # Independent = different model/account than the
+        # producer (operationalized 2026-12-11): the
+        # producing agent/session cannot be its own
+        # cold reviewer.
+        errors.append(
+            "stage '" + stage + "' cold_review route "
+            + repr(entry['recorded_by']) + ' is the '
+            'producer itself — independent means a '
+            'different model or account than the '
+            'producer (docs/RULES.md A15)')
     triage = review.get('triage_ref')
     if not isinstance(triage, str) or not triage.strip():
         errors.append(
@@ -3725,6 +3733,10 @@ LINE_EVIDENCE_SCHEMAS = {
         ('series-catalogue snapshot',),
     'competitor_transcripts_comments':
         ('comparison_evidence binding (M1)',),
+    'content_gap':
+        ('content-gap.md (covered/missed/angle rows)',),
+    'angle_hook':
+        ('angle-hook.md (angle + hook lines)',),
     'title': ('titles file (1 numbered title)',),
     'thumbnail':
         ('thumbnail image file (>=1280x720 decodable)',),
@@ -3924,6 +3936,35 @@ def _producer_problems(item, evidences, entry, base,
     checks = entry.get('checks') \
         if isinstance(entry.get('checks'), dict) else {}
 
+    if item in ('content_gap', 'angle_hook'):
+        # Audience items block from 2026-12-11 (owner
+        # topic-first ruling): structured packet files,
+        # not free prose. Quality stays judgement; absence
+        # or an empty shell refuses the seal.
+        text = raw.decode('utf-8', errors='replace')
+        if item == 'content_gap':
+            need(artifact.endswith('content-gap.md'),
+                 'content_gap evidence must be '
+                 'content-gap.md, not ' + artifact)
+            for label in ('covered', 'missed', 'angle'):
+                need(label in text.lower(),
+                     'content-gap.md carries no '
+                     + label + ' row')
+            need(len([ln for ln in text.splitlines()
+                      if ln.strip().startswith('|')]) >= 3,
+                 'content-gap.md gap table needs at '
+                 'least a header and two rows')
+        else:
+            need(artifact.endswith('angle-hook.md'),
+                 'angle_hook evidence must be '
+                 'angle-hook.md, not ' + artifact)
+            need('angle:' in text.lower(),
+                 'angle-hook.md carries no Angle: line')
+            need('hook:' in text.lower(),
+                 'angle-hook.md carries no Hook: line')
+            need(len(text.strip()) >= 80,
+                 'angle-hook.md is an empty shell')
+        return problems
     if item == 'catalogue_updated':
         need(doc is not None
              and doc.get('record') == 'series-catalogue',

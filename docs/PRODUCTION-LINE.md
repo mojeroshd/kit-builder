@@ -50,8 +50,11 @@ product file itself, or the platform's read-back:
   waiver). There is no bare `na`.
 
 Judgement items with no tool producer are **advisory notes,
-not ticks**: `content_gap`, `angle_hook`, `story_review`,
-`listening_check`, `seeding_shorts_plan` and `distribution_loop`. They are recorded
+not ticks**: `story_review`, `listening_check`,
+`seeding_shorts_plan` and `distribution_loop`. The audience
+items `content_gap` and `angle_hook` DO block (owner
+topic-first ruling, 2026-12-11): structured packet files,
+quality judged by the شورا/owner viewing, absence refuses. They are recorded
 as notes in the packet (an entry may carry `line_advisory`
 text) and never block a seal or publication — an
 agent-authored receipt for a judgement is self-attestation.
@@ -101,6 +104,12 @@ must bind.
       recorded as such. Per-competitor floor (M1; evidence:
       a transcript/comments artifact bound in the
       `comparison_evidence` record).
+- [ ] `content_gap` — gap table in `content-gap.md`
+      (covered / missed / our primary-source angle rows;
+      evidence: that file, structured, non-empty).
+- [ ] `angle_hook` — `angle-hook.md` with an `Angle:` line
+      and a `Hook:` line (the opening hook, present-day
+      stakes first; evidence: that file).
 - [ ] `title` — 1 query-first title (evidence: the titles
       file itself, 1 distinct numbered quoted title).
 - [ ] `thumbnail` — 1 thumbnail made by the agent in
@@ -108,13 +117,10 @@ must bind.
       contains "YouTube Thumbnail"; 1 prompt = 4 images;
       best image picked; text typeset by the agent at
       exactly 1280×720). Owner 2026-12-11: one by default;
-      three concepts + Test & Compare only at ≥3,000
-      expected impressions (evidence: the 1 thumbnail
+      three concepts + Test & Compare only past the
+      docs/RULES.md K24 threshold (evidence: the 1 thumbnail
       image file, >=1280×720 decodable PNG/JPEG).
 
-Advisory notes at this station (never ticks): `content_gap`
-(gap table: covered / missed / our primary-source angle) and
-`angle_hook` (angle in one line + opening hook).
 
 ### 3. Research verified → text lock (`text_lock`)
 - [ ] `claims_verified` — every claim and number in the text
@@ -204,7 +210,8 @@ first (captions attached and read back; the caption hash
 binds in the full-render record until final_package seals),
 then owner viewing and approval, then the Studio/API
 read-back, then the final_package seal, then
-`set-visibility` schedules Tue/Thu/Sat 16:00 ET — which
+`set-visibility` schedules the next cadence slot
+(docs/RULES.md C16) — which
 re-verifies every stage, the release recompute and the slot
 before any visibility change.
 
@@ -223,9 +230,10 @@ before any visibility change.
       upload tool wrote — video_id, video/checked hashes
       binding the exact film, private, captions hash bound
       from the read-back). The scheduled slot itself is
-      enforced by `set-visibility` (Tue/Thu/Sat 16:00 ET,
-      single query-first title unless Test & Compare clears
-      3,000 expected impressions); never upload directly as
+      enforced by `set-visibility` (cadence slot per
+      docs/RULES.md C16, single query-first title unless
+      Test & Compare clears the K24 threshold); never
+      upload directly as
       public.
 - [ ] `studio_order` — Studio state verified by read-back
       (evidence: the `youtube_studio_readback` record from
@@ -233,8 +241,8 @@ before any visibility change.
       captions.list: same video_id as the upload record,
       title, privacy, serving thumbnails, serving non-ASR
       English caption track). base custom thumbnail FIRST,
-      then Test & compare (only at ≥3,000 expected
-      impressions), location United States, recording date
+      then Test & compare (only past the K24 threshold),
+      location United States, recording date
       on publication day only (Studio rejects a future
       recording date), guide comment posted and pinned —
       the Studio-only facts the API does not serve are
