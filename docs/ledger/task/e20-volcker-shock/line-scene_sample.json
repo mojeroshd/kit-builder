@@ -10,7 +10,7 @@
   "status": "done",
   "evidence": {
    "artifact": "build/preflight-record.json",
-   "sha256": "2fdf5ef7cfe0021e2a128bb28577cafe20ab83a27c46ee040ae40729f031a814"
+   "sha256": "d93677164edba586f210bc9cee21b3b241a8141ccb60fd4d3e401ec34d0c658b"
   }
  },
  "sample_built": {
