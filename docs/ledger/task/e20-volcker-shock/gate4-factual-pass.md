@@ -28,3 +28,17 @@ claims, 6 removed) and the locked narration:
   name. Later-dated backings carry no era caption.
 
 Verdict: PASS — no factual defect found at scene stage.
+
+## Findings triage
+
+- F1 on-screen figures claim-bound: ACCEPTED — every
+  NumberCard anchor carries its claim id; labels name measure
+  and date.
+- F2 banned figures absent: ACCEPTED — none of the six
+  removed claims appears on screen or in narration.
+- F3 portrait captions: ACCEPTED — Carter, Reagan and
+  Volcker captions match C03/C15/C26.
+- F4 quotes verbatim: ACCEPTED — both QuoteCards match the
+  locked narration.
+- F5 asset era truth: ACCEPTED — no asset captioned with a
+  date or place it does not show.
