@@ -1,49 +1,49 @@
 1
-00:00:00,000 --> 00:00:12,200
+00:00:00,000 --> 00:00:11,320
 As this episode is made, in December two thousand twenty-six, the average thirty-year mortgage rate in America stands at seven point two three percent, and consumer prices are rising at three point seven percent a year.
 
 2
-00:00:12,200 --> 00:00:15,840
+00:00:12,200 --> 00:00:14,820
 For many buyers, that already feels like a wall.
 
 3
-00:00:15,840 --> 00:00:19,840
+00:00:15,840 --> 00:00:18,680
 Now hold that wall up against October nineteen eighty-one.
 
 4
-00:00:19,840 --> 00:00:28,940
+00:00:19,840 --> 00:00:28,640
 In the week of the ninth of October, the average thirty-year mortgage rate reached eighteen point six three percent, the highest in Freddie Mac's weekly record.
 
 5
-00:00:28,940 --> 00:00:36,260
+00:00:28,940 --> 00:00:35,940
 On a one hundred thousand dollar loan, principal and interest alone came to about one thousand five hundred and fifty-nine dollars a month.
 
 6
-00:00:36,260 --> 00:00:42,400
+00:00:36,260 --> 00:00:41,540
 At today's seven point two three percent, the same loan costs about six hundred and eighty-one dollars.
 
 7
-00:00:42,400 --> 00:00:46,320
+00:00:42,400 --> 00:00:45,680
 So the question is not only how America got rates that high.
 
 8
-00:00:46,320 --> 00:00:51,320
+00:00:46,320 --> 00:00:50,880
 It is who paid for bringing inflation down, and who was positioned to gain.
 
 9
-00:00:51,320 --> 00:00:53,600
+00:00:51,320 --> 00:00:52,860
 Here is the question of this episode.
 
 10
-00:00:53,600 --> 00:01:02,100
+00:00:53,600 --> 00:01:01,760
 When a central bank decides that inflation itself is the emergency, and lets interest rates rise until borrowing breaks, where does the bill land?
 
 11
-00:01:02,100 --> 00:01:03,760
+00:01:02,100 --> 00:01:03,300
 It does not land evenly.
 
 12
-00:01:03,760 --> 00:01:08,280
+00:01:03,760 --> 00:01:08,020
 It lands first on people who must borrow, build, plant, or hire.
 
 13
@@ -51,31 +51,31 @@ It lands first on people who must borrow, build, plant, or hire.
 It lands later, and differently, on people who hold cash, own bonds, or already locked in an old fixed rate.
 
 14
-00:01:15,154 --> 00:01:24,654
+00:01:15,154 --> 00:01:23,774
 Follow the rate from the Federal Reserve to the mortgage desk, the farm gate, the savings book, and the factory floor, and the Volcker shock becomes a ledger.
 
 15
-00:01:24,654 --> 00:01:30,094
+00:01:24,654 --> 00:01:28,974
 Paul Volcker was sworn in as chairman of the Federal Reserve on the sixth of August, nineteen seventy-nine.
 
 16
-00:01:30,094 --> 00:01:38,554
+00:01:30,094 --> 00:01:37,674
 He inherited inflation that was already running at eleven point eight percent a year that month, measured by consumer prices, with unemployment at six percent.
 
 17
-00:01:38,554 --> 00:01:45,234
+00:01:38,554 --> 00:01:44,674
 The old method had been to nudge the federal funds rate, the overnight rate between banks, and hope money growth followed.
 
 18
-00:01:45,234 --> 00:01:48,494
+00:01:45,234 --> 00:01:48,354
 Volcker and the Federal Open Market Committee changed the method.
 
 19
-00:01:48,494 --> 00:02:00,694
+00:01:48,494 --> 00:02:00,927
 On Saturday, the sixth of October, nineteen seventy-nine, in an unscheduled meeting announced that evening, they shifted the emphasis to controlling the supply of bank reserves and let the federal funds rate fluctuate far more widely.
 
 20
-00:02:00,694 --> 00:02:13,834
+00:02:00,694 --> 00:02:13,034
 The same package raised the discount rate from eleven percent to twelve percent, and put an eight percent marginal reserve requirement on increases in managed liabilities, the wholesale funding banks had used to finance rapid credit growth.
 
 21
@@ -87,59 +87,59 @@ Markets called it the Saturday Night Special.
 The name was theater.
 
 23
-00:02:17,274 --> 00:02:24,429
+00:02:17,274 --> 00:02:23,249
 The mechanism was arithmetic: make reserves scarce, and let the price of money go where it had to go.
 
 24
-00:02:24,429 --> 00:02:26,009
+00:02:24,429 --> 00:02:25,769
 The setting matters.
 
 25
-00:02:26,009 --> 00:02:35,249
+00:02:26,009 --> 00:02:34,989
 In the weeks before the meeting, the dollar had declined substantially against major currencies, gold had reached record highs, and money and bank credit were still expanding rapidly.
 
 26
-00:02:35,249 --> 00:02:37,929
+00:02:35,249 --> 00:02:37,869
 Inflation was no longer only a price problem.
 
 27
-00:02:37,929 --> 00:02:44,189
+00:02:37,869 --> 00:02:44,009
 It was an expectation built into wage demands, loan contracts, and the decision to buy now rather than later.
 
 28
-00:02:44,189 --> 00:02:46,849
+00:02:44,189 --> 00:02:46,769
 That is why a merely firm rate was not enough.
 
 29
-00:02:46,849 --> 00:02:59,229
+00:02:46,849 --> 00:02:58,889
 The Fed had to convince lenders that it would not retreat at the first rise in unemployment, because if lenders expected retreat, they would keep demanding compensation for future inflation, and long rates would stay high even while the economy weakened.
 
 30
-00:02:59,229 --> 00:03:02,129
+00:02:59,229 --> 00:03:01,989
 It went up, then down, then up harder.
 
 31
-00:03:02,129 --> 00:03:07,129
+00:03:02,129 --> 00:03:06,249
 The federal funds rate averaged eleven point four three percent in September nineteen seventy-nine.
 
 32
-00:03:07,129 --> 00:03:11,029
+00:03:07,129 --> 00:03:10,309
 By April nineteen eighty it averaged seventeen point six one percent.
 
 33
-00:03:11,029 --> 00:03:18,489
+00:03:11,029 --> 00:03:17,809
 Then came a sharp first recession, helped by credit controls imposed by the Carter administration in March nineteen eighty, and the Fed eased.
 
 34
-00:03:18,489 --> 00:03:21,549
+00:03:18,489 --> 00:03:20,509
 That retreat is part of the story, not a footnote.
 
 35
-00:03:21,549 --> 00:03:25,549
+00:03:21,549 --> 00:03:25,329
 In late nineteen eighty the Fed tightened again, and this time it stayed.
 
 36
-00:03:25,549 --> 00:03:32,529
+00:03:25,549 --> 00:03:32,449
 The federal funds rate averaged nineteen point one zero percent in June nineteen eighty-one, its highest monthly average in the Board's record.
 
 37
@@ -163,7 +163,7 @@ Inflation, meanwhile, refused to fall on command.
 Consumer prices rose fourteen point eight percent in the year to March nineteen eighty, and thirteen point five percent on average across nineteen eighty.
 
 42
-00:04:01,603 --> 00:04:06,603
+00:04:01,603 --> 00:04:05,343
 Only later did the annual average fall to three point two percent in nineteen eighty-three.
 
 43
@@ -171,7 +171,7 @@ Only later did the annual average fall to three point two percent in nineteen ei
 The cure worked.
 
 44
-00:04:07,883 --> 00:04:11,463
+00:04:07,883 --> 00:04:10,863
 It did not work quickly, and it did not work for free.
 
 45
@@ -203,63 +203,63 @@ Workers paid in a different currency: their jobs.
 Goods-producing industries held about thirty percent of employment but suffered ninety percent of job losses in nineteen eighty-two.
 
 52
-00:04:44,403 --> 00:04:51,257
+00:04:44,403 --> 00:04:50,378
 By the end of that year, unemployment stood at twenty-two percent in residential construction and twenty-four percent in autos.
 
 53
-00:04:51,257 --> 00:04:56,957
+00:04:51,258 --> 00:04:55,818
 For the whole economy, unemployment reached ten point eight percent in November and December nineteen eighty-two.
 
 54
-00:04:56,957 --> 00:05:03,438
+00:04:56,958 --> 00:05:02,738
 Payrolls fell by two million eight hundred and thirty thousand between July nineteen eighty-one and December nineteen eighty-two.
 
 55
-00:05:03,438 --> 00:05:05,358
+00:05:03,438 --> 00:05:05,498
 Farmers paid on a slower fuse.
 
 56
-00:05:05,358 --> 00:05:08,957
+00:05:05,358 --> 00:05:08,798
 They had borrowed in the nineteen seventies against rising land.
 
 57
-00:05:08,957 --> 00:05:14,478
+00:05:08,958 --> 00:05:14,238
 Then high rates, an overvalued dollar, and falling exports turned the collateral against them.
 
 58
-00:05:14,478 --> 00:05:19,757
+00:05:14,478 --> 00:05:19,458
 The average real value of farmland fell twenty-nine percent between nineteen eighty and nineteen eighty-four.
 
 59
-00:05:19,757 --> 00:05:23,438
+00:05:19,758 --> 00:05:22,458
 In Nebraska, it fell to half its nineteen eighty value.
 
 60
-00:05:23,438 --> 00:05:31,478
+00:05:23,438 --> 00:05:30,158
 Agricultural bank failures rose from seven in nineteen eighty-three to thirty-two in nineteen eighty-four and sixty-eight in nineteen eighty-five.
 
 61
-00:05:31,478 --> 00:05:33,777
+00:05:31,478 --> 00:05:32,878
 The shock began in nineteen seventy-nine.
 
 62
-00:05:33,777 --> 00:05:37,637
+00:05:33,778 --> 00:05:37,318
 On the farm, the worst of the bill arrived years later.
 
 63
-00:05:37,637 --> 00:05:40,197
+00:05:37,638 --> 00:05:39,978
 The political bill arrived at once.
 
 64
-00:05:40,197 --> 00:05:45,137
+00:05:40,198 --> 00:05:44,658
 Members of Congress accused the Fed of destroying small business and Middle America.
 
 65
-00:05:45,137 --> 00:05:47,998
+00:05:45,138 --> 00:05:48,231
 One threatened a bill to impeach Volcker and most of the other governors.
 
 66
-00:05:47,998 --> 00:05:52,998
+00:05:47,998 --> 00:05:53,231
 By the summer of nineteen eighty-two, the House majority leader was calling for Volcker's resignation.
 
 67
@@ -279,143 +279,143 @@ Every earlier stop-and-go cycle had taught markets that pain would bring easing.
 Holding course while unemployment climbed toward ten point eight percent was how the Fed proved this cycle was different, and also why the human cost cannot be separated from the credibility it purchased.
 
 71
-00:06:14,851 --> 00:06:18,291
+00:06:14,851 --> 00:06:17,311
 The saver stood on both sides of the line.
 
 72
-00:06:18,291 --> 00:06:26,351
+00:06:17,491 --> 00:06:25,231
 Deposit-rate ceilings still limited what banks and thrifts could pay small savers, a system President Carter had called unfair to the small saver in nineteen seventy-nine.
 
 73
-00:06:26,351 --> 00:06:33,051
+00:06:26,351 --> 00:06:32,791
 If your money stayed in a capped passbook account while inflation ran in double digits, you paid quietly, every month.
 
 74
-00:06:33,051 --> 00:06:36,691
+00:06:33,051 --> 00:06:36,491
 If you moved, the new money market funds offered market rates.
 
 75
-00:06:36,691 --> 00:06:45,851
+00:06:36,691 --> 00:06:45,711
 Their number grew from thirty-six in nineteen seventy-five to ninety in nineteen eighty, and three-month Treasury bills averaged fifteen point five one percent in August nineteen eighty-one.
 
 76
-00:06:45,851 --> 00:06:54,651
+00:06:45,851 --> 00:06:53,951
 Congress began phasing out the ceilings in nineteen eighty, and in nineteen eighty-two it allowed deposit accounts that paid market rates outright.
 
 77
-00:06:54,651 --> 00:06:55,891
+00:06:54,651 --> 00:06:56,124
 The same split divided borrowers.
 
 78
-00:06:55,891 --> 00:07:06,385
+00:06:55,891 --> 00:07:06,151
 A family that had already locked a fixed mortgage at an old rate was protected, and its lender, often a thrift holding long loans funded by short deposits, took the squeeze.
 
 79
-00:07:06,385 --> 00:07:09,565
+00:07:06,385 --> 00:07:09,385
 A buyer at the new rate paid the full price.
 
 80
-00:07:09,565 --> 00:07:15,645
+00:07:09,565 --> 00:07:15,878
 And an investor who bought long Treasury bonds near the peak locked in yields that later looked extraordinary.
 
 81
-00:07:15,645 --> 00:07:21,365
+00:07:15,645 --> 00:07:21,525
 The ten-year Treasury yield averaged fifteen point three two percent in September nineteen eighty-one.
 
 82
-00:07:21,365 --> 00:07:30,465
+00:07:21,365 --> 00:07:30,405
 By December nineteen eighty-two it averaged ten point five four percent, so the bonds bought at the peak had gained in price as well as paying high interest.
 
 83
-00:07:30,465 --> 00:07:32,505
+00:07:30,465 --> 00:07:32,738
 High rates punished debtors who had to refinance.
 
 84
-00:07:32,505 --> 00:07:36,685
+00:07:32,505 --> 00:07:36,918
 They rewarded cash and long bonds bought at the moment of maximum fear.
 
 85
-00:07:36,685 --> 00:07:38,925
+00:07:36,685 --> 00:07:39,158
 The strong dollar cut both ways as well.
 
 86
-00:07:38,925 --> 00:07:47,565
+00:07:38,925 --> 00:07:47,785
 It made imports cheaper for American buyers and foreign travel cheaper for those with dollars, while it made American farm goods and factory goods dearer abroad.
 
 87
-00:07:47,565 --> 00:07:52,445
+00:07:47,565 --> 00:07:52,565
 The same exchange rate that helped a shopper in Ohio hurt an exporter in Iowa.
 
 88
-00:07:52,445 --> 00:07:56,065
+00:07:52,445 --> 00:07:56,298
 There was no single national interest hiding inside the rate.
 
 89
-00:07:56,065 --> 00:08:00,165
+00:07:56,065 --> 00:08:00,085
 There were positions, and the rate repriced every one of them.
 
 90
-00:08:00,165 --> 00:08:11,105
+00:08:00,165 --> 00:08:10,925
 By October nineteen eighty-two, consumer-price inflation had fallen to five point one percent over the year, and the federal funds rate averaged nine point seven one percent that month and nine point two zero percent in November.
 
 91
-00:08:11,105 --> 00:08:20,199
+00:08:11,105 --> 00:08:19,899
 The Fed let rates fall, housing starts rebounded to one million seven hundred and three thousand in nineteen eighty-three, and unemployment began its decline from the peak.
 
 92
-00:08:20,199 --> 00:08:28,159
+00:08:20,199 --> 00:08:27,059
 In June nineteen eighty-three, President Reagan announced that he had asked Volcker to accept reappointment, and Volcker served until August nineteen eighty-seven.
 
 93
-00:08:28,159 --> 00:08:30,019
+00:08:28,159 --> 00:08:29,819
 So settle the account.
 
 94
-00:08:30,019 --> 00:08:31,139
+00:08:30,019 --> 00:08:31,059
 Who paid?
 
 95
-00:08:31,139 --> 00:08:34,259
+00:08:31,139 --> 00:08:34,059
 The new homebuyer at eighteen point six three percent.
 
 96
-00:08:34,259 --> 00:08:36,279
+00:08:34,259 --> 00:08:35,559
 The builder whose starts vanished.
 
 97
-00:08:36,279 --> 00:08:40,199
+00:08:36,279 --> 00:08:39,519
 The construction and auto worker inside the ninety percent.
 
 98
-00:08:40,199 --> 00:08:46,379
+00:08:40,199 --> 00:08:45,439
 The farmer whose land fell by twenty-nine percent in real terms while his debt stayed nominal.
 
 99
-00:08:46,379 --> 00:08:49,279
+00:08:46,379 --> 00:08:48,379
 The small saver trapped under a ceiling.
 
 100
-00:08:49,279 --> 00:08:50,579
+00:08:49,279 --> 00:08:50,479
 Who gained?
 
 101
-00:08:50,579 --> 00:08:52,839
+00:08:50,579 --> 00:08:52,119
 The old fixed-rate borrower.
 
 102
-00:08:52,839 --> 00:08:55,259
+00:08:52,839 --> 00:08:55,159
 The saver who escaped into market rates.
 
 103
-00:08:55,259 --> 00:08:57,319
+00:08:55,259 --> 00:08:57,552
 The bond buyer at fifteen point three two percent.
 
 104
-00:08:57,319 --> 00:09:06,659
+00:08:57,319 --> 00:09:05,099
 And, later, everyone who borrowed, hired, or planned in an economy where double-digit inflation no longer set the terms.
 
 105
-00:09:06,659 --> 00:09:13,019
+00:09:06,659 --> 00:09:11,919
 That last gain was real, but it was bought with two recessions, and the receipt was not shared equally.
 
 106
@@ -447,5 +447,5 @@ It is that credibility has a price, and the price is paid by named people in a d
 Before the next shock, ask who stands where.
 
 113
-00:09:57,453 --> 00:09:59,970
+00:09:57,453 --> 00:09:59,933
 Next, on Time and Ledger: THE PETRODOLLAR.
