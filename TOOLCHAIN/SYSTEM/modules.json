@@ -2322,7 +2322,7 @@
     "AI1_Research_Agent/front_text.py",
     "AI2_Pipeline_Agent/front_text.py"
    ],
-   "release_sha256": "83b15c96921cec344fb9c14a7bb76e61361e79d94806738c0f6547ce82eb14fb"
+   "release_sha256": "d2f188c0ad2dfaf9ca54671304d464979e2378e1d234c43944057b6e1f93ceb5"
   },
   {
    "source": "SYSTEM/scripts/python/front_safety.py",

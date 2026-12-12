@@ -338,7 +338,7 @@ def tts_parts(rows,max_chars=16000,max_requests=2):
  texts=[t for _,t in rows];joined='\n\n'.join(texts)+'\n'
  # Two-part narration from E20 (owner 2026-12-12): split at
  # the row (section/breath) boundary nearest the middle.
- if max_requests>=2 and len(texts)>=2:
+ if max_requests>=2 and len(texts)>=2 and len(joined)>6000:
   half=len(joined)/2;acc=0;cut=1;best=None
   for i,t in enumerate(texts[:-1],1):
    acc+=len(t)+2

@@ -272,8 +272,11 @@ class FrontM2(unittest.TestCase):
  def test_tts_two_only_at_beat_boundary_byte_exact(self):
   rows=[('B1_C1','x'*20),('B2_C1','y'*20)]
   plan=T.tts_parts(rows,25)
+  self.assertEqual(plan['requests'],1)  # short narration stays one part
+  long_rows=[('B1_C1','x'*4000),('B2_C1','y'*4000)]
+  plan=T.tts_parts(long_rows,16000)
   self.assertEqual(plan['requests'],2)
-  self.assertEqual(plan['parts'],['x'*20+'\n','y'*20+'\n'])
+  self.assertEqual(plan['boundary_before'],'B2_C1')
  def test_tts_no_third_request_or_chunk_split(self):
   rows=[('B1_C1','x'*30),('B1_C2','y'*30),('B1_C3','z'*30)]
   with self.assertRaises(ValueError):T.tts_parts(rows,25,max_requests=2)

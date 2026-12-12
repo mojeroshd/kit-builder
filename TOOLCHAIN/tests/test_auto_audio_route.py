@@ -161,8 +161,8 @@ class AutomaticRoute(unittest.TestCase):
   rec['state_sha256']=ES._seal(rec);(self.root/'episode-state.json').write_text(json.dumps(rec))
  def test_tts_parts_default_refuses_split(self):
   rows=[('B1_C1','x'*20),('B2_C1','y'*20)]
-  self.assertEqual(T.tts_parts(rows,25)['requests'],2)
-  self.assertEqual(T.tts_parts(rows,25,max_requests=2)['requests'],2)
+  self.assertEqual(T.tts_parts(rows,25)['requests'],1)
+  self.assertEqual(T.tts_parts(rows,25,max_requests=2)['requests'],1)
  def ready_long(self):
   from test_research_bridge import fixture
   f=fixture();f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1; exact quote: Synthetic source excerpt.')
