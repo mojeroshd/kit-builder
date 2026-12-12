@@ -1,0 +1,84 @@
+{
+ "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
+ "archive_tag": "archive/closed-packets-2026-12-11",
+ "claim_rows": 0,
+ "claim_sources": [],
+ "episode": 6,
+ "film_sha256": "2d18936c1405a83488243960a9ddf3f2f1bcd0f35c3a64e776df8b311e27ec4a",
+ "licences": [],
+ "manifest": {
+  "docs/ledger/task/e6-wildcat/00_PLAN.md": "96e6cea34d63d345ae1de3c646f0400e422a66d73c8c4357c4042c6e43754b08",
+  "docs/ledger/task/e6-wildcat/Episode_Claim_Ledger_1837-wildcat_E6.csv": "86c9cd3c9ab1c6bfbf4b567bec68ef2f2c52b353f107081ae232b83749f2b3a4",
+  "docs/ledger/task/e6-wildcat/Episode_Research_Brief_1837-wildcat_E6.md": "6773bef8413f4f6fbb79dc24cf5200f41f8d5d216be205afeed250f68906b7c2",
+  "docs/ledger/task/e6-wildcat/cold-review-triage.md": "633095ab0195583e6b6921dad1a8d279f1b908002f1ff0a02996f27b82d29366",
+  "docs/ledger/task/e6-wildcat/comparison.md": "6b132ec27727df4eb9bca563e384443e203ea9bf92a9db8ebfffb9fe8d01ffa6",
+  "docs/ledger/task/e6-wildcat/cue-timings.json": "953070a68fb5e3bb22b70236771aebc2681e180189d268c99ddedf40ff10031d",
+  "docs/ledger/task/e6-wildcat/episode-state.json": "2451e9bc5ca0bc1920aff783408e6935e8ece26715caf9534b25f7fe7d40c7e7",
+  "docs/ledger/task/e6-wildcat/final-package-record.json": "a6daf2716d59858f66bd641adec39bd82da9f32b2e6407e1c430c6b25ea6d070",
+  "docs/ledger/task/e6-wildcat/full-render-record.json": "1a6007ce0626f6b33bb31094ffd170081ce94b78b0750a905f894b2c38170aa0",
+  "docs/ledger/task/e6-wildcat/gemini-qc-record.json": "688755793a44c62bfab51b28183a9cc9ba4dbc99381a1250f594c79b54a03fdb",
+  "docs/ledger/task/e6-wildcat/highlight-audit.json": "e675cd4f6eb00dab6501d8876082b7c5b527745f417e29e785da96ad57469e4c",
+  "docs/ledger/task/e6-wildcat/narration.md": "78cd394e59cc520958c099c8be89c28a44f6e8067124739265450f7ffbf34c70",
+  "docs/ledger/task/e6-wildcat/ocr-verify.json": "6ab9a039fa5e2f65c010c26e8b97b0554306eb645b8bd77ade5772b27907a69e",
+  "docs/ledger/task/e6-wildcat/pool-audit.json": "4e4a272875412095374380c6b4ff00a0a0d24c7ac2c8728576d8b97717f79cd2",
+  "docs/ledger/task/e6-wildcat/review.md": "709a8c8f12523f5a702e42734402d035f2d89c6e1669e13010a5bb4e835f7f0d",
+  "docs/ledger/task/e6-wildcat/scene-design.md": "9cc66c48f538b8be3b8ce21eb97583530fe4282131916590c3c2d6ed71171b89",
+  "docs/ledger/task/e6-wildcat/scene-sample-record.json": "b00094e3b3a62a6b3186f17825c3ca96e0ea32601e19df14026a443f04e1ae1b",
+  "docs/ledger/task/e6-wildcat/source-map.md": "19b6680e5a5d5d57402f17b6672eea4820e5ad8c7582d835a5651e6513341c15",
+  "docs/ledger/task/e6-wildcat/text-hold-audit-samples.json": "661c88b8463f84d31e2722085536d6c1e452437884e22fe219e4b58f83052a11",
+  "docs/ledger/task/e6-wildcat/text-hold-audit.json": "6536c7651185e1f7a5eb773a9130787dd1dbe8a02181c57d85379bd5a812ff9b",
+  "docs/ledger/task/e6-wildcat/thumbnail-prompts.md": "15301af3c5dd6fa66771e6fc4e432aba571c4d57fb0d52c1b15b46cf66e446fb",
+  "docs/ledger/task/e6-wildcat/transcripts/U9p7sJjQOvY.en-orig.vtt": "b69c70fc1ff98f5b17865b7428830bd62ec7fad86f86e3548178b9eb92e17f98",
+  "docs/ledger/task/e6-wildcat/transcripts/U9p7sJjQOvY.txt": "7deec68e11242b214a7558d6e7fdd9b01e4cd8002c98400b59dbe2470dab5d04",
+  "docs/ledger/task/e6-wildcat/transcripts/UADgWniaLf4.en-orig.vtt": "b01ecacefa3e896755037d8e9d5797da043a697a5925af83226c5dfb5c613133",
+  "docs/ledger/task/e6-wildcat/transcripts/UADgWniaLf4.txt": "e1fcb594fa9d99551394914d2b6fd05ea8c8986e628dd3959a32d1a335b55ab7",
+  "docs/ledger/task/e6-wildcat/transcripts/qBPMRF7iCaE.en-orig.vtt": "f69ecc581e3e5bf0448864bf44f010187a83c081fb7c66897af844d529da2d48",
+  "docs/ledger/task/e6-wildcat/transcripts/qBPMRF7iCaE.txt": "746ca3c77c21f0fae57b683955c6cce896b6449685b360f519fd3ab6e8894d2a",
+  "docs/ledger/task/e6-wildcat/voice-direction.md": "80f8a17c8d15eb0d9c3337d9416b9e5719c52259b938afcff7857b5374f8dda9",
+  "docs/ledger/task/e6-wildcat/voice.md": "48d93fe1dd94cc1f0bd00717456289c04b2d3be8f448992125c65587a78d678d"
+ },
+ "packet_dir": "docs/ledger/task/e6-wildcat",
+ "publish_date": null,
+ "record": "docs/ledger/task/e6-wildcat/episode-state.json",
+ "record_state_sha256": "7b53dcd220d63ac6f66af8917ec8581af27570143c18d183b37dd3e3988d379a",
+ "stages": {
+  "comparison": {
+   "artifact": "comparison.md",
+   "date": "2026-11-20",
+   "sha256": "6b132ec27727df4eb9bca563e384443e203ea9bf92a9db8ebfffb9fe8d01ffa6"
+  },
+  "final_package": {
+   "artifact": "final-package-record.json",
+   "date": "2026-11-22",
+   "sha256": "a6daf2716d59858f66bd641adec39bd82da9f32b2e6407e1c430c6b25ea6d070"
+  },
+  "full_render": {
+   "artifact": "e6-full.mp4",
+   "date": "2026-11-22",
+   "sha256": "2d18936c1405a83488243960a9ddf3f2f1bcd0f35c3a64e776df8b311e27ec4a"
+  },
+  "scene_sample": {
+   "artifact": "e6-pilot-samples.mp4",
+   "date": "2026-11-22",
+   "sha256": "1915647eb34d578171483ef91aa9dc42317d12589ca0f20a4c303bb98d8c6b90"
+  },
+  "text_lock": {
+   "artifact": "narration.md",
+   "date": "2026-11-20",
+   "sha256": "78cd394e59cc520958c099c8be89c28a44f6e8067124739265450f7ffbf34c70"
+  },
+  "topic": {
+   "artifact": "00_PLAN.md",
+   "date": "2026-11-20",
+   "sha256": "96e6cea34d63d345ae1de3c646f0400e422a66d73c8c4357c4042c6e43754b08"
+  },
+  "voice": {
+   "artifact": "voice.md",
+   "date": "2026-11-20",
+   "sha256": "48d93fe1dd94cc1f0bd00717456289c04b2d3be8f448992125c65587a78d678d"
+  }
+ },
+ "status": "published",
+ "topic": "Wildcat Banking",
+ "video_id": "HiRxLd_L3ZE"
+}

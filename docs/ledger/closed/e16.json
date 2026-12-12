@@ -1,0 +1,51 @@
+{
+ "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
+ "archive_tag": "archive/closed-packets-2026-12-11",
+ "claim_rows": 0,
+ "claim_sources": [],
+ "episode": 16,
+ "film_sha256": null,
+ "licences": [],
+ "manifest": {
+  "docs/ledger/task/e16-black-friday/build/scene-sample-record.json": "0c7af41a859f758fe6525e304a1915472c5bdbf482841ab46884107e06c6ad74",
+  "docs/ledger/task/e16-black-friday/comparison.md": "6b1649c0a99d7e37cbaa405896edd6b72adedaf15ca129051f2dddb01f6b61db",
+  "docs/ledger/task/e16-black-friday/episode-state.json": "ed63b8b3be663137181be20d8526803068fa5fa5587a77e3add556da16a44709",
+  "docs/ledger/task/e16-black-friday/narration.md": "e6d9abead5f3f859a7d3a36b6cc541208b01e6df3855b909c5f6acf5485a3eec",
+  "docs/ledger/task/e16-black-friday/research-brief.md": "2ffd98a432d4d9229a01450fa76c16f2c63350088f8f6e88f7c1a58f7e44dcfb",
+  "docs/ledger/task/e16-black-friday/voice.md": "07bc2f3ff80390bf3f9bba966e668239033771116cf9bc5c7b13292a13b16122"
+ },
+ "packet_dir": "docs/ledger/task/e16-black-friday",
+ "publish_date": "2026-12-12",
+ "record": "docs/ledger/task/e16-black-friday/episode-state.json",
+ "record_state_sha256": "bf1561da98f77d24594f7a4246c5c027c63553ca9f31d0bb21556a152cc01e1f",
+ "stages": {
+  "comparison": {
+   "artifact": "comparison.md",
+   "date": "2026-12-08",
+   "sha256": "6b1649c0a99d7e37cbaa405896edd6b72adedaf15ca129051f2dddb01f6b61db"
+  },
+  "scene_sample": {
+   "artifact": "build/scene-sample-record.json",
+   "date": "2026-12-09",
+   "sha256": "0c7af41a859f758fe6525e304a1915472c5bdbf482841ab46884107e06c6ad74"
+  },
+  "text_lock": {
+   "artifact": "narration.md",
+   "date": "2026-12-08",
+   "sha256": "e6d9abead5f3f859a7d3a36b6cc541208b01e6df3855b909c5f6acf5485a3eec"
+  },
+  "topic": {
+   "artifact": "research-brief.md",
+   "date": "2026-12-08",
+   "sha256": "2ffd98a432d4d9229a01450fa76c16f2c63350088f8f6e88f7c1a58f7e44dcfb"
+  },
+  "voice": {
+   "artifact": "voice.md",
+   "date": "2026-12-08",
+   "sha256": "07bc2f3ff80390bf3f9bba966e668239033771116cf9bc5c7b13292a13b16122"
+  }
+ },
+ "status": "scheduled",
+ "topic": "Black Friday, 1869",
+ "video_id": "RkHlOVcKutA"
+}

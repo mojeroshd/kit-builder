@@ -1036,8 +1036,8 @@ class BoundaryTests(unittest.TestCase):
         # {attempts, budget_accounting, note}, with deliverable.sha256
         # bound to the fixture video.
         real = json.loads((Path(__file__).resolve().parents[1]
-                           / "docs/ledger/task/e1-1929"
-                           / "final-package-record.json"
+                           / "scripts/fixtures/closed-packets"
+                           / "e1-final-package-record.json"
                            ).read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as tmp:
             package = {

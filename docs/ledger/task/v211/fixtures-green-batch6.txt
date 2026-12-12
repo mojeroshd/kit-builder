@@ -1,8 +1,0 @@
-BATCH 6 GREEN RUN — 2026-11-26T20:17:50+00:00
-== test_v211_batch6 (py3.13 + kitdeps313)
-Ran 25 tests in 12.731s
-
-OK
-== fix3_face_negative_tests (py3.13)
-
-ALL PASS

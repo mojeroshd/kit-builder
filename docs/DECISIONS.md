@@ -4443,3 +4443,8 @@ scripts/test_redteam2_20261211.py (CI unit suites):
   story_craft owner-approval, DISTRIBUTION font/execution,
   yield-ledger E18 pending; code titles_3/thumbnails_3 ->
   title/thumbnail, T6 floor, competitor cap, comment fallback.
+
+## 2026-12-11 — Closed packets pruned to summaries (owner-approved)
+
+Owner approved («بله») after asking what use closed-packet checks are: none for re-judging; only evidence matters. Full closed packets (E1, E3–E8, E11–E18), the rest of `docs/ledger/task/`, and `docs/archive/` moved out of the main tree; bytes preserved at tag `archive/closed-packets-2026-12-11` (commit 0153ff27). Main keeps one compact evidence summary per closed episode in `docs/ledger/closed/e<N>.json` (licence entries, claim sources, film hash where recorded, video_id, publish date, per-file SHA-256 manifest) and `docs/ledger/closed-packets.json` v2 binds each summary by hash. Proof for a pruned entry = summary hash + catalogue publication record + manifest naming the record, and the packet must be absent from the tree; a plain-string entry remains an in-tree closed packet proving seal chain + publication (the E19+ closure path before its own prune). Closed packets are never re-judged against gate code. Test fixtures that used real packets now use `scripts/fixtures/closed-packets/` (E17 packet copy, E8 shotlist/pool, E1 final-package record).
+- active wording replaced: RULES C03 / RUNBOOK hash-only sentences; rules-docs classification and archive assertions.

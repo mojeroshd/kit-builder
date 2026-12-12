@@ -1,8 +1,0 @@
-VALIDATOR FAIL (7 violations):
-  - LAB_02: LABFIX-A12 freeze-gap: a 5.99s interval with no element transition runs from 10.36s to 16.35s while narration is being spoken > MECH_FREEZE_MAX_S (3.0s) (fix-design v2, A12/ND-28)
-  - LAB_02: LABFIX-A12 tail-freeze: the last bound element completes at 18.85s and narration continues 6.35s beyond it with no later visual beat > MECH_TAIL_MAX_S (3.0s) (fix-design v2, A12)
-  - LAB_03: LABFIX-A12 freeze-gap: a 9.05s interval with no element transition runs from 7.03s to 16.08s while narration is being spoken > MECH_FREEZE_MAX_S (3.0s) (fix-design v2, A12/ND-28)
-  - LAB_04: LABFIX-A12 freeze-gap: a 3.64s interval with no element transition runs from 8.75s to 12.39s while narration is being spoken > MECH_FREEZE_MAX_S (3.0s) (fix-design v2, A12/ND-28)
-  - LAB_04: LABFIX-A12 tail-freeze: the last bound element completes at 14.89s and narration continues 6.07s beyond it with no later visual beat > MECH_TAIL_MAX_S (3.0s) (fix-design v2, A12)
-  - LAB_09: LABFIX-A12 freeze-gap: a 3.63s interval with no element transition runs from 8.96s to 12.59s while narration is being spoken > MECH_FREEZE_MAX_S (3.0s) (fix-design v2, A12/ND-28)
-  - LAB_09: LABFIX-A12 tail-freeze: the last bound element completes at 15.09s and narration continues 6.15s beyond it with no later visual beat > MECH_TAIL_MAX_S (3.0s) (fix-design v2, A12)

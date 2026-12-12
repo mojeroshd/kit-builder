@@ -1,0 +1,735 @@
+{
+ "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
+ "archive_tag": "archive/closed-packets-2026-12-11",
+ "claim_rows": 93,
+ "claim_sources": [
+  "http://www.mlloyd.org/gen/macomb/text/amsr/020.htm,sources/gordon-american-heritage-1999.txt,8c110e309ea6b82807928447ab515189a0d138eafad45b2d550f567a81cec441,S4",
+  "http://www.mlloyd.org/gen/macomb/text/amsr/020.htm;",
+  "https://en.wikipedia.org/wiki/Buttonwood_Agreement,sources/wikipedia-buttonwood-agreement.txt,045e03056db91997c2424f46731ecfe1b6574f453e1c4e11919d40255a079232",
+  "https://en.wikipedia.org/wiki/Buttonwood_Agreement,sources/wikipedia-buttonwood-agreement.txt,045e03056db91997c2424f46731ecfe1b6574f453e1c4e11919d40255a079232,S6",
+  "https://en.wikipedia.org/wiki/Buttonwood_Agreement;",
+  "https://en.wikipedia.org/wiki/Panic_of_1792,sources/cowen-sylla-wright-bhr-2009.txt;",
+  "https://en.wikipedia.org/wiki/Panic_of_1792;",
+  "https://en.wikipedia.org/wiki/William_Duer_(Continental_Congressman",
+  "https://founders.archives.gov/documents/Hamilton/01-13-02-0046,sources/cowen-sylla-wright-bhr-2009.txt;",
+  "https://founders.archives.gov/documents/Hamilton/01-13-02-0046,sources/sinking-fund-commissioners-report-1792.txt,2ebe32ac6c18be723b4d3d88105ce4cc676e0300fbc2b248341f84d0effa66a9,S7",
+  "https://libertystreeteconomics.newyorkfed.org/2014/05/crisis-chronicles-central-bank-crisis-management-during-wall-streets-first-crash-1792/;",
+  "https://static.moaf.org/docs/Article_87.pdf,sources/cowen-sylla-wright-bhr-2009.txt;",
+  "https://static.moaf.org/docs/Article_87.pdf,sources/sylla-financial-history-2007.txt,c860e7c60ac82a7fb6f0862a0e4cbbe9fd8eb74685d7a5570a68a212ba7c1c8b",
+  "https://static.moaf.org/docs/Article_87.pdf,sources/sylla-financial-history-2007.txt,c860e7c60ac82a7fb6f0862a0e4cbbe9fd8eb74685d7a5570a68a212ba7c1c8b,S3",
+  "https://static.moaf.org/docs/Article_87.pdf;",
+  "https://www.jstor.org/stable/40538573,sources/cowen-sylla-wright-bhr-2009.txt,831c8ca21ba90d987c2039a83e824c42cb38665004eaa84c1034c15a0cde84b5,S1",
+  "https://www.jstor.org/stable/40538573,sources/wikipedia-buttonwood-agreement.txt;",
+  "https://www.jstor.org/stable/40538573,sources/wikipedia-panic-of-1792.txt;",
+  "https://www.jstor.org/stable/40538573;"
+ ],
+ "episode": 8,
+ "film_sha256": "350b017c9a9e75faa0b3b711ef49893e259bf570c59c95511697a30e84798248",
+ "licences": [
+  {
+   "credit": "Col. William Duer \u2014 miniature portrait (Library of Congress)",
+   "file": "duer-oval.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 10, 1792",
+   "file": "gaz-0310-p1.jpg"
+  },
+  {
+   "credit": "A New and Accurate Plan of the City of New York \u2014 Taylor, 1797",
+   "file": "ny-plan-1797.jpg"
+  },
+  {
+   "credit": "Federal Hall, Wall Street and Trinity Church, New York, in 1789 (Library of Congress)",
+   "file": "wall-st-trinity.jpg"
+  },
+  {
+   "credit": "The Tontine Coffee House, Wall & Water Streets, about 1797 (Library of Congress)",
+   "file": "tontine-loc.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 24, 1792",
+   "file": "gaz-0324-p0.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 February 25, 1792",
+   "file": "gaz-0225-p0.jpg"
+  },
+  {
+   "credit": "State House, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)",
+   "file": "state-house.jpg"
+  },
+  {
+   "credit": "High Street, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)",
+   "file": "high-street.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 February 1, 1792",
+   "file": "gaz-0201-p1.jpg"
+  },
+  {
+   "credit": "George Washington, by Gilbert Stuart, 1796",
+   "file": "washington.jpg"
+  },
+  {
+   "credit": "Back of the State House, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)",
+   "file": "state-house-back.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 February 1, 1792",
+   "file": "gaz-0201-p3.jpg"
+  },
+  {
+   "credit": "John Jay \u2014 portrait print, 1796 (Library of Congress)",
+   "file": "jay.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 10, 1792",
+   "file": "gaz-0310-p2.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 24, 1792",
+   "file": "gaz-0324-p1.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 10, 1792",
+   "file": "gaz-0310-p3.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 24, 1792",
+   "file": "gaz-0324-p2.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 24, 1792",
+   "file": "gaz-0324-p3.jpg"
+  },
+  {
+   "credit": "Bank of the United States, in Third Street, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)",
+   "file": "bus-philly.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 31, 1792",
+   "file": "gaz-0331-p0.jpg"
+  },
+  {
+   "credit": "William Duer \u2014 engraving (New York Public Library)",
+   "file": "duer.jpg"
+  },
+  {
+   "credit": "Alexander Macomb \u2014 miniature portrait (Wikimedia Commons)",
+   "file": "macomb-1748.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 31, 1792",
+   "file": "gaz-0331-p2.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 31, 1792",
+   "file": "gaz-0331-p3.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 February 1, 1792",
+   "file": "gaz-0201-p0.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 February 1, 1792",
+   "file": "gaz-0201-p2.jpg"
+  },
+  {
+   "credit": "Alexander Hamilton, by John Trumbull",
+   "file": "hamilton.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 February 15, 1792",
+   "file": "gaz-0215-p0.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 February 15, 1792",
+   "file": "gaz-0215-p1.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 17, 1792",
+   "file": "gaz-0317-p0.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 17, 1792",
+   "file": "gaz-0317-p1.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 17, 1792",
+   "file": "gaz-0317-p2.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 17, 1792",
+   "file": "gaz-0317-p3.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 28, 1792",
+   "file": "gaz-0428-p3.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 7, 1792",
+   "file": "gaz-0407-p0.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 7, 1792",
+   "file": "gaz-0407-p1.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 7, 1792",
+   "file": "gaz-0407-p2.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 7, 1792",
+   "file": "gaz-0407-p3.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 14, 1792",
+   "file": "gaz-0414-p0.jpg"
+  },
+  {
+   "credit": "National Gazette \u2014 April 12, 1792",
+   "file": "nat-gazette.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 14, 1792",
+   "file": "gaz-0414-p1.jpg"
+  },
+  {
+   "credit": "Thomas Jefferson, by Charles Willson Peale, 1791",
+   "file": "jefferson.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 14, 1792",
+   "file": "gaz-0414-p2.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 14, 1792",
+   "file": "gaz-0414-p3.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 21, 1792",
+   "file": "gaz-0421-p0.jpg"
+  },
+  {
+   "credit": "The State of New York \u2014 1796 (Library of Congress)",
+   "file": "ny-state-map.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 21, 1792",
+   "file": "gaz-0421-p1.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 21, 1792",
+   "file": "gaz-0421-p2.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 21, 1792",
+   "file": "gaz-0421-p3.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 28, 1792",
+   "file": "gaz-0428-p0.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 28, 1792",
+   "file": "gaz-0428-p1.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 April 28, 1792",
+   "file": "gaz-0428-p2.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 February 25, 1792",
+   "file": "gaz-0225-p1.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 February 25, 1792",
+   "file": "gaz-0225-p2.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 February 25, 1792",
+   "file": "gaz-0225-p3.jpg"
+  },
+  {
+   "credit": "The Buttonwood Agreement \u2014 May 17, 1792 (New York Stock Exchange archives)",
+   "file": "buttonwood-doc.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 10, 1792",
+   "file": "gaz-0310-p0.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 March 31, 1792",
+   "file": "gaz-0331-p1.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 February 15, 1792",
+   "file": "gaz-0215-p2.jpg"
+  },
+  {
+   "credit": "Gazette of the United States \u2014 February 15, 1792",
+   "file": "gaz-0215-p3.jpg"
+  },
+  {
+   "asset": {
+    "file": "duer-oval.jpg"
+   },
+   "credit": "Col. William Duer \u2014 miniature portrait (Library of Congress)"
+  },
+  {
+   "asset": {
+    "file": "gaz-0310-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 10, 1792"
+  },
+  {
+   "asset": {
+    "file": "ny-plan-1797.jpg"
+   },
+   "credit": "A New and Accurate Plan of the City of New York \u2014 Taylor, 1797"
+  },
+  {
+   "asset": {
+    "file": "wall-st-trinity.jpg"
+   },
+   "credit": "Federal Hall, Wall Street and Trinity Church, New York, in 1789 (Library of Congress)"
+  },
+  {
+   "asset": {
+    "file": "tontine-loc.jpg"
+   },
+   "credit": "The Tontine Coffee House, Wall & Water Streets, about 1797 (Library of Congress)"
+  },
+  {
+   "asset": {
+    "file": "gaz-0324-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 24, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0225-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 25, 1792"
+  },
+  {
+   "asset": {
+    "file": "state-house.jpg"
+   },
+   "credit": "State House, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)"
+  },
+  {
+   "asset": {
+    "file": "high-street.jpg"
+   },
+   "credit": "High Street, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)"
+  },
+  {
+   "asset": {
+    "file": "gaz-0201-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 1, 1792"
+  },
+  {
+   "asset": {
+    "file": "washington.jpg"
+   },
+   "credit": "George Washington, by Gilbert Stuart, 1796"
+  },
+  {
+   "asset": {
+    "file": "gaz-0201-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 1, 1792"
+  },
+  {
+   "asset": {
+    "file": "jay.jpg"
+   },
+   "credit": "John Jay \u2014 portrait print, 1796 (Library of Congress)"
+  },
+  {
+   "asset": {
+    "file": "gaz-0310-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 10, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0324-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 24, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0310-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 10, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0324-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 24, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0324-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 24, 1792"
+  },
+  {
+   "asset": {
+    "file": "bus-philly.jpg"
+   },
+   "credit": "Bank of the United States, in Third Street, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)"
+  },
+  {
+   "asset": {
+    "file": "duer.jpg"
+   },
+   "credit": "William Duer \u2014 engraving (New York Public Library)"
+  },
+  {
+   "asset": {
+    "file": "macomb-1748.jpg"
+   },
+   "credit": "Alexander Macomb \u2014 miniature portrait (Wikimedia Commons)"
+  },
+  {
+   "asset": {
+    "file": "gaz-0331-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 31, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0201-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 1, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0201-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 1, 1792"
+  },
+  {
+   "asset": {
+    "file": "hamilton.jpg"
+   },
+   "credit": "Alexander Hamilton, by John Trumbull"
+  },
+  {
+   "asset": {
+    "file": "gaz-0215-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 15, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0215-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 15, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0317-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 17, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0317-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 17, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0428-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 28, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0407-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 7, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0407-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 7, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0407-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 7, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0407-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 7, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0414-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 14, 1792"
+  },
+  {
+   "asset": {
+    "file": "nat-gazette.jpg"
+   },
+   "credit": "National Gazette \u2014 April 12, 1792"
+  },
+  {
+   "asset": {
+    "file": "jefferson.jpg"
+   },
+   "credit": "Thomas Jefferson, by Charles Willson Peale, 1791"
+  },
+  {
+   "asset": {
+    "file": "gaz-0414-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 14, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0414-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 14, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0421-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 21, 1792"
+  },
+  {
+   "asset": {
+    "file": "ny-state-map.jpg"
+   },
+   "credit": "The State of New York \u2014 1796 (Library of Congress)"
+  },
+  {
+   "asset": {
+    "file": "gaz-0421-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 21, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0421-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 21, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0421-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 21, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0428-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 28, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0428-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 28, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0428-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 28, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0225-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 25, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0225-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 25, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0225-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 25, 1792"
+  },
+  {
+   "asset": {
+    "file": "buttonwood-doc.jpg"
+   },
+   "credit": "The Buttonwood Agreement \u2014 May 17, 1792 (New York Stock Exchange archives)"
+  },
+  {
+   "asset": {
+    "file": "gaz-0310-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 10, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0331-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 31, 1792"
+  },
+  {
+   "asset": {
+    "file": "gaz-0215-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 15, 1792"
+  }
+ ],
+ "manifest": {
+  "docs/ledger/task/e8-panic-1792/00_PLAN.md": "805b1df642156ad1098d6202f87821b34cbce2037e1ee52b0ae4f3141f74ef37",
+  "docs/ledger/task/e8-panic-1792/bands.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+  "docs/ledger/task/e8-panic-1792/claim-ledger.csv": "20ab3a9c5cd8038829319c8398ed18e340aafe4183b19582ca99ed12d319582c",
+  "docs/ledger/task/e8-panic-1792/cold-review-triage-full.md": "2498dd88106993daa62e90975c26fa8c266c4a8b2f6ffb187245db0d4977a08d",
+  "docs/ledger/task/e8-panic-1792/cold-review-triage-samples.md": "ab376b81e5db6b1720990ab3594023cf14d0ba48e28af70ce7a1011df5c1f076",
+  "docs/ledger/task/e8-panic-1792/comparison.md": "4cb8d28b7552dae20f7c9f23606106f3df4f36b79d59f133d855e57b11f9c8b7",
+  "docs/ledger/task/e8-panic-1792/cues.json": "ae4c1f9e687c077a1157d3159d1289b8bf11e7be6712b9a669bf58e6e710b271",
+  "docs/ledger/task/e8-panic-1792/episode-state.json": "b4747d1b589f9f7ae13eca9085eb645be9b39cf226acce0d0f2b85a0a0b7ee8b",
+  "docs/ledger/task/e8-panic-1792/evidence-correction-note.md": "f3bbc145ba38aa7640ab9fcea5d240656754cde441de87beff3a097045efc785",
+  "docs/ledger/task/e8-panic-1792/final-package-record.json": "aa8cfb42fa18b833be988ca2e6cb0129a1fd8f2b52cb443c06b03bdc63176cc1",
+  "docs/ledger/task/e8-panic-1792/full-render-record.json": "1ec19a3e4a0ed868b3fd09a0ce77527130cfd770c25a8dbdc46288a32596b944",
+  "docs/ledger/task/e8-panic-1792/manifest.json": "732d635dd70aeed606329cb170cf0685b31f84790860baa0cb81fc1505ca1351",
+  "docs/ledger/task/e8-panic-1792/narration.md": "ad6548852360142f3994786be4bdbbadd0ef5d66bde0b4603ed5360e04e0aa2c",
+  "docs/ledger/task/e8-panic-1792/pool.json": "f26b088e9bac0b021c9cc0cc7b9d67836801ad59f44804a9a886125592f2a577",
+  "docs/ledger/task/e8-panic-1792/preflight-record.json": "1a48da5f15ac2ec65f3ee8264dada4a44a1b22eaa16569daf148a23aa1d5abcf",
+  "docs/ledger/task/e8-panic-1792/questions.json": "4ebfa68e081305fa45d80365a5e3f53a321e0cfbba92578295569ea74b321492",
+  "docs/ledger/task/e8-panic-1792/research-brief.md": "bf9be7ebcdaaa255c994b892ab618b9965f435332a764812cddec586afe9ec0d",
+  "docs/ledger/task/e8-panic-1792/review-response.md": "b6930ec2ea66414999ce04f873b84ae57264af89b71afbd91631ea287fc7dcc3",
+  "docs/ledger/task/e8-panic-1792/review.md": "069139a1d0f37a8abbf149fab6947ac09c4055071055a6167591d571d80e1dfb",
+  "docs/ledger/task/e8-panic-1792/scene-build-report.md": "3bd38addcb8f84b0dc753c0ecc41a04295a409531371d95c1c9a4578a0319b32",
+  "docs/ledger/task/e8-panic-1792/scene-sample-record.json": "a973fc841bda6df5079fa567c3b2c9fc9d4cbf90fc4287181245443313ef9155",
+  "docs/ledger/task/e8-panic-1792/self-check.md": "7ef8117fe23bebd38e985512425faebacfc92d896f59157b2dd738f99edf468d",
+  "docs/ledger/task/e8-panic-1792/sheet-00.jpg": "00b0dd84a189f595711175d8d2d9bf168800208d0f2c04004ff39d64d384668d",
+  "docs/ledger/task/e8-panic-1792/sheet-01.jpg": "c65f44af4f5d37f79e6d0310e070749b4204e7d44005b6fd24270e22ba9d88b6",
+  "docs/ledger/task/e8-panic-1792/sheet-02.jpg": "5316cbff278f336ed43681ba557a153b6d93305fa9817b52f45ff6cbfc3d8a31",
+  "docs/ledger/task/e8-panic-1792/sheet-03.jpg": "0872bc4c7e78ec8fbaa0001490569a5fd1d19b4748cfc6130dbddbfa08f488ed",
+  "docs/ledger/task/e8-panic-1792/sheet-04.jpg": "af8b3b4f03e4941213324ce195f852cd24636e3003b70916b314d61eb89e89eb",
+  "docs/ledger/task/e8-panic-1792/sheet-05.jpg": "c9ef47dcccd1fe113db4d8ef22916eb82c9d00a5858a152477fef77da7a9387f",
+  "docs/ledger/task/e8-panic-1792/sheet-06.jpg": "e4f7b635e2005bf846ba736dc34f6215660251c297b276fb3fa83007f4ed99e5",
+  "docs/ledger/task/e8-panic-1792/sheet-07.jpg": "8cec1db9dff1d96f775ef710af70630a840bdfbf6aa43b1907a462e1024411a7",
+  "docs/ledger/task/e8-panic-1792/sheet-08.jpg": "5e18cb37380e19eab382c55a9a30c384ba1a1f1d468a93ca8f7e13041a64f910",
+  "docs/ledger/task/e8-panic-1792/sheet-09.jpg": "0cc92bb6f1da821fcedfe302821ebf29f526c61bc5920643a5ae5648f9f690fe",
+  "docs/ledger/task/e8-panic-1792/sheet-10.jpg": "0ff17d05be4b865e731d0b28f5893b574fdbdc32856c7ab26de967c65034eb6d",
+  "docs/ledger/task/e8-panic-1792/sheet-11.jpg": "663a115fce3bd025b997b6b2b496f90cab833841e25f8311d0468a171402291f",
+  "docs/ledger/task/e8-panic-1792/sheet-12.jpg": "f58a849cc9b9be9ddb8954c91539c9534694e816602c9b0b75ea7cdc8b5ed9bc",
+  "docs/ledger/task/e8-panic-1792/sheet-13.jpg": "4417d740d60dc13d9b55ce2d6997214340b050f415c05ad9d66c89cb75d6e501",
+  "docs/ledger/task/e8-panic-1792/sheet-14.jpg": "b63f6bc5a968dc92caa6b6ea65018de1c378d174b3fa468388f89018352e8bd4",
+  "docs/ledger/task/e8-panic-1792/sheet-15.jpg": "93e57a4073987b6dfa771d338a039a6738421f125ccf1666fa77e7c15513a5f4",
+  "docs/ledger/task/e8-panic-1792/sheet-16.jpg": "337c4b1e29037cde1f875336edaf5f6b5c54b31cb342765ff2ffb3901a238c86",
+  "docs/ledger/task/e8-panic-1792/sheet-17.jpg": "de0028042e0772ab90f4eca8ed25727b620d2afe516175aa5ffca6a261b66512",
+  "docs/ledger/task/e8-panic-1792/sheet-18.jpg": "44d2dcb3e502490b2ffa109d5bd89333c3e6da0d3aad34a9c6e296356b2aee7b",
+  "docs/ledger/task/e8-panic-1792/sheet-19.jpg": "b19ea84957f3fe7330e67e80cddeacc79e49ce51d52f31658558de0b38864aa6",
+  "docs/ledger/task/e8-panic-1792/sheet-20.jpg": "e3340e4fd147ec72a9e88df7814848044f5adeb5d042b65be2eceb22e6e35842",
+  "docs/ledger/task/e8-panic-1792/sheet-21.jpg": "cced72c2a3d67555225dc20ed423d20f4671460f687c6bcd3a0daaa25941c96a",
+  "docs/ledger/task/e8-panic-1792/shora-response.md": "568eed89e7675784868965f08fd60548428c98d7506fcd3182778b5e4e3cc8b7",
+  "docs/ledger/task/e8-panic-1792/shora-text-lock.md": "5b3f4f39ee99f1132b99637e2cffff2ccc46d867e3a5bb2995732d453a49ba70",
+  "docs/ledger/task/e8-panic-1792/shotlist.json": "ad5ebd96fa0ec356724accbd4fe4a2e2ef25b2331bf5047101e3bd5b19f2de1f",
+  "docs/ledger/task/e8-panic-1792/source-map.md": "2881f5f14bb2d150f6687733b338d7dc2164e6e520536112d791ae1ed0aaa302",
+  "docs/ledger/task/e8-panic-1792/sources/cowen-sylla-wright-bhr-2009.txt": "831c8ca21ba90d987c2039a83e824c42cb38665004eaa84c1034c15a0cde84b5",
+  "docs/ledger/task/e8-panic-1792/sources/gordon-american-heritage-1999.txt": "8c110e309ea6b82807928447ab515189a0d138eafad45b2d550f567a81cec441",
+  "docs/ledger/task/e8-panic-1792/sources/narron-skeie-nyfed-lse-2014.txt": "a3c69ed2cf26ea429bf308983b4379d5513bf2383b725069e5684f076d094adf",
+  "docs/ledger/task/e8-panic-1792/sources/sinking-fund-commissioners-report-1792.txt": "2ebe32ac6c18be723b4d3d88105ce4cc676e0300fbc2b248341f84d0effa66a9",
+  "docs/ledger/task/e8-panic-1792/sources/sylla-financial-history-2007.txt": "c860e7c60ac82a7fb6f0862a0e4cbbe9fd8eb74685d7a5570a68a212ba7c1c8b",
+  "docs/ledger/task/e8-panic-1792/sources/wikipedia-buttonwood-agreement.txt": "045e03056db91997c2424f46731ecfe1b6574f453e1c4e11919d40255a079232",
+  "docs/ledger/task/e8-panic-1792/sources/wikipedia-panic-of-1792.txt": "6b88328e786f1df1bbe762f2db2f73fe13b9d9dc6ddf81e08a2b881006e7695e",
+  "docs/ledger/task/e8-panic-1792/sources/wikipedia-william-duer.txt": "3f2002b0b25ab6057dbbcfff44393f393139fa11e74696c6d22a4b561b5e7711",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/pack.json": "aa1d713749b734af391caefc52149ccd0291899420549a306ad53014df2f05c1",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/questions.json": "4ebfa68e081305fa45d80365a5e3f53a321e0cfbba92578295569ea74b321492",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-00.jpg": "87c47aa17cc09dc2ad4f1cccf3ad2c023a5db8b906ecd9da9c876bb5be443b91",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-01.jpg": "a01fcbee5e67d83a7ac4ef864cbb06959142cdd3cc622fa0f2df65a355462fe6",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-02.jpg": "cb5c353194aa5ac732f7c01d0ad906ed073a1a1fcf852234e664bb4d31d496d7",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-03.jpg": "972b9655cb8c48512208ab0622708d19eca7d5ab3ec9a7a1b98cb29e158c833d",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-04.jpg": "9629f4c71b464a8df5b9220493796df07ed53ca2a5a02a40b67237e4d5ba28fc",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-05.jpg": "e4065a0eeff7afa452d9b1e78a49d8725febc812717b458e260eb643b6351458",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-06.jpg": "4eef48f2b5c3b49169bfe520eae1abfb030957a09b8453527ad6dbaf7693c21c",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-07.jpg": "e49857b6ce90eb79cc0af03023406903dfc2bacca86f05605a2675c6e274b932",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-08.jpg": "a5a44fc795e7cc7c05c401d8e786a22f5a68217a9dda86db6ab4e08edf0d3e4b",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-09.jpg": "e8cfaa67855f1b57f0aef2eeb279a25da826dae45d2ce4fbb9309876a2ce47bc",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-10.jpg": "51640a02cb4453c54d885317cd5647960c6a3a1782e53c62bb5726efaa94a475",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-11.jpg": "0dfaec689cde3bb11d95aefbd86aae55af24eb086363ba07ea767fdee574fd9e",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-12.jpg": "4e8d74d24866e5d9b6523919eb2dde35e2af7b6ef6eb7f0f205ec891442e6f49",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-13.jpg": "7074a6865e86f6e9c17422cdb273a51331871d06d4824bce1444eecc831b2081",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-14.jpg": "9ce99caeb113ec054de0b568eb703c375d5a3c50f5ff3d2bc1174b494e62f1d2",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-15.jpg": "504b6716d6ecfe4f13302b9a2db100f1f9721d7c3d68b866a2332b471e5b9208",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-16.jpg": "19377f90f32ac5756f7b656e48e26e5e5ffc46c7f34e1b7009d39d5521fa9027",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-17.jpg": "09f5f62155757c6eb373301272188aa13d83798ab3ca3e2b34d3fa0a00223722",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-18.jpg": "9bc8e5314138a3c7e9a27a3118ef029301da01151ca5ade7e98e0876b55e2f4e",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-19.jpg": "e10a82181b2792fbc6fc2fa4a6b1b1002681afe6a92878c8c808ea4fb208f82d",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-20.jpg": "758bc5cebdf8fa49d5effe90e724c9b8275b7a6269ac711c1f2012d0e0c19bfd",
+  "docs/ledger/task/e8-panic-1792/stills-pack-full/sheet-21.jpg": "a4ed55d9475bc311a64e2a727f9a02df7c636673dfe3b45e32502709f2d7c2f0",
+  "docs/ledger/task/e8-panic-1792/stills-pack.json": "3390788b4973af7a1afaac25bb0e7870d18c5f7f8e4a98231c89d102939c11aa",
+  "docs/ledger/task/e8-panic-1792/stills-triage-full.md": "2f2cf8f9c39621c6c833f611424f0173e0961a39ed224ee0d940cd656324274e",
+  "docs/ledger/task/e8-panic-1792/stills-triage.md": "5333d4a78386968b4a09beb79e6b5f5f7f626d3856e4d02032e4a4b061440bfd",
+  "docs/ledger/task/e8-panic-1792/transcripts/_xLeayLyT2M.en.vtt": "6085de1e676d20e7ea666397de38a51e75758489482d01063c39d61794b06624",
+  "docs/ledger/task/e8-panic-1792/transcripts/_xLeayLyT2M.txt": "0a1b2d9c2a3851cfc3f5d0fd8e057d327b0e70a3b58a7a9f70f39f163a9ab091",
+  "docs/ledger/task/e8-panic-1792/transcripts/kvihh48as9w.en.vtt": "722ea510f1f12eadece826e6fcea528a474a3c72e50a87be57edb3dbd196a026",
+  "docs/ledger/task/e8-panic-1792/transcripts/kvihh48as9w.txt": "cc8c51a57e204c0cb32312081c55d7105b45764d12321ab6615f745bc6ca7f51",
+  "docs/ledger/task/e8-panic-1792/transcripts/z8vGfcK7pgE.en.vtt": "1927c8890fac9148e18cccc42da434fd36aea485148e94e4d6e16b39316412d8",
+  "docs/ledger/task/e8-panic-1792/transcripts/z8vGfcK7pgE.txt": "dd8b6cdc629b53c2062088cc9fca8db9685c094392f7ab103880ac9d4edde4de",
+  "docs/ledger/task/e8-panic-1792/voice.md": "3e51e73baceb3e9921b270d3f913e5005d61276dec5a00ac7fba6afcb1bead84"
+ },
+ "packet_dir": "docs/ledger/task/e8-panic-1792",
+ "publish_date": null,
+ "record": "docs/ledger/task/e8-panic-1792/episode-state.json",
+ "record_state_sha256": "953efa528b894b279cacddac14b73b7de0fd5e0986f73f24e7a82df060e40fb6",
+ "stages": {
+  "comparison": {
+   "artifact": "comparison.md",
+   "date": "2026-11-24",
+   "sha256": "4cb8d28b7552dae20f7c9f23606106f3df4f36b79d59f133d855e57b11f9c8b7"
+  },
+  "final_package": {
+   "artifact": "final-package-record.json",
+   "date": "2026-11-24",
+   "sha256": "aa8cfb42fa18b833be988ca2e6cb0129a1fd8f2b52cb443c06b03bdc63176cc1"
+  },
+  "full_render": {
+   "artifact": "full-render-record.json",
+   "date": "2026-11-24",
+   "sha256": "1ec19a3e4a0ed868b3fd09a0ce77527130cfd770c25a8dbdc46288a32596b944"
+  },
+  "scene_sample": {
+   "artifact": "scene-sample-record.json",
+   "date": "2026-11-24",
+   "sha256": "a973fc841bda6df5079fa567c3b2c9fc9d4cbf90fc4287181245443313ef9155"
+  },
+  "text_lock": {
+   "artifact": "narration.md",
+   "date": "2026-11-24",
+   "sha256": "ad6548852360142f3994786be4bdbbadd0ef5d66bde0b4603ed5360e04e0aa2c"
+  },
+  "topic": {
+   "artifact": "00_PLAN.md",
+   "date": "2026-11-24",
+   "sha256": "805b1df642156ad1098d6202f87821b34cbce2037e1ee52b0ae4f3141f74ef37"
+  },
+  "voice": {
+   "artifact": "voice.md",
+   "date": "2026-11-24",
+   "sha256": "3e51e73baceb3e9921b270d3f913e5005d61276dec5a00ac7fba6afcb1bead84"
+  }
+ },
+ "status": "published",
+ "topic": "Panic of 1792",
+ "video_id": "2j0_ue391Xc"
+}

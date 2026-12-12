@@ -1,0 +1,72 @@
+{
+ "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
+ "archive_tag": "archive/closed-packets-2026-12-11",
+ "claim_rows": 0,
+ "claim_sources": [],
+ "episode": 5,
+ "film_sha256": null,
+ "licences": [],
+ "manifest": {
+  "docs/ledger/task/e5-1873/00_PLAN.md": "34fd20a7dd844035ed6a88a46284afb3c19aead9b9e114afbb6e133e4379cec1",
+  "docs/ledger/task/e5-1873/Episode_Claim_Ledger_1873-crime-of-73_E5.csv": "35353579dc6f1836ab3f4d243263b46632b0e8a214b658e5a1fbc29055560bee",
+  "docs/ledger/task/e5-1873/Episode_Research_Brief_1873-crime-of-73_E5.md": "5b62a2c26b1fc792473eb2c8a6705b7c3fc3579f9f4b5d8edf25781ef4a16640",
+  "docs/ledger/task/e5-1873/comparison.md": "06faa3641bdad665308309391740596adc1434424586bd8421ad43f668d9210b",
+  "docs/ledger/task/e5-1873/episode-state.json": "851bb59132b945051eccd941c7b4913cce419c3a9650ccb206b173d1daacd127",
+  "docs/ledger/task/e5-1873/final-package-record.json": "bdfaec72d1dc8700ee56c18ff445c6ed5c26fb3cee43d5656dc638319c465e73",
+  "docs/ledger/task/e5-1873/full-render-record.json": "3ef2f121c21f602121753f4707e5722ad6ca085a751f8590bf429e9ebe39f01d",
+  "docs/ledger/task/e5-1873/narration.md": "a205a908779deab639fcc9c9d97494750e519ca330aa7570f06867f78a874d46",
+  "docs/ledger/task/e5-1873/review.md": "462fadf94d0249db7ffa0ddc423959e59d0047cc79965becb2cb56cf3ee23bb0",
+  "docs/ledger/task/e5-1873/scene-design.md": "22f1bef80b4a61e25abe4ec0a942353f8f8f75959a1bfbc9d998fb29e2a670d6",
+  "docs/ledger/task/e5-1873/scene-sample-record.json": "9cccaca691f9c3e92983fd1aa033ed19f93468ccc6be167e65afdbeaa22d7f3e",
+  "docs/ledger/task/e5-1873/source-map.md": "4a58c1e48d4f56780e293c94d81890f3419f1deacde7cb28118cbf34b5672051",
+  "docs/ledger/task/e5-1873/transcripts/DUY1EE16Vrw.en.vtt": "7ad0080331608fe2c215317b385b93dbb14e3ba8c6708450dcdc47e221bc19b5",
+  "docs/ledger/task/e5-1873/transcripts/J4EplaHLJmI.en.vtt": "0744ae765290d03724957f3c4eeae0aaf060e977b898ddbb86cd10ea17a8302d",
+  "docs/ledger/task/e5-1873/transcripts/MFS_iIF5ZxU.en.vtt": "ed3592be0a764d9a3daa3826aa59aa216c3141e8583ac5e69bb4a5bd6e64ec12",
+  "docs/ledger/task/e5-1873/voice-direction.md": "8c3a77971d37283672a1506dac10b1eca65f1b0bcc97c97e4a0e380c5994bb8c",
+  "docs/ledger/task/e5-1873/voice.md": "00e27f55e8fa575c198bfb9f10ff17732477289569134adafd43cb4d1f7ea748"
+ },
+ "packet_dir": "docs/ledger/task/e5-1873",
+ "publish_date": null,
+ "record": "docs/ledger/task/e5-1873/episode-state.json",
+ "record_state_sha256": "72956117895aaa21c43415f2e5f2342e2853697e52a4a10c201816a66849a747",
+ "stages": {
+  "comparison": {
+   "artifact": "comparison.md",
+   "date": "2026-11-20",
+   "sha256": "06faa3641bdad665308309391740596adc1434424586bd8421ad43f668d9210b"
+  },
+  "final_package": {
+   "artifact": "final-package-record.json",
+   "date": "2026-11-20",
+   "sha256": "bdfaec72d1dc8700ee56c18ff445c6ed5c26fb3cee43d5656dc638319c465e73"
+  },
+  "full_render": {
+   "artifact": "full-render-record.json",
+   "date": "2026-11-20",
+   "sha256": "3ef2f121c21f602121753f4707e5722ad6ca085a751f8590bf429e9ebe39f01d"
+  },
+  "scene_sample": {
+   "artifact": "scene-sample-record.json",
+   "date": "2026-11-20",
+   "sha256": "9cccaca691f9c3e92983fd1aa033ed19f93468ccc6be167e65afdbeaa22d7f3e"
+  },
+  "text_lock": {
+   "artifact": "narration.md",
+   "date": "2026-11-20",
+   "sha256": "a205a908779deab639fcc9c9d97494750e519ca330aa7570f06867f78a874d46"
+  },
+  "topic": {
+   "artifact": "00_PLAN.md",
+   "date": "2026-11-20",
+   "sha256": "34fd20a7dd844035ed6a88a46284afb3c19aead9b9e114afbb6e133e4379cec1"
+  },
+  "voice": {
+   "artifact": "voice.md",
+   "date": "2026-11-20",
+   "sha256": "00e27f55e8fa575c198bfb9f10ff17732477289569134adafd43cb4d1f7ea748"
+  }
+ },
+ "status": "published",
+ "topic": "The Crime of 1873",
+ "video_id": "fbhjFAVhw3E"
+}

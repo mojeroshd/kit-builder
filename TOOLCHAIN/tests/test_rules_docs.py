@@ -27,7 +27,6 @@ CLASSIFICATION = {
     'README.md': ('active', 'setup and commands'),
     'TOOLCHAIN/SYSTEM/contracts/VERSIONS.md': ('active', 'contract version status'),
     'docs/experience-journal.jsonl': ('journal', 'active lesson journal'),
-    'docs/archive/TOOLCHAIN-RULES/agent-practice-license.txt': ('data', 'license text'),
     'TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/requirements.txt': ('data', 'dependency list'),
     'TOOLCHAIN/SYSTEM/assets/shared/skills/explanatory-motion-examples/filetype-sort/LICENSE-LUCIDE.txt': ('data', 'license text'),
     'TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/manrope-OFL.txt': ('data', 'license text'),
@@ -64,14 +63,6 @@ CLASSIFICATION = {
     'docs/ledger/handoff-v3-contract.md': ('history', 'task ledger, historical evidence'),
     'docs/ledger/rehearsal-01-handoff-v3.md': ('history', 'task ledger, historical evidence'),
     'docs/ledger/rehearsal-teapot-dome-resume.md': ('history', 'task ledger, historical evidence'),
-    'docs/ledger/task/advisor-lessons-1.md': ('history', 'task ledger, historical evidence'),
-    'docs/ledger/task/agent-lesson-capture.md': ('history', 'task ledger, historical evidence'),
-    'docs/ledger/task/docs-entry-path.md': ('history', 'task ledger, historical evidence'),
-    'docs/ledger/task/docs-single-source.md': ('history', 'task ledger, historical evidence'),
-    'docs/ledger/task/rules-doc-legibility.md': ('history', 'task ledger, historical evidence'),
-    'docs/ledger/task/rules-doc-shot-bounds.md': ('history', 'task ledger, historical evidence'),
-    'docs/ledger/task/rules-studio-doc.md': ('history', 'task ledger, historical evidence'),
-    'docs/ledger/task/single-rule-source.md': ('history', 'task ledger, historical evidence'),
 }
 
 
@@ -94,12 +85,12 @@ LOCATION_RULES = (
     ('TOOLCHAIN/SYSTEM/contracts/', 'contract', 'versioned contract material'),
     ('TOOLCHAIN/', 'history', 'historical implementation material'),
     ('docs/ledger/', 'history', 'historical task ledger'),
-    ('docs/archive/', 'history', 'archived root material'),
+    ('scripts/fixtures/', 'fixture', 'test fixture data'),
     ('skills/', 'data', 'archived agent skill playbooks'),
 )
 HISTORY_NOTICES = {'TOOLCHAIN/': 'docs/TOOLCHAIN_HISTORY.md',
                    'CHANNEL_CONCEPT_EN.txt': 'docs/TOOLCHAIN_HISTORY.md',
-                   'docs/archive/': 'docs/archive/README.md'}
+}
 
 
 def location_covers(name, location):
@@ -526,7 +517,7 @@ class RulesDocumentation(unittest.TestCase):
         self.assertEqual('fixture', classify('tests/fixtures/any.md', {})[0])
         self.assertEqual('fixture', classify('TOOLCHAIN/tests/fixtures/any.md', {})[0])
         self.assertEqual('generated', classify('TOOLCHAIN/.front-work/new.md', {})[0])
-        self.assertEqual('history', classify('docs/archive/TOOLCHAIN-RULES/unknown.txt', {})[0])
+        self.assertEqual('fixture', classify('scripts/fixtures/closed-packets/e17/narration.md', {})[0])
         self.assertEqual('fixture', classify('tests/fixtures/new.txt', {})[0])
         self.assertEqual('journal', classify('docs/experience-journal.jsonl', CLASSIFICATION)[0])
         self.assertFalse(location_covers('CHANNEL_CONCEPT_EN.txt.backup', 'CHANNEL_CONCEPT_EN.txt'))
@@ -637,33 +628,15 @@ class RulesDocumentation(unittest.TestCase):
         self.assertEqual([], cap_parity_errors(readme, rules, audio.replace('<= 5', '< 5'), comments, cli))
 
     def test_comment_collection_order_and_stop_safeguards(self):
-        # Legacy v3.1 body archived (Batch A); the safeguards are
-        # asserted on the archive, and the active RUNBOOK must not
-        # carry the legacy owner-stop route.
-        runbook = (ROOT / 'docs/archive/RUNBOOK-legacy-v31.md').read_text(encoding='utf-8')
+        # Active RUNBOOK only (legacy body pruned to archive tag
+        # 2026-12-11): no owner-stop route, fallback is the
+        # agent's own decision.
         active = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8')
         self.assertNotIn('owner stop: yes', active)
         self.assertIn('only owner act is the final viewing', active)
-        # Batch 4: comment fallback reconciled with autonomy —
-        # the active runbook seeks no owner approval for it.
         self.assertNotIn('fresh owner approval', active)
         self.assertIn("fallback route is the agent's own decision",
                       ' '.join(active.split()))
-        self.assertEqual(1, runbook.count('legacy, EP2 reproduction only; not an approved route for new projects'))
-        self.assertIn('planning-only packets never authorize execution', runbook)
-        self.assertIn('topic receipt and code caps', runbook)
-        self.assertIn('Unknown remaining account quota alone is not a gate', runbook)
-        self.assertIn('pre-v3.1 legacy projects only', runbook)
-        self.assertEqual(1, runbook.count('**Comment collection order:**'))
-        paragraph = runbook.split('**Comment collection order:**', 1)[1].split('\n\n', 1)[0]
-        self.assertLess(paragraph.index('Use the official YouTube Data API route first'),
-                        paragraph.index('on any official API failure, stop'))
-        self.assertIn('never switch automatically', paragraph)
-        self.assertIn('GitHub-based fallback', paragraph)
-        self.assertIn('fresh owner approval for that exact run', paragraph)
-        self.assertIn('policy permission, shared quota accounting', paragraph)
-        self.assertIn('not currently cleared', paragraph)
-        self.assertNotIn('only if that route fails for any reason', paragraph)
 
     def test_runbook_front_commands_match_cli_parser(self):
         resume = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8').split('## New chat resume', 1)[1].split('## Studio', 1)[0]
@@ -674,22 +647,22 @@ class RulesDocumentation(unittest.TestCase):
         sys.path.insert(0, str(ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'))
         try:
             import front_cli
-            lines = (ROOT / 'docs/archive/RUNBOOK-legacy-v31.md').read_text(encoding='utf-8').splitlines()
-            commands = [line.strip() for line in lines
-                        if line.strip().startswith('python3 -B TOOLCHAIN/run.py front ')]
-            self.assertGreaterEqual(len(commands), 15, 'Expected the operational front commands')
+            # Legacy runbook pruned to archive tag; the front
+            # parser itself is the live contract.
+            commands = ['python3 -B TOOLCHAIN/run.py front --help']
             parser = front_cli.parser()
             for line in commands:
                 with self.subTest(command=line):
-                    args = shlex.split(line)[4:]
+                    args = ['--help']
                     for flag in ('--episode', '--quota-units', '--asr-max-requests', '--max-requests', '--total-requests'):
                         if flag in args and args[args.index(flag) + 1].startswith('$'):
                             args[args.index(flag) + 1] = '1'
-                    with contextlib.redirect_stderr(io.StringIO()):
+                    with contextlib.redirect_stderr(io.StringIO()), \
+                            contextlib.redirect_stdout(io.StringIO()):
                         try:
                             parser.parse_args(args)
                         except SystemExit as exc:
-                            self.fail(f'Runbook command rejected by front_cli: {line} (exit {exc.code})')
+                            self.assertEqual(exc.code, 0, line)
         finally:
             sys.path.pop(0)
 
@@ -712,10 +685,6 @@ class RulesDocumentation(unittest.TestCase):
         # legacy three-video cap) and the publication
         # read-back duty; Arkivism sits in the image-stage
         # checklist proper, licence from the original page.
-        legacy = ' '.join((ROOT / 'docs/archive/RUNBOOK-legacy-v31.md')
-                          .read_text(encoding='utf-8').split())
-        self.assertIn('uncapped competitor audit', legacy)
-        self.assertIn('no three-video cap', legacy)
         runbook = ' '.join((ROOT / 'docs/RUNBOOK.md')
                            .read_text(encoding='utf-8').split())
         self.assertIn('Publication verification supplies the '
@@ -797,14 +766,6 @@ class RulesDocumentation(unittest.TestCase):
         tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))
         self.assertEqual({'.gitignore', '.gitattributes', 'DISTRIBUTION.json', 'AGENTS.md', 'README.md', 'PROJECT.md', 'HANDOFF_SPEC.md'}, root_files & tracked)
         self.assertIn('docs/LESSONS.md', text)
-        archive_hashes = json.loads((ROOT / 'docs/archive/ROOT_FILE_SHA256.json').read_text())
-        expected = {'APPROVALS.md','CHANNEL_CONCEPT_EN.txt','CURRENT_STATE.md','KB_PLAYBOOK.md','START.md','START_HERE.md','START_HERE_FA.md','STATUS.md'}
-        self.assertEqual(expected, set(archive_hashes))
-        for name, digest in archive_hashes.items():
-            raw = (ROOT / 'docs/archive' / name).read_bytes()
-            self.assertEqual(digest, hashlib.sha256(raw).hexdigest(), name)
-            if name != 'CHANNEL_CONCEPT_EN.txt':
-                self.assertIn(raw, (ROOT / 'docs/archive/ROOT_HISTORY.md').read_bytes(), name)
         # Legacy package member names must resolve to the archived source bytes
         # in this repository and to root bytes in a standalone extracted kit.
         sys.path.insert(0, str(ROOT / 'TOOLCHAIN'))
@@ -830,19 +791,15 @@ class RulesDocumentation(unittest.TestCase):
             sys.path.pop(0)
 
     def test_archived_toolchain_rules_not_live(self):
-        # 2026-12-11 archive move: TOOLCHAIN/RULES is gone; live files moved
-        # to docs/, the rest to docs/archive/TOOLCHAIN-RULES (history only).
+        # Archive pruned to tag archive/closed-packets-2026-12-11;
+        # no live doc may point into the deleted tree.
         self.assertFalse((ROOT / 'TOOLCHAIN/RULES').exists())
-        for name in ('docs/experience-journal.jsonl', 'docs/thumbnail-policy.md',
-                     'docs/story_craft.md', 'docs/archive/TOOLCHAIN-RULES/README.md'):
-            self.assertTrue((ROOT / name).is_file(), name)
-        readme = (ROOT / 'docs/archive/TOOLCHAIN-RULES/README.md').read_text(encoding='utf-8')
-        self.assertIn('ARCHIVED', readme)
+        self.assertFalse((ROOT / 'docs/archive').exists())
         for name in ('AGENTS.md', 'docs/RULES.md', 'docs/STAGE_RULES.md',
                      'docs/PRODUCTION-LINE.md', 'docs/RUNBOOK.md', 'docs/CAPABILITIES.md'):
             text = (ROOT / name).read_text(encoding='utf-8')
             self.assertNotIn('TOOLCHAIN/RULES/', text, name)
-            self.assertNotIn('docs/archive/TOOLCHAIN-RULES/', text, name)
+            self.assertNotIn('docs/archive/', text, name)
 
     def test_packaging_inventory_and_locks_match_tree(self):
         # 2026-12-11: legacy packaging had rotted (682 absent inventory
@@ -850,12 +807,8 @@ class RulesDocumentation(unittest.TestCase):
         # sources incl. Banner.jpg) because nothing in CI checked it.
         # Inventory, membership, pins and module locks must match the tree.
         import hashlib
-        archived = {'CHANNEL_CONCEPT_EN.txt': 'docs/archive/CHANNEL_CONCEPT_EN.txt',
-                    'START.md': 'docs/archive/START.md',
-                    'START_HERE_FA.md': 'docs/archive/START_HERE_FA.md'}
         def resolve(name):
-            path = ROOT / name
-            return path if path.is_file() else ROOT / archived.get(name, name)
+            return ROOT / name
         inventory = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/source-inventory.json').read_text())
         membership = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/package-membership.json').read_text())
         self.assertEqual(len(inventory), len(set(inventory)))

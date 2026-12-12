@@ -1,0 +1,72 @@
+{
+ "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
+ "archive_tag": "archive/closed-packets-2026-12-11",
+ "claim_rows": 0,
+ "claim_sources": [],
+ "episode": 3,
+ "film_sha256": null,
+ "licences": [],
+ "manifest": {
+  "docs/ledger/task/e3-1907/00_PLAN.md": "d8645151be39741c0189212470a9386f6719148b7b9249062c74b2201e9e056f",
+  "docs/ledger/task/e3-1907/Episode_Claim_Ledger_1907-panic_E3.csv": "4e74831a0bda9307537be8982d868745887cd1a61b4c2dd60367a6c36667e0a1",
+  "docs/ledger/task/e3-1907/Episode_Research_Brief_1907-panic_E3.md": "d85825d5197f79746b9c92c384e2a201cd5b7edac171d40b43a813aa909de2f9",
+  "docs/ledger/task/e3-1907/comparison.md": "b403c8d1a4dbeb12f8e8b980aebee62e4e6349c4504aca33500baec9b22ca943",
+  "docs/ledger/task/e3-1907/duration-plan.json": "75bc87957db8630f21b5880d22206244ebdffab11c4a31ba7203f25dbf41b242",
+  "docs/ledger/task/e3-1907/episode-state.json": "0e8539b72b206b5ad2cbd30ae7a18f316bf9a9161b34138fc652179b72750cfb",
+  "docs/ledger/task/e3-1907/final-package-record.json": "743c588670941ad1b6879f58ec7afd23a05bc38451a45166492cbd120dbabd35",
+  "docs/ledger/task/e3-1907/full-render-record.json": "a0ceab09c76b744ffd39ce8117888ced964e44054576fec78daa79545e51fa61",
+  "docs/ledger/task/e3-1907/narration.md": "d409ccf4291a6cb5497c14d7ffd20d828519dabc892b3f611d9179c8c779ed7b",
+  "docs/ledger/task/e3-1907/review-b.md": "375e6bad11fbeaafb94cf17acddb5da94ce45d8670435b6c7d82bf0a66b7f0db",
+  "docs/ledger/task/e3-1907/scene-sample-record-v2.json": "30043d6c9ad9ed6e8235f0dd9cc48d3a555b4f425ee73501622ff80b20fb3a0d",
+  "docs/ledger/task/e3-1907/scene-sample-record-v3.json": "c23f037a0d34de3ddb7b85e62d0283ed7179dd7e3f2e4289fccf654a97fca678",
+  "docs/ledger/task/e3-1907/scene-sample-record.json": "843e57263ccfb48987dd254f30652a6fbc1833cf680d9eef37244e6f17b3e11c",
+  "docs/ledger/task/e3-1907/source-map.md": "b1b28c32386952128b025d457f520268df7b1c67b97e4ba2fbe5bee76db92e1a",
+  "docs/ledger/task/e3-1907/transcripts/KZxW4d2Hfpw.en.srt": "d22896ebfe22b28a189212896aaeb37af26167b44ee92f40f7ceee84a8e1805b",
+  "docs/ledger/task/e3-1907/transcripts/iBlwfpzrlyY.en.srt": "50f0744898ac1ac42c3908033304558b5683bdd6cb95a558bfba988205059eb2",
+  "docs/ledger/task/e3-1907/voice-record.json": "fb7b09430b78397da421fe30d971423fe931fbb97653ae8babec6d0355d2c2cf"
+ },
+ "packet_dir": "docs/ledger/task/e3-1907",
+ "publish_date": null,
+ "record": "docs/ledger/task/e3-1907/episode-state.json",
+ "record_state_sha256": "29d53e974d2ac7c03d9e6bb1c8e78e5043dd6dcfaa4dcd9ff5a860b7284fe139",
+ "stages": {
+  "comparison": {
+   "artifact": "comparison.md",
+   "date": "2026-11-19",
+   "sha256": "b403c8d1a4dbeb12f8e8b980aebee62e4e6349c4504aca33500baec9b22ca943"
+  },
+  "final_package": {
+   "artifact": "final-package-record.json",
+   "date": "2026-11-19",
+   "sha256": "743c588670941ad1b6879f58ec7afd23a05bc38451a45166492cbd120dbabd35"
+  },
+  "full_render": {
+   "artifact": "full-render-record.json",
+   "date": "2026-11-19",
+   "sha256": "a0ceab09c76b744ffd39ce8117888ced964e44054576fec78daa79545e51fa61"
+  },
+  "scene_sample": {
+   "artifact": "scene-sample-record-v3.json",
+   "date": "2026-11-19",
+   "sha256": "c23f037a0d34de3ddb7b85e62d0283ed7179dd7e3f2e4289fccf654a97fca678"
+  },
+  "text_lock": {
+   "artifact": "narration.md",
+   "date": "2026-11-19",
+   "sha256": "d409ccf4291a6cb5497c14d7ffd20d828519dabc892b3f611d9179c8c779ed7b"
+  },
+  "topic": {
+   "artifact": "00_PLAN.md",
+   "date": "2026-11-19",
+   "sha256": "d8645151be39741c0189212470a9386f6719148b7b9249062c74b2201e9e056f"
+  },
+  "voice": {
+   "artifact": "voice-record.json",
+   "date": "2026-11-19",
+   "sha256": "fb7b09430b78397da421fe30d971423fe931fbb97653ae8babec6d0355d2c2cf"
+  }
+ },
+ "status": "published",
+ "topic": "Panic of 1907",
+ "video_id": "zhdK06sSFOU"
+}

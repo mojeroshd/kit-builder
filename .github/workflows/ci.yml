@@ -173,7 +173,7 @@ jobs:
         # rules).
         run: |
           find docs/ledger -name episode-state.json | sort > /tmp/ledger-records.txt
-          python3 -c 'import json; print("ledger lifecycle: %d closed packets (hash-only)" % len(json.load(open("docs/ledger/closed-packets.json"))["closed"]))'
+          python3 -c 'import json; print("ledger lifecycle: %d closed packets (pruned summaries)" % len(json.load(open("docs/ledger/closed-packets.json"))["closed"]))'
           fails=0; total=0; waived=0
           while IFS= read -r f; do
             for stage in $(python3 -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1]))["stages"]))' "$f"); do

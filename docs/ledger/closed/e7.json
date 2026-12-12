@@ -1,0 +1,86 @@
+{
+ "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
+ "archive_tag": "archive/closed-packets-2026-12-11",
+ "claim_rows": 0,
+ "claim_sources": [],
+ "episode": 7,
+ "film_sha256": "793b88bbd75850a72875c7b0bedbdf5ea4bd90a20043966d09690664b7b1a6e9",
+ "licences": [],
+ "manifest": {
+  "docs/ledger/task/e7-central-america/00_PLAN.md": "ecb0a7a652d196eb296b4748a5f9671082199e93bbc2a179534675b0b6aac509",
+  "docs/ledger/task/e7-central-america/Episode_Claim_Ledger_SS-Central-America_E7.csv": "23d803f4460b8fc2e18e734c18bd812666553c7290b19dd9bc14f8787e0b5992",
+  "docs/ledger/task/e7-central-america/Episode_Research_Brief_SS-Central-America_E7.md": "2a99b4950b5f9b54062e0fe9f8dfe271a1d4fe7e3efe0bd4e8e6bf090387c273",
+  "docs/ledger/task/e7-central-america/cold-review-triage-full.md": "c32c9def32c1d6a1282c775c4279404c302a18ed5f0b140c9f4286f05ce59aa1",
+  "docs/ledger/task/e7-central-america/cold-review-triage-samples.md": "8b0e43c1fd0b25b7f893c88a17ce9214a1574a7300344c423b0b73f74d92aab4",
+  "docs/ledger/task/e7-central-america/comparison.md": "6f554e4c299105f976d8fb7acef4ad613e8a995d5c49f5cb00e0631c7bde6eaf",
+  "docs/ledger/task/e7-central-america/episode-state.json": "8e65686482e25d7a047cb861a9035e15de7e52974b60a81ab335db9daf850175",
+  "docs/ledger/task/e7-central-america/final-package-record.json": "f3ad7298079386ae9ef10e60b2346740ab3a5061fff58c603343b4be79d8d6ba",
+  "docs/ledger/task/e7-central-america/full-render-record.json": "657b5122e14e82be498231d4977d68607afcb6884a153ede7ac1471664a4298f",
+  "docs/ledger/task/e7-central-america/narration.md": "2e934c66f4df786806e088fcaaaf714204e38b99f1a4c3454581df66d71008aa",
+  "docs/ledger/task/e7-central-america/review.md": "ab77849fd39aa3804b497919c2a756acb0f22c9c77037dd3f8f7b5ed60c69d4a",
+  "docs/ledger/task/e7-central-america/samples-seal-supersession.md": "f0c59015b9c9087fdd4e2e008d81b988a8d3507fd2ee70a0125909ccc0370cf4",
+  "docs/ledger/task/e7-central-america/scene-sample-record.json": "3c731e85a4909c5f8747a41d5717984b986d1195a53435c3dd77fe111b0fdec9",
+  "docs/ledger/task/e7-central-america/self-check.md": "80ec5632b35835db5955663973224d0e4bd754e5921cb4eeca1c1eeba1d04478",
+  "docs/ledger/task/e7-central-america/shora-text-lock.md": "ce8f28676e5252fe55daf5d8b9b485dc22835df88cda46a82b4df85263b43406",
+  "docs/ledger/task/e7-central-america/source-map.md": "dbefb6419fc28fd867c2eadb60c2dc4445200eb5a66839ac738087fd405bd514",
+  "docs/ledger/task/e7-central-america/sources/bowers-freelibrary-central-america.txt": "6d7c6cf744ee577b7a2e3ee9fdeb87aaa66d7a4c6a4c38a4ee1db63391014430",
+  "docs/ledger/task/e7-central-america/sources/buchanan-annual-message-1857.txt": "81a0afb7c7bd57ff52f82c418c2e5461022d9c6c06f0daf0873fdb5e2c7ad742",
+  "docs/ledger/task/e7-central-america/sources/ca4-fourth-circuit.txt": "a6d8f4895f8a05c873acb06b7eba962a2cc5f9e2e8d11be32f02b3bc17468b5c",
+  "docs/ledger/task/e7-central-america/sources/ebsco-panic-1857.txt": "c8083ddff39f04014f9945138cf5ed5e2cb09e3a02cf75a54e31c98d7e1275f4",
+  "docs/ledger/task/e7-central-america/sources/encyclopedia-business-cycles.txt": "adaab49d1f7da16ec8168982f5bcd2906f0fc6c1c93d74c689ac5fb03e159d2f",
+  "docs/ledger/task/e7-central-america/sources/milwaukee-sentinel-1857-reprint.txt": "70bc9e522ea8950ece0e66ff8934310be5127b37ae0cc9d29c7ac528758dbdc3",
+  "docs/ledger/task/e7-central-america/sources/nber.txt": "2e222e8dc951ae0e71eb4a15579b1642db5bb108ebffb7189fca94de0d2b1161",
+  "docs/ledger/task/e7-central-america/sources/wiki-central-america.txt": "7ced10fa52ccaee0cf090d20096b3341d97a3a943a5250ebf65b88c6b76efae0",
+  "docs/ledger/task/e7-central-america/sources/wiki-panic-1857.txt": "f8f009a03cf922eb998f0f564e7f7f1eaeffbe17548865dec2856c0eace7e0c8",
+  "docs/ledger/task/e7-central-america/stills-pack.json": "432f53e653556413e2f97292c026db4cf1d260584c2109350fadb50280f6c214",
+  "docs/ledger/task/e7-central-america/stills-triage.md": "f3d2011dfd8bf017c9de755c078960089ed22e834536ed2de2d5f73f60de0577",
+  "docs/ledger/task/e7-central-america/transcripts/TjvDYE57AEc.en.vtt": "b9cdae76736d40c149cb9fc4285d6a56b31064ba8bacf2c4da4c7f2057eb7be5",
+  "docs/ledger/task/e7-central-america/transcripts/m532TnsF-UE.en.vtt": "9ea1f6fc4264cd0f5ac7cb659f1bcb0ea28e1c1112c5bd47b08364875aba5e1f",
+  "docs/ledger/task/e7-central-america/transcripts/xYOU5pJqU5A.en.vtt": "12a247c68b2ce4c8fb58607b57fbd41874d9d978bbb20696e3ccf8413753f3d7",
+  "docs/ledger/task/e7-central-america/voice.md": "ca9ccf67997631101f04df89699ebfd69a628fa3cd1278640d958bb6e385ef68"
+ },
+ "packet_dir": "docs/ledger/task/e7-central-america",
+ "publish_date": null,
+ "record": "docs/ledger/task/e7-central-america/episode-state.json",
+ "record_state_sha256": "2ea4ad055f8a207ce659b475fa52011d1df2a4a9ad72647d7b7f7c7d3d9c6fc2",
+ "stages": {
+  "comparison": {
+   "artifact": "comparison.md",
+   "date": "2026-11-23",
+   "sha256": "6f554e4c299105f976d8fb7acef4ad613e8a995d5c49f5cb00e0631c7bde6eaf"
+  },
+  "final_package": {
+   "artifact": "final-package-record.json",
+   "date": "2026-11-24",
+   "sha256": "f3ad7298079386ae9ef10e60b2346740ab3a5061fff58c603343b4be79d8d6ba"
+  },
+  "full_render": {
+   "artifact": "full-render-record.json",
+   "date": "2026-11-24",
+   "sha256": "657b5122e14e82be498231d4977d68607afcb6884a153ede7ac1471664a4298f"
+  },
+  "scene_sample": {
+   "artifact": "scene-sample-record.json",
+   "date": "2026-11-23",
+   "sha256": "3c731e85a4909c5f8747a41d5717984b986d1195a53435c3dd77fe111b0fdec9"
+  },
+  "text_lock": {
+   "artifact": "narration.md",
+   "date": "2026-11-23",
+   "sha256": "2e934c66f4df786806e088fcaaaf714204e38b99f1a4c3454581df66d71008aa"
+  },
+  "topic": {
+   "artifact": "00_PLAN.md",
+   "date": "2026-11-23",
+   "sha256": "ecb0a7a652d196eb296b4748a5f9671082199e93bbc2a179534675b0b6aac509"
+  },
+  "voice": {
+   "artifact": "voice.md",
+   "date": "2026-11-23",
+   "sha256": "ca9ccf67997631101f04df89699ebfd69a628fa3cd1278640d958bb6e385ef68"
+  }
+ },
+ "status": "published",
+ "topic": "Panic of 1857",
+ "video_id": "Ol0WMG2Y6Dw"
+}
