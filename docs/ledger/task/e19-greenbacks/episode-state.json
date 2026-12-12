@@ -170,6 +170,46 @@
       "sealed_on": "2026-12-11T19:47:24+00:00",
       "sha256": "375ddfdc3f45677f8967bc49891ed37ac85fe19d4a50d836f61409a714599c1e"
     },
+    "final_package": {
+      "artifact": "final-package-record.json",
+      "attestations": [],
+      "cold_review": {
+        "file_sha256": "7a34ec087c47c78733c8ea80e413d2c78774e5a3c6eebee3b603de77d68f1fb5",
+        "routes": [
+          "gemini-api"
+        ],
+        "triage_ref": "build/cold-review-triage.json",
+        "triage_sha256": "7a3b6d86c1a17d8264866213ee0181fa34476830d0b2a56101a95bec96f0725a"
+      },
+      "date": "2026-12-12",
+      "line_checklist": {
+        "owner_viewing_approval": {
+          "evidence": {
+            "artifact": "owner-approval.json",
+            "sha256": "c7ed93db2dc56a2269c35b0373bb8284a0711ffd8b62d372a1824e90ed0a7131"
+          },
+          "status": "done"
+        },
+        "publish_scheduled": {
+          "evidence": {
+            "artifact": "publication/upload-record.json",
+            "sha256": "2bab63f545b1f99d6e99cb8ae1508a0963fd453d48630e2c78649835332919a2"
+          },
+          "status": "done"
+        },
+        "studio_order": {
+          "evidence": {
+            "artifact": "publication/studio-readback.json",
+            "sha256": "5432222002926ace3b58a3f9e5353dd042e8f8d88ce9c5e0abd2dd45995fc02d"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "823be6e11b222f7885d5dfe6a1f03df11bb095736a48a7add8d12921e93b0948",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-12T08:36:14+00:00",
+      "sha256": "cf1a3eb7e501dc57ae40876f6f465e083b8cec6a51e83a419354b5faa4cfa63f"
+    },
     "full_render": {
       "artifact": "build/full-render-record.json",
       "attestations": [],
@@ -510,5 +550,5 @@
       "sha256": "35e78f3789f57a1b2a05538724829f59beef4c7ca51a20bbd3086b61704f499d"
     }
   },
-  "state_sha256": "6e1dd5310412d176a40e53e186a658a57064832eceb15c0150a49c2c928806f8"
+  "state_sha256": "8dff2ce8408bc979afe6c7a8b957eb7842e52433402e29b4fd92a4b6087f8a9a"
 }

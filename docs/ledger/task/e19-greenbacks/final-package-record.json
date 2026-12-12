@@ -1,0 +1,66 @@
+{
+ "episode": "E19",
+ "stage": "final_package",
+ "date": "2026-12-12",
+ "recorded_by": "main-agent",
+ "video": {
+  "video_id": "V7eh9OKzb54",
+  "title": "What Were Greenbacks? The $100 That Bought $35 in Gold",
+  "film_sha256": "7a34ec087c47c78733c8ea80e413d2c78774e5a3c6eebee3b603de77d68f1fb5",
+  "privacyStatus": "private",
+  "publish_at": "2026-12-19T21:00:00Z",
+  "slot": "Sat 2026-12-19 16:00 America/New_York",
+  "channel_verified": "Time And Ledger (UC60bHFNe0g4hlUEC1dyTdog)"
+ },
+ "owner_view": {
+  "approved": true,
+  "date": "2026-12-12",
+  "message": "قسمت ۱۹ رو دیدم تاییده.",
+  "film_sha256": "7a34ec087c47c78733c8ea80e413d2c78774e5a3c6eebee3b603de77d68f1fb5",
+  "defects_ship_as_is": [
+   "modern Swiss gold bar 2:18",
+   "Saint-Gaudens $20 (1907) under 1864 line",
+   "$65 over 1873 panic headline",
+   "modern archive shelving",
+   "Federal Hall engraving for 1879",
+   "modern coin-collection photo",
+   "very dark backings x2",
+   "QuoteCard small text/long holds",
+   "tight Lincoln crop",
+   "DocPages no visible highlight"
+  ]
+ },
+ "captions": {
+  "file": "build/captions.srt",
+  "file_sha256": "6fb9524e76dc8fb44ce37dffe744774ad3fe14d99ab23577d5733b1249655a29",
+  "cues": 116,
+  "read_back": "en standard track serving, studio-readback.json"
+ },
+ "thumbnail": {
+  "file": "publication/T1.jpg",
+  "sha256": "50fe1afde41cf16a9a3bd3e824fde7c77ef11787cb33fc0e90dcdd5b4b20663f",
+  "set_on_video": true,
+  "text": "$100 = $35"
+ },
+ "shorts": [
+  {
+   "id": "-WEq_lGPDq8",
+   "date": "2026-12-18"
+  },
+  {
+   "id": "JtRrTRMeIdQ",
+   "date": "2026-12-19"
+  },
+  {
+   "id": "k3jw5LxjOQ4",
+   "date": "2026-12-20"
+  }
+ ],
+ "studio_pending": [
+  "location United States (Studio-only)",
+  "recording date 2026-12-19 on publication day",
+  "pinned guide comment on publication day",
+  "end screen on publication day",
+  "playlists Gold & Silver + Panics & Crashes verify"
+ ]
+}

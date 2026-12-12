@@ -1,0 +1,30 @@
+{
+  "episode": 19,
+  "evidence": {
+    "package_sha256": "6fdfa533e359b5e7c8c5c4d3cc19df3cd6f757720eec61c2e7786c6a9309d5db",
+    "render_inputs_sha256": "0e88e2cae929038ce4fa8f564a2fbfabb2354a67a3b4264ff0c39f2c7b93a341",
+    "state_sha256": "0e5898b9fd76e4ad80c381c65f829bfdc6b1d45287a884008882e6171cdcce55"
+  },
+  "findings": [],
+  "incomplete": [],
+  "inputs_sha256": "3b1c12ed341a9dc6d34d3ae3ff926eaf3f4757e739eca3dbdad54b7e6bf6f1c7",
+  "kind": "gating_verdicts",
+  "producer": "gating_producers.py",
+  "schema": 1,
+  "tool_commit": "1715d4174078f0b907c5ee87029ea37d34018459",
+  "unmapped": [],
+  "verdicts": {
+    "render.preflight_binding": "PASS",
+    "stage.a4_proof_narration": "PASS",
+    "stage.adjudication_release": "PASS",
+    "stage.attestation_coverage": "PASS",
+    "stage.d12_samples_measurement": "PASS",
+    "stage.d16_fresh_eyes_factual": "PASS",
+    "stage.m1_comparison_evidence": "PASS",
+    "stage.production_line": "PASS",
+    "stage.record_integrity": "PASS",
+    "stage.seal_trust_bindings": "PASS",
+    "stage.x8_claim_verification": "PASS",
+    "upload.package_metadata": "PASS"
+  }
+}
