@@ -9298,13 +9298,16 @@ class DemandEvidenceGate(EpisodeStateFixture):
                             in e for e in errs), errs)
         # Undated / postdated evidence.
         for day in ('not-a-date', '2026-12-11'):
-            evidence = self._evidence(autocomplete={
-                'schema':
-                    'timeledger.gate1-autocomplete.v1',
-                'date': day, 'query': 'what were',
-                'suggestions': []})
+            evidence = self._evidence(outlier={
+                'schema': 'timeledger.gate1-outlier.v1',
+                'date': day, 'query': self.QUERY,
+                'videos': [{'video_id': 'x',
+                            'title': 'greenbacks',
+                            'views': 500000,
+                            'subscribers': 10000}],
+                'small_channel_outliers': []})
             errs = self._errors(self._entry(evidence))
-            self.assertTrue(any('autocomplete artifact' in e
+            self.assertTrue(any('outlier artifact' in e
                                 and 'date' in e
                                 for e in errs), (day, errs))
 
