@@ -332,7 +332,7 @@ def cap_parity_errors(readme, rules, audio_source, comments_source, cli_source):
     rule_lines = re.findall(r'(?m)^- \[K06\] .*$', rules)
     # The one voice cap is whole-take attempts (K06, audit sweep 2026-12-10);
     # a synthesis-parts number in prose is the superseded second cap.
-    attempts = re.findall(r'up to ([0-9]+) whole-take attempts', rule_lines[0], re.I) if len(rule_lines) == 1 else []
+    attempts = re.findall(r'up to ([0-9]+) attempts per part', rule_lines[0], re.I) if len(rule_lines) == 1 else []
     if any(len(values) != 1 for values in matches) or attempts != ['10'] or re.search(
             r'at most (?:one|two|three|four|five|six|seven|eight|nine|ten|[0-9]+) synthesis requests',
             rule_lines[0] if rule_lines else '', re.I) or re.search(
