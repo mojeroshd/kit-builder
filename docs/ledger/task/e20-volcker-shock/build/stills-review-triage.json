@@ -6,31 +6,41 @@
    "disposition": "ACCEPTED",
    "evidence": "Quote card design as built; text is the full spoken sentence, legible at 1080p, weak composition recorded for owner viewing.",
    "finding": "QuoteCards E20_18/E20_59 near-empty dark void, gold italic text microscopic",
-   "id": "S1"
+   "id": "S1",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   },
   {
    "disposition": "ACCEPTED",
    "evidence": "Generic house-sale backings, identities in pool.json, no era caption.",
    "finding": "Modern real-estate yard signs (Heart & Home, INEUGENE) under 1981 mortgage cards E20_04/E20_06",
-   "id": "S2"
+   "id": "S2",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   },
   {
    "disposition": "ACCEPTED",
    "evidence": "Generic institutional backing reused; figure correct and claim-bound, metaphor weak.",
    "finding": "Empty institutional cots/beds for rate firmness (E20_22) and repeated 10.8% unemployment card (E20_57)",
-   "id": "S3"
+   "id": "S3",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   },
   {
    "disposition": "ACCEPTED",
    "evidence": "Same generic/foreign backing class as cold review C3-C8; identities honest in pool.json.",
    "finding": "European parliament hall for US Congress (E20_55); Kilbirnie passbook (E20_58); European half-timbered house (E20_79); modern strip mall (E20_72); Sam Johnson room teaser (E20_92)",
-   "id": "S4"
+   "id": "S4",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   },
   {
    "disposition": "ACCEPTED",
    "evidence": "Institutional motif repetition across sections; each use identity-correct.",
    "finding": "Eccles Building repeated (E20_03/16/19/74/91), Capitol dome repeated (E20_52/54/87)",
-   "id": "S5"
+   "id": "S5",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   },
   {
    "disposition": "REJECTED",

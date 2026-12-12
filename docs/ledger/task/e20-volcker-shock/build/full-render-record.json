@@ -21,7 +21,7 @@
  },
  "run_record": {
   "artifact": "build/run-record.json",
-  "sha256": "43b5b944e0c4c3049d1c3268dda88df0c33e15e4b1287b4b9f7a9b6a7dcbf3d9"
+  "sha256": "e008e22c6ac509190e373ef90e557b8fe7a7ac2a540d5071d9ee5d17294e56b8"
  },
  "inputs": {
   "preflight_record_sha256": "01419f45889759e6ed19ab7b3af49b981b09d051b2516808b575d91db7c96967"
@@ -42,7 +42,7 @@
    "gemini-api"
   ],
   "triage_ref": "build/cold-review-triage.json",
-  "triage_sha256": "61ba75d1dd909cd0294cade1188b77c08a0e292d628b14373315e160362ea55e",
+  "triage_sha256": "9fd9744d58e18ec2ef5fd36fc5f37fedd54e96497ee1d3e16635b07f54e94707",
   "accepted_defects": 9,
   "factual_defects": 0
  },

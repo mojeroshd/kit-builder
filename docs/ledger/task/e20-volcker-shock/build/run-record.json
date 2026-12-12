@@ -868,5 +868,6 @@
   "attributed_seconds": 3338.575,
   "unattributed_seconds": 401.543,
   "unattributed_fraction": 0.1074
- }
+ },
+ "record_hmac": "d31d4b2b4a5e003c0015bf157dd4e79b3cf32cae1da9a2e250f72844e808f7be"
 }

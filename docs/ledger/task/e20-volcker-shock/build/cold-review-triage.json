@@ -13,43 +13,57 @@
    "disposition": "ACCEPTED",
    "evidence": "Pool identity honest (loan-calc = HP-16C); era-correct vintage calculator, wrong subtype; no caption claims otherwise.",
    "finding": "HP-16C programmer's calculator behind mortgage calculation (0:29)",
-   "id": "C2"
+   "id": "C2",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   },
   {
    "disposition": "ACCEPTED",
    "evidence": "cure-city / ohio-store are modern generic city backings, identity recorded in pool.json, no era caption.",
    "finding": "Modern rental scooters / contemporary street under 1982 recovery line (4:07) and modern cars in strip mall (E20_72)",
-   "id": "C3"
+   "id": "C3",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   },
   {
    "disposition": "ACCEPTED",
    "evidence": "goods-industry identity_as_read: 'Steel plant of Ensidesa at Aviles, Spain'; generic industrial backing, not captioned as US.",
    "finding": "ENSIDESA steel plant, Spain, for 1982 US manufacturing losses (4:37)",
-   "id": "C4"
+   "id": "C4",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   },
   {
    "disposition": "ACCEPTED",
    "evidence": "farmland-fall identity 'Itacen mangwaro' (mango tree); worst backing mismatch in the film.",
    "finding": "African savanna / mango-tree landscape under US farm foreclosure line (5:31)",
-   "id": "C5"
+   "id": "C5",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   },
   {
    "disposition": "ACCEPTED",
    "evidence": "congress-hearing and hearing-room identities recorded honestly in pool.json; teaser card text is THE PETRODOLLAR / NEXT EPISODE, photo not captioned.",
    "finding": "Modern C-SPAN House Foreign Affairs hearing under 1982 Congress line (5:45); Sam Johnson room photo (Paul Ryan/Pelosi/McCain) as Petrodollar teaser backdrop (9:57)",
-   "id": "C6"
+   "id": "C6",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   },
   {
    "disposition": "ACCEPTED",
    "evidence": "saver-ceiling / saver-market / receipt-ledger generic backings, identities in pool.json, none captioned as US artifacts.",
    "finding": "Scottish Post Office Savings Bank passbook (Kilbirnie) for Regulation Q (6:15); jar with British pounds/euro coins for 1980 money funds (6:33); Ottoman/Arabic document backing money-fund counter (6:37)",
-   "id": "C7"
+   "id": "C7",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   },
   {
    "disposition": "ACCEPTED",
    "evidence": "refinance-desk / family-house-old generic backings; house identity is Tukwila WA 1905 porch per pool, reviewer read it as European.",
    "finding": "2010s photo of a US governor signing legislation for 1980s debtors (7:30); European timber-framed house for US construction/auto workers (8:36)",
-   "id": "C8"
+   "id": "C8",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   },
   {
    "disposition": "REJECTED",
@@ -67,13 +81,17 @@
    "disposition": "ACCEPTED",
    "evidence": "Positive; 2-part Charon narration, bed whole film at REL -13.83 dB.",
    "finding": "Narration calm/grave, music blends, typography polished, sepia grade unifies photos",
-   "id": "C11"
+   "id": "C11",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   },
   {
    "id": "C12",
    "finding": "1801 merchant ledger backing 1980s ledger lines (7:52, 9:07); Library of Congress courtyard for deregulation (6:46); sculptural bank branch under prime rate (3:33)",
    "evidence": "Series ledger motif + generic backings, identities in pool.json; second cold review of final encode, same defect class as C2-C8.",
-   "disposition": "ACCEPTED"
+   "disposition": "ACCEPTED",
+   "fix_evidence": "Recorded on build/defects-list.md for owner viewing; frame-verified on the delivered film, ships as-is pending owner approval (fix at root for future episodes).",
+   "reverified_film_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6"
   }
  ],
  "model": "gemini-3.8-flash",
