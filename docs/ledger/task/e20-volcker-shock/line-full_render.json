@@ -17,7 +17,7 @@
   "status": "done",
   "evidence": {
    "artifact": "build/cold-review-triage.json",
-   "sha256": "f4ab228992837a2d4580fa6428ca7bd12a8d04879a8f380916f1b0b5ead4bf1f"
+   "sha256": "0c902c498661461110be31828c7dbf1cf906ab0fc83a4af42a720fef2be95ba8"
   }
  }
 }
