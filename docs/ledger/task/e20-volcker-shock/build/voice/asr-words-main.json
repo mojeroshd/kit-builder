@@ -1,0 +1,7622 @@
+[
+ {
+  "word": "As",
+  "start": 0.0,
+  "end": 0.18
+ },
+ {
+  "word": "this",
+  "start": 0.18,
+  "end": 0.38
+ },
+ {
+  "word": "episode",
+  "start": 0.38,
+  "end": 0.76
+ },
+ {
+  "word": "is",
+  "start": 0.76,
+  "end": 0.94
+ },
+ {
+  "word": "made,",
+  "start": 0.94,
+  "end": 1.56
+ },
+ {
+  "word": "in",
+  "start": 1.56,
+  "end": 1.64
+ },
+ {
+  "word": "December",
+  "start": 1.64,
+  "end": 2.02
+ },
+ {
+  "word": "2026,",
+  "start": 2.02,
+  "end": 3.68
+ },
+ {
+  "word": "the",
+  "start": 3.68,
+  "end": 3.74
+ },
+ {
+  "word": "average",
+  "start": 3.74,
+  "end": 4.2
+ },
+ {
+  "word": "30-year",
+  "start": 4.2,
+  "end": 4.68
+ },
+ {
+  "word": "mortgage",
+  "start": 4.68,
+  "end": 5.0
+ },
+ {
+  "word": "rate",
+  "start": 5.0,
+  "end": 5.26
+ },
+ {
+  "word": "in",
+  "start": 5.26,
+  "end": 5.38
+ },
+ {
+  "word": "America",
+  "start": 5.38,
+  "end": 5.74
+ },
+ {
+  "word": "stands",
+  "start": 5.74,
+  "end": 6.08
+ },
+ {
+  "word": "at",
+  "start": 6.08,
+  "end": 6.3
+ },
+ {
+  "word": "7.23%,",
+  "start": 6.3,
+  "end": 7.72
+ },
+ {
+  "word": "and",
+  "start": 7.52,
+  "end": 8.56
+ },
+ {
+  "word": "consumer",
+  "start": 8.56,
+  "end": 8.9
+ },
+ {
+  "word": "prices",
+  "start": 8.9,
+  "end": 9.28
+ },
+ {
+  "word": "are",
+  "start": 9.28,
+  "end": 9.5
+ },
+ {
+  "word": "rising",
+  "start": 9.5,
+  "end": 9.84
+ },
+ {
+  "word": "at",
+  "start": 9.84,
+  "end": 10.1
+ },
+ {
+  "word": "3.7%",
+  "start": 10.1,
+  "end": 11.0
+ },
+ {
+  "word": "a",
+  "start": 11.0,
+  "end": 11.16
+ },
+ {
+  "word": "year.",
+  "start": 11.16,
+  "end": 11.32
+ },
+ {
+  "word": "For",
+  "start": 12.2,
+  "end": 12.3
+ },
+ {
+  "word": "many",
+  "start": 12.3,
+  "end": 12.52
+ },
+ {
+  "word": "buyers,",
+  "start": 12.52,
+  "end": 13.08
+ },
+ {
+  "word": "that",
+  "start": 13.08,
+  "end": 13.22
+ },
+ {
+  "word": "already",
+  "start": 13.22,
+  "end": 13.82
+ },
+ {
+  "word": "feels",
+  "start": 13.82,
+  "end": 14.24
+ },
+ {
+  "word": "like",
+  "start": 14.24,
+  "end": 14.46
+ },
+ {
+  "word": "a",
+  "start": 14.46,
+  "end": 14.62
+ },
+ {
+  "word": "wall.",
+  "start": 14.62,
+  "end": 14.82
+ },
+ {
+  "word": "Now",
+  "start": 15.84,
+  "end": 16.04
+ },
+ {
+  "word": "hold",
+  "start": 16.04,
+  "end": 16.42
+ },
+ {
+  "word": "that",
+  "start": 16.42,
+  "end": 16.68
+ },
+ {
+  "word": "wall",
+  "start": 16.68,
+  "end": 17.02
+ },
+ {
+  "word": "up",
+  "start": 17.02,
+  "end": 17.28
+ },
+ {
+  "word": "against",
+  "start": 17.28,
+  "end": 17.68
+ },
+ {
+  "word": "October",
+  "start": 17.68,
+  "end": 18.22
+ },
+ {
+  "word": "1981.",
+  "start": 18.22,
+  "end": 18.68
+ },
+ {
+  "word": "In",
+  "start": 19.84,
+  "end": 19.96
+ },
+ {
+  "word": "the",
+  "start": 19.96,
+  "end": 20.06
+ },
+ {
+  "word": "week",
+  "start": 20.06,
+  "end": 20.22
+ },
+ {
+  "word": "of",
+  "start": 20.22,
+  "end": 20.36
+ },
+ {
+  "word": "the",
+  "start": 20.36,
+  "end": 20.46
+ },
+ {
+  "word": "9th",
+  "start": 20.46,
+  "end": 20.7
+ },
+ {
+  "word": "of",
+  "start": 20.7,
+  "end": 20.76
+ },
+ {
+  "word": "October,",
+  "start": 20.76,
+  "end": 21.52
+ },
+ {
+  "word": "the",
+  "start": 21.52,
+  "end": 21.72
+ },
+ {
+  "word": "average",
+  "start": 21.72,
+  "end": 22.18
+ },
+ {
+  "word": "30-year",
+  "start": 22.18,
+  "end": 22.62
+ },
+ {
+  "word": "mortgage",
+  "start": 22.62,
+  "end": 22.96
+ },
+ {
+  "word": "rate",
+  "start": 22.96,
+  "end": 23.26
+ },
+ {
+  "word": "reached",
+  "start": 23.26,
+  "end": 23.66
+ },
+ {
+  "word": "18.63%,",
+  "start": 23.66,
+  "end": 25.36
+ },
+ {
+  "word": "the",
+  "start": 25.7,
+  "end": 26.12
+ },
+ {
+  "word": "highest",
+  "start": 26.12,
+  "end": 26.64
+ },
+ {
+  "word": "in",
+  "start": 26.64,
+  "end": 26.9
+ },
+ {
+  "word": "Freddie",
+  "start": 26.9,
+  "end": 27.2
+ },
+ {
+  "word": "Mac's",
+  "start": 27.2,
+  "end": 27.42
+ },
+ {
+  "word": "weekly",
+  "start": 27.42,
+  "end": 27.84
+ },
+ {
+  "word": "record.",
+  "start": 27.84,
+  "end": 28.64
+ },
+ {
+  "word": "On",
+  "start": 28.94,
+  "end": 29.04
+ },
+ {
+  "word": "a $100,000",
+  "start": 29.04,
+  "end": 30.02
+ },
+ {
+  "word": "loan,",
+  "start": 30.02,
+  "end": 31.08
+ },
+ {
+  "word": "principal",
+  "start": 31.08,
+  "end": 31.34
+ },
+ {
+  "word": "and",
+  "start": 31.34,
+  "end": 31.52
+ },
+ {
+  "word": "interest",
+  "start": 31.52,
+  "end": 31.82
+ },
+ {
+  "word": "alone",
+  "start": 31.82,
+  "end": 32.16
+ },
+ {
+  "word": "came",
+  "start": 32.16,
+  "end": 32.44
+ },
+ {
+  "word": "to",
+  "start": 32.44,
+  "end": 32.62
+ },
+ {
+  "word": "about $1,559",
+  "start": 32.62,
+  "end": 34.92
+ },
+ {
+  "word": "a",
+  "start": 34.92,
+  "end": 35.36
+ },
+ {
+  "word": "month.",
+  "start": 35.36,
+  "end": 35.94
+ },
+ {
+  "word": "At",
+  "start": 36.26,
+  "end": 36.4
+ },
+ {
+  "word": "today's",
+  "start": 36.4,
+  "end": 36.8
+ },
+ {
+  "word": "7.23%,",
+  "start": 36.8,
+  "end": 37.94
+ },
+ {
+  "word": "the",
+  "start": 37.94,
+  "end": 38.6
+ },
+ {
+  "word": "same",
+  "start": 38.6,
+  "end": 38.8
+ },
+ {
+  "word": "loan",
+  "start": 38.8,
+  "end": 39.12
+ },
+ {
+  "word": "costs",
+  "start": 39.12,
+  "end": 39.48
+ },
+ {
+  "word": "about $681.",
+  "start": 39.48,
+  "end": 41.54
+ },
+ {
+  "word": "So",
+  "start": 42.4,
+  "end": 42.62
+ },
+ {
+  "word": "the",
+  "start": 42.62,
+  "end": 42.7
+ },
+ {
+  "word": "question",
+  "start": 42.7,
+  "end": 43.04
+ },
+ {
+  "word": "is",
+  "start": 43.04,
+  "end": 43.34
+ },
+ {
+  "word": "not",
+  "start": 43.34,
+  "end": 43.56
+ },
+ {
+  "word": "only",
+  "start": 43.56,
+  "end": 43.84
+ },
+ {
+  "word": "how",
+  "start": 43.84,
+  "end": 44.14
+ },
+ {
+  "word": "America",
+  "start": 44.14,
+  "end": 44.54
+ },
+ {
+  "word": "got",
+  "start": 44.54,
+  "end": 44.8
+ },
+ {
+  "word": "rates",
+  "start": 44.8,
+  "end": 45.1
+ },
+ {
+  "word": "that",
+  "start": 45.1,
+  "end": 45.34
+ },
+ {
+  "word": "high,",
+  "start": 45.34,
+  "end": 45.68
+ },
+ {
+  "word": "it",
+  "start": 46.32,
+  "end": 46.42
+ },
+ {
+  "word": "is",
+  "start": 46.42,
+  "end": 46.54
+ },
+ {
+  "word": "who",
+  "start": 46.54,
+  "end": 46.74
+ },
+ {
+  "word": "paid",
+  "start": 46.74,
+  "end": 47.1
+ },
+ {
+  "word": "for",
+  "start": 47.1,
+  "end": 47.28
+ },
+ {
+  "word": "bringing",
+  "start": 47.28,
+  "end": 47.54
+ },
+ {
+  "word": "inflation",
+  "start": 47.54,
+  "end": 47.96
+ },
+ {
+  "word": "down,",
+  "start": 47.96,
+  "end": 48.3
+ },
+ {
+  "word": "and",
+  "start": 48.3,
+  "end": 49.08
+ },
+ {
+  "word": "who",
+  "start": 49.08,
+  "end": 49.36
+ },
+ {
+  "word": "was",
+  "start": 49.36,
+  "end": 49.62
+ },
+ {
+  "word": "positioned",
+  "start": 49.62,
+  "end": 50.02
+ },
+ {
+  "word": "to",
+  "start": 50.02,
+  "end": 50.24
+ },
+ {
+  "word": "gain.",
+  "start": 50.24,
+  "end": 50.88
+ },
+ {
+  "word": "Here",
+  "start": 51.32,
+  "end": 51.5
+ },
+ {
+  "word": "is",
+  "start": 51.5,
+  "end": 51.66
+ },
+ {
+  "word": "the",
+  "start": 51.66,
+  "end": 51.78
+ },
+ {
+  "word": "question",
+  "start": 51.78,
+  "end": 52.18
+ },
+ {
+  "word": "of",
+  "start": 52.18,
+  "end": 52.36
+ },
+ {
+  "word": "this",
+  "start": 52.36,
+  "end": 52.52
+ },
+ {
+  "word": "episode.",
+  "start": 52.52,
+  "end": 52.86
+ },
+ {
+  "word": "When",
+  "start": 53.6,
+  "end": 53.76
+ },
+ {
+  "word": "a",
+  "start": 53.76,
+  "end": 53.9
+ },
+ {
+  "word": "central",
+  "start": 53.9,
+  "end": 54.2
+ },
+ {
+  "word": "bank",
+  "start": 54.2,
+  "end": 54.4
+ },
+ {
+  "word": "decides",
+  "start": 54.4,
+  "end": 54.84
+ },
+ {
+  "word": "that",
+  "start": 54.84,
+  "end": 55.02
+ },
+ {
+  "word": "inflation",
+  "start": 55.02,
+  "end": 55.44
+ },
+ {
+  "word": "itself",
+  "start": 55.44,
+  "end": 55.86
+ },
+ {
+  "word": "is",
+  "start": 55.86,
+  "end": 56.12
+ },
+ {
+  "word": "the",
+  "start": 56.12,
+  "end": 56.24
+ },
+ {
+  "word": "emergency,",
+  "start": 56.24,
+  "end": 56.68
+ },
+ {
+  "word": "and",
+  "start": 56.72,
+  "end": 57.38
+ },
+ {
+  "word": "lets",
+  "start": 57.38,
+  "end": 57.58
+ },
+ {
+  "word": "interest",
+  "start": 57.58,
+  "end": 57.88
+ },
+ {
+  "word": "rates",
+  "start": 57.88,
+  "end": 58.14
+ },
+ {
+  "word": "rise",
+  "start": 58.14,
+  "end": 58.44
+ },
+ {
+  "word": "until",
+  "start": 58.44,
+  "end": 58.72
+ },
+ {
+  "word": "borrowing",
+  "start": 58.72,
+  "end": 59.1
+ },
+ {
+  "word": "breaks.",
+  "start": 59.1,
+  "end": 59.54
+ },
+ {
+  "word": "Where",
+  "start": 60.32,
+  "end": 60.46
+ },
+ {
+  "word": "does",
+  "start": 60.46,
+  "end": 60.64
+ },
+ {
+  "word": "the",
+  "start": 60.64,
+  "end": 60.8
+ },
+ {
+  "word": "bill",
+  "start": 60.8,
+  "end": 60.92
+ },
+ {
+  "word": "land?",
+  "start": 60.92,
+  "end": 61.76
+ },
+ {
+  "word": "It",
+  "start": 62.1,
+  "end": 62.2
+ },
+ {
+  "word": "does",
+  "start": 62.2,
+  "end": 62.36
+ },
+ {
+  "word": "not",
+  "start": 62.36,
+  "end": 62.52
+ },
+ {
+  "word": "land",
+  "start": 62.52,
+  "end": 62.76
+ },
+ {
+  "word": "evenly.",
+  "start": 62.76,
+  "end": 63.08
+ },
+ {
+  "word": "It",
+  "start": 63.76,
+  "end": 63.84
+ },
+ {
+  "word": "lands",
+  "start": 63.84,
+  "end": 64.06
+ },
+ {
+  "word": "first",
+  "start": 64.06,
+  "end": 64.36
+ },
+ {
+  "word": "on",
+  "start": 64.36,
+  "end": 64.56
+ },
+ {
+  "word": "people",
+  "start": 64.56,
+  "end": 64.82
+ },
+ {
+  "word": "who",
+  "start": 64.82,
+  "end": 65.02
+ },
+ {
+  "word": "must",
+  "start": 65.02,
+  "end": 65.36
+ },
+ {
+  "word": "borrow,",
+  "start": 65.36,
+  "end": 66.1
+ },
+ {
+  "word": "build,",
+  "start": 66.1,
+  "end": 66.88
+ },
+ {
+  "word": "plant,",
+  "start": 66.88,
+  "end": 67.16
+ },
+ {
+  "word": "or",
+  "start": 67.16,
+  "end": 67.26
+ },
+ {
+  "word": "hire.",
+  "start": 67.26,
+  "end": 68.02
+ },
+ {
+  "word": "It",
+  "start": 68.28,
+  "end": 68.4
+ },
+ {
+  "word": "lands",
+  "start": 68.4,
+  "end": 68.6
+ },
+ {
+  "word": "later,",
+  "start": 68.6,
+  "end": 68.9
+ },
+ {
+  "word": "and",
+  "start": 68.9,
+  "end": 69.34
+ },
+ {
+  "word": "differently,",
+  "start": 69.34,
+  "end": 70.14
+ },
+ {
+  "word": "on",
+  "start": 70.14,
+  "end": 70.24
+ },
+ {
+  "word": "people",
+  "start": 70.24,
+  "end": 70.5
+ },
+ {
+  "word": "who",
+  "start": 70.5,
+  "end": 70.66
+ },
+ {
+  "word": "hold",
+  "start": 70.66,
+  "end": 70.92
+ },
+ {
+  "word": "cash,",
+  "start": 70.92,
+  "end": 71.76
+ },
+ {
+  "word": "own",
+  "start": 71.76,
+  "end": 71.88
+ },
+ {
+  "word": "bonds,",
+  "start": 71.88,
+  "end": 72.6
+ },
+ {
+  "word": "locked",
+  "start": 72.57438,
+  "end": 73.43438
+ },
+ {
+  "word": "or",
+  "start": 72.61438,
+  "end": 72.69438
+ },
+ {
+  "word": "already",
+  "start": 72.69438,
+  "end": 73.054375
+ },
+ {
+  "word": "in",
+  "start": 73.43438,
+  "end": 73.554375
+ },
+ {
+  "word": "an",
+  "start": 73.554375,
+  "end": 73.734375
+ },
+ {
+  "word": "old",
+  "start": 73.734375,
+  "end": 73.95438
+ },
+ {
+  "word": "fixed",
+  "start": 73.95438,
+  "end": 74.234375
+ },
+ {
+  "word": "rate.",
+  "start": 74.234375,
+  "end": 75.15438
+ },
+ {
+  "word": "Follow",
+  "start": 75.15438,
+  "end": 75.414375
+ },
+ {
+  "word": "the",
+  "start": 75.414375,
+  "end": 75.594376
+ },
+ {
+  "word": "rate",
+  "start": 75.594376,
+  "end": 75.75438
+ },
+ {
+  "word": "from",
+  "start": 75.75438,
+  "end": 75.93438
+ },
+ {
+  "word": "the",
+  "start": 75.93438,
+  "end": 76.11438
+ },
+ {
+  "word": "Federal",
+  "start": 76.11438,
+  "end": 76.31438
+ },
+ {
+  "word": "Reserve",
+  "start": 76.31438,
+  "end": 76.57438
+ },
+ {
+  "word": "to",
+  "start": 76.57438,
+  "end": 77.01437
+ },
+ {
+  "word": "the",
+  "start": 77.01437,
+  "end": 77.15438
+ },
+ {
+  "word": "mortgage",
+  "start": 77.15438,
+  "end": 77.43438
+ },
+ {
+  "word": "desk,",
+  "start": 77.43438,
+  "end": 78.274376
+ },
+ {
+  "word": "the",
+  "start": 78.29438,
+  "end": 78.45438
+ },
+ {
+  "word": "farm",
+  "start": 78.45438,
+  "end": 78.69438
+ },
+ {
+  "word": "gate,",
+  "start": 78.69438,
+  "end": 79.414375
+ },
+ {
+  "word": "the",
+  "start": 79.414375,
+  "end": 79.554375
+ },
+ {
+  "word": "savings",
+  "start": 79.554375,
+  "end": 79.83438
+ },
+ {
+  "word": "book,",
+  "start": 79.83438,
+  "end": 80.274376
+ },
+ {
+  "word": "and",
+  "start": 80.274376,
+  "end": 80.67438
+ },
+ {
+  "word": "the",
+  "start": 80.67438,
+  "end": 80.75438
+ },
+ {
+  "word": "factory",
+  "start": 80.75438,
+  "end": 81.054375
+ },
+ {
+  "word": "floor,",
+  "start": 81.054375,
+  "end": 81.414375
+ },
+ {
+  "word": "and",
+  "start": 81.414375,
+  "end": 82.01437
+ },
+ {
+  "word": "the",
+  "start": 82.01437,
+  "end": 82.234375
+ },
+ {
+  "word": "Volcker",
+  "start": 82.234375,
+  "end": 82.43438
+ },
+ {
+  "word": "shock",
+  "start": 82.43438,
+  "end": 82.734375
+ },
+ {
+  "word": "becomes",
+  "start": 82.734375,
+  "end": 83.25438
+ },
+ {
+  "word": "a",
+  "start": 83.25438,
+  "end": 83.57438
+ },
+ {
+  "word": "ledger.",
+  "start": 83.57438,
+  "end": 83.774376
+ },
+ {
+  "word": "Paul",
+  "start": 84.65437,
+  "end": 84.85438
+ },
+ {
+  "word": "Volcker",
+  "start": 84.85438,
+  "end": 85.11438
+ },
+ {
+  "word": "was",
+  "start": 85.11438,
+  "end": 85.33438
+ },
+ {
+  "word": "sworn",
+  "start": 85.33438,
+  "end": 85.594376
+ },
+ {
+  "word": "in",
+  "start": 85.594376,
+  "end": 85.774376
+ },
+ {
+  "word": "as",
+  "start": 85.774376,
+  "end": 85.99438
+ },
+ {
+  "word": "chairman",
+  "start": 85.99438,
+  "end": 86.29438
+ },
+ {
+  "word": "of",
+  "start": 86.29438,
+  "end": 86.45438
+ },
+ {
+  "word": "the",
+  "start": 86.45438,
+  "end": 86.53438
+ },
+ {
+  "word": "Federal",
+  "start": 86.53438,
+  "end": 86.75438
+ },
+ {
+  "word": "Reserve",
+  "start": 86.75438,
+  "end": 87.094376
+ },
+ {
+  "word": "on",
+  "start": 87.094376,
+  "end": 87.374374
+ },
+ {
+  "word": "the",
+  "start": 87.374374,
+  "end": 87.47438
+ },
+ {
+  "word": "6th",
+  "start": 87.47438,
+  "end": 87.79438
+ },
+ {
+  "word": "of",
+  "start": 87.79438,
+  "end": 87.85438
+ },
+ {
+  "word": "August,",
+  "start": 87.85438,
+  "end": 88.374374
+ },
+ {
+  "word": "1979.",
+  "start": 88.374374,
+  "end": 88.97438
+ },
+ {
+  "word": "He",
+  "start": 90.094376,
+  "end": 90.234375
+ },
+ {
+  "word": "inherited",
+  "start": 90.234375,
+  "end": 90.594376
+ },
+ {
+  "word": "inflation",
+  "start": 90.594376,
+  "end": 91.05438
+ },
+ {
+  "word": "that",
+  "start": 91.05438,
+  "end": 91.25438
+ },
+ {
+  "word": "was",
+  "start": 91.25438,
+  "end": 91.39438
+ },
+ {
+  "word": "already",
+  "start": 91.39438,
+  "end": 91.67438
+ },
+ {
+  "word": "running",
+  "start": 91.67438,
+  "end": 91.97438
+ },
+ {
+  "word": "at",
+  "start": 91.97438,
+  "end": 92.17438
+ },
+ {
+  "word": "11.8%",
+  "start": 92.17438,
+  "end": 93.13438
+ },
+ {
+  "word": "a",
+  "start": 93.13438,
+  "end": 93.33438
+ },
+ {
+  "word": "year",
+  "start": 93.33438,
+  "end": 93.49438
+ },
+ {
+  "word": "that",
+  "start": 93.49438,
+  "end": 93.67438
+ },
+ {
+  "word": "month,",
+  "start": 93.67438,
+  "end": 93.914375
+ },
+ {
+  "word": "measured",
+  "start": 94.49438,
+  "end": 94.63438
+ },
+ {
+  "word": "by",
+  "start": 94.63438,
+  "end": 94.79438
+ },
+ {
+  "word": "consumer",
+  "start": 94.79438,
+  "end": 95.07438
+ },
+ {
+  "word": "prices,",
+  "start": 95.07438,
+  "end": 96.17438
+ },
+ {
+  "word": "with",
+  "start": 96.17438,
+  "end": 96.25438
+ },
+ {
+  "word": "unemployment",
+  "start": 96.25438,
+  "end": 96.774376
+ },
+ {
+  "word": "at",
+  "start": 96.774376,
+  "end": 97.11438
+ },
+ {
+  "word": "6%.",
+  "start": 97.11438,
+  "end": 97.67438
+ },
+ {
+  "word": "The",
+  "start": 98.55438,
+  "end": 98.69438
+ },
+ {
+  "word": "old",
+  "start": 98.69438,
+  "end": 98.89438
+ },
+ {
+  "word": "method",
+  "start": 98.89438,
+  "end": 99.17438
+ },
+ {
+  "word": "had",
+  "start": 99.17438,
+  "end": 99.374374
+ },
+ {
+  "word": "been",
+  "start": 99.374374,
+  "end": 99.53438
+ },
+ {
+  "word": "to",
+  "start": 99.53438,
+  "end": 99.79437
+ },
+ {
+  "word": "nudge",
+  "start": 99.79437,
+  "end": 100.15437
+ },
+ {
+  "word": "the",
+  "start": 100.15437,
+  "end": 100.31438
+ },
+ {
+  "word": "federal",
+  "start": 100.31438,
+  "end": 100.594376
+ },
+ {
+  "word": "funds",
+  "start": 100.594376,
+  "end": 100.91438
+ },
+ {
+  "word": "rate,",
+  "start": 100.91438,
+  "end": 101.51437
+ },
+ {
+  "word": "the",
+  "start": 101.47438,
+  "end": 101.53438
+ },
+ {
+  "word": "overnight",
+  "start": 101.53438,
+  "end": 101.79437
+ },
+ {
+  "word": "rate",
+  "start": 101.79437,
+  "end": 102.03438
+ },
+ {
+  "word": "between",
+  "start": 102.03438,
+  "end": 102.274376
+ },
+ {
+  "word": "banks,",
+  "start": 102.274376,
+  "end": 103.07438
+ },
+ {
+  "word": "and",
+  "start": 103.07438,
+  "end": 103.15437
+ },
+ {
+  "word": "hope",
+  "start": 103.15437,
+  "end": 103.45438
+ },
+ {
+  "word": "money",
+  "start": 103.45438,
+  "end": 103.81438
+ },
+ {
+  "word": "growth",
+  "start": 103.81438,
+  "end": 104.05438
+ },
+ {
+  "word": "followed.",
+  "start": 104.05438,
+  "end": 104.67438
+ },
+ {
+  "word": "Volcker",
+  "start": 105.234375,
+  "end": 105.47438
+ },
+ {
+  "word": "and",
+  "start": 105.47438,
+  "end": 105.69438
+ },
+ {
+  "word": "the",
+  "start": 105.69438,
+  "end": 105.81438
+ },
+ {
+  "word": "Federal",
+  "start": 105.81438,
+  "end": 106.094376
+ },
+ {
+  "word": "Open",
+  "start": 106.094376,
+  "end": 106.25438
+ },
+ {
+  "word": "Market",
+  "start": 106.25438,
+  "end": 106.53438
+ },
+ {
+  "word": "Committee",
+  "start": 106.53438,
+  "end": 106.85438
+ },
+ {
+  "word": "changed",
+  "start": 106.85438,
+  "end": 107.41438
+ },
+ {
+  "word": "the",
+  "start": 107.41438,
+  "end": 107.594376
+ },
+ {
+  "word": "method.",
+  "start": 107.594376,
+  "end": 108.35438
+ },
+ {
+  "word": "On",
+  "start": 108.49438,
+  "end": 108.61438
+ },
+ {
+  "word": "Saturday,",
+  "start": 108.61438,
+  "end": 109.374374
+ },
+ {
+  "word": "the",
+  "start": 109.374374,
+  "end": 109.45438
+ },
+ {
+  "word": "6th",
+  "start": 109.45438,
+  "end": 109.83438
+ },
+ {
+  "word": "of",
+  "start": 109.83438,
+  "end": 109.874374
+ },
+ {
+  "word": "October,",
+  "start": 109.874374,
+  "end": 110.41438
+ },
+ {
+  "word": "1979,",
+  "start": 110.41438,
+  "end": 111.734375
+ },
+ {
+  "word": "in",
+  "start": 111.91438,
+  "end": 112.01437
+ },
+ {
+  "word": "an",
+  "start": 112.01437,
+  "end": 112.17438
+ },
+ {
+  "word": "unscheduled",
+  "start": 112.17438,
+  "end": 112.71438
+ },
+ {
+  "word": "meeting",
+  "start": 112.71438,
+  "end": 113.094376
+ },
+ {
+  "word": "announced",
+  "start": 113.094376,
+  "end": 113.53438
+ },
+ {
+  "word": "that",
+  "start": 113.53438,
+  "end": 113.71438
+ },
+ {
+  "word": "evening,",
+  "start": 113.71438,
+  "end": 114.61438
+ },
+ {
+  "word": "they",
+  "start": 114.55438,
+  "end": 114.67438
+ },
+ {
+  "word": "shifted",
+  "start": 114.67438,
+  "end": 114.99438
+ },
+ {
+  "word": "the",
+  "start": 114.99438,
+  "end": 115.15437
+ },
+ {
+  "word": "emphasis",
+  "start": 115.15437,
+  "end": 115.49438
+ },
+ {
+  "word": "to",
+  "start": 115.49438,
+  "end": 115.734375
+ },
+ {
+  "word": "controlling",
+  "start": 115.734375,
+  "end": 116.13438
+ },
+ {
+  "word": "the",
+  "start": 116.13438,
+  "end": 116.35438
+ },
+ {
+  "word": "supply",
+  "start": 116.35438,
+  "end": 116.71438
+ },
+ {
+  "word": "of",
+  "start": 116.71438,
+  "end": 116.95438
+ },
+ {
+  "word": "bank",
+  "start": 116.95438,
+  "end": 117.234375
+ },
+ {
+  "word": "and",
+  "start": 117.05438,
+  "end": 118.07438
+ },
+ {
+  "word": "reserves",
+  "start": 117.234375,
+  "end": 117.45438
+ },
+ {
+  "word": "let",
+  "start": 118.07438,
+  "end": 118.21438
+ },
+ {
+  "word": "the",
+  "start": 118.21438,
+  "end": 118.33438
+ },
+ {
+  "word": "federal",
+  "start": 118.33438,
+  "end": 118.67438
+ },
+ {
+  "word": "funds",
+  "start": 118.67438,
+  "end": 118.99438
+ },
+ {
+  "word": "rate",
+  "start": 118.99438,
+  "end": 119.19438
+ },
+ {
+  "word": "fluctuate",
+  "start": 119.19438,
+  "end": 119.79437
+ },
+ {
+  "word": "far",
+  "start": 119.79437,
+  "end": 120.11438
+ },
+ {
+  "word": "more",
+  "start": 120.11438,
+  "end": 120.35438
+ },
+ {
+  "word": "widely.",
+  "start": 120.35438,
+  "end": 121.17438
+ },
+ {
+  "word": "The",
+  "start": 120.69438,
+  "end": 121.49438
+ },
+ {
+  "word": "same",
+  "start": 121.49438,
+  "end": 121.81438
+ },
+ {
+  "word": "package",
+  "start": 121.81438,
+  "end": 122.25438
+ },
+ {
+  "word": "raised",
+  "start": 122.25438,
+  "end": 122.51437
+ },
+ {
+  "word": "the",
+  "start": 122.51437,
+  "end": 122.63438
+ },
+ {
+  "word": "discount",
+  "start": 122.63438,
+  "end": 122.95438
+ },
+ {
+  "word": "rate",
+  "start": 122.95438,
+  "end": 123.19438
+ },
+ {
+  "word": "from",
+  "start": 123.19438,
+  "end": 123.374374
+ },
+ {
+  "word": "11%",
+  "start": 123.374374,
+  "end": 123.95438
+ },
+ {
+  "word": "to",
+  "start": 123.95438,
+  "end": 124.19438
+ },
+ {
+  "word": "12%",
+  "start": 124.19438,
+  "end": 124.83438
+ },
+ {
+  "word": "and",
+  "start": 124.83438,
+  "end": 125.33438
+ },
+ {
+  "word": "put",
+  "start": 125.33438,
+  "end": 125.49438
+ },
+ {
+  "word": "an",
+  "start": 125.49438,
+  "end": 125.594376
+ },
+ {
+  "word": "8%",
+  "start": 125.594376,
+  "end": 126.11438
+ },
+ {
+  "word": "marginal",
+  "start": 126.11438,
+  "end": 126.57438
+ },
+ {
+  "word": "reserve",
+  "start": 126.57438,
+  "end": 126.874374
+ },
+ {
+  "word": "requirement",
+  "start": 126.874374,
+  "end": 127.33438
+ },
+ {
+  "word": "on",
+  "start": 127.33438,
+  "end": 127.61438
+ },
+ {
+  "word": "increases",
+  "start": 127.61438,
+  "end": 128.13437
+ },
+ {
+  "word": "in",
+  "start": 128.13437,
+  "end": 128.45438
+ },
+ {
+  "word": "managed",
+  "start": 128.45438,
+  "end": 128.79437
+ },
+ {
+  "word": "liabilities",
+  "start": 128.79437,
+  "end": 129.33438
+ },
+ {
+  "word": "the",
+  "start": 129.33438,
+  "end": 130.03438
+ },
+ {
+  "word": "wholesale",
+  "start": 130.03438,
+  "end": 130.39438
+ },
+ {
+  "word": "funding",
+  "start": 130.39438,
+  "end": 130.79437
+ },
+ {
+  "word": "banks",
+  "start": 130.79437,
+  "end": 131.11438
+ },
+ {
+  "word": "had",
+  "start": 131.11438,
+  "end": 131.29437
+ },
+ {
+  "word": "used",
+  "start": 131.29437,
+  "end": 131.55438
+ },
+ {
+  "word": "to",
+  "start": 131.55438,
+  "end": 131.69437
+ },
+ {
+  "word": "finance",
+  "start": 131.69437,
+  "end": 132.11438
+ },
+ {
+  "word": "rapid",
+  "start": 132.11438,
+  "end": 132.41437
+ },
+ {
+  "word": "credit",
+  "start": 132.41437,
+  "end": 132.69437
+ },
+ {
+  "word": "growth.",
+  "start": 132.69437,
+  "end": 133.03438
+ },
+ {
+  "word": "Markets",
+  "start": 133.83438,
+  "end": 134.23438
+ },
+ {
+  "word": "called",
+  "start": 134.23438,
+  "end": 134.47438
+ },
+ {
+  "word": "it",
+  "start": 134.47438,
+  "end": 134.63437
+ },
+ {
+  "word": "the",
+  "start": 134.63437,
+  "end": 134.77438
+ },
+ {
+  "word": "Saturday",
+  "start": 134.77438,
+  "end": 135.15439
+ },
+ {
+  "word": "Night",
+  "start": 135.15439,
+  "end": 135.37437
+ },
+ {
+  "word": "Special.",
+  "start": 135.37437,
+  "end": 135.85437
+ },
+ {
+  "word": "The",
+  "start": 135.85437,
+  "end": 136.49438
+ },
+ {
+  "word": "name",
+  "start": 136.49438,
+  "end": 136.71439
+ },
+ {
+  "word": "was",
+  "start": 136.71439,
+  "end": 136.91437
+ },
+ {
+  "word": "theater.",
+  "start": 136.91437,
+  "end": 137.27438
+ },
+ {
+  "word": "The",
+  "start": 137.27438,
+  "end": 137.85437
+ },
+ {
+  "word": "mechanism",
+  "start": 137.85437,
+  "end": 138.31438
+ },
+ {
+  "word": "was",
+  "start": 138.31438,
+  "end": 138.63437
+ },
+ {
+  "word": "arithmetic.",
+  "start": 138.63437,
+  "end": 139.23438
+ },
+ {
+  "word": "Make",
+  "start": 139.23438,
+  "end": 139.95438
+ },
+ {
+  "word": "reserves",
+  "start": 139.95438,
+  "end": 140.31438
+ },
+ {
+  "word": "scarce",
+  "start": 140.31438,
+  "end": 140.75438
+ },
+ {
+  "word": "and",
+  "start": 140.75438,
+  "end": 141.21439
+ },
+ {
+  "word": "let",
+  "start": 141.21439,
+  "end": 141.35437
+ },
+ {
+  "word": "the",
+  "start": 141.35437,
+  "end": 141.49438
+ },
+ {
+  "word": "price",
+  "start": 141.49438,
+  "end": 141.73438
+ },
+ {
+  "word": "of",
+  "start": 141.73438,
+  "end": 141.83438
+ },
+ {
+  "word": "money",
+  "start": 141.83438,
+  "end": 142.05438
+ },
+ {
+  "word": "go",
+  "start": 142.05438,
+  "end": 142.33438
+ },
+ {
+  "word": "where",
+  "start": 142.33438,
+  "end": 142.55438
+ },
+ {
+  "word": "it",
+  "start": 142.54875,
+  "end": 142.70876
+ },
+ {
+  "word": "had",
+  "start": 142.70876,
+  "end": 142.88875
+ },
+ {
+  "word": "to",
+  "start": 142.88875,
+  "end": 143.04875
+ },
+ {
+  "word": "go.",
+  "start": 143.04875,
+  "end": 143.24875
+ },
+ {
+  "word": "The",
+  "start": 144.42876,
+  "end": 144.58876
+ },
+ {
+  "word": "setting",
+  "start": 144.58876,
+  "end": 144.88875
+ },
+ {
+  "word": "matters.",
+  "start": 144.88875,
+  "end": 145.76875
+ },
+ {
+  "word": "In",
+  "start": 146.00876,
+  "end": 146.10875
+ },
+ {
+  "word": "the",
+  "start": 146.10875,
+  "end": 146.20876
+ },
+ {
+  "word": "weeks",
+  "start": 146.20876,
+  "end": 146.38876
+ },
+ {
+  "word": "before",
+  "start": 146.38876,
+  "end": 146.78876
+ },
+ {
+  "word": "the",
+  "start": 146.78876,
+  "end": 146.92876
+ },
+ {
+  "word": "meeting,",
+  "start": 146.92876,
+  "end": 147.44876
+ },
+ {
+  "word": "the",
+  "start": 147.44876,
+  "end": 147.48875
+ },
+ {
+  "word": "dollar",
+  "start": 147.48875,
+  "end": 147.72876
+ },
+ {
+  "word": "had",
+  "start": 147.72876,
+  "end": 147.90875
+ },
+ {
+  "word": "declined",
+  "start": 147.90875,
+  "end": 148.30876
+ },
+ {
+  "word": "substantially",
+  "start": 148.30876,
+  "end": 148.94876
+ },
+ {
+  "word": "against",
+  "start": 148.94876,
+  "end": 149.28876
+ },
+ {
+  "word": "major",
+  "start": 149.28876,
+  "end": 149.62875
+ },
+ {
+  "word": "currencies.",
+  "start": 149.62875,
+  "end": 150.60875
+ },
+ {
+  "word": "Gold",
+  "start": 150.68875,
+  "end": 150.86876
+ },
+ {
+  "word": "had",
+  "start": 150.86876,
+  "end": 151.04875
+ },
+ {
+  "word": "reached",
+  "start": 151.04875,
+  "end": 151.26875
+ },
+ {
+  "word": "record",
+  "start": 151.26875,
+  "end": 151.58876
+ },
+ {
+  "word": "highs,",
+  "start": 151.58876,
+  "end": 151.90875
+ },
+ {
+  "word": "and",
+  "start": 151.90875,
+  "end": 152.32875
+ },
+ {
+  "word": "money",
+  "start": 152.32875,
+  "end": 152.56876
+ },
+ {
+  "word": "and",
+  "start": 152.56876,
+  "end": 152.76875
+ },
+ {
+  "word": "bank",
+  "start": 152.76875,
+  "end": 152.98875
+ },
+ {
+  "word": "credit",
+  "start": 152.98875,
+  "end": 153.28876
+ },
+ {
+  "word": "were",
+  "start": 153.28876,
+  "end": 153.42876
+ },
+ {
+  "word": "still",
+  "start": 153.42876,
+  "end": 153.66876
+ },
+ {
+  "word": "expanding",
+  "start": 153.66876,
+  "end": 154.04875
+ },
+ {
+  "word": "rapidly.",
+  "start": 154.04875,
+  "end": 154.98875
+ },
+ {
+  "word": "Inflation",
+  "start": 155.24875,
+  "end": 155.60875
+ },
+ {
+  "word": "was",
+  "start": 155.60875,
+  "end": 155.84875
+ },
+ {
+  "word": "no",
+  "start": 155.84875,
+  "end": 155.98875
+ },
+ {
+  "word": "longer",
+  "start": 155.98875,
+  "end": 156.26875
+ },
+ {
+  "word": "only",
+  "start": 156.26875,
+  "end": 156.56876
+ },
+ {
+  "word": "a",
+  "start": 156.56876,
+  "end": 156.74875
+ },
+ {
+  "word": "price",
+  "start": 156.74875,
+  "end": 157.00876
+ },
+ {
+  "word": "It",
+  "start": 156.88876,
+  "end": 157.92876
+ },
+ {
+  "word": "problem.",
+  "start": 157.00876,
+  "end": 157.86876
+ },
+ {
+  "word": "was",
+  "start": 157.92876,
+  "end": 158.06876
+ },
+ {
+  "word": "an",
+  "start": 158.06876,
+  "end": 158.18875
+ },
+ {
+  "word": "expectation",
+  "start": 158.18875,
+  "end": 158.84875
+ },
+ {
+  "word": "built",
+  "start": 158.84875,
+  "end": 159.18875
+ },
+ {
+  "word": "into",
+  "start": 159.18875,
+  "end": 159.38876
+ },
+ {
+  "word": "wage",
+  "start": 159.38876,
+  "end": 159.72876
+ },
+ {
+  "word": "demands,",
+  "start": 159.72876,
+  "end": 160.42876
+ },
+ {
+  "word": "loan",
+  "start": 160.42876,
+  "end": 160.60875
+ },
+ {
+  "word": "contracts,",
+  "start": 160.60875,
+  "end": 161.62875
+ },
+ {
+  "word": "and",
+  "start": 161.62875,
+  "end": 161.70876
+ },
+ {
+  "word": "the",
+  "start": 161.70876,
+  "end": 161.80876
+ },
+ {
+  "word": "decision",
+  "start": 161.80876,
+  "end": 162.14876
+ },
+ {
+  "word": "to",
+  "start": 162.14876,
+  "end": 162.30876
+ },
+ {
+  "word": "buy",
+  "start": 162.30876,
+  "end": 162.46875
+ },
+ {
+  "word": "now",
+  "start": 162.46875,
+  "end": 162.78876
+ },
+ {
+  "word": "rather",
+  "start": 162.78876,
+  "end": 163.06876
+ },
+ {
+  "word": "than",
+  "start": 163.06876,
+  "end": 163.26875
+ },
+ {
+  "word": "later.",
+  "start": 163.26875,
+  "end": 164.00876
+ },
+ {
+  "word": "That",
+  "start": 164.18875,
+  "end": 164.32875
+ },
+ {
+  "word": "is",
+  "start": 164.32875,
+  "end": 164.46875
+ },
+ {
+  "word": "why",
+  "start": 164.46875,
+  "end": 164.62875
+ },
+ {
+  "word": "a",
+  "start": 164.62875,
+  "end": 164.82875
+ },
+ {
+  "word": "merely",
+  "start": 164.82875,
+  "end": 165.04875
+ },
+ {
+  "word": "firm",
+  "start": 165.04875,
+  "end": 165.42876
+ },
+ {
+  "word": "rate",
+  "start": 165.42876,
+  "end": 165.66876
+ },
+ {
+  "word": "was",
+  "start": 165.66876,
+  "end": 165.84875
+ },
+ {
+  "word": "not",
+  "start": 165.84875,
+  "end": 165.96875
+ },
+ {
+  "word": "enough.",
+  "start": 165.96875,
+  "end": 166.76875
+ },
+ {
+  "word": "The",
+  "start": 166.84875,
+  "end": 166.94876
+ },
+ {
+  "word": "Fed",
+  "start": 166.94876,
+  "end": 167.10875
+ },
+ {
+  "word": "had",
+  "start": 167.10875,
+  "end": 167.28876
+ },
+ {
+  "word": "to",
+  "start": 167.28876,
+  "end": 167.42876
+ },
+ {
+  "word": "convince",
+  "start": 167.42876,
+  "end": 167.74875
+ },
+ {
+  "word": "lenders",
+  "start": 167.74875,
+  "end": 168.08876
+ },
+ {
+  "word": "that",
+  "start": 168.08876,
+  "end": 168.30876
+ },
+ {
+  "word": "it",
+  "start": 168.30876,
+  "end": 168.34875
+ },
+ {
+  "word": "would",
+  "start": 168.34875,
+  "end": 168.46875
+ },
+ {
+  "word": "not",
+  "start": 168.46875,
+  "end": 168.62875
+ },
+ {
+  "word": "retreat",
+  "start": 168.62875,
+  "end": 168.96875
+ },
+ {
+  "word": "at",
+  "start": 168.96875,
+  "end": 169.16876
+ },
+ {
+  "word": "the",
+  "start": 169.16876,
+  "end": 169.28876
+ },
+ {
+  "word": "first",
+  "start": 169.28876,
+  "end": 169.50876
+ },
+ {
+  "word": "rise",
+  "start": 169.50876,
+  "end": 169.80875
+ },
+ {
+  "word": "in",
+  "start": 169.80875,
+  "end": 169.92876
+ },
+ {
+  "word": "unemployment.",
+  "start": 169.92876,
+  "end": 170.84875
+ },
+ {
+  "word": "Because",
+  "start": 171.02875,
+  "end": 171.22876
+ },
+ {
+  "word": "if",
+  "start": 171.22876,
+  "end": 171.42876
+ },
+ {
+  "word": "lenders",
+  "start": 171.42876,
+  "end": 171.68875
+ },
+ {
+  "word": "expected",
+  "start": 171.68875,
+  "end": 172.16876
+ },
+ {
+  "word": "retreat,",
+  "start": 172.16876,
+  "end": 172.88876
+ },
+ {
+  "word": "they",
+  "start": 172.88876,
+  "end": 172.94876
+ },
+ {
+  "word": "would",
+  "start": 172.94876,
+  "end": 173.08876
+ },
+ {
+  "word": "keep",
+  "start": 173.08876,
+  "end": 173.30875
+ },
+ {
+  "word": "demanding",
+  "start": 173.30875,
+  "end": 173.64876
+ },
+ {
+  "word": "compensation",
+  "start": 173.64876,
+  "end": 174.20876
+ },
+ {
+  "word": "for",
+  "start": 174.20876,
+  "end": 174.56876
+ },
+ {
+  "word": "future",
+  "start": 174.56876,
+  "end": 174.88876
+ },
+ {
+  "word": "inflation,",
+  "start": 174.88876,
+  "end": 175.80875
+ },
+ {
+  "word": "and",
+  "start": 175.78876,
+  "end": 175.94876
+ },
+ {
+  "word": "long",
+  "start": 175.94876,
+  "end": 176.12875
+ },
+ {
+  "word": "rates",
+  "start": 176.12875,
+  "end": 176.32875
+ },
+ {
+  "word": "would",
+  "start": 176.32875,
+  "end": 176.48875
+ },
+ {
+  "word": "stay",
+  "start": 176.48875,
+  "end": 176.68875
+ },
+ {
+  "word": "high",
+  "start": 176.68875,
+  "end": 177.02875
+ },
+ {
+  "word": "even",
+  "start": 177.02875,
+  "end": 177.32875
+ },
+ {
+  "word": "while",
+  "start": 177.32875,
+  "end": 177.48875
+ },
+ {
+  "word": "the",
+  "start": 177.48875,
+  "end": 177.64876
+ },
+ {
+  "word": "economy",
+  "start": 177.64876,
+  "end": 178.04875
+ },
+ {
+  "word": "weakened.",
+  "start": 178.04875,
+  "end": 178.88876
+ },
+ {
+  "word": "It",
+  "start": 179.22876,
+  "end": 179.34875
+ },
+ {
+  "word": "went",
+  "start": 179.34875,
+  "end": 179.50876
+ },
+ {
+  "word": "up,",
+  "start": 179.50876,
+  "end": 179.76875
+ },
+ {
+  "word": "then",
+  "start": 179.76875,
+  "end": 180.16876
+ },
+ {
+  "word": "down,",
+  "start": 180.16876,
+  "end": 180.88876
+ },
+ {
+  "word": "then",
+  "start": 180.88876,
+  "end": 181.02875
+ },
+ {
+  "word": "up",
+  "start": 181.02875,
+  "end": 181.20876
+ },
+ {
+  "word": "harder.",
+  "start": 181.20876,
+  "end": 181.98875
+ },
+ {
+  "word": "The",
+  "start": 182.12875,
+  "end": 182.22876
+ },
+ {
+  "word": "federal",
+  "start": 182.22876,
+  "end": 182.54875
+ },
+ {
+  "word": "funds",
+  "start": 182.54875,
+  "end": 182.86876
+ },
+ {
+  "word": "rate",
+  "start": 182.86876,
+  "end": 183.10876
+ },
+ {
+  "word": "averaged",
+  "start": 183.10876,
+  "end": 183.52875
+ },
+ {
+  "word": "11.43%",
+  "start": 183.52875,
+  "end": 185.02875
+ },
+ {
+  "word": "in",
+  "start": 185.02875,
+  "end": 185.28876
+ },
+ {
+  "word": "September",
+  "start": 185.28876,
+  "end": 185.66876
+ },
+ {
+  "word": "1979.",
+  "start": 185.66876,
+  "end": 186.24875
+ },
+ {
+  "word": "By",
+  "start": 187.12875,
+  "end": 187.20876
+ },
+ {
+  "word": "April",
+  "start": 187.20876,
+  "end": 187.52875
+ },
+ {
+  "word": "1980,",
+  "start": 187.52875,
+  "end": 188.26875
+ },
+ {
+  "word": "it",
+  "start": 188.26875,
+  "end": 188.34875
+ },
+ {
+  "word": "averaged",
+  "start": 188.34875,
+  "end": 188.68875
+ },
+ {
+  "word": "17.61%.",
+  "start": 188.68875,
+  "end": 190.30875
+ },
+ {
+  "word": "Then",
+  "start": 191.02875,
+  "end": 191.24875
+ },
+ {
+  "word": "came",
+  "start": 191.24875,
+  "end": 191.48875
+ },
+ {
+  "word": "a",
+  "start": 191.48875,
+  "end": 191.66876
+ },
+ {
+  "word": "sharp",
+  "start": 191.66876,
+  "end": 191.92876
+ },
+ {
+  "word": "first",
+  "start": 191.92876,
+  "end": 192.22876
+ },
+ {
+  "word": "recession,",
+  "start": 192.22876,
+  "end": 193.08876
+ },
+ {
+  "word": "helped",
+  "start": 193.02875,
+  "end": 193.18875
+ },
+ {
+  "word": "by",
+  "start": 193.18875,
+  "end": 193.40875
+ },
+ {
+  "word": "credit",
+  "start": 193.40875,
+  "end": 193.62875
+ },
+ {
+  "word": "controls",
+  "start": 193.62875,
+  "end": 193.96875
+ },
+ {
+  "word": "imposed",
+  "start": 193.96875,
+  "end": 194.26875
+ },
+ {
+  "word": "by",
+  "start": 194.26875,
+  "end": 194.52875
+ },
+ {
+  "word": "the",
+  "start": 194.52875,
+  "end": 194.64876
+ },
+ {
+  "word": "Carter",
+  "start": 194.64876,
+  "end": 194.90875
+ },
+ {
+  "word": "administration",
+  "start": 194.90875,
+  "end": 195.28876
+ },
+ {
+  "word": "in",
+  "start": 195.28876,
+  "end": 195.74875
+ },
+ {
+  "word": "March",
+  "start": 195.74875,
+  "end": 196.02875
+ },
+ {
+  "word": "1980,",
+  "start": 196.02875,
+  "end": 196.50876
+ },
+ {
+  "word": "and",
+  "start": 197.00876,
+  "end": 197.12875
+ },
+ {
+  "word": "the",
+  "start": 197.12875,
+  "end": 197.26875
+ },
+ {
+  "word": "Fed",
+  "start": 197.26875,
+  "end": 197.38876
+ },
+ {
+  "word": "eased.",
+  "start": 197.38876,
+  "end": 197.80875
+ },
+ {
+  "word": "That",
+  "start": 198.48875,
+  "end": 198.60876
+ },
+ {
+  "word": "retreat",
+  "start": 198.60876,
+  "end": 198.86876
+ },
+ {
+  "word": "is",
+  "start": 198.86876,
+  "end": 199.02875
+ },
+ {
+  "word": "part",
+  "start": 199.02875,
+  "end": 199.22876
+ },
+ {
+  "word": "of",
+  "start": 199.22876,
+  "end": 199.32875
+ },
+ {
+  "word": "the",
+  "start": 199.32875,
+  "end": 199.44876
+ },
+ {
+  "word": "story,",
+  "start": 199.44876,
+  "end": 199.76875
+ },
+ {
+  "word": "not",
+  "start": 199.76875,
+  "end": 200.06876
+ },
+ {
+  "word": "a",
+  "start": 200.06876,
+  "end": 200.22876
+ },
+ {
+  "word": "footnote.",
+  "start": 200.22876,
+  "end": 200.50876
+ },
+ {
+  "word": "In",
+  "start": 201.54875,
+  "end": 201.66876
+ },
+ {
+  "word": "late",
+  "start": 201.66876,
+  "end": 201.84875
+ },
+ {
+  "word": "1980,",
+  "start": 201.84875,
+  "end": 202.50876
+ },
+ {
+  "word": "the",
+  "start": 202.50876,
+  "end": 202.62875
+ },
+ {
+  "word": "Fed",
+  "start": 202.62875,
+  "end": 202.80875
+ },
+ {
+  "word": "tightened",
+  "start": 202.80875,
+  "end": 203.12875
+ },
+ {
+  "word": "again,",
+  "start": 203.12875,
+  "end": 203.90875
+ },
+ {
+  "word": "and",
+  "start": 203.90875,
+  "end": 203.98875
+ },
+ {
+  "word": "this",
+  "start": 203.98875,
+  "end": 204.14876
+ },
+ {
+  "word": "time",
+  "start": 204.14876,
+  "end": 204.38876
+ },
+ {
+  "word": "it",
+  "start": 204.38876,
+  "end": 204.64876
+ },
+ {
+  "word": "stayed.",
+  "start": 204.64876,
+  "end": 205.32877
+ },
+ {
+  "word": "The",
+  "start": 205.54875,
+  "end": 205.64876
+ },
+ {
+  "word": "federal",
+  "start": 205.64876,
+  "end": 205.96875
+ },
+ {
+  "word": "funds",
+  "start": 205.96875,
+  "end": 206.30875
+ },
+ {
+  "word": "rate",
+  "start": 206.30875,
+  "end": 206.50876
+ },
+ {
+  "word": "averaged",
+  "start": 206.50876,
+  "end": 206.86876
+ },
+ {
+  "word": "19.10%",
+  "start": 206.86876,
+  "end": 208.46875
+ },
+ {
+  "word": "in",
+  "start": 208.46875,
+  "end": 208.78876
+ },
+ {
+  "word": "June",
+  "start": 208.78876,
+  "end": 208.96875
+ },
+ {
+  "word": "1981,",
+  "start": 208.96875,
+  "end": 209.44876
+ },
+ {
+  "word": "its",
+  "start": 210.20876,
+  "end": 210.30875
+ },
+ {
+  "word": "highest",
+  "start": 210.30875,
+  "end": 210.60876
+ },
+ {
+  "word": "monthly",
+  "start": 210.60876,
+  "end": 210.90875
+ },
+ {
+  "word": "average",
+  "start": 210.90875,
+  "end": 211.22876
+ },
+ {
+  "word": "in",
+  "start": 211.22876,
+  "end": 211.36876
+ },
+ {
+  "word": "the",
+  "start": 211.36876,
+  "end": 211.46875
+ },
+ {
+  "word": "board's",
+  "start": 211.46875,
+  "end": 211.66876
+ },
+ {
+  "word": "record.",
+  "start": 211.66876,
+  "end": 212.44876
+ },
+ {
+  "word": "The",
+  "start": 212.52875,
+  "end": 212.68875
+ },
+ {
+  "word": "prime",
+  "start": 212.68875,
+  "end": 212.90875
+ },
+ {
+  "word": "rate",
+  "start": 212.90312,
+  "end": 213.10312
+ },
+ {
+  "word": "banks",
+  "start": 213.10312,
+  "end": 213.38313
+ },
+ {
+  "word": "charged",
+  "start": 213.38313,
+  "end": 213.80313
+ },
+ {
+  "word": "their",
+  "start": 213.80313,
+  "end": 213.96312
+ },
+ {
+  "word": "best",
+  "start": 213.96312,
+  "end": 214.32312
+ },
+ {
+  "word": "business",
+  "start": 214.12312,
+  "end": 214.82312
+ },
+ {
+  "word": "borrowers",
+  "start": 214.82312,
+  "end": 215.34312
+ },
+ {
+  "word": "averaged",
+  "start": 215.34312,
+  "end": 215.94313
+ },
+ {
+  "word": "20.50%",
+  "start": 215.94313,
+  "end": 217.54312
+ },
+ {
+  "word": "in",
+  "start": 217.54312,
+  "end": 217.82312
+ },
+ {
+  "word": "August",
+  "start": 217.82312,
+  "end": 218.12312
+ },
+ {
+  "word": "1981.",
+  "start": 218.12312,
+  "end": 219.50313
+ },
+ {
+  "word": "Mortgages",
+  "start": 219.50313,
+  "end": 219.80313
+ },
+ {
+  "word": "followed",
+  "start": 219.80313,
+  "end": 220.18312
+ },
+ {
+  "word": "the",
+  "start": 220.18312,
+  "end": 220.36313
+ },
+ {
+  "word": "same",
+  "start": 220.36313,
+  "end": 220.52313
+ },
+ {
+  "word": "road.",
+  "start": 220.52313,
+  "end": 221.62312
+ },
+ {
+  "word": "average",
+  "start": 221.24313,
+  "end": 222.14313
+ },
+ {
+  "word": "Their",
+  "start": 221.62312,
+  "end": 221.70312
+ },
+ {
+  "word": "for",
+  "start": 222.14313,
+  "end": 222.30313
+ },
+ {
+  "word": "1981",
+  "start": 222.30313,
+  "end": 222.90312
+ },
+ {
+  "word": "as",
+  "start": 222.90312,
+  "end": 223.38312
+ },
+ {
+  "word": "a",
+  "start": 223.38312,
+  "end": 223.54312
+ },
+ {
+  "word": "whole",
+  "start": 223.54312,
+  "end": 223.82312
+ },
+ {
+  "word": "was",
+  "start": 223.82312,
+  "end": 224.12312
+ },
+ {
+  "word": "16.64%",
+  "start": 224.12312,
+  "end": 226.10312
+ },
+ {
+  "word": "before",
+  "start": 226.10312,
+  "end": 226.70312
+ },
+ {
+  "word": "the",
+  "start": 226.70312,
+  "end": 226.88312
+ },
+ {
+  "word": "weekly",
+  "start": 226.88312,
+  "end": 227.14313
+ },
+ {
+  "word": "peak",
+  "start": 227.14313,
+  "end": 227.46312
+ },
+ {
+  "word": "of",
+  "start": 227.46312,
+  "end": 227.66313
+ },
+ {
+  "word": "18.63%.",
+  "start": 227.66313,
+  "end": 229.02313
+ },
+ {
+  "word": "Inflation,",
+  "start": 229.02313,
+  "end": 230.32312
+ },
+ {
+  "word": "meanwhile,",
+  "start": 230.32312,
+  "end": 231.18312
+ },
+ {
+  "word": "refused",
+  "start": 231.18312,
+  "end": 231.36313
+ },
+ {
+  "word": "to",
+  "start": 231.36313,
+  "end": 231.54312
+ },
+ {
+  "word": "fall",
+  "start": 231.54312,
+  "end": 231.70312
+ },
+ {
+  "word": "on",
+  "start": 231.70312,
+  "end": 231.84312
+ },
+ {
+  "word": "command.",
+  "start": 231.84312,
+  "end": 233.06313
+ },
+ {
+  "word": "Consumer",
+  "start": 233.06313,
+  "end": 233.34312
+ },
+ {
+  "word": "prices",
+  "start": 233.34312,
+  "end": 233.72313
+ },
+ {
+  "word": "rose",
+  "start": 233.72313,
+  "end": 233.98312
+ },
+ {
+  "word": "14.8%",
+  "start": 233.98312,
+  "end": 235.40312
+ },
+ {
+  "word": "in",
+  "start": 235.40312,
+  "end": 235.96312
+ },
+ {
+  "word": "the",
+  "start": 235.96312,
+  "end": 236.08313
+ },
+ {
+  "word": "year",
+  "start": 236.08313,
+  "end": 236.24313
+ },
+ {
+  "word": "to",
+  "start": 236.24313,
+  "end": 236.46312
+ },
+ {
+  "word": "March",
+  "start": 236.46312,
+  "end": 236.70312
+ },
+ {
+  "word": "1980,",
+  "start": 236.70312,
+  "end": 237.80313
+ },
+ {
+  "word": "and",
+  "start": 237.80313,
+  "end": 237.86313
+ },
+ {
+  "word": "13.5%",
+  "start": 237.86313,
+  "end": 239.00313
+ },
+ {
+  "word": "on",
+  "start": 239.26312,
+  "end": 239.34312
+ },
+ {
+  "word": "average",
+  "start": 239.34312,
+  "end": 239.72313
+ },
+ {
+  "word": "across",
+  "start": 239.72313,
+  "end": 240.10312
+ },
+ {
+  "word": "1980.",
+  "start": 240.10312,
+  "end": 241.60312
+ },
+ {
+  "word": "Only",
+  "start": 241.60312,
+  "end": 241.62312
+ },
+ {
+  "word": "later",
+  "start": 241.62312,
+  "end": 242.04312
+ },
+ {
+  "word": "did",
+  "start": 242.04312,
+  "end": 242.38312
+ },
+ {
+  "word": "the",
+  "start": 242.38312,
+  "end": 242.52313
+ },
+ {
+  "word": "annual",
+  "start": 242.52313,
+  "end": 242.82312
+ },
+ {
+  "word": "average",
+  "start": 242.82312,
+  "end": 243.18312
+ },
+ {
+  "word": "fall",
+  "start": 243.18312,
+  "end": 243.44313
+ },
+ {
+  "word": "to",
+  "start": 243.44313,
+  "end": 243.56313
+ },
+ {
+  "word": "3.2%",
+  "start": 243.56313,
+  "end": 244.62312
+ },
+ {
+  "word": "in",
+  "start": 244.62312,
+  "end": 244.92313
+ },
+ {
+  "word": "1983.",
+  "start": 244.92313,
+  "end": 245.34312
+ },
+ {
+  "word": "The",
+  "start": 246.60312,
+  "end": 246.74313
+ },
+ {
+  "word": "cure",
+  "start": 246.74313,
+  "end": 246.88312
+ },
+ {
+  "word": "worked.",
+  "start": 246.88312,
+  "end": 247.88312
+ },
+ {
+  "word": "It",
+  "start": 247.88312,
+  "end": 247.98312
+ },
+ {
+  "word": "did",
+  "start": 247.98312,
+  "end": 248.12312
+ },
+ {
+  "word": "not",
+  "start": 248.12312,
+  "end": 248.26312
+ },
+ {
+  "word": "work",
+  "start": 248.26312,
+  "end": 248.40312
+ },
+ {
+  "word": "quickly,",
+  "start": 248.40312,
+  "end": 248.78313
+ },
+ {
+  "word": "and",
+  "start": 248.78313,
+  "end": 249.28313
+ },
+ {
+  "word": "it",
+  "start": 249.28313,
+  "end": 249.40312
+ },
+ {
+  "word": "did",
+  "start": 249.40312,
+  "end": 249.54312
+ },
+ {
+  "word": "not",
+  "start": 249.54312,
+  "end": 249.68312
+ },
+ {
+  "word": "work",
+  "start": 249.68312,
+  "end": 249.92313
+ },
+ {
+  "word": "for",
+  "start": 249.92313,
+  "end": 250.06313
+ },
+ {
+  "word": "free.",
+  "start": 250.06313,
+  "end": 250.86313
+ },
+ {
+  "word": "Start",
+  "start": 251.46313,
+  "end": 251.62312
+ },
+ {
+  "word": "with",
+  "start": 251.62312,
+  "end": 251.76312
+ },
+ {
+  "word": "the",
+  "start": 251.76312,
+  "end": 251.88312
+ },
+ {
+  "word": "homebuyer",
+  "start": 251.88312,
+  "end": 252.34312
+ },
+ {
+  "word": "and",
+  "start": 252.34312,
+  "end": 252.46313
+ },
+ {
+  "word": "the",
+  "start": 252.46313,
+  "end": 252.58313
+ },
+ {
+  "word": "builder.",
+  "start": 252.58313,
+  "end": 253.64313
+ },
+ {
+  "word": "New",
+  "start": 253.64313,
+  "end": 253.82312
+ },
+ {
+  "word": "housing",
+  "start": 253.82312,
+  "end": 254.18312
+ },
+ {
+  "word": "starts",
+  "start": 254.18312,
+  "end": 254.48312
+ },
+ {
+  "word": "fell",
+  "start": 254.48312,
+  "end": 254.80313
+ },
+ {
+  "word": "from",
+  "start": 254.80313,
+  "end": 254.98312
+ },
+ {
+  "word": "just",
+  "start": 254.98312,
+  "end": 255.26312
+ },
+ {
+  "word": "over",
+  "start": 255.26312,
+  "end": 255.52313
+ },
+ {
+  "word": "2",
+  "start": 255.52313,
+  "end": 255.78313
+ },
+ {
+  "word": "million",
+  "start": 255.78313,
+  "end": 256.12314
+ },
+ {
+  "word": "in",
+  "start": 256.12314,
+  "end": 256.36313
+ },
+ {
+  "word": "1978",
+  "start": 256.30313,
+  "end": 257.12314
+ },
+ {
+  "word": "to",
+  "start": 257.12314,
+  "end": 257.60312
+ },
+ {
+  "word": "1",
+  "start": 257.60312,
+  "end": 257.84314
+ },
+ {
+  "word": "million",
+  "start": 257.84314,
+  "end": 258.18314
+ },
+ {
+  "word": "and",
+  "start": 258.18314,
+  "end": 258.32312
+ },
+ {
+  "word": "62,000",
+  "start": 258.32312,
+  "end": 259.0631
+ },
+ {
+  "word": "in",
+  "start": 259.0631,
+  "end": 259.20312
+ },
+ {
+  "word": "1982,",
+  "start": 259.20312,
+  "end": 260.4431
+ },
+ {
+  "word": "a",
+  "start": 260.4431,
+  "end": 260.58313
+ },
+ {
+  "word": "fall",
+  "start": 260.58313,
+  "end": 260.80313
+ },
+ {
+  "word": "of",
+  "start": 260.80313,
+  "end": 260.96313
+ },
+ {
+  "word": "about",
+  "start": 260.96313,
+  "end": 261.16312
+ },
+ {
+  "word": "47%.",
+  "start": 261.16312,
+  "end": 263.10312
+ },
+ {
+  "word": "Builders",
+  "start": 263.10312,
+  "end": 263.60312
+ },
+ {
+  "word": "mailed",
+  "start": 263.60312,
+  "end": 263.80313
+ },
+ {
+  "word": "pieces",
+  "start": 263.80313,
+  "end": 264.08313
+ },
+ {
+  "word": "of",
+  "start": 264.08313,
+  "end": 264.28314
+ },
+ {
+  "word": "2x4",
+  "start": 264.28314,
+  "end": 264.78314
+ },
+ {
+  "word": "lumber",
+  "start": 264.78314,
+  "end": 265.08313
+ },
+ {
+  "word": "to",
+  "start": 265.08313,
+  "end": 265.2231
+ },
+ {
+  "word": "the",
+  "start": 265.2231,
+  "end": 265.36313
+ },
+ {
+  "word": "Fed.",
+  "start": 265.36313,
+  "end": 266.24313
+ },
+ {
+  "word": "Car",
+  "start": 266.24313,
+  "end": 266.48312
+ },
+ {
+  "word": "dealers",
+  "start": 266.48312,
+  "end": 266.7231
+ },
+ {
+  "word": "sent",
+  "start": 266.7231,
+  "end": 267.20312
+ },
+ {
+  "word": "coffins",
+  "start": 267.20312,
+  "end": 267.7231
+ },
+ {
+  "word": "containing",
+  "start": 267.7231,
+  "end": 268.14313
+ },
+ {
+  "word": "the",
+  "start": 268.14313,
+  "end": 268.38312
+ },
+ {
+  "word": "keys",
+  "start": 268.38312,
+  "end": 268.62314
+ },
+ {
+  "word": "of",
+  "start": 268.62314,
+  "end": 268.76312
+ },
+ {
+  "word": "unsold",
+  "start": 268.76312,
+  "end": 269.2231
+ },
+ {
+  "word": "cars.",
+  "start": 269.2231,
+  "end": 270.52313
+ },
+ {
+  "word": "Farmers",
+  "start": 270.52313,
+  "end": 270.82312
+ },
+ {
+  "word": "protested",
+  "start": 270.82312,
+  "end": 271.64313
+ },
+ {
+  "word": "at",
+  "start": 271.64313,
+  "end": 271.68314
+ },
+ {
+  "word": "the",
+  "start": 271.64313,
+  "end": 271.84314
+ },
+ {
+  "word": "Fed's",
+  "start": 271.84314,
+  "end": 272.04312
+ },
+ {
+  "word": "headquarters.",
+  "start": 272.04312,
+  "end": 273.38312
+ },
+ {
+  "word": "Workers",
+  "start": 273.38312,
+  "end": 273.5631
+ },
+ {
+  "word": "paid",
+  "start": 273.5631,
+  "end": 273.86313
+ },
+ {
+  "word": "in",
+  "start": 273.86313,
+  "end": 274.02313
+ },
+ {
+  "word": "a",
+  "start": 274.02313,
+  "end": 274.18314
+ },
+ {
+  "word": "different",
+  "start": 274.18314,
+  "end": 274.32312
+ },
+ {
+  "word": "currency,",
+  "start": 274.32312,
+  "end": 275.46313
+ },
+ {
+  "word": "their",
+  "start": 275.46313,
+  "end": 275.60312
+ },
+ {
+  "word": "jobs.",
+  "start": 275.60312,
+  "end": 276.92313
+ },
+ {
+  "word": "Goods-producing",
+  "start": 276.92313,
+  "end": 277.5031
+ },
+ {
+  "word": "industries",
+  "start": 277.5031,
+  "end": 278.0031
+ },
+ {
+  "word": "held",
+  "start": 278.24313,
+  "end": 278.5031
+ },
+ {
+  "word": "about",
+  "start": 278.5031,
+  "end": 278.70312
+ },
+ {
+  "word": "30%",
+  "start": 278.70312,
+  "end": 279.32312
+ },
+ {
+  "word": "of",
+  "start": 279.32312,
+  "end": 279.52313
+ },
+ {
+  "word": "employment",
+  "start": 279.52313,
+  "end": 279.96313
+ },
+ {
+  "word": "but",
+  "start": 279.96313,
+  "end": 280.28314
+ },
+ {
+  "word": "suffered",
+  "start": 280.28314,
+  "end": 280.58313
+ },
+ {
+  "word": "90%",
+  "start": 280.58313,
+  "end": 281.30313
+ },
+ {
+  "word": "of",
+  "start": 281.30313,
+  "end": 281.48312
+ },
+ {
+  "word": "job",
+  "start": 281.48312,
+  "end": 281.68314
+ },
+ {
+  "word": "losses",
+  "start": 281.68314,
+  "end": 281.96313
+ },
+ {
+  "word": "in",
+  "start": 281.96313,
+  "end": 282.16312
+ },
+ {
+  "word": "1982.",
+  "start": 282.16312,
+  "end": 284.40314
+ },
+ {
+  "word": "By",
+  "start": 284.40314,
+  "end": 284.48312
+ },
+ {
+  "word": "the",
+  "start": 284.48312,
+  "end": 284.6231
+ },
+ {
+  "word": "end",
+  "start": 284.6231,
+  "end": 284.68314
+ },
+ {
+  "word": "of",
+  "start": 284.68314,
+  "end": 284.78314
+ },
+ {
+  "word": "that",
+  "start": 284.78314,
+  "end": 284.92313
+ },
+ {
+  "word": "year,",
+  "start": 284.92313,
+  "end": 285.90314
+ },
+ {
+  "word": "unemployment",
+  "start": 285.77750000000003,
+  "end": 286.1775
+ },
+ {
+  "word": "stood",
+  "start": 286.1775,
+  "end": 286.4975
+ },
+ {
+  "word": "at",
+  "start": 286.4975,
+  "end": 286.5975
+ },
+ {
+  "word": "22%",
+  "start": 286.5975,
+  "end": 287.2975
+ },
+ {
+  "word": "in",
+  "start": 287.2975,
+  "end": 287.5575
+ },
+ {
+  "word": "residential",
+  "start": 287.5575,
+  "end": 287.95750000000004
+ },
+ {
+  "word": "construction",
+  "start": 287.95750000000004,
+  "end": 288.4775
+ },
+ {
+  "word": "and",
+  "start": 288.4775,
+  "end": 288.9175
+ },
+ {
+  "word": "24%",
+  "start": 288.9175,
+  "end": 289.7575
+ },
+ {
+  "word": "in",
+  "start": 289.7575,
+  "end": 289.9775
+ },
+ {
+  "word": "autos.",
+  "start": 289.9775,
+  "end": 290.3775
+ },
+ {
+  "word": "For",
+  "start": 291.2575,
+  "end": 291.3175
+ },
+ {
+  "word": "the",
+  "start": 291.3175,
+  "end": 291.39750000000004
+ },
+ {
+  "word": "whole",
+  "start": 291.39750000000004,
+  "end": 291.5575
+ },
+ {
+  "word": "economy,",
+  "start": 291.5575,
+  "end": 292.45750000000004
+ },
+ {
+  "word": "unemployment",
+  "start": 292.45750000000004,
+  "end": 292.6975
+ },
+ {
+  "word": "reached",
+  "start": 292.6975,
+  "end": 293.01750000000004
+ },
+ {
+  "word": "10.8%",
+  "start": 293.01750000000004,
+  "end": 293.9375
+ },
+ {
+  "word": "in",
+  "start": 293.9375,
+  "end": 294.1975
+ },
+ {
+  "word": "November",
+  "start": 294.1975,
+  "end": 294.4775
+ },
+ {
+  "word": "and",
+  "start": 294.4775,
+  "end": 294.8575
+ },
+ {
+  "word": "December",
+  "start": 294.8575,
+  "end": 295.2575
+ },
+ {
+  "word": "1982.",
+  "start": 295.2575,
+  "end": 295.8175
+ },
+ {
+  "word": "Payrolls",
+  "start": 296.95750000000004,
+  "end": 297.33750000000003
+ },
+ {
+  "word": "fell",
+  "start": 297.33750000000003,
+  "end": 297.4975
+ },
+ {
+  "word": "by $2,830,000",
+  "start": 297.4975,
+  "end": 299.7975
+ },
+ {
+  "word": "between",
+  "start": 299.7975,
+  "end": 300.3575
+ },
+ {
+  "word": "July",
+  "start": 300.3575,
+  "end": 300.71750000000003
+ },
+ {
+  "word": "1981",
+  "start": 300.71750000000003,
+  "end": 301.27750000000003
+ },
+ {
+  "word": "and",
+  "start": 301.27750000000003,
+  "end": 301.8775
+ },
+ {
+  "word": "December",
+  "start": 301.8775,
+  "end": 302.1975
+ },
+ {
+  "word": "1982.",
+  "start": 302.1975,
+  "end": 302.7375
+ },
+ {
+  "word": "Farmers",
+  "start": 303.4375,
+  "end": 303.7375
+ },
+ {
+  "word": "paid",
+  "start": 303.7375,
+  "end": 304.0375
+ },
+ {
+  "word": "on",
+  "start": 304.0375,
+  "end": 304.1975
+ },
+ {
+  "word": "a",
+  "start": 304.1975,
+  "end": 304.3575
+ },
+ {
+  "word": "slower",
+  "start": 304.3575,
+  "end": 304.6175
+ },
+ {
+  "word": "fuse.",
+  "start": 304.6175,
+  "end": 305.4975
+ },
+ {
+  "word": "They",
+  "start": 305.3575,
+  "end": 305.4175
+ },
+ {
+  "word": "had",
+  "start": 305.4175,
+  "end": 305.57750000000004
+ },
+ {
+  "word": "borrowed",
+  "start": 305.57750000000004,
+  "end": 305.9375
+ },
+ {
+  "word": "in",
+  "start": 305.9375,
+  "end": 306.1175
+ },
+ {
+  "word": "the",
+  "start": 306.1175,
+  "end": 306.2575
+ },
+ {
+  "word": "1970s",
+  "start": 306.2575,
+  "end": 307.1575
+ },
+ {
+  "word": "against",
+  "start": 307.1575,
+  "end": 307.51750000000004
+ },
+ {
+  "word": "rising",
+  "start": 307.51750000000004,
+  "end": 307.9175
+ },
+ {
+  "word": "land.",
+  "start": 307.9175,
+  "end": 308.7975
+ },
+ {
+  "word": "Then",
+  "start": 308.95750000000004,
+  "end": 309.13750000000005
+ },
+ {
+  "word": "high",
+  "start": 309.13750000000005,
+  "end": 309.3775
+ },
+ {
+  "word": "rates,",
+  "start": 309.3775,
+  "end": 309.9975
+ },
+ {
+  "word": "an",
+  "start": 309.9975,
+  "end": 310.21750000000003
+ },
+ {
+  "word": "overvalued",
+  "start": 310.21750000000003,
+  "end": 310.6775
+ },
+ {
+  "word": "dollar,",
+  "start": 310.6775,
+  "end": 311.2375
+ },
+ {
+  "word": "and",
+  "start": 311.2375,
+  "end": 311.27750000000003
+ },
+ {
+  "word": "falling",
+  "start": 311.27750000000003,
+  "end": 311.8175
+ },
+ {
+  "word": "exports",
+  "start": 311.8175,
+  "end": 312.2975
+ },
+ {
+  "word": "turned",
+  "start": 312.2975,
+  "end": 312.63750000000005
+ },
+ {
+  "word": "the",
+  "start": 312.63750000000005,
+  "end": 312.7975
+ },
+ {
+  "word": "collateral",
+  "start": 312.7975,
+  "end": 313.1575
+ },
+ {
+  "word": "against",
+  "start": 313.1575,
+  "end": 313.51750000000004
+ },
+ {
+  "word": "them.",
+  "start": 313.51750000000004,
+  "end": 314.2375
+ },
+ {
+  "word": "The",
+  "start": 314.4775,
+  "end": 314.57750000000004
+ },
+ {
+  "word": "average",
+  "start": 314.57750000000004,
+  "end": 314.89750000000004
+ },
+ {
+  "word": "real",
+  "start": 314.89750000000004,
+  "end": 315.1775
+ },
+ {
+  "word": "value",
+  "start": 315.1775,
+  "end": 315.51750000000004
+ },
+ {
+  "word": "of",
+  "start": 315.51750000000004,
+  "end": 315.6575
+ },
+ {
+  "word": "farmland",
+  "start": 315.6575,
+  "end": 316.1575
+ },
+ {
+  "word": "fell",
+  "start": 316.1575,
+  "end": 316.4175
+ },
+ {
+  "word": "29%",
+  "start": 316.4175,
+  "end": 317.1975
+ },
+ {
+  "word": "between",
+  "start": 317.1975,
+  "end": 317.5575
+ },
+ {
+  "word": "1980",
+  "start": 317.5575,
+  "end": 318.1975
+ },
+ {
+  "word": "and",
+  "start": 318.1975,
+  "end": 318.39750000000004
+ },
+ {
+  "word": "1984.",
+  "start": 318.39750000000004,
+  "end": 319.45750000000004
+ },
+ {
+  "word": "In",
+  "start": 319.75750000000005,
+  "end": 319.83750000000003
+ },
+ {
+  "word": "Nebraska,",
+  "start": 319.83750000000003,
+  "end": 320.5775
+ },
+ {
+  "word": "it",
+  "start": 320.5775,
+  "end": 320.6975
+ },
+ {
+  "word": "fell",
+  "start": 320.6975,
+  "end": 320.9375
+ },
+ {
+  "word": "to",
+  "start": 320.9375,
+  "end": 321.0775
+ },
+ {
+  "word": "half",
+  "start": 321.0775,
+  "end": 321.4375
+ },
+ {
+  "word": "its",
+  "start": 321.4375,
+  "end": 321.6175
+ },
+ {
+  "word": "1980",
+  "start": 321.6175,
+  "end": 322.0975
+ },
+ {
+  "word": "value.",
+  "start": 322.0975,
+  "end": 322.45750000000004
+ },
+ {
+  "word": "Agricultural",
+  "start": 323.4375,
+  "end": 323.9175
+ },
+ {
+  "word": "bank",
+  "start": 323.9175,
+  "end": 324.21750000000003
+ },
+ {
+  "word": "failures",
+  "start": 324.21750000000003,
+  "end": 324.63750000000005
+ },
+ {
+  "word": "rose",
+  "start": 324.63750000000005,
+  "end": 324.9175
+ },
+ {
+  "word": "from",
+  "start": 324.9175,
+  "end": 325.1775
+ },
+ {
+  "word": "7",
+  "start": 325.1775,
+  "end": 325.5375
+ },
+ {
+  "word": "in",
+  "start": 325.5375,
+  "end": 325.7375
+ },
+ {
+  "word": "1983",
+  "start": 325.7375,
+  "end": 326.21750000000003
+ },
+ {
+  "word": "to",
+  "start": 326.21750000000003,
+  "end": 326.9175
+ },
+ {
+  "word": "32",
+  "start": 326.9175,
+  "end": 327.45750000000004
+ },
+ {
+  "word": "in",
+  "start": 327.45750000000004,
+  "end": 327.6975
+ },
+ {
+  "word": "1984",
+  "start": 327.6975,
+  "end": 328.33750000000003
+ },
+ {
+  "word": "and",
+  "start": 328.33750000000003,
+  "end": 328.7375
+ },
+ {
+  "word": "68",
+  "start": 328.7375,
+  "end": 329.33750000000003
+ },
+ {
+  "word": "in",
+  "start": 329.33750000000003,
+  "end": 329.71750000000003
+ },
+ {
+  "word": "1985.",
+  "start": 329.71750000000003,
+  "end": 330.1575
+ },
+ {
+  "word": "The",
+  "start": 331.4775,
+  "end": 331.6575
+ },
+ {
+  "word": "shock",
+  "start": 331.6575,
+  "end": 331.8575
+ },
+ {
+  "word": "began",
+  "start": 331.8575,
+  "end": 332.1575
+ },
+ {
+  "word": "in",
+  "start": 332.1575,
+  "end": 332.2975
+ },
+ {
+  "word": "1979.",
+  "start": 332.2975,
+  "end": 332.8775
+ },
+ {
+  "word": "On",
+  "start": 333.77750000000003,
+  "end": 333.89750000000004
+ },
+ {
+  "word": "the",
+  "start": 333.89750000000004,
+  "end": 333.9975
+ },
+ {
+  "word": "farm,",
+  "start": 333.9975,
+  "end": 334.6975
+ },
+ {
+  "word": "the",
+  "start": 334.6975,
+  "end": 334.8575
+ },
+ {
+  "word": "worst",
+  "start": 334.8575,
+  "end": 335.0575
+ },
+ {
+  "word": "of",
+  "start": 335.0575,
+  "end": 335.21750000000003
+ },
+ {
+  "word": "the",
+  "start": 335.21750000000003,
+  "end": 335.33750000000003
+ },
+ {
+  "word": "bill",
+  "start": 335.33750000000003,
+  "end": 335.5775
+ },
+ {
+  "word": "arrived",
+  "start": 335.5775,
+  "end": 336.0575
+ },
+ {
+  "word": "years",
+  "start": 336.0575,
+  "end": 336.45750000000004
+ },
+ {
+  "word": "later.",
+  "start": 336.45750000000004,
+  "end": 337.3175
+ },
+ {
+  "word": "The",
+  "start": 337.63750000000005,
+  "end": 337.83750000000003
+ },
+ {
+  "word": "political",
+  "start": 337.83750000000003,
+  "end": 338.1775
+ },
+ {
+  "word": "bill",
+  "start": 338.1775,
+  "end": 338.4775
+ },
+ {
+  "word": "arrived",
+  "start": 338.4775,
+  "end": 338.9375
+ },
+ {
+  "word": "at",
+  "start": 338.9375,
+  "end": 339.0775
+ },
+ {
+  "word": "once.",
+  "start": 339.0775,
+  "end": 339.9775
+ },
+ {
+  "word": "Members",
+  "start": 340.1975,
+  "end": 340.3775
+ },
+ {
+  "word": "of",
+  "start": 340.3775,
+  "end": 340.5775
+ },
+ {
+  "word": "Congress",
+  "start": 340.5775,
+  "end": 340.8775
+ },
+ {
+  "word": "accused",
+  "start": 340.8775,
+  "end": 341.25750000000005
+ },
+ {
+  "word": "the",
+  "start": 341.25750000000005,
+  "end": 341.4375
+ },
+ {
+  "word": "Fed",
+  "start": 341.4375,
+  "end": 341.5775
+ },
+ {
+  "word": "of",
+  "start": 341.5775,
+  "end": 341.6975
+ },
+ {
+  "word": "destroying",
+  "start": 341.6975,
+  "end": 342.1575
+ },
+ {
+  "word": "small",
+  "start": 342.1575,
+  "end": 342.5975
+ },
+ {
+  "word": "business",
+  "start": 342.5975,
+  "end": 343.1775
+ },
+ {
+  "word": "in",
+  "start": 343.1775,
+  "end": 343.3775
+ },
+ {
+  "word": "middle",
+  "start": 343.3775,
+  "end": 343.8575
+ },
+ {
+  "word": "America.",
+  "start": 343.8575,
+  "end": 344.6575
+ },
+ {
+  "word": "One",
+  "start": 345.13750000000005,
+  "end": 345.4375
+ },
+ {
+  "word": "threatened",
+  "start": 345.4375,
+  "end": 345.6975
+ },
+ {
+  "word": "a",
+  "start": 345.6975,
+  "end": 345.8575
+ },
+ {
+  "word": "bill",
+  "start": 345.8575,
+  "end": 345.95750000000004
+ },
+ {
+  "word": "to",
+  "start": 345.95750000000004,
+  "end": 346.1175
+ },
+ {
+  "word": "impeach",
+  "start": 346.1175,
+  "end": 346.45750000000004
+ },
+ {
+  "word": "Volcker",
+  "start": 346.45750000000004,
+  "end": 346.75750000000005
+ },
+ {
+  "word": "and",
+  "start": 346.75750000000005,
+  "end": 346.9975
+ },
+ {
+  "word": "most",
+  "start": 346.9975,
+  "end": 347.27750000000003
+ },
+ {
+  "word": "of",
+  "start": 347.27750000000003,
+  "end": 347.4175
+ },
+ {
+  "word": "the",
+  "start": 347.4175,
+  "end": 347.51750000000004
+ },
+ {
+  "word": "other",
+  "start": 347.51750000000004,
+  "end": 347.71750000000003
+ },
+ {
+  "word": "governors.",
+  "start": 347.71750000000003,
+  "end": 348.95750000000004
+ },
+ {
+  "word": "By",
+  "start": 347.9975,
+  "end": 348.9975
+ },
+ {
+  "word": "the",
+  "start": 348.9975,
+  "end": 349.13750000000005
+ },
+ {
+  "word": "summer",
+  "start": 349.13750000000005,
+  "end": 349.33750000000003
+ },
+ {
+  "word": "of",
+  "start": 349.33750000000003,
+  "end": 349.45750000000004
+ },
+ {
+  "word": "1982,",
+  "start": 349.45750000000004,
+  "end": 350.5775
+ },
+ {
+  "word": "the",
+  "start": 350.5775,
+  "end": 350.6775
+ },
+ {
+  "word": "House",
+  "start": 350.6775,
+  "end": 350.8575
+ },
+ {
+  "word": "Majority",
+  "start": 350.8575,
+  "end": 351.33750000000003
+ },
+ {
+  "word": "Leader",
+  "start": 351.33750000000003,
+  "end": 351.4975
+ },
+ {
+  "word": "was",
+  "start": 351.4975,
+  "end": 351.6975
+ },
+ {
+  "word": "calling",
+  "start": 351.6975,
+  "end": 351.9975
+ },
+ {
+  "word": "for",
+  "start": 351.9975,
+  "end": 352.2375
+ },
+ {
+  "word": "Volcker's",
+  "start": 352.2375,
+  "end": 352.5975
+ },
+ {
+  "word": "resignation.",
+  "start": 352.5975,
+  "end": 353.2975
+ },
+ {
+  "word": "This",
+  "start": 352.9975,
+  "end": 354.21750000000003
+ },
+ {
+  "word": "pressure",
+  "start": 354.21750000000003,
+  "end": 354.5775
+ },
+ {
+  "word": "is",
+  "start": 354.5775,
+  "end": 354.8175
+ },
+ {
+  "word": "not",
+  "start": 354.8175,
+  "end": 355.0375
+ },
+ {
+  "word": "decoration",
+  "start": 355.0375,
+  "end": 355.6175
+ },
+ {
+  "word": "around",
+  "start": 355.6175,
+  "end": 355.89750000000004
+ },
+ {
+  "word": "the",
+  "start": 355.89142000000004,
+  "end": 356.05142
+ },
+ {
+  "word": "economics.",
+  "start": 356.05142,
+  "end": 356.99142
+ },
+ {
+  "word": "It",
+  "start": 356.99142,
+  "end": 357.07142
+ },
+ {
+  "word": "was",
+  "start": 357.07142,
+  "end": 357.23142
+ },
+ {
+  "word": "the",
+  "start": 357.23142,
+  "end": 357.43142
+ },
+ {
+  "word": "test",
+  "start": 357.43142,
+  "end": 357.81142
+ },
+ {
+  "word": "of",
+  "start": 357.81142,
+  "end": 358.03142
+ },
+ {
+  "word": "the",
+  "start": 358.03142,
+  "end": 358.111424
+ },
+ {
+  "word": "policy.",
+  "start": 358.111424,
+  "end": 359.45142
+ },
+ {
+  "word": "Every",
+  "start": 359.45142,
+  "end": 359.611424
+ },
+ {
+  "word": "earlier",
+  "start": 359.611424,
+  "end": 360.03142
+ },
+ {
+  "word": "stop-and-go",
+  "start": 360.03142,
+  "end": 360.55142
+ },
+ {
+  "word": "cycle",
+  "start": 360.55142,
+  "end": 360.89142000000004
+ },
+ {
+  "word": "taught",
+  "start": 360.611424,
+  "end": 361.37142
+ },
+ {
+  "word": "had",
+  "start": 360.89142000000004,
+  "end": 361.111424
+ },
+ {
+  "word": "markets",
+  "start": 361.37142,
+  "end": 361.75142000000005
+ },
+ {
+  "word": "that",
+  "start": 361.75142000000005,
+  "end": 361.99142
+ },
+ {
+  "word": "pain",
+  "start": 361.99142,
+  "end": 362.331425
+ },
+ {
+  "word": "would",
+  "start": 362.331425,
+  "end": 362.67142
+ },
+ {
+  "word": "bring",
+  "start": 362.67142,
+  "end": 362.89142000000004
+ },
+ {
+  "word": "easing.",
+  "start": 362.89142000000004,
+  "end": 364.05142
+ },
+ {
+  "word": "Holding",
+  "start": 364.05142,
+  "end": 364.27142000000003
+ },
+ {
+  "word": "course",
+  "start": 364.27142000000003,
+  "end": 364.59142
+ },
+ {
+  "word": "while",
+  "start": 364.59142,
+  "end": 364.791424
+ },
+ {
+  "word": "unemployment",
+  "start": 364.791424,
+  "end": 365.31142
+ },
+ {
+  "word": "climbed",
+  "start": 365.31142,
+  "end": 365.651425
+ },
+ {
+  "word": "toward",
+  "start": 365.651425,
+  "end": 365.93142
+ },
+ {
+  "word": "10.8%",
+  "start": 365.75142000000005,
+  "end": 367.01142000000004
+ },
+ {
+  "word": "was",
+  "start": 367.01142000000004,
+  "end": 367.53142
+ },
+ {
+  "word": "how",
+  "start": 367.53142,
+  "end": 367.65142000000003
+ },
+ {
+  "word": "the",
+  "start": 367.65142000000003,
+  "end": 367.85142
+ },
+ {
+  "word": "Fed",
+  "start": 367.85142,
+  "end": 368.01142000000004
+ },
+ {
+  "word": "proved",
+  "start": 368.01142000000004,
+  "end": 368.35142
+ },
+ {
+  "word": "this",
+  "start": 368.35142,
+  "end": 368.55143000000004
+ },
+ {
+  "word": "cycle",
+  "start": 368.55143000000004,
+  "end": 368.87142
+ },
+ {
+  "word": "was",
+  "start": 368.87142,
+  "end": 369.07142
+ },
+ {
+  "word": "different,",
+  "start": 369.07142,
+  "end": 369.471425
+ },
+ {
+  "word": "and",
+  "start": 369.471425,
+  "end": 370.19142600000004
+ },
+ {
+  "word": "also",
+  "start": 370.19142600000004,
+  "end": 370.49142
+ },
+ {
+  "word": "why",
+  "start": 370.49142,
+  "end": 370.65142000000003
+ },
+ {
+  "word": "the",
+  "start": 370.65142000000003,
+  "end": 370.81142
+ },
+ {
+  "word": "human",
+  "start": 370.81142,
+  "end": 371.05143000000004
+ },
+ {
+  "word": "costs",
+  "start": 371.05143000000004,
+  "end": 371.41142
+ },
+ {
+  "word": "be",
+  "start": 371.15142000000003,
+  "end": 371.93142
+ },
+ {
+  "word": "cannot",
+  "start": 371.41142,
+  "end": 371.67142
+ },
+ {
+  "word": "separated",
+  "start": 371.93142,
+  "end": 372.39142000000004
+ },
+ {
+  "word": "from",
+  "start": 372.39142000000004,
+  "end": 372.57142
+ },
+ {
+  "word": "the",
+  "start": 372.57142,
+  "end": 372.71142000000003
+ },
+ {
+  "word": "credibility",
+  "start": 372.71142000000003,
+  "end": 373.25142000000005
+ },
+ {
+  "word": "it",
+  "start": 373.25142000000005,
+  "end": 373.43142
+ },
+ {
+  "word": "purchased.",
+  "start": 373.43142,
+  "end": 374.85142
+ },
+ {
+  "word": "The",
+  "start": 374.85142,
+  "end": 375.09142
+ },
+ {
+  "word": "savers",
+  "start": 375.09142,
+  "end": 375.35142
+ },
+ {
+  "word": "stood",
+  "start": 375.35142,
+  "end": 375.611424
+ },
+ {
+  "word": "on",
+  "start": 375.611424,
+  "end": 375.791424
+ },
+ {
+  "word": "both",
+  "start": 375.791424,
+  "end": 376.03142
+ },
+ {
+  "word": "sides",
+  "start": 376.03142,
+  "end": 376.31142
+ },
+ {
+  "word": "of",
+  "start": 376.31142,
+  "end": 376.43142
+ },
+ {
+  "word": "the",
+  "start": 376.43142,
+  "end": 376.57142
+ },
+ {
+  "word": "line.",
+  "start": 376.57142,
+  "end": 377.31142
+ },
+ {
+  "word": "Deposit",
+  "start": 377.49142,
+  "end": 377.77142000000003
+ },
+ {
+  "word": "rate",
+  "start": 377.77142000000003,
+  "end": 377.971425
+ },
+ {
+  "word": "ceiling",
+  "start": 377.971425,
+  "end": 378.291424
+ },
+ {
+  "word": "still",
+  "start": 378.291424,
+  "end": 378.611424
+ },
+ {
+  "word": "limited",
+  "start": 378.611424,
+  "end": 378.95142
+ },
+ {
+  "word": "what",
+  "start": 378.95142,
+  "end": 379.13142000000005
+ },
+ {
+  "word": "banks",
+  "start": 379.13142000000005,
+  "end": 379.41142
+ },
+ {
+  "word": "and",
+  "start": 379.41142,
+  "end": 379.611424
+ },
+ {
+  "word": "thrifts",
+  "start": 379.611424,
+  "end": 379.85142
+ },
+ {
+  "word": "could",
+  "start": 379.85142,
+  "end": 380.09142
+ },
+ {
+  "word": "pay",
+  "start": 380.09142,
+  "end": 380.31142
+ },
+ {
+  "word": "small",
+  "start": 380.31142,
+  "end": 380.63142000000005
+ },
+ {
+  "word": "savers,",
+  "start": 380.63142000000005,
+  "end": 380.91142
+ },
+ {
+  "word": "a",
+  "start": 381.45142,
+  "end": 381.51142000000004
+ },
+ {
+  "word": "system",
+  "start": 381.51142000000004,
+  "end": 381.77142000000003
+ },
+ {
+  "word": "President",
+  "start": 381.77142000000003,
+  "end": 382.15142000000003
+ },
+ {
+  "word": "Carter",
+  "start": 382.15142000000003,
+  "end": 382.471425
+ },
+ {
+  "word": "had",
+  "start": 382.471425,
+  "end": 382.65142000000003
+ },
+ {
+  "word": "called",
+  "start": 382.65142000000003,
+  "end": 382.89142000000004
+ },
+ {
+  "word": "unfair",
+  "start": 382.89142000000004,
+  "end": 383.41143
+ },
+ {
+  "word": "to",
+  "start": 383.41143,
+  "end": 383.69142600000004
+ },
+ {
+  "word": "the",
+  "start": 383.69142600000004,
+  "end": 383.87142
+ },
+ {
+  "word": "small",
+  "start": 383.87142,
+  "end": 384.13142000000005
+ },
+ {
+  "word": "saver",
+  "start": 384.13142000000005,
+  "end": 384.41143
+ },
+ {
+  "word": "in",
+  "start": 384.41143,
+  "end": 384.69142600000004
+ },
+ {
+  "word": "1979.",
+  "start": 384.69142600000004,
+  "end": 385.23142
+ },
+ {
+  "word": "If",
+  "start": 386.35142,
+  "end": 386.471425
+ },
+ {
+  "word": "your",
+  "start": 386.471425,
+  "end": 386.59142
+ },
+ {
+  "word": "money",
+  "start": 386.59142,
+  "end": 386.81142
+ },
+ {
+  "word": "stayed",
+  "start": 386.81142,
+  "end": 387.07142
+ },
+ {
+  "word": "in",
+  "start": 387.07142,
+  "end": 387.21142000000003
+ },
+ {
+  "word": "a",
+  "start": 387.21142000000003,
+  "end": 387.39142000000004
+ },
+ {
+  "word": "capped",
+  "start": 387.39142000000004,
+  "end": 387.611424
+ },
+ {
+  "word": "passbook",
+  "start": 387.611424,
+  "end": 388.01142000000004
+ },
+ {
+  "word": "account",
+  "start": 388.01142000000004,
+  "end": 388.35142
+ },
+ {
+  "word": "while",
+  "start": 388.35142,
+  "end": 388.57142
+ },
+ {
+  "word": "inflation",
+  "start": 388.57142,
+  "end": 389.01142000000004
+ },
+ {
+  "word": "ran",
+  "start": 389.01142000000004,
+  "end": 389.31142
+ },
+ {
+  "word": "in",
+  "start": 389.31142,
+  "end": 389.471425
+ },
+ {
+  "word": "double",
+  "start": 389.471425,
+  "end": 389.77142000000003
+ },
+ {
+  "word": "digits,",
+  "start": 389.77142000000003,
+  "end": 390.59142
+ },
+ {
+  "word": "you",
+  "start": 390.57142,
+  "end": 390.71142000000003
+ },
+ {
+  "word": "paid",
+  "start": 390.71142000000003,
+  "end": 390.91143
+ },
+ {
+  "word": "quietly",
+  "start": 390.91143,
+  "end": 391.49142
+ },
+ {
+  "word": "every",
+  "start": 391.49142,
+  "end": 392.01142000000004
+ },
+ {
+  "word": "month.",
+  "start": 392.01142000000004,
+  "end": 392.79142
+ },
+ {
+  "word": "If",
+  "start": 393.05143000000004,
+  "end": 393.17142
+ },
+ {
+  "word": "you",
+  "start": 393.17142,
+  "end": 393.29142
+ },
+ {
+  "word": "moved,",
+  "start": 393.29142,
+  "end": 393.91143
+ },
+ {
+  "word": "the",
+  "start": 393.91143,
+  "end": 394.03142
+ },
+ {
+  "word": "new",
+  "start": 394.03142,
+  "end": 394.19142600000004
+ },
+ {
+  "word": "money",
+  "start": 394.19142600000004,
+  "end": 394.41143
+ },
+ {
+  "word": "market",
+  "start": 394.41143,
+  "end": 394.67142
+ },
+ {
+  "word": "funds",
+  "start": 394.67142,
+  "end": 395.03142
+ },
+ {
+  "word": "offered",
+  "start": 395.03142,
+  "end": 395.35142
+ },
+ {
+  "word": "market",
+  "start": 395.35142,
+  "end": 395.71142000000003
+ },
+ {
+  "word": "rates.",
+  "start": 395.71142000000003,
+  "end": 396.49142
+ },
+ {
+  "word": "Their",
+  "start": 396.69142600000004,
+  "end": 396.81142
+ },
+ {
+  "word": "number",
+  "start": 396.81142,
+  "end": 397.01142000000004
+ },
+ {
+  "word": "grew",
+  "start": 397.01142000000004,
+  "end": 397.17142
+ },
+ {
+  "word": "from",
+  "start": 397.17142,
+  "end": 397.35142
+ },
+ {
+  "word": "36",
+  "start": 397.35142,
+  "end": 397.93142
+ },
+ {
+  "word": "in",
+  "start": 397.93142,
+  "end": 398.17142
+ },
+ {
+  "word": "1975",
+  "start": 398.17142,
+  "end": 398.73142
+ },
+ {
+  "word": "to",
+  "start": 398.73142,
+  "end": 399.43142
+ },
+ {
+  "word": "90",
+  "start": 399.43142,
+  "end": 399.87142
+ },
+ {
+  "word": "in",
+  "start": 399.87142,
+  "end": 400.19142600000004
+ },
+ {
+  "word": "1980.",
+  "start": 400.19142600000004,
+  "end": 400.67142
+ },
+ {
+  "word": "And",
+  "start": 401.45142,
+  "end": 401.63142000000005
+ },
+ {
+  "word": "three-month",
+  "start": 401.63142000000005,
+  "end": 401.971425
+ },
+ {
+  "word": "Treasury",
+  "start": 401.971425,
+  "end": 402.37142
+ },
+ {
+  "word": "bills",
+  "start": 402.37142,
+  "end": 402.65142000000003
+ },
+ {
+  "word": "averaged",
+  "start": 402.65142000000003,
+  "end": 403.01142000000004
+ },
+ {
+  "word": "15.51%",
+  "start": 403.01142000000004,
+  "end": 404.611424
+ },
+ {
+  "word": "in",
+  "start": 404.611424,
+  "end": 404.87142
+ },
+ {
+  "word": "August",
+  "start": 404.87142,
+  "end": 405.25142000000005
+ },
+ {
+  "word": "1981.",
+  "start": 405.25142000000005,
+  "end": 405.71142000000003
+ },
+ {
+  "word": "Congress",
+  "start": 405.85142,
+  "end": 406.93142
+ },
+ {
+  "word": "began",
+  "start": 406.93142,
+  "end": 407.331425
+ },
+ {
+  "word": "phasing",
+  "start": 407.331425,
+  "end": 407.67142
+ },
+ {
+  "word": "out",
+  "start": 407.67142,
+  "end": 407.91143
+ },
+ {
+  "word": "the",
+  "start": 407.91143,
+  "end": 408.07142
+ },
+ {
+  "word": "ceilings",
+  "start": 408.07142,
+  "end": 408.471425
+ },
+ {
+  "word": "in",
+  "start": 408.471425,
+  "end": 408.69142600000004
+ },
+ {
+  "word": "1980,",
+  "start": 408.69142600000004,
+  "end": 409.471425
+ },
+ {
+  "word": "and",
+  "start": 409.471425,
+  "end": 410.07142
+ },
+ {
+  "word": "in",
+  "start": 410.07142,
+  "end": 410.17142
+ },
+ {
+  "word": "1982,",
+  "start": 410.17142,
+  "end": 411.471425
+ },
+ {
+  "word": "it",
+  "start": 411.471425,
+  "end": 411.49142
+ },
+ {
+  "word": "allowed",
+  "start": 411.49142,
+  "end": 411.77142000000003
+ },
+ {
+  "word": "deposit",
+  "start": 411.77142000000003,
+  "end": 412.17142
+ },
+ {
+  "word": "accounts",
+  "start": 412.17142,
+  "end": 412.53142
+ },
+ {
+  "word": "that",
+  "start": 412.53142,
+  "end": 412.77142000000003
+ },
+ {
+  "word": "paid",
+  "start": 412.77142000000003,
+  "end": 412.971425
+ },
+ {
+  "word": "market",
+  "start": 412.971425,
+  "end": 413.27142000000003
+ },
+ {
+  "word": "rates",
+  "start": 413.27142000000003,
+  "end": 413.55143
+ },
+ {
+  "word": "outright.",
+  "start": 413.55143,
+  "end": 413.95142
+ },
+ {
+  "word": "The",
+  "start": 414.65142000000003,
+  "end": 414.81142
+ },
+ {
+  "word": "same",
+  "start": 414.81142,
+  "end": 415.09142
+ },
+ {
+  "word": "split",
+  "start": 415.09142,
+  "end": 415.43142
+ },
+ {
+  "word": "divided",
+  "start": 415.43142,
+  "end": 415.81142
+ },
+ {
+  "word": "borrowers.",
+  "start": 415.81142,
+  "end": 416.49141000000003
+ },
+ {
+  "word": "A",
+  "start": 415.89142000000004,
+  "end": 417.07143
+ },
+ {
+  "word": "family",
+  "start": 417.07143,
+  "end": 417.35143000000005
+ },
+ {
+  "word": "that",
+  "start": 417.35143000000005,
+  "end": 417.53142
+ },
+ {
+  "word": "had",
+  "start": 417.53142,
+  "end": 417.65142000000003
+ },
+ {
+  "word": "already",
+  "start": 417.65142000000003,
+  "end": 418.11142
+ },
+ {
+  "word": "locked",
+  "start": 418.11142,
+  "end": 418.39142000000004
+ },
+ {
+  "word": "a",
+  "start": 418.39142000000004,
+  "end": 418.53142
+ },
+ {
+  "word": "fixed",
+  "start": 418.53142,
+  "end": 418.81142
+ },
+ {
+  "word": "mortgage",
+  "start": 418.81142,
+  "end": 419.25142000000005
+ },
+ {
+  "word": "at",
+  "start": 419.25142000000005,
+  "end": 419.43142
+ },
+ {
+  "word": "an",
+  "start": 419.43142,
+  "end": 419.59142
+ },
+ {
+  "word": "old",
+  "start": 419.59142,
+  "end": 419.81142
+ },
+ {
+  "word": "rate",
+  "start": 419.81142,
+  "end": 420.03142
+ },
+ {
+  "word": "was",
+  "start": 420.03142,
+  "end": 420.25142000000005
+ },
+ {
+  "word": "protected,",
+  "start": 420.25142000000005,
+  "end": 420.85143000000005
+ },
+ {
+  "word": "and",
+  "start": 420.85143000000005,
+  "end": 421.31142
+ },
+ {
+  "word": "its",
+  "start": 421.31142,
+  "end": 421.43142
+ },
+ {
+  "word": "lender,",
+  "start": 421.43142,
+  "end": 421.79143
+ },
+ {
+  "word": "often",
+  "start": 421.79143,
+  "end": 422.29143
+ },
+ {
+  "word": "a",
+  "start": 422.29143,
+  "end": 422.47142
+ },
+ {
+  "word": "thrift",
+  "start": 422.47142,
+  "end": 422.79143
+ },
+ {
+  "word": "holding",
+  "start": 422.79143,
+  "end": 423.07143
+ },
+ {
+  "word": "long",
+  "start": 423.07143,
+  "end": 423.39142000000004
+ },
+ {
+  "word": "loans",
+  "start": 423.39142000000004,
+  "end": 423.75142000000005
+ },
+ {
+  "word": "funded",
+  "start": 423.75142000000005,
+  "end": 424.05141000000003
+ },
+ {
+  "word": "by",
+  "start": 424.05141000000003,
+  "end": 424.27141000000006
+ },
+ {
+  "word": "short",
+  "start": 424.27141000000006,
+  "end": 424.61142
+ },
+ {
+  "word": "deposits,",
+  "start": 424.61142,
+  "end": 425.55141000000003
+ },
+ {
+  "word": "took",
+  "start": 425.55141000000003,
+  "end": 425.63143
+ },
+ {
+  "word": "the",
+  "start": 425.63143,
+  "end": 425.77141000000006
+ },
+ {
+  "word": "squeeze.",
+  "start": 425.77141000000006,
+  "end": 426.15142000000003
+ },
+ {
+  "word": "A",
+  "start": 426.38535,
+  "end": 427.00534000000005
+ },
+ {
+  "word": "buyer",
+  "start": 427.00534000000005,
+  "end": 427.22535000000005
+ },
+ {
+  "word": "at",
+  "start": 427.22535000000005,
+  "end": 427.36535000000003
+ },
+ {
+  "word": "the",
+  "start": 427.36535000000003,
+  "end": 427.50534000000005
+ },
+ {
+  "word": "new",
+  "start": 427.50534000000005,
+  "end": 427.68534
+ },
+ {
+  "word": "rate",
+  "start": 427.68534,
+  "end": 427.90534
+ },
+ {
+  "word": "paid",
+  "start": 427.90534,
+  "end": 428.16535
+ },
+ {
+  "word": "the",
+  "start": 428.16535,
+  "end": 428.32534
+ },
+ {
+  "word": "full",
+  "start": 428.32534,
+  "end": 428.68534
+ },
+ {
+  "word": "price.",
+  "start": 428.68534,
+  "end": 429.38535
+ },
+ {
+  "word": "And",
+  "start": 429.56534,
+  "end": 429.88535
+ },
+ {
+  "word": "an",
+  "start": 429.88535,
+  "end": 429.96535000000006
+ },
+ {
+  "word": "investor",
+  "start": 429.96535000000006,
+  "end": 430.40534
+ },
+ {
+  "word": "who",
+  "start": 430.40534,
+  "end": 430.58535
+ },
+ {
+  "word": "bought",
+  "start": 430.58535,
+  "end": 430.78534
+ },
+ {
+  "word": "long",
+  "start": 430.78534,
+  "end": 431.18534
+ },
+ {
+  "word": "Treasury",
+  "start": 431.18534,
+  "end": 431.58535
+ },
+ {
+  "word": "bonds",
+  "start": 431.58535,
+  "end": 431.90534
+ },
+ {
+  "word": "near",
+  "start": 431.90534,
+  "end": 432.12534000000005
+ },
+ {
+  "word": "the",
+  "start": 432.12534000000005,
+  "end": 432.30535
+ },
+ {
+  "word": "peak",
+  "start": 432.30535,
+  "end": 432.58535
+ },
+ {
+  "word": "locked",
+  "start": 432.58535,
+  "end": 433.12534000000005
+ },
+ {
+  "word": "in",
+  "start": 433.12534000000005,
+  "end": 433.28534
+ },
+ {
+  "word": "yields",
+  "start": 433.28534,
+  "end": 433.62534000000005
+ },
+ {
+  "word": "that",
+  "start": 433.62534000000005,
+  "end": 433.86535000000003
+ },
+ {
+  "word": "looked",
+  "start": 433.64534000000003,
+  "end": 434.40534
+ },
+ {
+  "word": "later",
+  "start": 433.86535000000003,
+  "end": 434.16535
+ },
+ {
+  "word": "extraordinary.",
+  "start": 434.40534,
+  "end": 435.88535
+ },
+ {
+  "word": "The",
+  "start": 435.64534000000003,
+  "end": 436.24535000000003
+ },
+ {
+  "word": "10-year",
+  "start": 436.24535000000003,
+  "end": 436.58535
+ },
+ {
+  "word": "Treasury",
+  "start": 436.58535,
+  "end": 436.96535000000006
+ },
+ {
+  "word": "yield",
+  "start": 436.96535000000006,
+  "end": 437.20534
+ },
+ {
+  "word": "averaged",
+  "start": 437.20534,
+  "end": 437.60534
+ },
+ {
+  "word": "15.32%",
+  "start": 437.60534,
+  "end": 439.28534
+ },
+ {
+  "word": "in",
+  "start": 439.28534,
+  "end": 439.58535
+ },
+ {
+  "word": "September",
+  "start": 439.58535,
+  "end": 440.14534000000003
+ },
+ {
+  "word": "1981.",
+  "start": 440.14534000000003,
+  "end": 441.52535
+ },
+ {
+  "word": "By",
+  "start": 441.36535000000003,
+  "end": 441.86535000000003
+ },
+ {
+  "word": "December",
+  "start": 441.86535000000003,
+  "end": 442.22535000000005
+ },
+ {
+  "word": "1982,",
+  "start": 442.22535000000005,
+  "end": 443.36535000000003
+ },
+ {
+  "word": "it",
+  "start": 443.36535000000003,
+  "end": 443.48534
+ },
+ {
+  "word": "averaged",
+  "start": 443.48534,
+  "end": 443.76534000000004
+ },
+ {
+  "word": "10.54%.",
+  "start": 443.76534000000004,
+  "end": 445.60534
+ },
+ {
+  "word": "So",
+  "start": 445.60534,
+  "end": 446.14534000000003
+ },
+ {
+  "word": "the",
+  "start": 446.14534000000003,
+  "end": 446.28534
+ },
+ {
+  "word": "bonds",
+  "start": 446.28534,
+  "end": 446.50534000000005
+ },
+ {
+  "word": "bought",
+  "start": 446.50534000000005,
+  "end": 446.74535000000003
+ },
+ {
+  "word": "at",
+  "start": 446.74535000000003,
+  "end": 446.86535000000003
+ },
+ {
+  "word": "the",
+  "start": 446.86535000000003,
+  "end": 447.00534000000005
+ },
+ {
+  "word": "peak",
+  "start": 447.00534000000005,
+  "end": 447.18534
+ },
+ {
+  "word": "had",
+  "start": 447.18534,
+  "end": 447.38535
+ },
+ {
+  "word": "gained",
+  "start": 447.38535,
+  "end": 447.64534000000003
+ },
+ {
+  "word": "in",
+  "start": 447.64534000000003,
+  "end": 447.84534
+ },
+ {
+  "word": "price",
+  "start": 447.84534,
+  "end": 448.12534000000005
+ },
+ {
+  "word": "as",
+  "start": 448.12534000000005,
+  "end": 448.36535000000003
+ },
+ {
+  "word": "well",
+  "start": 448.36535000000003,
+  "end": 448.66535
+ },
+ {
+  "word": "as",
+  "start": 448.66535,
+  "end": 448.84534
+ },
+ {
+  "word": "paying",
+  "start": 448.84534,
+  "end": 449.08535
+ },
+ {
+  "word": "high",
+  "start": 449.08535,
+  "end": 449.36535000000003
+ },
+ {
+  "word": "interest.",
+  "start": 449.36535000000003,
+  "end": 450.40534
+ },
+ {
+  "word": "High",
+  "start": 450.46535000000006,
+  "end": 450.64534000000003
+ },
+ {
+  "word": "rates",
+  "start": 450.64534000000003,
+  "end": 450.72535000000005
+ },
+ {
+  "word": "punished",
+  "start": 450.72535000000005,
+  "end": 451.08535
+ },
+ {
+  "word": "debtors",
+  "start": 451.08535,
+  "end": 451.42534
+ },
+ {
+  "word": "who",
+  "start": 451.42534,
+  "end": 451.56534
+ },
+ {
+  "word": "had",
+  "start": 451.56534,
+  "end": 451.70534
+ },
+ {
+  "word": "to",
+  "start": 451.70534,
+  "end": 451.84534
+ },
+ {
+  "word": "refinance.",
+  "start": 451.84534,
+  "end": 452.96535000000006
+ },
+ {
+  "word": "They",
+  "start": 452.50534000000005,
+  "end": 453.04534
+ },
+ {
+  "word": "rewarded",
+  "start": 453.04534,
+  "end": 453.42534
+ },
+ {
+  "word": "cash",
+  "start": 453.42534,
+  "end": 453.92534
+ },
+ {
+  "word": "and",
+  "start": 453.92534,
+  "end": 454.12534000000005
+ },
+ {
+  "word": "long",
+  "start": 454.12534000000005,
+  "end": 454.34534
+ },
+ {
+  "word": "bonds",
+  "start": 454.34534,
+  "end": 454.70534
+ },
+ {
+  "word": "bought",
+  "start": 454.70534,
+  "end": 454.92534
+ },
+ {
+  "word": "at",
+  "start": 454.92534,
+  "end": 455.04534
+ },
+ {
+  "word": "the",
+  "start": 455.04534,
+  "end": 455.12534000000005
+ },
+ {
+  "word": "moment",
+  "start": 455.12534000000005,
+  "end": 455.38533
+ },
+ {
+  "word": "of",
+  "start": 455.38533,
+  "end": 455.56534
+ },
+ {
+  "word": "maximum",
+  "start": 455.56534,
+  "end": 456.04534
+ },
+ {
+  "word": "fear.",
+  "start": 456.04534,
+  "end": 456.98534
+ },
+ {
+  "word": "The",
+  "start": 456.68535,
+  "end": 457.24535000000003
+ },
+ {
+  "word": "strong",
+  "start": 457.24535000000003,
+  "end": 457.48534
+ },
+ {
+  "word": "dollar",
+  "start": 457.48534,
+  "end": 457.76534000000004
+ },
+ {
+  "word": "cut",
+  "start": 457.76534000000004,
+  "end": 457.96535000000006
+ },
+ {
+  "word": "both",
+  "start": 457.96535000000006,
+  "end": 458.20534
+ },
+ {
+  "word": "ways",
+  "start": 458.20534,
+  "end": 458.42534
+ },
+ {
+  "word": "as",
+  "start": 458.42534,
+  "end": 458.58535
+ },
+ {
+  "word": "well.",
+  "start": 458.58535,
+  "end": 459.34534
+ },
+ {
+  "word": "It",
+  "start": 458.92534,
+  "end": 459.46535000000006
+ },
+ {
+  "word": "made",
+  "start": 459.46535000000006,
+  "end": 459.64534000000003
+ },
+ {
+  "word": "imports",
+  "start": 459.64534000000003,
+  "end": 460.06534
+ },
+ {
+  "word": "cheaper",
+  "start": 460.06534,
+  "end": 460.44535
+ },
+ {
+  "word": "for",
+  "start": 460.44535,
+  "end": 460.68535
+ },
+ {
+  "word": "American",
+  "start": 460.68535,
+  "end": 461.08535
+ },
+ {
+  "word": "buyers",
+  "start": 461.08535,
+  "end": 461.50534000000005
+ },
+ {
+  "word": "and",
+  "start": 461.50534000000005,
+  "end": 461.80535
+ },
+ {
+  "word": "foreign",
+  "start": 461.80535,
+  "end": 462.14534000000003
+ },
+ {
+  "word": "travel",
+  "start": 462.14534000000003,
+  "end": 462.54534
+ },
+ {
+  "word": "cheaper",
+  "start": 462.54534,
+  "end": 462.84534
+ },
+ {
+  "word": "for",
+  "start": 462.84534,
+  "end": 463.04534
+ },
+ {
+  "word": "those",
+  "start": 463.04534,
+  "end": 463.20534
+ },
+ {
+  "word": "dollars,",
+  "start": 463.04534,
+  "end": 464.14534000000003
+ },
+ {
+  "word": "with",
+  "start": 463.20534,
+  "end": 463.34534
+ },
+ {
+  "word": "while",
+  "start": 464.14534000000003,
+  "end": 464.26534000000004
+ },
+ {
+  "word": "it",
+  "start": 464.26534000000004,
+  "end": 464.38533
+ },
+ {
+  "word": "made",
+  "start": 464.38533,
+  "end": 464.52535
+ },
+ {
+  "word": "American",
+  "start": 464.52535,
+  "end": 464.90534
+ },
+ {
+  "word": "farm",
+  "start": 464.90534,
+  "end": 465.34534
+ },
+ {
+  "word": "goods",
+  "start": 465.34534,
+  "end": 465.52535
+ },
+ {
+  "word": "and",
+  "start": 465.52535,
+  "end": 465.70534
+ },
+ {
+  "word": "factory",
+  "start": 465.70534,
+  "end": 466.10534
+ },
+ {
+  "word": "goods",
+  "start": 466.10534,
+  "end": 466.52535
+ },
+ {
+  "word": "dearer",
+  "start": 466.52535,
+  "end": 466.90534
+ },
+ {
+  "word": "abroad.",
+  "start": 466.90534,
+  "end": 467.78534
+ },
+ {
+  "word": "The",
+  "start": 467.56534,
+  "end": 468.12534000000005
+ },
+ {
+  "word": "same",
+  "start": 468.12534000000005,
+  "end": 468.36535000000003
+ },
+ {
+  "word": "exchange",
+  "start": 468.36535000000003,
+  "end": 468.82534
+ },
+ {
+  "word": "rate",
+  "start": 468.82534,
+  "end": 468.98534
+ },
+ {
+  "word": "that",
+  "start": 468.98534,
+  "end": 469.12534000000005
+ },
+ {
+  "word": "helped",
+  "start": 469.12534000000005,
+  "end": 469.28534
+ },
+ {
+  "word": "a",
+  "start": 469.28534,
+  "end": 469.40534
+ },
+ {
+  "word": "shopper",
+  "start": 469.40534,
+  "end": 469.82534
+ },
+ {
+  "word": "in",
+  "start": 469.82534,
+  "end": 469.92534
+ },
+ {
+  "word": "Ohio",
+  "start": 469.92534,
+  "end": 470.42534
+ },
+ {
+  "word": "hurt",
+  "start": 470.42534,
+  "end": 470.66535
+ },
+ {
+  "word": "an",
+  "start": 470.66535,
+  "end": 470.86535000000003
+ },
+ {
+  "word": "exporter",
+  "start": 470.86535000000003,
+  "end": 471.40534
+ },
+ {
+  "word": "in",
+  "start": 471.40534,
+  "end": 471.64534000000003
+ },
+ {
+  "word": "Iowa.",
+  "start": 471.64534000000003,
+  "end": 472.56534
+ },
+ {
+  "word": "There",
+  "start": 472.44535,
+  "end": 472.94535
+ },
+ {
+  "word": "was",
+  "start": 472.94535,
+  "end": 473.06534
+ },
+ {
+  "word": "no",
+  "start": 473.06534,
+  "end": 473.32534
+ },
+ {
+  "word": "single",
+  "start": 473.32534,
+  "end": 473.92534
+ },
+ {
+  "word": "national",
+  "start": 473.92534,
+  "end": 474.50534000000005
+ },
+ {
+  "word": "interest",
+  "start": 474.50534000000005,
+  "end": 475.00534000000005
+ },
+ {
+  "word": "hiding",
+  "start": 475.00534000000005,
+  "end": 475.28534
+ },
+ {
+  "word": "inside",
+  "start": 475.28534,
+  "end": 475.62534000000005
+ },
+ {
+  "word": "the",
+  "start": 475.62534000000005,
+  "end": 475.80535
+ },
+ {
+  "word": "rate.",
+  "start": 475.80535,
+  "end": 476.34534
+ },
+ {
+  "word": "There",
+  "start": 476.06534,
+  "end": 476.60534
+ },
+ {
+  "word": "were",
+  "start": 476.60534,
+  "end": 476.72535000000005
+ },
+ {
+  "word": "positions,",
+  "start": 476.72535000000005,
+  "end": 477.46535000000006
+ },
+ {
+  "word": "and",
+  "start": 477.46535000000006,
+  "end": 477.70534
+ },
+ {
+  "word": "the",
+  "start": 477.70534,
+  "end": 477.82534
+ },
+ {
+  "word": "rate",
+  "start": 477.82534,
+  "end": 478.00534000000005
+ },
+ {
+  "word": "repriced",
+  "start": 478.00534000000005,
+  "end": 478.46535000000006
+ },
+ {
+  "word": "every",
+  "start": 478.46535000000006,
+  "end": 478.94535
+ },
+ {
+  "word": "one",
+  "start": 478.94535,
+  "end": 479.06534
+ },
+ {
+  "word": "of",
+  "start": 479.06534,
+  "end": 479.22535000000005
+ },
+ {
+  "word": "them.",
+  "start": 479.22535000000005,
+  "end": 480.08535
+ },
+ {
+  "word": "By",
+  "start": 480.16535,
+  "end": 480.18535
+ },
+ {
+  "word": "October",
+  "start": 480.18535,
+  "end": 480.58535
+ },
+ {
+  "word": "1982,",
+  "start": 480.58535,
+  "end": 481.50534000000005
+ },
+ {
+  "word": "consumer",
+  "start": 481.50534000000005,
+  "end": 481.90534
+ },
+ {
+  "word": "price",
+  "start": 481.90534,
+  "end": 482.20534
+ },
+ {
+  "word": "inflation",
+  "start": 482.20534,
+  "end": 482.60534
+ },
+ {
+  "word": "had",
+  "start": 482.60534,
+  "end": 482.84534
+ },
+ {
+  "word": "fallen",
+  "start": 482.84534,
+  "end": 483.08535
+ },
+ {
+  "word": "to",
+  "start": 483.08535,
+  "end": 483.24535000000003
+ },
+ {
+  "word": "5.1%",
+  "start": 483.24535000000003,
+  "end": 484.38533
+ },
+ {
+  "word": "over",
+  "start": 484.38533,
+  "end": 484.68535
+ },
+ {
+  "word": "the",
+  "start": 484.68535,
+  "end": 484.86535000000003
+ },
+ {
+  "word": "year,",
+  "start": 484.86535000000003,
+  "end": 485.12534000000005
+ },
+ {
+  "word": "and",
+  "start": 485.12534000000005,
+  "end": 485.64534000000003
+ },
+ {
+  "word": "the",
+  "start": 485.64534000000003,
+  "end": 485.68535
+ },
+ {
+  "word": "federal",
+  "start": 485.68535,
+  "end": 485.96535000000006
+ },
+ {
+  "word": "funds",
+  "start": 485.96535000000006,
+  "end": 486.28534
+ },
+ {
+  "word": "rate",
+  "start": 486.28534,
+  "end": 486.48534
+ },
+ {
+  "word": "averaged",
+  "start": 486.48534,
+  "end": 486.78534
+ },
+ {
+  "word": "9.71%",
+  "start": 486.78534,
+  "end": 488.08535
+ },
+ {
+  "word": "that",
+  "start": 488.08535,
+  "end": 488.36535000000003
+ },
+ {
+  "word": "month",
+  "start": 488.36535000000003,
+  "end": 488.62534000000005
+ },
+ {
+  "word": "and",
+  "start": 488.62534000000005,
+  "end": 489.02535
+ },
+ {
+  "word": "9.20%",
+  "start": 489.02535,
+  "end": 490.28534
+ },
+ {
+  "word": "in",
+  "start": 490.28534,
+  "end": 490.50534000000005
+ },
+ {
+  "word": "November.",
+  "start": 490.50534000000005,
+  "end": 490.92534
+ },
+ {
+  "word": "The",
+  "start": 491.10534,
+  "end": 491.66533000000004
+ },
+ {
+  "word": "Fed",
+  "start": 491.66533000000004,
+  "end": 491.88533
+ },
+ {
+  "word": "let",
+  "start": 491.88533,
+  "end": 492.08535
+ },
+ {
+  "word": "rates",
+  "start": 492.08535,
+  "end": 492.32534
+ },
+ {
+  "word": "fall.",
+  "start": 492.32534,
+  "end": 493.06534
+ },
+ {
+  "word": "Housing",
+  "start": 492.70534,
+  "end": 493.42534
+ },
+ {
+  "word": "starts",
+  "start": 493.42534,
+  "end": 493.68535
+ },
+ {
+  "word": "rebounded",
+  "start": 493.68535,
+  "end": 494.28534
+ },
+ {
+  "word": "to",
+  "start": 494.28534,
+  "end": 494.42534
+ },
+ {
+  "word": "1,703,000",
+  "start": 494.42534,
+  "end": 496.12534000000005
+ },
+ {
+  "word": "in",
+  "start": 496.03928,
+  "end": 496.21927000000005
+ },
+ {
+  "word": "1983,",
+  "start": 496.21927000000005,
+  "end": 496.73928
+ },
+ {
+  "word": "and",
+  "start": 497.39927,
+  "end": 497.53928
+ },
+ {
+  "word": "unemployment",
+  "start": 497.53928,
+  "end": 498.01928
+ },
+ {
+  "word": "began",
+  "start": 498.01928,
+  "end": 498.41927
+ },
+ {
+  "word": "its",
+  "start": 498.41927,
+  "end": 498.61927000000003
+ },
+ {
+  "word": "decline",
+  "start": 498.61927000000003,
+  "end": 498.95928000000004
+ },
+ {
+  "word": "from",
+  "start": 498.95928000000004,
+  "end": 499.13927
+ },
+ {
+  "word": "the",
+  "start": 499.13927,
+  "end": 499.25927
+ },
+ {
+  "word": "peak.",
+  "start": 499.25927,
+  "end": 499.89928
+ },
+ {
+  "word": "In",
+  "start": 500.19927,
+  "end": 500.33927000000006
+ },
+ {
+  "word": "June",
+  "start": 500.33927000000006,
+  "end": 500.57927
+ },
+ {
+  "word": "1983,",
+  "start": 500.57927,
+  "end": 501.57927
+ },
+ {
+  "word": "President",
+  "start": 501.57927,
+  "end": 501.75927
+ },
+ {
+  "word": "Reagan",
+  "start": 501.75927,
+  "end": 502.11927000000003
+ },
+ {
+  "word": "announced",
+  "start": 502.11927000000003,
+  "end": 502.43927
+ },
+ {
+  "word": "that",
+  "start": 502.43927,
+  "end": 502.59928
+ },
+ {
+  "word": "he",
+  "start": 502.59928,
+  "end": 502.71927000000005
+ },
+ {
+  "word": "had",
+  "start": 502.71927000000005,
+  "end": 502.81928000000005
+ },
+ {
+  "word": "asked",
+  "start": 502.81928000000005,
+  "end": 503.15928
+ },
+ {
+  "word": "Volcker",
+  "start": 503.15928,
+  "end": 503.45928000000004
+ },
+ {
+  "word": "to",
+  "start": 503.45928000000004,
+  "end": 503.67928
+ },
+ {
+  "word": "accept",
+  "start": 503.67928,
+  "end": 504.01928
+ },
+ {
+  "word": "reappointment,",
+  "start": 504.01928,
+  "end": 505.13927
+ },
+ {
+  "word": "and",
+  "start": 505.01928,
+  "end": 505.15928
+ },
+ {
+  "word": "Volcker",
+  "start": 505.15928,
+  "end": 505.31928000000005
+ },
+ {
+  "word": "served",
+  "start": 505.31928000000005,
+  "end": 505.73928
+ },
+ {
+  "word": "until",
+  "start": 505.73928,
+  "end": 505.99927
+ },
+ {
+  "word": "August",
+  "start": 505.99927,
+  "end": 506.41927
+ },
+ {
+  "word": "1987.",
+  "start": 506.41927,
+  "end": 507.05927
+ },
+ {
+  "word": "So,",
+  "start": 508.15928,
+  "end": 508.41927
+ },
+ {
+  "word": "settle",
+  "start": 508.41927,
+  "end": 508.87928
+ },
+ {
+  "word": "the",
+  "start": 508.87928,
+  "end": 509.03927
+ },
+ {
+  "word": "account.",
+  "start": 509.03927,
+  "end": 509.81928000000005
+ },
+ {
+  "word": "Who",
+  "start": 510.01928,
+  "end": 510.15928
+ },
+ {
+  "word": "paid?",
+  "start": 510.15928,
+  "end": 510.85927000000004
+ },
+ {
+  "word": "The",
+  "start": 511.13927,
+  "end": 511.31928000000005
+ },
+ {
+  "word": "new",
+  "start": 511.31928000000005,
+  "end": 511.45928000000004
+ },
+ {
+  "word": "homebuyer",
+  "start": 511.45928000000004,
+  "end": 511.93927
+ },
+ {
+  "word": "at",
+  "start": 511.93927,
+  "end": 512.13927
+ },
+ {
+  "word": "18.63%?",
+  "start": 512.13927,
+  "end": 514.05927
+ },
+ {
+  "word": "The",
+  "start": 514.25927,
+  "end": 514.4392700000001
+ },
+ {
+  "word": "builder",
+  "start": 514.4392700000001,
+  "end": 514.73928
+ },
+ {
+  "word": "whose",
+  "start": 514.73928,
+  "end": 514.95928
+ },
+ {
+  "word": "starts",
+  "start": 514.95928,
+  "end": 515.25927
+ },
+ {
+  "word": "vanished?",
+  "start": 515.25927,
+  "end": 515.55927
+ },
+ {
+  "word": "The",
+  "start": 516.27927,
+  "end": 516.39928
+ },
+ {
+  "word": "construction",
+  "start": 516.39928,
+  "end": 517.03927
+ },
+ {
+  "word": "and",
+  "start": 517.03927,
+  "end": 517.37928
+ },
+ {
+  "word": "auto",
+  "start": 517.37928,
+  "end": 517.83927
+ },
+ {
+  "word": "worker",
+  "start": 517.83927,
+  "end": 518.03927
+ },
+ {
+  "word": "inside",
+  "start": 518.03927,
+  "end": 518.63927
+ },
+ {
+  "word": "the",
+  "start": 518.63927,
+  "end": 518.81928
+ },
+ {
+  "word": "90%.",
+  "start": 518.81928,
+  "end": 519.51928
+ },
+ {
+  "word": "The",
+  "start": 520.1992700000001,
+  "end": 520.25927
+ },
+ {
+  "word": "farmer",
+  "start": 520.25927,
+  "end": 520.57927
+ },
+ {
+  "word": "whose",
+  "start": 520.57927,
+  "end": 520.79927
+ },
+ {
+  "word": "land",
+  "start": 520.79927,
+  "end": 521.11927
+ },
+ {
+  "word": "fell",
+  "start": 521.11927,
+  "end": 521.41927
+ },
+ {
+  "word": "by",
+  "start": 521.41927,
+  "end": 521.59928
+ },
+ {
+  "word": "29%",
+  "start": 521.59928,
+  "end": 522.75927
+ },
+ {
+  "word": "in",
+  "start": 522.75927,
+  "end": 523.05927
+ },
+ {
+  "word": "real",
+  "start": 523.05927,
+  "end": 523.33927
+ },
+ {
+  "word": "terms",
+  "start": 523.33927,
+  "end": 523.71927
+ },
+ {
+  "word": "while",
+  "start": 523.71927,
+  "end": 524.29927
+ },
+ {
+  "word": "his",
+  "start": 524.29927,
+  "end": 524.4392700000001
+ },
+ {
+  "word": "debt",
+  "start": 524.4392700000001,
+  "end": 524.71927
+ },
+ {
+  "word": "stayed",
+  "start": 524.71927,
+  "end": 525.05927
+ },
+ {
+  "word": "nominal.",
+  "start": 525.05927,
+  "end": 525.4392700000001
+ },
+ {
+  "word": "The",
+  "start": 526.37928,
+  "end": 526.53927
+ },
+ {
+  "word": "small",
+  "start": 526.53927,
+  "end": 526.87928
+ },
+ {
+  "word": "saver",
+  "start": 526.87928,
+  "end": 527.1792800000001
+ },
+ {
+  "word": "trapped",
+  "start": 527.1792800000001,
+  "end": 527.73928
+ },
+ {
+  "word": "under",
+  "start": 527.73928,
+  "end": 527.95928
+ },
+ {
+  "word": "a",
+  "start": 527.95928,
+  "end": 528.11928
+ },
+ {
+  "word": "ceiling.",
+  "start": 528.11928,
+  "end": 528.37928
+ },
+ {
+  "word": "Who",
+  "start": 529.27927,
+  "end": 529.41927
+ },
+ {
+  "word": "gained?",
+  "start": 529.41927,
+  "end": 530.23928
+ },
+ {
+  "word": "The",
+  "start": 530.57927,
+  "end": 530.73928
+ },
+ {
+  "word": "old",
+  "start": 530.73928,
+  "end": 531.13927
+ },
+ {
+  "word": "fixed-rate",
+  "start": 531.13927,
+  "end": 531.71927
+ },
+ {
+  "word": "borrower.",
+  "start": 531.71927,
+  "end": 532.11928
+ },
+ {
+  "word": "The",
+  "start": 532.83927,
+  "end": 532.97927
+ },
+ {
+  "word": "saver",
+  "start": 532.97927,
+  "end": 533.25927
+ },
+ {
+  "word": "who",
+  "start": 533.25927,
+  "end": 533.41927
+ },
+ {
+  "word": "escaped",
+  "start": 533.41927,
+  "end": 533.79927
+ },
+ {
+  "word": "into",
+  "start": 533.79927,
+  "end": 533.99927
+ },
+ {
+  "word": "market",
+  "start": 533.99927,
+  "end": 534.37928
+ },
+ {
+  "word": "rates.",
+  "start": 534.37928,
+  "end": 535.1592800000001
+ },
+ {
+  "word": "The",
+  "start": 535.25927,
+  "end": 535.37928
+ },
+ {
+  "word": "bond",
+  "start": 535.37928,
+  "end": 535.81926
+ },
+ {
+  "word": "buyer",
+  "start": 535.81926,
+  "end": 536.07927
+ },
+ {
+  "word": "at",
+  "start": 536.07927,
+  "end": 536.21927
+ },
+ {
+  "word": "15.32%.",
+  "start": 536.21927,
+  "end": 537.6592800000001
+ },
+ {
+  "word": "And",
+  "start": 537.31926,
+  "end": 538.59928
+ },
+ {
+  "word": "later,",
+  "start": 538.59928,
+  "end": 538.85927
+ },
+ {
+  "word": "everyone",
+  "start": 538.85927,
+  "end": 539.63927
+ },
+ {
+  "word": "who",
+  "start": 539.63927,
+  "end": 539.87928
+ },
+ {
+  "word": "borrowed,",
+  "start": 539.87928,
+  "end": 540.55927
+ },
+ {
+  "word": "hired,",
+  "start": 540.55927,
+  "end": 540.85927
+ },
+ {
+  "word": "or",
+  "start": 540.85927,
+  "end": 541.07927
+ },
+ {
+  "word": "planned",
+  "start": 541.07927,
+  "end": 541.47927
+ },
+ {
+  "word": "in",
+  "start": 541.47927,
+  "end": 541.63927
+ },
+ {
+  "word": "an",
+  "start": 541.63927,
+  "end": 541.75927
+ },
+ {
+  "word": "economy",
+  "start": 541.75927,
+  "end": 542.15926
+ },
+ {
+  "word": "where",
+  "start": 542.53927,
+  "end": 542.7192600000001
+ },
+ {
+  "word": "double-digit",
+  "start": 542.7192600000001,
+  "end": 543.29927
+ },
+ {
+  "word": "inflation",
+  "start": 543.29927,
+  "end": 543.8992800000001
+ },
+ {
+  "word": "no",
+  "start": 543.8992800000001,
+  "end": 544.13927
+ },
+ {
+  "word": "longer",
+  "start": 544.13927,
+  "end": 544.4993
+ },
+ {
+  "word": "set",
+  "start": 544.4993,
+  "end": 544.6992700000001
+ },
+ {
+  "word": "the",
+  "start": 544.6992700000001,
+  "end": 544.81926
+ },
+ {
+  "word": "terms.",
+  "start": 544.81926,
+  "end": 545.09926
+ },
+ {
+  "word": "That",
+  "start": 546.65926,
+  "end": 546.6992700000001
+ },
+ {
+  "word": "last",
+  "start": 546.6992700000001,
+  "end": 547.05928
+ },
+ {
+  "word": "gain",
+  "start": 547.05928,
+  "end": 547.33928
+ },
+ {
+  "word": "was",
+  "start": 547.33928,
+  "end": 547.53927
+ },
+ {
+  "word": "real,",
+  "start": 547.53927,
+  "end": 548.4192700000001
+ },
+ {
+  "word": "but",
+  "start": 548.4192700000001,
+  "end": 548.4393
+ },
+ {
+  "word": "it",
+  "start": 548.4393,
+  "end": 548.53927
+ },
+ {
+  "word": "was",
+  "start": 548.53927,
+  "end": 548.6792800000001
+ },
+ {
+  "word": "bought",
+  "start": 548.6792800000001,
+  "end": 548.87926
+ },
+ {
+  "word": "with",
+  "start": 548.87926,
+  "end": 549.05928
+ },
+ {
+  "word": "two",
+  "start": 549.05928,
+  "end": 549.31926
+ },
+ {
+  "word": "recessions,",
+  "start": 549.31926,
+  "end": 550.4393
+ },
+ {
+  "word": "and",
+  "start": 550.4393,
+  "end": 550.47927
+ },
+ {
+  "word": "the",
+  "start": 550.47927,
+  "end": 550.57927
+ },
+ {
+  "word": "receipt",
+  "start": 550.57927,
+  "end": 550.8992800000001
+ },
+ {
+  "word": "was",
+  "start": 550.8992800000001,
+  "end": 551.45928
+ },
+ {
+  "word": "not",
+  "start": 551.45928,
+  "end": 551.6792800000001
+ },
+ {
+  "word": "equally.",
+  "start": 551.4993,
+  "end": 553.01928
+ },
+ {
+  "word": "shared",
+  "start": 551.6792800000001,
+  "end": 551.9192700000001
+ },
+ {
+  "word": "That",
+  "start": 553.01928,
+  "end": 553.79927
+ },
+ {
+  "word": "is",
+  "start": 553.79927,
+  "end": 553.9393
+ },
+ {
+  "word": "why",
+  "start": 553.9393,
+  "end": 554.05928
+ },
+ {
+  "word": "the",
+  "start": 554.05928,
+  "end": 554.1992700000001
+ },
+ {
+  "word": "present",
+  "start": 554.1992700000001,
+  "end": 554.53927
+ },
+ {
+  "word": "argument",
+  "start": 554.53927,
+  "end": 554.95928
+ },
+ {
+  "word": "matters.",
+  "start": 554.95928,
+  "end": 556.07927
+ },
+ {
+  "word": "A",
+  "start": 556.07927,
+  "end": 556.15926
+ },
+ {
+  "word": "mortgage",
+  "start": 556.15926,
+  "end": 556.53927
+ },
+ {
+  "word": "rate",
+  "start": 556.53927,
+  "end": 556.75927
+ },
+ {
+  "word": "above",
+  "start": 556.75927,
+  "end": 556.9993
+ },
+ {
+  "word": "7%",
+  "start": 556.9993,
+  "end": 557.65926
+ },
+ {
+  "word": "with",
+  "start": 557.65926,
+  "end": 558.27926
+ },
+ {
+  "word": "inflation",
+  "start": 558.27926,
+  "end": 558.73928
+ },
+ {
+  "word": "at",
+  "start": 558.73928,
+  "end": 558.95928
+ },
+ {
+  "word": "3.7%",
+  "start": 558.95928,
+  "end": 560.13927
+ },
+ {
+  "word": "is",
+  "start": 559.75927,
+  "end": 560.73928
+ },
+ {
+  "word": "not",
+  "start": 560.73928,
+  "end": 560.9993
+ },
+ {
+  "word": "1981.",
+  "start": 560.9993,
+  "end": 562.1992700000001
+ },
+ {
+  "word": "But",
+  "start": 562.1992700000001,
+  "end": 562.63927
+ },
+ {
+  "word": "the",
+  "start": 562.63927,
+  "end": 562.81926
+ },
+ {
+  "word": "ledger",
+  "start": 562.81926,
+  "end": 563.07927
+ },
+ {
+  "word": "question",
+  "start": 563.07927,
+  "end": 563.51928
+ },
+ {
+  "word": "is",
+  "start": 563.51928,
+  "end": 564.09926
+ },
+ {
+  "word": "the",
+  "start": 564.09926,
+  "end": 564.27926
+ },
+ {
+  "word": "same.",
+  "start": 564.27926,
+  "end": 565.45928
+ },
+ {
+  "word": "If",
+  "start": 565.45928,
+  "end": 565.55928
+ },
+ {
+  "word": "inflation",
+  "start": 565.55928,
+  "end": 566.01928
+ },
+ {
+  "word": "rises",
+  "start": 566.01928,
+  "end": 566.4192700000001
+ },
+ {
+  "word": "again,",
+  "start": 566.4192700000001,
+  "end": 566.75927
+ },
+ {
+  "word": "A",
+  "start": 567.3131874999999,
+  "end": 567.3931875
+ },
+ {
+  "word": "central",
+  "start": 567.3931875,
+  "end": 567.6931874999999
+ },
+ {
+  "word": "bank",
+  "start": 567.6931874999999,
+  "end": 567.9931875
+ },
+ {
+  "word": "can",
+  "start": 567.9931875,
+  "end": 568.2131874999999
+ },
+ {
+  "word": "protect",
+  "start": 568.2131874999999,
+  "end": 568.5331874999999
+ },
+ {
+  "word": "the",
+  "start": 568.5331874999999,
+  "end": 568.7331875
+ },
+ {
+  "word": "value",
+  "start": 568.7331875,
+  "end": 568.9731875
+ },
+ {
+  "word": "of",
+  "start": 568.9731875,
+  "end": 569.1531875
+ },
+ {
+  "word": "money,",
+  "start": 569.1531875,
+  "end": 570.0331874999999
+ },
+ {
+  "word": "yet",
+  "start": 570.0331874999999,
+  "end": 570.0931875
+ },
+ {
+  "word": "the",
+  "start": 570.0931875,
+  "end": 570.2531875
+ },
+ {
+  "word": "cost",
+  "start": 570.2531875,
+  "end": 570.6931874999999
+ },
+ {
+  "word": "will",
+  "start": 570.6931874999999,
+  "end": 570.9731875
+ },
+ {
+  "word": "still",
+  "start": 570.9731875,
+  "end": 571.2331875
+ },
+ {
+  "word": "be",
+  "start": 571.2331875,
+  "end": 571.3931875
+ },
+ {
+  "word": "assigned",
+  "start": 571.3931875,
+  "end": 571.7331875
+ },
+ {
+  "word": "by",
+  "start": 571.7331875,
+  "end": 571.9731875
+ },
+ {
+  "word": "position.",
+  "start": 571.9731875,
+  "end": 572.9531874999999
+ },
+ {
+  "word": "Borrower",
+  "start": 573.2931874999999,
+  "end": 573.5931875
+ },
+ {
+  "word": "or",
+  "start": 573.5931875,
+  "end": 573.9931875
+ },
+ {
+  "word": "lender,",
+  "start": 573.9931875,
+  "end": 574.8731875
+ },
+ {
+  "word": "worker",
+  "start": 574.8731875,
+  "end": 575.1531875
+ },
+ {
+  "word": "or",
+  "start": 575.1531875,
+  "end": 575.6331875
+ },
+ {
+  "word": "bondholder,",
+  "start": 575.6331875,
+  "end": 576.8331874999999
+ },
+ {
+  "word": "capped",
+  "start": 576.8331874999999,
+  "end": 577.1531875
+ },
+ {
+  "word": "saver",
+  "start": 577.1531875,
+  "end": 577.5131875
+ },
+ {
+  "word": "or",
+  "start": 577.5131875,
+  "end": 578.0131875
+ },
+ {
+  "word": "market",
+  "start": 578.0131875,
+  "end": 578.4531874999999
+ },
+ {
+  "word": "saver,",
+  "start": 578.4531874999999,
+  "end": 579.3331874999999
+ },
+ {
+  "word": "land",
+  "start": 579.3331874999999,
+  "end": 579.6131875
+ },
+ {
+  "word": "rich",
+  "start": 579.6131875,
+  "end": 579.8131874999999
+ },
+ {
+  "word": "and",
+  "start": 579.8131874999999,
+  "end": 580.0531874999999
+ },
+ {
+  "word": "cash",
+  "start": 580.0531874999999,
+  "end": 580.3931875
+ },
+ {
+  "word": "poor,",
+  "start": 580.3931875,
+  "end": 581.2331875
+ },
+ {
+  "word": "or",
+  "start": 581.2531875,
+  "end": 581.3931875
+ },
+ {
+  "word": "liquid",
+  "start": 581.3931875,
+  "end": 581.7931874999999
+ },
+ {
+  "word": "and",
+  "start": 581.7931874999999,
+  "end": 582.1531875
+ },
+ {
+  "word": "patient.",
+  "start": 582.1531875,
+  "end": 583.4731875
+ },
+ {
+  "word": "Volcker's",
+  "start": 583.4731875,
+  "end": 583.8731875
+ },
+ {
+  "word": "lesson",
+  "start": 583.8731875,
+  "end": 584.1731874999999
+ },
+ {
+  "word": "is",
+  "start": 584.1731874999999,
+  "end": 584.6931874999999
+ },
+ {
+  "word": "not",
+  "start": 584.6931874999999,
+  "end": 584.8931875
+ },
+ {
+  "word": "that",
+  "start": 584.8931875,
+  "end": 585.0931875
+ },
+ {
+  "word": "pain",
+  "start": 585.0931875,
+  "end": 585.3731875
+ },
+ {
+  "word": "proves",
+  "start": 585.3731875,
+  "end": 585.6731874999999
+ },
+ {
+  "word": "virtue.",
+  "start": 585.6731874999999,
+  "end": 586.0531874999999
+ },
+ {
+  "word": "It",
+  "start": 586.0531874999999,
+  "end": 586.8331874999999
+ },
+ {
+  "word": "is",
+  "start": 586.8331874999999,
+  "end": 586.9531874999999
+ },
+ {
+  "word": "that",
+  "start": 586.9531874999999,
+  "end": 587.0731874999999
+ },
+ {
+  "word": "has",
+  "start": 587.0131875,
+  "end": 588.0531874999999
+ },
+ {
+  "word": "credibility",
+  "start": 587.0731874999999,
+  "end": 587.4731875
+ },
+ {
+  "word": "a",
+  "start": 588.0531874999999,
+  "end": 588.1731874999999
+ },
+ {
+  "word": "price,",
+  "start": 588.1731874999999,
+  "end": 588.5531874999999
+ },
+ {
+  "word": "and",
+  "start": 588.5531874999999,
+  "end": 589.1331875
+ },
+ {
+  "word": "the",
+  "start": 589.1331875,
+  "end": 589.2931874999999
+ },
+ {
+  "word": "price",
+  "start": 589.2931874999999,
+  "end": 589.6131875
+ },
+ {
+  "word": "is",
+  "start": 589.6131875,
+  "end": 590.1331875
+ },
+ {
+  "word": "paid",
+  "start": 590.1331875,
+  "end": 590.4731875
+ },
+ {
+  "word": "by",
+  "start": 590.4731875,
+  "end": 590.6531875
+ },
+ {
+  "word": "named",
+  "start": 590.6531875,
+  "end": 591.0131875
+ },
+ {
+  "word": "people",
+  "start": 591.0131875,
+  "end": 591.4731875
+ },
+ {
+  "word": "in",
+  "start": 591.4731875,
+  "end": 591.8731875
+ },
+ {
+  "word": "a",
+  "start": 591.8731875,
+  "end": 592.0331874999999
+ },
+ {
+  "word": "definite",
+  "start": 592.0331874999999,
+  "end": 592.3131874999999
+ },
+ {
+  "word": "order.",
+  "start": 592.3131874999999,
+  "end": 593.5731874999999
+ },
+ {
+  "word": "Before",
+  "start": 593.5731874999999,
+  "end": 593.6931874999999
+ },
+ {
+  "word": "the",
+  "start": 593.6931874999999,
+  "end": 593.9131874999999
+ },
+ {
+  "word": "next",
+  "start": 593.9131874999999,
+  "end": 594.1131875
+ },
+ {
+  "word": "shock,",
+  "start": 594.1131875,
+  "end": 594.9131874999999
+ },
+ {
+  "word": "Ask",
+  "start": 595.0131875,
+  "end": 595.1931874999999
+ },
+ {
+  "word": "Who",
+  "start": 595.1931874999999,
+  "end": 595.3931875
+ },
+ {
+  "word": "Stands",
+  "start": 595.3931875,
+  "end": 595.6931874999999
+ },
+ {
+  "word": "Where.",
+  "start": 595.6931874999999,
+  "end": 597.4531874999999
+ },
+ {
+  "word": "Next",
+  "start": 597.4531874999999,
+  "end": 597.7131874999999
+ },
+ {
+  "word": "on",
+  "start": 597.7131874999999,
+  "end": 598.0131875
+ },
+ {
+  "word": "Time",
+  "start": 598.0131875,
+  "end": 598.2731875
+ },
+ {
+  "word": "and",
+  "start": 598.2731875,
+  "end": 598.3931875
+ },
+ {
+  "word": "Ledger,",
+  "start": 598.3931875,
+  "end": 599.2331875
+ },
+ {
+  "word": "the",
+  "start": 599.2331875,
+  "end": 599.3531875
+ },
+ {
+  "word": "petrodollar.",
+  "start": 599.3531875,
+  "end": 599.9331874999999
+ }
+]

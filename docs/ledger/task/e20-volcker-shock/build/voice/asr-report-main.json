@@ -1,0 +1,1532 @@
+{
+ "take": "main",
+ "audio_duration": 599.97,
+ "locked_tokens": 1696,
+ "heard_tokens": 1524,
+ "strict_matched": 1402,
+ "k26_exclusions": [],
+ "deviations": [
+  {
+   "op": "replace",
+   "locked": [
+    "two",
+    "thousand",
+    "twentysix"
+   ],
+   "heard": [
+    "2026"
+   ],
+   "t": 2.02,
+   "ctx": "episode is made, in December 2026, the average 30-year mortgage rate"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "thirtyyear"
+   ],
+   "heard": [
+    "30-year"
+   ],
+   "t": 4.2,
+   "ctx": "in December 2026, the average 30-year mortgage rate in America stands"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "seven",
+    "point",
+    "two",
+    "three",
+    "percent"
+   ],
+   "heard": [
+    "7.23%"
+   ],
+   "t": 6.3,
+   "ctx": "rate in America stands at 7.23%, and consumer prices are rising"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "three",
+    "point",
+    "seven",
+    "percent"
+   ],
+   "heard": [
+    "3.7%"
+   ],
+   "t": 10.1,
+   "ctx": "consumer prices are rising at 3.7% a year. For many buyers,"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightyone"
+   ],
+   "heard": [
+    "1981"
+   ],
+   "t": 18.22,
+   "ctx": "that wall up against October 1981. In the week of the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "ninth"
+   ],
+   "heard": [
+    "9th"
+   ],
+   "t": 20.46,
+   "ctx": "In the week of the 9th of October, the average 30-year"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "thirtyyear"
+   ],
+   "heard": [
+    "30-year"
+   ],
+   "t": 22.18,
+   "ctx": "9th of October, the average 30-year mortgage rate reached 18.63%, the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "point",
+    "six",
+    "three",
+    "percent"
+   ],
+   "heard": [
+    "18.63%"
+   ],
+   "t": 23.66,
+   "ctx": "average 30-year mortgage rate reached 18.63%, the highest in Freddie Mac's"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "a",
+    "one",
+    "hundred",
+    "thousand",
+    "dollar"
+   ],
+   "heard": [
+    "a$100,000"
+   ],
+   "t": 29.04,
+   "ctx": "Freddie Mac's weekly record. On a $100,000 loan, principal and interest alone"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "one",
+    "thousand",
+    "five",
+    "hundred",
+    "and",
+    "fiftynine",
+    "dollars"
+   ],
+   "heard": [
+    "about$1,559"
+   ],
+   "t": 32.62,
+   "ctx": "and interest alone came to about $1,559 a month. At today's 7.23%,"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "seven",
+    "point",
+    "two",
+    "three",
+    "percent"
+   ],
+   "heard": [
+    "7.23%"
+   ],
+   "t": 36.8,
+   "ctx": "about $1,559 a month. At today's 7.23%, the same loan costs about $681."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "six",
+    "hundred",
+    "and",
+    "eightyone",
+    "dollars"
+   ],
+   "heard": [
+    "about$681"
+   ],
+   "t": 39.48,
+   "ctx": "7.23%, the same loan costs about $681. So the question is not"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "locked"
+   ],
+   "t": 72.57,
+   "ctx": "who hold cash, own bonds, locked or already in an old"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "locked"
+   ],
+   "heard": [],
+   "t": 73.43,
+   "ctx": "own bonds, locked or already in an old fixed rate."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "sixth"
+   ],
+   "heard": [
+    "6th"
+   ],
+   "t": 87.47,
+   "ctx": "the Federal Reserve on the 6th of August, 1979. He inherited"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "seventynine"
+   ],
+   "heard": [
+    "1979"
+   ],
+   "t": 88.37,
+   "ctx": "on the 6th of August, 1979. He inherited inflation that was"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eleven",
+    "point",
+    "eight",
+    "percent"
+   ],
+   "heard": [
+    "11.8%"
+   ],
+   "t": 92.17,
+   "ctx": "that was already running at 11.8% a year that month, measured"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "six",
+    "percent"
+   ],
+   "heard": [
+    "6%"
+   ],
+   "t": 97.11,
+   "ctx": "consumer prices, with unemployment at 6%. The old method had been"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "sixth"
+   ],
+   "heard": [
+    "6th"
+   ],
+   "t": 109.45,
+   "ctx": "the method. On Saturday, the 6th of October, 1979, in an"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "seventynine"
+   ],
+   "heard": [
+    "1979"
+   ],
+   "t": 110.41,
+   "ctx": "Saturday, the 6th of October, 1979, in an unscheduled meeting announced"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "and"
+   ],
+   "t": 117.05,
+   "ctx": "controlling the supply of bank and reserves let the federal funds"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "and"
+   ],
+   "heard": [],
+   "t": 118.07,
+   "ctx": "supply of bank and reserves let the federal funds rate"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eleven",
+    "percent"
+   ],
+   "heard": [
+    "11%"
+   ],
+   "t": 123.37,
+   "ctx": "raised the discount rate from 11% to 12% and put an"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "twelve",
+    "percent"
+   ],
+   "heard": [
+    "12%"
+   ],
+   "t": 124.19,
+   "ctx": "discount rate from 11% to 12% and put an 8% marginal"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eight",
+    "percent"
+   ],
+   "heard": [
+    "8%"
+   ],
+   "t": 125.59,
+   "ctx": "to 12% and put an 8% marginal reserve requirement on increases"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "it"
+   ],
+   "t": 156.89,
+   "ctx": "no longer only a price It problem. was an expectation built"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "it"
+   ],
+   "heard": [],
+   "t": 157.93,
+   "ctx": "only a price It problem. was an expectation built into"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eleven",
+    "point",
+    "four",
+    "three",
+    "percent"
+   ],
+   "heard": [
+    "11.43%"
+   ],
+   "t": 183.53,
+   "ctx": "The federal funds rate averaged 11.43% in September 1979. By April"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "seventynine"
+   ],
+   "heard": [
+    "1979"
+   ],
+   "t": 185.67,
+   "ctx": "rate averaged 11.43% in September 1979. By April 1980, it averaged"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eighty"
+   ],
+   "heard": [
+    "1980"
+   ],
+   "t": 187.53,
+   "ctx": "in September 1979. By April 1980, it averaged 17.61%. Then came"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "seventeen",
+    "point",
+    "six",
+    "one",
+    "percent"
+   ],
+   "heard": [
+    "17.61%"
+   ],
+   "t": 188.69,
+   "ctx": "By April 1980, it averaged 17.61%. Then came a sharp first"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eighty"
+   ],
+   "heard": [
+    "1980"
+   ],
+   "t": 196.03,
+   "ctx": "the Carter administration in March 1980, and the Fed eased. That"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eighty"
+   ],
+   "heard": [
+    "1980"
+   ],
+   "t": 201.85,
+   "ctx": "not a footnote. In late 1980, the Fed tightened again, and"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "point",
+    "one",
+    "zero",
+    "percent"
+   ],
+   "heard": [
+    "19.10%"
+   ],
+   "t": 206.87,
+   "ctx": "The federal funds rate averaged 19.10% in June 1981, its highest"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightyone"
+   ],
+   "heard": [
+    "1981"
+   ],
+   "t": 208.97,
+   "ctx": "rate averaged 19.10% in June 1981, its highest monthly average in"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "twenty",
+    "point",
+    "five",
+    "zero",
+    "percent"
+   ],
+   "heard": [
+    "20.50%"
+   ],
+   "t": 215.94,
+   "ctx": "their best business borrowers averaged 20.50% in August 1981. Mortgages followed"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightyone"
+   ],
+   "heard": [
+    "1981"
+   ],
+   "t": 218.12,
+   "ctx": "borrowers averaged 20.50% in August 1981. Mortgages followed the same road."
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "average"
+   ],
+   "t": 221.24,
+   "ctx": "Mortgages followed the same road. average Their for 1981 as a"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "average"
+   ],
+   "heard": [],
+   "t": 222.14,
+   "ctx": "the same road. average Their for 1981 as a whole"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightyone"
+   ],
+   "heard": [
+    "1981"
+   ],
+   "t": 222.3,
+   "ctx": "same road. average Their for 1981 as a whole was 16.64%"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "sixteen",
+    "point",
+    "six",
+    "four",
+    "percent"
+   ],
+   "heard": [
+    "16.64%"
+   ],
+   "t": 224.12,
+   "ctx": "1981 as a whole was 16.64% before the weekly peak of"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "point",
+    "six",
+    "three"
+   ],
+   "heard": [
+    "18.63%"
+   ],
+   "t": 227.66,
+   "ctx": "before the weekly peak of 18.63%. Inflation, meanwhile, refused to fall"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "fourteen",
+    "point",
+    "eight",
+    "percent"
+   ],
+   "heard": [
+    "14.8%"
+   ],
+   "t": 233.98,
+   "ctx": "on command. Consumer prices rose 14.8% in the year to March"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eighty"
+   ],
+   "heard": [
+    "1980"
+   ],
+   "t": 236.7,
+   "ctx": "in the year to March 1980, and 13.5% on average across"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "thirteen",
+    "point",
+    "five",
+    "percent"
+   ],
+   "heard": [
+    "13.5%"
+   ],
+   "t": 237.86,
+   "ctx": "year to March 1980, and 13.5% on average across 1980. Only"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eighty"
+   ],
+   "heard": [
+    "1980"
+   ],
+   "t": 240.1,
+   "ctx": "and 13.5% on average across 1980. Only later did the annual"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "three",
+    "point",
+    "two",
+    "percent"
+   ],
+   "heard": [
+    "3.2%"
+   ],
+   "t": 243.56,
+   "ctx": "the annual average fall to 3.2% in 1983. The cure worked."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightythree"
+   ],
+   "heard": [
+    "1983"
+   ],
+   "t": 244.92,
+   "ctx": "average fall to 3.2% in 1983. The cure worked. It did"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "two"
+   ],
+   "heard": [
+    "2"
+   ],
+   "t": 255.52,
+   "ctx": "starts fell from just over 2 million in 1978 to 1"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "seventyeight"
+   ],
+   "heard": [
+    "1978"
+   ],
+   "t": 256.3,
+   "ctx": "just over 2 million in 1978 to 1 million and 62,000"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "one"
+   ],
+   "heard": [
+    "1"
+   ],
+   "t": 257.6,
+   "ctx": "2 million in 1978 to 1 million and 62,000 in 1982,"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "sixtytwo",
+    "thousand"
+   ],
+   "heard": [
+    "62,000"
+   ],
+   "t": 258.32,
+   "ctx": "1978 to 1 million and 62,000 in 1982, a fall of"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightytwo"
+   ],
+   "heard": [
+    "1982"
+   ],
+   "t": 259.2,
+   "ctx": "1 million and 62,000 in 1982, a fall of about 47%."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "fortyseven",
+    "percent"
+   ],
+   "heard": [
+    "47%"
+   ],
+   "t": 261.16,
+   "ctx": "1982, a fall of about 47%. Builders mailed pieces of 2x4"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "twobyfour"
+   ],
+   "heard": [
+    "2x4"
+   ],
+   "t": 264.28,
+   "ctx": "47%. Builders mailed pieces of 2x4 lumber to the Fed. Car"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "thirty",
+    "percent"
+   ],
+   "heard": [
+    "30%"
+   ],
+   "t": 278.7,
+   "ctx": "jobs. Goods-producing industries held about 30% of employment but suffered 90%"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "ninety",
+    "percent"
+   ],
+   "heard": [
+    "90%"
+   ],
+   "t": 280.58,
+   "ctx": "30% of employment but suffered 90% of job losses in 1982."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightytwo"
+   ],
+   "heard": [
+    "1982"
+   ],
+   "t": 282.16,
+   "ctx": "90% of job losses in 1982. By the end of that"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "twentytwo",
+    "percent"
+   ],
+   "heard": [
+    "22%"
+   ],
+   "t": 286.6,
+   "ctx": "that year, unemployment stood at 22% in residential construction and 24%"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "twentyfour",
+    "percent"
+   ],
+   "heard": [
+    "24%"
+   ],
+   "t": 288.92,
+   "ctx": "22% in residential construction and 24% in autos. For the whole"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "ten",
+    "point",
+    "eight",
+    "percent"
+   ],
+   "heard": [
+    "10.8%"
+   ],
+   "t": 293.02,
+   "ctx": "the whole economy, unemployment reached 10.8% in November and December 1982."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightytwo"
+   ],
+   "heard": [
+    "1982"
+   ],
+   "t": 295.26,
+   "ctx": "10.8% in November and December 1982. Payrolls fell by $2,830,000 between July"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "by",
+    "two",
+    "million",
+    "eight",
+    "hundred",
+    "and",
+    "thirty",
+    "thousand"
+   ],
+   "heard": [
+    "by$2,830,000"
+   ],
+   "t": 297.5,
+   "ctx": "and December 1982. Payrolls fell by $2,830,000 between July 1981 and December"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightyone"
+   ],
+   "heard": [
+    "1981"
+   ],
+   "t": 300.72,
+   "ctx": "Payrolls fell by $2,830,000 between July 1981 and December 1982. Farmers paid"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightytwo"
+   ],
+   "heard": [
+    "1982"
+   ],
+   "t": 302.2,
+   "ctx": "between July 1981 and December 1982. Farmers paid on a slower"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "seventies"
+   ],
+   "heard": [
+    "1970s"
+   ],
+   "t": 306.26,
+   "ctx": "They had borrowed in the 1970s against rising land. Then high"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "twentynine",
+    "percent"
+   ],
+   "heard": [
+    "29%"
+   ],
+   "t": 316.42,
+   "ctx": "real value of farmland fell 29% between 1980 and 1984. In"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eighty"
+   ],
+   "heard": [
+    "1980"
+   ],
+   "t": 317.56,
+   "ctx": "of farmland fell 29% between 1980 and 1984. In Nebraska, it"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightyfour"
+   ],
+   "heard": [
+    "1984"
+   ],
+   "t": 318.4,
+   "ctx": "fell 29% between 1980 and 1984. In Nebraska, it fell to"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eighty"
+   ],
+   "heard": [
+    "1980"
+   ],
+   "t": 321.62,
+   "ctx": "it fell to half its 1980 value. Agricultural bank failures rose"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "seven"
+   ],
+   "heard": [
+    "7"
+   ],
+   "t": 325.18,
+   "ctx": "Agricultural bank failures rose from 7 in 1983 to 32 in"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightythree"
+   ],
+   "heard": [
+    "1983"
+   ],
+   "t": 325.74,
+   "ctx": "failures rose from 7 in 1983 to 32 in 1984 and"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "thirtytwo"
+   ],
+   "heard": [
+    "32"
+   ],
+   "t": 326.92,
+   "ctx": "from 7 in 1983 to 32 in 1984 and 68 in"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightyfour"
+   ],
+   "heard": [
+    "1984"
+   ],
+   "t": 327.7,
+   "ctx": "in 1983 to 32 in 1984 and 68 in 1985. The"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "sixtyeight"
+   ],
+   "heard": [
+    "68"
+   ],
+   "t": 328.74,
+   "ctx": "to 32 in 1984 and 68 in 1985. The shock began"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightyfive"
+   ],
+   "heard": [
+    "1985"
+   ],
+   "t": 329.72,
+   "ctx": "in 1984 and 68 in 1985. The shock began in 1979."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "seventynine"
+   ],
+   "heard": [
+    "1979"
+   ],
+   "t": 332.3,
+   "ctx": "1985. The shock began in 1979. On the farm, the worst"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "and"
+   ],
+   "heard": [
+    "in"
+   ],
+   "t": 343.18,
+   "ctx": "Fed of destroying small business in middle America. One threatened a"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightytwo"
+   ],
+   "heard": [
+    "1982"
+   ],
+   "t": 349.46,
+   "ctx": "governors. By the summer of 1982, the House Majority Leader was"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "taught"
+   ],
+   "t": 360.61,
+   "ctx": "policy. Every earlier stop-and-go cycle taught had markets that pain would"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "taught"
+   ],
+   "heard": [],
+   "t": 361.37,
+   "ctx": "earlier stop-and-go cycle taught had markets that pain would bring"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "ten",
+    "point",
+    "eight",
+    "percent"
+   ],
+   "heard": [
+    "10.8%"
+   ],
+   "t": 365.75,
+   "ctx": "course while unemployment climbed toward 10.8% was how the Fed proved"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "cost"
+   ],
+   "heard": [
+    "costs",
+    "be"
+   ],
+   "t": 371.05,
+   "ctx": "and also why the human costs be cannot separated from the credibility"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "be"
+   ],
+   "heard": [],
+   "t": 371.93,
+   "ctx": "the human costs be cannot separated from the credibility it"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "saver"
+   ],
+   "heard": [
+    "savers"
+   ],
+   "t": 375.09,
+   "ctx": "the credibility it purchased. The savers stood on both sides of"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "depositrate",
+    "ceilings"
+   ],
+   "heard": [
+    "deposit",
+    "rate",
+    "ceiling"
+   ],
+   "t": 377.49,
+   "ctx": "both sides of the line. Deposit rate ceiling still limited what banks and"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "seventynine"
+   ],
+   "heard": [
+    "1979"
+   ],
+   "t": 384.69,
+   "ctx": "to the small saver in 1979. If your money stayed in"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "thirtysix"
+   ],
+   "heard": [
+    "36"
+   ],
+   "t": 397.35,
+   "ctx": "rates. Their number grew from 36 in 1975 to 90 in"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "seventyfive"
+   ],
+   "heard": [
+    "1975"
+   ],
+   "t": 398.17,
+   "ctx": "number grew from 36 in 1975 to 90 in 1980. And"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "ninety"
+   ],
+   "heard": [
+    "90"
+   ],
+   "t": 399.43,
+   "ctx": "from 36 in 1975 to 90 in 1980. And three-month Treasury"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eighty"
+   ],
+   "heard": [
+    "1980"
+   ],
+   "t": 400.19,
+   "ctx": "in 1975 to 90 in 1980. And three-month Treasury bills averaged"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "fifteen",
+    "point",
+    "five",
+    "one",
+    "percent"
+   ],
+   "heard": [
+    "15.51%"
+   ],
+   "t": 403.01,
+   "ctx": "And three-month Treasury bills averaged 15.51% in August 1981. Congress began"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightyone"
+   ],
+   "heard": [
+    "1981"
+   ],
+   "t": 405.25,
+   "ctx": "bills averaged 15.51% in August 1981. Congress began phasing out the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eighty"
+   ],
+   "heard": [
+    "1980"
+   ],
+   "t": 408.69,
+   "ctx": "phasing out the ceilings in 1980, and in 1982, it allowed"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightytwo"
+   ],
+   "heard": [
+    "1982"
+   ],
+   "t": 410.17,
+   "ctx": "ceilings in 1980, and in 1982, it allowed deposit accounts that"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "looked"
+   ],
+   "t": 433.65,
+   "ctx": "peak locked in yields that looked later extraordinary. The 10-year Treasury"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "looked"
+   ],
+   "heard": [],
+   "t": 434.41,
+   "ctx": "in yields that looked later extraordinary. The 10-year Treasury yield"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "tenyear"
+   ],
+   "heard": [
+    "10-year"
+   ],
+   "t": 436.25,
+   "ctx": "that looked later extraordinary. The 10-year Treasury yield averaged 15.32% in"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "fifteen",
+    "point",
+    "three",
+    "two",
+    "percent"
+   ],
+   "heard": [
+    "15.32%"
+   ],
+   "t": 437.61,
+   "ctx": "The 10-year Treasury yield averaged 15.32% in September 1981. By December"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightyone"
+   ],
+   "heard": [
+    "1981"
+   ],
+   "t": 440.15,
+   "ctx": "yield averaged 15.32% in September 1981. By December 1982, it averaged"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightytwo"
+   ],
+   "heard": [
+    "1982"
+   ],
+   "t": 442.23,
+   "ctx": "in September 1981. By December 1982, it averaged 10.54%. So the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "ten",
+    "point",
+    "five",
+    "four",
+    "percent"
+   ],
+   "heard": [
+    "10.54%"
+   ],
+   "t": 443.77,
+   "ctx": "By December 1982, it averaged 10.54%. So the bonds bought at"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "dollars"
+   ],
+   "t": 463.05,
+   "ctx": "foreign travel cheaper for those dollars, with while it made American"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "dollars"
+   ],
+   "heard": [],
+   "t": 464.15,
+   "ctx": "cheaper for those dollars, with while it made American farm"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightytwo",
+    "consumerprice"
+   ],
+   "heard": [
+    "1982",
+    "consumer",
+    "price"
+   ],
+   "t": 480.59,
+   "ctx": "one of them. By October 1982, consumer price inflation had fallen to 5.1%"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "five",
+    "point",
+    "one",
+    "percent"
+   ],
+   "heard": [
+    "5.1%"
+   ],
+   "t": 483.25,
+   "ctx": "price inflation had fallen to 5.1% over the year, and the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nine",
+    "point",
+    "seven",
+    "one",
+    "percent"
+   ],
+   "heard": [
+    "9.71%"
+   ],
+   "t": 486.79,
+   "ctx": "the federal funds rate averaged 9.71% that month and 9.20% in"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nine",
+    "point",
+    "two",
+    "zero",
+    "percent"
+   ],
+   "heard": [
+    "9.20%"
+   ],
+   "t": 489.03,
+   "ctx": "averaged 9.71% that month and 9.20% in November. The Fed let"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "one",
+    "million",
+    "seven",
+    "hundred",
+    "and",
+    "three",
+    "thousand"
+   ],
+   "heard": [
+    "1,703,000"
+   ],
+   "t": 494.43,
+   "ctx": "fall. Housing starts rebounded to 1,703,000 in 1983, and unemployment began"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightythree"
+   ],
+   "heard": [
+    "1983"
+   ],
+   "t": 496.22,
+   "ctx": "starts rebounded to 1,703,000 in 1983, and unemployment began its decline"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightythree"
+   ],
+   "heard": [
+    "1983"
+   ],
+   "t": 500.58,
+   "ctx": "from the peak. In June 1983, President Reagan announced that he"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightyseven"
+   ],
+   "heard": [
+    "1987"
+   ],
+   "t": 506.42,
+   "ctx": "and Volcker served until August 1987. So, settle the account. Who"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "point",
+    "six",
+    "three",
+    "percent"
+   ],
+   "heard": [
+    "18.63%"
+   ],
+   "t": 512.14,
+   "ctx": "paid? The new homebuyer at 18.63%? The builder whose starts vanished?"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "ninety",
+    "percent"
+   ],
+   "heard": [
+    "90%"
+   ],
+   "t": 518.82,
+   "ctx": "and auto worker inside the 90%. The farmer whose land fell"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "twentynine",
+    "percent"
+   ],
+   "heard": [
+    "29%"
+   ],
+   "t": 521.6,
+   "ctx": "farmer whose land fell by 29% in real terms while his"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "fifteen",
+    "point",
+    "three",
+    "two",
+    "percent"
+   ],
+   "heard": [
+    "15.32%"
+   ],
+   "t": 536.22,
+   "ctx": "rates. The bond buyer at 15.32%. And later, everyone who borrowed,"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "equally"
+   ],
+   "t": 551.5,
+   "ctx": "and the receipt was not equally. shared That is why the"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "equally"
+   ],
+   "heard": [],
+   "t": 553.02,
+   "ctx": "receipt was not equally. shared That is why the present"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "seven",
+    "percent"
+   ],
+   "heard": [
+    "7%"
+   ],
+   "t": 557.0,
+   "ctx": "matters. A mortgage rate above 7% with inflation at 3.7% is"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "three",
+    "point",
+    "seven",
+    "percent"
+   ],
+   "heard": [
+    "3.7%"
+   ],
+   "t": 558.96,
+   "ctx": "above 7% with inflation at 3.7% is not 1981. But the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "nineteen",
+    "eightyone"
+   ],
+   "heard": [
+    "1981"
+   ],
+   "t": 561.0,
+   "ctx": "inflation at 3.7% is not 1981. But the ledger question is"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "landrich"
+   ],
+   "heard": [
+    "land",
+    "rich"
+   ],
+   "t": 579.33,
+   "ctx": "capped saver or market saver, land rich and cash poor, or liquid"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "cashpoor"
+   ],
+   "heard": [
+    "cash",
+    "poor"
+   ],
+   "t": 580.05,
+   "ctx": "market saver, land rich and cash poor, or liquid and patient. Volcker's"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "has"
+   ],
+   "t": 587.01,
+   "ctx": "proves virtue. It is that has credibility a price, and the"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "has"
+   ],
+   "heard": [],
+   "t": 588.05,
+   "ctx": "It is that has credibility a price, and the price"
+  }
+ ]
+}
