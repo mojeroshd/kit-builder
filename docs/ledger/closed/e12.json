@@ -1,0 +1,1069 @@
+{
+ "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
+ "archive_tag": "archive/closed-packets-2026-12-11",
+ "claim_rows": 51,
+ "claim_sources": [],
+ "episode": 12,
+ "film_sha256": null,
+ "licences": [
+  {
+   "credit": "Senate Document 784 \u00b7 January 1911",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "license": "Public domain"
+  },
+  {
+   "credit": "The New Aldrich Currency System (1911)",
+   "license": "Public domain"
+  },
+  {
+   "credit": "United States Statutes at Large \u00b7 35 Stat. 546",
+   "license": "Public domain"
+  },
+  {
+   "credit": "United States Statutes at Large \u00b7 35 Stat. 552",
+   "license": "Public domain"
+  },
+  {
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 258",
+   "license": "Public domain"
+  },
+  {
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 260",
+   "license": "Public domain"
+  },
+  {
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 265",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Official Proceedings \u00b7 Democratic National Convention, 1912",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Leslie's Weekly \u00b7 October 19, 1916",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Nathaniel Wright Stephenson \u00b7 Nelson W. Aldrich (1930)",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Ohio History Connection via DPLA \u00b7 Public domain",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Historic American Buildings Survey \u00b7 Library of Congress",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Smithsonian National Numismatic Collection",
+   "license": "Public domain"
+  },
+  {
+   "credit": "National Archives \u00b7 Public domain",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Harris & Ewing \u00b7 Library of Congress",
+   "license": "Public domain"
+  },
+  {
+   "credit": "National Photo Company \u00b7 Library of Congress",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Pach Brothers (1912) \u00b7 Public domain",
+   "license": "Public domain"
+  },
+  {
+   "credit": "George Grantham Bain Collection \u00b7 Library of Congress",
+   "license": "Public domain"
+  },
+  {
+   "credit": "US Government photograph (1937) \u00b7 Public domain",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Udo Keppler \u00b7 Puck magazine (1904) \u00b7 Library of Congress",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Stewart Butterfield \u00b7 Wikimedia Commons",
+   "license": "CC BY 2.0"
+  },
+  {
+   "credit": "US War Department (1910) \u00b7 Public domain",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Rand McNally (1920) \u00b7 Library of Congress",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Reserve Bank Organization Committee (1914)",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 January 1911",
+   "file": "doc-plan-title.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-jan.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-outline2.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-outline.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-capital.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-membership.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-shares.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-deposits.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-rediscount.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-rate.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-notes.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-cover.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-cover-tax.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-reserve.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-reserve-tax.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-reserve-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-board.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-governor.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-governor-exec.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-archive.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-archive-vote.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-archive-branch.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-capital-head.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-final.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-jan2.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-functions.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "The New Aldrich Currency System (1911)",
+   "file": "doc-plan-ledger.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "The New Aldrich Currency System (1911)",
+   "file": "doc-plan-ledger-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "The New Aldrich Currency System (1911)",
+   "file": "doc-plan-ledger-crop2.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "The New Aldrich Currency System (1911)",
+   "file": "doc-plan-ledger-crop3.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-dividend.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "file": "doc-plan-notes2.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "United States Statutes at Large \u00b7 35 Stat. 546",
+   "file": "doc-av-act.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "United States Statutes at Large \u00b7 35 Stat. 552",
+   "file": "doc-av-sum.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 258",
+   "file": "doc-fedact-dividend.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 258",
+   "file": "doc-fedact-shares.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 260",
+   "file": "doc-fedact-board.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 265",
+   "file": "doc-fedact-notes.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Official Proceedings \u00b7 Democratic National Convention, 1912",
+   "file": "doc-platform-1912.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Leslie's Weekly \u00b7 October 19, 1916",
+   "file": "doc-forbes-1916.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Leslie's Weekly \u00b7 October 19, 1916",
+   "file": "doc-forbes-head.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Nathaniel Wright Stephenson \u00b7 Nelson W. Aldrich (1930)",
+   "file": "doc-stephenson.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "file": "photo-railcar.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain",
+   "file": "photo-jekyll-club.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Ohio History Connection via DPLA \u00b7 Public domain",
+   "file": "photo-ledger-page.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "file": "photo-ny-1907.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Historic American Buildings Survey \u00b7 Library of Congress",
+   "file": "photo-first-bank-portico.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress",
+   "file": "photo-subtreasury.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "file": "photo-treasury-bldg.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain",
+   "file": "photo-jekyll-night.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress",
+   "file": "photo-bank-bldg.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Smithsonian National Numismatic Collection",
+   "file": "photo-natbank-note.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "National Archives \u00b7 Public domain",
+   "file": "photo-gold-vault.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Harris & Ewing \u00b7 Library of Congress",
+   "file": "photo-aldrich.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "file": "photo-newspapers.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain",
+   "file": "photo-jekyll-day.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress",
+   "file": "photo-capitol-night.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain",
+   "file": "photo-jekyll-ferry.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress",
+   "file": "photo-capitol-band.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "National Photo Company \u00b7 Library of Congress",
+   "file": "photo-senate.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Pach Brothers (1912) \u00b7 Public domain",
+   "file": "photo-wilson.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain",
+   "file": "photo-jekyll-porch.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Harris & Ewing \u00b7 Library of Congress",
+   "file": "photo-owen.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "National Photo Company \u00b7 Library of Congress",
+   "file": "photo-warburg.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "National Photo Company \u00b7 Library of Congress",
+   "file": "photo-glass-trim.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "George Grantham Bain Collection \u00b7 Library of Congress",
+   "file": "photo-capitol-1913.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "George Grantham Bain Collection \u00b7 Library of Congress",
+   "file": "photo-capitol-1913-crop.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "US Government photograph (1937) \u00b7 Public domain",
+   "file": "photo-eccles.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Harris & Ewing \u00b7 Library of Congress",
+   "file": "photo-fed-signing.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Harris & Ewing \u00b7 Library of Congress",
+   "file": "photo-vanderlip.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Udo Keppler \u00b7 Puck magazine (1904) \u00b7 Library of Congress",
+   "file": "photo-puck-cartoon.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress",
+   "file": "photo-subtreasury-crop.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Stewart Butterfield \u00b7 Wikimedia Commons",
+   "file": "photo-books.jpg",
+   "license": "CC BY 2.0"
+  },
+  {
+   "credit": "Smithsonian National Numismatic Collection",
+   "file": "photo-double-eagle.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "US War Department (1910) \u00b7 Public domain",
+   "file": "map-reserve-pyramid.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Rand McNally (1920) \u00b7 Library of Congress",
+   "file": "map-districts.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Reserve Bank Organization Committee (1914)",
+   "file": "map-fed-districts.jpg",
+   "license": "Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-railcar.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "asset": {
+    "file": "photo-jekyll-club.jpg"
+   },
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-title.png"
+   },
+   "credit": "Senate Document 784 \u00b7 January 1911"
+  },
+  {
+   "asset": {
+    "file": "photo-ledger-page.jpg"
+   },
+   "credit": "Ohio History Connection via DPLA \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-ny-1907.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "asset": {
+    "file": "photo-first-bank-portico.jpg"
+   },
+   "credit": "Historic American Buildings Survey \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "photo-subtreasury.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "photo-subtreasury-crop.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "photo-jekyll-night.jpg"
+   },
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-bank-bldg.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "photo-natbank-note.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "asset": {
+    "file": "map-reserve-pyramid.jpg"
+   },
+   "credit": "US War Department (1910) \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-gold-vault.jpg"
+   },
+   "credit": "National Archives \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-av-act.jpg"
+   },
+   "credit": "United States Statutes at Large \u00b7 35 Stat. 546"
+  },
+  {
+   "asset": {
+    "file": "photo-aldrich.jpg"
+   },
+   "credit": "Harris & Ewing \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "doc-av-sum.jpg"
+   },
+   "credit": "United States Statutes at Large \u00b7 35 Stat. 552"
+  },
+  {
+   "asset": {
+    "file": "photo-newspapers.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-jan.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-outline2.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-outline.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-deposits.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-capital.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-membership.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-shares.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "map-districts.jpg"
+   },
+   "credit": "Rand McNally (1920) \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-rediscount.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-rate.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-notes.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-cover.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-reserve.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-reserve-tax.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "photo-jekyll-day.jpg"
+   },
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-capitol-night.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-board.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-governor.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-archive-branch.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-archive-vote.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-archive.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-governor-exec.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "photo-vanderlip.jpg"
+   },
+   "credit": "Harris & Ewing \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "photo-jekyll-ferry.jpg"
+   },
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-capitol-band.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-jan2.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "photo-senate.jpg"
+   },
+   "credit": "National Photo Company \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-capital-head.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-platform-1912.jpg"
+   },
+   "credit": "Official Proceedings \u00b7 Democratic National Convention, 1912"
+  },
+  {
+   "asset": {
+    "file": "photo-wilson.jpg"
+   },
+   "credit": "Pach Brothers (1912) \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-final.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "photo-jekyll-porch.jpg"
+   },
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-owen.jpg"
+   },
+   "credit": "Harris & Ewing \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "photo-warburg.jpg"
+   },
+   "credit": "National Photo Company \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "photo-glass-trim.jpg"
+   },
+   "credit": "National Photo Company \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-ledger.png"
+   },
+   "credit": "The New Aldrich Currency System (1911)"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-ledger-crop.png"
+   },
+   "credit": "The New Aldrich Currency System (1911)"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-dividend.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "photo-capitol-1913-crop.jpg"
+   },
+   "credit": "George Grantham Bain Collection \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-ledger-crop2.png"
+   },
+   "credit": "The New Aldrich Currency System (1911)"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-notes2.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-ledger-crop3.png"
+   },
+   "credit": "The New Aldrich Currency System (1911)"
+  },
+  {
+   "asset": {
+    "file": "photo-eccles.jpg"
+   },
+   "credit": "US Government photograph (1937) \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-fed-signing.jpg"
+   },
+   "credit": "Harris & Ewing \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "map-fed-districts.jpg"
+   },
+   "credit": "Reserve Bank Organization Committee (1914)"
+  },
+  {
+   "asset": {
+    "file": "doc-fedact-dividend.jpg"
+   },
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 258"
+  },
+  {
+   "asset": {
+    "file": "doc-fedact-board.jpg"
+   },
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 260"
+  },
+  {
+   "asset": {
+    "file": "doc-fedact-notes.jpg"
+   },
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 265"
+  },
+  {
+   "asset": {
+    "file": "photo-books.jpg"
+   },
+   "credit": "Stewart Butterfield \u00b7 Wikimedia Commons"
+  },
+  {
+   "asset": {
+    "file": "doc-plan-functions.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "asset": {
+    "file": "doc-forbes-1916.png"
+   },
+   "credit": "Leslie's Weekly \u00b7 October 19, 1916"
+  },
+  {
+   "asset": {
+    "file": "doc-stephenson.jpg"
+   },
+   "credit": "Nathaniel Wright Stephenson \u00b7 Nelson W. Aldrich (1930)"
+  },
+  {
+   "asset": {
+    "file": "photo-puck-cartoon.jpg"
+   },
+   "credit": "Udo Keppler \u00b7 Puck magazine (1904) \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "doc-forbes-head.png"
+   },
+   "credit": "Leslie's Weekly \u00b7 October 19, 1916"
+  },
+  {
+   "asset": {
+    "file": "photo-capitol-1913.jpg"
+   },
+   "credit": "George Grantham Bain Collection \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "photo-double-eagle.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "asset": {
+    "file": "photo-treasury-bldg.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  }
+ ],
+ "manifest": {
+  "docs/ledger/task/e12-jekyll-island/attestations-scene-sample.json": "4843ebafbce3fb53c202099ff35a346ef0698fbf0b44a014a39f1c54849a91f7",
+  "docs/ledger/task/e12-jekyll-island/build/bands-plan.md": "1b5c069c6a991dd059c9a8d4ec6e9ec3226d430a8676630896e0c1327a484ddf",
+  "docs/ledger/task/e12-jekyll-island/build/build_audio_e12.py": "b5636c969dbf3c1af966eab3c6468db8de0ed1d85c9fa117983ba92b2dc3ab8d",
+  "docs/ledger/task/e12-jekyll-island/build/build_samples_e12.py": "a50e0be841897773510e716b0a4586d4b6970425447747799675e726fd4eb4e9",
+  "docs/ledger/task/e12-jekyll-island/build/build_shotlist.py": "de8f37d3c6c9e6edc58e00e0f16e35a3dc615af66d33fd7781e25111bcbd2d3a",
+  "docs/ledger/task/e12-jekyll-island/build/cap_asset_sizes.py": "1f35a53c5dbae4c384f41958fec0dd3211e104ddc9b2b2c3b928a696ddbdb1f9",
+  "docs/ledger/task/e12-jekyll-island/build/design.md": "4d9f77ca9a897ff4aa7eb2945de7663ccfe4f051b55316b0142f5c28ceafc691",
+  "docs/ledger/task/e12-jekyll-island/build/extract_stills.py": "d0155ed9f5c4101693348568bed2dc5f67377b26f5d2b8d1af2f7d491a27aa7d",
+  "docs/ledger/task/e12-jekyll-island/build/face-measurements.json": "0bd8856c8f102518ddd89765bf55531c68b729db08d8187a4e500d80626c8923",
+  "docs/ledger/task/e12-jekyll-island/build/face_audit_all.py": "fb217dcc33e17523b4d59ce389fd7181500a6db6a8120ffa75a73fc817c38faa",
+  "docs/ledger/task/e12-jekyll-island/build/face_check_shots.py": "3c2f722bc6d6095210dcce026098506c930854c8136f36bfaf6bfb115339c7c0",
+  "docs/ledger/task/e12-jekyll-island/build/gate5/ARCHIVE-NOTE.md": "f23b8cc2cfc1fe38d9e68e5a6d1a7724f28151f1a5e00cd46f9ca172ce0a085c",
+  "docs/ledger/task/e12-jekyll-island/build/gate5/driver-full.sh": "3c506b6ffa1a4581c92bd1e6fef1c107823f78e47cd252edc09eaf3f0dea3d5a",
+  "docs/ledger/task/e12-jekyll-island/build/gate5/driver-smoke.sh": "a8044c55a7133d23f30a51db2e74b71f6794510b262383c922a60ca4d9ff7fd6",
+  "docs/ledger/task/e12-jekyll-island/build/gate5/gemini-qc-report-2.json": "2bb4386dc8301caae8ab84535698e26f6adfb41c5f2ee42b9eab31d3a10819e7",
+  "docs/ledger/task/e12-jekyll-island/build/gate5/gemini-qc-report-3.json": "acaed848059f90df6dad7dec398114163340d92eb96030801f744048e6c70fb4",
+  "docs/ledger/task/e12-jekyll-island/build/gate5/gemini-qc-report-4.json": "acaed848059f90df6dad7dec398114163340d92eb96030801f744048e6c70fb4",
+  "docs/ledger/task/e12-jekyll-island/build/gate5/gemini-qc-report.json": "b607a49e6d250ce0e7ecd77d197dfbca0354d0bccce50be9e041fa4f1586b56b",
+  "docs/ledger/task/e12-jekyll-island/build/gate5/pull_film.sh": "cf24f6100e5572eb55e0e121a489bb35f96992a99d119d56b8248e194b015ed8",
+  "docs/ledger/task/e12-jekyll-island/build/gate5/push.sh": "06ef132389c5a6a0b332c904d5b75956caaecc2b9bdad4be794c5cb63a90a5a1",
+  "docs/ledger/task/e12-jekyll-island/build/gate5/run-record.json": "0aa4303c6074a52a246a115893f066e46354f32ee3f38c099f5446c3002bcd9a",
+  "docs/ledger/task/e12-jekyll-island/build/gen_pool_src.py": "29333b5676812e8d46c818cba951e2605a4a36efdb9306e92ef8a95a66507e75",
+  "docs/ledger/task/e12-jekyll-island/build/make_corrected_asr.py": "862bc688c96119811f56eea5d421cfd5814421e22dfb97a135aa8eed3e723eaa",
+  "docs/ledger/task/e12-jekyll-island/build/make_cues.py": "6a84fcc9fa9b194e077a6cc87379d8b9559b300266ec3fd0af06087d3e6a19c4",
+  "docs/ledger/task/e12-jekyll-island/build/manifest-docs.md": "03d4c1574016c9dca1800437b29442bdf866cd3cfffead2b466847ffd241eb0e",
+  "docs/ledger/task/e12-jekyll-island/build/manifest-photos.md": "e29f07cfa1348f7ad9cecd0b40c31487d5b83744a8ce3d7c922429e5d9fa54f0",
+  "docs/ledger/task/e12-jekyll-island/build/measure_faces.py": "4e945da417ac141fce1a487924e3699a10806d993ba84fff951203b755c8d691",
+  "docs/ledger/task/e12-jekyll-island/build/pool-src.json": "26cddffb63f21bd82fdb9ef9e18802522f2c7df84bcbf878cc338edabd9fd308",
+  "docs/ledger/task/e12-jekyll-island/build/prep_project.py": "337ae6b54db3c4e9d07275212ec9cf5eecd9949ce57f106a35d96cae884eeb53",
+  "docs/ledger/task/e12-jekyll-island/build/render_stills.py": "8bb4a569ba150f0c7bf1ed7305d293166e648e41c7b79dece1cf3606256741cc",
+  "docs/ledger/task/e12-jekyll-island/build/spec.py": "d8966dae8663c9439c49e54dc9297011d91597680ea7e2aa09bb483232b05931",
+  "docs/ledger/task/e12-jekyll-island/claim-ledger.csv": "72ebdb28d832f57c09559dfeb7ac987359014768252ebf487f677758ba47a425",
+  "docs/ledger/task/e12-jekyll-island/cold-review-samples.json": "e9827dc4c65bd3d13842a99e29edcd69226c0d43c03aa44cc3139a4594f53b28",
+  "docs/ledger/task/e12-jekyll-island/cold-review-triage-samples.md": "2aed770ace157fc9c525ce03ff490a84c948c9a0eb675757ddbc455589a22e39",
+  "docs/ledger/task/e12-jekyll-island/comparison-attestations.json": "2d228e7ca28614f24feabd6a8872edb0855e1c7d2684d91e76778174612f69cc",
+  "docs/ledger/task/e12-jekyll-island/comparison.md": "b00c81fcdef00e1c57513693cb4a2c9ec9f9506341a7800330d86672cb229734",
+  "docs/ledger/task/e12-jekyll-island/e12-06-event.png": "653db844682e49f49985f51f88a650a5a653747fa458b69a47f45a4217f009a5",
+  "docs/ledger/task/e12-jekyll-island/e12-51-event.png": "5fccd8edcf553cee439b9a055135d4dad99e23c76a1a561582764f59aab8dba4",
+  "docs/ledger/task/e12-jekyll-island/episode-state.json": "f54a6279f2dbce07a3fc3b3349ade64f755ac13d59d169ef2fdd245d68767157",
+  "docs/ledger/task/e12-jekyll-island/face-adjudications.json": "f17cac5eec5a0a7b68acb433386400332d7a26487032a34eaa426404990e316c",
+  "docs/ledger/task/e12-jekyll-island/gate2-verifications.md": "f9d04f52d1cbfc0d4c29ac6f2f4c596b4078384c409b1224a324169416720ed9",
+  "docs/ledger/task/e12-jekyll-island/gate5-council-ruling.md": "cc7d55ec9a5145e11faeb6cfab6edf60d233c0e0223fe3c163abd10a6a44f6af",
+  "docs/ledger/task/e12-jekyll-island/gate5/check_render-outcomes.json": "aff29d07f77a118697d4863af5290cecc58175ee2198425b9110709a77598d23",
+  "docs/ledger/task/e12-jekyll-island/gate5/full-adjudication-addendum-2.md": "e89be3eed00ed1cb1ac98f5ebd1b520b03de03600773871ff97f0fbe946d654c",
+  "docs/ledger/task/e12-jekyll-island/gate5/full-adjudication-addendum.md": "be932e2b83620181543ec817bffd088424c9af4cefce8f52b31049680210803f",
+  "docs/ledger/task/e12-jekyll-island/gate5/full-adjudication.md": "518ff0da8fa3d8230c28f40fbbc0cca1802116a5ddd1ed60b675ce03afe9019d",
+  "docs/ledger/task/e12-jekyll-island/gate5/shora-full-duck-reply.md": "bad5e6ca82e39a145e5eab729c02561fb8ade011b8a145eb21c5d928da82e052",
+  "docs/ledger/task/e12-jekyll-island/gate5/shora-full-reply.md": "98995e4873e62bfebe5c10d2d84973f9bcab0ad7de5b2f67a41adabd2f61b43e",
+  "docs/ledger/task/e12-jekyll-island/gate5/shora-full-sim-reply.md": "632efd89bc7df97eb9eda19637ba19d867152c3dd3c3bcd3d814dec37fb1a971",
+  "docs/ledger/task/e12-jekyll-island/gate5/shora-full-synthesis.md": "da29b79c9da05200109eba8ad1285cd3562b96cbde66944fb4e04a795c9ed8a9",
+  "docs/ledger/task/e12-jekyll-island/gate5/smoke-adjudication.md": "b103cae4280bb6720cb785564f95ef31e71db8316266383ff8f800de79a3d7ac",
+  "docs/ledger/task/e12-jekyll-island/gate5/upload-record.json": "7ed8073503327e619f2c25ef6a7578a735b0ad6571d75c2a8a39258cd7f1eab7",
+  "docs/ledger/task/e12-jekyll-island/manifest-540p.json": "9c0f5dc36c9b0da12c059c6aea98737c28f901bd1752012167fd4e85abe505c8",
+  "docs/ledger/task/e12-jekyll-island/manifest.json": "09e84b379eddf86b007f8f2e0a35100766212e8a696607a799f95ac5368ac1b1",
+  "docs/ledger/task/e12-jekyll-island/narration-alignment.json": "21d80189b8ff6a4caa5d9b758e2628d9acf9e3ae13164724a5d27c5d45b61930",
+  "docs/ledger/task/e12-jekyll-island/narration-claims.md": "7accb4e85dcb7d96e169be5a18b04970bc45a05b2cf6f02b4dc40f1fa3cf678e",
+  "docs/ledger/task/e12-jekyll-island/narration-draft.md": "bd70d33d9bc8d800bb8c129354c53ade9a52686d2b13a7f89161ff9a9965b1d1",
+  "docs/ledger/task/e12-jekyll-island/narration-proofing.md": "d792c8f2157a63c9e73b02c1808ba6e7a88cbb5ca3c34257d4830c35fe56dbbb",
+  "docs/ledger/task/e12-jekyll-island/narration.md": "b75b741de6ffa782d058803b0dab0a01fd332273416d4b81906de0fabc37fca0",
+  "docs/ledger/task/e12-jekyll-island/pool.json": "0321d19ed4586e667b5a56fe50c1bfa7d7589823985e63775742b74c47a00bae",
+  "docs/ledger/task/e12-jekyll-island/preflight-record.json": "0b25c8685a428ee8ec9ee089a9a76427afa8c121798ea94d3006008dfc07e546",
+  "docs/ledger/task/e12-jekyll-island/proof-allowlist.txt": "e6b96bb45a85182e1ff6721adabd34be9f14673874dd05526d07e766f0d3502e",
+  "docs/ledger/task/e12-jekyll-island/publication-package.md": "f0c4628f725bbea8c45caa61ab395a173aa31a398d490a93c9c151899661f127",
+  "docs/ledger/task/e12-jekyll-island/publication-record.md": "ccc5504915f1201176e850f3ec773eaeea8134492b325d6c7b19dfdfae366255",
+  "docs/ledger/task/e12-jekyll-island/quotes-plan.json": "6c147c372e9fb9029d587876cbf99dd9eefff6d88370ba6055405c5df79974ec",
+  "docs/ledger/task/e12-jekyll-island/redteam-adjudication.md": "7b91d4159b07b82f530f6e68e704346f7dbc21c9c5f3ed2dc2ac5aeac81a9022",
+  "docs/ledger/task/e12-jekyll-island/redteam-prompt.md": "2ac2ee23760600a3f0fdde2028594dd021ce1445a84a0105d9dfc8ee374bfb4d",
+  "docs/ledger/task/e12-jekyll-island/research-brief.md": "a35ebb8adaffee1d75eb273361e1ce8523cc1257cc7b30dadafcb0456a475b71",
+  "docs/ledger/task/e12-jekyll-island/scene-sample-record.json": "03916b386c7fbe6fa39cdd4f35656469523f00d634bfa31600c2d10ac2b92404",
+  "docs/ledger/task/e12-jekyll-island/shora-topic-record.md": "de928d0b8533784bd1dbbc670eb4ebcf8f03eb5a3aa23aa330795d31100ac85c",
+  "docs/ledger/task/e12-jekyll-island/shotlist.json": "bf6727030199e477c80d502b5b227ca12cb4335849c27a4de311bf531b8d9dce",
+  "docs/ledger/task/e12-jekyll-island/stills-pack.json": "a885a107cd418130c96e2a4608572060c0688a8cebbd48d10b3cb8530ba35bfb",
+  "docs/ledger/task/e12-jekyll-island/stills-review.json": "d8bac0ed8c415bd5cbdf5753e3ade162dfbfd3d992e7ca6ad5468df0526c897b",
+  "docs/ledger/task/e12-jekyll-island/stills-triage.md": "089c873bfd5545b6a168f2db06c925fa9cec28ed580c0358ef9b395405fd8496",
+  "docs/ledger/task/e12-jekyll-island/topic-attestations.json": "e50ea548545826213b5230de4703211a49c9e6c41a2de8d92ccba8f7f58a7f42",
+  "docs/ledger/task/e12-jekyll-island/topic-prep.md": "684635b8fb2be66526871f4028d6a4c961410d6f0595faf38f4f3f8f1c75e0ff",
+  "docs/ledger/task/e12-jekyll-island/tts-journal.jsonl": "7d9d2e1c7ffc9a97594fb7a57adccb933de687fb2a58bd6ec01574a728a951c2",
+  "docs/ledger/task/e12-jekyll-island/voice.md": "c68ed0f9487ae3bd6a6acdce0a9aebee8622b9e4693408495bb6b55c783af6db",
+  "docs/ledger/task/e12-jekyll-island/x1-recheck.md": "e455ed35b78985df3b749f34ab0009597fac989f48f60517fe798868a20a0197",
+  "docs/ledger/task/e12-jekyll-island/x1-review.md": "45778070ac2ca26e020b4a4193ab65c84f592821acba0ca43d44ef4345143969",
+  "docs/ledger/task/e12-jekyll-island/x4-duration-plan.md": "62c48da8f6691778f734ffb7ff1f79f387215329444a6718fed4d9ecabb49995",
+  "docs/ledger/task/e12-jekyll-island/x7-quotes-plan.md": "f5826f00a7ba54351d2d8c900a34f20814d4c430e8408a9977ed8b0c2e5cd31c"
+ },
+ "packet_dir": "docs/ledger/task/e12-jekyll-island",
+ "publish_date": null,
+ "record": "docs/ledger/task/e12-jekyll-island/episode-state.json",
+ "record_state_sha256": "236094a982fbb46a2deb7c15ecb87b8aef823194a68e4b9c444387cf75986cc3",
+ "stages": {
+  "comparison": {
+   "artifact": "comparison.md",
+   "date": "2026-11-30",
+   "sha256": "b00c81fcdef00e1c57513693cb4a2c9ec9f9506341a7800330d86672cb229734"
+  },
+  "scene_sample": {
+   "artifact": "scene-sample-record.json",
+   "date": "2026-12-01",
+   "sha256": "03916b386c7fbe6fa39cdd4f35656469523f00d634bfa31600c2d10ac2b92404"
+  },
+  "text_lock": {
+   "artifact": "narration.md",
+   "date": "2026-11-30",
+   "sha256": "b75b741de6ffa782d058803b0dab0a01fd332273416d4b81906de0fabc37fca0"
+  },
+  "topic": {
+   "artifact": "research-brief.md",
+   "date": "2026-11-30",
+   "sha256": "a35ebb8adaffee1d75eb273361e1ce8523cc1257cc7b30dadafcb0456a475b71"
+  },
+  "voice": {
+   "artifact": "voice.md",
+   "date": "2026-11-30",
+   "sha256": "c68ed0f9487ae3bd6a6acdce0a9aebee8622b9e4693408495bb6b55c783af6db"
+  }
+ },
+ "status": "published",
+ "topic": "Jekyll Island, 1910",
+ "video_id": "PSUJTDuzYAc"
+}

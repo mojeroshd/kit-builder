@@ -1,9 +1,0 @@
-GREEN RUN — built tree (7353a6d + batch-10 changes)
-== test_v211_batch10 ==
-Ran 7 tests in 0.131s
-
-OK
-== test_youtube_upload (re-shaped) ==
-Ran 64 tests in 0.596s
-
-OK

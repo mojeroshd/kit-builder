@@ -1,0 +1,110 @@
+{
+ "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
+ "archive_tag": "archive/closed-packets-2026-12-11",
+ "claim_rows": 0,
+ "claim_sources": [],
+ "episode": 1,
+ "film_sha256": "a3095c45cfddba82ad804e9b453087f3870d0d3979916ef1fd64057f38f93037",
+ "licences": [
+  {
+   "credit": "Berenice Abbott / NYPL",
+   "rights": "public domain (US)"
+  },
+  {
+   "credit": "Library of Congress",
+   "rights": "public domain (staff photo, no known restrictions)"
+  },
+  {
+   "credit": "Wikimedia Commons (file: 1921 - Savings Account Passbook - Allentown National Bank - Allentown PA.jpg, 1552x1147, marked public domain)"
+  }
+ ],
+ "manifest": {
+  "docs/ledger/task/e1-1929/00_PLAN.md": "8a68cd8f3ff6c67053fa08940578321073ecc0b4052fae85e092a8b8ba8a0724",
+  "docs/ledger/task/e1-1929/Episode_Claim_Ledger_1929-crash_E1.csv": "a6a6ae73555897814dfed057dc0a15f1ce4ea25faa2a13b255fabeaafddef5b9",
+  "docs/ledger/task/e1-1929/Episode_Research_Brief_1929-crash_E1.md": "1348b43344dbe1a8525c8dcc020b882757185952ecc90669eea6c91730113cab",
+  "docs/ledger/task/e1-1929/attestations-final_package.json": "fe3b39771314cba05765d1aec81986d8a14a6590797d7bf600dde010c0eefe2c",
+  "docs/ledger/task/e1-1929/attestations-scene_sample.json": "a6c36f24500ad8db1b0406275b905bb1c6fb3ccaab94344ffd1946931905aac5",
+  "docs/ledger/task/e1-1929/cold-review-triage-samples.md": "6d527a29c476a681ce722ad6559a3345da2b3391e7e91c608231e4ea710cd282",
+  "docs/ledger/task/e1-1929/cold-review-triage.md": "171fcda400dc3e61bde7a7cd18d0832fbcd4613c8da4a3e650a2be9f831c959f",
+  "docs/ledger/task/e1-1929/comparison.md": "ac6a0fd22d6e018bed06d84e5ae40447ceac5747c60e52fbbd2a23a674aceb6e",
+  "docs/ledger/task/e1-1929/cue-timings.json": "098b67e416daff6958375b3f6c300fccc0ea634c48f3ee2b67f2161225b7c067",
+  "docs/ledger/task/e1-1929/design-resolved.json": "3774b96205dfcbf7c3b6a98edc975aaec94845808fd924ab3831659c0057293e",
+  "docs/ledger/task/e1-1929/duration-plan.json": "5726b065c3004579f9934b8e86c1a625639621c6119884a7c34261d6b8e8ffbf",
+  "docs/ledger/task/e1-1929/episode-state.json": "59e38cbb6dba87a06a9a7c4a0ea9043b6cef39ed58d298ae8cc720c3698fd1f3",
+  "docs/ledger/task/e1-1929/final-package-record.json": "b8cfea902dafb2f0f90c95b39deca519c3a408772f77200227fbce1be08d23b4",
+  "docs/ledger/task/e1-1929/gemini-qc-fix02.json": "fcfb8746393c9d96a4148cfd46f5191f2e327fd1a34067708e7d2620763e6e29",
+  "docs/ledger/task/e1-1929/gemini-qc-report.json": "e59f6204bb2f8581aed537cda2f034626ed4cb3ddf21d9709ca98b1daf5bd219",
+  "docs/ledger/task/e1-1929/lesson-identity-audit-input.json": "38f70f1c4233d11a9f7f158f05d601e3c2ba000f5f24650dfb25d94154639e10",
+  "docs/ledger/task/e1-1929/narration.md": "e749fd71e068fd03bce6c34648529d3f8e91977918840b402c41f0ce872af37d",
+  "docs/ledger/task/e1-1929/ocr-verify.json": "90c02cedecd813553db323b93f43ffe47bf67d2e310b075f92dd0ccfcfe37533",
+  "docs/ledger/task/e1-1929/pool-audit.json": "db7daa2bfc4ce2c2df373e31bb3015a992163f942fe95db4d9bc90adb823ff3a",
+  "docs/ledger/task/e1-1929/pool-selection.json": "c4df24d661839c543c228086a643af33960d832c4d5b5a7bcc130f08e577380f",
+  "docs/ledger/task/e1-1929/review.md": "4a9df7824c352aac6c40b8ea505364735f8643d358e9aaaf921a035d791ebb40",
+  "docs/ledger/task/e1-1929/sample-audit.json": "b433cde282a2a30f66b6bc354f424e94b483f8c41c5cbe110267c01184144a2c",
+  "docs/ledger/task/e1-1929/sample-elements.json": "ab674635f5a953a1621c0de90f5c191e624d912085f0bd9fbc5759a4e996efc7",
+  "docs/ledger/task/e1-1929/samples-fix-report-02.md": "5d7ef598279eb4dd0524cf04e69014315cc76a1ae7d2cab36de5cd2497c589a8",
+  "docs/ledger/task/e1-1929/samples-fix-report-03.md": "0558eaa3b4b2325cdb795b77a938e6338796c0894a0353aa1d8a7e7c95a7c1af",
+  "docs/ledger/task/e1-1929/scene-design.md": "3e4bc18c8d9584c2180336221578d5bbcc84a19892c8b193d9eaa148b9eed157",
+  "docs/ledger/task/e1-1929/scene-sample-record.json": "143aa20978d8bf8264dea64bb1a9c655eb4901fc1d9fb3dabfc8ef835fbd4efb",
+  "docs/ledger/task/e1-1929/source-map.md": "c50b94ea2d87293ee493c719d188b0328d30ba97aee4a8dd7e707175daac7261",
+  "docs/ledger/task/e1-1929/sources/borowiecki-2023-excerpt.txt": "2259a2e47dced8ab1c7c8fcf308b946f5be006feaf0cd1cecd3f805076091a94",
+  "docs/ledger/task/e1-1929/sources/erp2018-table11.txt": "2a27979822f5f39e69dca85a71963217c553866546cc389ec4babd71d6c3a5b1",
+  "docs/ledger/task/e1-1929/sources/fdic-fifty.txt": "c7ca70ae69b5b2ba3a582f5f422e13b451307c24deea6f2749a12c1edc0ab3a6",
+  "docs/ledger/task/e1-1929/sources/fedhistory-crash.txt": "df8b71a92927ba8245ece92258676dcbe7bdb74d4bcb6124cb05ac124cc53e37",
+  "docs/ledger/task/e1-1929/sources/fedhistory-depression.txt": "e27e64d317bde7d885e756ab72d94abcbe5edd4729ebe7c947776c77477d7385",
+  "docs/ledger/task/e1-1929/sources/fedhistory-panics.txt": "c992c9e50827ecb14c3c641bccc99944995e2e54f2f90db2abe69e5eb91a7bf3",
+  "docs/ledger/task/e1-1929/sources/frb-111929-p703.txt": "eaf58be5eac2d50c785152181e620eeaa0ade1c2fc4325c6b285c0b36ee41a56",
+  "docs/ledger/task/e1-1929/sources/history-com-suicides.txt": "a267248aeeef3426e56928a3a74c39faf523bf8a9d96525a705cff8b936f3e36",
+  "docs/ledger/task/e1-1929/sources/nber.txt": "77709a4cce144e826278f15cbf4257974236c471080f119ccef8da79ecf607c3",
+  "docs/ledger/task/e1-1929/sources/wiki-crash.txt": "ec7c4696f40e794c054be969d5c6e7fe3660dc5fbc418d762a921e25acf68844",
+  "docs/ledger/task/e1-1929/thumbnail-prompts.md": "59b3f041e36ccd7c31112bb65806ca334f8acc498053ceeb776a012aa6a81842",
+  "docs/ledger/task/e1-1929/transcripts/D2iuUzkKu9k.en.vtt": "a158b2babec3b0bed2e2b7c29271e2c27c5e66593eab92bd809eaf5f3f2b3ee4",
+  "docs/ledger/task/e1-1929/transcripts/FXNziew6C9A.en.vtt": "f200c1ce8930912e101d6021b6966bc2e313cb03f5df8ae9886b584425463b31",
+  "docs/ledger/task/e1-1929/transcripts/ZFyTBMx9_Kk.en.vtt": "d5d4aa83eed85dddfb982d968b763d5cde83ddf06c05c3f4efd70b410449706d",
+  "docs/ledger/task/e1-1929/voice.md": "aed252633002c64bb6ed252b6e413b9b811d34fbee16960f186082c3fccbae88"
+ },
+ "packet_dir": "docs/ledger/task/e1-1929",
+ "publish_date": null,
+ "record": "docs/ledger/task/e1-1929/episode-state.json",
+ "record_state_sha256": "f1e65a1c1677ab58baa7ea3ad1364790a9665b840586ecb5ca0e63a22167b261",
+ "stages": {
+  "comparison": {
+   "artifact": "comparison.md",
+   "date": "2026-11-20",
+   "sha256": "ac6a0fd22d6e018bed06d84e5ae40447ceac5747c60e52fbbd2a23a674aceb6e"
+  },
+  "final_package": {
+   "artifact": "final-package-record.json",
+   "date": "2026-11-23",
+   "sha256": "b8cfea902dafb2f0f90c95b39deca519c3a408772f77200227fbce1be08d23b4"
+  },
+  "full_render": {
+   "artifact": "e1-full.mp4",
+   "date": "2026-11-23",
+   "sha256": "a3095c45cfddba82ad804e9b453087f3870d0d3979916ef1fd64057f38f93037"
+  },
+  "scene_sample": {
+   "artifact": "scene-sample-record.json",
+   "date": "2026-11-22",
+   "sha256": "143aa20978d8bf8264dea64bb1a9c655eb4901fc1d9fb3dabfc8ef835fbd4efb"
+  },
+  "text_lock": {
+   "artifact": "narration.md",
+   "date": "2026-11-20",
+   "sha256": "e749fd71e068fd03bce6c34648529d3f8e91977918840b402c41f0ce872af37d"
+  },
+  "topic": {
+   "artifact": "00_PLAN.md",
+   "date": "2026-11-20",
+   "sha256": "8a68cd8f3ff6c67053fa08940578321073ecc0b4052fae85e092a8b8ba8a0724"
+  },
+  "voice": {
+   "artifact": "voice.md",
+   "date": "2026-11-20",
+   "sha256": "aed252633002c64bb6ed252b6e413b9b811d34fbee16960f186082c3fccbae88"
+  }
+ },
+ "status": "published",
+ "topic": "Crash of 1929",
+ "video_id": "QAsjhzQA2xg"
+}

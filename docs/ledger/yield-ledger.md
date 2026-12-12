@@ -6,8 +6,6 @@ Run records reconciled: 0 (skipped lines: 0).
 
 Rules: a catch counts only when a human confirmed it in the confirmations file — an unconfirmed FAIL is listed as unconfirmed, never as a catch, and editing content to please a checker is not a catch. Exposures count production runs where the check judged content (verdict PASS or FAIL); INCOMPLETE and NOT_APPLICABLE are recorded but are not exposures. Minutes are critical-path minutes over production runs; missing timing renders as "unknown", never 0. A row's evidence is complete only when exposures and minutes are both known — no retirement or demotion may land on an incomplete row (claim/licence checks are exempt from the five-episode rule).
 
-Episode 18: closed and scheduled 2026-12-11 (Thu 2026-12-17 16:00 ET); run records reconcile at the next mechanical rebuild. No exposure, catch or minute is claimed for it until then.
-
 ## Episode 14 — production
 
 | Check | Runs | PASS | FAIL | INCOMPLETE | NOT_APPLICABLE | Exposures | Minutes | Confirmed catches | Unconfirmed FAILs | Evidence |

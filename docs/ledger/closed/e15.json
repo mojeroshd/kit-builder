@@ -1,0 +1,51 @@
+{
+ "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
+ "archive_tag": "archive/closed-packets-2026-12-11",
+ "claim_rows": 0,
+ "claim_sources": [],
+ "episode": 15,
+ "film_sha256": null,
+ "licences": [],
+ "manifest": {
+  "docs/ledger/task/e15-bank-holiday/build/scene-sample-record.json": "e265f333e57dd56c6d232fbec9d2c4479ae44a778e89ac7d523d1488425c212f",
+  "docs/ledger/task/e15-bank-holiday/comparison.md": "c0f2158554d7670e8865f3bfc2750009d1543383f64ab2efaa590bc7174c0248",
+  "docs/ledger/task/e15-bank-holiday/episode-state.json": "edd9c499468663e33d742f48720603fe1cfa78e9fc1df06010a2117945e6bd15",
+  "docs/ledger/task/e15-bank-holiday/narration.md": "91e27172b35962fafc79e3cfa5ff8ddc28e659c33e191c3cc34d2fcc55987280",
+  "docs/ledger/task/e15-bank-holiday/research-brief.md": "4d53f8d934688d1611812c65f9537031bb5399b42bf5e317384742d70d05ed1a",
+  "docs/ledger/task/e15-bank-holiday/voice.md": "828a1f27db9e8a0d8e03090cfe13d02c3aa41695ead3d56518be9a2133b6af7e"
+ },
+ "packet_dir": "docs/ledger/task/e15-bank-holiday",
+ "publish_date": null,
+ "record": "docs/ledger/task/e15-bank-holiday/episode-state.json",
+ "record_state_sha256": "7d1308a5c1015512fc18303f67f6ad256a83c6f9f4b78c17c3422cc1f4578e76",
+ "stages": {
+  "comparison": {
+   "artifact": "comparison.md",
+   "date": "2026-12-05",
+   "sha256": "c0f2158554d7670e8865f3bfc2750009d1543383f64ab2efaa590bc7174c0248"
+  },
+  "scene_sample": {
+   "artifact": "build/scene-sample-record.json",
+   "date": "2026-12-07",
+   "sha256": "e265f333e57dd56c6d232fbec9d2c4479ae44a778e89ac7d523d1488425c212f"
+  },
+  "text_lock": {
+   "artifact": "narration.md",
+   "date": "2026-12-05",
+   "sha256": "91e27172b35962fafc79e3cfa5ff8ddc28e659c33e191c3cc34d2fcc55987280"
+  },
+  "topic": {
+   "artifact": "research-brief.md",
+   "date": "2026-12-05",
+   "sha256": "4d53f8d934688d1611812c65f9537031bb5399b42bf5e317384742d70d05ed1a"
+  },
+  "voice": {
+   "artifact": "voice.md",
+   "date": "2026-12-05",
+   "sha256": "828a1f27db9e8a0d8e03090cfe13d02c3aa41695ead3d56518be9a2133b6af7e"
+  }
+ },
+ "status": "published",
+ "topic": "The Bank Holiday, 1933",
+ "video_id": "8rJ3FRsYJVE"
+}

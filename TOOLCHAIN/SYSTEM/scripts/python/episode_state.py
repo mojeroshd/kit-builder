@@ -356,8 +356,8 @@ CLAIM_VERIFICATION_RULE = 'X8'
 # Verification round-2 Batch 3 (2026-12-11): the
 # enforced line carries ONLY items with a tool
 # producer or read-back artifact. Judgement items
-# with no producer (content_gap, angle_hook,
-# story_review, listening_check, seeding_shorts_plan)
+# with no producer (story_review, listening_check,
+# seeding_shorts_plan)
 # are advisory notes (LINE_ADVISORY_ITEMS), never
 # ticks: an agent-authored receipt claiming a
 # judgement was made is self-attestation, and no
@@ -365,6 +365,7 @@ CLAIM_VERIFICATION_RULE = 'X8'
 LINE_CHECKLIST_ITEMS = {
     'topic': ('demand_evidence', 'catalogue_updated'),
     'comparison': ('competitor_transcripts_comments',
+                   'content_gap', 'angle_hook',
                    'title', 'thumbnail'),
     'text_lock': ('claims_verified', 'quotes_verified'),
     'voice': ('single_take', 'alignment_checked'),
@@ -376,17 +377,11 @@ LINE_CHECKLIST_ITEMS = {
                       'publish_scheduled', 'studio_order'),
 }
 LINE_ADVISORY_ITEMS = {
-    'comparison': ('content_gap', 'angle_hook'),
     'text_lock': ('story_review',),
     'voice': ('listening_check',),
     'final_package': ('seeding_shorts_plan', 'distribution_loop'),
 }
 LINE_ADVISORY_REASONS = {
-    'content_gap': 'gap/angle synthesis is judgement; '
-                   'the competitor transcripts/comments '
-                   'it reads are the enforced evidence',
-    'angle_hook': 'angle and hook are creative '
-                  'judgement with no tool producer',
     'story_review': 'story-craft review is judgement; '
                     'no producer verdict exists to bind',
     'listening_check': 'listening is a human/agent '
@@ -1432,7 +1427,13 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None,
                             'while still scheduled — a '
                             'stale scheduled entry proves '
                             'no closure')
-    for row in rows:
+    for raw_row in rows:
+        pruned = raw_row if isinstance(raw_row, dict) else None
+        row = (pruned.get('record') if pruned else raw_row)
+        if not isinstance(row, str):
+            errors.append('closed packet entry ' + repr(raw_row)
+                          + ' names no record path')
+            continue
         m = _CLOSED_PACKET_RE.match(row)
         if not m:
             errors.append(
@@ -1448,6 +1449,53 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None,
                 'published (with video_id) nor scheduled '
                 '(with video_id and publish_at read-back) in '
                 'docs/series-catalogue.json')
+            continue
+        if pruned is not None:
+            # Pruned closed packet (owner-approved 2026-12-11):
+            # full bytes live at the archive tag; main keeps the
+            # compact evidence summary. Proof = summary hash +
+            # catalogue publication + manifest naming the record.
+            # The packet itself must be gone from the tree.
+            if (root / row).exists():
+                errors.append('closed packet ' + row + ' is '
+                              'listed pruned but its record is '
+                              'still in the tree — prune is '
+                              'incomplete')
+                continue
+            summary_rel = pruned.get('summary')
+            summary_path = (root / summary_rel
+                            if isinstance(summary_rel, str)
+                            else None)
+            if summary_path is None or not summary_path.is_file():
+                errors.append('closed packet ' + row + ' pruned '
+                              'summary is missing: '
+                              + repr(summary_rel))
+                continue
+            raw = summary_path.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != \
+                    pruned.get('summary_sha256'):
+                errors.append('closed packet ' + row + ' summary '
+                              'hash does not match the closed '
+                              'list — summary was rewritten')
+                continue
+            try:
+                summary = json.loads(raw.decode('utf-8'))
+            except (UnicodeDecodeError, ValueError):
+                summary = None
+            cat_entry = published.get(n) or scheduled.get(n) or {}
+            if not isinstance(summary, dict) \
+                    or summary.get('episode') != n \
+                    or summary.get('record') != row \
+                    or summary.get('video_id') != \
+                    cat_entry.get('video_id') \
+                    or not summary.get('archive_tag') \
+                    or not summary.get('archive_commit') \
+                    or row not in (summary.get('manifest')
+                                   or {}):
+                errors.append('closed packet ' + row + ' summary '
+                              'does not prove episode, record, '
+                              'video, archive location and '
+                              'manifest')
             continue
         record_path = root / row
         try:
@@ -1611,12 +1659,19 @@ def _closed_packet_paths():
         return None, ['the closed-packets list is unreadable: ' +
                       str(path) + ': ' + str(exc)]
     rows = data.get('closed') if isinstance(data, dict) else None
+    def _row_record(r):
+        if isinstance(r, str) and r.strip():
+            return r
+        if isinstance(r, dict) and isinstance(
+                r.get('record'), str) and r['record'].strip():
+            return r['record']
+        return None
     if not isinstance(rows, list) \
-            or not all(isinstance(r, str) and r.strip()
-                       for r in rows):
+            or not all(_row_record(r) for r in rows):
         return None, ['the closed-packets list holds no valid '
                       '"closed" path list: ' + str(path)]
-    if len(set(rows)) != len(rows):
+    records = [_row_record(r) for r in rows]
+    if len(set(records)) != len(records):
         return None, ['the closed-packets list names a record '
                       'path twice: ' + str(path)]
     override = os.environ.get(CLOSED_PACKETS_ENV)
@@ -1626,9 +1681,13 @@ def _closed_packet_paths():
         # re-verify fourteen seals per stage check.
         root = Path(__file__).resolve().parents[4]
         stamps = []
-        for cand in [path, root / 'docs' /
-                     'series-catalogue.json'] + \
-                [root / r for r in rows]:
+        for cand in ([path, root / 'docs' /
+                      'series-catalogue.json']
+                     + [root / r for r in records]
+                     + [root / r['summary'] for r in rows
+                        if isinstance(r, dict)
+                        and isinstance(r.get('summary'),
+                                       str)]):
             try:
                 st = cand.stat()
                 stamps.append((str(cand), st.st_mtime_ns,
@@ -1643,7 +1702,7 @@ def _closed_packet_paths():
         proof = _CLOSED_PROOF_CACHE[key]
         if proof:
             return None, list(proof)
-    return frozenset(rows), []
+    return frozenset(records), []
 
 
 def _is_closed_packet(record_path):
@@ -1990,6 +2049,19 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None,
             "stage '" + stage + "' cold_review.routes must list the "
             'independent routes that actually ran'
             ' (docs/STAGE_RULES.md, ' + rule + ')')
+    elif isinstance(entry.get('recorded_by'), str) and \
+            entry['recorded_by'].strip().lower() in \
+            [r.strip().lower() for r in routes]:
+        # Independent = different model/account than the
+        # producer (operationalized 2026-12-11): the
+        # producing agent/session cannot be its own
+        # cold reviewer.
+        errors.append(
+            "stage '" + stage + "' cold_review route "
+            + repr(entry['recorded_by']) + ' is the '
+            'producer itself — independent means a '
+            'different model or account than the '
+            'producer (docs/RULES.md A15)')
     triage = review.get('triage_ref')
     if not isinstance(triage, str) or not triage.strip():
         errors.append(
@@ -3661,6 +3733,10 @@ LINE_EVIDENCE_SCHEMAS = {
         ('series-catalogue snapshot',),
     'competitor_transcripts_comments':
         ('comparison_evidence binding (M1)',),
+    'content_gap':
+        ('content-gap.md (covered/missed/angle rows)',),
+    'angle_hook':
+        ('angle-hook.md (angle + hook lines)',),
     'title': ('titles file (1 numbered title)',),
     'thumbnail':
         ('thumbnail image file (>=1280x720 decodable)',),
@@ -3860,6 +3936,35 @@ def _producer_problems(item, evidences, entry, base,
     checks = entry.get('checks') \
         if isinstance(entry.get('checks'), dict) else {}
 
+    if item in ('content_gap', 'angle_hook'):
+        # Audience items block from 2026-12-11 (owner
+        # topic-first ruling): structured packet files,
+        # not free prose. Quality stays judgement; absence
+        # or an empty shell refuses the seal.
+        text = raw.decode('utf-8', errors='replace')
+        if item == 'content_gap':
+            need(artifact.endswith('content-gap.md'),
+                 'content_gap evidence must be '
+                 'content-gap.md, not ' + artifact)
+            for label in ('covered', 'missed', 'angle'):
+                need(label in text.lower(),
+                     'content-gap.md carries no '
+                     + label + ' row')
+            need(len([ln for ln in text.splitlines()
+                      if ln.strip().startswith('|')]) >= 3,
+                 'content-gap.md gap table needs at '
+                 'least a header and two rows')
+        else:
+            need(artifact.endswith('angle-hook.md'),
+                 'angle_hook evidence must be '
+                 'angle-hook.md, not ' + artifact)
+            need('angle:' in text.lower(),
+                 'angle-hook.md carries no Angle: line')
+            need('hook:' in text.lower(),
+                 'angle-hook.md carries no Hook: line')
+            need(len(text.strip()) >= 80,
+                 'angle-hook.md is an empty shell')
+        return problems
     if item == 'catalogue_updated':
         need(doc is not None
              and doc.get('record') == 'series-catalogue',

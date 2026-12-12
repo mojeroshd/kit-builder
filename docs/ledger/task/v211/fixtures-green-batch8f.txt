@@ -1,4 +1,0 @@
-GREEN RUN — scripts/test_v211_batch8f.py after the Class F build, 2026-11-26
-Ran 24 tests in 0.072s
-
-OK

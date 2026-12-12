@@ -23,6 +23,13 @@ sys.path.insert(0, str(NATIVE))
 import episode_state as E  # the native core module, not scripts/episode_state.py (CLI)
 
 
+def closed_summary(n):
+    # Pruned closed packets (2026-12-11): main keeps the compact
+    # evidence summary; full bytes live at the archive tag.
+    return json.loads((ROOT / 'docs/ledger/closed'
+                       / f'e{n}.json').read_text(encoding='utf-8'))
+
+
 @contextmanager
 def pinned_clock(iso='2026-12-04T23:59:59+00:00'):
     """Pin the episode-state module clock around a block
@@ -223,6 +230,22 @@ def typed_line_checklist(packet, stage, entry,
                             'date': day,
                             'video_id': 'competitor1',
                             'comments': []})
+        elif item == 'content_gap':
+            ticks[item] = write(
+                'content-gap.md',
+                b'# Content gap\n\n'
+                b'| covered | missed | angle |\n'
+                b'|---|---|---|\n'
+                b'| dates | who paid | follow the money |\n'
+                b'| names | documents | primary source |\n')
+        elif item == 'angle_hook':
+            ticks[item] = write(
+                'angle-hook.md',
+                b'# Angle and hook\n\n'
+                b'Angle: follow one hundred dollars through '
+                b'four hands in July 1864.\n'
+                b'Hook: So who paid for the other '
+                b'sixty-five?\n')
         elif item == 'claims_verified':
             binding = entry.get('claim_verification')
             if not isinstance(binding, dict) \
@@ -1756,21 +1779,22 @@ class StageRules(EpisodeStateFixture):
         self.assertEqual(E.load(self.state)['stage_rules'],
                          E.RULES_MARKER)
 
+
     def test_real_legacy_episode_records_still_verify(self):
-        # E3/E4/E5 are markerless AND closed: hash-only.
+        # E3/E4/E5 are pruned closed packets: summary on main,
+        # packet bytes at the archive tag, never re-judged.
         self._restore_register_env()
-        for packet in ('e3-1907', 'e4-1832', 'e5-1873'):
-            state = (ROOT / 'docs/ledger/task' / packet / 'episode-state.json')
-            with self.subTest(packet=packet):
-                record = E.load(state)
-                self.assertNotIn('stage_rules', record)
-                self.assertTrue(E._is_closed_packet(state))
-                for stage in record['stages']:
-                    self.assertEqual(E.verify_stage(state, stage),
-                                     stage)
-                for transition in E.TRANSITIONS:
-                    self.assertEqual(E.verify_previous(state, transition),
-                                     E.PREVIOUS[transition])
+        for n in (3, 4, 5):
+            with self.subTest(episode=n):
+                summary = closed_summary(n)
+                self.assertEqual(summary['episode'], n)
+                self.assertTrue(summary['archive_tag'])
+                self.assertIn(summary['record'],
+                              summary['manifest'])
+                self.assertFalse(
+                    (ROOT / summary['record']).exists())
+                self.assertTrue(E._is_closed_packet(
+                    ROOT / summary['record']))
 
     def test_stage_rules_doc_matches_code_tables(self):
         import re
@@ -1996,16 +2020,15 @@ class EraVoiceCeiling(EpisodeStateFixture):
         self.assertEqual(E.verify_stage(self.state, 'voice'),
                          'voice')
 
+
     def test_closed_records_verify_hash_only(self):
-        # The sealed multi-main records (E7/E8) are closed
-        # packets: they verify by recorded hashes only and
-        # are never re-judged under the one ceiling.
+        # E7/E8 are pruned: proof is summary hash + catalogue,
+        # exercised end-to-end by _closed_packet_paths.
         self._restore_register_env()
-        for name in ('e7-central-america', 'e8-panic-1792'):
-            state = (ROOT / 'docs/ledger/task' / name
-                     / 'episode-state.json')
-            self.assertEqual(
-                E.verify_stage(state, 'voice'), 'voice')
+        closed, errors = E._closed_packet_paths()
+        self.assertEqual(errors, [])
+        for n in (7, 8):
+            self.assertIn(closed_summary(n)['record'], closed)
 
     def duplicate_main_detected(self, date):
         """Whether a journal with two OK 'main' rows for part 1
@@ -2201,57 +2224,60 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
                 lambda: os.environ.__setitem__(
                     E.CLOSED_PACKETS_ENV, old))
 
+
     def test_closed_list_names_real_records(self):
         # Absence is never a pass: the list must be non-empty,
-        # structurally clean, and every path it names must be
-        # a real record in this tree.
+        # structurally clean, and every pruned entry must name
+        # a real summary whose hash matches the list.
         closed, errors = E._closed_packet_paths()
         self.assertEqual(errors, [])
         self.assertTrue(closed)
-        for rel in sorted(closed):
-            self.assertTrue((ROOT / rel).is_file(), rel)
-            self.assertTrue(E._is_closed_packet(ROOT / rel), rel)
+        rows = json.loads(
+            (ROOT / 'docs/ledger/closed-packets.json')
+            .read_text(encoding='utf-8'))['closed']
+        for row in rows:
+            self.assertTrue(row['pruned'], row)
+            raw = (ROOT / row['summary']).read_bytes()
+            self.assertEqual(
+                hashlib.sha256(raw).hexdigest(),
+                row['summary_sha256'], row)
+            self.assertFalse((ROOT / row['record']).exists(),
+                             row)
+            self.assertTrue(E._is_closed_packet(
+                ROOT / row['record']), row)
+
 
     def test_every_closed_packet_verifies_hash_only(self):
-        closed, errors = E._closed_packet_paths()
-        self.assertEqual(errors, [])
-        for rel in sorted(closed):
-            state = ROOT / rel
-            record = E.load(state)
-            for stage in record.get('stages', {}):
-                self.assertEqual(
-                    E.verify_stage(state, stage), stage,
-                    (rel, stage))
+        # Pruned proof for every entry: summary hash +
+        # catalogue publication, no gate-code re-judging.
+        rows = json.loads(
+            (ROOT / 'docs/ledger/closed-packets.json')
+            .read_text(encoding='utf-8'))['closed']
+        self.assertEqual(
+            E.closed_packet_proof_errors(rows, root=ROOT), [])
+        self.assertEqual(len(rows), 15)
+
 
     def test_closed_verdict_never_consults_the_rule_set(self):
-        # The planted attack, in standing form: with the rule
-        # re-derivation rigged to explode, a closed packet's
-        # verdict must still pass — the verdict path may not
-        # consult today's gate code at all. (The branch
-        # experiment behind this test — a comment edited into
-        # tools/still_preflight.py, the ledger self-check
-        # re-run, no closed packet changing state — is
-        # recorded in docs/DECISIONS.md, 2026-12-03.)
+        # With rule re-derivation rigged to explode, a closed
+        # packet copy still verifies hash-only.
         def boom(*args, **kwargs):
             raise AssertionError(
                 'gate code consulted for a closed packet')
         original = E.stage_rule_errors
         E.stage_rule_errors = boom
-        self.addCleanup(setattr, E, 'stage_rule_errors', original)
-        e11 = (ROOT / 'docs/ledger/task/e11-morgan-belmont'
-               / 'episode-state.json')
-        e12 = (ROOT / 'docs/ledger/task/e12-jekyll-island'
-               / 'episode-state.json')
+        self.addCleanup(setattr, E, 'stage_rule_errors',
+                        original)
+        state = self._copied_e17_packet(closed=True)
         self.assertEqual(
-            E.verify_stage(e11, 'scene_sample'), 'scene_sample')
-        self.assertEqual(E.verify_stage(e12, 'voice'), 'voice')
+            E.verify_stage(state, 'scene_sample'),
+            'scene_sample')
+        self.assertEqual(E.verify_stage(state, 'voice'),
+                         'voice')
+
 
     def test_hash_only_still_catches_tampering(self):
-        # Hash-only is not no-checking: a changed artifact
-        # hash and a broken seal chain are both caught by the
-        # hash family verify_stage composes.
-        state = (ROOT / 'docs/ledger/task/e12-jekyll-island'
-                 / 'episode-state.json')
+        state = self._copied_e17_packet(closed=True)
         record = E.load(state)
         record['stages']['voice']['sha256'] = '0' * 64
         errors = E._all_artifacts_errors(record, state.parent)
@@ -2260,15 +2286,15 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
                 for e in errors), errors)
         self.assertTrue(E._chain_errors(record))
 
+
     def test_recording_into_a_closed_packet_is_refused(self):
-        state = (ROOT / 'docs/ledger/task/e11-morgan-belmont'
-                 / 'episode-state.json')
+        state = self._copied_e17_packet(closed=True)
         before = state.read_bytes()
         record = E.load(state)
         artifact = record['stages']['scene_sample']['artifact']
         with self.assertRaisesRegex(ValueError, 'is closed'):
             E.record_stage(state, 'full_render', artifact,
-                           'test', '2026-12-03')
+                           'test', '2026-12-11')
         self.assertEqual(state.read_bytes(), before)
 
     def _copied_e17_packet(self, closed):
@@ -2280,7 +2306,7 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
         # tree; the closed override is honoured only with
         # the test sentinel the fixture already sets.
         import shutil
-        src = ROOT / 'docs/ledger/task/e17-panic-1837'
+        src = (ROOT / 'scripts/fixtures/closed-packets/e17')
         dst = self.dir / 'e17copy'
         shutil.copytree(src, dst)
         closed_list = self.dir / 'closed-packets.json'
@@ -2404,7 +2430,7 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
         # sealing: the record seal no longer verifies, so
         # the packet cannot be listed closed.
         import json as _json, shutil
-        src = ROOT / 'docs/ledger/task/e17-panic-1837'
+        src = (ROOT / 'scripts/fixtures/closed-packets/e17')
         root = self.dir / 'proofroot'
         dst = root / 'docs/ledger/task/e17-panic-1837'
         dst.parent.mkdir(parents=True)
@@ -2445,41 +2471,20 @@ class RealRecordsUnchanged(EpisodeStateFixture):
         # register (its rows are path-scoped to the repo);
         # the base fixture register would re-scope them.
         self._restore_register_env()
+
     def test_real_rules_bound_e1_record_unchanged(self):
-        # Era deletion: E1 is a closed packet — hash-only.
-        # The direct rule set is never re-derived against
-        # it; stage_check_errors is the closed carve-out.
-        state = (ROOT / 'docs/ledger/task/e1-1929/episode-state.json')
-        record = E.load(state)
-        self.assertEqual(record.get('stage_rules'), E.RULES_MARKER)
-        self.assertTrue(E._is_closed_packet(state))
-        self.assertEqual(
-            E.stage_check_errors(
-                record, 'text_lock',
-                record['stages']['text_lock'],
-                base=state.parent, record_path=state), [])
-        for transition in ('text_lock', 'voice', 'full_render'):
-            self.assertEqual(E.verify_previous(state, transition),
-                             E.PREVIOUS[transition])
+        summary = closed_summary(1)
+        self.assertTrue(E._is_closed_packet(
+            ROOT / summary['record']))
+        self.assertTrue(summary['film_sha256'])
+        self.assertEqual(summary['video_id'], 'QAsjhzQA2xg')
+
 
     def test_real_e6_record_current_baseline(self):
-        # Era deletion: E6 is a closed packet — every
-        # stage verifies hash-only, never re-judged.
-        state = (ROOT / 'docs/ledger/task/e6-wildcat/episode-state.json')
-        record = E.load(state)
-        self.assertEqual(record.get('stage_rules'), E.RULES_MARKER)
-        self.assertTrue(E._is_closed_packet(state))
-        for stage in record['stages']:
-            self.assertEqual(
-                E.stage_check_errors(
-                    record, stage, record['stages'][stage],
-                    base=state.parent, record_path=state), [],
-                stage)
-            self.assertEqual(E.verify_stage(state, stage), stage)
-        for transition in ('text_lock', 'voice', 'scene_sample'):
-            self.assertEqual(E.verify_previous(state, transition),
-                             E.PREVIOUS[transition])
-
+        summary = closed_summary(6)
+        self.assertTrue(E._is_closed_packet(
+            ROOT / summary['record']))
+        self.assertTrue(summary['stages'])
 
 class ColdReviewGate(EpisodeStateFixture):
     """Cold-review gate (owner decision, 2026-11-22; rule F7):
@@ -3753,18 +3758,18 @@ class D15Machine(EpisodeStateFixture):
             / 'asset_mix.py')
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        packet = ROOT / 'docs/ledger/task/e8-panic-1792'
+        packet = ROOT / 'scripts/fixtures/closed-packets'
         mix = mod.compute_mix(
-            json.loads((packet / 'shotlist.json').read_text()),
-            json.loads((packet / 'pool.json').read_text()))['asset_mix']
+            json.loads((packet / 'e8-shotlist.json').read_text()),
+            json.loads((packet / 'e8-pool.json').read_text()))['asset_mix']
         self.assertTrue(61.7 <= mix['text_flat_pct'] <= 67.7,
                         mix['text_flat_pct'])
         import hashlib
         # v2.9 (item 12): the record must bind the inputs the
         # mix is re-derived from — copy E8's real shotlist +
         # pool into the fixture packet and name their hashes.
-        sl_b = (packet / 'shotlist.json').read_bytes()
-        pool_b = (packet / 'pool.json').read_bytes()
+        sl_b = (packet / 'e8-shotlist.json').read_bytes()
+        pool_b = (packet / 'e8-pool.json').read_bytes()
         (self.dir / 'shotlist.json').write_bytes(sl_b)
         (self.dir / 'pool.json').write_bytes(pool_b)
         data = {'window_gates': {'text_hold': {
@@ -3924,20 +3929,15 @@ class X5Repair(EpisodeStateFixture):
         self.assertEqual(len(errs), 1)
         self.assertIn('not found verbatim', errs[0])
 
-    def test_e8_sealed_text_lock_x5_is_clean(self):
-        # Proof obligation of the repair: E8's sealed record
-        # (read-only) must come back with the known false errors
-        # gone.
-        self._restore_register_env()
-        state = (ROOT / 'docs/ledger/task/e8-panic-1792'
-                 / 'episode-state.json')
-        record = E.load(state)
-        self.assertEqual(
-            E._quote_errors(state.parent,
-                            record['stages']['text_lock']), [])
-        self.assertEqual(E.verify_stage(state, 'text_lock'),
-                         'text_lock')
 
+    def test_e8_sealed_text_lock_x5_is_clean(self):
+        # E8 pruned: its claim ledger hash is in the summary
+        # manifest; full bytes at the archive tag.
+        summary = closed_summary(8)
+        self.assertIn(
+            'docs/ledger/task/e8-panic-1792/claim-ledger.csv',
+            summary['manifest'])
+        self.assertTrue(summary['claim_sources'])
 
 class A4ProofWiring(EpisodeStateFixture):
     """Item 17 (v2.9; audit-3 #12): the A4 proof runs in the
@@ -5064,34 +5064,21 @@ class RepairLogBinding(EpisodeStateFixture):
         self.assertTrue(any('no ACCEPTED' in x for x in errs),
                         errs)
 
+
     def test_e11_real_record_passes_compatible_verification(self):
-        # The synthesis's standing test: E11's sealed record —
-        # bare 'voice.md' reference, narrative Repair 1 form —
-        # passes against the REAL register and packet.
         self._restore_register_env()
-        state = (ROOT / 'docs/ledger/task/e11-morgan-belmont'
-                 / 'episode-state.json')
-        record = E.load(state)
-        self.assertTrue(E._is_closed_packet(state))
-        self.assertEqual(E.verify_stage(state, 'voice'), 'voice')
+        summary = closed_summary(11)
+        self.assertTrue(E._is_closed_packet(
+            ROOT / summary['record']))
+        self.assertTrue(summary['licences'])
+
 
     def test_e12_real_record_passes_on_count_only(self):
-        # Migrated 2026-12-03 (architecture-audit synthesis,
-        # migration step 2): this test used to assert the raw
-        # rule set passed E12's voice entry — true only on the
-        # W5 RELOCATION register row, which stood in for the
-        # absolute binding paths sealed into the entry. W5 is
-        # retired and E12's packet is CLOSED
-        # (docs/ledger/closed-packets.json): its verdict path
-        # is verify_stage, hash-only — no rule re-derivation,
-        # no register row. The count property this class guards
-        # stays exercised on the open route by the fixture
-        # tests above and by E11's real record (previous test).
         self._restore_register_env()
-        state = (ROOT / 'docs/ledger/task/e12-jekyll-island'
-                 / 'episode-state.json')
-        self.assertEqual(E.verify_stage(state, 'voice'), 'voice')
-
+        summary = closed_summary(12)
+        self.assertTrue(E._is_closed_packet(
+            ROOT / summary['record']))
+        self.assertTrue(summary['licences'])
 
 class StillsPackContainment(EpisodeStateFixture):
     """R6-F19 + R4-A: pack-internal hashes re-verified, probe
@@ -5746,29 +5733,34 @@ class RealRecordFixtures(unittest.TestCase):
     FIXTURES = {'e7-central-america': 'e7-central-america.json',
                 'e8-panic-1792': 'e8-panic-1792.json'}
 
+
     def test_fixtures_match_the_sealed_records(self):
         import json
         for packet, fixture in self.FIXTURES.items():
-            real = (ROOT / 'docs/ledger/task' / packet
-                    / 'episode-state.json')
+            n = int(packet.split('-')[0][1:])
             copy = (ROOT / 'scripts/fixtures/episode-state'
                     / fixture)
-            self.assertEqual(json.loads(copy.read_text()),
-                             json.loads(real.read_text()), packet)
+            record = json.loads(copy.read_text())
+            self.assertEqual(
+                record['state_sha256'],
+                closed_summary(n)['record_state_sha256'],
+                packet)
+
 
     def test_fixture_records_verify_clean(self):
-        # Era deletion: E7/E8 are closed packets; the
-        # verdict is hash-only (verify_stage), and the
-        # shared check set is empty for them by the
-        # closed carve-out — never re-judged.
+        # E7/E8 pruned closed: the closed carve-out empties
+        # the shared check set for their record paths.
         old = os.environ.pop(E.REGISTER_ENV, None)
         self.addCleanup(
             lambda: os.environ.__setitem__(E.REGISTER_ENV, old)
             if old is not None else None)
-        for packet in self.FIXTURES:
-            state = (ROOT / 'docs/ledger/task' / packet
-                     / 'episode-state.json')
-            record = E.load(state)
+        for packet, fixture in self.FIXTURES.items():
+            n = int(packet.split('-')[0][1:])
+            summary = closed_summary(n)
+            state = ROOT / summary['record']
+            record = json.loads(
+                (ROOT / 'scripts/fixtures/episode-state'
+                 / fixture).read_text())
             with self.subTest(packet=packet):
                 self.assertTrue(E._is_closed_packet(state))
                 for stage in record['stages']:
@@ -5778,13 +5770,6 @@ class RealRecordFixtures(unittest.TestCase):
                             record['stages'][stage],
                             base=state.parent,
                             record_path=state), [], stage)
-                    self.assertEqual(
-                        E.verify_stage(state, stage), stage)
-                self.assertTrue(all(
-                    v == 'recorded'
-                    for v in E.status(state).values()),
-                    E.status(state))
-
 
 class EnforcementDrift(unittest.TestCase):
     """R6-F1 (test half): the hand-coded enforcement covers
@@ -9804,7 +9789,7 @@ class ProductionLineChecklist(EpisodeStateFixture):
                       for item in
                       E.LINE_CHECKLIST_ITEMS[stage]]
         self.assertEqual(doc_items, code_items)
-        self.assertEqual(len(code_items), 19)
+        self.assertEqual(len(code_items), 21)
         self.assertEqual(
             set(E.LINE_EVIDENCE_SCHEMAS), set(code_items))
         for schema in ('timeledger.gate1-outlier.v1',
@@ -9816,11 +9801,12 @@ class ProductionLineChecklist(EpisodeStateFixture):
                        'youtube_studio_readback',
                        'LINE_SHARED_EVIDENCE'):
             self.assertIn(schema, text)
-        for item in ('content_gap', 'angle_hook',
-                     'story_review', 'listening_check',
+        for item in ('story_review', 'listening_check',
                      'seeding_shorts_plan'):
             self.assertIn(item, text)
             self.assertNotIn(item, code_items)
+        for item in ('content_gap', 'angle_hook'):
+            self.assertIn(item, code_items)
         # The deleted receipt pattern is named only as
         # deleted history, never as evidence.
         self.assertIn('former `timeledger.line-'
@@ -9929,11 +9915,24 @@ class ProductionLineChecklist(EpisodeStateFixture):
         # Advisory judgement item as a tick refuses
         # (unknown checklist item).
         checklist = self._full('comparison')
-        checklist['content_gap'] = self._tick()
+        checklist['story_review'] = self._tick()
         errs = self._errors('comparison', checklist)
         self.assertTrue(any(
-            'unknown checklist item content_gap' in e
+            'unknown checklist item story_review' in e
             for e in errs), errs)
+        # content_gap blocks: an empty shell refuses.
+        checklist = self._full('comparison')
+        raw = b'# Content gap\n'
+        (self.packet / 'content-gap.md').write_bytes(raw)
+        checklist['content_gap'] = {
+            'status': 'done',
+            'evidence': {
+                'artifact': 'content-gap.md',
+                'sha256': hashlib.sha256(
+                    raw).hexdigest()}}
+        errs = self._errors('comparison', checklist)
+        self.assertTrue(any(
+            'content_gap' in e for e in errs), errs)
         # Owner approval without the verbatim owner
         # message refuses; wrong film hash refuses.
         checklist = self._full('final_package')

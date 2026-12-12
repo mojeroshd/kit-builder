@@ -177,7 +177,7 @@ def route(root, doctor, kit=KIT, repo=REPO):
  root=Path(root);kit=Path(kit);repo=Path(repo)
  # Legacy v3.1 sections live in the archive (Batch A, 2026-12-10);
  # Studio/Video-review sections stay in the current RUNBOOK.
- legacy=(repo/'docs/archive/RUNBOOK-legacy-v31.md').read_text(encoding='utf-8')
+ legacy=(repo/'docs/RUNBOOK-legacy-v31.md').read_text(encoding='utf-8')
  current=(repo/'docs/RUNBOOK.md').read_text(encoding='utf-8')
  sec=sections(legacy);sec.update(sections(current))
  signals,observations,details=evidence(root,doctor)
@@ -202,16 +202,16 @@ def route(root, doctor, kit=KIT, repo=REPO):
     details[key]=details.get(key,'Topic choice and sources.')+' EDITORIAL_TEST permission applies only if that route is actually needed.'
    if v31 and key in ('script_review','text_lock'):
     commands=[cmd for cmd in commands if any(('TOOLCHAIN/run.py front '+action+' ') in cmd for action in ('prepare-review','review','text-lock'))]
-    details[key]='Run front v31-shots before review and Text Lock; follow archive/RUNBOOK-legacy-v31.md New-project v3.1 gates. An owner reply is never inferred.'
+    details[key]='Run front v31-shots before review and Text Lock; follow docs/RUNBOOK-legacy-v31.md New-project v3.1 gates. An owner reply is never inferred.'
    if v31 and key in ('narration','listening'):
     commands=[]
-    details[key]='Use front audio v31-plan and v31-run after the scoped Text Lock reply; use front v31-listening prepare and confirm with the actual listening reply. Follow archive/RUNBOOK-legacy-v31.md New-project v3.1 gates.'
+    details[key]='Use front audio v31-plan and v31-run after the scoped Text Lock reply; use front v31-listening prepare and confirm with the actual listening reply. Follow docs/RUNBOOK-legacy-v31.md New-project v3.1 gates.'
    if v31 and key=='directing':
     commands=[]
-    details[key]='Prepare directing inputs via the v3.1 handoff after the actual listening receipt; follow archive/RUNBOOK-legacy-v31.md New-project v3.1 gates.'
+    details[key]='Prepare directing inputs via the v3.1 handoff after the actual listening receipt; follow docs/RUNBOOK-legacy-v31.md New-project v3.1 gates.'
    if v31 and key=='handoff':
     commands=[cmd for cmd in commands if 'front_handoff_verify.py verify' in cmd]
-    details[key]='Use front handoff-v31 --listening-receipt with the actual listening receipt; follow archive/RUNBOOK-legacy-v31.md New-project v3.1 gates and verify the private archive.'
+    details[key]='Use front handoff-v31 --listening-receipt with the actual listening receipt; follow docs/RUNBOOK-legacy-v31.md New-project v3.1 gates and verify the private archive.'
    for cmd in commands:missing.extend(resolve_command(cmd,kit))
    # Include scripts in inline examples and shell command substitutions.
    for script in re.findall(r'python3\s+(?:-B\s+)?(TOOLCHAIN/[A-Za-z0-9_./-]+\.py)',matches[0]):

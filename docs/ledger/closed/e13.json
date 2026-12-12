@@ -1,0 +1,78 @@
+{
+ "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
+ "archive_tag": "archive/closed-packets-2026-12-11",
+ "claim_rows": 0,
+ "claim_sources": [
+  "http://historicnewspapers.sc.edu:443/lccn/sn93067675/1934-02-15/ed-1/seq-2/ocr.txt",
+  "https://china.gold.org/sites/default/files/documents/after-the-gold-standard/1933may12.pdf",
+  "https://en.wikipedia.org/wiki/Executive_Order_6102",
+  "https://en.wikipedia.org/wiki/Gold_certificate_(United_States",
+  "https://en.wikisource.org/wiki/Gold_Repeal_Joint_Resolution",
+  "https://fraser.stlouisfed.org/files/text/historical/frbny/1934_frb_newyork.txt",
+  "https://fraser.stlouisfed.org/title/federal-reserve-bank-new-york-circulars-466/5488-treasury-removes-restrictions-united-states-gold-certificates-issued-1934-13073/fulltext",
+  "https://fraser.stlouisfed.org/title/gold-reserve-act-1934-1085/fulltext",
+  "https://goldco.com/gold-vs-the-dollar/",
+  "https://law.justia.com/cases/federal/district-courts/FSupp/5/156/2250695/",
+  "https://meltvalue.com/history-of-the-gold-standard",
+  "https://repository.law.umich.edu/mlr/vol32/iss3/13/",
+  "https://thewedgemethodai.com/notes/gold-return-1933",
+  "https://thewedgemethodai.com/notes/gold-seizure-1933-34",
+  "https://webarchive.library.unt.edu/web/20201218030717mp_/https://www.usmint.gov/about/mint-tours-facilities/fort-knox",
+  "https://www.congress.gov/bill/93rd-congress/senate-bill/2665/all-info",
+  "https://www.federalreserve.gov/frrs/statutes/gold-clauses.htm",
+  "https://www.federalreservehistory.org/essays/gold-reserve-act",
+  "https://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg1.pdf",
+  "https://www.govinfo.gov/content/pkg/STATUTE-88/pdf/STATUTE-88-Pg445.pdf",
+  "https://www.hyperlaw.ca/cases/us-294-240",
+  "https://www.presidency.ucsb.edu/documents/executive-order-10905-amendment-executive-order-6260-august-28-1933-amended",
+  "https://www.presidency.ucsb.edu/documents/executive-order-6102-forbidding-the-hoarding-gold-coin-gold-bullion-and-gold-certificates",
+  "https://www.presidency.ucsb.edu/documents/white-house-statement-proclamation-2072",
+  "https://www.presidency.ucsb.edu/documents/white-house-statement-returning-gold-federal-reserve-banks",
+  "https://www.usmint.gov/news/inside-the-mint/fort-knox-history"
+ ],
+ "episode": 13,
+ "film_sha256": null,
+ "licences": [],
+ "manifest": {
+  "docs/ledger/task/e13-eo-6102/build/scene-sample-record.json": "536cf9f127c523506613ef40e7c72c7ff4c0ff1047eb8bf742d7e1e212b8c0de",
+  "docs/ledger/task/e13-eo-6102/comparison.md": "68ecce8a440c49be93549b5efda96224cc1e51ca8ece0a9a1279434bd54a9b76",
+  "docs/ledger/task/e13-eo-6102/episode-state.json": "c35092c7521615d392a61530da9ca6f9bf54269c9d9742866f414799e3e3944e",
+  "docs/ledger/task/e13-eo-6102/narration.md": "dac39084d5be4b9dea38f06b3f71ab15042ea4c235c3c0618a0d5c519ce26b13",
+  "docs/ledger/task/e13-eo-6102/research-brief.md": "fd20412688a8f8d5c6537fa167bdb844851858c69c758d10eca1487be43838ff",
+  "docs/ledger/task/e13-eo-6102/voice.md": "e439858566a219ce603be65acb43e3d357a548d5d9957f9bba30dd0a5351bae2"
+ },
+ "packet_dir": "docs/ledger/task/e13-eo-6102",
+ "publish_date": null,
+ "record": "docs/ledger/task/e13-eo-6102/episode-state.json",
+ "record_state_sha256": "371194ff4453d6d9fbb04f5f1d7ddfec2e647a0e6734a8faee350cd4af719e0f",
+ "stages": {
+  "comparison": {
+   "artifact": "comparison.md",
+   "date": "2026-12-02",
+   "sha256": "68ecce8a440c49be93549b5efda96224cc1e51ca8ece0a9a1279434bd54a9b76"
+  },
+  "scene_sample": {
+   "artifact": "build/scene-sample-record.json",
+   "date": "2026-12-03",
+   "sha256": "536cf9f127c523506613ef40e7c72c7ff4c0ff1047eb8bf742d7e1e212b8c0de"
+  },
+  "text_lock": {
+   "artifact": "narration.md",
+   "date": "2026-12-03",
+   "sha256": "dac39084d5be4b9dea38f06b3f71ab15042ea4c235c3c0618a0d5c519ce26b13"
+  },
+  "topic": {
+   "artifact": "research-brief.md",
+   "date": "2026-12-02",
+   "sha256": "fd20412688a8f8d5c6537fa167bdb844851858c69c758d10eca1487be43838ff"
+  },
+  "voice": {
+   "artifact": "voice.md",
+   "date": "2026-12-03",
+   "sha256": "e439858566a219ce603be65acb43e3d357a548d5d9957f9bba30dd0a5351bae2"
+  }
+ },
+ "status": "published",
+ "topic": "Executive Order 6102, 1933",
+ "video_id": "C-9568b9wqU"
+}

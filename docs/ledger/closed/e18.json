@@ -1,0 +1,65 @@
+{
+ "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
+ "archive_tag": "archive/closed-packets-2026-12-11",
+ "claim_rows": 0,
+ "claim_sources": [],
+ "episode": 18,
+ "film_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
+ "licences": [],
+ "manifest": {
+  "docs/ledger/task/e18-continental-dollar/build/full-render-record.json": "ed1bba6fb09e0d0a3f5272ab8938420414f5d45a82346bdb03921fb5678c27a8",
+  "docs/ledger/task/e18-continental-dollar/build/scene-sample-record.json": "2f11f132a37cfd3b93b923fe393333268d3068d0f92bedf95d3f6d99fad2689a",
+  "docs/ledger/task/e18-continental-dollar/comparison.md": "4e569cccf183702f531619b2069daaab83aa23a52e2c66e817fec90f2a489629",
+  "docs/ledger/task/e18-continental-dollar/episode-state.json": "635e1c7b515fab7f4828b0c1746f8a541e04f0cd794fc65c494d1dcf68e78421",
+  "docs/ledger/task/e18-continental-dollar/final-package-record.json": "eabf275e5933bb09259aade07d85f46f46ea68017b70e3d892229e79c5370ded",
+  "docs/ledger/task/e18-continental-dollar/narration.md": "9a53917dd0fc5632dcc1e17f3324317364cf0b8bcf5f3751f5ffe2d4b45a709d",
+  "docs/ledger/task/e18-continental-dollar/publication-record.md": "46a4395e091b98352dac5a7036cfc7b205d6dbdc8c5d61392c7fc35c75771357",
+  "docs/ledger/task/e18-continental-dollar/publication/upload-record.json": "f9e4fcc1507bb23816afec74b7c9a90c9700f41b307e32d9b9696e4ef18658ba",
+  "docs/ledger/task/e18-continental-dollar/research-brief.md": "0243ec03e94ccf14974570d451ac66bb2be7dc8756372a7ffd06f69b63490803",
+  "docs/ledger/task/e18-continental-dollar/voice.md": "ed6699ebf02a995f31d554d9cb670e33b466681f1c313fbabd57afba93607109"
+ },
+ "packet_dir": "docs/ledger/task/e18-continental-dollar",
+ "publish_date": "2026-12-17",
+ "record": "docs/ledger/task/e18-continental-dollar/episode-state.json",
+ "record_state_sha256": "cb5414eba37f8c66efaaf6544a4709867ceba15caf288e5ffea2ddf2984a105e",
+ "stages": {
+  "comparison": {
+   "artifact": "comparison.md",
+   "date": "2026-12-10",
+   "sha256": "4e569cccf183702f531619b2069daaab83aa23a52e2c66e817fec90f2a489629"
+  },
+  "final_package": {
+   "artifact": "final-package-record.json",
+   "date": "2026-12-11",
+   "sha256": "eabf275e5933bb09259aade07d85f46f46ea68017b70e3d892229e79c5370ded"
+  },
+  "full_render": {
+   "artifact": "build/full-render-record.json",
+   "date": "2026-12-11",
+   "sha256": "ed1bba6fb09e0d0a3f5272ab8938420414f5d45a82346bdb03921fb5678c27a8"
+  },
+  "scene_sample": {
+   "artifact": "build/scene-sample-record.json",
+   "date": "2026-12-10",
+   "sha256": "2f11f132a37cfd3b93b923fe393333268d3068d0f92bedf95d3f6d99fad2689a"
+  },
+  "text_lock": {
+   "artifact": "narration.md",
+   "date": "2026-12-10",
+   "sha256": "9a53917dd0fc5632dcc1e17f3324317364cf0b8bcf5f3751f5ffe2d4b45a709d"
+  },
+  "topic": {
+   "artifact": "research-brief.md",
+   "date": "2026-12-10",
+   "sha256": "0243ec03e94ccf14974570d451ac66bb2be7dc8756372a7ffd06f69b63490803"
+  },
+  "voice": {
+   "artifact": "voice.md",
+   "date": "2026-12-10",
+   "sha256": "ed6699ebf02a995f31d554d9cb670e33b466681f1c313fbabd57afba93607109"
+  }
+ },
+ "status": "scheduled",
+ "topic": "The Continental Dollar",
+ "video_id": "5BRcqyYRYes"
+}

@@ -1,0 +1,1114 @@
+{
+ "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
+ "archive_tag": "archive/closed-packets-2026-12-11",
+ "claim_rows": 33,
+ "claim_sources": [],
+ "episode": 11,
+ "film_sha256": null,
+ "licences": [
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-088.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-088-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-088-crop2.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-088-closed.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-index.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-index-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-087-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-open.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-members.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-f21.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-f21-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-f23.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-prosp1.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-prosp1-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-prosp2.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-prosp2-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-prosp2-crop2.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-055.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-056.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-057.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-058.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-059.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-059-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-063.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-063-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-082.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-085.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "file": "doc-book-087.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain",
+   "file": "doc-contract-1.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain",
+   "file": "doc-contract-1-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain",
+   "file": "doc-contract-2-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain",
+   "file": "doc-contract-2-fifth.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain",
+   "file": "doc-contract-3.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-gold-crop4.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-gold-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-gold-crop2.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-gold-crop3.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-redemption.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-redemption-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-text.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-text-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-text-crop2.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-p27.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-text3.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-p75.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-p72.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-p74.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "file": "doc-ar1895-p67.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1896 \u00b7 Public domain",
+   "file": "doc-ar1896-issue.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "U.S. Treasury Annual Report 1896 \u00b7 Public domain",
+   "file": "doc-ar1896-issue-crop.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Congressional Record, August 23, 1893 \u00b7 Public domain",
+   "file": "doc-stone.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Congressional Record, August 23, 1893 \u00b7 Public domain",
+   "file": "doc-stone-passage.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Congressional Record, August 23, 1893 \u00b7 Public domain",
+   "file": "doc-stone-text.png",
+   "license": "Public domain"
+  },
+  {
+   "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain",
+   "file": "doc-tribune-1.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain",
+   "file": "doc-tribune-2-ws.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain",
+   "file": "doc-tribune-2.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain",
+   "file": "doc-tribune-2-crop.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "file": "photo-cleveland.jpg",
+   "license": "No known restrictions"
+  },
+  {
+   "credit": "Wikimedia Commons \u00b7 Public domain",
+   "file": "photo-belmont.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "file": "photo-morgan.jpg",
+   "license": "No known restrictions"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "file": "photo-morgan-scene.jpg",
+   "license": "No known restrictions"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "file": "photo-stewart.jpg",
+   "license": "No known restrictions"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "file": "photo-sherman.jpg",
+   "license": "No known restrictions"
+  },
+  {
+   "credit": "Library of Congress \u00b7 Public domain",
+   "file": "photo-mckinley.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "file": "photo-bryan.jpg",
+   "license": "No known restrictions"
+  },
+  {
+   "credit": "Bureau of Engraving and Printing \u00b7 Public domain",
+   "file": "photo-carlisle-crop.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "file": "photo-poster.jpg",
+   "license": "No known restrictions"
+  },
+  {
+   "credit": "National Numismatic Collection \u00b7 Public domain",
+   "file": "photo-note1890.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "National Numismatic Collection \u00b7 Public domain",
+   "file": "photo-note1890-crop.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Biblioth\u00e8que nationale de France \u00b7 Public domain",
+   "file": "photo-double-eagle.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Biblioth\u00e8que nationale de France \u00b7 Public domain",
+   "file": "photo-double-eagle-crop.jpg",
+   "license": "Public domain"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "file": "photo-treasury-bldg.jpg",
+   "license": "No known restrictions"
+  },
+  {
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "file": "photo-treasury-stereo-crop.jpg",
+   "license": "No known restrictions"
+  },
+  {
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress",
+   "file": "photo-wall-street.jpg",
+   "license": "No known restrictions"
+  },
+  {
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress",
+   "file": "photo-wall-street-crop.jpg",
+   "license": "No known restrictions"
+  },
+  {
+   "asset": {
+    "file": "doc-book-088.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-088-closed.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-tribune-1.jpg"
+   },
+   "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-book-index.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1895-gold-crop4.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-wall-street.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "doc-book-open.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-082.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "photo-note1890.jpg"
+   },
+   "credit": "National Numismatic Collection \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-treasury-bldg.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1895-gold-crop.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-cleveland.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "asset": {
+    "file": "photo-sherman.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1895-redemption.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-note1890-crop.jpg"
+   },
+   "credit": "National Numismatic Collection \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-double-eagle-crop.jpg"
+   },
+   "credit": "Biblioth\u00e8que nationale de France \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-double-eagle.jpg"
+   },
+   "credit": "Biblioth\u00e8que nationale de France \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1895-redemption-crop.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1895-text3.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1895-text.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-treasury-stereo-crop.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1895-p75.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1895-p72.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-contract-3.png"
+   },
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-tribune-2-ws.jpg"
+   },
+   "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-stone.png"
+   },
+   "credit": "Congressional Record, August 23, 1893 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-stewart.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "asset": {
+    "file": "doc-stone-passage.png"
+   },
+   "credit": "Congressional Record, August 23, 1893 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-book-085.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-stone-text.png"
+   },
+   "credit": "Congressional Record, August 23, 1893 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-book-063.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1895-p74.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1895-p67.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1895-text-crop.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1895-gold-crop2.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-contract-1.png"
+   },
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-belmont.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-morgan.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "asset": {
+    "file": "doc-book-prosp1.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-contract-1-crop.png"
+   },
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-contract-2-fifth.png"
+   },
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-contract-2-crop.png"
+   },
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-book-prosp2.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-055.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-057.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-087.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-058.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-members.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-f23.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-088-crop.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-f21.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-088-crop2.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-059.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-tribune-2.jpg"
+   },
+   "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-book-prosp1-crop.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1895-p27.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-wall-street-crop.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "asset": {
+    "file": "doc-book-056.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1896-issue.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1896 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-book-prosp2-crop.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-prosp2-crop2.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "photo-morgan-scene.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "asset": {
+    "file": "doc-book-059-crop.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "photo-carlisle-crop.jpg"
+   },
+   "credit": "Bureau of Engraving and Printing \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-ar1896-issue-crop.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1896 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "photo-poster.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "asset": {
+    "file": "photo-bryan.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "asset": {
+    "file": "photo-mckinley.jpg"
+   },
+   "credit": "Library of Congress \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-tribune-2-crop.jpg"
+   },
+   "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain"
+  },
+  {
+   "asset": {
+    "file": "doc-book-index-crop.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-087-crop.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  },
+  {
+   "asset": {
+    "file": "doc-book-f21-crop.png"
+   },
+   "credit": "Morgan Library \u00b7 ARC 108"
+  }
+ ],
+ "manifest": {
+  "docs/ledger/task/e11-morgan-belmont/REDTEAM-BRIEF.md": "db7f5cc0faef9627869351ebd39468c08851194eab39a2f8e0051f43498dbd7e",
+  "docs/ledger/task/e11-morgan-belmont/asr-words.json": "724ea3227c0b2c7d2901cc922069307c5f83e236f6a971174417269413ae25ba",
+  "docs/ledger/task/e11-morgan-belmont/asset-availability-draft.json": "d45f5aaa82b71e62fd5b8d34b3b0e49a16a9d16fc171c34cc1141ee029a82ff0",
+  "docs/ledger/task/e11-morgan-belmont/asset-availability.md": "8e6f1d5a301d2cb80dba35eb4b877c355bf68203f2ef0761e1eadc300a6700cc",
+  "docs/ledger/task/e11-morgan-belmont/attestations-comparison.json": "52cc73c5c166af73e3b98dc3b02b20e908bcf3c95eb31438d9f4d0a8c33fed4f",
+  "docs/ledger/task/e11-morgan-belmont/attestations-scene-sample.json": "4843ebafbce3fb53c202099ff35a346ef0698fbf0b44a014a39f1c54849a91f7",
+  "docs/ledger/task/e11-morgan-belmont/attestations-topic.json": "e50ea548545826213b5230de4703211a49c9e6c41a2de8d92ccba8f7f58a7f42",
+  "docs/ledger/task/e11-morgan-belmont/belmont-jr-photo.md": "91923b77d0dafc960c9a94b1ff6b0751bd7a0a9833b3e119eda35bd9661f0c16",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/ARCHIVE-NOTE.md": "6c2eac114fdf582ba6ccbf9ea4581d78f04c53f223e9cf94d443c5f2cd0f90d9",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/check_render-outcomes.json": "ad7978fd68a14e8b118d2cafdf216df8c3846006a87baec88f8e339e0ba036f3",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/driver.sh": "ebd26eac5da1fec0f33424d9a9668f14a3cd87af3fe576b3735d21343de40cca",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/00-E11_01-a.jpg": "65db25f2cd7e5dfa427411658e9d8ce45555444ed9c4180c4b955b288b04677f",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/00-E11_01-b.jpg": "5693e642e60db7afc800373075d7744b5df1ae18a313a73901fef790cc290b37",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/01-E11_02-a.jpg": "5f8508832a97565ec584fdbbb70cd3fc395c8d32acdcb6bad76e68ad6a61279b",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/01-E11_02-b.jpg": "32072d5ae3548801ee063fe84fbb64161e9ab656f9ee22b4bc6cb2a58985aa72",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/02-E11_03-a.jpg": "c86d07fe687892c96fc961c1983c7475dd8098d193689e42c08a862a20bf2d4c",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/02-E11_03-b.jpg": "ee3c1cf1035cfc86a1d444f4decd8e4c2662a7dbc46084bdd87e9385ed0a91be",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/03-E11_04-a.jpg": "92455fd1445d29e497129851397fa679f855f14fa7676cf149cea3eda64e5dc7",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/03-E11_04-b.jpg": "677873c1cd79eff5997644d57341ce9ba202c6fa554d663bc50d6113efe5b946",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/04-E11_05-a.jpg": "aba1f5436dfaf2265630c6b51006327d817aa23571b4815f962a5c6a7d10d0b9",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/04-E11_05-b.jpg": "33a8267de0cbb51188dc3ddedb83841be9ecb83b5b7afd0602e64400b47807c3",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/05-E11_06-a.jpg": "81588ef2551fc926cc4b7727c63fbadea566de21fb00293824ced96f516c85d9",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/05-E11_06-b.jpg": "a18ec5c17abe1787566bf080039950cfe405beff9ebf8f05bae16f2a1cd5dad2",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/06-E11_07-a.jpg": "b9ef8ab95f50f9c49c58c055f3e478ff253dd2e32fa50aac7b2d22aea55945c8",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/06-E11_07-b.jpg": "b0e28f0cce50d7ba935ae58be786433c17ab58f094983240ac5b32ff50fa2031",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/07-E11_08-a.jpg": "e192dcb826c0955d195611f2f5f60ec28e6c593a8ef0749c521021d1539add01",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/07-E11_08-b.jpg": "4c5e86312f1965a1017a69534a7152a4f4550d850c3772b5fc8e5fee666a4ce8",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/08-E11_09-a.jpg": "e621bcfda04fb69e2190b861effd79ea91e1b2803d21606b4bddcf56882cdeb4",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/08-E11_09-b.jpg": "ae96a17df9c14ea9b040a10b47e00a23622ded6b348eb51708b618ec5c99b9ee",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/09-E11_10-a.jpg": "5600cc5463799e570f5d5be2c7c46c8179b1dcb7bcd8235eef422e5b686be8da",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/09-E11_10-b.jpg": "69e6d8afa5ef01fbcd4b211da6826c174e3e3c6e769d874c86f62a4e8b5aaed8",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/10-E11_11-a.jpg": "3cd6004c56106e12693be39f60969951557b7629d02e04ff9dae057c5406d44f",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/10-E11_11-b.jpg": "76f7dbe1b393c8d24d541dda023b0ef013a49411df91bfdd96a91f7c0d1a2d0b",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/11-E11_12-a.jpg": "6a6fa4220974af60a6c1818fd7654a276055152c4d2921a8ef2292ae6837b5e9",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/11-E11_12-b.jpg": "bb6946ecec599ccb7dfed960a0688c3d6266b844b736146c6bd43a83d977a8c9",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/12-E11_13-a.jpg": "cf14feb62555a44def9e33d828eee57f8ba93f52ce257deb8cac2b96c09bba32",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/12-E11_13-b.jpg": "17d6fb6004071477efbd4f146eb285f5e58700aa10b9671dd425c7ee1b011c3d",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/13-E11_14-a.jpg": "c9747af6d917cfdc0b7c261a1749cb10e3bdac7378a5984b12a07dc6582f94f2",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/13-E11_14-b.jpg": "9a6a83b887d4fdfcd5dae0ada0c053f4e6a57ab444a1695d48f7e7b2cd21f9be",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/14-E11_15-a.jpg": "226fafadda5a41efa4c93ae69e82da2f7ef12eae9e6e53f82de1e9b4b6113f80",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/14-E11_15-b.jpg": "0c73ee864cdbbd00a60a5d0c4bd5f9f24579d827c236b3d6430187519a3f4b8c",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/15-E11_16-a.jpg": "4272dda9013820eeb083186c26dad8bc86e4b95601ab92cc549fe87c06e17873",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/15-E11_16-b.jpg": "d15a2a986fa9e980572523b69a62e7873e8c701dd21c7389980a8b0a35df3acb",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/16-E11_17-a.jpg": "90216e388fa4a6d4da7417384a35a402edfb1bd4291eef93d3745fa712482bba",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/16-E11_17-b.jpg": "51ae06dd91d4396e5f9d66bde1ba151636f490df8417c14ff2f24f975aae5b0e",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/17-E11_18-a.jpg": "cdc03cc253b3195dd9f2b7e66bf0221a07bf77a6a99674f454d37e083333f822",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/17-E11_18-b.jpg": "38e1371ba37e6f2366c673a6f8484a2df1b7c9a46a4a4cf3341bd79778c58684",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/18-E11_19-a.jpg": "823062f99dd9049f5b984d9c629c076ecc82267eec259091642bd29442ca759d",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/18-E11_19-b.jpg": "d6341b851dc6d080b3d6eb3e550357f9cef85101805fc69a2b48600875e0fa8d",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/19-E11_20-a.jpg": "b9da17308b9248049d54c5504317c136e690c802de567f5f37d095d9518e92c8",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/19-E11_20-b.jpg": "0ff946e778dc5843ae9966cc8e3a7471942965c13878d99f91e9c5870eec9d92",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/20-E11_21-a.jpg": "e39b8dc4e06b8d738d3e52a1d94828e7ca03eae7a8734b171c17c9056c4f0fc2",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/20-E11_21-b.jpg": "f9e9205c9d0f6d101abc8e61b0d959149df429b7d71e47fe67a2e6167da77fd5",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/21-E11_22-a.jpg": "b56c91caa06edee48c1af99f7263ff7b70d523901e2ca07607417c6682e3fac0",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/21-E11_22-b.jpg": "62e63555ba01d3aa2838085110f642390a25d2b0d99781da40f97715157bc054",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/22-E11_23-a.jpg": "601b944e722eee8877017f68267d8de29d4eacb1c8ae225a80c43d100616a463",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/22-E11_23-b.jpg": "f1e215c9144fc549440d8995e883400d8316255ad5df4662f1d61fcfbbaae27e",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/23-E11_24-a.jpg": "c18d0d5e51a0105ddd756458557254d364389ea89419a6df49d77f610f67ee3f",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/23-E11_24-b.jpg": "eb875d2a0eb35f5713bb74254341821fd309253276ca2971576d7a28651ffe63",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/24-E11_25-a.jpg": "46911c647cabce10bb50e2fe3e457afb1db03d9b5cab1b34efb6ec16f0810b41",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/24-E11_25-b.jpg": "d1cda5a508e07f8d07d3963fa3fc406547adb2766d96549aa9d489b961fd0b23",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/25-E11_26-a.jpg": "afb3196190c29050e853043ed2f8975717bdeaa643a9aaaf80d2bd24a60ec120",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/25-E11_26-b.jpg": "4a96f7df3295dc78e9b5bc946ce39141c100343008d460cc366f3fc12a2b38e4",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/26-E11_27-a.jpg": "d7e1bb1224a6cf280f894bd28b4368b013cdde82ec549e4508624db458ce4dbe",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/26-E11_27-b.jpg": "2488e862c1eb35c32247e8e1cc2f3031a449ced5615f530cf2dd0d2a7a417b1a",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/27-E11_28-a.jpg": "5a488a03948d44aa7484e18a82ce08d2651b4b81b289d500a55745443c412698",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/27-E11_28-b.jpg": "befe9522af66afaa5de2562359ab532543ad5660dfd8f1adb903aee53df00e9f",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/28-E11_29-a.jpg": "bc644bfb929d25a12f8d0329cd4cbdd58593ac14bf9fa4900e05d2e5f7f7b353",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/28-E11_29-b.jpg": "ddb18dd5eca5dbafbaa3ae02b845c69caf0a16f36b11087637d2cedaf340409f",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/29-E11_30-a.jpg": "efad2d7540deab9da73c6242fab572932459cb432879061fe6fe41f5cb793215",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/29-E11_30-b.jpg": "77df541359a68e534cd0be86177122a61707bf30e292c3888ae65ff104328a50",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/30-E11_31-a.jpg": "0f6672a05bf83a26e6cd7eec565d4040d330bda4d36be0b6ef011ec70ccf6ab0",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/30-E11_31-b.jpg": "d9a2f488f230eeda93b0f93c6d2deeec9cbba4fc6e5ae498b8c3e18acb14c024",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/31-E11_32-a.jpg": "d3409ce8605296c386a4d0498344f6df373bc307493a5550fb14c75b3a1adfd5",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/31-E11_32-b.jpg": "a5af75f48b7182a49286e90cb02841c05a7ada487a8155d9b67b12135dac0d1f",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/32-E11_33-a.jpg": "0c872a316e63c370ca5aeab737086c2ef2c2b7d947b2209325087291fcdfde26",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/32-E11_33-b.jpg": "e4cf2bec35900dbec95020daa1b1c3cb800e1271f381df9e8160713a43e69d9d",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/33-E11_34-a.jpg": "0fd813ac2f75e3176ef13c9fea7ba65173ed09686a6a7c88d4763d6900013733",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/33-E11_34-b.jpg": "e01ec4eb46eae0cb46178569be8fb8b406650517f2d0336068011bb0dc69481b",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/34-E11_35-a.jpg": "f30fe00d41ab92dcaf5e4036d6bee2d0b7307f96607cf42a06e391784c8761cd",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/34-E11_35-b.jpg": "59168716b0aca19d404904e42f3ed0ab67e0bdada3f3831fbfd7706cae0b5c9e",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/35-E11_36-a.jpg": "edd3342a89b81b7bacb1f71391c9985cb0db93d7d0934d16569b4edd23d06c5e",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/35-E11_36-b.jpg": "bbfa332a977aae9d7899a45a65142241e8aa5e314429ad7810e243edf0d9bb36",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/36-E11_37-a.jpg": "adf39de4f410cc8fe55b90b08a16110c3bee8cf31bd8e40ffa5032075672bf23",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/36-E11_37-b.jpg": "9b5929450bc93e7fe3f69f964847805cdfa03ec754bb39deb52ed431fb2c8b23",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/37-E11_38-a.jpg": "f139513cb0d692ce01c8a70377f89914d8e390c6f9888b8de1378a1ca65672a1",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/37-E11_38-b.jpg": "213228cb8fb9b866435376ec169e08584270edea316d98aa16d41434bdd85699",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/38-E11_39-a.jpg": "eec19555440dae7e1d36ba0d26e88ac5f937159d56580c9ed42a72445e4585d8",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/38-E11_39-b.jpg": "631b737d98fa75c014e209bd4b359484da6cba8250862de286c7665bdb07aeaa",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/39-E11_40-a.jpg": "a4e7bcbc183e9944375a557effe315857288e6bbfead98a130a29c02be99e7a3",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/39-E11_40-b.jpg": "0f858cf669f3ec3f2fb45a6054923c0da0943bf244dc0250028b1458372f98bd",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/40-E11_41-a.jpg": "3906c2e8d29d2844eaa2f1848dae5aa5698e517ed171720533196be9e7e8dd7e",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/40-E11_41-b.jpg": "fdfa83addfbdcfb57c09e6b94176ff391a4fdae7630741e88a744af8ce20b0d8",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/41-E11_42-a.jpg": "c107a87e80cf524f454dd96564c45c72163b4f85b287ab497d246ca1b780bec7",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/41-E11_42-b.jpg": "a397cd2df71cc856188d6d5ca91713df4707a1f4c6db98c4676f82d6c99297c3",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/42-E11_43-a.jpg": "826b096fed5ff86ee974ed70afd065320dece1a4fc6c1e0804c59a66d8d98523",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/42-E11_43-b.jpg": "ba1a392a0394297a73e69bd8586e0712c3fa978b4ad0fecb2d405d13df244d18",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/43-E11_44-a.jpg": "ea942abaa20b346ab09ad689730567a7f5a2f4b976ca60f97aba80ab15fa5918",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/43-E11_44-b.jpg": "aa41408263ad9fe226f1af9f0af4d6596c3d5d8076b5655e87bc502cadd35cf3",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/44-E11_45-a.jpg": "7fbfd4b671145b04eb5722a9d1e0dc9a62c3060339a3d087ca51a5905ab49f1d",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/44-E11_45-b.jpg": "7cf863fd4fed823d5797b9ad44e5ed78b0531f73965a0d851e535752ccb64e87",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/45-E11_46-a.jpg": "ec85aedf892cf753ec10afd6ca290fba9e5aeca06d753dfd6b88284b4bdc86ef",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/45-E11_46-b.jpg": "f4e0ccbba6b963d0724ba2ec584fbd011854133089497326d92e6f664612b8f4",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/46-E11_47-a.jpg": "b35e9f9c3c182436b051af1b03dde1d006340f3cf8962f0b97228e2a8b78a998",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/46-E11_47-b.jpg": "c51a49b511391d3aa78aed12cac1cad016325f11732438a6bee95521c644d3d2",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/47-E11_48-a.jpg": "99c91c3b0961f2d0a44edd0bec5c78c60e8657515416a04c4375b43f8d37b935",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/47-E11_48-b.jpg": "85d1c9d0b89b12ad16ed77d89686e06aa7f15ac50624121125e7f0d9c73b6072",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/48-E11_49-a.jpg": "a99ea9b54a50c73d9fe0a433c8b11da7cfedae63e75b2dae41c60e009e19859b",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/48-E11_49-b.jpg": "971a99aae9fc779aff55c1ffbf3626d49622afc12edbded4cb1236b5e2351e27",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/49-E11_50-a.jpg": "fdc663aabed9760d6d4b68587b3e18c722432b2e405be2187d05cc71508db8a1",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/49-E11_50-b.jpg": "73b12c3548bdd393e96c7f246b9628a67d78048eac189e197b4e6290576d6652",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/50-E11_51-a.jpg": "3a8c2e8d2e6dc0f8adc0726753a487fe9c44c26448935324e4e9c5b32b5ddf35",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/50-E11_51-b.jpg": "348b531c5d9a785d26da8222613a961036c5a34fb0b59e42394ab323f768a823",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/51-E11_52-a.jpg": "d29475f1473ed34fa4b97f7394b4ecb649051ee98f0792ef986e6407051424f6",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/51-E11_52-b.jpg": "f47d9a535d51dbd33d570a4dddbcb9cf12aa9a7d626551f5941da282b2886042",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/52-E11_53-a.jpg": "721e824a25d9cd0656c02cfda98ec95c58392b4693ed0f459113b7c47a63f1c3",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/52-E11_53-b.jpg": "3fd06dc9ab8315ebfec9f6c98b0f24fa10b5854343ce15ced04f4ea1372d7528",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/53-E11_54-a.jpg": "8d170ba6da363213a8abc1d06481ec1554ca1af05bb9ae0766041830a3addb37",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/53-E11_54-b.jpg": "8d53d4d3d171a16c49db96ed2ad1184b4a3fbe1bbdbb8347291df34368c46f2f",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/54-E11_55-a.jpg": "2bbf01b4b2e54fe2870a86a7c37b126c7836f2fa77fd272e38ce9f2a3128da76",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/54-E11_55-b.jpg": "0817cb9056001e3a30a7a7d85f860111e262e8e53f4201bc5996a036fd832000",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/55-E11_56-a.jpg": "9a2e58e29b80b1c8877d9f812bda5f8ae6d40b6162965fdb0e9adedeee695af3",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/55-E11_56-b.jpg": "ab2114ab5875a70597ec5d4c62d91bda37bac5d8aa6a08937998bc5cd0478628",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/56-E11_57-a.jpg": "f42763a4693fc0bf718c51099d60643742c8777b2983b6b5dffd09cd467aaf78",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/56-E11_57-b.jpg": "93eb06f6171daca0b85044d40bc73d2d6b54db5cabb06b37d546ed5add9fa0a5",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/57-E11_58-a.jpg": "436d5c59121ffaa440e86fb2adf07e9fe569f8ba7e5401dd319e62f322ed2e0d",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/57-E11_58-b.jpg": "cce20ed725e11a05d28d0bd896b3899ac78b0ccf643cc5f6653b0318115df09a",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/58-E11_59-a.jpg": "288ef2415cdb3f375ebbe7171a0ad5695596f3da2ea6695722e713b2f5d05239",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/58-E11_59-b.jpg": "13afb9cc80e58a0b4f5c9569b814cb86b7d2e1864cce5bdfe8144491078dd0d9",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/59-E11_60-a.jpg": "24da85faf7758115e753031c7053334310f3c2e146603174b0be8f5f30ac2ead",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/59-E11_60-b.jpg": "cc04ff4fb3202a4123f67b4f8153bd209cdce7e01ca2ff63d79e5cbd80517d4b",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/60-E11_61-a.jpg": "83adab64a76914414f87170d1ef8eab798c944d634f0f1057ca3caa314e1b245",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/60-E11_61-b.jpg": "78ac226d7711664ca0fb73aa7ea4f64e441558f846c9605db39325b24f8a049c",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/61-E11_62-a.jpg": "3e7066990793de0024af43f7485689c1c3466dc307d4ddcb9f277e7fc96062cd",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/61-E11_62-b.jpg": "2a8ecdc3c8578814b95f883d20333d4d7e2dce7bb91c652d1fe23b3686cca10c",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/62-E11_63-a.jpg": "6ba9b7b6684c9a01c4f9c3e59bc276209b4925da461ea8811185a97bf978309d",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/62-E11_63-b.jpg": "a249b6acb4029f609b83e65953bfbc27f87dfe9e6e6a99b21695e3e5911c8615",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/63-E11_64-a.jpg": "6c761f4f86f76f06da90e2261b690e06a5564e699dc5fb2f9a9b3ccb707febf7",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/63-E11_64-b.jpg": "3683f96f9a91bf8e7a8f885847dabc513164a36e23f2f25e6a54da025973d256",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/64-E11_65-a.jpg": "2f13c76e38f96821021d2be0ee96cf3a430cf0b1ee3ff2b2a11a90967c884368",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/64-E11_65-b.jpg": "47a2c2638feba081da8e97cc1d5c8d6f1ed88886a875d979c7e0f72ee9db7add",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/65-E11_66-a.jpg": "2fa108ec06e557bb84d60fab87b8c79b8410af9cbdac6a09fbc608fc67350583",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/65-E11_66-b.jpg": "d6c569ee0d5632abab490df07f5cb17c2d9dde44aaac0cd653f2f83b67fff03d",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/66-E11_67-a.jpg": "8f13c4f5880f16228926cc421e6cb0f050615f1cd8486754617bac18ad30d4ef",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/66-E11_67-b.jpg": "8338e5129bbe1ccacc9de72e365e1a01331e99868735f41a34bc432202106057",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/67-E11_68-a.jpg": "ec3b51074ba6ca36b124e2f4cf2b91c18c852ee83953ff943bc31f2c26b62eeb",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/67-E11_68-b.jpg": "99ffd3d190f66e9063b2568fdcb3c9b889b359a735289e3f21c45ae4b80989ad",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/68-E11_69-a.jpg": "775f57999cd21667987e7343622a87521ed78a74db5d33cb1c1d89800800384b",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/68-E11_69-b.jpg": "bb18c9e6e0838b6ebf8c049b69464ec58977f583b1bc57f85a292c0ffa11d30e",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/69-E11_70-a.jpg": "ee85ceff71460a35d2aeb9e1e1c0e66971757c38eefd17e4eff7ef69885e4b53",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/69-E11_70-b.jpg": "f50e9199c7d55056eb57022fbb62195ea70718ad3b447ed3b0d693a7a0f0f567",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/70-E11_71-a.jpg": "962abeed79fdd4025979c39f084830467e896c94da4c66799844bd20e9d603d5",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/70-E11_71-b.jpg": "ffbe710b636a387f792854f2dc12dbf7fc433235b8820b7162c80c674aee3d03",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/71-E11_72-a.jpg": "e231d6df1853daada3bf462b951566207f7adcf16395988cd7585a45d09b6eea",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/71-E11_72-b.jpg": "bcc08dae657064db7ad84aa60b3b1608c65b73713daf4d8ab7c80ac10814f6ec",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/72-E11_73-a.jpg": "fc9516865d256fc6dab2f5c75b609c3a4c034c0a017db9ff6669ac209cd26a2e",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/72-E11_73-b.jpg": "8c086d06b99b62a1f79cecb87d05c6d081817ce293bb9bcd2f176481b9bd77fc",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/73-E11_74-a.jpg": "0fc4a61c6ad31826453bd4b4cdc412a5f72bca5983e9e68bc81cae3f9d594f38",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/73-E11_74-b.jpg": "9ee245400798e5f35f71df2447827ba3737760bd344167c3c074bf78e6d1d066",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/74-E11_75-a.jpg": "f3bc767d65fa8aa690621a109038bf6b14e19c2b8decad4d05d2950c92d903b5",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/74-E11_75-b.jpg": "b11e2e883e5fe4cc14e44a01bf9b8aac11937366df21dd710a73af8bd4c68565",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/75-E11_76-a.jpg": "8e35ec4fe6acf5e99bf7c366df4162e0209a85f5d227b52815f2687018559a35",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/75-E11_76-b.jpg": "6232c5ffb3cbee2045705913086e162a47fe1a22724b5122be35c404a10c2622",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/final-check.md": "92dd47fd4f7656c48f16f901a3ca5e16e1c7ef2c18fb3abd89f5dd5adc4781c9",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-0.jpg": "b9833eb6716b3bab995af4023d818f55c7965976398a5297030f62bcaa559e8a",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-0.txt": "94232d2c39e005a8d10bb0f5795ba1772d67675659c7f905a90730f2b1e80ac3",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-1.jpg": "3e7165664b68fce0eb3091e4d8725a47874dab2eccbe9d31b190c81931a3f793",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-1.txt": "61f086496d16026d5648f08e59e829b50ddef351d9bc742d0f4a54461da893e7",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-10.jpg": "7dc5a3ba5ce6efb19929d587641e7864029556d433b2532e3f938f795ece553f",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-10.txt": "90c77999a0b0bd26c37242f3ff6be51984d493907d081d008e7369d03f00dba2",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-11.jpg": "6313dcb615b743a0e3f1464fe4370ef042e86c36d1cc6db5eefa9b9a6a8c6e71",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-11.txt": "2ebe86cb01b90f5aee0103d6f8fcbf9d48f7687d748bb6ba4da361730ddf946e",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-12.jpg": "3ed94ea158e04defc9503cab5d46a56983ea9e3ec34daffbcce5f86b6755ec72",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-12.txt": "ecc0a26960c7618bf29c71b0c5a4df4be9db86a9371139b61f9c6ee632efe7c3",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-2.jpg": "26f009b4fbd501fb319416f4fb00a0824d6d69de3904f365de214bc3ab3e3e9a",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-2.txt": "b7ce7b0eb3c7c6cd035e81f3abb67d1c52a39306a2e8740820da429a46b1ac87",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-3.jpg": "74b1c510fbf02efd1daa55bed6b0bee3719bb4bf217ca3ad4701d59c4c2a1232",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-3.txt": "af6ae6212e69a28d5f620015d425ef824cad2535918c84ce95f0d72c5bba6031",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-4.jpg": "9628a30ec78890c57cdbd60d3c97466fd8c6e1b4efb371002adfd41445f92abd",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-4.txt": "a0d6169a71cb38c9443279dde8ff40ba002124dd5934f5622c3bc7b48075a95b",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-5.jpg": "78367e5fd1aa55da5b1edbbcf2c3b423ee283aa34aeb092124f0d0a70528b128",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-5.txt": "22a253ab3849ee1f1e064dfd51821a36daee1627a19db1ffae2410b40c73804d",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-6.jpg": "0a358a2d06edebfcb39a00d9ceb4dab7769d5f7b0082d8281a0e9272d07ca096",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-6.txt": "05110ac12bb2d2c661ddf91dc42d3f17bc7dc081bb25038d68f098ec121dcb80",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-7.jpg": "b76655fc5bffa7fba4aafb88427713ef64494dd13d1a08d70b6634c0f42f9959",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-7.txt": "e38c6e91afe38be18a18c4c3bc6b14a89c23f8ca85c9c7c43f9f7792984dc7b4",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-8.jpg": "b004b60e674b2d0fc0eda94bad7506cc81d99202dec691f97634bdf3bfd9451c",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-8.txt": "08d0fb86d8e3bc0f51adb57d751c4de65aaee173e010e6cabff48b80cf3c29b9",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-9.jpg": "5050b8ffaf6b17f72b43f6415ace3f7b0137c403f6c4173e9e91dde9bbe5b852",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/final-check/sheet-9.txt": "d13170b0cf54a0cd17f4b0dd99beac1cba0e23431307b60c48548d45911e6d19",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/flash_scan.py": "f89affb1c1195360a2ebbb2b4b74aca3cc3c4635c59951392334dc7671887438",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/gates-adjudication.md": "5430c3fb7b3f619e3c9d90f39668629ac7ee2f36537e29a009aa5a499e3ea051",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/postmortem-attempt1.md": "a55f82751e907e974ef164e5bd24d55208d59909a2cf0b799202a87993f929df",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/postmortem-attempt2-hang.md": "fa529e8692ed6ff27ef5b0adfec535e31a160dd4caabeb068e0994493b07978f",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/probe-e11_01-f84.jpg": "fed3ce0d71ac3776f68a13284566ab1de672b303e83f6e14ec241e9059a8c616",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/probe-e11_05-f851.jpg": "653afc63e51671941efe4968ed2d9e0d6ce369bdea3d2f7695f43fa764a19594",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/probe-e11_14-end.jpg": "8123b2dcfc5c724bfa244defc94c7158447c9146f5c5b607780f7e9e6252601b",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/probe-e11_49-end.jpg": "ba93253001e4797ef6bce4a61668746e0c44046aa37a426b03c644fec1aa79b6",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/pull_loop.sh": "8f175eea69b6f00f13c1d7fbffdf46a567b1c77979c00901c096cd79adf165ac",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/push.sh": "f58e3941480d6f276fc2cd725f12be4ae7fc4fcecf8e089e44b78eb2aca9d9ec",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/run-record.json": "7847fce66eb15c524ef81e932d0d1dacf89ec1561d0c6e84447222ff85b63431",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/scan510/f-509.9.jpg": "e534d857f60b5937bcdba5297a7c681ae29200f22dc77e4c6a2db9c5362a7791",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/scan510/f-510.07.jpg": "b803190268fcc799076c4134a820003f617184bcb41bad9be2e659e2a0c70e90",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/scan510/f-510.23.jpg": "aeeabc3b6dee85e80876435b56c2aee95dbec1d38c924b0b265a91b59ce837e6",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/scan510/f-510.4.jpg": "390e03a26c42213b2f61a9412ae7233177f3aa65a1e85b61dee6196afe484578",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/scan510/f-510.57.jpg": "25cc3c80512e32a926dcdbd64f335dd637177ca61e61e674d816eca950001db0",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/scan510/f-510.73.jpg": "f5479e059ae299d9bd73aae06fc16e5f1cd396525f2aa66a8ed0b1afceae6a67",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/segments.json": "800b6b3bf77863c3680841b00de69e62c0d4aa1cfd13acce8c596596f8d1cea3",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/shora-gate5-prompt.md": "64292233fe7c92aca3fd85535e621f87c3488f307d481f65da818c54bd5c0e0e",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/shora-gate5/fix-bitrate.sh": "20e510e505a082abd260b94905c0ac312746674e6ceb094e91c764d5dacc0232",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/shora-gate5/shora-gate5-duck.md": "08af86f6d40fd3509349006362e3deaee494cb8d9845b87cbf153f0af963a343",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/shora-gate5/shora-gate5-fwd-a1.md": "1d6c45184708769b801213c92c21ea5ea65d795b09266bf81c320df19f7022bc",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/shora-gate5/shora-gate5-fwd-a2.md": "bfec53b590deff85f23d87e2d3068eba2ea83cceee6df597982a87d2e344d6ce",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/shora-gate5/shora-gate5-hark.md": "b2e8c174f8e2c14ca111160ebf84e7c0c9e32f3676db927505af05109958211d",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/shora-gate5/shora-gate5-prompt.pdf": "3d3b7fc5a4333dd2df64826dccdf95bea85b5efe90e1c8f3c845015a390de2d8",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/shora-gate5/shora-gate5-record.md": "faa95917711c957de7ae67a776d30760717081e21359a65b8e88524eeaeaf20b",
+  "docs/ledger/task/e11-morgan-belmont/build/gate5/shora-gate5/shora-gate5-xingchi.md": "e92db781a9b169433f9072e579ccc2f02935eca814225146258bd8a49634fe8c",
+  "docs/ledger/task/e11-morgan-belmont/claim-ledger.csv": "9350fe80ad3886e6fb1e4a9acef853676c63888e2d8c78cfd6c2e125131d30ab",
+  "docs/ledger/task/e11-morgan-belmont/cold-review-samples.json": "b74dff161d6965cb8c0e42b0d2ec09707efed334a38b41550693b4db83c75c4d",
+  "docs/ledger/task/e11-morgan-belmont/cold-review-triage-samples.md": "5acf35096cd64152dbadb5a450b1b1069b53a554520d8f4ceee217ae2bf9f0f7",
+  "docs/ledger/task/e11-morgan-belmont/comparison.md": "f7ccfaad8c3116468163581ec8f8189c7030091776faac2cb3c78210b43fe693",
+  "docs/ledger/task/e11-morgan-belmont/comparison/t1-mortimer-description.txt": "f414ac789e1450ef2fcc0c8c6779adf21df25427329d6056302eb308bdda7885",
+  "docs/ledger/task/e11-morgan-belmont/comparison/t2-history-and-commerce-description.txt": "fbd0b79ac13229aaed4aea638a0f046fd678a2419fa93049d1780c74d7c6c88d",
+  "docs/ledger/task/e11-morgan-belmont/comparison/t3-central-bank-description.txt": "c79026a32c339db543bc2c1c66b37b8cc4f8d8777b3750418bb30a8bf6fab3e8",
+  "docs/ledger/task/e11-morgan-belmont/episode-state.json": "289d67bdf623fe130985cb0759aebcd91390ba5ecdfe2f3603910cac334f0d09",
+  "docs/ledger/task/e11-morgan-belmont/evidence/transcripts/comparison.json": "f28812061322022dec1bbee3b987af50fe4c3b503a24b1a8a8e2bec4387160f5",
+  "docs/ledger/task/e11-morgan-belmont/face-adjudications.json": "e9c4ef7785976007b96a11b4dab3738be93cbab572224b48e614bb6280c7d5c4",
+  "docs/ledger/task/e11-morgan-belmont/gate1-verification.md": "5b90cad4a68ac18f40ef1f8f871e7203bc9d6536d5d5c6ad564e3cbfd46f1e40",
+  "docs/ledger/task/e11-morgan-belmont/gate3-preflight.md": "cbf6c28864f3c874b641f22d234b7f86009a849205b07e8cbf167d4722a70aec",
+  "docs/ledger/task/e11-morgan-belmont/gate5-owner-ruling.md": "2f7ccfecf64618ffb2a8af2fb4e8251090b48ef35a2240d18b5c54b71cf1656e",
+  "docs/ledger/task/e11-morgan-belmont/manifest.json": "482cc65630cbfb91957d9ab4ca6e2ee2431de116a0088997688d7174eb225f73",
+  "docs/ledger/task/e11-morgan-belmont/narration-alignment.json": "f9041297826e517404831712fdd5b05ad8cb6f3cacb607c0ab06d48e27b357aa",
+  "docs/ledger/task/e11-morgan-belmont/narration-claims.md": "e19b7be2def1a059b4145c2e72994cd8374d83ed1a3dcb1d076baecf7fd10618",
+  "docs/ledger/task/e11-morgan-belmont/narration-map.csv": "469e35dc91dc694a26bcf61febbfd6ec81bfc45933178442cf2170e0095615e3",
+  "docs/ledger/task/e11-morgan-belmont/narration-proofing.md": "c60b2ec6e67666af69e29439bf77a75c6685218f5804858fa28db284da5eb57c",
+  "docs/ledger/task/e11-morgan-belmont/narration.md": "f069436543579f2c2b565edc7646a5a9f8212da076b9f79050fc8ad08c1f064a",
+  "docs/ledger/task/e11-morgan-belmont/pool.json": "29f516f977bf8b03cff75f1c763b97b75048601cfd4f0523d372c2cd973b01f7",
+  "docs/ledger/task/e11-morgan-belmont/preflight-record.json": "2d80bb9e5d70ba4486193de1657d407010f3f357cf82b01a6836236f9746e54c",
+  "docs/ledger/task/e11-morgan-belmont/proof-allowlist.txt": "7bed18539926d2f047c57765bafe814d8da0f40ddc318214c7e1db71dfcc03fc",
+  "docs/ledger/task/e11-morgan-belmont/publication-package.md": "6e887ad0de438ae626f5ba7301fe81f96164ad2955eaa75dcfc3e8a0df58af6a",
+  "docs/ledger/task/e11-morgan-belmont/publication-record.md": "d22c34f2dad26d5b66fedd6d724e397cf061dd19ea0252c2393dce64c511ea96",
+  "docs/ledger/task/e11-morgan-belmont/quotes-plan.json": "7cb2b952d103e04f7cde1cef9ae70472ddf94da9913ff45e1c19eaf19d6d976e",
+  "docs/ledger/task/e11-morgan-belmont/research-brief-external.md": "f0abca40594ea811ef17a7fd6a16ac75888b9926e6332c2d2eb44599b2e088e0",
+  "docs/ledger/task/e11-morgan-belmont/research-brief.md": "5bc347b4b88ac3098712044ce51d60df5caccc2763947acec735779a613a6d8e",
+  "docs/ledger/task/e11-morgan-belmont/scene-sample-record.json": "859ab5e94731cce50b281099c6746a44c6cc706f8044f7c24f1f8a956da8fb89",
+  "docs/ledger/task/e11-morgan-belmont/shora-d15-decision.md": "be78737418021f6e4681ff4e830a80eef03c551bd411c4e70e4f6d3470e2159f",
+  "docs/ledger/task/e11-morgan-belmont/shotlist.json": "87c013768adb30215824c932778b78be31ee467732a7ddddd1bd0229c2843ac7",
+  "docs/ledger/task/e11-morgan-belmont/source-map.md": "cd4ca16b4b3928e542150dd05139c2255926ac0d89bf452bdb555f4e0de1debf",
+  "docs/ledger/task/e11-morgan-belmont/stills-pack.json": "c2db9f54b62d16aaeabfa87921d44a6f415b0786a960418e90bdc93eb33e55fa",
+  "docs/ledger/task/e11-morgan-belmont/stills-review.json": "51afde9e3aaa707e679c06c7c9aeb0b94f6c64b39b5c3405d98a0b62359211a8",
+  "docs/ledger/task/e11-morgan-belmont/stills-triage.md": "763b9a6f4b7203dd70394efa377d521075a5d849caffe28c2f405b218a88e41b",
+  "docs/ledger/task/e11-morgan-belmont/transcripts/README.md": "a63ba4957f438b22551ed017cee06062afeb1750a6e3596da14fa9c0cc4d0d0a",
+  "docs/ledger/task/e11-morgan-belmont/transcripts/t1-mortimer-description.txt": "f414ac789e1450ef2fcc0c8c6779adf21df25427329d6056302eb308bdda7885",
+  "docs/ledger/task/e11-morgan-belmont/transcripts/t2-history-and-commerce-description.txt": "fbd0b79ac13229aaed4aea638a0f046fd678a2419fa93049d1780c74d7c6c88d",
+  "docs/ledger/task/e11-morgan-belmont/transcripts/t3-central-bank-description.txt": "c79026a32c339db543bc2c1c66b37b8cc4f8d8777b3750418bb30a8bf6fab3e8",
+  "docs/ledger/task/e11-morgan-belmont/tts-journal.jsonl": "7655d6924c7e7e44746d76f01677b1af58ba335b508d6b9a15cccb53e151e11a",
+  "docs/ledger/task/e11-morgan-belmont/voice.md": "bfa70a538887621ab45011550e1f95868564ae39a2d2bcde7869acc656747715",
+  "docs/ledger/task/e11-morgan-belmont/x1-review-redteam.md": "44c951a27276a6bebc3b5921c21bc33c5e0116ba01a39c87f86021694e1254b6",
+  "docs/ledger/task/e11-morgan-belmont/x1-review.md": "ff1f19578ec80593a9a62ff1c38d3709ef9f711f5169e603a1f85d5cdaea1436",
+  "docs/ledger/task/e11-morgan-belmont/x4-duration-plan.md": "5fc3b7c83455736ff1dd129f1de7437e110ff186c1641b92000c2ba16f18d2f7",
+  "docs/ledger/task/e11-morgan-belmont/x7-quotes-plan.md": "80cd7a44060d53be5a12a0454d217b85228873c9e29fb82f2c96983fa8addd17"
+ },
+ "packet_dir": "docs/ledger/task/e11-morgan-belmont",
+ "publish_date": null,
+ "record": "docs/ledger/task/e11-morgan-belmont/episode-state.json",
+ "record_state_sha256": "92f21a8407d758494ae91573e8a9f574f5bf038c282f62e5d4fe106de72eb574",
+ "stages": {
+  "comparison": {
+   "artifact": "comparison.md",
+   "date": "2026-11-29",
+   "sha256": "f7ccfaad8c3116468163581ec8f8189c7030091776faac2cb3c78210b43fe693"
+  },
+  "scene_sample": {
+   "artifact": "scene-sample-record.json",
+   "date": "2026-11-29",
+   "sha256": "859ab5e94731cce50b281099c6746a44c6cc706f8044f7c24f1f8a956da8fb89"
+  },
+  "text_lock": {
+   "artifact": "narration.md",
+   "date": "2026-11-29",
+   "sha256": "f069436543579f2c2b565edc7646a5a9f8212da076b9f79050fc8ad08c1f064a"
+  },
+  "topic": {
+   "artifact": "research-brief.md",
+   "date": "2026-11-29",
+   "sha256": "5bc347b4b88ac3098712044ce51d60df5caccc2763947acec735779a613a6d8e"
+  },
+  "voice": {
+   "artifact": "voice.md",
+   "date": "2026-11-29",
+   "sha256": "bfa70a538887621ab45011550e1f95868564ae39a2d2bcde7869acc656747715"
+  }
+ },
+ "status": "published",
+ "topic": "Morgan-Belmont Syndicate, 1895",
+ "video_id": "7QME_fMHDCY"
+}

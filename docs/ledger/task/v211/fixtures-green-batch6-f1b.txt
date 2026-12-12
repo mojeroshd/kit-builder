@@ -1,9 +1,0 @@
-GREEN RUN — v2.11 Batch 6 F-1b fixtures after the fix (gate: face_overlap cross-check adjudication; seal: _face_item9_errors box_key='event')
-cmd: PYTHONPATH=$HOME/workspace/studio-work/runtime/kitdeps313 runtime/python313/bin/python3.13 -B scripts/test_v211_batch6.py
-
-F-1b seal side, must-refuse A: the bound row ... ok
-
-----------------------------------------------------------------------
-Ran 34 tests in 22.941s
-
-OK

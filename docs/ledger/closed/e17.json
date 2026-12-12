@@ -1,0 +1,51 @@
+{
+ "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
+ "archive_tag": "archive/closed-packets-2026-12-11",
+ "claim_rows": 0,
+ "claim_sources": [],
+ "episode": 17,
+ "film_sha256": null,
+ "licences": [],
+ "manifest": {
+  "docs/ledger/task/e17-panic-1837/build/scene-sample-record.json": "cef0fb91b0f426dd3583f64721c8302a44612c5e06234df1a9f1be4ab2e4282b",
+  "docs/ledger/task/e17-panic-1837/comparison.md": "fda95752420ffa6a17f35a94750559a07f54b7e3d4aa69d89c944d13f5462b54",
+  "docs/ledger/task/e17-panic-1837/episode-state.json": "00c39284f54110ca9ca013b44b8923aacc19008f9766bdbbb7f4df67874b6600",
+  "docs/ledger/task/e17-panic-1837/narration.md": "c719807deff639bc9efbe2d94d0f4490221dc22b013c81f943f358c716943ef0",
+  "docs/ledger/task/e17-panic-1837/research-brief.md": "3f83898ff95f10cf6639f8409820b538c9ee52a84808f4554f7492980b700862",
+  "docs/ledger/task/e17-panic-1837/voice.md": "1b92550af8540023e9dd0d9920908913580a07d3702c575c2abad82eecdd91a3"
+ },
+ "packet_dir": "docs/ledger/task/e17-panic-1837",
+ "publish_date": "2026-12-15",
+ "record": "docs/ledger/task/e17-panic-1837/episode-state.json",
+ "record_state_sha256": "87f02e274b80f1c4b9b29f6b84c3db5800e71e11de2d575f217d45aa99d3b6dc",
+ "stages": {
+  "comparison": {
+   "artifact": "comparison.md",
+   "date": "2026-12-09",
+   "sha256": "fda95752420ffa6a17f35a94750559a07f54b7e3d4aa69d89c944d13f5462b54"
+  },
+  "scene_sample": {
+   "artifact": "build/scene-sample-record.json",
+   "date": "2026-12-10",
+   "sha256": "cef0fb91b0f426dd3583f64721c8302a44612c5e06234df1a9f1be4ab2e4282b"
+  },
+  "text_lock": {
+   "artifact": "narration.md",
+   "date": "2026-12-09",
+   "sha256": "c719807deff639bc9efbe2d94d0f4490221dc22b013c81f943f358c716943ef0"
+  },
+  "topic": {
+   "artifact": "research-brief.md",
+   "date": "2026-12-09",
+   "sha256": "3f83898ff95f10cf6639f8409820b538c9ee52a84808f4554f7492980b700862"
+  },
+  "voice": {
+   "artifact": "voice.md",
+   "date": "2026-12-09",
+   "sha256": "1b92550af8540023e9dd0d9920908913580a07d3702c575c2abad82eecdd91a3"
+  }
+ },
+ "status": "scheduled",
+ "topic": "Panic of 1837",
+ "video_id": "jcZus1fYLZM"
+}

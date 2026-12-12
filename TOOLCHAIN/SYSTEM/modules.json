@@ -8,95 +8,12 @@
   ],
   "files": [
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/AI1_VISUAL_REVIEW.template.md",
-      "targets": [
-        "AI1_Research_Agent/AI1_VISUAL_REVIEW.template.md"
-      ],
-      "release_sha256": "9b46995def6946617d2860883c45e0cccaed92df3c7d0099a645dc057b87eb3e"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/AUTOMATIC_SPOKEN_QA.md",
-      "targets": [
-        "AI1_Research_Agent/AUTOMATIC_SPOKEN_QA.md"
-      ],
-      "release_sha256": "147d09ca42ae63b8e3095b3342e7c0d52ab58c32a602a10359712b5dd47afb59"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/BRAND/README.md",
-      "targets": [
-        "AI1_Research_Agent/BRAND/README.md",
-        "AI2_Pipeline_Agent/BRAND/README.md"
-      ],
-      "release_sha256": "6dde7a41732231841257e19179d38ded0429244bc985e1578c569378af9a4995"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/brand.md",
-      "targets": [
-        "AI1_Research_Agent/BRAND_STYLE.md",
-        "AI2_Pipeline_Agent/BRAND_STYLE.md"
-      ],
-      "release_sha256": "e2ea032debd587df7eac68e0838a7dbe45bb0e58eceec6e5cb3e847af3901e4f"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/identity.md",
-      "targets": [
-        "AI1_Research_Agent/CHANNEL_IDENTITY.md",
-        "AI2_Pipeline_Agent/CHANNEL_IDENTITY.md"
-      ],
-      "release_sha256": "3d974183f98864c7a8940d61c2c65a7a1750948f4d021185d9db274c19827279"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/CHANNEL_PROFILE.md",
-      "targets": [
-        "AI1_Research_Agent/CHANNEL_PROFILE.md"
-      ],
-      "release_sha256": "42c066d9bc2d71ad3809c5ed50308ca178909a8c38874300bbc52c769e20c9ac"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/Deep_Research.md",
-      "targets": [
-        "AI1_Research_Agent/Deep_Research.md"
-      ],
-      "release_sha256": "f08adab8fdee5b9a7ac7c2f676c85eda34a698a9debec2f81319b3004df70b3d"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/EPISODE_PACK_CONTRACT.md",
-      "targets": [
-        "AI1_Research_Agent/EPISODE_PACK_CONTRACT.md",
-        "AI2_Pipeline_Agent/EPISODE_PACK_CONTRACT.md"
-      ],
-      "release_sha256": "34646df73cf34cdbfb4e970617cb31ec70746f9465fb7acf200150036532d1b5"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/review/final-qa.md",
-      "targets": [
-        "AI1_Research_Agent/FINAL_QA_PROMPT.md"
-      ],
-      "release_sha256": "30d48efb03cd39db5094f9eb0848264fd177ab13ea07e73647c990c3b75b8a6f"
-    },
-    {
       "source": "SYSTEM/config/shared/LIMITS.json",
       "targets": [
         "AI1_Research_Agent/LIMITS.json",
         "AI2_Pipeline_Agent/LIMITS.json"
       ],
       "release_sha256": "bba29b0c81bb54629466c7e08c9ec9c330579170e63226eb52549a187dce03b7"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/motion-routing.md",
-      "targets": [
-        "AI1_Research_Agent/MOTION_SYSTEM.md",
-        "AI2_Pipeline_Agent/MOTION_SYSTEM.md"
-      ],
-      "release_sha256": "95f9ba2ececce932b8b3d3c02939a9b260338544bfe525cc7e6df1c1c42b3d09"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/PROJECT_MEMORY/ARTIFACT_INDEX.md",
-      "targets": [
-        "AI1_Research_Agent/PROJECT_MEMORY/ARTIFACT_INDEX.md",
-        "AI2_Pipeline_Agent/PROJECT_MEMORY/ARTIFACT_INDEX.md"
-      ],
-      "release_sha256": "cfe4f7844318dd5d5027c7606868e0f05e79ec83c35d768d4edc208e60fd5e1a"
     },
     {
       "source": "SYSTEM/assets/research/PROJECT_MEMORY/RESEARCH_REGISTRY.csv",
@@ -107,59 +24,12 @@
       "release_sha256": "3c6bc252cd1755abaa038521a6afec4d0e6127041f6e96b876a3deddfc5cb8a0"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/PROJECT_MEMORY/UPDATE_PROTOCOL.md",
-      "targets": [
-        "AI1_Research_Agent/PROJECT_MEMORY/UPDATE_PROTOCOL.md",
-        "AI2_Pipeline_Agent/PROJECT_MEMORY/UPDATE_PROTOCOL.md"
-      ],
-      "release_sha256": "3ffe51eb7f10fbd7bb6bde0998d23f5a326eb3bef20eeee833335337383b0586"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/QUERY_ARCHITECT_PROMPT.md",
-      "targets": [
-        "AI1_Research_Agent/QUERY_ARCHITECT_PROMPT.md"
-      ],
-      "release_sha256": "acbcf71e049123893e067d1640f8ffa4ef2e9a4776aef288e64c13b60b92e899"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/RED_LINES_CHECKLIST.md",
-      "targets": [
-        "AI1_Research_Agent/RED_LINES_CHECKLIST.md",
-        "AI2_Pipeline_Agent/RED_LINES_CHECKLIST.md"
-      ],
-      "release_sha256": "363feac0f3834f2cf5f59885bcd87f479ac0927875bc94d02e643c4815c46fef"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/CHANNEL_CONSTRAINTS.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/CHANNEL_CONSTRAINTS.md",
-        "AI2_Pipeline_Agent/SKILLS/CHANNEL_CONSTRAINTS.md"
-      ],
-      "release_sha256": "ae76aa560e4fdef7663ab55f5a475d1e18d018d98282327f5f5bc48b783ab851"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/cinematic-motion/SKILL.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/cinematic-motion/SKILL.md",
-        "AI2_Pipeline_Agent/SKILLS/cinematic-motion/SKILL.md"
-      ],
-      "release_sha256": "b0e33f702671655f1c5928289682980416953cf54896b50634b16ab2621c7b71"
-    },
-    {
       "source": "SYSTEM/assets/shared/skills/explanatory-motion-examples/filetype-sort/LICENSE-LUCIDE.txt",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/LICENSE-LUCIDE.txt",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/LICENSE-LUCIDE.txt"
       ],
       "release_sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion-examples/filetype-sort/README.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/README.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/README.md"
-      ],
-      "release_sha256": "c2c83e749a0a3cde74d7957e0f5847646963f0c13d7d6d602a7c5fb1edc39857"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion-examples/filetype-sort/package.json",
@@ -194,14 +64,6 @@
       "release_sha256": "c2fc145e24eb38d15516b59c47aac2e555831c125840e17f683e32cd49502a4c"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion-examples/shape-sort/README.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/README.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/README.md"
-      ],
-      "release_sha256": "7373e315de92e17de6f6879a64f3a4db4bebb96a4993d7d7da56adb32d106d23"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion-examples/shape-sort/package.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/package.json",
@@ -232,14 +94,6 @@
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/tsconfig.json"
       ],
       "release_sha256": "c2fc145e24eb38d15516b59c47aac2e555831c125840e17f683e32cd49502a4c"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion-examples/svg-reflow/README.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/README.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/svg-reflow/README.md"
-      ],
-      "release_sha256": "6784e8487fcff58956897e5f7b9b345dec042413f53ef060260ddea070639651"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion-examples/svg-reflow/package.json",
@@ -274,61 +128,12 @@
       "release_sha256": "c2fc145e24eb38d15516b59c47aac2e555831c125840e17f683e32cd49502a4c"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion-kit/README.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-kit/README.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-kit/README.md"
-      ],
-      "release_sha256": "bf7fc82669c31e94b465b6432d31f00971205bbeef1734ef721b4740d6de1dd4"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/SKILL.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/SKILL.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/SKILL.md"
-      ],
-      "release_sha256": "16166b9e4cf8406b0438c0fe5620fc2c7b4c0a4451481279685c75f749a33512"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/asset-catalog.template.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/asset-catalog.template.json",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/asset-catalog.template.json"
       ],
       "release_sha256": "98e97ab983baff90793e61f560cfc7f91e72366f157a3227868ccf8d4d9a1e17"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/animation.md",
-      "section": "attention.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/attention.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/attention.md"
-      ],
-      "release_sha256": "698d86b75b3c81c10edb8be4e98559882e150e0f736c444d4ba3bf9462af1ab2"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/audit-binding-contract.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/audit-binding-contract.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/audit-binding-contract.md"
-      ],
-      "release_sha256": "6588438babc6b47dd75014c34d7612d51243d34b982c1fc0b5664874d14c4559"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/camera-purpose.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/camera-purpose.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/camera-purpose.md"
-      ],
-      "release_sha256": "b82944a41e1ae2f6953a53e16713d7e872cb983dec48e66104142318379b05b4"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/capture-path-provenance.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/capture-path-provenance.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/capture-path-provenance.md"
-      ],
-      "release_sha256": "ecc731ed2d2717c779556351ade3efb95ee98e18a06c736f69d0753f547952cf"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/capture-path-record.template.json",
@@ -355,68 +160,12 @@
       "release_sha256": "4636d463f50b901a70302cd0fd6f0e5c0e337673b41e60b859b26e50a836e287"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/connected-scenes.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/connected-scenes.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/connected-scenes.md"
-      ],
-      "release_sha256": "48c90c48e7b1bd5a885c48a911f34e8df6c77b0402a224ec5ecd5ad3c6e35f13"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/constrained-revisions.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/constrained-revisions.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/constrained-revisions.md"
-      ],
-      "release_sha256": "dbb17700a63d005765478e1a7b743db60c27db8c9819784721e871e02ccfab6f"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/data-geometry-contract.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/data-geometry-contract.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/data-geometry-contract.md"
-      ],
-      "release_sha256": "16b7343da9570131f96a16e247f06d5c3da151042876f29d7cbf3030afc5b432"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/decision-log.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/decision-log.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/decision-log.md"
-      ],
-      "release_sha256": "a9e30268f10238e2a993754aeaf3f03f5b8ac77c00c3058f8341b38aa9d4a669"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/diagnostics.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/diagnostics.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/diagnostics.md"
-      ],
-      "release_sha256": "b58112b3e6cc7246733236b16562173dc6fd8e3bc3c1b5bcef8e317dcdf12d90"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/diagram-pattern-adoption.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/diagram-pattern-adoption.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/diagram-pattern-adoption.md"
-      ],
-      "release_sha256": "0c27b192fd421710366ceaf2821e3ebeed36ad40774a63014bce8079b4921e4f"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/direction-window.example.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/direction-window.example.json",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/direction-window.example.json"
       ],
       "release_sha256": "c1b770782562ee1e82eaf57953d9d5ba85bf5821478e7a1550e4edd3af81dadb"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/editable-presentation.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/editable-presentation.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/editable-presentation.md"
-      ],
-      "release_sha256": "fdc9185622256402e119954ad916c99f8e2bc54d4533cdf04e2d17407df7fda4"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/event-cues.template.json",
@@ -433,54 +182,6 @@
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/examples-index.json"
       ],
       "release_sha256": "252db58c3bd0983a943d0b4b18d76d67306d5d830c7decd6c568275733c36b3b"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/examples.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/examples.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/examples.md"
-      ],
-      "release_sha256": "d0495589fa1f610acc1cef9014899ed182f49dee4d5de5462b5207ba74ee329b"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/icon-roles.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/icon-roles.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/icon-roles.md"
-      ],
-      "release_sha256": "fa9d3d6282eaee4072c789b4fdcafc0a112537510a7e857b732faf726cab9c91"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/image-evidence-workbench.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/image-evidence-workbench.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/image-evidence-workbench.md"
-      ],
-      "release_sha256": "01f6ef3a3fb931cb53ad425b3b07f29d27da129b8384bd5442b301daf9434e51"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/map-integrity.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/map-integrity.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/map-integrity.md"
-      ],
-      "release_sha256": "6892f98249eec801e9bfb51203c64b4b1e181aac528eed5b32f0d1e7bf02cdd1"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/misreading-tests.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/misreading-tests.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/misreading-tests.md"
-      ],
-      "release_sha256": "13a8eb37107fa01c8226ccffafbec5316fdafab992a62af4febb376c24cfffee"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/module-routing.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/module-routing.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/module-routing.md"
-      ],
-      "release_sha256": "8281bd0efe580cfe42c4365db96931ce6681cf3ed8f2f3eb281f3096c2e185ec"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/modules.json",
@@ -507,60 +208,12 @@
       "release_sha256": "e1eac609122cb896d51a7b9e92738a1d95c937b63f718df3f6fe942cfec0065e"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/native-api-adoption-v1318.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/native-api-adoption-v1318.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/native-api-adoption-v1318.md"
-      ],
-      "release_sha256": "4e600350ba44d6594e229b2f45fbf5ed293770cfbff05a747054f89cddd09f8c"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/native-compatibility.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/native-compatibility.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/native-compatibility.md"
-      ],
-      "release_sha256": "f8749f24d3a51ebb42f0489bf22f556f5686bcc47be16cebbcf56409e9aa2731"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/native-feature-evaluation.template.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/native-feature-evaluation.template.json",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/native-feature-evaluation.template.json"
       ],
       "release_sha256": "4cd8fe1c6aabf42e93d8472cd69d8280fe37c361f7ae7163f710c4269adeeacd"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/native-remotion-craft.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/native-remotion-craft.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/native-remotion-craft.md"
-      ],
-      "release_sha256": "258f66bde417ecc1b2704ff1884f60581f5e1126883b8b27ed0cfbc6841734fd"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/native-svg-effects.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/native-svg-effects.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/native-svg-effects.md"
-      ],
-      "release_sha256": "bfa86cf81040f14a57b3119c56ec20a4deff8989391cb11fe21c646d5a5baa66"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/patterns.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/patterns.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/patterns.md"
-      ],
-      "release_sha256": "61484389cbf785dac32e414e564347c3fa4989601da96265fbcdb370e7c089ab"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/pre-render-review.prompt.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/pre-render-review.prompt.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/pre-render-review.prompt.md"
-      ],
-      "release_sha256": "b84d2c4c629eb73546f2ddec032dac3b97a887784930aa63497398b560f58c2a"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/preset.json",
@@ -571,22 +224,6 @@
       "release_sha256": "400ae48cc212c356dd7b40819c557e42a81e4cb65f6da11289b100954a97f769"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/qa.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/qa.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/qa.md"
-      ],
-      "release_sha256": "290c32918fe1456478e927ea40ad528cdba19c09754072f6498593f59f02b801"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/readiness-and-zoom.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/readiness-and-zoom.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/readiness-and-zoom.md"
-      ],
-      "release_sha256": "daca26520d7aab85ee78ef6fe7fa1c75a7f2e6a01a4b48c2739ac2fd62eee8cf"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/renderer-fixture-spec.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/renderer-fixture-spec.json",
@@ -595,117 +232,12 @@
       "release_sha256": "47b40cf69bb47560e3afaf9f3c1b365b97bce326c83c87ddb9b86b0a4a2fb737"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/renderer-fixture-spec.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/renderer-fixture-spec.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/renderer-fixture-spec.md"
-      ],
-      "release_sha256": "e39d3740102dc629fc88f7f4e7d0f6e761c4642bc6a31fbcdbf9ebccf2082d79"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/research-adoption-v1310.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/research-adoption-v1310.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/research-adoption-v1310.md"
-      ],
-      "release_sha256": "9d9db90545b164412157335a987517e3a6c151a9254be646990df0b502d1d656"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/research-adoption-v1316.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/research-adoption-v1316.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/research-adoption-v1316.md"
-      ],
-      "release_sha256": "2b1e46a462ce8325cdf9ba2c13937eed4ef881eedd86a5f5efb07f3712a1ae9a"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/research-adoption-v1319.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/research-adoption-v1319.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/research-adoption-v1319.md"
-      ],
-      "release_sha256": "31957a6c9df8e7bc9f42b1a178e4285e8a06bf32f78409e7372634192b134050"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/research-adoption-v139.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/research-adoption-v139.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/research-adoption-v139.md"
-      ],
-      "release_sha256": "138ea83a16aadbc846a2834987c1d09a713edca75fea3a15f4eddd4b76df19ed"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/research-adoption.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/research-adoption.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/research-adoption.md"
-      ],
-      "release_sha256": "591b8223ad8a8382254ac9aab0f585647a0a2646077722b0f1b8e2a94a874258"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/reusable-explanation-workflow.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/reusable-explanation-workflow.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/reusable-explanation-workflow.md"
-      ],
-      "release_sha256": "29d2bf635e7db1cc10e31d207c9825c737c5d1d37086218ff8236655a8197401"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/animation.md",
-      "section": "reveal-contract.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/reveal-contract.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/reveal-contract.md"
-      ],
-      "release_sha256": "698d86b75b3c81c10edb8be4e98559882e150e0f736c444d4ba3bf9462af1ab2"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/runtime-resolution-contract.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/runtime-resolution-contract.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/runtime-resolution-contract.md"
-      ],
-      "release_sha256": "18910fbd4491e6afb0aa3b46e8a361e14f34058824aa0265de25d5116b6bb356"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/runtime.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/runtime.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/runtime.md"
-      ],
-      "release_sha256": "e03b70881b76ab17e43b649ceec17108c16db82901e332e6c634d77eb0f72d09"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/scene-contract.template.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/scene-contract.template.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/scene-contract.template.md"
-      ],
-      "release_sha256": "9d1a8b7a758f4d281c55c02e5cd67f232c6b0f61872924bad090ad3e4c72c1b9"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/scene-grammar.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/scene-grammar.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/scene-grammar.md"
-      ],
-      "release_sha256": "42b6a367c28a450678827e911589969c61e933432a86694523adf418d91c965a"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/scene-grammars.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/scene-grammars.json",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/scene-grammars.json"
       ],
       "release_sha256": "212acbed97efdf3ebc80b3479b5f64c750742cd2fc3e8916631e5e28aeb5aec7"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/semantic-asset-provider.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/semantic-asset-provider.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/semantic-asset-provider.md"
-      ],
-      "release_sha256": "342562ce48f39927c5247cf2a6661ab148ed2c20c5355d46b0285cd10c7ee351"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/semantic-pattern-catalog.json",
@@ -724,46 +256,12 @@
       "release_sha256": "59a60b25328477783af5a9fd2fa5d21046e8543e22b87c3eab60db09d2b1d109"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/semantic-pattern-contract.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/semantic-pattern-contract.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/semantic-pattern-contract.md"
-      ],
-      "release_sha256": "798d26fe8e217d79911051457b98988a8099aba3e63ff04a09eae2665c562d9f"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/shots.md",
-      "section": "semantic-shot-contract.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/semantic-shot-contract.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/semantic-shot-contract.md"
-      ],
-      "release_sha256": "d513108d6790ed725318d2d4ddc11a7e930d7c5529de5284717ddb5b86ef4ecf"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/semantic-study-index.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/semantic-study-index.json",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/semantic-study-index.json"
       ],
       "release_sha256": "869d0c21b4bbfd48939041591e927f774a54c6125982d428cab8897fa2df5ea7"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/animation.md",
-      "section": "single-focus-contract.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/single-focus-contract.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/single-focus-contract.md"
-      ],
-      "release_sha256": "698d86b75b3c81c10edb8be4e98559882e150e0f736c444d4ba3bf9462af1ab2"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/source-input-boundary.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/source-input-boundary.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/source-input-boundary.md"
-      ],
-      "release_sha256": "10c70553892bf9d8433748cb498e2e6f75ac50fef61341b36d42f0aaa19fc382"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/stagecraft-window.example.json",
@@ -774,55 +272,12 @@
       "release_sha256": "64e5155bf0428f9325f5472c583627d8c7379d98d43b7919af4bfc62b544383e"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/svg-assets.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/svg-assets.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/svg-assets.md"
-      ],
-      "release_sha256": "1554916bc6a4983167eb4b0b2583a6e35e10620dcf431dd06f03e88115b785d5"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/svg-layout.md",
-      "section": "svg-flow-qa.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/svg-flow-qa.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/svg-flow-qa.md"
-      ],
-      "release_sha256": "40390763a67912562e78bc2cf9e1ae258296b44442a8d45e662251dc399af133"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/svg-layout.md",
-      "section": "svg-layout-clearance.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/svg-layout-clearance.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/svg-layout-clearance.md"
-      ],
-      "release_sha256": "40390763a67912562e78bc2cf9e1ae258296b44442a8d45e662251dc399af133"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/svg-layout.md",
-      "section": "svg-primary-contract.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/svg-primary-contract.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/svg-primary-contract.md"
-      ],
-      "release_sha256": "40390763a67912562e78bc2cf9e1ae258296b44442a8d45e662251dc399af133"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/tool-adoption-catalog.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/tool-adoption-catalog.json",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/tool-adoption-catalog.json"
       ],
       "release_sha256": "0538246c9edeb3466afbf83bcb930dcde3514c802f7449272e80c8c266b307d8"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/tool-adoption-contract.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/tool-adoption-contract.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/tool-adoption-contract.md"
-      ],
-      "release_sha256": "a648f8fd56e3b29b1513c5a2158b2609e3131d0d4da0e5c4454f522c85146fd1"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/tool-adoption-record.template.json",
@@ -841,15 +296,6 @@
       "release_sha256": "15d85baadd4114b95d3937b38197a1aacb7b118afdf587d6508c9e92d8b7ecb4"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/typography.md",
-      "section": "typography-contract.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/typography-contract.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/typography-contract.md"
-      ],
-      "release_sha256": "1d21809321cf934c85879a6d60caea220749c0001833fa69ffc7e272da5d069f"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/typography-preset.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/typography-preset.json",
@@ -866,43 +312,12 @@
       "release_sha256": "acab0c10f6e65a3eed4d58d112bf0756a7264f554631f209567977fce9dfaf10"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/visual-verbs.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/visual-verbs.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/visual-verbs.md"
-      ],
-      "release_sha256": "04c303b9102dfafbc556651bc1352a155876c0f53f40e5eb7842ccefa95d2f56"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/skills/premium-dark-3d/SKILL.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/SKILL.md"
-      ],
-      "release_sha256": "785f09350e086601a22cb7e2612169c42d004886b4b180a474373af111bcca32"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/svg-flow-kit/README.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/svg-flow-kit/README.md",
-        "AI2_Pipeline_Agent/SKILLS/svg-flow-kit/README.md"
-      ],
-      "release_sha256": "1bf4d0d04a273652454c86dffa235b605c9ca65b260d5ec2b0686d815976192b"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/typography-kit/FONT_PROVENANCE.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/typography-kit/FONT_PROVENANCE.json",
         "AI2_Pipeline_Agent/SKILLS/typography-kit/FONT_PROVENANCE.json"
       ],
       "release_sha256": "91e61bcb304acfef70fb15127e7e3973eec6fff033b837da73fc5974df4bbb78"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/typography-kit/README.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/typography-kit/README.md",
-        "AI2_Pipeline_Agent/SKILLS/typography-kit/README.md"
-      ],
-      "release_sha256": "e63f650210b1af4f121a7aa03710a0ab5854c002cfd456cabf6276ce73f1a7ef"
     },
     {
       "source": "SYSTEM/assets/shared/skills/typography-kit/public/fonts/manrope-OFL.txt",
@@ -921,27 +336,6 @@
       "release_sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/START_PROMPT.md",
-      "targets": [
-        "AI1_Research_Agent/START_PROMPT.md"
-      ],
-      "release_sha256": "fdc4a53a129a5757934cd52ebcc0625a7ab320eab31da7927c7f76c2024fc517"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/Outlier-to-Audit-Handoff-v1.1.2.md",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/Outlier-to-Audit-Handoff-v1.1.2.md"
-      ],
-      "release_sha256": "797a65eef2b1b4ab6f6b8dc968cd9b7e83112e0987d95d2f9f4f6275708d954c"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/README_WORKFLOW.md",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/README_WORKFLOW.md"
-      ],
-      "release_sha256": "0055cc46c810b5225d2dec482afd8c32c9e2fed3e7d7c228e8406c000a713b6c"
-    },
-    {
       "source": "SYSTEM/assets/research/TOOLS/Universal_System-v1.3.2/YouTube-Analytics-Snapshot-Template.csv",
       "targets": [
         "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/YouTube-Analytics-Snapshot-Template.csv"
@@ -956,25 +350,11 @@
       "release_sha256": "71e1b6b4bf377425951312a936bbe8fec077897990fd88e1a9246dd1da6b9afd"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Claim-Library-Controller-v1.1.md",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/YouTube-Claim-Library-Controller-v1.1.md"
-      ],
-      "release_sha256": "c63016b905e2b32260f7c45617d1d44817a60b2e3a5fa642a40f3c558f8231ca"
-    },
-    {
       "source": "SYSTEM/assets/research/TOOLS/Universal_System-v1.3.2/YouTube-Claim-Library-Template.csv",
       "targets": [
         "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/YouTube-Claim-Library-Template.csv"
       ],
       "release_sha256": "98b6a807a270401e0d03a38e22e0e644806d8995d02d54b7aa585c0796623d5f"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Delta-Episode-Research-Runner-v1.2.2.md",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/YouTube-Delta-Episode-Research-Runner-v1.2.2.md"
-      ],
-      "release_sha256": "cf2ecbe45940034e66008fcd2b10579b6499bff0944ee963c74b09bd90418aad"
     },
     {
       "source": "SYSTEM/assets/research/TOOLS/Universal_System-v1.3.2/YouTube-Experiment-Registry-Template.csv",
@@ -984,39 +364,11 @@
       "release_sha256": "1b00dd4a5a022f194a3046d630bd5e64eb2fefe2c59a3d88628ac82dd9439fbb"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Gap-Deep-Research-v1.1.3.md",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/YouTube-Gap-Deep-Research-v1.1.3.md"
-      ],
-      "release_sha256": "253cbfba99a415e656a7996a4e962100aa3595994b6c3610f402f2676f72eea9"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Pilot-Fast-Track-v1.0.2.md",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/YouTube-Pilot-Fast-Track-v1.0.2.md"
-      ],
-      "release_sha256": "fc72eafc44d5b519bc4de4746d5e3bc97fbc39e175ae1b1a3bda0a6f697a7419"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Post-Publish-Evaluator-v1.0.md",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/YouTube-Post-Publish-Evaluator-v1.0.md"
-      ],
-      "release_sha256": "f8bf57d7e38b3fbea72a6acfbae985f9f27da311a192cc7041f15dbbcbc7b023"
-    },
-    {
       "source": "SYSTEM/assets/research/TOOLS/Universal_System-v1.3.2/YouTube-Publish-Change-Log-Template.csv",
       "targets": [
         "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/YouTube-Publish-Change-Log-Template.csv"
       ],
       "release_sha256": "e27ca77b794e6e96874a8ae390f01ead58f3453ff629760ddb781d5880455015"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Research-to-Series-Architect-v1.2.2.md",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/YouTube-Research-to-Series-Architect-v1.2.2.md"
-      ],
-      "release_sha256": "a47b2998f59fc122e3fbd48c90ae00c238b40ccc61e572d7095859bef06ea8d5"
     },
     {
       "source": "SYSTEM/scripts/python/research/TOOLS/Universal_System-v1.3.2/make_audit_input.py",
@@ -1047,32 +399,11 @@
       "release_sha256": "431656a1f4d3feb386620ef2db7e8acd30c173a8a80e3c138b0874235620bc16"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/CAPABILITY_MATRIX.md",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/CAPABILITY_MATRIX.md"
-      ],
-      "release_sha256": "72c9f1a766477c8622e06e6fe73e0a1cb0e5856ad85bcada3bda6757677fd5bc"
-    },
-    {
       "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/LICENSE",
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/LICENSE"
       ],
       "release_sha256": "6214c233d80862adb0a7f62dc13946c0db5e02ee39217277a5bab5ae3b1c0ade"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/README.md",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/README.md"
-      ],
-      "release_sha256": "20a85fe75f7e5943e45dc24062124e7fd5a35365016d8018aaaebe13d2fd3628"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/THIRD_PARTY_NOTICES.md",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/THIRD_PARTY_NOTICES.md"
-      ],
-      "release_sha256": "e2d742d659272256c8d90318a91674e07ca3df36d5f2023f87fd8bb5989c7566"
     },
     {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/analysis.d.ts",
@@ -1565,20 +896,6 @@
       "release_sha256": "68ee653874735ddf9e61be0f7f48da5d08329a36c0704286eba45e180c84fa34"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-outlier-research-v1.10.1/MIGRATIONS.md",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/MIGRATIONS.md"
-      ],
-      "release_sha256": "0dc8f36df22226bc8e9f330e1ac54affcf278702002cff7a8460fdef3781f959"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-outlier-research-v1.10.1/README.md",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/README.md"
-      ],
-      "release_sha256": "fe2f8edbf5aad490c2e33ac7b875e5088260358f789a5911b6daede53fae2bdd"
-    },
-    {
       "source": "SYSTEM/config/research/TOOLS/youtube-outlier-research-v1.10.1/config.example.yaml",
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/config.example.yaml"
@@ -1894,20 +1211,6 @@
       "release_sha256": "e661bd807f09a80fe39ee3e5e1e988891007cc9d354b0acd09d1682ddf479b2f"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/review/visual-review.md",
-      "targets": [
-        "AI1_Research_Agent/VISUAL_REVIEW_PROTOCOL.md"
-      ],
-      "release_sha256": "f86a4e6ffe3a429cf69b9b842c9a414b9f2904c778a2bdfd3bdd5fa8520351bf"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/VISUAL_SIGNATURE.md",
-      "targets": [
-        "AI1_Research_Agent/VISUAL_SIGNATURE.md"
-      ],
-      "release_sha256": "14e8f94726deaf0fcd16366bc1ecba08ccb65ae24ef4ed0f6ff82164c4afc0c6"
-    },
-    {
       "source": "tests/role_tests/scripts/python/research/test_automatic_spoken_qa.py",
       "targets": [
         "AI1_Research_Agent/test_automatic_spoken_qa.py"
@@ -1922,646 +1225,12 @@
       "release_sha256": "1a546b710f933e4acc91fc4b8634b10a95d1a5b64ebb69804932fde3e3fa08f4"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/AI2_VISUAL_EVIDENCE.template.md",
-      "targets": [
-        "AI2_Pipeline_Agent/AI2_VISUAL_EVIDENCE.template.md"
-      ],
-      "release_sha256": "c525caa86cf31d631758e3bfe5887321c9b154a707b0d6234218ab94015a354a"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/audio-sync.md",
-      "targets": [
-        "AI2_Pipeline_Agent/AUDIO_SYNC.md"
-      ],
-      "release_sha256": "5aacf11aef66bb3deac6ae24f6bdfa176a89893db23e9c6ecd96da42968a9552"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/CHANNEL_PROFILE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/CHANNEL_PROFILE.md"
-      ],
-      "release_sha256": "76ec21d50d0a4abaf17552571d5bd7b249035acb06535f8a2317fbbf0ceccc84"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/README.md",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/README.md"
-      ],
-      "release_sha256": "630c32d0b99c216862818f0339d6c56aa9fb06cd2332cbe940800449e130d907"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/STYLE_KIT.md",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/STYLE_KIT.md"
-      ],
-      "release_sha256": "de5c8ea8cbb77dd81c7f790366742d31d8bb03bb648f0b24f47d845e0fd48aba"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/public/fonts/README.md",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/public/fonts/README.md"
-      ],
-      "release_sha256": "1a9e61197af69c7ba62d5613b5d6c33b73aa60c5411a111cd0a2d8d67b938049"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/public/sfx/README.md",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/public/sfx/README.md"
-      ],
-      "release_sha256": "2f721133b65b566838fb5a104285d98f73cc96c036e2108ae6debbc25f513695"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/src/data/timing.json.README.md",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/timing.json.README.md"
-      ],
-      "release_sha256": "7fa1b4341ca82738110782f733f773e56326aa30c2e4763364c922997dd882f9"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/GITHUB_ACTIONS_PERSIAN.md",
-      "targets": [
-        "AI2_Pipeline_Agent/GITHUB_ACTIONS_PERSIAN.md"
-      ],
-      "release_sha256": "69a69160a15a3f364d082063ea184d3c8101d9c76e6cb79bf975a32913cc44d7"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/delivery.md",
-      "targets": [
-        "AI2_Pipeline_Agent/REMOTION_EPISODE_DELIVERY.md"
-      ],
-      "release_sha256": "4f10e245faa41c2cb1acaa64a572148d83248939c9e4728ec9d978c17bc63793"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/production.md",
-      "targets": [
-        "AI2_Pipeline_Agent/REMOTION_PRODUCTION.md"
-      ],
-      "release_sha256": "77cd6b565db90718958cd282cb4a7ee261e9fec44252e2fb14d2cf63e5995779"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/SKILL.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/SKILL.md"
-      ],
-      "release_sha256": "b3c46df72cd237be90dce384ca665d12a914422d901da5c497fb601e932ab8e7"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/emil-motion/animate.SKILL.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/animate.SKILL.md",
-        "AI2_Pipeline_Agent/SKILLS/emil-motion/animate.SKILL.md"
-      ],
-      "release_sha256": "9924b001e3cb44750a79f779b26c85a97adeebd374a48ccdbad592a9c4914779"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/emil-motion/animation-vocabulary.SKILL.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/animation-vocabulary.SKILL.md",
-        "AI2_Pipeline_Agent/SKILLS/emil-motion/animation-vocabulary.SKILL.md"
-      ],
-      "release_sha256": "40d2b27adfdfeb0570a9f20e7d0255109d9233c50603878bcd0dcd04c923fd94"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/emil-motion/emil-design-eng.SKILL.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/emil-design-eng.SKILL.md",
-        "AI2_Pipeline_Agent/SKILLS/emil-motion/emil-design-eng.SKILL.md"
-      ],
-      "release_sha256": "697429da750edfe32720901eb510898ba0852f455fe8ab6304d580c92eb7bcad"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/emil-motion/review-animations.SKILL.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/review-animations.SKILL.md",
-        "AI2_Pipeline_Agent/SKILLS/emil-motion/review-animations.SKILL.md"
-      ],
-      "release_sha256": "6b03bfebdf8d62c50f67454fa5bd1630e2aa68766248acdb17ac7dc4ea16edf0"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/premium-dark-3d/SKILL.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/SKILL.md"
-      ],
-      "release_sha256": "40e45a7192e0ae924a09bc2326e1553d89aa6133b138e20ece0b816684d14b6d"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/SKILL.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/SKILL.md"
-      ],
-      "release_sha256": "0c1be1858d074ef7ecac593866a9ba9d89189c43fab6983b5d9b2affe83fb9ba"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-captions/REFERENCE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-captions/REFERENCE.md"
-      ],
-      "release_sha256": "bab3f7b4e7db4a1ed47ab6c6915fc7b891bf165ea2196a8b87a7f9c1a7f578dc"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-captions/display-captions.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-captions/display-captions.md"
-      ],
-      "release_sha256": "1a5a509c3e1464d86b8af69ddb554e0a4462c81cc34b4e41e5f706827a79e58a"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-captions/import-srt-captions.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-captions/import-srt-captions.md"
-      ],
-      "release_sha256": "e328b6845babd08ed2a747f82c59796fd1d7b85140c8eb4d36e41639779473ad"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-captions/transcribe-captions.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-captions/transcribe-captions.md"
-      ],
-      "release_sha256": "0830184ed1f634a6912536768a3aabc0092313db22796c4455e8b46dad874803"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-create/REFERENCE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-create/REFERENCE.md"
-      ],
-      "release_sha256": "7f8b0977dab93d48f69a465d98933a5377afa82d87ad202a237a04f948ed7d2a"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-create/tailwind.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-create/tailwind.md"
-      ],
-      "release_sha256": "3ef07d3225d212af6a5076e62797a04d22d394434dcdbe2c050dab0d92806f36"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-create/video-layout.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-create/video-layout.md"
-      ],
-      "release_sha256": "7ad94c22e3ad87671292ebb9b22f234c544d6c7fed13f8cb112b84b0f7077d4c"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-docs/REFERENCE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-docs/REFERENCE.md"
-      ],
-      "release_sha256": "d6486bb2351eaf22231e8d2e46a1b767e4f3b71facee67245dc673771c6415ac"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-interactivity/REFERENCE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-interactivity/REFERENCE.md"
-      ],
-      "release_sha256": "1004c803cc3971c24186689c1338aa580e6a8177608499895686512023bead03"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-interactivity/inline-effects.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-interactivity/inline-effects.md"
-      ],
-      "release_sha256": "e2204691164855f195ffefc88706785089153a1e97dae06781841575892a30a6"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/REFERENCE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/REFERENCE.md"
-      ],
-      "release_sha256": "5aadab58d20a3b27731e6c45bb9d8a0004a4a8607f7f051ec12c082de9f08402"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/TECHNIQUE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/TECHNIQUE.md"
-      ],
-      "release_sha256": "09057e77b67dcda23eed8ddbf1b5bd44541a952f380913a00b3bfddaa39ab675"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-data-sources.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-data-sources.md"
-      ],
-      "release_sha256": "23ac1acc576d49d599b33c812dc697b264ebe28849088c04e9827cb47b95275f"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md"
-      ],
-      "release_sha256": "09e1891cec991a246eec60dbcf76c4ea84c52e0bee14321471197703395d0a91"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-troubleshooting.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-troubleshooting.md"
-      ],
-      "release_sha256": "7c69d1ae54aae1e957e7b0024e0fac41e268e3cc80de5c480c512567bff49409"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/mapbox/TECHNIQUE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/mapbox/TECHNIQUE.md"
-      ],
-      "release_sha256": "8c434f680988a7212a9443ef9be0f62ef734f3d92af4dc47c11dad184677eec9"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/mapbox/references/render-stability.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/mapbox/references/render-stability.md"
-      ],
-      "release_sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maplibre/TECHNIQUE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maplibre/TECHNIQUE.md"
-      ],
-      "release_sha256": "8a13debcd2abfce415b5c8b7f323420ec77092d81ceb935853171ca9697b902c"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maplibre/references/render-stability.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maplibre/references/render-stability.md"
-      ],
-      "release_sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/TECHNIQUE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/TECHNIQUE.md"
-      ],
-      "release_sha256": "72896873e63d675caaab765941dbb8d668f2790090a63b94e165f254b77ef887"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-data-sources.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-data-sources.md"
-      ],
-      "release_sha256": "b99680cbda8e7d70dc2cb1a8823f66247a21fc59d10c6dae0dd9ba24d2f15b80"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-explainer-architecture.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-explainer-architecture.md"
-      ],
-      "release_sha256": "b1b95ac29f9c11b950f96c197717923b80e625e32c03a5331471a2223edf54b9"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-geo-prep.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-geo-prep.md"
-      ],
-      "release_sha256": "a97b1913f06195601889d4e090ad056db2fffb7b83918924c8cd92847b3829ef"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/render-stability.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/references/render-stability.md"
-      ],
-      "release_sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/static-map/TECHNIQUE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/static-map/TECHNIQUE.md"
-      ],
-      "release_sha256": "1d2b15f2e09cbb2b2ba0d5a6ec54ecf619b6696acced0b7bec7e010fbe1f1f03"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/3d.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/3d.md"
-      ],
-      "release_sha256": "42cef6d68fb4a266ab495d35df0c60e03672b0d85c043f9b567f6aa7ff00dd0d"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/REFERENCE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/REFERENCE.md"
-      ],
-      "release_sha256": "96be1e230a33c5cda3a997e567c55bbd17d0319893324c883b23414b24c2366b"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/audio-visualization.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/audio-visualization.md"
-      ],
-      "release_sha256": "0f4043de86639b6390e5ab888eaa66a24a10a8bd540f1443327cb88107eae1e9"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/audio.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/audio.md"
-      ],
-      "release_sha256": "69deae0bc3d3a6c178ad48f7e4f4c0c9480c1c48c1996e09b82fadb61d437544"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/calculate-metadata.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/calculate-metadata.md"
-      ],
-      "release_sha256": "711743642a475970dcadddb71805939dd6ee8f348825818cc8897b6a01e1eef0"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/compositions.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/compositions.md"
-      ],
-      "release_sha256": "06f6b4972a99b593fdc4315f253e6a1253b740c8d38feb7fbaa23b1619177c36"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/connected-compositions.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/connected-compositions.md"
-      ],
-      "release_sha256": "408215aa0ca54a636cd26f003001bd53611d2eebfd2b3ce867423b4ee1e168c0"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/cropping.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/cropping.md"
-      ],
-      "release_sha256": "5069d6d047df5838f8d0b285a7faa33373bc08c1b26cdd0acd755e0bcea8d334"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/effects.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/effects.md"
-      ],
-      "release_sha256": "9745f709501a3fb4593266aa4a8d98a8b0b5479cbca804fdcb51e7b9f0fe38bb"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/embedding-videos.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/embedding-videos.md"
-      ],
-      "release_sha256": "3b0484bc92cd1d54fd6c9a54bc75c4f837054c90bb35e5e8959701d320c6a551"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/ffmpeg.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/ffmpeg.md"
-      ],
-      "release_sha256": "1d83085dfb63724f374acc5f01967f6c18f3aa7df62146438262a4061a839770"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/gifs.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/gifs.md"
-      ],
-      "release_sha256": "91e17126f7f0d57efdbdbaf34e0c234f874bd6aa66ec7854b80f17b0e32c3b22"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/google-fonts.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/google-fonts.md"
-      ],
-      "release_sha256": "fff29cf692ccab0cda263cd85255cf634dbb4d1d2d99e8372b01d9fedbd6cbfd"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/html-in-canvas.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/html-in-canvas.md"
-      ],
-      "release_sha256": "9b896dab368f8d9aec41114f8d0b96c1fbee981419b7077d6fd61621a0a54be4"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/images.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/images.md"
-      ],
-      "release_sha256": "0e6c2af8ad73483ebbc761237f230c8c0db1bd9db6b60d01d48a24b8a4059284"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/light-leaks.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/light-leaks.md"
-      ],
-      "release_sha256": "531514d4740c5a1a3798782300db69ebfe8f61191fc7852960bc5bdf5b82200b"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/local-fonts.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/local-fonts.md"
-      ],
-      "release_sha256": "fcad2a2e3a05419d4555c59a75454c4891455dbea91ad596c1095e2887d26a11"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/lottie.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/lottie.md"
-      ],
-      "release_sha256": "666268c8151d91042162f9efe3f02fe8c62b4c45053614eb1a9325c169428826"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/measuring-dom-nodes.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/measuring-dom-nodes.md"
-      ],
-      "release_sha256": "a677b976eaf1cbc3cdd29cf29a3fd546c557b9a31e6b1fd70e473fde7e828733"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/measuring-text.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/measuring-text.md"
-      ],
-      "release_sha256": "4bed81d1ea818db3975f878152dc24ecbc17e163117dcab10761dc8690c33f0c"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/motion-blur.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/motion-blur.md"
-      ],
-      "release_sha256": "bc7559c9d0e56dffef72dcc4fb2d89d42c587ec2204ac21d33ae0c583d59632d"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/multi-scene-video.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/multi-scene-video.md"
-      ],
-      "release_sha256": "041490b6a10f3d46c07f8880cdc5ee22939904f54c78ff1b8764a447f3c82d15"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/parameters.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/parameters.md"
-      ],
-      "release_sha256": "b002ac9959105b2b91da5786bcb20aa6ff4c6632ed37074b32711f248867dff0"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/sequencing.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/sequencing.md"
-      ],
-      "release_sha256": "e885255245892884bce5ae5679e6d5f482de8d656a1581eda91a5b7bdd4c23cd"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/sfx.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/sfx.md"
-      ],
-      "release_sha256": "1f72e2d8858505ae2d31fa89231432714f8bc34c36164d3c0cc43a290b3f826a"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/silence-detection.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/silence-detection.md"
-      ],
-      "release_sha256": "7e777b141e339ade03bbdc1d002390e849781ebd3059183f60e1b24a91210f14"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/text-highlights.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/text-highlights.md"
-      ],
-      "release_sha256": "70773952286e1aec2ba02f2f54d2d776dad7799d87744df03b0c75637ebfb21f"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/timing-props.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/timing-props.md"
-      ],
-      "release_sha256": "2046b3c50c022317046f6f796783ee025004a6e6258f06fbf51d3e81c6291146"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/timing.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/timing.md"
-      ],
-      "release_sha256": "48047e758b96aea519916479ede62b832bf51f982924978e091c37f569ab4bac"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/transitions.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/transitions.md"
-      ],
-      "release_sha256": "198534edd0f7744a9e6fd37a149f1b2b294c770880e383af5d81a69f9939a2cb"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/video-editing.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/video-editing.md"
-      ],
-      "release_sha256": "29f8dc3395e1239cbc43d5d2584b1db102acdcc6976922c5e7bc49e8f794be7c"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/voiceover.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/voiceover.md"
-      ],
-      "release_sha256": "c310b9425559fac09c4ac660ae18243621565a00fb2aa052fd6e73ef34c57c7f"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/REFERENCE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-multimedia/REFERENCE.md"
-      ],
-      "release_sha256": "f5a77c481d388343a085286df6f2770661a98b3ddaf8c4efc9004ef3bb13ffbb"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-audio-duration.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-multimedia/get-audio-duration.md"
-      ],
-      "release_sha256": "53b2e2ff232cae14ff9c0f7bb3ddf95c6137f7f1804cdaf50f7fe742befe0fd0"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-dimensions.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-multimedia/get-video-dimensions.md"
-      ],
-      "release_sha256": "9d4cd07f11ce8fabda258b4d826e7c9b3d6827e87ee036a2c4c8a7a5aca7db76"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-duration.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-multimedia/get-video-duration.md"
-      ],
-      "release_sha256": "6df955602cf7fb591ecb3f529fa9740d26ec1a4893a816aa08ea9b780379a8a0"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-render/REFERENCE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-render/REFERENCE.md"
-      ],
-      "release_sha256": "311a257f351e4e57b42777749827f770fdf2d0b606d29c6cfb75b74a163aa5c8"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-render/transparent-videos.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-render/transparent-videos.md"
-      ],
-      "release_sha256": "394ccda476e084522d544471fee92d7c65672e2cbaf2201a785c3dd5c74f31a4"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-saas/REFERENCE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-saas/REFERENCE.md"
-      ],
-      "release_sha256": "7c512120ae087f0d93d00b28e63d609ca8f7f3dbea45d2d7ee419aeb52a056fe"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-saas/framework.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-saas/framework.md"
-      ],
-      "release_sha256": "5e35ca3306ac15ad1df189789642cefbc62c59f4929372ffc10a67165d7b04b5"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-saas/player.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-saas/player.md"
-      ],
-      "release_sha256": "cc2f2944f1158d6ff1ddfc421a6a790f99ae86f54bbe0f0b18ef8bc7485e1b05"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-saas/rendering.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-saas/rendering.md"
-      ],
-      "release_sha256": "b2f30b53e0191ef9e7f2da7360b36c0c5448ab5bdcf55575e1f7e55c5bbd257f"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-studio/REFERENCE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-studio/REFERENCE.md"
-      ],
-      "release_sha256": "aa9eafd4152dce927807e0d3c5258ad35e3384d29c568e1540ba6a48270d3e74"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-upgrade/REFERENCE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-upgrade/REFERENCE.md"
-      ],
-      "release_sha256": "38d1f70943414656a09be1f994a26380e9b12e3d42b2132ff50c1278087b1a93"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/START_PROMPT.md",
-      "targets": [
-        "AI2_Pipeline_Agent/START_PROMPT.md"
-      ],
-      "release_sha256": "fdc4a53a129a5757934cd52ebcc0625a7ab320eab31da7927c7f76c2024fc517"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/VISUAL_SIGNATURE.md",
-      "targets": [
-        "AI2_Pipeline_Agent/VISUAL_SIGNATURE.md"
-      ],
-      "release_sha256": "0a3f42f93add935ac05063110eb7bee51eac1af32ceb1aaeea3f48082116dc12"
-    },
-    {
       "source": "SYSTEM/scripts/python/production/parse.py",
       "targets": [
         "AI2_Pipeline_Agent/parse.py",
         "AI1_Research_Agent/parse.py"
       ],
       "release_sha256": "07c56abf5b6c8e1a7b9392d333164a61b0b8f5dca5e050e1dd9e64556d1c3687"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/semantic/README.md",
-      "targets": [
-        "AI2_Pipeline_Agent/semantic/README.md"
-      ],
-      "release_sha256": "095fe7dbb5a279ce688d8091d0cbbc6f924efee688855af42b92f9385a5e2948"
     },
     {
       "source": "tests/role_tests/scripts/python/production/test_audit10_gates.py",
@@ -2865,26 +1534,11 @@
       "release_sha256": "41e6fee6bad9681e5dccd444ef6ae8cbef82a623b8b3bf9b149a9daa38cae074"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/tools/vendor/typescript/README.md",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/vendor/typescript/README.md"
-      ],
-      "release_sha256": "34fde423f07d1aeb5e13f7a60e379676ea3cc0249475a1697ad7836be99964ed"
-    },
-    {
       "source": "SYSTEM/scripts/python/production/tts.py",
       "targets": [
         "AI2_Pipeline_Agent/tts.py"
       ],
       "release_sha256": "d8cd2f85a3f150ea0258d9eab81d6145af567f873a6705974a5cfc8bd816120f"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/production-readiness.md",
-      "targets": [
-        "AI1_Research_Agent/PRODUCTION_READINESS.md",
-        "AI2_Pipeline_Agent/PRODUCTION_READINESS.md"
-      ],
-      "release_sha256": "b58a4897666018671412b1f98b4e11f2594486d5f6fce4317d144cc92c637ace"
     },
     {
       "source": "SYSTEM/scripts/python/audioflow/__init__.py",
@@ -2929,14 +1583,6 @@
       "release_sha256": "7bbd903da6d59f514f089d714f8d422de5e9f7db869957347af6b1277e5b7c12"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/audio-workflow.md",
-      "targets": [
-        "AI1_Research_Agent/AUDIO_WORKFLOW.md",
-        "AI2_Pipeline_Agent/AUDIO_WORKFLOW.md"
-      ],
-      "release_sha256": "8b4d4628dfa96b37c7e23c59419fb92d54eef75143acf5a827f97bf5b3dc511d"
-    },
-    {
       "source": "SYSTEM/scripts/python/audioflow/comparison.py",
       "targets": [
         "AI2_Pipeline_Agent/audioflow/comparison.py"
@@ -2977,36 +1623,12 @@
       "candidate_note": "Opt-in saved-report axes; no model or review/production acceptance API"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/render-output.md",
-      "targets": [
-        "AI1_Research_Agent/RENDER_OUTPUT.md",
-        "AI2_Pipeline_Agent/RENDER_OUTPUT.md"
-      ],
-      "release_sha256": "176405a8a0991ba49ab8435a6b0769a7bc78ab184b36410a6ef9ad47f9757329"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/workflow.md",
-      "targets": [
-        "AI1_Research_Agent/WORKFLOW.md",
-        "AI2_Pipeline_Agent/WORKFLOW.md"
-      ],
-      "release_sha256": "2824b7a4adc333bdf1caf26e26da1870e7802c9667804685cf726aa5ad099ac2"
-    },
-    {
       "source": "SYSTEM/scripts/python/project_workflow.py",
       "targets": [
         "AI1_Research_Agent/project_workflow.py",
         "AI2_Pipeline_Agent/project_workflow.py"
       ],
       "release_sha256": "3d93e031ef6aa68c6c6879149023745eb984eb57f19c2201705f888657c49fef"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/production-profiles.md",
-      "targets": [
-        "AI1_Research_Agent/PRODUCTION_PROFILES.md",
-        "AI2_Pipeline_Agent/PRODUCTION_PROFILES.md"
-      ],
-      "release_sha256": "8017034e6574635a65fbd2e23b698e3b4e164437d1baff6c67478ee2788963b3"
     },
     {
       "source": "SYSTEM/scripts/python/production/reviewed_estimate.py",
@@ -3016,36 +1638,12 @@
       "release_sha256": "5c41d85a1dc975700409bd82679a3e7ba2635d5bc71ebd936cd017ddfb75fa65"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/channel-execution.md",
-      "targets": [
-        "AI1_Research_Agent/CHANNEL_EXECUTION.md",
-        "AI2_Pipeline_Agent/CHANNEL_EXECUTION.md"
-      ],
-      "release_sha256": "8dd49e8f27078bb4d498c78ad04c8dcc6648b3f98bc923c4ea818952e681ec08"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/short-runtime-compatibility.md",
-      "targets": [
-        "AI1_Research_Agent/SHORT_RUNTIME_COMPATIBILITY.md",
-        "AI2_Pipeline_Agent/SHORT_RUNTIME_COMPATIBILITY.md"
-      ],
-      "release_sha256": "da3184ee6ae079af842e58a6e236121a4c006659ad411bd10ff94f13ae70b830"
-    },
-    {
       "source": "SYSTEM/scripts/python/channel_contract.py",
       "targets": [
         "AI1_Research_Agent/channel_contract.py",
         "AI2_Pipeline_Agent/channel_contract.py"
       ],
       "release_sha256": "3821d803be559de783fc57768006c20d8665847f42a76364cd61aa876de656a1"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/agent-practice-license.txt",
-      "targets": [
-        "AI1_Research_Agent/THIRD_PARTY/mattpocock-skills-LICENSE.txt",
-        "AI2_Pipeline_Agent/THIRD_PARTY/mattpocock-skills-LICENSE.txt"
-      ],
-      "release_sha256": "98385b8fd983673292c6cd8c8505295c9bfb2bb53a8cb906dfb8cf973a62aaf1"
     },
     {
       "source": "tests/role_tests/scripts/python/research/TOOLS/Universal_System-v1.3.2/test_approval_gate.py",
@@ -3096,51 +1694,6 @@
       "introduced_by": "C11.4-maintenance"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/evidence_templates.json",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/evidence_templates.json",
-        "AI2_Pipeline_Agent/TOOLS/evidence_templates.json"
-      ],
-      "release_sha256": "2c066f45ef37bd91828738ea1e0f1275e65f0f1089f802d6a371344c6dc1ff52",
-      "introduced_by": "C11.4-maintenance"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/PIPELINE_GRAPHICS_RULES.md",
-      "targets": [
-        "AI1_Research_Agent/PIPELINE_GRAPHICS_RULES.md",
-        "AI2_Pipeline_Agent/PIPELINE_GRAPHICS_RULES.md"
-      ],
-      "release_sha256": "52463ac713bf9b1225caef151f86e78d9915af9e69843d3bb8c9fe5a0350df70",
-      "introduced_by": "C11.4-maintenance"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/CHANNEL_VOICE_POLICY.json",
-      "targets": [
-        "AI1_Research_Agent/CHANNEL_VOICE_POLICY.json",
-        "AI2_Pipeline_Agent/CHANNEL_VOICE_POLICY.json"
-      ],
-      "release_sha256": "15a3dbfcffb628851c2589d32cc5e5dbed1491db49ebdc534bd344b9693fc1e7",
-      "introduced_by": "C11.4-maintenance"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/YOUTUBE_ACCESS_POLICY.md",
-      "targets": [
-        "AI1_Research_Agent/YOUTUBE_ACCESS_POLICY.md",
-        "AI2_Pipeline_Agent/YOUTUBE_ACCESS_POLICY.md"
-      ],
-      "release_sha256": "bbf5ca4f585818aa423b3948ec8547cfce2fe91bf837a8a634c97f89fd310cdc",
-      "introduced_by": "C11.4-maintenance"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/EVIDENCE_TOOLS.md",
-      "targets": [
-        "AI1_Research_Agent/EVIDENCE_TOOLS.md",
-        "AI2_Pipeline_Agent/EVIDENCE_TOOLS.md"
-      ],
-      "release_sha256": "6cc47ca4c284fa0e3df24f56310b0bdbfb07a5ce4e679f7163f9e5dac606e10b",
-      "introduced_by": "C11.4-maintenance"
-    },
-    {
       "source": "tests/role_tests/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/tests/analysis-review.native.test.mjs",
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/tests/analysis-review.native.test.mjs"
@@ -3173,44 +1726,12 @@
       "release_sha256": "03050009f893823d594d3ffe67496bd9723ea9965baf8edf648b0a098789ba3c"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/ai1-autonomy.md",
-      "targets": [
-        "AI1_Research_Agent/AI1_AUTONOMY.md",
-        "AI2_Pipeline_Agent/AI1_AUTONOMY.md"
-      ],
-      "release_sha256": "433ce6aa4657c997dfef204fa40f82eed9e37e7e1dc2815591d15dbc611fd6a4"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/research-story.md",
-      "targets": [
-        "AI1_Research_Agent/RESEARCH_STORY.md",
-        "AI2_Pipeline_Agent/RESEARCH_STORY.md"
-      ],
-      "release_sha256": "3bd28ef0745fe6173e2e39c274f2f6bac846181af4f0b5295c83c4d8362fb0e6"
-    },
-    {
       "source": "SYSTEM/scripts/python/research_bridge.py",
       "targets": [
         "AI1_Research_Agent/TOOLS/research_bridge.py",
         "AI2_Pipeline_Agent/TOOLS/research_bridge.py"
       ],
       "release_sha256": "811d7146ca6686fbbf41acdf20a5bcf3d1d37e138f3fa3b8c747ad2bfd005daf"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/audience-selection.md",
-      "targets": [
-        "AI1_Research_Agent/AUDIENCE_SELECTION.md",
-        "AI2_Pipeline_Agent/AUDIENCE_SELECTION.md"
-      ],
-      "release_sha256": "6729b5278501c9e8a6ea6c97dbb4590e83d70c1054fe0bc828b8a3ee9ec96172"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/evidence/semantic-studies/README.md",
-      "targets": [
-        "AI1_Research_Agent/EVIDENCE/semantic-studies/README.md",
-        "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/README.md"
-      ],
-      "release_sha256": "61a13f304487315bbca84810d1fdefa3e0f21be66345ec0eff8638e56389883a"
     },
     {
       "source": "SYSTEM/config/shared/OWNER_PREFERENCES.json",
@@ -3229,44 +1750,12 @@
       "release_sha256": "8ebd0868f04f7339608add6e8342cbc5dc05cdf9d395458a664bd74f18151237"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/alignment-pilot.md",
-      "targets": [
-        "AI1_Research_Agent/ALIGNMENT_PILOT.md",
-        "AI2_Pipeline_Agent/ALIGNMENT_PILOT.md"
-      ],
-      "release_sha256": "9ddf0684263742dbad73aa9c4cec7417b01de6f967c02f15f00d1ee5385e93a6"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/OWNER_ASSIST.template.md",
-      "targets": [
-        "AI1_Research_Agent/OWNER_ASSIST.template.md",
-        "AI2_Pipeline_Agent/OWNER_ASSIST.template.md"
-      ],
-      "release_sha256": "85d72e83131a6aadcc7b01b3ee8992beaef8d088745daa02b3167053d56c43ed"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/CONTINUE_HERE.template.md",
-      "targets": [
-        "AI1_Research_Agent/CONTINUE_HERE.template.md",
-        "AI2_Pipeline_Agent/CONTINUE_HERE.template.md"
-      ],
-      "release_sha256": "85d72e83131a6aadcc7b01b3ee8992beaef8d088745daa02b3167053d56c43ed"
-    },
-    {
       "source": "SYSTEM/scripts/python/production/tools/timing_triage.py",
       "targets": [
         "AI1_Research_Agent/tools/timing_triage.py",
         "AI2_Pipeline_Agent/tools/timing_triage.py"
       ],
       "release_sha256": "e38d5bacf382271a04b03534776372e8705a27843378bfc18234aa901add42bd"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/entry-connection-readable-tail.md",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion/entry-connection-readable-tail.md",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion/entry-connection-readable-tail.md"
-      ],
-      "release_sha256": "48dfbaf7b3b308ce9f3b159c15b0a8581600890c7706ff7caa6428cc459c34c2"
     },
     {
       "source": "tests/role_tests/scripts/python/production/test_owner_production_defaults.py",
@@ -3281,7 +1770,7 @@
         "AI1_Research_Agent/client_profile.py",
         "AI2_Pipeline_Agent/client_profile.py"
       ],
-      "release_sha256": "05fecf90fc7d6bab988ad0374e999f1f9254f615d061d140e0706a78d0ceaa99"
+      "release_sha256": "914b907861d8efe33745021d5b51215db33763c0657fc7c09cb4a27185be3170"
     },
     {
       "source": "SYSTEM/config/shared/CHANNEL_PROFILE.json",
@@ -3290,14 +1779,6 @@
         "AI2_Pipeline_Agent/CHANNEL_PROFILE.json"
       ],
       "release_sha256": "6ee000783ac374e043fb15f238992f98a21bb7522824a159a112e0ee72dfbc6c"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/client-profiles.md",
-      "targets": [
-        "AI1_Research_Agent/CLIENT_PROFILES.md",
-        "AI2_Pipeline_Agent/CLIENT_PROFILES.md"
-      ],
-      "release_sha256": "56b5c0d08f41bc1c3827d26848b43ac969dd6216f7e7ac5ddd108cb95709b8b3"
     },
     {
       "source": "SYSTEM/config/shared/CLIENT_PROFILE.example.json",
@@ -3352,14 +1833,6 @@
       "release_sha256": "924c6faf6f29e289753ab71350dcedde3d53b208dd2f9bc14bdb604405c14ff7"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/scoped-review.md",
-      "targets": [
-        "AI1_Research_Agent/SCOPED_REVIEW.md",
-        "AI2_Pipeline_Agent/SCOPED_REVIEW.md"
-      ],
-      "release_sha256": "38bc964e2032f482d4d925d6e16d37162017ea515bc4cebc3af185e47aaeba63"
-    },
-    {
       "source": "SYSTEM/scripts/python/owner_setup.py",
       "targets": [
         "AI1_Research_Agent/owner_setup.py",
@@ -3384,60 +1857,12 @@
       "release_sha256": "7e228be66da100e7ba1deb569418eb609ff97fcb3653a38e5e62cb7e5d3776d2"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/owner-operation/START_FA.md",
-      "targets": [
-        "AI1_Research_Agent/OWNER_OPERATION_START_FA.md",
-        "AI2_Pipeline_Agent/OWNER_OPERATION_START_FA.md"
-      ],
-      "release_sha256": "ef60f93818cbb415805398512b6a170eb508ea97eded27290a9f630dd5405cec"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/owner-operation/TECHNICAL_CONTRACT.md",
-      "targets": [
-        "AI1_Research_Agent/OWNER_OPERATION_TECHNICAL_CONTRACT.md",
-        "AI2_Pipeline_Agent/OWNER_OPERATION_TECHNICAL_CONTRACT.md"
-      ],
-      "release_sha256": "ef60f93818cbb415805398512b6a170eb508ea97eded27290a9f630dd5405cec"
-    },
-    {
       "source": "SYSTEM/scripts/python/manual_chat.py",
       "targets": [
         "AI1_Research_Agent/manual_chat.py",
         "AI2_Pipeline_Agent/manual_chat.py"
       ],
       "release_sha256": "f1737f9454f5aceb3fa75e6ea072788eafb44f4f4831033d1744c423ab64f29a"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/manual-chat.md",
-      "targets": [
-        "AI1_Research_Agent/MANUAL_CHAT.md",
-        "AI2_Pipeline_Agent/MANUAL_CHAT.md"
-      ],
-      "release_sha256": "9c5462e42f3bf61854f23fba071399f5aa5190354b8b51d8bf3fd00a66dfd546"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/single-chat-operator.md",
-      "targets": [
-        "AI1_Research_Agent/SINGLE_CHAT_OPERATOR.md",
-        "AI2_Pipeline_Agent/SINGLE_CHAT_OPERATOR.md"
-      ],
-      "release_sha256": "05e55e5f451e45e2592c2d514df6ecea2b5ce0173d3e28bad7b7715a5053478f"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/visual-direction.md",
-      "targets": [
-        "AI1_Research_Agent/VISUAL_DIRECTION.md",
-        "AI2_Pipeline_Agent/VISUAL_DIRECTION.md"
-      ],
-      "release_sha256": "408aeb3da4d53114fe49eaf8687120c56ca6252827ac9d16386d57cfb0cfb4b5"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/silent-comprehension.md",
-      "targets": [
-        "AI1_Research_Agent/SILENT_COMPREHENSION.md",
-        "AI2_Pipeline_Agent/SILENT_COMPREHENSION.md"
-      ],
-      "release_sha256": "4d2467b49f4f7886fc081916a740a735fea7e04e12b857cf3551931f30a0dea2"
     },
     {
       "source": "SYSTEM/scripts/python/silent_comprehension.py",
@@ -3456,14 +1881,6 @@
       "release_sha256": "e6206bf0f6d2c51a8dccc542c5c8c76c2a0e49c2e7694643d39155a83a6de23a"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/channel-concept-en.txt",
-      "targets": [
-        "AI1_Research_Agent/CHANNEL_CONCEPT_EN.txt",
-        "AI2_Pipeline_Agent/CHANNEL_CONCEPT_EN.txt"
-      ],
-      "release_sha256": "b4c23cd7e44a672787ca8231b9804c9ab25342846e6014757f33ce24fb3dcb7c"
-    },
-    {
       "source": "SYSTEM/scripts/python/continuation_state.py",
       "targets": [
         "AI1_Research_Agent/continuation_state.py",
@@ -3480,28 +1897,12 @@
       "release_sha256": "f0068fbe90d6c0fb4d00d2f6ca420eabb5ca25262f86a100b99a6496b9835a8b"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/bounded-execution.md",
-      "targets": [
-        "AI1_Research_Agent/BOUNDED_EXECUTION.md",
-        "AI2_Pipeline_Agent/BOUNDED_EXECUTION.md"
-      ],
-      "release_sha256": "bf5e8c111e3124ac38c57b78b43f8f611024d984c16b952ff67abe28cdfa4d4b"
-    },
-    {
       "source": "SYSTEM/config/shared/CLEAN_START.json",
       "targets": [
         "AI1_Research_Agent/CLEAN_START.json",
         "AI2_Pipeline_Agent/CLEAN_START.json"
       ],
       "release_sha256": "c0651ccfae58d67c0be0a721bc4f8607536a4d08643b44289fc7fab828b80f78"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/offline-authoring.md",
-      "targets": [
-        "AI1_Research_Agent/OFFLINE_AUTHORING.md",
-        "AI2_Pipeline_Agent/OFFLINE_AUTHORING.md"
-      ],
-      "release_sha256": "541925bb1f17d5e16597bffb344eb2f7f4446f2a3a8998f31850d1d5135f921a"
     },
     {
       "source": "SYSTEM/scripts/python/offline_authoring.py",
@@ -3534,14 +1935,6 @@
         "AI2_Pipeline_Agent/EXPERIENCE_JOURNAL.jsonl"
       ],
       "release_sha256": "088067546082c1d76e9c60b69f001b0f40bf2d87a7a3c6b3ebbafc28b257322d"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/policies.md",
-      "targets": [
-        "AI1_Research_Agent/POLICIES.md",
-        "AI2_Pipeline_Agent/POLICIES.md"
-      ],
-      "release_sha256": "f5bde1e6cdacd8d5bae80f0cc2e0b2100237d11e35d0419b4f6037b984409bd3"
     },
     {
       "source": "SYSTEM/scripts/python/kit.py",
@@ -3640,28 +2033,12 @@
       "release_sha256": "2da8570aec127f8eb979efc4ee49c9c10a7d7045bb882d5fa00fd04508c2cc73"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/adaptive-duration.md",
-      "targets": [
-        "AI1_Research_Agent/ADAPTIVE_DURATION.md",
-        "AI2_Pipeline_Agent/ADAPTIVE_DURATION.md"
-      ],
-      "release_sha256": "a74e8ff7b73a9019b0875bd4dc264549d74e3402c276e42e6594a170d0acd0b1"
-    },
-    {
       "source": "SYSTEM/scripts/python/execution_readiness.py",
       "targets": [
         "AI1_Research_Agent/execution_readiness.py",
         "AI2_Pipeline_Agent/execution_readiness.py"
       ],
       "release_sha256": "898c454b09c8fe5ce9e91c8a01d9cadc5a25657dfe1b466515a68901b7c628f3"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/execution-readiness.md",
-      "targets": [
-        "AI1_Research_Agent/EXECUTION_READINESS.md",
-        "AI2_Pipeline_Agent/EXECUTION_READINESS.md"
-      ],
-      "release_sha256": "6ba5134dbf4e37bfd03225f5c887c3cf28adf9890eb851c85365122d886d4e0f"
     },
     {
       "source": "SYSTEM/scripts/python/working_recipe.py",
@@ -3688,14 +2065,6 @@
       "release_sha256": "12d486a7e4347a1d069914607825f1f759ca3def92b3a6b10c19dde2344e1c77"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/working-recipe.md",
-      "targets": [
-        "AI1_Research_Agent/WORKING_RECIPE.md",
-        "AI2_Pipeline_Agent/WORKING_RECIPE.md"
-      ],
-      "release_sha256": "c0ee98cb617a3f2bed8471ab402984735c0ec09c08cbe0c2eb1263c75b9aa72c"
-    },
-    {
       "source": "SYSTEM/scripts/python/current_consent.py",
       "targets": [
         "AI1_Research_Agent/current_consent.py",
@@ -3706,42 +2075,11 @@
       "release_sha256": "fe67980451a482932a43a6ac60f397a9ad376dace5dc24a2f4f20ffd12d5249e"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/current-consent.md",
-      "targets": [
-        "AI1_Research_Agent/CURRENT_CONSENT.md",
-        "AI2_Pipeline_Agent/CURRENT_CONSENT.md"
-      ],
-      "release_sha256": "94e084c31425772aec67a56727acb25a06e630c91ea9b5c1b841c33c2665a05f"
-    },
-    {
       "source": "SYSTEM/scripts/python/production/timing_source_transition.py",
       "targets": [
         "AI2_Pipeline_Agent/timing_source_transition.py"
       ],
       "release_sha256": "18f43d886d46a0570393f8e8cff678e2fd37b8a03d29bc3d24757a644fa3cf73"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/limited-timing-source-transition.md",
-      "targets": [
-        "AI2_Pipeline_Agent/LIMITED_TIMING_SOURCE_TRANSITION.md"
-      ],
-      "release_sha256": "5b9daf76282a4e8d067074ce4ad6124fe67cd6a94822e533c821077d6b553f21"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/maintenance-memory.md",
-      "targets": [
-        "AI1_Research_Agent/maintenance-memory.md",
-        "AI2_Pipeline_Agent/maintenance-memory.md"
-      ],
-      "release_sha256": "e8383698ab3b5a08114c9d356ad45e6680a170996d3ff62b2db2d0818817b51b"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/commercial-motion.md",
-      "targets": [
-        "AI1_Research_Agent/COMMERCIAL_MOTION.md",
-        "AI2_Pipeline_Agent/COMMERCIAL_MOTION.md"
-      ],
-      "release_sha256": "1c1289084905b7218b92107cb9090ac8e4b793eaef81a08976c417d8fbb4003c"
     },
     {
       "source": "SYSTEM/config/shared/commercial-motion.json",
@@ -3774,14 +2112,6 @@
         "AI2_Pipeline_Agent/STYLE_REFERENCE/CRAFT_GUIDE.md"
       ],
       "release_sha256": "b13925fbb715049a4845ba155e2242ea69119e28fe10e702be0888fbfe9ff87c"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/maintenance-release.md",
-      "targets": [
-        "AI1_Research_Agent/MAINTENANCE_RELEASE.md",
-        "AI2_Pipeline_Agent/MAINTENANCE_RELEASE.md"
-      ],
-      "release_sha256": "b7f117feb33e73fa9329e46aeb1b05755d169cff04dc27e3dab78131408c8dee"
     },
     {
       "source": "SYSTEM/scripts/python/audioflow/spoken.py",
@@ -3837,28 +2167,12 @@
       "release_sha256": "8f2357e508255eb7f91ab96edb41912813781975f438f8d35a6a4a8330c23f21"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/owner-audio.md",
-      "targets": [
-        "AI1_Research_Agent/OWNER_AUDIO.md",
-        "AI2_Pipeline_Agent/OWNER_AUDIO.md"
-      ],
-      "release_sha256": "0cb7240353f15332ba5ee16c3dcf835be32fcf2f1ecd835656b6a70d6052817d"
-    },
-    {
       "source": "SYSTEM/scripts/python/quiet_runner.py",
       "targets": [
         "AI1_Research_Agent/quiet_runner.py",
         "AI2_Pipeline_Agent/quiet_runner.py"
       ],
       "release_sha256": "fc44baeaf8634d4449aa1014fa80034e5bff216b391908c5b1c8a59d7134c71a"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/execution-hygiene.md",
-      "targets": [
-        "AI1_Research_Agent/EXECUTION_HYGIENE.md",
-        "AI2_Pipeline_Agent/EXECUTION_HYGIENE.md"
-      ],
-      "release_sha256": "679edb565a336a61c8fce22580863b578d80a9e65e1c80fdd40669314a573521"
     },
     {
       "source": "SYSTEM/scripts/python/runlog.py",
@@ -3883,14 +2197,6 @@
       "release_sha256": "da0733ea2dbf0b8aaf5858335ac8e5d2d747c5a132d3b8a3b614f03ebfa895a3"
     },
     {
-      "source": "../docs/archive/TOOLCHAIN-RULES/style-brief.md",
-      "targets": [
-        "AI1_Research_Agent/STYLE_BRIEF.md",
-        "AI2_Pipeline_Agent/STYLE_BRIEF.md"
-      ],
-      "release_sha256": "99dbf1ee6a78b8bc902ef432630e4d55b514792eb25182512fadb6496de2537f"
-    },
-    {
       "source": "SYSTEM/config/shared/motion_tokens.json",
       "targets": [
         "AI1_Research_Agent/motion_tokens.json",
@@ -3913,22 +2219,6 @@
         "AI2_Pipeline_Agent/routine_consent.py"
       ],
       "release_sha256": "93ebfd0411e1468ac8c4db3da8452d7da6833e61e9dd084ca8339958966c09c5"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/routine-consent.md",
-      "targets": [
-        "AI1_Research_Agent/ROUTINE_CONSENT.md",
-        "AI2_Pipeline_Agent/ROUTINE_CONSENT.md"
-      ],
-      "release_sha256": "3a6876d52aa51761a7e584daf0a183fd8823f5f47d2cad24e9e95c0117b5ddea"
-    },
-    {
-      "source": "../docs/archive/TOOLCHAIN-RULES/scene-templates.md",
-      "targets": [
-        "AI1_Research_Agent/SCENE_TEMPLATES.md",
-        "AI2_Pipeline_Agent/SCENE_TEMPLATES.md"
-      ],
-      "release_sha256": "717bdab8b38d506525e1c0cf9b4f30684fb4764e0f21e46c7cdb030b581a3b72"
     },
     {
       "source": "SYSTEM/scripts/python/synthetic_test.py",
