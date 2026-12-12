@@ -20,13 +20,13 @@ Gold for Customs". See titles.md.
 ## 2. Chapters
 
 0:00 What Were Greenbacks?
-TBD Who Bears the Cost?
-TBD Paper for Wages, Coin at Customs
-TBD One Hundred Dollars, Four Hands
-TBD The Warning in the Market Price
-TBD The Courts and the Road Back
-TBD Settling the Account
-TBD Who Is Paid in What?
+0:31 Who Bears the Cost?
+1:01 Paper for Wages, Coin at Customs
+2:34 One Hundred Dollars, Four Hands
+5:03 The Warning in the Market Price
+6:02 The Courts and the Road Back
+7:37 Settling the Account
+9:47 Who Is Paid in What?
 
 ## 3. Description
 
