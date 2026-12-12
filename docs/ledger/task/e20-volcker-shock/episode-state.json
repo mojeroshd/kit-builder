@@ -170,6 +170,167 @@
       "sealed_on": "2026-12-12T10:48:28+00:00",
       "sha256": "d0bebece42bf2e047513ca3bfd6c2ba602996b8f9e34e265f00b52a766bc0622"
     },
+    "full_render": {
+      "artifact": "build/full-render-record.json",
+      "attestations": [],
+      "cold_review": {
+        "file_sha256": "511300e540ff34d0b0a78df5eca46a25dd353bf7809e8a032f7820914dae2be6",
+        "routes": [
+          "gemini-api"
+        ],
+        "triage_ref": "build/cold-review-triage.json",
+        "triage_sha256": "9fd9744d58e18ec2ef5fd36fc5f37fedd54e96497ee1d3e16635b07f54e94707"
+      },
+      "date": "2026-12-12",
+      "line_checklist": {
+        "cold_review": {
+          "evidence": {
+            "artifact": "build/cold-review-triage.json",
+            "sha256": "9fd9744d58e18ec2ef5fd36fc5f37fedd54e96497ee1d3e16635b07f54e94707"
+          },
+          "status": "done"
+        },
+        "final_checks": {
+          "evidence": {
+            "artifact": "build/run-record.json",
+            "sha256": "e008e22c6ac509190e373ef90e557b8fe7a7ac2a540d5071d9ee5d17294e56b8"
+          },
+          "status": "done"
+        },
+        "render_complete": {
+          "evidence": {
+            "artifact": "build/full-render-record.json",
+            "sha256": "1634b115e77f87703f7bdd252844dbceab523afda87b7aca358a2f9c12df297b"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "13e61f4fe9122929f32295fae2df7c61ab1fe0b30384e41a1f9801394a2caa50",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-12T17:51:44+00:00",
+      "sha256": "1634b115e77f87703f7bdd252844dbceab523afda87b7aca358a2f9c12df297b",
+      "stills_review": {
+        "muted_probe": {
+          "questions": 27,
+          "results": [
+            {
+              "qid": "Q-E20_01",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_04",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_05",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_06",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_13",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_17",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_26",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_27",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_30",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_31",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_32",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_33",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_34",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_37",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_42",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_43",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_44",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_45",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_48",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_50",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_57",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_62",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_67",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_68",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_74",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_75",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E20_78",
+              "verdict": "match"
+            }
+          ]
+        },
+        "pack_ref": "build/stills-pack/pack.json",
+        "pack_sha256": "4b414b5191c0d86f6ca384c27f89eab2b288e1ee3e256a81f15bf8b7f7a40a74",
+        "routes": [
+          "gemini-api"
+        ],
+        "triage_ref": "build/stills-review-triage.json"
+      }
+    },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
       "attestations": [],
@@ -365,5 +526,5 @@
       "sha256": "be66657d1b2c4f1ebe5f7f317f7e34936bdbfcafcc838068230ad2e0644a55ea"
     }
   },
-  "state_sha256": "604416ba3c564cf9fe191ddb7c8710b126a100ff446502b252694e2cbe4e8b47"
+  "state_sha256": "2fd07c187f46445f01d40a5eb69c1a0056d50279e407fb26f187df53ff482b04"
 }
