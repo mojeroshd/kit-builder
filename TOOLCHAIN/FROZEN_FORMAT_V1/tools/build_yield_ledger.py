@@ -497,8 +497,14 @@ def render(prod, replay, n_records, n_skipped, pending=(),
         try:
             import lean_contract as _lc
             _registry = _lc.CHECK_REGISTRY
-        except Exception:
-            _registry = {}
+        except Exception as exc:
+            # Fail loud: a silent {} strips every
+            # claim/licence exemption and would mark
+            # them DELETE-BY-SUNSET (red-team 2026-12-11).
+            raise RuntimeError(
+                'yield ledger: lean_contract registry '
+                'unavailable, exemptions cannot be '
+                'judged: ' + str(exc)) from exc
         sunset_reached = (closed_through is not None
                           and closed_through
                           >= sunset_episode)
@@ -554,6 +560,20 @@ def render(prod, replay, n_records, n_skipped, pending=(),
                 f"| {t['catches']} | {t['unconfirmed']} "
                 f"| {t['exceptions']} | {verdict} |")
         lines.append("")
+        _sunset = [n for n in sorted(totals, key=_check_sort)
+                   if sunset_reached
+                   and not totals[n]["catches"]
+                   and (_registry.get(n) or {}).get(
+                       "category") not in (
+                           "claim_binding",
+                           "licence_record")]
+        if _sunset:
+            lines += ["## Sunset action list", "",
+                      "Delete these checks (label is an "
+                      "action, not a note):", ""]
+            lines += ["- [ ] delete `" + n + "`"
+                      for n in _sunset]
+            lines.append("")
     return "\n".join(lines)
 
 

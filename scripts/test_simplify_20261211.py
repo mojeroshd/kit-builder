@@ -45,7 +45,7 @@ class Simplify(unittest.TestCase):
         three = one + b'2. "B"\n3. "C"\n'
         errs = E._producer_problems(
             'title', [('t.md', three)], {}, None, 19, {})
-        self.assertTrue(any('not 1' in e for e in errs), errs)
+        self.assertTrue(any('not exactly 1' in e for e in errs), errs)
     def test_competitor_cap(self):
         rows = [{'video_id': 'v%010d' % i} for i in range(8)]
         errs = E._comparison_floor_problems(

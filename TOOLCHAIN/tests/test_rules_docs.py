@@ -21,6 +21,17 @@ INDEX = ROOT / 'docs/LESSONS.md'
 # Exact paths are deliberate: every newly introduced guidance file requires review.
 CLASSIFICATION = {
     'AGENTS.md': ('entry', 'agent entry'),
+    'TOOLCHAIN/SYSTEM/rules-live/START.md': ('rules', 'live toolchain rule consumer'),
+    'TOOLCHAIN/SYSTEM/rules-live/START_HERE_FA.md': ('rules', 'live toolchain rule consumer'),
+    'TOOLCHAIN/SYSTEM/rules-live/bounded-execution.md': ('rules', 'live toolchain rule consumer'),
+    'TOOLCHAIN/SYSTEM/rules-live/execution-readiness.md': ('rules', 'live toolchain rule consumer'),
+    'TOOLCHAIN/SYSTEM/rules-live/offline-authoring.md': ('rules', 'live toolchain rule consumer'),
+    'TOOLCHAIN/SYSTEM/rules-live/policies.md': ('rules', 'live toolchain rule consumer'),
+    'TOOLCHAIN/SYSTEM/rules-live/scoped-review.md': ('rules', 'live toolchain rule consumer'),
+    'TOOLCHAIN/SYSTEM/rules-live/shared-routing.md': ('rules', 'live toolchain rule consumer'),
+    'TOOLCHAIN/SYSTEM/rules-live/silent-comprehension.md': ('rules', 'live toolchain rule consumer'),
+    'TOOLCHAIN/SYSTEM/rules-live/visual-direction.md': ('rules', 'live toolchain rule consumer'),
+    'TOOLCHAIN/SYSTEM/rules-live/working-recipe.md': ('rules', 'live toolchain rule consumer'),
     'HANDOFF_SPEC.md': ('active', 'contract'),
     'PROJECT.md': ('active', 'roadmap'),
     'docs/LESSONS.md': ('generated', 'generated journal index'),

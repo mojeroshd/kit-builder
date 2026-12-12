@@ -1,9 +1,17 @@
 {
  "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
  "archive_tag": "archive/closed-packets-2026-12-11",
- "claim_rows": 0,
+ "claim_rows": 29,
  "claim_sources": [],
  "episode": 5,
+ "evidence_files": [
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e5-1873/Episode_Claim_Ledger_1873-crime-of-73_E5.csv",
+   "sha256": "35353579dc6f1836ab3f4d243263b46632b0e8a214b658e5a1fbc29055560bee",
+   "source": "archive/closed-packets-2026-12-11"
+  }
+ ],
  "film_sha256": null,
  "licences": [],
  "manifest": {

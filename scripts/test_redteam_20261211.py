@@ -358,7 +358,7 @@ class DemandAttacks(unittest.TestCase):
                 'schema': 'timeledger.gate1-outlier.v1',
                 'date': '2026-12-10',
                 'query': 'what were greenbacks',
-                'videos': [{'video_id':'x','views':500000,'subscribers':10000,'views_per_subscriber':50.0}], 'small_channel_outliers': []},
+                'videos': [{'video_id':'x','title':'greenbacks history','views':500000,'subscribers':10000,'views_per_subscriber':50.0}], 'small_channel_outliers': []},
         }
         for kind, doc in docs.items():
             inputs = {'query': doc['query']}

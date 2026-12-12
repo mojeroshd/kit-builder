@@ -159,7 +159,7 @@ files; this is the index and the commitment.
   card-requiring sign-ups or billing. Repo visibility follows the owner ruling of 2026-12-10: public only while the GitHub Actions quota requires it, private again when the quota resets; the K09 never-list (credentials, owner personal data, unreleased episode film/audio/script packages) never enters a public release. Never
   remind him to be logged into GitHub. Deliverable links go in code
   blocks. His only act is the final viewing of the finished film;
-  all Studio work (Test & compare, location, recording date,
+  all Studio work (Test & compare (only at >=3,000 expected impressions, RULES K24), location, recording date,
   comment pinning) is the agent's — never ask him to click it.
 - His quality bar is world-class and commercial, judged by watching and
   listening himself. The pre-delivery visual checklist is the

@@ -1,7 +1,7 @@
 {
  "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
  "archive_tag": "archive/closed-packets-2026-12-11",
- "claim_rows": 0,
+ "claim_rows": 49,
  "claim_sources": [
   "http://historicnewspapers.sc.edu:443/lccn/sn93067675/1934-02-15/ed-1/seq-2/ocr.txt",
   "https://china.gold.org/sites/default/files/documents/after-the-gold-standard/1933may12.pdf",
@@ -31,8 +31,217 @@
   "https://www.usmint.gov/news/inside-the-mint/fort-knox-history"
  ],
  "episode": 13,
+ "evidence_files": [
+  {
+   "kind": "pool",
+   "path": "docs/ledger/task/e13-eo-6102/build/pool-src.json",
+   "sha256": "3236f55b563c77b219c84dcf35811d4aeaab9832d8aa1052675d47b719a16527",
+   "source_branch": "episode/e13",
+   "source_commit": "69b35a80efefffcfababf030597e32faf7eac393"
+  },
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e13-eo-6102/claim-ledger-supplement.csv",
+   "sha256": "f3af015b47ee3cf7b85f86da783b4189a0eb866897f6194c88c1a6a8ba5d465b",
+   "source_branch": "episode/e13",
+   "source_commit": "69b35a80efefffcfababf030597e32faf7eac393"
+  },
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e13-eo-6102/claim-ledger.csv",
+   "sha256": "445e469e57b48c543234132c6091a619ed5460ccbcc72d6c339fd90029797c8e",
+   "source_branch": "episode/e13",
+   "source_commit": "69b35a80efefffcfababf030597e32faf7eac393"
+  },
+  {
+   "kind": "pool",
+   "path": "docs/ledger/task/e13-eo-6102/pool.json",
+   "sha256": "d78edfecb7f7de6f71f60028dfa707656d516e20485993fe840297fcd0d3bc21",
+   "source_branch": "episode/e13",
+   "source_commit": "69b35a80efefffcfababf030597e32faf7eac393"
+  }
+ ],
+ "evidence_note": "licence/claim files recovered from episode/e13 @ 69b35a80efef",
  "film_sha256": null,
- "licences": [],
+ "licences": [
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  }
+ ],
  "manifest": {
   "docs/ledger/task/e13-eo-6102/build/scene-sample-record.json": "536cf9f127c523506613ef40e7c72c7ff4c0ff1047eb8bf742d7e1e212b8c0de",
   "docs/ledger/task/e13-eo-6102/comparison.md": "68ecce8a440c49be93549b5efda96224cc1e51ca8ece0a9a1279434bd54a9b76",

@@ -143,7 +143,7 @@ def typed_line_checklist(packet, stage, entry,
                         doc['direction'] = 'flat'
                     if kind == 'outlier':
                         doc['videos'] = [{
-                            'video_id': 'aaaaaaaaaaa',
+                            'video_id': 'aaaaaaaaaaa', 'title': 'What were greenbacks explained',
                             'views': 500000,
                             'subscribers': 10000,
                             'views_per_subscriber': 50.0,
@@ -211,7 +211,7 @@ def typed_line_checklist(packet, stage, entry,
                      'comments': [{'text': 'why?'}]})
                 entry['comparison_evidence'] = {
                     'competitors': [{
-                        'video_id': 'competitor1',
+                        'video_id': 'competitor1', 'role': 'relevant',
                         'transcript': dict(
                             transcript['evidence'],
                             origin='agent_fetched',
@@ -9004,7 +9004,7 @@ class ComparisonFloorGate(EpisodeStateFixture):
 
     def _evidence(self, rows=None):
         if rows is None:
-            rows = [{'video_id': vid,
+            rows = [{'video_id': vid, 'role': 'relevant',
                      'transcript': self._transcript(vid),
                      'comments': self._comments(
                          vid, ['why?', 'source?'])}

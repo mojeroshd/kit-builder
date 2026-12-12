@@ -1,9 +1,17 @@
 {
  "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
  "archive_tag": "archive/closed-packets-2026-12-11",
- "claim_rows": 0,
+ "claim_rows": 24,
  "claim_sources": [],
  "episode": 1,
+ "evidence_files": [
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e1-1929/Episode_Claim_Ledger_1929-crash_E1.csv",
+   "sha256": "a6a6ae73555897814dfed057dc0a15f1ce4ea25faa2a13b255fabeaafddef5b9",
+   "source": "archive/closed-packets-2026-12-11"
+  }
+ ],
  "film_sha256": "a3095c45cfddba82ad804e9b453087f3870d0d3979916ef1fd64057f38f93037",
  "licences": [
   {

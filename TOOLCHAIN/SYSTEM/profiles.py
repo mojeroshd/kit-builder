@@ -16,8 +16,8 @@ def inventory(kit):
   if p.is_absolute() or '..' in p.parts or '\\' in n or n=='PACK_MANIFEST.json' or any(x in SKIP for x in p.parts):raise ValueError('Unsafe reviewed source: '+n)
   # Historical root inputs retain their original package-member names while
   # their byte-identical source copies live in the repository archive.
-  archived={'CHANNEL_CONCEPT_EN.txt':'docs/archive/CHANNEL_CONCEPT_EN.txt',
-            'START.md':'docs/archive/START.md','START_HERE_FA.md':'docs/archive/START_HERE_FA.md'}
+  archived={'CHANNEL_CONCEPT_EN.txt':'TOOLCHAIN/SYSTEM/rules-live/CHANNEL_CONCEPT_EN.txt',
+            'START.md':'TOOLCHAIN/SYSTEM/rules-live/START.md','START_HERE_FA.md':'TOOLCHAIN/SYSTEM/rules-live/START_HERE_FA.md'}
   q=kit/n
   if not q.exists() and not q.is_symlink() and n in archived:q=kit/archived[n]
   if not q.is_file() or any(x.is_symlink() for x in [q,*q.parents] if x.is_relative_to(kit)):raise ValueError('Missing/unsafe reviewed source: '+n)
@@ -105,7 +105,7 @@ def project(files,profile):
   import sys
   sys.path.insert(0,str(Path(__file__).parent/'scripts/python'))
   from kit import render_workflow
-  out['docs/archive/TOOLCHAIN-RULES/workflow.md']=render_workflow(w).encode()
+  out['TOOLCHAIN/SYSTEM/rules-live/workflow.md']=render_workflow(w).encode()
   release=json.loads(out['TOOLCHAIN/RELEASE.json']);release={k:release[k] for k in ['release','status','display_name','acceptance','scope','independent_acceptance'] if k in release};release['verification']='python run.py self-check';release['distribution_profile']=profile;out['TOOLCHAIN/RELEASE.json']=js(release)
   # Historical brand asset is not a current runtime identity requirement.
   brand=json.loads(out['TOOLCHAIN/SYSTEM/config/shared/BRAND_DIRECTION.json']);brand.get('brand_assets',{}).pop('Banner.previous.jpg',None);out['TOOLCHAIN/SYSTEM/config/shared/BRAND_DIRECTION.json']=js(brand)

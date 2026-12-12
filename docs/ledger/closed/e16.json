@@ -1,11 +1,226 @@
 {
  "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
  "archive_tag": "archive/closed-packets-2026-12-11",
- "claim_rows": 0,
+ "claim_rows": 34,
  "claim_sources": [],
  "episode": 16,
+ "evidence_files": [
+  {
+   "kind": "pool",
+   "path": "docs/ledger/task/e16-black-friday/build/pool-src.json",
+   "sha256": "e7eca73b0e1bd4e635d87bec61068185343451da59afe8417f7d422defb9d607",
+   "source_branch": "episode/e16",
+   "source_commit": "e5d4c20dc428def594a4e1341ab4511d7b0b11e0"
+  },
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e16-black-friday/claim-ledger.csv",
+   "sha256": "00acb9c295cf530218f06a7f241b56e9417320de7ea26b35f52103f4dfc84b0c",
+   "source_branch": "episode/e16",
+   "source_commit": "e5d4c20dc428def594a4e1341ab4511d7b0b11e0"
+  },
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e16-black-friday/claims.md",
+   "sha256": "e717bdbfdd99218ba1d18c1b45c955b1e60005f63274d2b7a3d78c416ed26621",
+   "source_branch": "episode/e16",
+   "source_commit": "e5d4c20dc428def594a4e1341ab4511d7b0b11e0"
+  },
+  {
+   "kind": "pool",
+   "path": "docs/ledger/task/e16-black-friday/pool.json",
+   "sha256": "9b2164ba5c2759c54ac1c551db986609bfaeb68681da84755e248d930b9dfe54",
+   "source_branch": "episode/e16",
+   "source_commit": "e5d4c20dc428def594a4e1341ab4511d7b0b11e0"
+  }
+ ],
+ "evidence_note": "licence/claim files recovered from episode/e16 @ e5d4c20dc428",
  "film_sha256": null,
- "licences": [],
+ "licences": [
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain (U.S. National Archives)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain (U.S. National Archives)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain (Library of Congress, Chronicling America)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain (Library of Congress, Chronicling America)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain (U.S. National Archives)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "CC0 (National Gallery of Art \u2014 CC0 stated on the object page)"
+  },
+  {
+   "license": "Public domain (U.S. National Archives)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain (Library of Congress, Chronicling America)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain (Library of Congress, Chronicling America)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "CC0 (Getty Open Content Program)"
+  },
+  {
+   "license": "No known restrictions (Library of Congress)"
+  },
+  {
+   "license": "Public domain"
+  },
+  {
+   "license": "Public domain"
+  }
+ ],
  "manifest": {
   "docs/ledger/task/e16-black-friday/build/scene-sample-record.json": "0c7af41a859f758fe6525e304a1915472c5bdbf482841ab46884107e06c6ad74",
   "docs/ledger/task/e16-black-friday/comparison.md": "6b1649c0a99d7e37cbaa405896edd6b72adedaf15ca129051f2dddb01f6b61db",

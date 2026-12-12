@@ -1,9 +1,17 @@
 {
  "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
  "archive_tag": "archive/closed-packets-2026-12-11",
- "claim_rows": 0,
+ "claim_rows": 27,
  "claim_sources": [],
  "episode": 4,
+ "evidence_files": [
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e4-1832/Episode_Claim_Ledger_1832-bank-war_E4.csv",
+   "sha256": "4586c6d6e64c3bf7897d0358796045a4e5894ae6d75f574b4f9b6d9923622069",
+   "source": "archive/closed-packets-2026-12-11"
+  }
+ ],
  "film_sha256": null,
  "licences": [],
  "manifest": {

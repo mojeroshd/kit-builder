@@ -57,7 +57,7 @@ def validate_thumbnails(directory):
         try:
             with Image.open(path) as image:
                 fmt, width, height = image.format, image.width, image.height
-                image.verify()
+                image.load()  # full decode: verify() passes truncated JPEGs
         except Exception:
             errors.append(f"{name}: not a decodable image")
             continue
@@ -76,6 +76,35 @@ def validate_thumbnails(directory):
                 f"{name}: byte-identical to {digests[digest]} — the "
                 "duplicate thumbnail bytes")
         digests[digest] = name
+    return errors
+
+
+def validate_thumbnail_bytes(name, raw):
+    """One-image contract over raw bytes — the seal's
+    single validator (red-team 2026-12-11: the seal
+    reimplemented a weaker check and oversize /
+    wrong-ratio / truncated images passed)."""
+    import io
+    from PIL import Image
+    errors = []
+    if len(raw) > MAX_BYTES:
+        errors.append(f"{name}: exceeds {MAX_BYTES} bytes")
+    try:
+        with Image.open(io.BytesIO(raw)) as image:
+            fmt, width, height = (image.format,
+                                  image.width,
+                                  image.height)
+            image.load()
+    except Exception:
+        return errors + [f"{name}: not a decodable image"]
+    if fmt not in ("JPEG", "PNG"):
+        errors.append(f"{name}: format {fmt}, must be JPG or PNG")
+    if width < MIN_WIDTH or height < MIN_HEIGHT:
+        errors.append(f"{name}: {width}x{height} is below "
+                      f"{MIN_WIDTH}x{MIN_HEIGHT}")
+    if height and abs(width * 9 - height * 16) > height * 16 * 0.01:
+        errors.append(f"{name}: {width}x{height} is not 16:9 "
+                      "within 1%")
     return errors
 
 

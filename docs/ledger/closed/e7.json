@@ -1,9 +1,17 @@
 {
  "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
  "archive_tag": "archive/closed-packets-2026-12-11",
- "claim_rows": 0,
+ "claim_rows": 78,
  "claim_sources": [],
  "episode": 7,
+ "evidence_files": [
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e7-central-america/Episode_Claim_Ledger_SS-Central-America_E7.csv",
+   "sha256": "23d803f4460b8fc2e18e734c18bd812666553c7290b19dd9bc14f8787e0b5992",
+   "source": "archive/closed-packets-2026-12-11"
+  }
+ ],
  "film_sha256": "793b88bbd75850a72875c7b0bedbdf5ea4bd90a20043966d09690664b7b1a6e9",
  "licences": [],
  "manifest": {

@@ -63,7 +63,7 @@ sample is retained in `tests/fixtures/handoffs/EP2_HANDOFF_K25.zip`;
 Acceptance also compares all handoff entries to historical K25, independently checks
 the fingerprint, and allows only the README/manifest differences documented in
 `docs/BASELINES.md`. See `tests/fixtures/README.md` and `docs/CLEANUP.md`. No paid API is called
-by the check. For the extended active selection, use `python3 -B TOOLCHAIN/run.py test --extended`; historical `--legacy` remains an alias and does not run quarantined tests. See the [audit ledger](docs/ledger/task/external-static-audit.md) for the same-main failing baseline and exact scope.
+by the check. For the extended active selection, use `python3 -B TOOLCHAIN/run.py test --extended`; historical `--legacy` remains an alias and does not run quarantined tests. See the audit ledger (archive tag `archive/closed-packets-2026-12-11`) for the same-main failing baseline and exact scope.
 
 ## Handoff releases
 

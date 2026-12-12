@@ -1,0 +1,125 @@
+{
+  "research": {
+    "stage": "inputs",
+    "objective": "Establish a supported story and discover production feasibility before paid or irreversible work.",
+    "inputs": [
+      "Current adaptive duration plan, causal promise and actual script identity; no 15–20min floor for new episodes",
+      "Current research_stage status and exact selected-video owner-transcript request/evidence",
+      "Current project inputs and journal; applicable stage in workflow.json"
+    ],
+    "steps": [
+      "Before B/audio: create and actually review script.duration-plan.json under ADAPTIVE_DURATION.md; run duration plan SCRIPT; bind hash in B audit. 9–10 min reference only; no padding/rushing. Assess actual master once before long graphics; no auto resynthesis for duration.",
+      "Run python run.py research status PROJECT; send WAITING_OWNER_TRANSCRIPTS title/URL/ID/language list and stop dependent work. Local drafts and 0/0 never complete YouTube research. See RESEARCH_STORY.md for select/import/bind commands.",
+      "Run common front door; act under actual existing scope, never inferred role approval"
+    ],
+    "precedence": [
+      [
+        "Actual authority and evidence",
+        "Original authorization/approval consumers"
+      ],
+      [
+        "One stage path",
+        "workflow.json + POLICIES.md"
+      ]
+    ]
+  },
+  "script": {
+    "stage": "inputs",
+    "objective": "Establish a supported story and discover production feasibility before paid or irreversible work.",
+    "inputs": [
+      "Current adaptive duration plan, causal promise and actual script identity; no 15–20min floor for new episodes",
+      "Current research_stage status and exact selected-video owner-transcript request/evidence",
+      "Current project inputs and journal; applicable stage in workflow.json"
+    ],
+    "steps": [
+      "Before B/audio: create and actually review script.duration-plan.json under ADAPTIVE_DURATION.md; run duration plan SCRIPT; bind hash in B audit. 9–10 min reference only; no padding/rushing. Assess actual master once before long graphics; no auto resynthesis for duration.",
+      "Load VISUAL_DIRECTION.md, COMMERCIAL_MOTION.md and STYLE_BRIEF.md before visual work. Use existing treatment/story_motion/silent_story, meaningful invariants and the active finite SVG adapter. No slides, motion quota, extra form, sample or approval. New projects must bind the Twilio commercial-motion reference, whole-episode before/action/after beats, actual primary object action, annotation-safe layout, selective 2.5D, typography and causal transitions; evaluate every window in the existing source/opening/whole-candidate review. Source consistency is not actual playback or artistic acceptance.",
+      "Run python run.py research status PROJECT; send WAITING_OWNER_TRANSCRIPTS title/URL/ID/language list and stop dependent work. Local drafts and 0/0 never complete YouTube research. See RESEARCH_STORY.md for select/import/bind commands.",
+      "Run common front door; act under actual existing scope, never inferred role approval"
+    ],
+    "precedence": [
+      [
+        "Actual authority and evidence",
+        "Original authorization/approval consumers"
+      ],
+      [
+        "One stage path",
+        "workflow.json + POLICIES.md"
+      ]
+    ]
+  },
+  "audio": {
+    "stage": "audio",
+    "objective": "Lock narration, whole-episode treatment and bounded execution scope, then prepare audio and one opening sample.",
+    "inputs": [
+      "Current adaptive duration plan, causal promise and actual script identity; no 15–20min floor for new episodes",
+      "Current research_stage status and exact selected-video owner-transcript request/evidence",
+      "Current project inputs and journal; applicable stage in workflow.json"
+    ],
+    "steps": [
+      "Before B/audio: create and actually review script.duration-plan.json under ADAPTIVE_DURATION.md; run duration plan SCRIPT; bind hash in B audit. 9–10 min reference only; no padding/rushing. Assess actual master once before long graphics; no auto resynthesis for duration.",
+      "Run python run.py research status PROJECT; send WAITING_OWNER_TRANSCRIPTS title/URL/ID/language list and stop dependent work. Local drafts and 0/0 never complete YouTube research. See RESEARCH_STORY.md for select/import/bind commands.",
+      "Run common front door; act under actual existing scope, never inferred role approval"
+    ],
+    "precedence": [
+      [
+        "Actual authority and evidence",
+        "Original authorization/approval consumers"
+      ],
+      [
+        "One stage path",
+        "workflow.json + POLICIES.md"
+      ]
+    ]
+  },
+  "render": {
+    "stage": "candidate",
+    "objective": "Produce one gated native full candidate after source feasibility and opening review.",
+    "inputs": [
+      "Current adaptive duration plan, causal promise and actual script identity; no 15–20min floor for new episodes",
+      "Current research_stage status and exact selected-video owner-transcript request/evidence",
+      "Current project inputs and journal; applicable stage in workflow.json"
+    ],
+    "steps": [
+      "Before B/audio: create and actually review script.duration-plan.json under ADAPTIVE_DURATION.md; run duration plan SCRIPT; bind hash in B audit. 9–10 min reference only; no padding/rushing. Assess actual master once before long graphics; no auto resynthesis for duration.",
+      "Load VISUAL_DIRECTION.md, COMMERCIAL_MOTION.md and STYLE_BRIEF.md before visual work. Use existing treatment/story_motion/silent_story, meaningful invariants and the active finite SVG adapter. No slides, motion quota, extra form, sample or approval. New projects must bind the Twilio commercial-motion reference, whole-episode before/action/after beats, actual primary object action, annotation-safe layout, selective 2.5D, typography and causal transitions; evaluate every window in the existing source/opening/whole-candidate review. Source consistency is not actual playback or artistic acceptance.",
+      "Run python run.py research status PROJECT; send WAITING_OWNER_TRANSCRIPTS title/URL/ID/language list and stop dependent work. Local drafts and 0/0 never complete YouTube research. See RESEARCH_STORY.md for select/import/bind commands.",
+      "Run common front door; act under actual existing scope, never inferred role approval"
+    ],
+    "precedence": [
+      [
+        "Actual authority and evidence",
+        "Original authorization/approval consumers"
+      ],
+      [
+        "One stage path",
+        "workflow.json + POLICIES.md"
+      ]
+    ]
+  },
+  "review": {
+    "stage": "delivery",
+    "objective": "Accept the same candidate bytes and package real publishing assets without redundant content review.",
+    "inputs": [
+      "Current adaptive duration plan, causal promise and actual script identity; no 15–20min floor for new episodes",
+      "Current research_stage status and exact selected-video owner-transcript request/evidence",
+      "Current project inputs and journal; applicable stage in workflow.json"
+    ],
+    "steps": [
+      "Before B/audio: create and actually review script.duration-plan.json under ADAPTIVE_DURATION.md; run duration plan SCRIPT; bind hash in B audit. 9–10 min reference only; no padding/rushing. Assess actual master once before long graphics; no auto resynthesis for duration.",
+      "Load VISUAL_DIRECTION.md, COMMERCIAL_MOTION.md and STYLE_BRIEF.md before visual work. Use existing treatment/story_motion/silent_story, meaningful invariants and the active finite SVG adapter. No slides, motion quota, extra form, sample or approval. New projects must bind the Twilio commercial-motion reference, whole-episode before/action/after beats, actual primary object action, annotation-safe layout, selective 2.5D, typography and causal transitions; evaluate every window in the existing source/opening/whole-candidate review. Source consistency is not actual playback or artistic acceptance.",
+      "Run python run.py research status PROJECT; send WAITING_OWNER_TRANSCRIPTS title/URL/ID/language list and stop dependent work. Local drafts and 0/0 never complete YouTube research. See RESEARCH_STORY.md for select/import/bind commands.",
+      "Run common front door; act under actual existing scope, never inferred role approval"
+    ],
+    "precedence": [
+      [
+        "Actual authority and evidence",
+        "Original authorization/approval consumers"
+      ],
+      [
+        "One stage path",
+        "workflow.json + POLICIES.md"
+      ]
+    ]
+  }
+}

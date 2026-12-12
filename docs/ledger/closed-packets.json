@@ -6,7 +6,7 @@
    "episode": 1,
    "record": "docs/ledger/task/e1-1929/episode-state.json",
    "summary": "docs/ledger/closed/e1.json",
-   "summary_sha256": "259b000d9f63fae34d68d1dc701d71b0e5e154175e9ce8d21ec3b2be986fad28",
+   "summary_sha256": "815d01bff6d2ae6110ab3dbe6976650e22a984a0c3f43fa15c3649822bc627ce",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
    "pruned": true
@@ -15,7 +15,7 @@
    "episode": 3,
    "record": "docs/ledger/task/e3-1907/episode-state.json",
    "summary": "docs/ledger/closed/e3.json",
-   "summary_sha256": "1f44283ec076a43251e577da980c5ed8b744f722ee2f2121d47e52d4b83f5323",
+   "summary_sha256": "5204bed6da6ea56265d7835ca50686038f956ff2fda1d52807f8fa8da989d42d",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
    "pruned": true
@@ -24,7 +24,7 @@
    "episode": 4,
    "record": "docs/ledger/task/e4-1832/episode-state.json",
    "summary": "docs/ledger/closed/e4.json",
-   "summary_sha256": "0fced71727606957593248d6aea9cd74efbb88fd636c0f9e8e7d1b5e220983aa",
+   "summary_sha256": "2dcfcaec09d819eba994d48ea2c29750848eb073ee7b8adcdfd9ee1a4d46cf58",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
    "pruned": true
@@ -33,7 +33,7 @@
    "episode": 5,
    "record": "docs/ledger/task/e5-1873/episode-state.json",
    "summary": "docs/ledger/closed/e5.json",
-   "summary_sha256": "62bddbc4a78da6f2779841a4d3af8ccda368b4618ee28353802937fc393718b1",
+   "summary_sha256": "76e684985e53b5e5abe201d7bfb2243d3ebafc59df98683b77886d9b57506564",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
    "pruned": true
@@ -42,7 +42,7 @@
    "episode": 6,
    "record": "docs/ledger/task/e6-wildcat/episode-state.json",
    "summary": "docs/ledger/closed/e6.json",
-   "summary_sha256": "75838d7e0adc1e1fa88b9af6cee5f67ba5995d8b658c0ad1abbb79ca20ca16e0",
+   "summary_sha256": "2c619029a9b635aed27a426f97848b8f2d20a33e340fbd0719cb47e196792f4d",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
    "pruned": true
@@ -51,7 +51,7 @@
    "episode": 7,
    "record": "docs/ledger/task/e7-central-america/episode-state.json",
    "summary": "docs/ledger/closed/e7.json",
-   "summary_sha256": "883ef817b7253efb8be311f886817326fbd731e6f7b4c6c3ca13b657a1442771",
+   "summary_sha256": "b77b908d595243a375aa428c2e62f7e3ea53de5e02b25bedf54e87ffed3eedd3",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
    "pruned": true
@@ -87,7 +87,7 @@
    "episode": 13,
    "record": "docs/ledger/task/e13-eo-6102/episode-state.json",
    "summary": "docs/ledger/closed/e13.json",
-   "summary_sha256": "2c2c5c08b6ae2b4e19faf40bad587f0f92a09509ec5b5856d3749c89c8e298af",
+   "summary_sha256": "80bd15ef3e5076a8e271c06468a9a9f9fa51361255aee3735d5e630e37dd1fd8",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
    "pruned": true
@@ -96,7 +96,7 @@
    "episode": 14,
    "record": "docs/ledger/task/e14-panic-1893/episode-state.json",
    "summary": "docs/ledger/closed/e14.json",
-   "summary_sha256": "a137b7afc762ffa2465aee058b408cba7a4b05f4389ee493594e4614ca854665",
+   "summary_sha256": "b1b30121923d06efd51b3be4e3c55be0841d0aafb2ed228caf77a26fb8cf8cb1",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
    "pruned": true
@@ -105,7 +105,7 @@
    "episode": 15,
    "record": "docs/ledger/task/e15-bank-holiday/episode-state.json",
    "summary": "docs/ledger/closed/e15.json",
-   "summary_sha256": "e39a3a2aeff1973c96b6654eca8b084545e74fadeaa3e2c79fe3c7b7a190d3d3",
+   "summary_sha256": "6de1cc16387b163387c975dbed85062767159415731268f995195b28f2a3f2ee",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
    "pruned": true
@@ -114,7 +114,7 @@
    "episode": 16,
    "record": "docs/ledger/task/e16-black-friday/episode-state.json",
    "summary": "docs/ledger/closed/e16.json",
-   "summary_sha256": "5f4a22e307a03ab327bbb317817b912668fb265cac075f66a00f79953e0fc9c5",
+   "summary_sha256": "84274dd4671d6d714eadf98a334babc6c08170aa075e2b1455c8cc53a1da68c6",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
    "pruned": true
@@ -123,7 +123,7 @@
    "episode": 17,
    "record": "docs/ledger/task/e17-panic-1837/episode-state.json",
    "summary": "docs/ledger/closed/e17.json",
-   "summary_sha256": "121ad08260df14c9f7e7948e38abcdef5c21dcef12dcab6d2965d6a33527623a",
+   "summary_sha256": "39b2bdee436cf6cbbbb00bae94a03a1cf3023bedefea240a2db50074dac5d9f4",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
    "pruned": true
@@ -132,7 +132,7 @@
    "episode": 18,
    "record": "docs/ledger/task/e18-continental-dollar/episode-state.json",
    "summary": "docs/ledger/closed/e18.json",
-   "summary_sha256": "e95c1dab9169caaa1397a2cef960c4e129cebb74ab0db8a64b3f441e51495976",
+   "summary_sha256": "23a4ebe526cf7207ea903684531bca842cf4a7a883966ad17b6b6002009647f9",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
    "pruned": true

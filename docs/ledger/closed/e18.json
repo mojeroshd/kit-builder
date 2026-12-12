@@ -1,11 +1,624 @@
 {
  "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
  "archive_tag": "archive/closed-packets-2026-12-11",
- "claim_rows": 0,
+ "claim_rows": 28,
  "claim_sources": [],
  "episode": 18,
+ "evidence_files": [
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e18-continental-dollar/claim-ledger.csv",
+   "sha256": "43a7cbf64e916fd1a9ae67e68bfc9aa6ea4d2fbed412f49f1112a0c9befb95d9",
+   "source_branch": "episode/e18",
+   "source_commit": "28a3b0fac0ef4700d2507855ecf0f70f30f0953b"
+  },
+  {
+   "kind": "claim_ledger",
+   "path": "docs/ledger/task/e18-continental-dollar/claims.md",
+   "sha256": "0cdb2b268e5e07370b680c42a45c9bed47eedd6a0bd8eddf003def062271d870",
+   "source_branch": "episode/e18",
+   "source_commit": "28a3b0fac0ef4700d2507855ecf0f70f30f0953b"
+  },
+  {
+   "kind": "pool",
+   "path": "docs/ledger/task/e18-continental-dollar/pool.json",
+   "sha256": "acf5dac44381566a0039fd08916af3057a86a1562f9c277847997e040f75e3c7",
+   "source_branch": "episode/e18",
+   "source_commit": "28a3b0fac0ef4700d2507855ecf0f70f30f0953b"
+  }
+ ],
+ "evidence_note": "licence/claim files recovered from episode/e18 @ 28a3b0fac0ef",
  "film_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
- "licences": [],
+ "licences": [
+  {
+   "credit": "United States Constitution broadside printed by \u00b7 government of the",
+   "file": "doc-constitution.jpg",
+   "id": "doc-constitution",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Recto The United Colonies 8 dollars \u00b7 Hall, David (1714-1772)",
+   "file": "doc-continental-bill.jpg",
+   "id": "doc-continental-bill",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "An act making provision for the \u00b7 Library of Congress",
+   "file": "doc-funding-act.jpg",
+   "id": "doc-funding-act",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Washington to Cooke, 1776",
+   "file": "doc-letter-manuscript.jpg",
+   "id": "doc-letter-manuscript",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "THE PROVIDENCE GAZETTE AND COUNTRY JOURNAL \u00b7 Wikimedia Commons",
+   "file": "doc-newspaper-1777.jpg",
+   "id": "doc-newspaper-1777",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Treasury report Doc. No. 107 (1828), \u00b7 U.S. Government via",
+   "file": "doc-scale-1780.jpg",
+   "id": "doc-scale-1780",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "A map of the United States \u00b7 Darton, William; Guthrie",
+   "file": "map-usa-1783.jpg",
+   "id": "map-usa-1783",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Gilbert Stuart, John",
+   "file": "photo-adams.jpg",
+   "id": "photo-adams",
+   "license": "CC0",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "General view of the box storage \u00b7 Wikimedia Commons",
+   "file": "photo-archive-boxes.jpg",
+   "id": "photo-archive-boxes",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Virginia paper money. 8 dollars (NYPL \u00b7 Wikimedia Commons",
+   "file": "photo-archive-bundles.jpg",
+   "id": "photo-archive-bundles",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "David Teniers the younger - The",
+   "file": "photo-bank-counter.jpg",
+   "id": "photo-bank-counter",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Battle of Lexington, 1775 \u00b7 Wikimedia Commons",
+   "file": "photo-battle.jpg",
+   "id": "photo-battle",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Gabri\u00ebl Metsu (1629-1667), A Baker Blowing \u00b7 Wikimedia Commons",
+   "file": "photo-bread-shop.jpg",
+   "id": "photo-bread-shop",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "PSM V88 D106 Destruction process of \u00b7 Wikimedia Commons",
+   "file": "photo-burning-paper.jpg",
+   "id": "photo-burning-paper",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "The March to Valley Forge William \u00b7 Wikimedia Commons",
+   "file": "photo-camp.jpg",
+   "id": "photo-camp",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Washington in 1800 LCCN90716106 \u00b7 Wikimedia Commons",
+   "file": "photo-capitol-later.jpg",
+   "id": "photo-capitol-later",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Arch Street, with the Second Presbyterian \u00b7 Miscellaneous Items in",
+   "file": "photo-church-town.jpg",
+   "id": "photo-church-town",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "William Hogarth - Industry and Idleness,",
+   "file": "photo-clerk-writing.jpg",
+   "id": "photo-clerk-writing",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Money weight balance, German. 1754 Wellcome \u00b7 Wikimedia Commons",
+   "file": "photo-coin-scale.jpg",
+   "id": "photo-coin-scale",
+   "license": "CC BY 4.0",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Congress voting independence \u00b7 Wikimedia Commons",
+   "file": "photo-congress-room.jpg",
+   "id": "photo-congress-room",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Scene at the Signing of the \u00b7 Wikimedia Commons",
+   "file": "photo-convention.jpg",
+   "id": "photo-convention",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "ASSEMBLY ROOM, WEST WALL - Independence",
+   "file": "photo-convention-room.jpg",
+   "id": "photo-convention-room",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Continental Currency $30 banknote obverse (November \u00b7 Wikimedia Commons",
+   "file": "photo-counterfeit-note.jpg",
+   "id": "photo-counterfeit-note",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Andrew Hamilton defending",
+   "file": "photo-court-debt.jpg",
+   "id": "photo-court-debt",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Declaration of Independence (1819), by John \u00b7 Wikimedia Commons",
+   "file": "photo-declaration.jpg",
+   "id": "photo-declaration",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Goal (i.e., Gaol?), in Walnut Street, \u00b7 Miscellaneous Items in",
+   "file": "photo-door-barred.jpg",
+   "id": "photo-door-barred",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Oliver Ellsworth, by Ralph Earl (1785) \u00b7 Wikimedia Commons",
+   "file": "photo-ellsworth.jpg",
+   "id": "photo-ellsworth",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "A Rake's Progress, Plate 7 (BM \u00b7 Wikimedia Commons",
+   "file": "photo-empty-purse.jpg",
+   "id": "photo-empty-purse",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Christian Wilhelm Ernst Dietrich, gen. Dietricy",
+   "file": "photo-farm-family.jpg",
+   "id": "photo-farm-family",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "The Harvesters \u00b7 Wikimedia Commons",
+   "file": "photo-farm-field.jpg",
+   "id": "photo-farm-field",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Federal Hall, Wall Street, 1789 \u00b7 Cornelius Tiebout, artist",
+   "file": "photo-federal-hall.jpg",
+   "id": "photo-federal-hall",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Betsy Ross 1777 cph.3g09905FXD \u00b7 Wikimedia Commons",
+   "file": "photo-flag-1777.jpg",
+   "id": "photo-flag-1777",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Joseph Siffrein Duplessis - Benjamin Franklin \u00b7 Wikimedia Commons",
+   "file": "photo-franklin.jpg",
+   "id": "photo-franklin",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Monnaie - Etats-Unis, 1 cent, New \u00b7 New Haven (Etats-Unis",
+   "file": "photo-fugio-cent.jpg",
+   "id": "photo-fugio-cent",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Hoard of Spanish-American Doubloons \u00b7 Wikimedia Commons",
+   "file": "photo-gold-coins.jpg",
+   "id": "photo-gold-coins",
+   "license": "CC BY 2.0",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Brasher Doubloon, 1787 - National Museum \u00b7 Wikimedia Commons",
+   "file": "photo-gold-coins-2.jpg",
+   "id": "photo-gold-coins-2",
+   "license": "CC0",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "US-$1-LT-1862-Fr-16c \u00b7 Wikimedia Commons",
+   "file": "photo-greenback.jpg",
+   "id": "photo-greenback",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "John Trumbull - Alexander Hamilton - \u00b7 Wikimedia Commons",
+   "file": "photo-hamilton.jpg",
+   "id": "photo-hamilton",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Gezicht op de Beurs te Rotterdam, \u00b7 Wikimedia Commons",
+   "file": "photo-handshake-deal.jpg",
+   "id": "photo-handshake-deal",
+   "license": "CC0",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "The City and Port of Philadelphia,",
+   "file": "photo-harbor-ships.jpg",
+   "id": "photo-harbor-ships",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "The state-house in Philadelphia 1776 - \u00b7 Serz, John, approximately",
+   "file": "photo-independence-hall.jpg",
+   "id": "photo-independence-hall",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "State-House Birch's Views Plate 21 \u00b7 Wikimedia Commons",
+   "file": "photo-independence-hall-2.jpg",
+   "id": "photo-independence-hall-2",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Account Book of Thomas Mister Wellcome \u00b7 Wikimedia Commons",
+   "file": "photo-ledger-book.jpg",
+   "id": "photo-ledger-book",
+   "license": "CC BY 4.0",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Account-book of Thomas Mister Wellcome L0050229 \u00b7 Wikimedia Commons",
+   "file": "photo-ledger-book-2.jpg",
+   "id": "photo-ledger-book-2",
+   "license": "CC BY 4.0",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Man Writing a Letter \u00b7 Wikimedia",
+   "file": "photo-letter-writing.jpg",
+   "id": "photo-letter-writing",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Libert Bell engraving 1901 \u00b7 Wikimedia Commons",
+   "file": "photo-liberty-bell.jpg",
+   "id": "photo-liberty-bell",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "MADISON, James-President (BEP engraved portrait) \u00b7 Wikimedia Commons",
+   "file": "photo-madison.jpg",
+   "id": "photo-madison",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Mitchell Map-06full2 \u00b7 Wikimedia Commons",
+   "file": "photo-map-colonies.jpg",
+   "id": "photo-map-colonies",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "The Covt- Garden Morning Frolick (BM \u00b7 Wikimedia Commons",
+   "file": "photo-market-crowd.jpg",
+   "id": "photo-market-crowd",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "William Hogarth - Beer Street \u00b7 Wikimedia Commons",
+   "file": "photo-merchant-shop.jpg",
+   "id": "photo-merchant-shop",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Chest MET cdi55-61-14 \u00b7 Wikimedia Commons",
+   "file": "photo-money-chest.jpg",
+   "id": "photo-money-chest",
+   "license": "CC0",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Continental Currency $3 banknote obverse (May \u00b7 Wikimedia Commons",
+   "file": "photo-note-1775.jpg",
+   "id": "photo-note-1775",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "1776 Continental Currency \u00b7 Wikimedia Commons",
+   "file": "photo-note-1776.jpg",
+   "id": "photo-note-1776",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Continental Currency $7 banknote obverse (February \u00b7 Wikimedia Commons",
+   "file": "photo-note-1777.jpg",
+   "id": "photo-note-1777",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Continental $50 note 1778 \u00b7 Wikimedia Commons",
+   "file": "photo-note-1778.jpg",
+   "id": "photo-note-1778",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Continental Currency $70 banknote obverse (January \u00b7 Wikimedia Commons",
+   "file": "photo-note-1779.jpg",
+   "id": "photo-note-1779",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Continental Currency $80 banknote obverse (January \u00b7 Wikimedia Commons",
+   "file": "photo-note-1779-2.jpg",
+   "id": "photo-note-1779-2",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Continental Currency one-third dollar banknote reverse \u00b7 University of Notre",
+   "file": "photo-note-back.jpg",
+   "id": "photo-note-back",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "View of the Narrows between Long",
+   "file": "photo-ny-harbor.jpg",
+   "id": "photo-ny-harbor",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Arch Street Ferry, Philadelphia, by William",
+   "file": "photo-philadelphia-1776.jpg",
+   "id": "photo-philadelphia-1776",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "High Street Market, Philadelphia (NYPL b12349150-420831) \u00b7 Wikimedia Commons",
+   "file": "photo-philadelphia-market.jpg",
+   "id": "photo-philadelphia-market",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Second Street north",
+   "file": "photo-price-board.jpg",
+   "id": "photo-price-board",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Letterpress printing \u00b7 Diderot",
+   "file": "photo-print-shop.jpg",
+   "id": "photo-print-shop",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Printing press interior \u00b7 Wikimedia Commons",
+   "file": "photo-printing-press.jpg",
+   "id": "photo-printing-press",
+   "license": "CC0",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Pen, quill (AM 609201-5) \u00b7 Wikimedia Commons",
+   "file": "photo-quill-ink.jpg",
+   "id": "photo-quill-ink",
+   "license": "CC BY 4.0",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Grays Ferry Washington reception 1789 vLOC \u00b7 Wikimedia Commons",
+   "file": "photo-river-ferry.jpg",
+   "id": "photo-river-ferry",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Great Seal of",
+   "file": "photo-seal.jpg",
+   "id": "photo-seal",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Dock Scene at a British Port \u00b7 Wikimedia Commons",
+   "file": "photo-ship-cargo.jpg",
+   "id": "photo-ship-cargo",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "The American Soldier 1781 \u00b7 Wikimedia Commons",
+   "file": "photo-soldier.jpg",
+   "id": "photo-soldier",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "ContinentalArmy LeffertsWatercolor \u00b7 Wikimedia Commons",
+   "file": "photo-soldier-2.jpg",
+   "id": "photo-soldier-2",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Spanish Silver 8 Reales Coin Pieces \u00b7 Wikimedia Commons",
+   "file": "photo-spanish-dollar.jpg",
+   "id": "photo-spanish-dollar",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Capitol of Maryland in Annapolis, from",
+   "file": "photo-state-house.jpg",
+   "id": "photo-state-house",
+   "license": "CC0",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Washington's grand entry into New York, \u00b7 Wikimedia Commons",
+   "file": "photo-street-ny-1780.jpg",
+   "id": "photo-street-ny-1780",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Conestoga Wagon 1883",
+   "file": "photo-supplier-wagon.jpg",
+   "id": "photo-supplier-wagon",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Twee tollenaars, RP-P-OB-17.720 \u00b7 Wikimedia Commons",
+   "file": "photo-tax-office.jpg",
+   "id": "photo-tax-office",
+   "license": "CC0",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Federal Hall, Wall",
+   "file": "photo-treasury-1790.jpg",
+   "id": "photo-treasury-1790",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Thomas Gainsborough 001 \u00b7 Wikimedia Commons",
+   "file": "photo-wagon-load.jpg",
+   "id": "photo-wagon-load",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "The Phoenix and the Rose engaged",
+   "file": "photo-warship.jpg",
+   "id": "photo-warship",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Charles Willson Peale",
+   "file": "photo-washington.jpg",
+   "id": "photo-washington",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "British (English) School - Portrait of",
+   "file": "photo-widow.jpg",
+   "id": "photo-widow",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Valley Forge prayer \u00b7 Wikimedia Commons",
+   "file": "photo-winter-camp.jpg",
+   "id": "photo-winter-camp",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Continental Dollar, 1776, pewter \u00b7 Wikimedia Commons",
+   "file": "photo-continental-coin.jpg",
+   "id": "photo-continental-coin",
+   "license": "CC0",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "Southwark Fair, 1734, by William Hogarth \u00b7 Wikimedia Commons",
+   "file": "photo-holders-crowd.jpg",
+   "id": "photo-holders-crowd",
+   "license": "Public domain",
+   "verdict": "PASS"
+  },
+  {
+   "credit": "The Enraged Musician, after William Hogarth \u00b7 Wikimedia Commons",
+   "file": "photo-street-crowd.jpg",
+   "id": "photo-street-crowd",
+   "license": "CC BY 4.0",
+   "verdict": "PASS"
+  }
+ ],
  "manifest": {
   "docs/ledger/task/e18-continental-dollar/build/full-render-record.json": "ed1bba6fb09e0d0a3f5272ab8938420414f5d45a82346bdb03921fb5678c27a8",
   "docs/ledger/task/e18-continental-dollar/build/scene-sample-record.json": "2f11f132a37cfd3b93b923fe393333268d3068d0f92bedf95d3f6d99fad2689a",
