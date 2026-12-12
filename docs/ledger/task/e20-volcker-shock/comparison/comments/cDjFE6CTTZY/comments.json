@@ -1,0 +1,372 @@
+{
+  "schema": "timeledger.comments.v1",
+  "date": "2026-12-12",
+  "observed_at": "2026-12-12T09:26:49Z",
+  "video_id": "cDjFE6CTTZY",
+  "source": "YouTube Data API v3 commentThreads.list order=relevance",
+  "quota": {
+    "usage_date": "2026-12-12",
+    "spent": [
+      {
+        "bucket": "general",
+        "endpoint": "commentThreads.list",
+        "units": 1,
+        "calls": 1
+      }
+    ],
+    "total_units": 1,
+    "total_calls": 1
+  },
+  "comments": [
+    {
+      "text": "Graham, I think the FED should raise the interest rates to 69% . This would fix inflation entirely and because it's a funny number. Love you :)",
+      "author": "@FabulousWalrus",
+      "likes": 225,
+      "published": "2022-05-04T20:02:48Z",
+      "replies": 18
+    },
+    {
+      "text": "Finally, a video without the clickbait title! In all seriousness, really excellent, timely and informative video.",
+      "author": "@rosso2017",
+      "likes": 151,
+      "published": "2022-05-04T21:02:12Z",
+      "replies": 5
+    },
+    {
+      "text": "I love how the government poops on the floor and hands us thin napkins to clean it up.",
+      "author": "@terdsandwich1121",
+      "likes": 36,
+      "published": "2022-05-04T20:12:28Z",
+      "replies": 2
+    },
+    {
+      "text": "At first I was stressed about locking in our first investment property at 4.25%, now I'm thankful! 🙏",
+      "author": "@DavidZBrown",
+      "likes": 134,
+      "published": "2022-05-04T20:02:12Z",
+      "replies": 31
+    },
+    {
+      "text": "One of these days, Graham's thumbnail will be a pick of him smiling! 😆",
+      "author": "@Chris-P",
+      "likes": 19,
+      "published": "2022-05-04T20:02:35Z",
+      "replies": 2
+    },
+    {
+      "text": "More and more, I find myself agreeing with the Founders.\n\n\"\"Bank-paper must be suppressed, and the circulating medium must be restored to the nation to whom it belongs.\"\" -- Thomas Jefferson.",
+      "author": "@greyfade",
+      "likes": 59,
+      "published": "2022-05-04T20:19:48Z",
+      "replies": 1
+    },
+    {
+      "text": "I can remember the good old days I. 1980 when my parents sold their house and self financed the buyer at 16% interest in a five year balloon loan.  They made out like bandits getting $300k for a $180k house. \n\nOf course I looked the house up recently and it’s worth about $1.8M now in 2022.",
+      "author": "@franciscodanconia4324",
+      "likes": 33,
+      "published": "2022-05-05T02:24:07Z",
+      "replies": 5
+    },
+    {
+      "text": "meanwhile in canada our rates already went up 0.75 and we expect another 0.5 to 0.75 in June, for a total of 1.5% increased over under a year",
+      "author": "@certifiedyouss",
+      "likes": 5,
+      "published": "2022-05-05T01:32:43Z",
+      "replies": 1
+    },
+    {
+      "text": "The Fed landed at a 50bps hike! Stock markets reacted positively, which means people were pricing in the chance that a higher hike was coming. Lets hope for everyone's sake that this inflation cools quickly and we get back on track ASAP!",
+      "author": "@FinanceMind",
+      "likes": 11,
+      "published": "2022-05-04T21:00:36Z",
+      "replies": 2
+    },
+    {
+      "text": "Hey graham can you make a video on EVs and saving money if they make sense compared to a regular combustion engine vehicle?",
+      "author": "@Entropied",
+      "likes": 16,
+      "published": "2022-05-04T20:01:24Z",
+      "replies": 2
+    },
+    {
+      "text": "\"whats up Graham it's guys here\" -- long day?  loll",
+      "author": "@nancyng9425",
+      "likes": 2,
+      "published": "2022-05-04T20:05:02Z",
+      "replies": 1
+    },
+    {
+      "text": "This is crazy",
+      "author": "@VinnieTheCarGuru",
+      "likes": 1,
+      "published": "2022-05-04T20:04:04Z",
+      "replies": 1
+    },
+    {
+      "text": "You post things quick!",
+      "author": "@Bentleyg-vh9sn",
+      "likes": 3,
+      "published": "2022-05-04T20:01:09Z",
+      "replies": 1
+    },
+    {
+      "text": "To sum it up -\nPut savings/emergency cash into Yotta \nInvest in solid businesses \nHome prices may be dropping—or not\nStay out of debt\nInvest in yourself and improve your skills \n😎",
+      "author": "@DapperDividends",
+      "likes": 4,
+      "published": "2022-05-04T20:17:36Z",
+      "replies": 1
+    },
+    {
+      "text": "Sad part is we didn't have a supply chain issue, war and civil unrest back in the 80's like we do today!",
+      "author": "@CrandonContractors",
+      "likes": 1,
+      "published": "2022-05-05T14:44:05Z",
+      "replies": 0
+    },
+    {
+      "text": "Back in November of 2021 I refinanced down to 2.75% from 4.75%. Even better, I negotiated my closing costs to $2,000 flat!",
+      "author": "@J-C_",
+      "likes": 14,
+      "published": "2022-05-05T00:05:38Z",
+      "replies": 3
+    },
+    {
+      "text": "Whatever it takes to get my high yeild savings account interest rate back up",
+      "author": "@Dusted1",
+      "likes": 17,
+      "published": "2022-05-04T20:03:59Z",
+      "replies": 4
+    },
+    {
+      "text": "Interest rates need to be going up. Inflation is expected to reach 10% by the end of the year. Too much low interest money available for too long has just perpetuated this mess.",
+      "author": "@talkingonline821",
+      "likes": 1,
+      "published": "2022-05-06T22:17:43Z",
+      "replies": 0
+    },
+    {
+      "text": "Hey Graham, wanted to say thank you for everything you’ve done to show me how to be a bomb of an agent. I emailed you, not sure if you got it. About possibly meeting, I started as a real estate last year as a 20 year old, and this year is my first full year. Well, as of the end of this Monday I would’ve closed on over about $3M in properties just this year! Was hoping to come on the show one day for my story. You’ve always been a role model for me and I’m grateful for that. Thank you for your stories, knowledge, and time.",
+      "author": "@GarrisonWolfe",
+      "likes": 59,
+      "published": "2022-05-04T20:11:10Z",
+      "replies": 9
+    },
+    {
+      "text": "People should lock in those Series I bonds. They just raised the rate to 9.62% interest",
+      "author": "@Davi_L",
+      "likes": 1,
+      "published": "2022-05-04T20:14:05Z",
+      "replies": 1
+    },
+    {
+      "text": "This is asinine, the Vulker shock was a 20% Fed funds rate.  We are on pace to finish 2022 with a Fed rate LOWER than historical norms.",
+      "author": "@thirdplace3973",
+      "likes": 0,
+      "published": "2022-05-04T22:20:09Z",
+      "replies": 0
+    },
+    {
+      "text": "I’m just looking forward to my bond funds to be out of the red, however all my other investments have been getting very close to where I bought them when I started investing in 2019.",
+      "author": "@sandon763",
+      "likes": 30,
+      "published": "2022-05-04T20:53:22Z",
+      "replies": 3
+    },
+    {
+      "text": "Dumb move by this Administration pure dumb!!!",
+      "author": "@MrMike2026",
+      "likes": 2,
+      "published": "2022-05-05T05:05:34Z",
+      "replies": 0
+    },
+    {
+      "text": "70s was alao when we left the gold standard for fiat currency during a period of stagflation",
+      "author": "@brandonhallam51",
+      "likes": 1,
+      "published": "2022-05-04T20:27:52Z",
+      "replies": 1
+    },
+    {
+      "text": "Was waiting for this",
+      "author": "@za-jm8wf",
+      "likes": 2,
+      "published": "2022-05-04T20:01:14Z",
+      "replies": 1
+    },
+    {
+      "text": "HELLO GRAHAM!!",
+      "author": "@alexfossler280",
+      "likes": 0,
+      "published": "2022-05-04T20:15:05Z",
+      "replies": 2
+    },
+    {
+      "text": "Saw you in Kevin's live today! Im gunna pray my job stays secured.. with worker shortage in areas im hoping this leaves me safe.",
+      "author": "@genaricnobody7069",
+      "likes": 0,
+      "published": "2022-05-04T21:13:22Z",
+      "replies": 0
+    },
+    {
+      "text": "If they would calculate the inflation like they did back then, the inflation we have now would be over 15%, if not 20%.",
+      "author": "@stockey",
+      "likes": 2,
+      "published": "2022-05-05T00:40:22Z",
+      "replies": 0
+    },
+    {
+      "text": "Home prices is starting to drop. Most People cannot afford these crazy prices on their salary.",
+      "author": "@RosemarieXRP",
+      "likes": 1,
+      "published": "2022-05-05T15:13:36Z",
+      "replies": 0
+    },
+    {
+      "text": "Today was a Good day (Ice Cube) quote 🤑🤑",
+      "author": "@1Billyon",
+      "likes": 0,
+      "published": "2022-05-04T20:07:21Z",
+      "replies": 1
+    },
+    {
+      "text": "why do people worry about interest rate hikes? I'm more concerned about inflation which affects our everyday expenses.",
+      "author": "@Chineization",
+      "likes": 2,
+      "published": "2022-05-05T03:48:36Z",
+      "replies": 0
+    },
+    {
+      "text": "This is nothing compared to the full % movements one day",
+      "author": "@Yourowner",
+      "likes": 1,
+      "published": "2022-05-04T20:18:59Z",
+      "replies": 1
+    },
+    {
+      "text": "Higher interest rate will reduce the amount loanable, thus reducing the price of homes as the demand reduces.  Once the home price is lowered, the same person could now afford same home at the lower point.  That said, there has to be a balance between loan % and external money for down payment.",
+      "author": "@yuehuang3419",
+      "likes": 14,
+      "published": "2022-05-04T22:01:15Z",
+      "replies": 7
+    },
+    {
+      "text": "great video! keep these type of economic update videos coming! Especially as they relate to RE INVESTING",
+      "author": "@jrdekreon",
+      "likes": 7,
+      "published": "2022-05-05T15:18:28Z",
+      "replies": 0
+    },
+    {
+      "text": "Great job Grahm!",
+      "author": "@theprofitableinvestor6821",
+      "likes": 1,
+      "published": "2022-05-04T20:22:50Z",
+      "replies": 1
+    },
+    {
+      "text": "Like button smashed!",
+      "author": "@Jennifer-187",
+      "likes": 0,
+      "published": "2022-05-04T20:02:52Z",
+      "replies": 1
+    },
+    {
+      "text": "Thanks for the quick upload!",
+      "author": "@NikolayGrantcharov",
+      "likes": 1,
+      "published": "2022-05-04T20:03:30Z",
+      "replies": 1
+    },
+    {
+      "text": "And the Stock Market had a great day!",
+      "author": "@curmudgeonextraordinaire1884",
+      "likes": 1,
+      "published": "2022-05-04T20:31:15Z",
+      "replies": 1
+    },
+    {
+      "text": "I contemplated buying points to lock in a 3.4% back in February for my new construction home but thought there’s no way rates double …dang was I wrong and now my monthly mortgage is up $500…unreal. Thanks Biden",
+      "author": "@Diego-oy6en",
+      "likes": 31,
+      "published": "2022-05-04T20:20:54Z",
+      "replies": 15
+    },
+    {
+      "text": "What about the problem with no work force? When has the government paid people more to stay home than work?",
+      "author": "@brandonstalvey2519",
+      "likes": 1,
+      "published": "2022-05-05T01:52:07Z",
+      "replies": 0
+    },
+    {
+      "text": "Yea and the market loved it",
+      "author": "@chrisrock4428",
+      "likes": 0,
+      "published": "2022-05-04T20:02:28Z",
+      "replies": 1
+    },
+    {
+      "text": "Love the video summary in the description",
+      "author": "@aarondidner-personal7843",
+      "likes": 0,
+      "published": "2022-05-04T20:18:19Z",
+      "replies": 1
+    },
+    {
+      "text": "lets go i was hoping you were going to drop a video",
+      "author": "@Petersnakebite",
+      "likes": 0,
+      "published": "2022-05-04T20:20:38Z",
+      "replies": 1
+    },
+    {
+      "text": "Up up up we go!",
+      "author": "@een-n-out",
+      "likes": 0,
+      "published": "2022-05-04T20:07:16Z",
+      "replies": 1
+    },
+    {
+      "text": "So thankful my economic professors have been talking about the Volcker shock for weeks.",
+      "author": "@matthewbaker9546",
+      "likes": 0,
+      "published": "2022-05-05T00:13:02Z",
+      "replies": 0
+    },
+    {
+      "text": "If our economy can't stand any rate above 0, something else is broken.",
+      "author": "@CDDguy",
+      "likes": 0,
+      "published": "2022-05-06T02:20:08Z",
+      "replies": 0
+    },
+    {
+      "text": "lmao the intro got me good, Graham",
+      "author": "@schwitz2621",
+      "likes": 0,
+      "published": "2022-05-05T12:54:22Z",
+      "replies": 0
+    },
+    {
+      "text": "Great video!",
+      "author": "@miked7212",
+      "likes": 1,
+      "published": "2022-05-07T13:06:55Z",
+      "replies": 0
+    },
+    {
+      "text": "You are going with idea that this inflation is not being done on purpose. Remember how long the Fed said \"Inflation is temporary\" ?!",
+      "author": "@pbax6182",
+      "likes": 2,
+      "published": "2022-05-04T22:04:29Z",
+      "replies": 0
+    },
+    {
+      "text": "Great one Graham",
+      "author": "@rourkemalcolm1933",
+      "likes": 0,
+      "published": "2022-05-04T20:02:40Z",
+      "replies": 1
+    }
+  ]
+}

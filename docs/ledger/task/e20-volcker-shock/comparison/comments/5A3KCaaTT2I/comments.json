@@ -1,0 +1,372 @@
+{
+  "schema": "timeledger.comments.v1",
+  "date": "2026-12-12",
+  "observed_at": "2026-12-12T09:27:07Z",
+  "video_id": "5A3KCaaTT2I",
+  "source": "YouTube Data API v3 commentThreads.list order=relevance",
+  "quota": {
+    "usage_date": "2026-12-12",
+    "spent": [
+      {
+        "bucket": "general",
+        "endpoint": "commentThreads.list",
+        "units": 1,
+        "calls": 1
+      }
+    ],
+    "total_units": 1,
+    "total_calls": 1
+  },
+  "comments": [
+    {
+      "text": "We need him now more than ever",
+      "author": "@MarkSmithhhh",
+      "likes": 65,
+      "published": "2022-06-13T10:42:15Z",
+      "replies": 7
+    },
+    {
+      "text": "A little misconception statistics wise at the beginning,a 14% inflation rate mean's the general price level in a given year is approximately 14% higher than what it was in the preceding year,not that the inflation rate went up by 14%.",
+      "author": "@avatardele",
+      "likes": 17,
+      "published": "2020-04-23T16:18:17Z",
+      "replies": 2
+    },
+    {
+      "text": "I think it would be interesting to remake this video now. It suddenly became more actual than ever. Unfortunatelly.",
+      "author": "@joesmith9139",
+      "likes": 10,
+      "published": "2022-04-25T04:18:15Z",
+      "replies": 0
+    },
+    {
+      "text": "Yes fully agree with this excellent summary of the late great Volcker’s decision",
+      "author": "@jooky87",
+      "likes": 14,
+      "published": "2021-11-13T01:02:36Z",
+      "replies": 0
+    },
+    {
+      "text": "That graphic on inflation looks familiar. But Hey, what do I know about Tulips.",
+      "author": "@discountmike8856",
+      "likes": 2,
+      "published": "2022-06-14T23:55:53Z",
+      "replies": 0
+    },
+    {
+      "text": "Can you make an update to this video? It's highly relevant these days.",
+      "author": "@nimrodaviv1544",
+      "likes": 1,
+      "published": "2022-07-14T06:24:02Z",
+      "replies": 0
+    },
+    {
+      "text": "Very well said!",
+      "author": "@robertortiz-wilson31BC380AD",
+      "likes": 0,
+      "published": "2022-10-25T19:45:29Z",
+      "replies": 0
+    },
+    {
+      "text": "Excellent video.",
+      "author": "@kingcontraian",
+      "likes": 1,
+      "published": "2022-12-07T18:30:57Z",
+      "replies": 0
+    },
+    {
+      "text": "Hi do you have a video on what policy drove growth Post Paul volcker high interest rate, how did America build it's GDP number",
+      "author": "@victoryanyi4147",
+      "likes": 0,
+      "published": "2023-06-01T00:17:17Z",
+      "replies": 0
+    },
+    {
+      "text": "1981 I looked into buying my first house...22 years old, wife, baby on the way.  The VA rate at that time was 17.5%...didn’t buy a house.",
+      "author": "@williamwilson6499",
+      "likes": 8,
+      "published": "2019-12-12T04:15:09Z",
+      "replies": 5
+    },
+    {
+      "text": "Love Brooke's explanation and voice.",
+      "author": "@hongyang3620",
+      "likes": 4,
+      "published": "2019-12-27T06:31:44Z",
+      "replies": 0
+    },
+    {
+      "text": "Fed has finally reached its target of 2% . Oh wait we have 6% Inflation now. Good job FED",
+      "author": "@nitinramesh9027",
+      "likes": 29,
+      "published": "2021-11-15T21:46:00Z",
+      "replies": 4
+    },
+    {
+      "text": "Volcker (rip) was beast.. he knew how to handle rates. Love you Brooke ❤️ #ENDTHEFED",
+      "author": "@richunclejoey2249",
+      "likes": 1,
+      "published": "2022-07-18T15:20:25Z",
+      "replies": 0
+    },
+    {
+      "text": "I love how there’s no discussion about the money supply",
+      "author": "@ctanase",
+      "likes": 0,
+      "published": "2022-09-24T23:43:03Z",
+      "replies": 0
+    },
+    {
+      "text": "You cannot compare the 1980 inflation with the present day rate because the method used to calculate the inflation rate is completely different. The true inflation rate today is likely double the published rate.",
+      "author": "@presnicketypresnickety5138",
+      "likes": 4,
+      "published": "2022-08-18T11:12:36Z",
+      "replies": 0
+    },
+    {
+      "text": "What caused inflation to spike like that? Oil?",
+      "author": "@Jonpoo1",
+      "likes": 3,
+      "published": "2019-12-12T10:01:58Z",
+      "replies": 7
+    },
+    {
+      "text": "How are u writing on screen",
+      "author": "@Shashi-z8j6b",
+      "likes": 0,
+      "published": "2025-04-12T19:03:10Z",
+      "replies": 0
+    },
+    {
+      "text": "the way they measure inflation in the 80s is different than how we measure it today and if her chart was correct the red line would be as high as the 80s toda",
+      "author": "@LL-ki1wo",
+      "likes": 0,
+      "published": "2025-08-25T11:19:20Z",
+      "replies": 0
+    },
+    {
+      "text": "It is not the annual difference in inflation it is the annual difference in price levels",
+      "author": "@crown1096",
+      "likes": 0,
+      "published": "2022-04-24T21:26:49Z",
+      "replies": 0
+    },
+    {
+      "text": "FF to today in 2022....we flipped back to the same problem as the 70s. But can you imagine how much worse it would be if politicians were allowed to meddle in the Fed's affairs? Yikes. So, at least there's that.",
+      "author": "@HolyGuacamolean",
+      "likes": 0,
+      "published": "2022-10-05T23:47:50Z",
+      "replies": 0
+    },
+    {
+      "text": "Greetings from 2022",
+      "author": "@nickgardner6340",
+      "likes": 0,
+      "published": "2022-09-14T17:08:53Z",
+      "replies": 0
+    },
+    {
+      "text": "So relevant now",
+      "author": "@fezario",
+      "likes": 0,
+      "published": "2022-12-22T14:52:23Z",
+      "replies": 0
+    },
+    {
+      "text": "Formula to calculate inflation changed after Carter appointed Volcker, shawdowstats shows US had high inflation again.",
+      "author": "@altruisticscoundrel",
+      "likes": 1,
+      "published": "2024-03-30T03:41:04Z",
+      "replies": 0
+    },
+    {
+      "text": "In the 60-70s he played a key role in advising Nixon to \"temporarily\" end the gold standard (Bretton woods)\n\nThen, in the 70-80s he raises fed funds to 20% to \"break the back of inflation,\" that he directly caused by debasing the money.",
+      "author": "@Mstrofpup",
+      "likes": 0,
+      "published": "2025-05-12T22:03:32Z",
+      "replies": 0
+    },
+    {
+      "text": "How fast the things changed from 2019 to 2022",
+      "author": "@utishrajkarnikar9612",
+      "likes": 0,
+      "published": "2022-08-13T11:27:48Z",
+      "replies": 0
+    },
+    {
+      "text": "Someone plz send this to J Powell. thx",
+      "author": "@MikeOBrienMedia",
+      "likes": 1,
+      "published": "2022-06-14T17:33:57Z",
+      "replies": 0
+    },
+    {
+      "text": "Did you mean GDP Growth? How can the US economy GDP become zero 😂 you guys are FT... How can you get it wrong?",
+      "author": "@pnjwck",
+      "likes": 13,
+      "published": "2019-12-13T06:25:09Z",
+      "replies": 2
+    },
+    {
+      "text": "People need to keep in mind that it was Jimmy Carter who appointed Volcker. Reagan kept him as the Fed chairman. So Reaganomics benefited from Jimmy Carter's decision to choose Volcker.",
+      "author": "@CrowdPleeza",
+      "likes": 0,
+      "published": "2025-01-04T06:38:17Z",
+      "replies": 0
+    },
+    {
+      "text": "Yea but the government has changed how it measures inflation to understate how bad it really is. I don’t believe the chart is actually realistic. Look into CPI index manipulation.",
+      "author": "@LifeOfCod",
+      "likes": 3,
+      "published": "2021-03-16T07:47:43Z",
+      "replies": 1
+    },
+    {
+      "text": "Full Volcker. That is what is needed. Make it a meme. We don’t even have Half Volcker in leadership at this point.\n\n21 million.\n\nEasily divisible.\n\nIt can’t be inflated and lose 99% of its value.\n\nNobody owns it, nobody can rob its value from you….it can’t be stopped.\n\nIt was born of the tragedy of 2008. Go back to the chart and look At that inflation…\n\nNothing like 2022.\n\nThe Great Recession is why satoshi gifted it to the world.\n\nBut whatever we call this time….this is when it finally grows up.",
+      "author": "@JezebelIsHongry",
+      "likes": 0,
+      "published": "2022-06-23T06:14:33Z",
+      "replies": 1
+    },
+    {
+      "text": "I like this chick",
+      "author": "@lg876",
+      "likes": 3,
+      "published": "2020-05-05T10:28:35Z",
+      "replies": 0
+    },
+    {
+      "text": "How is it that inflation can be so hugh but GDP crashes?  Wouldn't inflation mean that everything is worth more and therefore GDP should be higher?",
+      "author": "@phantomcreamer",
+      "likes": 0,
+      "published": "2021-11-20T19:36:42Z",
+      "replies": 4
+    },
+    {
+      "text": "You didn’t have to dumb it down this much. SHEESH.",
+      "author": "@DaRyteJuan",
+      "likes": 0,
+      "published": "2023-01-02T15:34:00Z",
+      "replies": 0
+    },
+    {
+      "text": "I don’t think he raised interest rates he simple stop the currency creation. And the markets decided what the interest should be naturally",
+      "author": "@anthonynewman1748",
+      "likes": 0,
+      "published": "2023-01-06T03:46:58Z",
+      "replies": 0
+    },
+    {
+      "text": "I was looking at the news the other day and I was like somebody call Paul Volker see if he's still alive I looked on this video and turns out Paul Volker has been dead for 2 years I said we are f*****",
+      "author": "@Tim48367",
+      "likes": 1,
+      "published": "2022-06-04T07:07:16Z",
+      "replies": 0
+    },
+    {
+      "text": "the financial crisis had nothing to do with inflation.",
+      "author": "@atmark666",
+      "likes": 1,
+      "published": "2019-12-14T10:09:04Z",
+      "replies": 0
+    },
+    {
+      "text": "We need PV",
+      "author": "@pduran880",
+      "likes": 0,
+      "published": "2022-06-15T02:55:45Z",
+      "replies": 0
+    },
+    {
+      "text": "R.I.P. Volcker",
+      "author": "@delta_intel",
+      "likes": 0,
+      "published": "2023-01-26T17:05:44Z",
+      "replies": 0
+    },
+    {
+      "text": "Anyone else here during the great Trump tariff self-inflicted stock market crash of 2025? (April 8, 2025)",
+      "author": "@livelylocalmarkets3188",
+      "likes": 1,
+      "published": "2025-04-08T07:43:19Z",
+      "replies": 0
+    },
+    {
+      "text": "Um, inflation never went down.  We just got better about lying about inflation rates, which has the side effect of cutting Social Security as well as putting people in higher tax brackets.",
+      "author": "@ThePeterDislikeShow",
+      "likes": 7,
+      "published": "2019-12-12T09:08:53Z",
+      "replies": 4
+    },
+    {
+      "text": "When the world needed him most, he vanished.",
+      "author": "@onderbetaald8677",
+      "likes": 0,
+      "published": "2023-10-19T09:18:24Z",
+      "replies": 0
+    },
+    {
+      "text": "2:57 this video has not aged well...",
+      "author": "@vixlegio",
+      "likes": 0,
+      "published": "2022-06-25T03:16:27Z",
+      "replies": 0
+    },
+    {
+      "text": "Gdp sunk below zero?\nInteresting",
+      "author": "@kloschuessel773",
+      "likes": 0,
+      "published": "2021-04-15T12:44:38Z",
+      "replies": 1
+    },
+    {
+      "text": "I am writing this comment in Sept 2022, when the CPI is 8.3%. The FED has already increase the rate to 2.5%. Lets see if the history can repeat itself.",
+      "author": "@hienphamthe90",
+      "likes": 0,
+      "published": "2022-09-17T10:18:05Z",
+      "replies": 1
+    },
+    {
+      "text": "I think you need to redo this video, considering inflation @5+% and you missed what created the inflationary crisis in the first place. Regards",
+      "author": "@acidtripstu",
+      "likes": 0,
+      "published": "2021-07-09T07:09:02Z",
+      "replies": 1
+    },
+    {
+      "text": "Basic information! ! !",
+      "author": "@jens8238",
+      "likes": 0,
+      "published": "2022-09-27T21:26:15Z",
+      "replies": 0
+    },
+    {
+      "text": "i keep inflating 10% every 1 minute",
+      "author": "@fariszengi",
+      "likes": 0,
+      "published": "2021-09-09T05:52:01Z",
+      "replies": 0
+    },
+    {
+      "text": "This is not so accurate.",
+      "author": "@modernfinance785",
+      "likes": 1,
+      "published": "2020-07-07T08:58:14Z",
+      "replies": 0
+    },
+    {
+      "text": "This aged like milk.",
+      "author": "@JezebelIsHongry",
+      "likes": 0,
+      "published": "2022-06-23T06:11:10Z",
+      "replies": 0
+    },
+    {
+      "text": "This did not age well. Or it aged like red wine, hard to tell... 😂",
+      "author": "@dekkard",
+      "likes": 0,
+      "published": "2023-03-24T05:33:37Z",
+      "replies": 0
+    }
+  ]
+}

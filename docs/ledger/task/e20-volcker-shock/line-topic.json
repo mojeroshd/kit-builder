@@ -1,0 +1,16 @@
+{
+ "demand_evidence": {
+  "status": "done",
+  "evidence": {
+   "artifact": "demand/outlier-volcker-shock/outlier-2026-12-12.json",
+   "sha256": "c4f5914fdc04f734a65b51b43e0b45e230d321accf80fd37607e18f4e5118c3b"
+  }
+ },
+ "catalogue_updated": {
+  "status": "done",
+  "evidence": {
+   "artifact": "series-catalogue-snapshot.json",
+   "sha256": "3212fe400e48e1283a3387d86d8223001a3308f05f81b5d1c0aaf2b0524409bc"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "query": "volcker shock",
+ "subject_terms": [
+  "volcker",
+  "great inflation"
+ ],
+ "outlier": {
+  "artifact": "demand/outlier-volcker-shock/outlier-2026-12-12.json",
+  "sha256": "c4f5914fdc04f734a65b51b43e0b45e230d321accf80fd37607e18f4e5118c3b"
+ }
+}

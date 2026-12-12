@@ -1,0 +1,372 @@
+{
+  "schema": "timeledger.comments.v1",
+  "date": "2026-12-12",
+  "observed_at": "2026-12-12T09:26:25Z",
+  "video_id": "k50nRM6qUxQ",
+  "source": "YouTube Data API v3 commentThreads.list order=relevance",
+  "quota": {
+    "usage_date": "2026-12-12",
+    "spent": [
+      {
+        "bucket": "general",
+        "endpoint": "commentThreads.list",
+        "units": 1,
+        "calls": 1
+      }
+    ],
+    "total_units": 1,
+    "total_calls": 1
+  },
+  "comments": [
+    {
+      "text": "Paul is what I call a BAMF. He held true to his beliefs and didn’t waiver for the benefit of all Americans.",
+      "author": "@scottbrooks8497",
+      "likes": 29,
+      "published": "2022-08-30T16:53:12Z",
+      "replies": 1
+    },
+    {
+      "text": "Historically, once inflation has gotten above 5%, it has never come back down without the Fed funds rate being raised above the CPI. We're either going to live through an exception, or we're going to see some of the highest interest rates in more than 3 decades.",
+      "author": "@Investing_With_Andrew",
+      "likes": 97,
+      "published": "2022-08-18T04:38:39Z",
+      "replies": 9
+    },
+    {
+      "text": "Dude has balls of steel. Lets hope Powell learns from this man.",
+      "author": "@JStuartofficial",
+      "likes": 41,
+      "published": "2022-08-28T18:39:05Z",
+      "replies": 5
+    },
+    {
+      "text": "This is one of the interviews that you can watch and watch again. Dalio is awesome!",
+      "author": "@Daniel-lm6yf",
+      "likes": 41,
+      "published": "2022-08-18T17:52:39Z",
+      "replies": 1
+    },
+    {
+      "text": "Paul Volcker  is a legend",
+      "author": "@JamrockVybzTV",
+      "likes": 73,
+      "published": "2022-08-18T02:06:06Z",
+      "replies": 4
+    },
+    {
+      "text": "GREAT MAN WHO HAD THE GUTS TO DO THE RIGHT THING!!! MUCH RESPECT !!!",
+      "author": "@IIIKingsMedia",
+      "likes": 23,
+      "published": "2022-08-17T17:53:50Z",
+      "replies": 5
+    },
+    {
+      "text": "A high interest rate environment incentives efficiency, productivity, creativity and entrepreneurship to the extreme. This will solve supply chains and manufacturing problems with an iron fist from capital drought. \nZombie firm and companies will be destroyed and free up talent to other more prosperous business or ideas that have yet to take hold. We need now high interest rates period.\nDo not fear change. Fear stagnation and mediocrity.",
+      "author": "@Libertarianmobius1",
+      "likes": 14,
+      "published": "2022-08-28T21:48:17Z",
+      "replies": 3
+    },
+    {
+      "text": "Ray Dalio is such a bright guy! His book \"The Changing World Order\" should be taught in every school in the entire world. He is basicly educating the readers about the whole cycle of a nation/empire. From the start of the cycle, typically after a war, till the end of the cycle with huge wealth gaps, populism and war starting to begin. \r\nI can recommend everyone reading this book made by Ray Dalio, who is by the way leading the largest hedgefund in the entire world. I got so much respect for this man and I'm very eager to learn much more from him in the future.I got so much respect for this man and I'm very eager to learn much more from him in the future.",
+      "author": "@redpillinvesting",
+      "likes": 5,
+      "published": "2022-08-29T17:01:21Z",
+      "replies": 1
+    },
+    {
+      "text": "At present, many countries such as the United States and Japan are facing the crisis of high debt and high inflation. If they only rely on the policy of raising interest rates, they will not be able to solve the problem of high inflation, because high debt and interest rate hikes will cause a substantial increase in the national financial burden and simultaneously make the country The possibility of banks assisting companies to obtain low-cost funds is declining. I think: not only raising interest rates, but also addressing the basic cause of high inflation (high oil prices), and promoting various freight costs to reduce costs will substantially help reduce The cost of a variety of prices, so that global prices can be reduced. In addition, the reduction of the circulation of various currencies (USD, Japanese currency, RMB, etc.) is also subject to adjustment according to the situation at that time. I hope this era of great inflation will pass soon.",
+      "author": "@蕭老大-v8d",
+      "likes": 9,
+      "published": "2022-08-22T12:29:26Z",
+      "replies": 1
+    },
+    {
+      "text": "Every time I watch this full interview I learn something new pure wisdom nothing but pure wisdom thank you MR. Dalio",
+      "author": "@miguelleiva897",
+      "likes": 0,
+      "published": "2022-08-30T23:37:40Z",
+      "replies": 3
+    },
+    {
+      "text": "That autobiography of his is such a sweet read.",
+      "author": "@danihellz",
+      "likes": 2,
+      "published": "2022-08-19T03:36:13Z",
+      "replies": 0
+    },
+    {
+      "text": "Did inflation come down because monetary policy , or was it a supply side response? Also wasn’t technology very deflationary?",
+      "author": "@ashkax",
+      "likes": 8,
+      "published": "2022-08-18T09:12:34Z",
+      "replies": 6
+    },
+    {
+      "text": "Truly amazing seeing this man interviewed by Dalio. His ability to reduce inflation took remarkable resolve. I don’t think the present Fed has the ability to withstand the political pressure—despite the pretense of independence—and take such a drastic policy measure.",
+      "author": "@totoliving208",
+      "likes": 23,
+      "published": "2022-08-28T22:55:07Z",
+      "replies": 2
+    },
+    {
+      "text": "It was necessary and is necessary now too! Good job",
+      "author": "@gianfrancobergagna4024",
+      "likes": 6,
+      "published": "2022-08-17T20:26:34Z",
+      "replies": 0
+    },
+    {
+      "text": "Hey ray ,you previously suggested that never own bonds but in your all weather portfolio which you gave tony robbins,you suggested 40 % of our capital should be invested in bonds so is this mean that you have changed your portfolio structure ?",
+      "author": "@ankanbhowmick2257",
+      "likes": 4,
+      "published": "2022-08-18T14:33:40Z",
+      "replies": 0
+    },
+    {
+      "text": "I’m in the camp of the Fed should continue raising rates as much as possible to clamp down inflation for good. Why would you wanna risk inflation going up higher again after pussyfooting with low fed funds rate?",
+      "author": "@dameeeee",
+      "likes": 7,
+      "published": "2022-08-18T12:10:19Z",
+      "replies": 0
+    },
+    {
+      "text": "Thank you. For us younger folk, it is reassuring to know that our current economic problems are not new.",
+      "author": "@isipwater",
+      "likes": 9,
+      "published": "2022-08-21T03:39:22Z",
+      "replies": 4
+    },
+    {
+      "text": "in the first view i love the way you meet the ancient wisdom of Paul Volcker to show us what happened",
+      "author": "@-Daniel.Calderon_",
+      "likes": 2,
+      "published": "2022-08-18T11:33:23Z",
+      "replies": 0
+    },
+    {
+      "text": "What a legendary thread ser!",
+      "author": "@폴볼커성님2",
+      "likes": 1,
+      "published": "2022-08-19T00:57:33Z",
+      "replies": 0
+    },
+    {
+      "text": "With inflation running at a four-decade high, a Recession is now the ‘most likely outcome for the economy. How can I grow my portfolio to outpace inflation and maintain a successful long-term strategy? I have been reading of investors making about $250k profit in this current crashing market, and I need ideas on how to achieve similar profits.",
+      "author": "@m.r.5379",
+      "likes": 100,
+      "published": "2022-08-23T19:10:16Z",
+      "replies": 7
+    },
+    {
+      "text": "Good interview and history 👍",
+      "author": "@BAdventures",
+      "likes": 0,
+      "published": "2022-08-19T05:24:29Z",
+      "replies": 0
+    },
+    {
+      "text": "Honesty is the best policy.",
+      "author": "@lxvr7776",
+      "likes": 1,
+      "published": "2026-01-03T16:59:41Z",
+      "replies": 0
+    },
+    {
+      "text": "Volcker didn’t just raise rates, he actively shrank the supply of money to the extent that it killed velocity and induced a recession. That killed inflation. Reagan (R), and key congressional leaders like Russell Long (D) and Dan Rostenkowski (D), promoted an expansive fiscal policy through lower taxes, which ended the recession. Reagan was more supportive of Volcker than Carter was. It was one of the more remarkable instances of bipartisanship that really benefitted the country. Two books that provide great insight into those times were “Supply Side Revolution” by Paul Craig Roberts and “Volcker: The Triumph of Persistence” by William Silber.",
+      "author": "@BM-ru7ef",
+      "likes": 1,
+      "published": "2026-01-18T07:09:26Z",
+      "replies": 0
+    },
+    {
+      "text": "Thank you Ray Dalio and Paul Volcker, ' doing what's necessary to complete the job'.",
+      "author": "@lexigichora6472",
+      "likes": 0,
+      "published": "2022-09-01T03:01:05Z",
+      "replies": 0
+    },
+    {
+      "text": "Cool interview",
+      "author": "@johnnywlittle",
+      "likes": 0,
+      "published": "2023-06-10T05:46:29Z",
+      "replies": 0
+    },
+    {
+      "text": "i like this video, thx!!",
+      "author": "@stanlee0321",
+      "likes": 0,
+      "published": "2022-08-23T12:25:26Z",
+      "replies": 0
+    },
+    {
+      "text": "Can’t run this playbook now. The debt to GDP is way too high for that.",
+      "author": "@spock949",
+      "likes": 3,
+      "published": "2022-09-02T22:31:19Z",
+      "replies": 0
+    },
+    {
+      "text": "Is ECBs Madame Monetaire watching?",
+      "author": "@thedude579",
+      "likes": 2,
+      "published": "2022-08-18T18:14:44Z",
+      "replies": 0
+    },
+    {
+      "text": "made hard decisions when the time called for it, tightening is never easy but has to be done so that inflation doesnt go through the roof, unemployment is just a side note but looks like its around the corner for us in todays enviroment welcome to 2022, 1980 all over again.",
+      "author": "@jamesross5120",
+      "likes": 2,
+      "published": "2022-08-21T06:06:13Z",
+      "replies": 0
+    },
+    {
+      "text": "You'd think that these guys was talking yesterday., 3 years ago 😮",
+      "author": "@roubycerisier4949",
+      "likes": 1,
+      "published": "2022-10-10T07:03:40Z",
+      "replies": 0
+    },
+    {
+      "text": "Very insightful and scary",
+      "author": "@UncleandBraxton",
+      "likes": 0,
+      "published": "2022-08-27T23:07:49Z",
+      "replies": 0
+    },
+    {
+      "text": "THIS IS GOLDEN.. THE LEGEND PAUL VOLCKER! 💯♻️",
+      "author": "@AfurakanEmporium",
+      "likes": 15,
+      "published": "2022-08-17T17:46:43Z",
+      "replies": 0
+    },
+    {
+      "text": "incredible",
+      "author": "@saltwater4892",
+      "likes": 1,
+      "published": "2022-08-17T19:14:05Z",
+      "replies": 0
+    },
+    {
+      "text": "I think the economy is doing just fine and likely to do well for about another 7 years. I would like to see a few more people comfortably get back to working but other than that its all good.",
+      "author": "@AlmonteList",
+      "likes": 0,
+      "published": "2022-10-16T10:54:45Z",
+      "replies": 0
+    },
+    {
+      "text": "Interesting Input, thanks for that :), but is the learning Intention, that the FED is raising interest rates too slow, or does It mean that the actual Inflation of about 8,5% will be much more sticky in the time period, than the most people expect? 🤔 ... I dont even start to write about our european Central Bank which is nowhere near taming the €-inflation 😅 ... Greets from Austria",
+      "author": "@patrickmoosbrugger8372",
+      "likes": 3,
+      "published": "2022-08-17T20:35:34Z",
+      "replies": 1
+    },
+    {
+      "text": "RIP Chairman Paul Volcker; clearly an old fashioned democrat with the balls to get the job done! 👍💯💪",
+      "author": "@fuzzresponder2225",
+      "likes": 37,
+      "published": "2022-08-17T17:53:24Z",
+      "replies": 0
+    },
+    {
+      "text": "Awesome thanks for sharing this. Im learning a lot from you",
+      "author": "@RicherThanIeverbeen",
+      "likes": 2,
+      "published": "2022-08-17T17:52:16Z",
+      "replies": 0
+    },
+    {
+      "text": "Your book not available in india - amazon. I live in small town only source is Amazon. please make it available again.",
+      "author": "@sidehustler6729",
+      "likes": 0,
+      "published": "2022-08-18T21:32:57Z",
+      "replies": 0
+    },
+    {
+      "text": "Hey Ray",
+      "author": "@MsParsy",
+      "likes": 0,
+      "published": "2022-08-17T18:01:40Z",
+      "replies": 0
+    },
+    {
+      "text": "Legendary Paul.. MHSRIP. I like men who act accordingly.",
+      "author": "@jasonnamainja7403",
+      "likes": 1,
+      "published": "2022-08-17T18:26:06Z",
+      "replies": 0
+    },
+    {
+      "text": "What a title! Break my back daddy 🤣",
+      "author": "@Northstar2000",
+      "likes": 0,
+      "published": "2022-08-18T05:51:33Z",
+      "replies": 0
+    },
+    {
+      "text": "Hope Jerome sees this one",
+      "author": "@OverclockedT",
+      "likes": 1,
+      "published": "2022-09-03T21:38:18Z",
+      "replies": 1
+    },
+    {
+      "text": "很棒的影片，讓我們對通膨有更深入的看法，thx!",
+      "author": "@stanlee0321",
+      "likes": 0,
+      "published": "2022-08-23T12:26:11Z",
+      "replies": 0
+    },
+    {
+      "text": "Paul if you could see this today.....",
+      "author": "@hybin1716",
+      "likes": 1,
+      "published": "2022-08-18T11:16:45Z",
+      "replies": 0
+    },
+    {
+      "text": "Can't do Volcker move now \nDebt to gdp then 60 PC\nDebt to gdp now usa 120 PC\nDeficit was 6 PC at beginning of tightening \nMuch of tax revenue comes from stock market\nThis is end of Debt supercede yield curve control coming \nBut fed will break stuff with next increase\nFed has to finance treasuries in fall",
+      "author": "@karlpinno9171",
+      "likes": 2,
+      "published": "2022-08-20T18:33:24Z",
+      "replies": 0
+    },
+    {
+      "text": "At least Ford was printing buttons to kill inflation…the current admin is telling us inflation is gone",
+      "author": "@2410manchester",
+      "likes": 4,
+      "published": "2022-08-19T12:47:33Z",
+      "replies": 0
+    },
+    {
+      "text": "bring him back as FED chairman",
+      "author": "@_VlCTOR_",
+      "likes": 3,
+      "published": "2022-08-17T17:59:45Z",
+      "replies": 0
+    },
+    {
+      "text": "😘😘😘",
+      "author": "@petekdemircioglu",
+      "likes": 0,
+      "published": "2022-09-24T15:07:52Z",
+      "replies": 0
+    },
+    {
+      "text": "이분이 그분인가",
+      "author": "@CERCATROVA91",
+      "likes": 0,
+      "published": "2026-07-05T08:48:18Z",
+      "replies": 0
+    },
+    {
+      "text": "Interesting perspective for younger people who have never lived through noteworthy inflation",
+      "author": "@AAkCN1",
+      "likes": 4,
+      "published": "2022-08-17T19:51:39Z",
+      "replies": 0
+    }
+  ]
+}
