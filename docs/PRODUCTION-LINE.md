@@ -95,6 +95,25 @@ must bind.
       head is the next episode (evidence: the
       series-catalogue snapshot file itself, preserved in
       the packet).
+- [ ] `packaging` — packaging decided at the topic
+      station, BEFORE research (from Episode 21;
+      Episodes through E20 grandfathered): one
+      query-first title, the thumbnail prompt, and the
+      opening hook (evidence: `packaging.md` with
+      `Title:` / `Thumbnail:` / `Hook:` lines; the
+      Thumbnail line carries the prompt containing
+      "YouTube Thumbnail"). The comparison station's
+      title/thumbnail ticks bind the produced files.
+- [ ] `previous_distribution` — the previous episode's
+      distribution recorded before this topic seals
+      (from Episode 21; through E20 grandfathered):
+      its 48h metrics row (impressions/CTR/views/subs
+      + measured_at) or an explicit not-yet-48h waiver
+      with date and reason, plus Shorts and seeding
+      recorded (evidence: typed
+      `timeledger.distribution-48h.v1` naming
+      `previous_episode` = this episode − 1, with
+      non-empty `shorts` and `seeding` lists).
 
 ### 2. Competitor audit (`comparison`)
 - [ ] `competitor_transcripts_comments` — top competitor
@@ -258,12 +277,14 @@ before any visibility change.
       all Studio work is the agent's, the owner is never
       asked to click these.
 
-### 8. Distribution (advisory, never a release blocker)
+### 8. Distribution (blocks the NEXT topic, never release)
 Advisory notes: `seeding_shorts_plan` and `distribution_loop`
 — daily Shorts in the 16:20 ET rotation, Quora/Reddit
 seeding (browse-wait-post, disclosure), and a 48h metrics
 row (impressions/CTR/views/subs) feeding the next topic
-choice. Recorded after publication; never blocks release.
+choice. Recorded after publication; it never blocks this
+episode's release, and from Episode 21 the next topic seal
+refuses without it (`previous_distribution`, station 1).
 
 Evidence/design packs for external agents are not a line
 item (conditional work, no per-episode producer); the rule's

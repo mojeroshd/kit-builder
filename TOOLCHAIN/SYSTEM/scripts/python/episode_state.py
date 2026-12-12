@@ -363,7 +363,8 @@ CLAIM_VERIFICATION_RULE = 'X8'
 # judgement was made is self-attestation, and no
 # timeledger.line-* JSON is evidence any more.
 LINE_CHECKLIST_ITEMS = {
-    'topic': ('demand_evidence', 'catalogue_updated'),
+    'topic': ('demand_evidence', 'catalogue_updated',
+              'packaging', 'previous_distribution'),
     'comparison': ('competitor_transcripts_comments',
                    'content_gap', 'angle_hook',
                    'title', 'thumbnail'),
@@ -381,6 +382,30 @@ LINE_ADVISORY_ITEMS = {
     'voice': ('listening_check',),
     'final_package': ('seeding_shorts_plan', 'distribution_loop'),
 }
+# Distribution/packaging blocking (simplify round 3,
+# 2026-12-12): from Episode 21 the topic seal refuses
+# without packaging (title+thumbnail+hook, before
+# research) and the previous episode's distribution
+# record (48h metrics or a dated not-yet-48h waiver,
+# plus Shorts/seeding recorded). Episodes through E20
+# are grandfathered: E20 was already in production
+# when the rule landed, and sealed topic entries are
+# never re-judged retroactively. An unknown episode
+# number (fixtures without a slug) keeps the legacy
+# item set; a real record always carries its slug.
+TOPIC_DISTRIBUTION_FROM_EPISODE = 21
+LEGACY_TOPIC_ITEMS = ('demand_evidence',
+                      'catalogue_updated')
+
+
+def line_items_for(stage, ep_num):
+    if stage == 'topic' and (
+            ep_num is None
+            or ep_num < TOPIC_DISTRIBUTION_FROM_EPISODE):
+        return LEGACY_TOPIC_ITEMS
+    return LINE_CHECKLIST_ITEMS.get(stage, ())
+
+
 LINE_ADVISORY_REASONS = {
     'story_review': 'story-craft review is judgement; '
                     'no producer verdict exists to bind',
@@ -392,9 +417,11 @@ LINE_ADVISORY_REASONS = {
                            'work with no per-episode '
                            'producer at seal time',
     'distribution_loop': 'Shorts + seeding + 48h metrics '
-                         'row is the final distribution '
-                         'station; advisory, never a '
-                         'release blocker',
+                         'row is recorded after '
+                         'publication; from Episode 21 '
+                         'it blocks the NEXT topic seal '
+                         '(previous_distribution), never '
+                         'this episode\'s release',
 }
 
 # The zoom-framing / EndCard root-fix bindings (gate repair
@@ -3930,6 +3957,10 @@ LINE_EVIDENCE_SCHEMAS = {
         'timeledger.gate1-outlier.v1',),
     'catalogue_updated':
         ('series-catalogue snapshot',),
+    'packaging':
+        ('packaging.md (Title/Thumbnail/Hook lines)',),
+    'previous_distribution':
+        ('timeledger.distribution-48h.v1',),
     'competitor_transcripts_comments':
         ('comparison_evidence binding (M1)',),
     'content_gap':
@@ -4215,6 +4246,88 @@ def _producer_problems(item, evidences, entry, base,
                          'catalogue queue head still '
                          'names the in-production topic '
                          '— the catalogue was not updated')
+    elif item == 'packaging':
+        text = raw.decode('utf-8', errors='replace')
+        need(artifact.endswith('packaging.md'),
+             'packaging evidence must be packaging.md, '
+             'not ' + artifact)
+        vals = {}
+        for ln in text.splitlines():
+            m = re.match(
+                r'\s*(Title|Thumbnail|Hook)\s*:\s*(.+)',
+                ln, re.I)
+            if m:
+                vals[m.group(1).lower()] = \
+                    m.group(2).strip()
+        title = vals.get('title', '').strip('"')
+        need(0 < len(title) <= 100,
+             'packaging.md Title: line is missing or '
+             'outside 1-100 chars — packaging is decided '
+             'at the topic station, before research')
+        need('youtube thumbnail' in
+             vals.get('thumbnail', '').lower(),
+             'packaging.md Thumbnail: line must carry '
+             'the thumbnail prompt containing '
+             '"YouTube Thumbnail"')
+        hook = vals.get('hook', '')
+        need(len(hook) >= 20
+             and sum(c.isalpha() for c in hook) >= 15,
+             'packaging.md Hook: line is missing or a '
+             'shell')
+    elif item == 'previous_distribution':
+        need(doc is not None and doc.get('schema') ==
+             'timeledger.distribution-48h.v1',
+             'evidence is not typed '
+             'timeledger.distribution-48h.v1')
+        if doc is not None:
+            if ep_num is not None:
+                need(doc.get('previous_episode')
+                     == ep_num - 1,
+                     'previous_distribution names episode '
+                     + repr(doc.get('previous_episode'))
+                     + ', not the previous episode '
+                     + str(ep_num - 1))
+            metrics = doc.get('metrics')
+            waiver = doc.get('not_yet_48h_waiver')
+            if isinstance(metrics, dict):
+                for key in ('impressions', 'ctr',
+                            'views', 'subs'):
+                    v = metrics.get(key)
+                    need(isinstance(v, (int, float))
+                         and not isinstance(v, bool)
+                         and v >= 0,
+                         '48h metrics row carries no '
+                         'numeric ' + key)
+                need(isinstance(doc.get('measured_at'),
+                                str)
+                     and bool(doc['measured_at'].strip()),
+                     '48h metrics row carries no '
+                     'measured_at date')
+            else:
+                need(isinstance(waiver, dict)
+                     and waiver.get('not_yet_48h') is True
+                     and isinstance(waiver.get('date'),
+                                    str)
+                     and bool(waiver['date'].strip())
+                     and isinstance(waiver.get('reason'),
+                                    str)
+                     and len(waiver['reason'].strip())
+                     >= 10,
+                     'previous_distribution carries '
+                     'neither a 48h metrics row '
+                     '(impressions/ctr/views/subs + '
+                     'measured_at) nor an explicit '
+                     'not-yet-48h waiver with date and '
+                     'reason')
+            for key in ('shorts', 'seeding'):
+                rows = doc.get(key)
+                need(isinstance(rows, list) and bool(rows)
+                     and all(isinstance(r, str)
+                             and r.strip() for r in rows),
+                     'previous_distribution records no '
+                     + key + ' — Shorts/seeding must be '
+                     'recorded before the next topic '
+                     'seals')
     elif item == 'title':
         text = raw.decode('utf-8', errors='replace')
         titles = []
@@ -4756,7 +4869,7 @@ def _line_checklist_errors(stage, entry, base=None,
     done without evidence, evidence absent or hash-false,
     waiver without an applicable row — refuses the seal.
     """
-    items = LINE_CHECKLIST_ITEMS.get(stage, ())
+    items = line_items_for(stage, ep_num)
     prefix = "stage '" + stage + "' production line: "
     suffix = (' — no stage seals until every checklist item '
               'is ticked done with hash-bound evidence or '

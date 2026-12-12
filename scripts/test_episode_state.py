@@ -114,8 +114,28 @@ def typed_line_checklist(packet, stage, entry,
         return {'status': 'done', 'evidence': binding}
 
     ticks = {}
-    for item in E.LINE_CHECKLIST_ITEMS[stage]:
-        if item == 'demand_evidence':
+    for item in E.line_items_for(stage, episode):
+        if item == 'packaging':
+            ticks[item] = write(
+                'packaging.md',
+                b'Title: "What Were Greenbacks?"\n'
+                b'Thumbnail: YouTube Thumbnail, '
+                b'greenback close-up, 18% text\n'
+                b'Hook: So who paid for the other '
+                b'sixty-five dollars?\n')
+        elif item == 'previous_distribution':
+            ticks[item] = write(
+                'distribution-48h.json',
+                {'schema':
+                 'timeledger.distribution-48h.v1',
+                 'previous_episode': episode - 1,
+                 'measured_at': day,
+                 'metrics': {'impressions': 1000,
+                             'ctr': 4.2,
+                             'views': 42, 'subs': 1},
+                 'shorts': ['short e%d-a' % (episode - 1)],
+                 'seeding': ['reddit r/EconomicHistory']})
+        elif item == 'demand_evidence':
             evidence = entry.get('demand_evidence')
             if not isinstance(evidence, dict) \
                     and create_derived:
@@ -9863,7 +9883,8 @@ class ProductionLineChecklist(EpisodeStateFixture):
 
     def test_production_line_doc_matches_code(self):
         # Batch 3: docs/PRODUCTION-LINE.md enforced
-        # items are exactly the code table (19); the
+        # items are exactly the code table (23 from
+        # Episode 21; 21 through E20 grandfathered); the
         # judgement items are advisory notes named
         # there, and no line receipt schema remains.
         import re
@@ -9875,7 +9896,7 @@ class ProductionLineChecklist(EpisodeStateFixture):
                       for item in
                       E.LINE_CHECKLIST_ITEMS[stage]]
         self.assertEqual(doc_items, code_items)
-        self.assertEqual(len(code_items), 21)
+        self.assertEqual(len(code_items), 23)
         self.assertEqual(
             set(E.LINE_EVIDENCE_SCHEMAS), set(code_items))
         for schema in ('timeledger.gate1-outlier.v1',

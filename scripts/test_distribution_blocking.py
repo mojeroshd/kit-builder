@@ -1,0 +1,154 @@
+"""Distribution/packaging blocking at the topic seal
+(simplify round 3, 2026-12-12): from Episode 21 the
+topic station refuses without packaging
+(title+thumbnail+hook, before research) and the
+previous episode's distribution record (48h metrics
+or a dated not-yet-48h waiver, plus Shorts/seeding).
+E20 is grandfathered — already in production when
+the rule landed."""
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'))
+import episode_state as E  # noqa: E402
+
+
+def tick(packet, name, raw):
+    if not isinstance(raw, bytes):
+        raw = (json.dumps(raw) + '\n').encode()
+    (packet / name).write_bytes(raw)
+    return {'status': 'done', 'evidence': {
+        'artifact': name,
+        'sha256': hashlib.sha256(raw).hexdigest()}}
+
+
+PACKAGING = (b'Title: "What Were Greenbacks?"\n'
+             b'Thumbnail: YouTube Thumbnail, greenback '
+             b'close-up\n'
+             b'Hook: So who paid for the other '
+             b'sixty-five dollars?\n')
+
+
+def distribution(**over):
+    doc = {'schema': 'timeledger.distribution-48h.v1',
+           'previous_episode': 20,
+           'measured_at': '2026-12-21',
+           'metrics': {'impressions': 1000, 'ctr': 4.2,
+                       'views': 42, 'subs': 1},
+           'shorts': ['short e20-a'],
+           'seeding': ['reddit r/EconomicHistory']}
+    doc.update(over)
+    return doc
+
+
+class TopicDistributionBlocking(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.packet = Path(self.temp.name)
+
+    def errors(self, checklist, ep_num):
+        entry = {'line_checklist': checklist}
+        return E._line_checklist_errors(
+            'topic', entry, base=self.packet,
+            ep_num=ep_num, record={'episode': 'e%d-x' % ep_num,
+                                   'stages': {}})
+
+    def legacy_ticks(self):
+        # demand/catalogue ticks are judged by their own
+        # validators; here only the new items' presence
+        # matters, so waive-shaped placeholders are not
+        # used — bind real files and filter errors to
+        # the new items.
+        return {}
+
+    def new_item_errors(self, checklist, ep_num):
+        return [e for e in self.errors(checklist, ep_num)
+                if 'packaging' in e
+                or 'previous_distribution' in e]
+
+    def test_e21_topic_refuses_without_new_items(self):
+        errs = self.new_item_errors({}, 21)
+        self.assertTrue(any('packaging' in e and 'unticked' in e
+                            for e in errs), errs)
+        self.assertTrue(any('previous_distribution' in e
+                            and 'unticked' in e
+                            for e in errs), errs)
+
+    def test_e20_grandfathered(self):
+        self.assertEqual(
+            E.line_items_for('topic', 20),
+            ('demand_evidence', 'catalogue_updated'))
+        errs = self.new_item_errors({}, 20)
+        self.assertEqual(errs, [])
+
+    def test_e21_full_new_items_pass(self):
+        checklist = {
+            'packaging': tick(self.packet, 'packaging.md',
+                              PACKAGING),
+            'previous_distribution': tick(
+                self.packet, 'distribution-48h.json',
+                distribution())}
+        self.assertEqual(
+            self.new_item_errors(checklist, 21), [])
+
+    def test_not_yet_48h_waiver_passes(self):
+        doc = distribution(metrics=None)
+        del doc['metrics'], doc['measured_at']
+        doc['not_yet_48h_waiver'] = {
+            'not_yet_48h': True, 'date': '2026-12-20',
+            'reason': 'previous episode published '
+                      'yesterday; 48h row not yet due'}
+        checklist = {
+            'packaging': tick(self.packet, 'packaging.md',
+                              PACKAGING),
+            'previous_distribution': tick(
+                self.packet, 'distribution-48h.json', doc)}
+        self.assertEqual(
+            self.new_item_errors(checklist, 21), [])
+
+    def test_missing_metrics_and_waiver_refuses(self):
+        doc = distribution()
+        del doc['metrics']
+        errs = E._producer_problems(
+            'previous_distribution',
+            [('distribution-48h.json',
+              json.dumps(doc).encode())], {}, None, 21, {})
+        self.assertTrue(any('neither a 48h metrics row' in e
+                            for e in errs), errs)
+
+    def test_missing_shorts_or_seeding_refuses(self):
+        for key in ('shorts', 'seeding'):
+            doc = distribution(**{key: []})
+            errs = E._producer_problems(
+                'previous_distribution',
+                [('distribution-48h.json',
+                  json.dumps(doc).encode())], {}, None, 21, {})
+            self.assertTrue(any(key in e for e in errs),
+                            (key, errs))
+
+    def test_wrong_previous_episode_refuses(self):
+        doc = distribution(previous_episode=19)
+        errs = E._producer_problems(
+            'previous_distribution',
+            [('distribution-48h.json',
+              json.dumps(doc).encode())], {}, None, 21, {})
+        self.assertTrue(any('not the previous episode' in e
+                            for e in errs), errs)
+
+    def test_packaging_shell_refuses(self):
+        errs = E._producer_problems(
+            'packaging',
+            [('packaging.md', b'Title: X\n')], {}, None, 21, {})
+        self.assertTrue(any('Thumbnail' in e for e in errs),
+                        errs)
+        self.assertTrue(any('Hook' in e for e in errs), errs)
+
+
+if __name__ == '__main__':
+    unittest.main()
