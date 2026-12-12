@@ -118,7 +118,7 @@ jobs:
         # halves, shadow probation — explicit step.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/conversion_checks_negative_tests.py
       - name: Unit suites (REQUIRED — the suites the hook step does not run)
-        run: python3 -B -m unittest scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211
+        run: python3 -B -m unittest scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211 scripts.test_simplify_20261211
       - name: Provide offline Zod 4 (acceptance prerequisite)
         # test_owner_transcripts requires an offline Zod 4 package
         # directory via LEDGER_TEST_ZOD and attempts no installation

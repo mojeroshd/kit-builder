@@ -2281,8 +2281,8 @@
         "bytes": 1071
       },
       "TOOLCHAIN/SYSTEM/scripts/python/episode_state.py": {
-        "sha256": "1d10014a5580c60ecef6cacacdfc33de48df5cabab4b922f28665da78e5562e4",
-        "bytes": 541627
+        "sha256": "277d48378bb0f95c58beb455390f11d9dcde1b926f996d822ee09f5d134f0b9a",
+        "bytes": 544024
       },
       "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py": {
         "sha256": "ef742e93a412b08875a81f06c9d6e93ac375aaa8b6752f8ccaa5878663c8d974",
@@ -2521,8 +2521,8 @@
         "bytes": 11969
       },
       "TOOLCHAIN/SYSTEM/scripts/python/thumbnail_contract.py": {
-        "sha256": "d56380993aa311c57f2aec229c423216787776ec6abc86b65e2f4a8e2954784c",
-        "bytes": 3919
+        "sha256": "7d34a7ec5399f1971cf70b4051ff0059c299e1997d2e9f343c870954667d8a6a",
+        "bytes": 3908
       },
       "TOOLCHAIN/SYSTEM/scripts/python/tools/shot-identity.json": {
         "sha256": "242caa2b5c3ea5d93f06ef87ee1c37b0bc1fae0c7c77143ca7b34ee087f31bd9",
@@ -3045,12 +3045,12 @@
         "bytes": 932421
       },
       "docs/story_craft.md": {
-        "sha256": "3c27d09c10fc9ed9ba67e6477d72d74d4c725ac65aac02a4ead2196e0665aa8b",
-        "bytes": 10912
+        "sha256": "e7302780c786269835dc509a3444cefe548cd63813a3154621482193cbe52e81",
+        "bytes": 10897
       },
       "docs/thumbnail-policy.md": {
-        "sha256": "98484d382688e4f7b1386c141c7fd8c0c9874ce143b6cceb22bf790d76932cb5",
-        "bytes": 7132
+        "sha256": "fc0f33a55824f1b3dd4f3fb0d758f9aeac690e328a13f25873a3093a32f1c3ac",
+        "bytes": 1310
       }
     }
   },

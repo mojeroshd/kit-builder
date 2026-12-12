@@ -195,12 +195,10 @@ docs/PRODUCTION-LINE.md (station 1).
 
 ### Thumbnails (Google Flow)
 
-- **Capability:** thumbnail base images, agent-built, three per video.
+- **Capability:** thumbnail base image, agent-built, one per video (owner 2026-12-11).
 - **Route:** Google Flow (flow.google.com) in the cloud browser on
   the owner's Pro account: New Project, model Nano Banana 2.1,
-  aspect 16:9, outputs x4 (the x2 default must be changed). One
-  prompt per thumbnail, 3 prompts = 12 images, prompts queued
-  back-to-back; project menu → Download project gives one zip.
+  aspect 16:9, outputs x4 (the x2 default must be changed). One prompt x4 = 4 images; project menu → Download project gives one zip.
   The agent then typesets the text itself at exactly 1280×720.
   Every prompt includes the phrase "YouTube Thumbnail".
 - **Proven:** route verified end to end 2026-12-02 (4 JPGs at
