@@ -482,10 +482,10 @@ class RulesDocumentation(unittest.TestCase):
                 self.assertIn('Unclassified: ' + name, review_markdown(root, {}))
             (root / 'history.txt').write_text('Old guidance without a notice', encoding='utf-8')
             self.assertIn('History requires an opening notice: history.txt',
-                          review_markdown(root, {**labels, 'history.txt': ('history', 'old guidance')}))
+                          review_markdown(root, {'history.txt': ('history', 'old guidance')}))
             (root / 'history.txt').write_text('Historical record: old guidance', encoding='utf-8')
             self.assertNotIn('History requires an opening notice: history.txt',
-                             review_markdown(root, {**labels, 'history.txt': ('history', 'old guidance')}))
+                             review_markdown(root, {'history.txt': ('history', 'old guidance')}))
         self.assertEqual('history', classify('TOOLCHAIN/arbitrary/new.md', {})[0])
         self.assertEqual('contract', classify('TOOLCHAIN/SYSTEM/contracts/handoff-v2/README.md', {})[0])
         self.assertEqual('fixture', classify('tests/fixtures/any.md', {})[0])
