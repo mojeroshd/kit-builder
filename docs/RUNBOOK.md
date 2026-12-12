@@ -158,6 +158,21 @@ Finally, add a short summary of points 7 and 8 in simple Persian.
 Deliver your entire answer, including the Persian summary, inside one single plain code block (``` with no language tag), so it can be copied in one piece.
 ````
 
+## Daily Short (distribution station)
+
+Cut from the exact film bytes, hook in the first two
+seconds, 25-40s vertical full-screen, no CTA ending:
+
+```sh
+python3 -B scripts/make_short.py FILM.mp4 OUT.mp4 --start HOOK_OFFSET_S --duration 35
+```
+
+The producer probes its own output (1080x1920, duration,
+audio) and refuses a bad cut. Upload/schedule in the
+16:20 ET rotation, then record the video id, hook and
+date in `docs/shorts-registry.json` (`entries`; keep the
+`shorts` id list in sync — catalogue_check claims them).
+
 ## Friction quick reference
 
 Lesson routing per gate lives in one home: the `LESSONS` table in

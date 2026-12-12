@@ -37,7 +37,6 @@ CLASSIFICATION = {
     'docs/CAPABILITIES.md': ('rules', 'capability registry'),
     'docs/PRODUCTION-LINE.md': ('rules', 'production line checklist'),
     'docs/DELIVERABLE-SPEC.md': ('contract', 'deliverable specification'),
-    'docs/STYLE-AND-NICHE-CHANGE.md': ('rules', 'style and niche change playbook'),
     'docs/BASELINES.md': ('active', 'pins'),
     'docs/CHANNEL.md': ('active', 'creative direction'),
     'docs/FRICTION_LOG.md': ('history', 'historical friction log'),
@@ -73,7 +72,7 @@ LOCATION_RULES = (
     ('scripts/fixtures/', 'fixture', 'test fixture data'),
     ('skills/', 'data', 'archived agent skill playbooks'),
 )
-HISTORY_NOTICES = {}
+HISTORY_NOTICES = {'TOOLCHAIN/': 'AGENTS.md'}
 
 
 def location_covers(name, location):
