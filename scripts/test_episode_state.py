@@ -9153,6 +9153,8 @@ class DemandEvidenceGate(EpisodeStateFixture):
                 'sha256': hashlib.sha256(raw).hexdigest()}
 
     def _evidence(self, **over):
+        videos = over.pop('videos', None)
+        subject_terms = over.pop('subject_terms', None)
         docs = {
             'autocomplete': {
                 'schema': 'timeledger.gate1-autocomplete.v1',
@@ -9169,6 +9171,8 @@ class DemandEvidenceGate(EpisodeStateFixture):
                 'videos': [{'video_id': 'x', 'title': 'What were greenbacks', 'views': 500000, 'subscribers': 10000, 'views_per_subscriber': 50.0}],
                 'small_channel_outliers': []},
         }
+        if videos is not None:
+            docs['outlier']['videos'] = videos
         for kind, doc in docs.items():
             inputs = {'query': doc['query']}
             doc['producer'] = {
@@ -9183,6 +9187,8 @@ class DemandEvidenceGate(EpisodeStateFixture):
                 'produced_at': '2026-12-10T09:00:00Z'}
         docs.update(over)
         evidence = {'query': self.QUERY}
+        if subject_terms is not None:
+            evidence['subject_terms'] = subject_terms
         for kind, doc in docs.items():
             if doc is not None:
                 evidence[kind] = self._artifact(
@@ -9249,6 +9255,85 @@ class DemandEvidenceGate(EpisodeStateFixture):
     def test_complete_demand_evidence_passes(self):
         self.assertEqual(
             self._errors(self._entry(self._evidence())), [])
+
+    def test_subject_term_relevance_passes(self):
+        # E19 shape (2026-12-11): the 387,920-view leader
+        # is on-topic but its title carries no query term;
+        # a declared subject term present in the topic
+        # brief makes it relevant. Description counts too.
+        (self.packet / 'topic.md').write_text(
+            'Greenbacks: America had no national currency '
+            'until 1863; legal tender notes.\n',
+            encoding='utf-8')
+        leader = [{'video_id': 'x', 'views': 387920,
+                   'subscribers': 6720,
+                   'title': 'America Had No National '
+                            'Currency Until 1863'}]
+        errs = self._errors(self._entry(self._evidence(
+            videos=leader,
+            subject_terms=['national currency'])))
+        self.assertEqual(errs, [], errs)
+        # Same leader, no declared subject term: refuses.
+        errs = self._errors(self._entry(
+            self._evidence(videos=leader)))
+        self.assertTrue(any('proven-audience floor' in e
+                            for e in errs), errs)
+        # Subject term matched in the description.
+        desc = [dict(leader[0], title='Paper Money Story',
+                     description='How legal tender '
+                                 'changed America')]
+        errs = self._errors(self._entry(self._evidence(
+            videos=desc, subject_terms=['legal tender'])))
+        self.assertEqual(errs, [], errs)
+
+    def test_unrelated_comparable_refuses(self):
+        cats = [{'video_id': 'x', 'views': 500000,
+                 'subscribers': 10000,
+                 'title': 'Funny cats compilation'}]
+        errs = self._errors(self._entry(
+            self._evidence(videos=cats)))
+        self.assertTrue(any('proven-audience floor' in e
+                            for e in errs), errs)
+        # Declaring the unrelated term does not launder
+        # it: subject terms must appear in the topic
+        # brief.
+        errs = self._errors(self._entry(self._evidence(
+            videos=cats, subject_terms=['funny cats'])))
+        self.assertTrue(any('does not appear in the '
+                            'topic brief' in e
+                            for e in errs), errs)
+
+    def test_sealed_stage_grandfathered(self):
+        # A topic stage sealed under prior code stays
+        # valid on re-verify when the entry is exactly
+        # the sealed entry and evidence bytes are
+        # unchanged, even if today's relevance rule
+        # would refuse a new seal on the same evidence.
+        cats = [{'video_id': 'x', 'views': 500000,
+                 'subscribers': 10000,
+                 'title': 'Funny cats compilation'}]
+        entry = self._entry(self._evidence(videos=cats))
+        errs = self._errors(entry)
+        self.assertTrue(any('proven-audience floor' in e
+                            for e in errs), errs)
+        record = {'schema': E.SCHEMA,
+                  'episode': 'e19-fixture',
+                  'stage_rules': E.RULES_MARKER,
+                  'stages': {'topic': entry}}
+        record['state_sha256'] = E._seal(record)
+        errs = E.stage_rule_errors(
+            record, 'topic', entry, base=self.packet,
+            record_path=self.state)
+        self.assertFalse(any('proven-audience floor' in e
+                             for e in errs), errs)
+        # Changed evidence bytes refuse even grandfathered.
+        (self.packet / 'outlier-2026-12-10.json') \
+            .write_text('{}', encoding='utf-8')
+        errs = E.stage_rule_errors(
+            record, 'topic', entry, base=self.packet,
+            record_path=self.state)
+        self.assertTrue(any('SHA-256 does not match' in e
+                            for e in errs), errs)
 
     def test_register_waiver_no_longer_bypasses(self):
         doc = json.loads(

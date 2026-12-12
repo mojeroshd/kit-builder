@@ -3555,7 +3555,8 @@ _DEMAND_EVIDENCE_KINDS = {
 
 
 def _demand_evidence_errors(entry, base=None,
-                            record_path=None, ep_num=None):
+                            record_path=None, ep_num=None,
+                            already_sealed=False):
     """The topic seal's demand-evidence check (rule T6).
 
     Every open entry (era deletion family 6); closed
@@ -3771,11 +3772,72 @@ def _demand_evidence_errors(entry, base=None,
             if len(w) > 2 and w not in (
                 'the', 'what', 'were', 'was', 'how',
                 'why', 'did', 'does')]
+        # Relevance (2026-12-11, E19): a comparable is
+        # relevant when its title or description carries
+        # a query term OR a declared topic subject term
+        # (demand_evidence.subject_terms, e.g. "national
+        # currency" for the Greenbacks leader whose title
+        # never says "greenbacks"). Subject terms are
+        # hash-bound in the sealed entry and must appear
+        # in the topic brief artifact, so declaring an
+        # unrelated term ("funny cats") refuses; an
+        # unrelated comparable with no declared term
+        # still refuses.
+        _subject = evidence.get('subject_terms')
+        _subject_terms = []
+        if _subject is not None:
+            if not isinstance(_subject, list) or not _subject \
+                    or len(_subject) > 12 or any(
+                        not isinstance(t, str)
+                        or len(t.strip()) < 3
+                        or len(t.strip()) > 60
+                        for t in _subject):
+                problems.append(
+                    'demand_evidence.subject_terms must be '
+                    'a list of 1-12 declared topic subject '
+                    'terms (3-60 chars each)')
+            else:
+                _brief = ''
+                _bp = _packet_file(
+                    base, entry.get('artifact')) \
+                    if isinstance(entry, dict) else None
+                if _bp is not None:
+                    _brief = _bp.read_text(
+                        encoding='utf-8',
+                        errors='replace').lower()
+                for _t in _subject:
+                    _t = _t.strip().lower()
+                    _toks = [w for w in re.findall(
+                        r'[a-z0-9]+', _t) if len(w) > 2]
+                    if _brief and _t not in _brief and not (
+                            _toks and all(
+                                w in _brief for w in _toks)):
+                        problems.append(
+                            'declared subject term '
+                            + repr(_t) + ' does not appear '
+                            'in the topic brief artifact — '
+                            'subject terms declare the '
+                            'topic, they do not invent one')
+                    else:
+                        _subject_terms.append(_t)
         def _relevant(r):
-            title = str(r.get('title') or '').lower()
-            return bool(title) and (
-                not _terms or any(
-                    w in title for w in _terms))
+            text = (str(r.get('title') or '') + ' '
+                    + str(r.get('description')
+                          or '')).lower()
+            if not text.strip():
+                return False
+            if not _terms and not _subject_terms:
+                return True
+            if any(w in text for w in _terms):
+                return True
+            for _t in _subject_terms:
+                if _t in text:
+                    return True
+                _toks = [w for w in re.findall(
+                    r'[a-z0-9]+', _t) if len(w) > 2]
+                if _toks and all(w in text for w in _toks):
+                    return True
+            return False
         def _small(r):
             v, s = _pos_int(r.get('views')), \
                 _pos_int(r.get('subscribers'))
@@ -3786,7 +3848,17 @@ def _demand_evidence_errors(entry, base=None,
                      and _views(r) >= 45000
                      for r in rows) or any(
             _relevant(r) and _small(r) for r in rows)
-        if not proven:
+        # Grandfather (2026-12-11, E19): a topic stage
+        # sealed under prior gate code stays valid when
+        # re-verified, provided the entry is exactly the
+        # sealed entry (state seal verifies) and the
+        # evidence bytes are unchanged — the hash-binding
+        # checks above still run and refuse changed
+        # evidence. Only the proven-audience floor /
+        # relevance refusal is grandfathered; a new seal
+        # (record time, or any entry differing from the
+        # sealed one) faces the current rule in full.
+        if not proven and not already_sealed:
             problems.append(
                 'outlier evidence meets no proven-audience '
                 'floor (best comparable '
@@ -10081,7 +10153,9 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # T6 binds every open entry (family 6).
         errors.extend(_demand_evidence_errors(
             entry, base=base, record_path=record_path,
-            ep_num=ep_num))
+            ep_num=ep_num,
+            already_sealed=_entry_already_sealed(
+                record, stage, entry)))
     if stage == 'comparison':
         # Audit finding 1: typed transcript + comments
         # artifacts (or an M1 register waiver) for

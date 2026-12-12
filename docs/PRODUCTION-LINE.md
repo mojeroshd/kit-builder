@@ -78,7 +78,11 @@ must bind.
       signal: dated, typed, hash-bound outlier artifact
       meeting the proven-audience floor (any comparable
       >=45,000 views, or small-channel outlier >=20,000
-      views at >=3 views/subscriber; rule T6).
+      views at >=3 views/subscriber; rule T6). A
+      comparable is relevant by query term or declared
+      `subject_terms` (in the topic brief) in its title
+      or description; a stage sealed under prior code
+      stays valid while entry + evidence are unchanged.
       Autocomplete/Trends are advisory evidence only
       (evidence schema: `timeledger.gate1-outlier.v1`).
       Routes: `scripts/gate1_autocomplete.py`,
