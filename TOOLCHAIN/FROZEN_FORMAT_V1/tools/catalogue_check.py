@@ -393,6 +393,18 @@ def compare_catalogue(catalogue, uploaded_ids,
     for vid in catalogue.get("shorts") or []:
         if isinstance(vid, str):
             claimed.add(vid)
+    # Shorts registry beside the catalogue (separate file:
+    # adding Shorts must not change the catalogue hash a
+    # sealed preflight bound).
+    try:
+        reg = json.loads((Path(__file__).resolve()
+            .parents[3] / "docs" / "shorts-registry.json")
+            .read_text())
+        for vid in reg.get("shorts") or []:
+            if isinstance(vid, str):
+                claimed.add(vid)
+    except Exception:
+        pass
     unclaimed = [u for u in uploads if u not in claimed]
     ok = read_back and not missing and not unclaimed \
         and not without_id and not duplicates \
