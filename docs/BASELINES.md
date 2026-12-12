@@ -4,7 +4,7 @@
 
 ## 2026-11-04 UTC — visual_intent contract clarification
 
-The change clarifies the `visual_intent` contract and does not change exporter logic, data, timing or schema. The original owner-supplied K25 archive is retained as [`../tests/fixtures/handoffs/EP2_HANDOFF_K25.zip`](../tests/fixtures/handoffs/EP2_HANDOFF_K25.zip). Its SHA-256 and size are pinned below; it was verified with its own tools at the time. The current verifier is not required to accept this historical K25 archive. The earlier pre-K25 archive remains byte-unchanged at `tests/fixtures/handoffs/EP2_HANDOFF_PRE_K25.zip`.
+The change clarifies the `visual_intent` contract and does not change exporter logic, data, timing or schema. The original owner-supplied K25 archive is retained as the archive tag `archive/pre-simplify3-2026-12-12` (EP2 fixtures deleted simplify round 3). Its SHA-256 and size are pinned below; it was verified with its own tools at the time. The current verifier is not required to accept this historical K25 archive. The earlier pre-K25 archive remains byte-unchanged at the pre-K25 archive at tag `archive/pre-simplify3-2026-12-12`.
 
 | Archive | Bytes | SHA-256 |
 | --- | ---: | --- |

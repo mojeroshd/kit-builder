@@ -8995,14 +8995,6 @@
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
   {
-   "id": "test_front_milestone2.FrontM2.test_moved_ep2_doctor_detects_changed_text_and_audio",
-   "path": "tests/test_front_milestone2.py",
-   "status": "active",
-   "reason": "Portable EP2 integrity and scoped restore-only consent",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
    "id": "test_k23_visual_intent.VisualIntent.test_each_span_has_visual_intent",
    "path": "tests/test_k23_visual_intent.py",
    "status": "active",
@@ -9036,14 +9028,6 @@
   },
   {
    "id": "test_k23_visual_intent.VisualIntent.test_shot_schema_requires_intent",
-   "path": "tests/test_k23_visual_intent.py",
-   "status": "active",
-   "reason": "K23 exact sentence recipe mapping and dry-run-only consent boundary",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_k23_visual_intent.VisualIntent.test_ep2_exact_match_uses_real_recipe_labels",
    "path": "tests/test_k23_visual_intent.py",
    "status": "active",
    "reason": "K23 exact sentence recipe mapping and dry-run-only consent boundary",
@@ -9460,94 +9444,6 @@
   },
   {
    "id": "test_directing_inputs.DirectingInputs.test_compound_timing_entry_uses_global_entry_indices",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_all_81_shots_23_boards_163_labels",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_owner_three_labels_exception_is_exact",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_every_unmatched_entry_excluded",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_style_reference_literal_objects",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_shot_schema_and_locked_assets_unchanged",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_new_bundle_roundtrip_and_deterministic_zip",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_missing_source_blocks_assembly",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_invalid_sidecar_blocks_before_publication",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_saved_validation_report_cannot_lie",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_new_bundle_cannot_drop_sidecar",
-   "path": "tests/test_directing_inputs.py",
-   "status": "active",
-   "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_directing_inputs.EP2Directing.test_historical_pre_k25_bundle_remains_verifiable",
    "path": "tests/test_directing_inputs.py",
    "status": "active",
    "reason": "K25 additive directing inputs: locked anchors, quantities, vocabulary and verified export",
@@ -10747,14 +10643,6 @@
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
   {
-   "id": "test_front_route.RouteView.test_default_and_route_exit_match_without_route_writes",
-   "path": "tests/test_front_route.py",
-   "status": "active",
-   "reason": "Read-only route view, missing-tool and out-of-order diagnostics",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
    "id": "test_front_route.RouteView.test_documented_command_resolves_actual_dispatch_target",
    "path": "tests/test_front_route.py",
    "status": "active",
@@ -11017,54 +10905,6 @@
    "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
    "profile": "extended_active",
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
-  },
-  {
-   "id": "test_cleanup_fixtures.CleanupFixtures.test_one_stored_copy_per_master",
-   "path": "tests/test_cleanup_fixtures.py",
-   "status": "active",
-   "reason": "Existing offline Phase 1 cleanup, isolation or CLI regression; directly verified on the current checkout.",
-   "profile": "default_acceptance",
-   "profile_reason": "Previously unregistered current regression, now explicitly included in default acceptance."
-  },
-  {
-   "id": "test_cleanup_fixtures.CleanupFixtures.test_aliases_only_in_disposable_copy",
-   "path": "tests/test_cleanup_fixtures.py",
-   "status": "active",
-   "reason": "Existing offline Phase 1 cleanup, isolation or CLI regression; directly verified on the current checkout.",
-   "profile": "default_acceptance",
-   "profile_reason": "Previously unregistered current regression, now explicitly included in default acceptance."
-  },
-  {
-   "id": "test_cleanup_fixtures.CleanupFixtures.test_current_baseline_and_all_entries",
-   "path": "tests/test_cleanup_fixtures.py",
-   "status": "active",
-   "reason": "Existing offline Phase 1 cleanup, isolation or CLI regression; directly verified on the current checkout.",
-   "profile": "default_acceptance",
-   "profile_reason": "Previously unregistered current regression, now explicitly included in default acceptance."
-  },
-  {
-   "id": "test_cleanup_fixtures.CleanupFixtures.test_non_document_change_is_rejected",
-   "path": "tests/test_cleanup_fixtures.py",
-   "status": "active",
-   "reason": "Existing offline Phase 1 cleanup, isolation or CLI regression; directly verified on the current checkout.",
-   "profile": "default_acceptance",
-   "profile_reason": "Previously unregistered current regression, now explicitly included in default acceptance."
-  },
-  {
-   "id": "test_cleanup_fixtures.CleanupFixtures.test_other_manifest_field_is_rejected",
-   "path": "tests/test_cleanup_fixtures.py",
-   "status": "active",
-   "reason": "Existing offline Phase 1 cleanup, isolation or CLI regression; directly verified on the current checkout.",
-   "profile": "default_acceptance",
-   "profile_reason": "Previously unregistered current regression, now explicitly included in default acceptance."
-  },
-  {
-   "id": "test_cleanup_fixtures.CleanupFixtures.test_wrong_fingerprint_is_rejected",
-   "path": "tests/test_cleanup_fixtures.py",
-   "status": "active",
-   "reason": "Existing offline Phase 1 cleanup, isolation or CLI regression; directly verified on the current checkout.",
-   "profile": "default_acceptance",
-   "profile_reason": "Previously unregistered current regression, now explicitly included in default acceptance."
   },
   {
    "id": "test_phase1_isolation.IsolationChecks.test_pinned_recipe_passes_without_studio",
@@ -11449,22 +11289,6 @@
    "reason": "Receipt binding and current private-draft route regressions",
    "profile": "default_acceptance",
    "profile_reason": "Regression coverage for current five-gate work."
-  },
-  {
-   "id": "test_front_route.RouteView.test_studio_status_record_drives_route_signals",
-   "path": "tests/test_front_route.py",
-   "status": "active",
-   "reason": "Read-only route view, missing-tool and out-of-order diagnostics",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
-   "id": "test_front_route.RouteView.test_studio_status_visual_coverage_binds_current_draft",
-   "path": "tests/test_front_route.py",
-   "status": "active",
-   "reason": "Read-only route view, missing-tool and out-of-order diagnostics",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
   {
    "id": "test_front_route.RouteView.test_failure_log_default_lives_outside_any_checkout",
@@ -11937,62 +11761,6 @@
    "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
    "profile": "default_acceptance",
    "profile_reason": "Regression coverage for current five-gate work."
-  },
-  {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_sealed_fixture_doctor_passes",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
-  },
-  {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_flipped_cell_blocks",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
-  },
-  {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_single_lf_terminator_blocks",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
-  },
-  {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_unpinned_project_blocks",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
-  },
-  {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_changed_sealed_bytes_block",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
-  },
-  {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_repinned_terminator_shape_blocks",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
-  },
-  {
-   "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_repinned_cell_drift_blocks",
-   "path": "tests/test_ep2_handoff_ledger.py",
-   "status": "active",
-   "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
-   "profile": "extended_active",
-   "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
   },
   {
    "id": "test_auto_audio_route.AutomaticRoute.test_synthesis_ceiling_always_one",

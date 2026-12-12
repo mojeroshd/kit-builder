@@ -55,15 +55,7 @@ python3 -B TOOLCHAIN/run.py test
 Provider credentials still require their own documented
 verification and approvals; bootstrap does not authorize rendering or release.
 
-Default acceptance is `python3 -B TOOLCHAIN/run.py test`: it selects the explicitly registered tests (every active registry test carries a `default_acceptance` or `extended_active` profile and reason) plus the research pytest tests, and performs an offline EP2 rebuild in a temporary copy. Extended-only tests are retained, not quarantined. The extended command `python3 -B TOOLCHAIN/run.py test --extended` (legacy alias: `--legacy`) selects the full active registry plus the research tests; historical quarantined IDs are excluded from both. Selected counts are not proof that all tests ran or passed: inspect each actual report. The legacy manager `run.py check` is isolated and unsupported in this cleaned Phase 1 checkout because historical pinned runtime inputs are absent; `run.py legacy check` reports that status without regenerating assets. Default acceptance
-verifies the new handoff and compares its SHA-256 and size to the pinned
-document-only baseline in `docs/BASELINES.md`. The original owner-supplied K25
-sample is retained in `tests/fixtures/handoffs/EP2_HANDOFF_K25.zip`;
-`tests/fixtures/handoffs/EP2_HANDOFF_PRE_K25.zip` is the earlier pre-K25 sample.
-Acceptance also compares all handoff entries to historical K25, independently checks
-the fingerprint, and allows only the README/manifest differences documented in
-`docs/BASELINES.md`. See `tests/fixtures/README.md`. No paid API is called
-by the check. For the extended active selection, use `python3 -B TOOLCHAIN/run.py test --extended`; historical `--legacy` remains an alias and does not run quarantined tests. See the audit ledger (archive tag `archive/closed-packets-2026-12-11`) for the same-main failing baseline and exact scope.
+Default acceptance is `python3 -B TOOLCHAIN/run.py test`: it selects the explicitly registered tests (every active registry test carries a `default_acceptance` or `extended_active` profile and reason) plus the research pytest tests. Extended-only tests are retained, not quarantined. The extended command `python3 -B TOOLCHAIN/run.py test --extended` (legacy alias: `--legacy`) selects the full active registry plus the research tests; historical quarantined IDs are excluded from both. Selected counts are not proof that all tests ran or passed: inspect each actual report. The legacy manager `run.py check` is isolated and unsupported in this cleaned Phase 1 checkout because historical pinned runtime inputs are absent; `run.py legacy check` reports that status without regenerating assets. EP2 fixtures and the offline EP2 rebuild were deleted in simplify round 3 (2026-12-12); they remain at archive tag `archive/pre-simplify3-2026-12-12`. See `tests/fixtures/README.md`. No paid API is called by the check. For the extended active selection, use `python3 -B TOOLCHAIN/run.py test --extended`; historical `--legacy` remains an alias and does not run quarantined tests. See the audit ledger (archive tag `archive/closed-packets-2026-12-11`) for the same-main failing baseline and exact scope.
 
 ## Handoff releases
 
@@ -73,19 +65,6 @@ Studio accepts handoffs through the current pinned Consumer verification in
 is a historical release; do not replace it. Release assets, not automatic source
 ZIPs, carry the verified packages. Export is not factual, artwork, render or
 publication approval.
-
-Maintainers rebuild offline from saved inputs, without provider calls:
-
-```sh
-# OUT must not already exist; setup dependencies as above first.
-python3 -B TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py --out OUT
-```
-
-This verifies the current ZIP, its unchanged pinned size/hash, every entry
-against historical K25, and the independently recomputed fingerprint before
-writing the release asset, checksum and comparison. Fixtures retain one
-canonical WAV per project; duplicate historical paths exist only in temporary
-copies. Old packages remain historical references, not live projects.
 
 ## New topic: Phase 1, start to handoff
 

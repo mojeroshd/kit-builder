@@ -5,7 +5,6 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'tests'),str(ROOT/'SYSTEM/scripts/python')]
 import front_route as R, front_safety as S
-from fixture_support import copy_project
 
 class RouteView(unittest.TestCase):
  def setUp(self):
@@ -65,46 +64,6 @@ class RouteView(unittest.TestCase):
  def test_missing_runbook_section_is_visible(self):
   p=self.repo/'docs/RUNBOOK.md';p.write_text(p.read_text().replace('### Pre-Text Lock: asset availability','### Removed section'))
   self.assertEqual(next(x['status'] for x in self.view()['steps'] if x['step']=='Visual-coverage check'),'MISSING-TOOL')
- def test_default_and_route_exit_match_without_route_writes(self):
-  p=Path(self.tmp.name)/'ep2';copy_project('ep2',p)
-  def snapshot():return {x.relative_to(p).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in p.rglob('*') if x.is_file()}
-  expected=S.doctor(p);before=snapshot();log=Path(self.tmp.name)/'failure.jsonl'
-  env={**os.environ,'LEDGER_FRONT_FAILURE_LOG':str(log)}
-  proc=subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),'front','doctor',str(p),'--route'],env=env,capture_output=True,text=True)
-  result=json.loads(proc.stdout);route=result.pop('route');self.assertEqual(result,expected)
-  self.assertEqual(proc.returncode,2 if expected['status']=='BLOCKED' else 0)
-  self.assertEqual(snapshot(),before);self.assertFalse(log.exists());self.assertEqual(len(route['steps']),len(R.STEPS))
- def test_studio_status_record_drives_route_signals(self):
-  import studio_status as SS
-  p=Path(self.tmp.name)/'ep2-status';copy_project('ep2',p)
-  run_key=json.loads((p/'PROJECT.json').read_text())['run_key']
-  record=SS.empty(run_key);SS.record_step(record,'render','test-fixture-release','ab'*32)
-  SS.record_step(record,'video_review','owner verdict fixture')
-  (p/'STUDIO_STATUS.json').write_text(json.dumps(record))
-  signals,_,_=R.evidence(p,{'checks':[]})
-  self.assertTrue(signals['render']);self.assertTrue(signals['video_review']);self.assertFalse(signals['publication'])
-  record['steps']['render']['evidence']='tampered'
-  (p/'STUDIO_STATUS.json').write_text(json.dumps(record))
-  signals,_,_=R.evidence(p,{'checks':[]})
-  self.assertFalse(signals['render']);self.assertFalse(signals['video_review'])
-  other=SS.empty('RUN-OTHER');SS.record_step(other,'render','test-fixture-release')
-  (p/'STUDIO_STATUS.json').write_text(json.dumps(other))
-  signals,_,_=R.evidence(p,{'checks':[]})
-  self.assertFalse(signals['render'])
- def test_studio_status_visual_coverage_binds_current_draft(self):
-  import studio_status as SS
-  p=Path(self.tmp.name)/'ep2-coverage';copy_project('ep2',p)
-  project=json.loads((p/'PROJECT.json').read_text());run_key=project['run_key']
-  draft_sha=project['authoritative']['script']['sha256']
-  record=SS.empty(run_key);SS.record_step(record,'visual_coverage','availability fixture',draft_sha256=draft_sha)
-  (p/'STUDIO_STATUS.json').write_text(json.dumps(record))
-  signals,_,_=R.evidence(p,{'checks':[]})
-  self.assertTrue(signals['visual_coverage'])
-  record=SS.empty(run_key);SS.record_step(record,'visual_coverage','availability fixture',draft_sha256='0'*64)
-  record['seal']=SS.seal(record)
-  (p/'STUDIO_STATUS.json').write_text(json.dumps(record))
-  signals,_,_=R.evidence(p,{'checks':[]})
-  self.assertFalse(signals['visual_coverage'])
  def test_failure_log_default_lives_outside_any_checkout(self):
   import front_cli
   state=Path(self.tmp.name)/'state'

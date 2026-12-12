@@ -1,0 +1,18 @@
+{
+ "episode": 19,
+ "archive_tag": "archive/e19-sealed",
+ "seal_commit": "8a41ef6c3d8988cdfaee831ae9775fae64990c73",
+ "scheduled": "2026-12-19T16:00:00-05:00",
+ "video_id": "V7eh9OKzb54",
+ "packet": "docs/ledger/task/e19-greenbacks/ (stays on episode branch; not pruned)",
+ "known_defects": [
+  {
+   "id": "S-C25-excerpt-hash-mismatch",
+   "artifact": "research/sources/excerpt-s-c25.txt",
+   "recorded_sha256": "ac13ad42b91db17c1d1b10f130a2efeb665060371ddf4d442e531ae3c77bb565",
+   "actual_sha256_at_seal": "5052998ecb4c6af3dd6d62fea5fd6ab8674f23b9be77c80224453f1a46769a03",
+   "locator": "18 Stat 296 text via Root Catechism 1876; Grant message govinfo",
+   "note": "Recorded honestly simplify round 3 (2026-12-12); film and schedule not re-opened."
+  }
+ ]
+}

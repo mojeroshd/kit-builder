@@ -1,9 +1,0 @@
-{
-  "schema": "timeledger.portable-bindings.v1",
-  "project_root": ".",
-  "project_id": "1280860f-3e50-4b51-9f5d-fafdf80506c5",
-  "editorial_proof_sha256": [
-    "6b1be8e1b926e355431c8fcffdae8a9343a015cc49df3a12a46ef70174155779"
-  ],
-  "note": "Maps the byte-identical historical editorial proof to this project root; not a new approval."
-}

@@ -116,14 +116,12 @@ def main():
                   .sha256(shotlist.read_bytes()).hexdigest(),
                   str(rec)[:200])
 
-    # The workflow side: both copies of render.yml must
-    # accept the samples record and stay identical.
+    # The workflow side: the single render.yml (the
+    # duplicate TOOLCHAIN copy was deleted simplify
+    # round 3) must accept the samples record.
     repo = HERE.parents[2]
-    wf_a = (HERE.parent / "workflows" / "render.yml") \
+    wf_a = (repo / ".github" / "workflows" / "render.yml") \
         .read_text()
-    wf_b = (repo / ".github" / "workflows" / "render.yml") \
-        .read_text()
-    check("render.yml copies identical", wf_a == wf_b)
     check("render.yml accepts gates/samples-record.json",
           "gates/samples-record.json" in wf_a)
     check("render.yml passes --preflight-record only when "
