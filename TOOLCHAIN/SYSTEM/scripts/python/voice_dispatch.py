@@ -8,16 +8,19 @@ runtime/e12/voice/gen.py) that voiced E11 and E12 — the route
 that actually wrote both packets' journals — canonicalized so
 no future episode needs an uncommitted script.
 
-The single-take ceiling lives HERE, at the dispatch door:
+The take ceiling lives HERE, at the dispatch door:
 
-- a plan (spec) holding more than one part is refused
-  outright, before anything is dispatched;
-- a 'main' take is dispatched exactly once per project: once
-  the journal holds a main DISPATCH (let alone a main OK), a
-  second main dispatch is refused — a re-synthesis is a
-  repair take (r<n>), never a second main (the checker's
-  attempt discipline, Decision 2, is the same rule read from
-  the other side).
+- a plan (spec) holding more than two parts is refused
+  outright, before anything is dispatched (owner verdict
+  2026-12-12: single-take second half sounded robotic,
+  2-part split at a section/breath near the middle sounded
+  natural; one part remains allowed);
+- a 'main' take is dispatched exactly once per part: once
+  the journal holds a main DISPATCH for that part (let alone
+  a main OK), a second main dispatch for the same part is
+  refused — a re-synthesis is a repair take (r<n>), never a
+  second main (the checker's attempt discipline, Decision 2,
+  is the same rule read from the other side).
 
 One attempt per invocation; no automatic retries, ever. A
 provider refusal (429) is logged as a FAIL row — an attempt,
@@ -86,36 +89,38 @@ def _log(work, event):
              **event}, ensure_ascii=False) + '\n')
 
 
-def refusal(spec, rows, take):
+def refusal(spec, rows, take, part=None):
     """Why this dispatch is refused, or None when it may run.
 
     Pure plan/journal arithmetic — the same function the
     dry-run path and the tests exercise, so what is validated
     is what would be enforced."""
     parts = spec.get('parts')
-    if not isinstance(parts, list) or len(parts) != 1:
+    if not isinstance(parts, list) or not 1 <= len(parts) <= 2:
         return ('the voice plan holds ' +
                 (str(len(parts)) if isinstance(parts, list)
                  else 'no') +
-                ' part(s); the single-take rule allows exactly '
-                'one planned part per episode (v2.12 item 6, '
-                'Decision 4)')
+                ' part(s); the 2-part rule allows one or two '
+                'planned parts per episode (owner verdict '
+                '2026-12-12)')
     if take == 'main':
         prior = [r for r in rows
                  if r.get('take') == 'main'
+                 and r.get('part') == part
                  and r.get('status') in ('DISPATCH', 'OK')]
         if prior:
             return ('a main take is already dispatched for '
-                    'this project (the journal holds a main '
-                    'DISPATCH/OK row); a re-synthesis is a '
-                    'repair take (r<n>), never a second main '
-                    '(v2.12 item 6, Decisions 2 and 4)')
+                    'part ' + str(part) + ' (the journal holds '
+                    'a main DISPATCH/OK row for that part); a '
+                    're-synthesis is a repair take (r<n>), '
+                    'never a second main (v2.12 item 6, '
+                    'Decisions 2 and 4)')
     return None
 
 
 def dispatch(work, spec, part, take, key_label='unknown',
              send=None, dry_run=False, environ=None):
-    """Dispatch one take of the project's single-part plan.
+    """Dispatch one take of the project's one-or-two-part plan.
 
     `send` is the provider call (delivery_text, cfg, key) ->
     wav bytes; it defaults to the Gemini TTS provider the
@@ -126,7 +131,7 @@ def dispatch(work, spec, part, take, key_label='unknown',
     after logging a FAIL row when the provider refuses."""
     work = Path(work)
     rows = journal_rows(work)
-    why = refusal(spec, rows, take)
+    why = refusal(spec, rows, take, part)
     if why is not None:
         raise DispatchRefused(why)
     p = next((x for x in spec['parts'] if x.get('part') == part),
@@ -183,7 +188,7 @@ def dispatch(work, spec, part, take, key_label='unknown',
 def main(argv=None):
     ap = argparse.ArgumentParser(
         prog='voice_dispatch',
-        description='Canonical single-take voice dispatcher '
+        description='Canonical voice dispatcher '
                     '(v2.12 item 6, Decision 4).')
     ap.add_argument('--work', required=True,
                     help='project voice work directory (holds '

@@ -175,7 +175,7 @@
       "attestations": [],
       "claim_verification": {
         "artifact": "claim-verification.json",
-        "sha256": "e1d37e29c0289ebf45b58e50c4b1a37b741dd9f304bdcfa30a5caedf89f54cf8"
+        "sha256": "2cd6f6e6d784d9dd68ea1b590c20cf3baea92d5f3500cd4dc514d783ae046240"
       },
       "date": "2026-12-12",
       "evidence": {
@@ -199,7 +199,7 @@
         "claims_verified": {
           "evidence": {
             "artifact": "claim-verification.json",
-            "sha256": "e1d37e29c0289ebf45b58e50c4b1a37b741dd9f304bdcfa30a5caedf89f54cf8"
+            "sha256": "2cd6f6e6d784d9dd68ea1b590c20cf3baea92d5f3500cd4dc514d783ae046240"
           },
           "status": "done"
         },
@@ -253,5 +253,5 @@
       "sha256": "2ec6e924f62682031e2f5822361647aad1d2ced4433252b673551f739585918a"
     }
   },
-  "state_sha256": "7d4b2cc7f5ef0df875b0efcbb0a1efd0c4e6a359458e41779ab334d0a38f1a9b"
+  "state_sha256": "643af86e82110f062dbf02715ee83fe2b1eac25776e22b9babb317de5678386b"
 }

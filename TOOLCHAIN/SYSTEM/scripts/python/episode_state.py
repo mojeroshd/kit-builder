@@ -4305,17 +4305,26 @@ def _producer_problems(item, evidences, entry, base,
         mains_ok = [r for r in rows
                     if r.get('take') == 'main'
                     and r.get('status') == 'OK']
-        need(len(mains_ok) == 1
-             and mains_ok[0].get('part') == 1,
-             'tts-journal shows ' + str(len(mains_ok))
-             + ' completed main take(s), not exactly '
-             'one whole take of part 1')
+        # Owner verdict 2026-12-12: narration in one or
+        # two parts (split at a section/breath near the
+        # middle); exactly one completed main per part,
+        # parts numbered 1..N with N in {1, 2}.
+        ok_parts = sorted(r.get('part') for r in mains_ok)
+        need(ok_parts in ([1], [1, 2]),
+             'tts-journal shows completed main take(s) for '
+             'part(s) ' + repr(ok_parts) + ', not exactly '
+             'one main take for each of part 1 (one-part) '
+             'or parts 1 and 2 (two-part, owner verdict '
+             '2026-12-12)')
         dispatch = [r for r in rows
                     if r.get('take') == 'main'
                     and r.get('status') == 'DISPATCH']
-        need(len(dispatch) == 1,
-             'tts-journal shows ' + str(len(dispatch))
-             + ' main DISPATCH row(s), not one')
+        need(sorted(r.get('part') for r in dispatch)
+             == ok_parts,
+             'tts-journal shows main DISPATCH row(s) for '
+             'part(s) '
+             + repr(sorted(r.get('part') for r in dispatch))
+             + ', not exactly one per completed part')
         for row in dispatch:
             need(row.get('model') == 'gemini-3.8-flash-tts',
                  'tts-journal DISPATCH model is '

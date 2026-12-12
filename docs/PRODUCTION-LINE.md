@@ -147,12 +147,17 @@ Advisory note: `story_review` (independent story-craft
 review sheet, every FAIL fixed/re-reviewed or waived; X1/X2).
 
 ### 4. Narration (`voice`)
-- [ ] `single_take` — one whole take, Charon, style exactly
-      "Investigative, conversational" (V1–V4; evidence: the
-      `tts-journal.jsonl` dispatch journal bound in
-      `checks.tts_journal` — exactly one main DISPATCH
-      naming model `gemini-3.8-flash-tts`, voice Charon and
-      the settled style, exactly one completed main take).
+- [ ] `single_take` — narration in one or two parts (owner
+      verdict 2026-12-12: single-take second half robotic,
+      2-part split at a section/breath near the middle
+      natural; item name kept for sealed records), Charon,
+      style exactly "Investigative, conversational"
+      (V1–V4; evidence: the `tts-journal.jsonl` dispatch
+      journal bound in `checks.tts_journal` — exactly one
+      main DISPATCH per part naming model
+      `gemini-3.8-flash-tts`, voice Charon and the settled
+      style, exactly one completed main take per part,
+      parts 1 or 1+2).
 - [ ] `alignment_checked` — alignment verified, impossible
       ASR words excluded and counted (V7; evidence: the
       sealed `narration-alignment/1` artifact bound in

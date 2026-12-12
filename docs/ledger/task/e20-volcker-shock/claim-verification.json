@@ -42,13 +42,13 @@
    "id": "S-C03",
    "locator": "Dallas Fed in memoriam 2019 (research/sources/dallasfed-volcker.excerpt.txt); Fed History anti-inflation essay",
    "snapshot": {
-    "artifact": "research/sources/excerpt-c03.txt",
+    "artifact": "research/sources/excerpt-c03.bin",
     "sha256": "ac56e0366d2e02a9cee832d11cd7ecefc548771e6a29578208499c8b944b687d"
    },
    "pinpoint": "was sworn in on Aug. 6, 1979",
    "provenance": {
     "artifact": "research/sources/provenance-c03.json",
-    "sha256": "9828b16e172811e2b2a1a17de7c36d571817a9a69476c3761c302b8dc5171475"
+    "sha256": "36f4af49e5a5967ebd29ffaf994d2004ceb5511bcf92ab3b811a0ac7103cf20c"
    }
   },
   {
@@ -119,13 +119,13 @@
    "id": "S-C08",
    "locator": "Board H.15 monthly package RIFSPFF_N.M (research/sources/fed-h15-monthly.excerpt.txt)",
    "snapshot": {
-    "artifact": "research/sources/excerpt-c08.txt",
+    "artifact": "research/sources/excerpt-c08.bin",
     "sha256": "df35cb671084c5c4c3686b6d7b9ee535b1f4b11374947f04038059896173a000"
    },
    "pinpoint": "federal funds effective rate monthly average June 1981 was 19.10 percent, the highest monthly average in the package",
    "provenance": {
     "artifact": "research/sources/provenance-c08.json",
-    "sha256": "8b2d0317e383fb27666f386de13d8180b5b284c286a89b5e3543e2089c2ef045"
+    "sha256": "0dc22f75ad3312bf520935292869bd43fb4b46a674d395074f4a436d2b3dec2e"
    },
    "transcription": {
     "artifact": "research/sources/transcription-c08.txt",
@@ -136,13 +136,13 @@
    "id": "S-C09",
    "locator": "Board H.15 monthly package RIFSPBLP_N.M",
    "snapshot": {
-    "artifact": "research/sources/excerpt-c09.txt",
+    "artifact": "research/sources/excerpt-c09.bin",
     "sha256": "36ff203850c0ef71dae9cab41d16dea7fdf3386edb1b271b8cc98987f09e6977"
    },
    "pinpoint": "prime rate monthly average August 1981 was 20.50 percent in the H.15 package row for 1981-08",
    "provenance": {
     "artifact": "research/sources/provenance-c09.json",
-    "sha256": "6856f12c2c04ae14238c317464bb75a8b11e6207d2d99b525c9bf184194a8d7c"
+    "sha256": "9e873e95fd104646e46d2a8fc5b09128ffcb4d1bc21e31a3069b9219e263ee4d"
    },
    "transcription": {
     "artifact": "research/sources/transcription-c09.txt",
@@ -238,13 +238,13 @@
    "id": "S-C15",
    "locator": "Fed History recession of 1981-82 essay; Fed History anti-inflation essay",
    "snapshot": {
-    "artifact": "research/sources/excerpt-c15.txt",
+    "artifact": "research/sources/excerpt-c15.bin",
     "sha256": "4f96f08816504ca0c1512d6bd8b436a56afcc165b16eed8acdf9733f615ddbf6"
    },
    "pinpoint": "Lasting from July 1981 to November 1982, this economic downturn was triggered by tight monetary policy",
    "provenance": {
     "artifact": "research/sources/provenance-c15.json",
-    "sha256": "3f71c33924285ef393a9c0364ca3f0383c02e845fb9b046b75770a887ea16ed3"
+    "sha256": "d1e8aa3362ead92668278aae201ae67d380756e2280d79788ed322fe84c4ae88"
    }
   },
   {
@@ -281,13 +281,13 @@
    "id": "S-C18",
    "locator": "Fed History recession of 1981-82 essay citing Urquhart and Hewson 1983",
    "snapshot": {
-    "artifact": "research/sources/excerpt-c18.txt",
+    "artifact": "research/sources/excerpt-c18.bin",
     "sha256": "b35714e4dd21c4ddfc7eec138b1cfa26c52e775457c9abcf1bf28ac3d71e58d0"
    },
    "pinpoint": "goods producers accounted for only 30 percent of total employment",
    "provenance": {
     "artifact": "research/sources/provenance-c18.json",
-    "sha256": "12482a342e630c7fdd923c13535d189f3e26d915648a59ab7e15ac8da70689f3"
+    "sha256": "5460e65f2ef296b324318c0db6d8a40e937550cd6f7c94d24aa8747632ada37c"
    }
   },
   {
@@ -337,13 +337,13 @@
    "id": "S-C22",
    "locator": "Board H.15 RIFLGFCY10_N.M",
    "snapshot": {
-    "artifact": "research/sources/excerpt-c22.txt",
+    "artifact": "research/sources/excerpt-c22.bin",
     "sha256": "f6cb567850f2254bfaca7eedff010c8214fcce46fb7e1ec82c06504d0b76baea"
    },
    "pinpoint": "ten-year Treasury yield monthly average September 1981 was 15.32 percent in the H.15 package row for 1981-09",
    "provenance": {
     "artifact": "research/sources/provenance-c22.json",
-    "sha256": "b064941e67e0d55e431097c1475cceca4fda1cb192f9599363add5ae5f9fe96f"
+    "sha256": "58c72b8832462206ab0299b5923c524caf2608c9a65d941878fb4c307c7b0f46"
    },
    "transcription": {
     "artifact": "research/sources/transcription-c22.txt",
@@ -384,13 +384,13 @@
    "id": "S-C25",
    "locator": "BLS API CUUR0000SA0 derived; Board H.15 monthly",
    "snapshot": {
-    "artifact": "research/sources/excerpt-c25.txt",
+    "artifact": "research/sources/excerpt-c25.bin",
     "sha256": "34646e589c180b62f11f917be0042a49ed71a52fc262a8fda1b60dc5ad17ea3c"
    },
    "pinpoint": "federal funds effective rate monthly average October 1982 was 9.71 percent, November 1982 was 9.20 percent",
    "provenance": {
     "artifact": "research/sources/provenance-c25.json",
-    "sha256": "3fc8e67f751088ffdac460451ef2fd3f3113ca149b33d51f8869c23ef5d37548"
+    "sha256": "0c66aa1eed26874e23b2b6e22f8dd391ce2b2179b2ddc4a119eda9d357221269"
    },
    "transcription": {
     "artifact": "research/sources/transcription-c25.txt",
@@ -427,13 +427,13 @@
    "id": "S-C28",
    "locator": "Fed History recession essay; FOMC Record Oct 6 1979",
    "snapshot": {
-    "artifact": "research/sources/excerpt-c28.txt",
+    "artifact": "research/sources/excerpt-c28.bin",
     "sha256": "83f723bc4e0db527bad1aab11846d66832492d1a7646d81ba70a2c7a33dea53e"
    },
    "pinpoint": "triggered by tight monetary policy in an effort to fight mounting inflation",
    "provenance": {
     "artifact": "research/sources/provenance-c28.json",
-    "sha256": "588c59c8e0f2c92551a3897b38c75b51dca1ae1e9ce2f2884aad1e8dd0a31c35"
+    "sha256": "d8bc9359659b040c692b24d7c991ae1f120a835116fa8129a49d4bac772badcf"
    }
   }
  ],
