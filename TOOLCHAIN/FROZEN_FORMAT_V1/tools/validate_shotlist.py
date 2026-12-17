@@ -1524,7 +1524,16 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
                 or el.get("text") or ""
             shared = _content_words(anchor) \
                 & _content_words(str(el_label))
-            if len(shared) < 2:
+            # A digit-form number in the label is the same
+            # content token as its spoken form in the anchor
+            # ('JUNE 2024' vs 'June two thousand twenty-four'
+            # share June AND 2024 — E21_40). Counting only
+            # alpha words made every month+year label fail
+            # however exact the date. A wrong year still
+            # shares only the month and blocks.
+            shared_numbers = set(_anchor_numbers(anchor)) \
+                & set(_anchor_numbers(str(el_label)))
+            if len(shared) + len(shared_numbers) < 2:
                 v.add(f"{label}: LABFIX-A1 anchor-label-mismatch: "
                       f"anchor {anchor!r} shares fewer than 2 "
                       f"content words with the element's label "
@@ -1925,6 +1934,53 @@ def _display_base_value(value, text):
     return None, None
 
 
+def _first_reveal_times(props):
+    """Shot-relative times of the first painted text elements
+    (first-reveal offset gate). A diagram's title paints at
+    titleAt (layout.mjs diagram-title element, panel 0.2s
+    earlier) — omitting it judged E21_60 empty until its
+    headline at 0.71s while its title painted at 0.1s, and
+    disagreed with the first-painted gate below, which
+    already counts titleAt."""
+    firsts = []
+    for key in ("caption", "label", "quote", "attribution"):
+        p = props.get(key)
+        if p and p.get("reveal"):
+            firsts.append(p["reveal"][0])
+    card = props.get("card") or {}
+    if card.get("reveal"):
+        firsts.append(card["reveal"][0])
+    val = props.get("value") or {}
+    if val.get("anchors"):
+        firsts.append(val["anchors"][0]["at"])
+    elif val.get("reveal"):
+        firsts.append(val["reveal"][0])
+    _ch = props.get("chart") or {}
+    if _ch.get("reveal"):
+        firsts.append(_ch["reveal"][0])
+    _cp = props.get("compare") or {}
+    if _cp.get("title"):
+        firsts.append(0.35)
+    if _cp.get("items"):
+        firsts.append(min(i.get("at", 0) for i in _cp["items"]))
+    _dg = props.get("diagram") or {}
+    if _dg.get("steps"):
+        firsts.append(min(_dg["steps"]))
+    if _dg.get("title"):
+        _ta = _dg.get("titleAt", 0.1)
+        if isinstance(_ta, (int, float)) \
+                and not isinstance(_ta, bool):
+            firsts.append(float(_ta))
+    st = props.get("statement") or {}
+    if st.get("words"):
+        firsts.append(st["words"][0]["at"])
+    elif st.get("groups"):
+        firsts.append(min(g["at"] for g in st["groups"]))
+    elif st.get("reveal"):
+        firsts.append(st["reveal"][0])
+    return firsts
+
+
 def check_owner_viewing(v, shots, ep_num, alignment=None,
                         cues=None, designated=None, pool=None):
     """Owner viewing root gates, blocking from E21 (open
@@ -1953,25 +2009,23 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
       transcript, not a document/name label, and blocks
       in the overlap report.
     - Numbers: every counter anchor, value reveal and
-      compare item must bind to (a) a claim id whose
-      designated values state the figure, or a number the
-      narration speaks in the shot, AND (b) timing within
-      SYNC_TOL_S of the spoken number's alignment onset —
-      or, for a claim-sourced figure the narration does not
-      speak as a number (the $2.90/$11.65 compare in a shot
-      that only says 'quadrupled'), a declared sync word
-      spoken in the shot whose alignment onset the reveal
-      matches within SYNC_TOL_S. A fabricated origin (0,
-      0.01, 1M before 6M) is neither spoken nor designated
-      and blocks; no value==0 string match remains. The
-      label reveals with its number, never at a fixed early
-      offset, and the label reveal binds the label's OWN
-      spoken content word (tenth audit: 7 of 9 NumberCard
-      labels revealed off their own word) — never before
-      its number, at its own word. Compare values not
-      spoken in the shot are
-      therefore claim-bound + sync-word-bound or they block
-      (documented choice, round 2).
+      compare item must be a number the narration SPEAKS
+      in the shot, revealed within SYNC_TOL_S of that
+      spoken number's alignment onset (a sync word inside
+      the spoken number phrase — a range's first bound, a
+      shared atom — may carry the reveal; an unrelated
+      mention word may not). Claim designation proves a
+      figure is real, never that the viewer has heard it:
+      the claim-sourced-not-spoken exemption is deleted
+      (E21 hook: $2.90/$11.65 revealed on 'suddenly' in a
+      shot speaking neither). A fabricated origin (0,
+      0.01, 1M before 6M) is not spoken and blocks; no
+      value==0 string match remains. The label reveals
+      with its number, never at a fixed early offset, and
+      the label reveal binds the label's OWN spoken
+      content word (tenth audit: 7 of 9 NumberCard labels
+      revealed off their own word) — never before its
+      number, at its own word.
     - Diagrams: step_anchors must exist, match steps/nodes
       in length, never be None, name a distinct non-stopword
       spoken in the shot, and the step AND the declared
@@ -2055,7 +2109,15 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
                         run = max(run, k)
                 if overlap >= OVERLAP_CONTENT_FRAC and (
                         n_words >= OVERLAP_TRANSCRIPT_MIN_WORDS
-                        or run >= OVERLAP_VERBATIM_RUN_MIN):
+                        or run >= OVERLAP_VERBATIM_RUN_MIN) \
+                        or (overlap == 1.0 and n_words >= 4
+                            and run >= 4):
+                    # The second leg: a 4-5 word headline/
+                    # question that is 100% verbatim
+                    # narration is a transcript (E21_02
+                    # 'NOW LOOK AT THE PAPER'); the 6/7
+                    # caps alone let it pass. Mirror of
+                    # text_overlap_report's rule.
                     transcript_runs.append(sid)
         if s.get("template") == "QuoteCard" and s.get("asset"):
             if (props.get("quote") or {}).get("zone") != "lower":
@@ -2134,12 +2196,57 @@ def _claim_states(designated, claim_id, base, tol):
     return any(abs(float(x) - base) <= tol for x in vals)
 
 
+def _spoken_number_windows(shot, tokens, base, tol):
+    """[(onset_rel, window_or_None, words)] for spoken num
+    tokens in the shot matching base±tol. A shared-atom num
+    token ("from $2.90" one ASR atom) carries its atom span
+    as a window: the word's true onset is bounded by it,
+    never timed at the atom start alone."""
+    lo = shot.get("start") or 0.0
+    out = []
+    for i, t in _shot_alignment(shot, tokens):
+        tok = str(t.get("token") or "")
+        if not (tok.startswith("num<")
+                and tok.endswith(">")):
+            continue
+        try:
+            val = float(tok[4:-1])
+        except ValueError:
+            continue
+        if abs(val - base) > tol:
+            continue
+        onset = float(t["onset"]) - lo
+        window = None
+        if i > 0 and t.get("atom_first") is not None \
+                and tokens[i - 1].get("atom_first") \
+                == t.get("atom_first") \
+                and isinstance(t.get("end"), (int, float)):
+            window = (onset, float(t["end"]) - lo)
+        words = {_sync_norm(w) for w in t.get("words") or []}
+        out.append((onset, window, words))
+    return out
+
+
 def _judge_number_timing(v, sid, what, at, base, tol, claim,
                          sync, shot, tokens, designated,
                          cid):
     """One displayed figure's value+timing binding. `at` is
     the shot-relative reveal/anchor time; `sync` is the
-    declared {cue, word} binding or None."""
+    declared {cue, word} binding or None.
+
+    The figure must be SPOKEN in this shot (E21 hook defect:
+    $2.90/$11.65 compare revealed on 'suddenly' in a shot
+    that never speaks either number). Claim designation
+    proves the value is real, never that the viewer has
+    heard it yet — the claim-sourced-not-spoken exemption
+    is deleted; no sync word rescues an unspoken figure.
+    Timing: a sync word that is part of a spoken number
+    phrase in the shot (a range's first bound, a shared
+    atom) carries the reveal; any other sync word is
+    cross-checked as spoken, but the reveal itself is
+    judged against the matching spoken number's onset —
+    an early reveal on an unrelated mention word blocks
+    even when the number is spoken later in the shot."""
     if base is None:
         v.add(f"{sid}: {what} carries no readable figure — "
               f"an unbound number cannot reveal", check_id=cid)
@@ -2151,91 +2258,75 @@ def _judge_number_timing(v, sid, what, at, base, tol, claim,
               check_id=cid)
         return
     at = float(at)
-    spoken = [(val, onset) for val, onset, _t
-              in _spoken_numbers(shot, tokens)
-              if abs(val - base) <= tol]
-    sourced = _claim_states(designated, claim, base, tol)
-    # A declared sync word is the timing authority when
-    # present (range cards reveal at their first spoken
-    # bound; claim-sourced compare values at their mention
-    # word) — but the VALUE must still be spoken or
-    # claim-designated, so a fabricated origin with a sync
-    # word still blocks below.
-    _sync_word = (sync or {}).get("word") if isinstance(
-        sync, dict) else None
-    if _sync_word and (spoken or sourced):
-        onset, hole = _find_word_onset(shot, tokens,
-                                       _sync_word)
-        if onset is not None:
-            if abs(at - onset) > SYNC_TOL_S + 1e-6:
-                v.add(f"{sid}: {what} reveals at {at:.2f}s, "
-                      f"sync word {_sync_word!r} spoken at "
-                      f"{onset:.2f}s — sync offset "
-                      f"{at - onset:+.2f}s (tolerance "
-                      f"{SYNC_TOL_S}s)", check_id=cid)
-            return
-        if hole is not None:
-            if not (abs(at - (hole[0] + hole[1]) / 2)
-                    <= SYNC_TOL_S + 1e-6):
-                v.add(f"{sid}: {what} reveals at {at:.2f}s, "
-                      f"sync word {_sync_word!r} is an "
-                      f"untimed alignment hole bounded "
-                      f"[{hole[0]:.2f}, {hole[1]:.2f}]s",
-                      check_id=cid)
-            return
-        v.add(f"{sid}: {what} sync word {_sync_word!r} is "
-              f"not spoken in this shot (alignment) — "
-              f"borrowed anchor", check_id=cid)
+    spoken = _spoken_number_windows(shot, tokens, base, tol)
+    if not spoken:
+        sourced = _claim_states(designated, claim, base, tol)
+        v.add(f"{sid}: {what} value {base:g} is not spoken "
+              f"in this shot (alignment) — "
+              + ("claim-sourced, but a claim proves the "
+                 "figure is real, not that the viewer has "
+                 "heard it; " if sourced else
+                 "neither spoken nor designated by its "
+                 f"claim {claim!r}; ")
+              + "a displayed number reveals only in a shot "
+                "that speaks it, never early on a sync/"
+                "mention word", check_id=cid)
         return
-    if spoken:
-        onset = min(spoken, key=lambda p: abs(p[1] - at))[1]
-        if abs(at - onset) > SYNC_TOL_S + 1e-6:
-            v.add(f"{sid}: {what} reveals at {at:.2f}s, "
-                  f"spoken number onset {onset:.2f}s — "
-                  f"sync offset {at - onset:+.2f}s "
-                  f"(tolerance {SYNC_TOL_S}s); the final "
-                  f"number reveals when spoken, not at the "
-                  f"word's end or before it", check_id=cid)
-        return
-    if not sourced:
-        v.add(f"{sid}: {what} value {base:g} is neither "
-              f"spoken in this shot nor designated by its "
-              f"claim {claim!r} — a fabricated origin/value "
-              f"(count only between real spoken or "
-              f"claim-sourced values)", check_id=cid)
-        return
-    # Claim-sourced but not spoken as a number here: the
-    # reveal must bind to a declared sync word spoken in
-    # the shot, cross-checked against the alignment.
     word = (sync or {}).get("word") if isinstance(
         sync, dict) else None
-    if not word:
-        v.add(f"{sid}: {what} value {base:g} is claim-sourced "
-              f"but not spoken in this shot and carries no "
-              f"sync word binding — compare/counter values "
-              f"not spoken in the shot block unless bound to "
-              f"the narration mention that carries them",
-              check_id=cid)
-        return
-    onset, hole = _find_word_onset(shot, tokens, word)
-    if onset is not None:
-        if abs(at - onset) > SYNC_TOL_S + 1e-6:
-            v.add(f"{sid}: {what} reveals at {at:.2f}s, sync "
-                  f"word {word!r} spoken at {onset:.2f}s — "
-                  f"sync offset {at - onset:+.2f}s "
-                  f"(tolerance {SYNC_TOL_S}s)", check_id=cid)
-    elif hole is not None:
-        if not (abs(at - (hole[0] + hole[1]) / 2)
-                <= SYNC_TOL_S + 1e-6):
-            v.add(f"{sid}: {what} reveals at {at:.2f}s, sync "
-                  f"word {word!r} is an untimed alignment "
-                  f"hole bounded [{hole[0]:.2f}, "
-                  f"{hole[1]:.2f}]s — outside the bound",
-                  check_id=cid)
-    else:
-        v.add(f"{sid}: {what} sync word {word!r} is not "
-              f"spoken in this shot (alignment) — borrowed "
-              f"anchor", check_id=cid)
+    if word:
+        onset, hole = _find_word_onset(shot, tokens, word)
+        if onset is None and hole is None:
+            v.add(f"{sid}: {what} sync word {word!r} is not "
+                  f"spoken in this shot (alignment) — "
+                  f"borrowed anchor", check_id=cid)
+            return
+        # Sync word inside a spoken number phrase (any num
+        # token in the shot, e.g. a range's first bound
+        # 'two' in $2-3B): its onset/hole is the reveal.
+        num_words = set()
+        for _i, t in _shot_alignment(shot, tokens):
+            if str(t.get("token") or "").startswith("num<"):
+                num_words |= {_sync_norm(w)
+                              for w in t.get("words") or []}
+        if _sync_norm(str(word).split()[0]) in num_words:
+            if onset is not None:
+                if abs(at - onset) > SYNC_TOL_S + 1e-6:
+                    v.add(f"{sid}: {what} reveals at "
+                          f"{at:.2f}s, sync word {word!r} "
+                          f"spoken at {onset:.2f}s — sync "
+                          f"offset {at - onset:+.2f}s "
+                          f"(tolerance {SYNC_TOL_S}s)",
+                          check_id=cid)
+            elif abs(at - (hole[0] + hole[1]) / 2) \
+                    > SYNC_TOL_S + 1e-6:
+                v.add(f"{sid}: {what} reveals at {at:.2f}s, "
+                      f"sync word {word!r} is an untimed "
+                      f"alignment hole bounded "
+                      f"[{hole[0]:.2f}, {hole[1]:.2f}]s — "
+                      f"outside the bound", check_id=cid)
+            return
+    # Judge against the matching spoken number itself:
+    # onset, or the shared-atom window's midpoint.
+    def _dist(entry):
+        onset, window, _w = entry
+        cands = [onset]
+        if window is not None:
+            cands.append((window[0] + window[1]) / 2)
+        return min(abs(at - c) for c in cands)
+    best = min(spoken, key=_dist)
+    if _dist(best) > SYNC_TOL_S + 1e-6:
+        onset, window, _w = best
+        where = (f"spoken number window "
+                 f"[{window[0]:.2f}, {window[1]:.2f}]s"
+                 if window is not None else
+                 f"spoken number onset {onset:.2f}s")
+        v.add(f"{sid}: {what} reveals at {at:.2f}s, "
+              f"{where} — sync offset "
+              f"{at - onset:+.2f}s (tolerance "
+              f"{SYNC_TOL_S}s); the final number reveals "
+              f"when spoken, not before it on a mention "
+              f"word", check_id=cid)
 
 
 def _check_number_sync(v, shot, tokens, designated, cid):
@@ -2358,6 +2449,162 @@ def _check_number_sync(v, shot, tokens, designated, cid):
                       check_id=cid)
 
 
+_FIGURE_ONLY_RE = _re.compile(
+    r"^\$?\s*[\d,]+(?:\.\d+)?\s*(?:[-\u2013]\s*\$?\s*"
+    r"[\d,]+(?:\.\d+)?\s*)?[%MkKBxX]?$")
+
+
+def _judge_diagram_sub(v, sid, i, node, step, shot, tokens,
+                       cid, shot_cues):
+    """A diagram node's sub, judged on its OWN window.
+
+    Schema (E21 visual round): node.sub_at is the
+    shot-relative second the sub paints from;
+    node.sub_sync {cue, word, onset_s} binds it to the
+    spoken word that carries it. Without sub_at the sub
+    paints with the node, so it is judged at the step —
+    old shotlists validate exactly when their subs were
+    already compliant at the step (E21_49's $11.65 sub on
+    the 'driver' step, 'eleven' spoken 1.1s later, blocks).
+    A numeric sub binds to the spoken number's onset (or
+    its shared-atom window midpoint); a qualitative sub
+    binds to its own spoken content word. A sub whose
+    content is never spoken in the shot blocks: its
+    reveal timing is unprovable, and a gloss the narration
+    never supports is exactly the early-sub defect."""
+    sub = node.get("sub")
+    sub_at = node.get("sub_at")
+    sub_sync = node.get("sub_sync")
+    if not sub:
+        if sub_at is not None or sub_sync is not None:
+            v.add(f"{sid}: diagram node {i} carries "
+                  f"sub_at/sub_sync but no sub — a binding "
+                  f"for text that does not paint",
+                  check_id=cid)
+        return
+    if sub_sync is not None and sub_at is None:
+        v.add(f"{sid}: diagram node {i} sub {sub!r} carries "
+              f"sub_sync but no sub_at — it paints at the "
+              f"step, so the binding would lie; emit both",
+              check_id=cid)
+        return
+    if sub_at is not None:
+        if not isinstance(sub_at, (int, float)) or \
+                isinstance(sub_at, bool):
+            v.add(f"{sid}: diagram node {i} sub_at "
+                  f"{sub_at!r} is not a shot-relative time",
+                  check_id=cid)
+            return
+        at = float(sub_at)
+        if at < float(step) - SYNC_TOL_S - 1e-6:
+            v.add(f"{sid}: diagram node {i} sub {sub!r} "
+                  f"paints at {at:.2f}s, before its node "
+                  f"at {float(step):.2f}s", check_id=cid)
+        if not isinstance(sub_sync, dict) or \
+                not sub_sync.get("word"):
+            v.add(f"{sid}: diagram node {i} sub {sub!r} "
+                  f"has sub_at {at:.2f}s but no sub_sync "
+                  f"{{cue, word, onset_s}} binding — every "
+                  f"sub reveals on its own spoken word, "
+                  f"never unbound", check_id=cid)
+        else:
+            word = sub_sync["word"]
+            cue = sub_sync.get("cue")
+            if cue is not None and shot_cues and \
+                    cue not in shot_cues:
+                v.add(f"{sid}: diagram node {i} sub_sync "
+                      f"cue {cue!r} is not one of this "
+                      f"shot's cues {shot_cues} — borrowed "
+                      f"anchor", check_id=cid)
+            onset, hole = _find_word_onset(
+                shot, tokens, str(word).split()[0])
+            if onset is None and hole is None:
+                v.add(f"{sid}: diagram node {i} sub_sync "
+                      f"word {word!r} is not spoken in "
+                      f"this shot (alignment) — borrowed "
+                      f"anchor", check_id=cid)
+            elif onset is not None and abs(at - onset) \
+                    > SYNC_TOL_S + 1e-6:
+                # A numeric sub bound to a shared-atom
+                # number may sit at the window midpoint;
+                # the spoken-number judge below decides
+                # that case, so only flag a plain miss
+                # here when the sub is not figure-only.
+                if not _FIGURE_ONLY_RE.match(str(sub).strip()):
+                    v.add(f"{sid}: diagram node {i} sub "
+                          f"{sub!r} paints at {at:.2f}s, "
+                          f"sub_sync word {word!r} spoken "
+                          f"at {onset:.2f}s (alignment)",
+                          check_id=cid)
+            elif hole is not None and abs(
+                    at - (hole[0] + hole[1]) / 2) \
+                    > SYNC_TOL_S + 1e-6 and \
+                    abs(at - hole[0]) > SYNC_TOL_S + 1e-6:
+                v.add(f"{sid}: diagram node {i} sub "
+                      f"{sub!r} paints at {at:.2f}s "
+                      f"outside the alignment hole bound "
+                      f"[{hole[0]:.2f}, {hole[1]:.2f}]s "
+                      f"for sub_sync word {word!r}",
+                      check_id=cid)
+            declared = sub_sync.get("onset_s")
+            if onset is not None and isinstance(
+                    declared, (int, float)) and abs(
+                    float(declared) - onset) \
+                    > SYNC_TOL_S + 1e-6:
+                v.add(f"{sid}: diagram node {i} sub_sync "
+                      f"declared onset_s "
+                      f"{float(declared):.2f}s disagrees "
+                      f"with alignment onset {onset:.2f}s "
+                      f"for {word!r}", check_id=cid)
+    else:
+        at = float(step)
+    if _FIGURE_ONLY_RE.match(str(sub).strip()):
+        base, tol = _display_base_value(None, str(sub))
+        spoken = _spoken_number_windows(
+            shot, tokens, base, tol) \
+            if base is not None else []
+        if not spoken:
+            v.add(f"{sid}: diagram node {i} numeric sub "
+                  f"{sub!r} is not spoken in this shot "
+                  f"(alignment) — a number the viewer "
+                  f"reads before hearing it", check_id=cid)
+            return
+
+        def _dist(entry):
+            onset, window, _w = entry
+            cands = [onset]
+            if window is not None:
+                cands.append((window[0] + window[1]) / 2)
+            return min(abs(at - c) for c in cands)
+        best = min(spoken, key=_dist)
+        if _dist(best) > SYNC_TOL_S + 1e-6:
+            onset, window, _w = best
+            where = (f"spoken number window "
+                     f"[{window[0]:.2f}, {window[1]:.2f}]s"
+                     if window is not None else
+                     f"spoken number onset {onset:.2f}s")
+            v.add(f"{sid}: diagram node {i} numeric sub "
+                  f"{sub!r} paints at {at:.2f}s, {where} "
+                  f"— the sub reveals when its number is "
+                  f"spoken (sub_at/sub_sync), not with "
+                  f"the node title", check_id=cid)
+        return
+    own = _own_word_onsets(shot, tokens, sub)
+    if not own:
+        v.add(f"{sid}: diagram node {i} sub {sub!r} has no "
+              f"content word spoken in this shot — its "
+              f"reveal binds nothing the viewer hears; "
+              f"reword the sub to spoken words or drop it",
+              check_id=cid)
+    elif min(abs(at - o) for o in own) > SYNC_TOL_S + 1e-6:
+        v.add(f"{sid}: diagram node {i} sub {sub!r} paints "
+              f"at {at:.2f}s, off its own spoken word "
+              f"(onsets {[round(o, 2) for o in own]}s) — "
+              f"the sub reveals on its own word "
+              f"(sub_at/sub_sync), not with the node title",
+              check_id=cid)
+
+
 def _check_diagram_sync(v, shot, tokens, cid):
     sid = shot.get("shot_id")
     dg = (shot.get("props") or {}).get("diagram") or {}
@@ -2451,17 +2698,21 @@ def _check_diagram_sync(v, shot, tokens, cid):
                   f"{word!r} is not spoken in this shot "
                   f"(alignment) — borrowed anchor",
                   check_id=cid)
-        # Own-word binding (tenth audit): the anchor is a
-        # chosen word; the node's own text/sub content word
-        # must be spoken at the step. A node whose text is
-        # never spoken, or spoken elsewhere, blocks however
-        # clean its anchor is.
+        # Own-word binding (tenth audit; sub separated in
+        # the E21 visual round): the anchor is a chosen
+        # word; the node's TEXT content word must be spoken
+        # at the step, and its SUB is judged separately on
+        # its own window (_judge_diagram_sub). The old
+        # min-over-combined-text+sub let a sub spoken later
+        # (or a title spoken elsewhere) pass on the other
+        # half's onset — E21_49's $11.65 sub painted on
+        # 'driver', 'eleven' 1.1s later.
         node = nodes[i] if i < len(nodes) else None
         if isinstance(node, dict) and isinstance(
                 step, (int, float)):
             node_text = " ".join(str(node.get(k) or "")
-                                 for k in ("text", "sub",
-                                           "label", "title"))
+                                 for k in ("text", "label",
+                                           "title"))
             own = _own_word_onsets(shot, tokens, node_text)
             if not own:
                 v.add(f"{sid}: diagram node {i} "
@@ -2477,9 +2728,110 @@ def _check_diagram_sync(v, shot, tokens, cid):
                       f"{float(step):.2f}s, off its own "
                       f"spoken word (onsets "
                       f"{[round(o, 2) for o in own]}s) — "
-                      f"node content binds to alignment, "
-                      f"not the chosen anchor {word!r}",
+                      f"node text binds to alignment, "
+                      f"not the chosen anchor {word!r} or "
+                      f"its sub's word",
                       check_id=cid)
+            _judge_diagram_sub(v, sid, i, node, step, shot,
+                               tokens, cid, shot_cues)
+
+
+_MONTH_NAMES = {
+    "january": 1, "jan": 1, "february": 2, "feb": 2,
+    "march": 3, "mar": 3, "april": 4, "apr": 4, "may": 5,
+    "june": 6, "jun": 6, "july": 7, "jul": 7,
+    "august": 8, "aug": 8, "september": 9, "sept": 9,
+    "sep": 9, "october": 10, "oct": 10, "november": 11,
+    "nov": 11, "december": 12, "dec": 12}
+_YEAR_ONES = {"zero": 0, "oh": 0, "one": 1, "two": 2,
+              "three": 3, "four": 4, "five": 5, "six": 6,
+              "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+              "eleven": 11, "twelve": 12, "thirteen": 13,
+              "fourteen": 14, "fifteen": 15, "sixteen": 16,
+              "seventeen": 17, "eighteen": 18, "nineteen": 19}
+_YEAR_TENS = {"twenty": 20, "thirty": 30, "forty": 40,
+              "fifty": 50, "sixty": 60, "seventy": 70,
+              "eighty": 80, "ninety": 90}
+
+
+def _spoken_year(words, i):
+    """(year, words_consumed) spoken at words[i:]
+    ('nineteen seventy-four', 'two thousand twenty-four',
+    'twenty twenty-four'), or None. A bare tens-ones pair
+    ('twenty-four') is a day, never a year; the consumed
+    span stops 'two thousand twenty-four' re-parsing its
+    tail as the year 2004."""
+    def tail(j, bare_ones=True):
+        # (0-99 value, words consumed): tens[-ones] | ones
+        # | oh-ones.
+        if j >= len(words):
+            return None
+        w = words[j]
+        if w in _YEAR_TENS:
+            v = _YEAR_TENS[w]
+            if j + 1 < len(words) and words[j + 1] in \
+                    _YEAR_ONES and _YEAR_ONES[words[j + 1]] < 10:
+                return v + _YEAR_ONES[words[j + 1]], 2
+            return v, 1
+        if w in ("oh", "zero") and j + 1 < len(words) \
+                and words[j + 1] in _YEAR_ONES:
+            return _YEAR_ONES[words[j + 1]], 2
+        if bare_ones and w in _YEAR_ONES:
+            return _YEAR_ONES[w], 1
+        return None
+    if i >= len(words):
+        return None
+    if words[i] == "two" and i + 1 < len(words) \
+            and words[i + 1] == "thousand":
+        j = i + 2
+        if j < len(words) and words[j] == "and":
+            j += 1
+        t = tail(j)
+        if t is not None:
+            return 2000 + t[0], (j - i) + t[1]
+        return 2000, 2
+    if words[i] in ("nineteen", "twenty"):
+        t = tail(i + 1, bare_ones=False)
+        if t is not None:
+            return ((1900 if words[i] == "nineteen"
+                     else 2000) + t[0], 1 + t[1])
+    return None
+
+
+def _timeline_encoded_date(label, anchor):
+    """(YYYY-MM, problem) encoded by a timeline element's
+    label+anchor, or (None, None) when they do not jointly
+    encode a month AND a year. E21_40: milestone at
+    1974-06 labelled 'JUNE TWENTY-FOUR' anchored 'June two
+    thousand twenty-four' painted a 2024 date at the 1974
+    position — reveal timing was judged, date geometry
+    never was."""
+    import re as _re2
+    months, years = set(), set()
+    for text in (label, anchor):
+        words = _re2.findall(r"[a-z]+", str(text or "").lower())
+        for w in words:
+            if w in _MONTH_NAMES:
+                months.add(_MONTH_NAMES[w])
+        for m in _re2.finditer(r"\b(1[5-9]\d\d|20\d\d)\b",
+                               str(text or "")):
+            years.add(int(m.group(1)))
+        i = 0
+        while i < len(words):
+            y = _spoken_year(words, i)
+            if y is not None:
+                years.add(y[0])
+                i += y[1]
+            else:
+                i += 1
+    if len(months) > 1 or len(years) > 1:
+        return None, (f"label/anchor encode conflicting "
+                      f"months {sorted(months)} / years "
+                      f"{sorted(years)}")
+    if months and years:
+        return (f"{next(iter(years)):04d}-"
+                f"{next(iter(months)):02d}"), None
+    return None, None
 
 
 def _check_chart_element_sync(v, shot, tokens, designated,
@@ -2509,6 +2861,25 @@ def _check_chart_element_sync(v, shot, tokens, designated,
             continue
         label = el.get("label") or el.get("countText") or ""
         what = f"{tpl} {kind} {i} ({label!r})"
+        if tpl == "TimelineChart2":
+            _anchor_text = (el.get("anchor") or
+                            (el.get("sync") or {}).get("word")
+                            if isinstance(el.get("sync"), dict)
+                            else el.get("anchor"))
+            _encoded, _date_problem = _timeline_encoded_date(
+                label, _anchor_text)
+            _placed = el.get("at") or el.get("from")
+            if _date_problem:
+                v.add(f"{sid}: {what} {_date_problem} — "
+                      f"the painted date must be one date",
+                      check_id=cid)
+            elif _encoded and _placed != _encoded:
+                v.add(f"{sid}: {what} is placed at "
+                      f"{_placed!r} but its label/anchor "
+                      f"encode {_encoded} — timeline date "
+                      f"geometry: a milestone paints at the "
+                      f"date it names, never 50 years off",
+                      check_id=cid)
         sync = el.get("sync") if isinstance(
             el.get("sync"), dict) else None
         word = (sync or {}).get("word") or el.get("anchor")
@@ -7860,33 +8231,7 @@ def _main_inner(v: Violations) -> int:
         has_real_image = bool(asset_id) and not is_matte_backing \
             and tpl in REAL_IMAGE_TEMPLATES
         if not has_real_image:
-            firsts = []
-            for key in ("caption", "label", "quote", "attribution"):
-                p = props.get(key)
-                if p and p.get("reveal"):
-                    firsts.append(p["reveal"][0])
-            card = props.get("card") or {}
-            if card.get("reveal"):
-                firsts.append(card["reveal"][0])
-            val = props.get("value") or {}
-            if val.get("anchors"):
-                firsts.append(val["anchors"][0]["at"])
-            elif val.get("reveal"):
-                firsts.append(val["reveal"][0])
-            _ch = props.get("chart") or {}
-            if _ch.get("reveal"): firsts.append(_ch["reveal"][0])
-            _cp = props.get("compare") or {}
-            if _cp.get("title"): firsts.append(0.35)
-            if _cp.get("items"): firsts.append(min(i.get("at", 0) for i in _cp["items"]))
-            _dg = props.get("diagram") or {}
-            if _dg.get("steps"): firsts.append(min(_dg["steps"]))
-            st = props.get("statement") or {}
-            if st.get("words"):
-                firsts.append(st["words"][0]["at"])
-            elif st.get("groups"):
-                firsts.append(min(g["at"] for g in st["groups"]))
-            elif st.get("reveal"):
-                firsts.append(st["reveal"][0])
+            firsts = _first_reveal_times(props)
             max_off = first_reveal_max_off
             if not firsts:
                 v.add(f"{sid}: no real-image backing and no text element — empty shot", check_id='validator.first_reveal_offset')

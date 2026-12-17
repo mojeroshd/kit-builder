@@ -203,17 +203,169 @@ check("unspoken compare without sync blocks",
           {"label": "JAN", "value": 11.65,
            "text": "$11.65", "at": 4.0, "claim": "C03",
            "sync": {"cue": "C1", "word": "quadrupled"}}]}))))
-check("claim-bound compare on sync word passes",
-      findings([shot({**clean_props(), "compare": {"items": [
-          {"label": "BEFORE", "value": 2.90,
-           "text": "$2.90", "at": 4.0, "claim": "C03",
-           "sync": {"cue": "C1", "word": "quadrupled"}},
-          {"label": "JAN", "value": 11.65,
-           "text": "$11.65", "at": 4.0, "claim": "C03",
-           "sync": {"cue": "C1", "word": "quadrupled"}}],
-          "delta": {"text": "ABOUT 4x", "at": 4.0,
-                    "sync": {"cue": "C1",
-                             "word": "quadrupled"}}}})]) == [])
+# E21 hook defect: claim-sourced compare figures revealed
+# on a mention word in a shot that never speaks them.
+# The claim-sourced-not-spoken exemption is deleted.
+_compare_props = {**clean_props(), "compare": {"items": [
+    {"label": "BEFORE", "value": 2.90,
+     "text": "$2.90", "at": 4.0, "claim": "C03",
+     "sync": {"cue": "C1", "word": "quadrupled"}},
+    {"label": "JAN", "value": 11.65,
+     "text": "$11.65", "at": 4.0, "claim": "C03",
+     "sync": {"cue": "C1", "word": "quadrupled"}}],
+    "delta": {"text": "ABOUT 4x", "at": 4.0,
+              "sync": {"cue": "C1",
+                       "word": "quadrupled"}}}}
+check("claim-bound compare not spoken in shot blocks",
+      any("not spoken in this shot" in f
+          for f in findings([shot(_compare_props)])),
+      str(findings([shot(_compare_props)])))
+
+
+def findings_al(shots, alignment):
+    v = vs.Violations()
+    vs.check_owner_viewing(v, shots, 21, alignment=alignment,
+                          cues=CUES, designated=DESIGNATED)
+    return [f["text"] for f in v.findings]
+
+
+_spoken_al = {"tokens": ALIGNMENT["tokens"] + [
+    tok("num<2.9>", 4.0, ["two", "dollars", "ninety"]),
+    tok("num<11.65>", 4.0,
+        ["eleven", "dollars", "sixty-five"])]}
+check("compare spoken in shot at spoken onset passes",
+      findings_al([shot(_compare_props)],
+                  _spoken_al) == [],
+      str(findings_al([shot(_compare_props)],
+                      _spoken_al)))
+_late_al = {"tokens": ALIGNMENT["tokens"] + [
+    tok("num<2.9>", 7.0, ["two", "dollars", "ninety"]),
+    tok("num<11.65>", 7.5,
+        ["eleven", "dollars", "sixty-five"])]}
+check("compare early on mention word blocks even when "
+      "spoken later in shot",
+      any("reveals at 4.00s" in f
+          for f in findings_al([shot(_compare_props)],
+                               _late_al)),
+      str(findings_al([shot(_compare_props)], _late_al)))
+# Mirror layer: element_binding_problems sees the same
+# unspoken compare (word_sync must not PASS over it).
+import narration_alignment as _na_mirror  # noqa: E402
+check("element bindings: unspoken compare blocks",
+      any("not spoken in this shot" in x
+          for x in _na_mirror.element_binding_problems(
+              {"shots": [shot(_compare_props)]},
+              ALIGNMENT, cue_ends={"C1": 10.0})),
+      str(_na_mirror.element_binding_problems(
+          {"shots": [shot(_compare_props)]}, ALIGNMENT,
+          cue_ends={"C1": 10.0})))
+check("element bindings: spoken compare passes",
+      _na_mirror.element_binding_problems(
+          {"shots": [shot(_compare_props)]},
+          _spoken_al, cue_ends={"C1": 10.0}) == [],
+      str(_na_mirror.element_binding_problems(
+          {"shots": [shot(_compare_props)]}, _spoken_al,
+          cue_ends={"C1": 10.0})))
+# Diagram sub judged separately (E21_49 shape): DRIVERS
+# step on 'driver' 2.8, $11.65 sub, 'eleven' spoken as a
+# shared-atom number window [3.88, 5.24].
+_sub_al = {"tokens": [
+    tok("driver", 2.8),
+    {"token": "at", "words": ["at"], "onset": 3.88,
+     "end": 5.24, "atom_first": 9, "atom_last": 9},
+    {"token": "num<11.65>", "words": ["eleven", "dollars",
+     "sixty-five"], "onset": 3.88, "end": 5.24,
+     "atom_first": 9, "atom_last": 9},
+    tok("pump", 5.6), tok("september", 7.0)]}
+
+
+def _sub_props(node):
+    return {"diagram": {
+        "layout": "chain",
+        "nodes": [node, {"text": "SEPTEMBER"}],
+        "steps": [2.8, 7.0],
+        "step_anchors": [
+            {"cue": "C1", "word": "driver",
+             "onset_s": 2.8},
+            {"cue": "C1", "word": "september",
+             "onset_s": 7.0}]}}
+
+
+check("numeric sub early with node title blocks",
+      any("numeric sub" in f for f in findings_al(
+          [shot(_sub_props({"text": "DRIVERS",
+                            "sub": "$11.65"}))],
+          _sub_al)),
+      str(findings_al([shot(_sub_props(
+          {"text": "DRIVERS", "sub": "$11.65"}))],
+          _sub_al)))
+check("numeric sub_at on spoken onset passes",
+      findings_al([shot(_sub_props({
+          "text": "DRIVERS", "sub": "$11.65",
+          "sub_at": 3.88,
+          "sub_sync": {"cue": "C1", "word": "eleven",
+                       "onset_s": 3.88}}))],
+          _sub_al) == [],
+      str(findings_al([shot(_sub_props({
+          "text": "DRIVERS", "sub": "$11.65",
+          "sub_at": 3.88,
+          "sub_sync": {"cue": "C1", "word": "eleven",
+                       "onset_s": 3.88}}))], _sub_al)))
+check("numeric sub_at on window midpoint passes",
+      findings_al([shot(_sub_props({
+          "text": "DRIVERS", "sub": "$11.65",
+          "sub_at": 4.56,
+          "sub_sync": {"cue": "C1", "word": "eleven",
+                       "onset_s": 3.88}}))],
+          _sub_al) == [],
+      str(findings_al([shot(_sub_props({
+          "text": "DRIVERS", "sub": "$11.65",
+          "sub_at": 4.56,
+          "sub_sync": {"cue": "C1", "word": "eleven",
+                       "onset_s": 3.88}}))], _sub_al)))
+check("numeric sub never spoken blocks",
+      any("not spoken in this shot" in f
+          for f in findings_al([shot(_sub_props({
+              "text": "DRIVERS", "sub": "$9.99",
+              "sub_at": 3.88,
+              "sub_sync": {"cue": "C1", "word": "eleven",
+                           "onset_s": 3.88}}))],
+              _sub_al)))
+check("qualitative sub early with title blocks",
+      any("sub 'PUMP' paints" in f
+          for f in findings_al([shot(_sub_props(
+              {"text": "DRIVERS", "sub": "PUMP"}))],
+              _sub_al)))
+check("qualitative sub_at on own word passes",
+      findings_al([shot(_sub_props({
+          "text": "DRIVERS", "sub": "PUMP",
+          "sub_at": 5.6,
+          "sub_sync": {"cue": "C1", "word": "pump",
+                       "onset_s": 5.6}}))],
+          _sub_al) == [],
+      str(findings_al([shot(_sub_props({
+          "text": "DRIVERS", "sub": "PUMP",
+          "sub_at": 5.6,
+          "sub_sync": {"cue": "C1", "word": "pump",
+                       "onset_s": 5.6}}))], _sub_al)))
+check("sub_at without sub_sync blocks",
+      any("no sub_sync" in f for f in findings_al(
+          [shot(_sub_props({
+              "text": "DRIVERS", "sub": "PUMP",
+              "sub_at": 5.6}))], _sub_al)))
+check("node text off own word blocks even when sub "
+      "is on the step",
+      any("off its own spoken word" in f
+          for f in findings_al([shot(_sub_props(
+              {"text": "SEPTEMBER",
+               "sub": "DRIVER"}))], _sub_al)))
+check("element bindings: numeric sub early blocks",
+      any("numeric sub" in x
+          for x in _na_mirror.element_binding_problems(
+              {"shots": [shot(_sub_props(
+                  {"text": "DRIVERS",
+                   "sub": "$11.65"}))]},
+              _sub_al, cue_ends={"C1": 10.0})))
 check("headline over cap blocks",
       bool(mutated(lambda p: p["statement"].update(
           text="ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE"))))
@@ -281,6 +433,54 @@ check("timeline early element reveal blocks",
               "reveal": [0.1, 0.8]}],
               "reveal": [0.1, 3.0]}},
           tpl="TimelineChart2")])))
+# E21_40 shape: milestone placed 1974-06, label/anchor
+# encode June 2024 — date geometry blocks; the 2024-06
+# twin passes. Anchor word 'june' is not in ALIGNMENT, so
+# bind on 'september'... use a June token alignment.
+_june_al = {"tokens": [tok("june", 3.58),
+                       tok("num<2024>", 3.92,
+                           ["two", "thousand",
+                            "twenty-four"])]}
+
+
+def _tl40(at):
+    return {"shots": [{
+        "shot_id": "E21_40", "template": "TimelineChart2",
+        "start": 0.0, "end": 10.0, "duration_s": 10.0,
+        "narration": {"cue_id": "C1"},
+        "props": {"chart": {"milestones": [{
+            "at": at, "label": "JUNE TWENTY-FOUR",
+            "anchor": "June two thousand twenty-four",
+            "sync": {"cue": "C1", "word": "june",
+                     "onset_s": 3.58},
+            "reveal": [3.58, 4.28]}],
+            "reveal": [0.1, 3.0]}}}]}
+
+
+_v40 = vs.Violations()
+vs.check_owner_viewing(_v40, _tl40("1974-06")["shots"], 21,
+                       alignment=_june_al, cues=CUES,
+                       designated=DESIGNATED)
+check("timeline milestone 1974-06 labelled June 2024 "
+      "blocks (date geometry)",
+      any("date geometry" in f["text"]
+          for f in _v40.findings),
+      str([f["text"] for f in _v40.findings]))
+_v40b = vs.Violations()
+vs.check_owner_viewing(_v40b, _tl40("2024-06")["shots"], 21,
+                       alignment=_june_al, cues=CUES,
+                       designated=DESIGNATED)
+check("timeline milestone 2024-06 labelled June 2024 "
+      "passes", _v40b.findings == [],
+      str([f["text"] for f in _v40b.findings]))
+check("element bindings: timeline date geometry blocks",
+      any("date geometry" in x
+          for x in _na_mirror.element_binding_problems(
+              _tl40("1974-06"), _june_al,
+              cue_ends={"C1": 10.0})),
+      str(_na_mirror.element_binding_problems(
+          _tl40("1974-06"), _june_al,
+          cue_ends={"C1": 10.0})))
 check("unitgrid unbound state blocks fail-closed",
       bool(findings([shot(
           {"chart": {"total": 100, "reveal": [0.3, 3.0],
@@ -317,6 +517,8 @@ check("word_sync clean headline passes",
 check("word_sync transcript headline blocks",
       bool(_audit("DRIVERS PAID SIX MILLION BARRELS "
                   "QUADRUPLED SEPTEMBER CONFIDENTIAL")))
+check("word_sync 5-word verbatim headline blocks",
+      bool(_audit("DRIVERS PAID SIX MILLION BARRELS")))
 check("word_sync headline over cap blocks",
       bool(_audit("ONE TWO THREE FOUR FIVE SIX SEVEN "
                   "EIGHT NINE")))
@@ -559,7 +761,7 @@ _v = _s15["props"]["value"]
 _l = _s15["props"]["label"]
 check("spec NC2 final_at is spoken onset, label with it, "
       "sync bound",
-      _v["reveal"][0] == 3.0 and _l["reveal"][0] == 0.8
+      _v["reveal"][0] == 3.0 and _l["reveal"][0] == 1.0
       and _v.get("sync", {}).get("word") == "six",
       json.dumps(_s15["props"])[:300])
 _src = _spec_path.read_text()
@@ -760,7 +962,11 @@ _hole_toks = [
     {"token": "take", "words": ["take"], "onset": 482.237,
      "end": 482.637, "atom_first": 1251, "atom_last": 1251},
     {"token": "num<2>", "words": ["two"], "onset": 482.237,
-     "end": 482.637, "atom_first": 1251, "atom_last": 1251}]
+     "end": 482.637, "atom_first": 1251, "atom_last": 1251},
+    {"token": "num<3000000000>", "words": ["three",
+     "billion", "dollars"], "onset": 482.977,
+     "end": 483.497, "atom_first": 1253,
+     "atom_last": 1253}]
 _hole_al = {"tokens": _hole_toks}
 check("E21_51 reveal at hole midpoint passes",
       _na.element_binding_problems(
@@ -881,6 +1087,56 @@ with tempfile.TemporaryDirectory() as tmp:
           and any(e.get("leader") for e in _mech),
           json.dumps(_mech)[:300])
 
+# Diagram sub paint window in the manifest layout paints
+# from: sub_at 3.88 at 30fps -> frame 116, title at step.
+_dg = {"shots": [{
+    "shot_id": "T-DG3", "template": "PhotoFull",
+    "start": 0.0, "duration_s": 12.0,
+    "asset": {"file": "a1.jpg"},
+    "props": {"diagram": {
+        "layout": "chain", "title": "FOLLOW THE PAYMENT",
+        "titleAt": 0.1, "purpose": "flow",
+        "nodes": [
+            {"text": "DRIVERS", "sub": "$11.65",
+             "sub_at": 3.88,
+             "sub_sync": {"cue": "C1", "word": "eleven",
+                          "onset_s": 3.88}},
+            {"text": "HOUSEHOLDS", "sub": "PUMP"},
+            {"text": "IMPORTERS", "sub": "BORROW"}],
+        "steps": [2.8, 6.0, 8.0],
+        "step_anchors": [
+            {"cue": "C1", "word": "driver",
+             "onset_s": 2.8},
+            {"cue": "C1", "word": "household",
+             "onset_s": 6.0},
+            {"cue": "C1", "word": "country",
+             "onset_s": 8.0}],
+        "out": 12.0}}}]}
+with tempfile.TemporaryDirectory() as tmp:
+    _sp, _mp = Path(tmp) / "s.json", Path(tmp) / "m.json"
+    _sp.write_text(json.dumps(_dg))
+    _r = subprocess.run(
+        ["node", "tools/build_manifest.mjs", str(_sp),
+         str(_mp), "1920", "1080", "30"],
+        cwd=HERE.parent, capture_output=True, text=True)
+    _m = json.loads(_mp.read_text()) \
+        if _r.returncode == 0 else {}
+    _els = (_m.get("shots") or [{}])[0].get("elements", [])
+    _sub_el = next((e for e in _els
+                    if e.get("role") == "diagram-node-sub"
+                    and e.get("text") == "$11.65"), {})
+    _title_el = next((e for e in _els
+                      if e.get("role")
+                      == "diagram-node-title"
+                      and e.get("text") == "DRIVERS"), {})
+    check("diagram sub paints from sub_at frame, title "
+          "from step frame",
+          (_sub_el.get("frames") or {}).get("from") == 116
+          and (_title_el.get("frames") or {}).get("from")
+          == 84,
+          f"{_sub_el.get('frames')} "
+          f"{_title_el.get('frames')} {_r.stderr[-200:]}")
+
 # Advisory small-speaker: the binding ratio form is --mix
 # (delivered film), never raw stems alone (round 3:
 # raw -21.58 FAIL vs mix -13.83 PASS on the same film).
@@ -920,6 +1176,53 @@ _ci = (HERE.parents[2] / ".github" / "workflows"
        / "ci.yml").read_text()
 check("suite wired into CI",
       "e21r2_root_gates_negative_tests" in _ci)
+
+# --- E21 visual round: A1 digit-year label + diagram
+# titleAt first-reveal (both gates demonstrably wrong) ---
+def _a1_findings(label):
+    _shot = {"shot_id": "E21_40", "template": "TimelineChart2",
+             "start": 0.0, "end": 10.0, "duration_s": 10.0,
+             "narration": {"cue_ids": ["C1"]},
+             "props": {"chart": {"milestones": [{
+                 "at": "2024-06", "label": label, "cue": "C1",
+                 "anchor": "June two thousand twenty-four",
+                 "anchor_onset_s": 1.0,
+                 "reveal": [1.0, 1.7]}]}}}
+    _cues = {"C1": {"id": "C1", "span_start": 0.0,
+                    "span_end": 10.0,
+                    "text": "In June two thousand twenty-four "
+                            "posts claimed it had expired"}}
+    _v = vs.Violations()
+    vs.check_mechanism_bindings(_v, _shot, _cues, 0.25)
+    return [f["text"] for f in _v.findings]
+
+
+check("A1 month+digit-year label binds spoken year",
+      not any("anchor-label-mismatch" in f
+              for f in _a1_findings("JUNE 2024")),
+      str(_a1_findings("JUNE 2024")))
+check("A1 wrong digit year still blocks",
+      any("anchor-label-mismatch" in f
+          for f in _a1_findings("JUNE 1974")),
+      str(_a1_findings("JUNE 1974")))
+check("A1 bare digit year alone still blocks",
+      any("anchor-label-mismatch" in f
+          for f in _a1_findings("2024")),
+      str(_a1_findings("2024")))
+_dg_props = {"statement": {"text": "ONE MEASURE MOVES",
+                           "groups": [{"text": "ONE MEASURE",
+                                       "at": 0.71}]},
+             "diagram": {"layout": "chain",
+                         "title": "ONE MEASURE MOVES",
+                         "titleAt": 0.1, "steps": [2.98]}}
+check("first-reveal counts diagram titleAt",
+      min(vs._first_reveal_times(_dg_props)) == 0.1,
+      str(vs._first_reveal_times(_dg_props)))
+_dg_late = copy.deepcopy(_dg_props)
+_dg_late["diagram"]["titleAt"] = 0.9
+check("first-reveal late titleAt still late",
+      min(vs._first_reveal_times(_dg_late)) > 0.5,
+      str(vs._first_reveal_times(_dg_late)))
 
 print(f"\ne21r2_root_gates: "
       f"{'ALL PASS' if not FAILURES else FAILURES}")
