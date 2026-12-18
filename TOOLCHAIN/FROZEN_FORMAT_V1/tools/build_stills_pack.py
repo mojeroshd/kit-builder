@@ -33,9 +33,16 @@ Exit 0 on success; 1 when any shot lacks a still or an input is
 unreadable.
 """
 import argparse
+import fcntl
 import hashlib
 import json
+import math
+import os
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -132,15 +139,22 @@ def shot_stills(stills_dir: Path, shot_ids):
     by_id = {}
     files = [p for p in sorted(stills_dir.iterdir())
              if p.is_file() and p.suffix.lower() in EXTS]
-    for sid in sorted(shot_ids, key=len, reverse=True):
-        for p in files:
-            stem = p.name[: -len(p.suffix)]
-            if stem == sid:
-                by_id.setdefault(sid, []).append(("", p))
-            elif stem.startswith(sid) and len(stem) > len(sid) \
-                    and not stem[len(sid)].isalnum():
-                label = stem[len(sid):].lstrip("_- ")
-                by_id.setdefault(sid, []).append((label, p))
+    # Opus PR8 dedupe: each file belongs to ONE shot, the
+    # longest matching shot_id — a prefix shot must not also
+    # claim another shot's still.
+    for p in files:
+        stem = p.name[: -len(p.suffix)]
+        matches = [sid for sid in shot_ids
+                   if stem == sid or (
+                       stem.startswith(sid)
+                       and len(stem) > len(sid)
+                       and not stem[len(sid)].isalnum())]
+        if not matches:
+            continue
+        sid = max(matches, key=len)
+        label = "" if stem == sid else \
+            stem[len(sid):].lstrip("_- ")
+        by_id.setdefault(sid, []).append((label, p))
     for sid in by_id:
         by_id[sid].sort(key=lambda lp: (_still_rank(lp[0]),
                                         lp[1].name))
@@ -187,8 +201,232 @@ def shot_window_s(shot, fps):
     over every row."""
     if shot.get("start") is not None and shot.get("end") is not None:
         return float(shot["start"]), float(shot["end"])
+    if fps is None:
+        raise ValueError(
+            "frame-dialect shot window but manifest env.fps "
+            "is missing or invalid; refusing to guess")
     return (shot.get("start_frame", 0) / fps,
             shot.get("end_frame", 0) / fps)
+
+
+def manifest_fps(manifest):
+    """The manifest's declared fps as a positive float, or
+    None when absent/invalid. No silent default: the
+    post-render pack converts shot frames to film seconds,
+    so a missing value must stop the run, not become 30."""
+    fps = (manifest.get("env") or {}).get("fps")
+    if isinstance(fps, bool) or not isinstance(fps, (int, float)):
+        return None
+    fps = float(fps)
+    return fps if math.isfinite(fps) and fps > 0 else None
+
+
+def measured_film_fps(path):
+    """The film file's own frame rate, or None when it
+    cannot be measured. avg_frame_rate is the authority
+    (as in final_gates); some muxes report it as 0/0 while
+    r_frame_rate carries the rate, so fall back to that."""
+    for field in ("avg_frame_rate", "r_frame_rate"):
+        r = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0",
+             "-show_entries", f"stream={field}",
+             "-of", "csv=p=0", str(path)],
+            capture_output=True, text=True)
+        if r.returncode != 0:
+            continue
+        try:
+            num, _, den = (r.stdout or "").strip().partition("/")
+            fps = float(num) / float(den or 1)
+        except (TypeError, ValueError, ZeroDivisionError):
+            continue
+        if math.isfinite(fps) and fps > 0:
+            return fps
+    return None
+
+
+def sample_times(a0, b0, fps):
+    """(label, t) probe times for one shot, every t inside
+    [a0, b0) and every extracted frame from inside the
+    shot. The nominal probes (start+12f, mid, end-13f)
+    fall outside a shot shorter than ~25 frames — its
+    start probe lands in the NEXT shot and its final probe
+    in the previous one — so clamp each probe into the
+    shot. The clamp ceiling is b0 - 1/fps, not b0: ffmpeg
+    input-seek returns the first frame starting at or
+    after t, so a probe in the shot's last frame interval
+    (b0 - 1/fps, b0) still grabs the next shot's first
+    frame. A window shorter than one film frame has no
+    probe that can guarantee an in-shot frame, so it
+    raises instead of sampling a neighbour."""
+    lo, hi = max(0.0, a0), b0 - 1 / fps
+    # A one-frame window is valid: its sole frame is every
+    # probe. Float subtraction can put hi a hair below lo
+    # for frame-dialect bounds (f/fps vs (f+1)/fps - 1/fps),
+    # so tolerate that epsilon; a truly shorter window
+    # still raises.
+    if hi < lo - 1e-9:
+        raise ValueError(
+            f"shot window [{a0}, {b0}) is shorter than one "
+            f"film frame at {fps:g} fps")
+    hi = max(hi, lo)
+    probes = [(lab, min(max(t, lo), hi)) for lab, t in
+              (("start", a0 + 12 / fps), ("mid", (a0 + b0) / 2),
+               ("final", b0 - 13 / fps))]
+    if not (probes[0][1] <= probes[1][1] <= probes[2][1]):
+        # Short shot: the nominal start/final offsets cross.
+        # Spread the probes chronologically over the frames
+        # that exist, final on the latest eligible frame.
+        probes = [("start", lo), ("mid", (lo + hi) / 2),
+                  ("final", hi)]
+    return probes
+
+
+def seek_arg(t):
+    """ffmpeg -ss argument for probe time t, floored to
+    microseconds (CR8 one-frame probe): formatting t with
+    %.6f ROUNDS, so a frame-boundary probe (2/30 s) became
+    0.066667 — past frame 2's PTS, where at-or-after seek
+    semantics would return frame 3 under frame 2's shot id.
+    Flooring keeps seek <= the intended frame's PTS and
+    still far past the previous frame's."""
+    return f"{math.floor(t * 1e6) / 1e6:.6f}"
+
+
+def pack_stills_problems(pack, actual_by_name):
+    """[] when the stills a consumer is about to judge are
+    exactly the stills the pack recorded (CR8): every
+    shots_detail stills_sha256 entry present with matching
+    hash, no extra still the pack does not show. A pack
+    without stills_sha256 is a problem, never a skip —
+    absence is not a pass. actual_by_name: {name: sha256}
+    of the files the consumer rescanned."""
+    expected = {}
+    for detail in (pack or {}).get("shots_detail") or []:
+        hashes = detail.get("stills_sha256") \
+            if isinstance(detail, dict) else None
+        if not isinstance(hashes, dict) or not hashes:
+            return [f"pack shot "
+                    f"{(detail or {}).get('shot_id')!r} "
+                    f"records no stills_sha256 — the pack "
+                    f"cannot prove which stills it shows"]
+        for name, digest in hashes.items():
+            if name in expected \
+                    and expected[name] != digest:
+                return [f"pack records conflicting hashes "
+                        f"for still {name}"]
+            expected[name] = digest
+    if not expected:
+        return ["pack records no stills_sha256 entries"]
+    problems = []
+    for name in sorted(expected):
+        if name not in actual_by_name:
+            problems.append(
+                f"still {name} in the pack is missing "
+                f"from the judged stills")
+        elif actual_by_name[name] != expected[name]:
+            problems.append(
+                f"still {name} changed after the pack "
+                f"was built (pack hash "
+                f"{expected[name][:12]}…, judged hash "
+                f"{str(actual_by_name[name])[:12]}…)")
+    for name in sorted(actual_by_name):
+        if name not in expected:
+            problems.append(
+                f"still {name} would be judged but the "
+                f"pack does not show it")
+    return problems
+
+
+def _pack_referenced_names(pack):
+    """(sheet/questions names, film-still names) a pack
+    references — the files a reader holding that pack.json
+    must still find on disk."""
+    top, stills = set(), set()
+    if not isinstance(pack, dict):
+        return top, stills
+    for rec in pack.get("sheets") or []:
+        if isinstance(rec, dict) \
+                and isinstance(rec.get("file"), str):
+            top.add(rec["file"])
+    if isinstance(pack.get("questions_file"), str):
+        top.add(pack["questions_file"])
+    for detail in pack.get("shots_detail") or []:
+        if isinstance(detail, dict):
+            for name in detail.get("stills") or []:
+                if isinstance(name, str):
+                    stills.add(name)
+    return top, stills
+
+
+def publish(staging, out_dir, sheet_names, film_mode,
+            questions_name="questions.json"):
+    """Move one invocation's staged pack into out_dir as
+    one generation (CR8). Content files carry their hash
+    in their name (sheet-00-<sha>.jpg, questions-<sha>
+    .json, <sid>__<lab>-<sha>.png), so a new generation
+    never overwrites a file the previous pack.json
+    references; pack.json — replaced last, atomically —
+    is the single commit point. A crash before it leaves
+    the previous generation fully coherent; a crash after
+    it leaves the new one coherent. Pruning runs only
+    after the commit and keeps files referenced by the
+    new pack OR the previous pack (a reader who already
+    read the old pack.json still finds its files), so
+    retention is bounded at two generations. The writer
+    lock serializes publishers; readers need no lock
+    because referenced files are immutable."""
+    fd = os.open(out_dir, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        try:
+            old_pack = json.loads(
+                (out_dir / "pack.json").read_bytes())
+        except (OSError, ValueError):
+            old_pack = None
+        old_top, old_stills = _pack_referenced_names(
+            old_pack)
+        new_pack = json.loads(
+            (staging / "pack.json").read_bytes())
+        new_top, new_stills = _pack_referenced_names(
+            new_pack)
+        if film_mode:
+            dest = out_dir / "film-stills"
+            dest.mkdir(exist_ok=True)
+            for p in sorted((staging / "film-stills").iterdir()):
+                os.replace(p, dest / p.name)
+        for name in sheet_names:
+            os.replace(staging / name, out_dir / name)
+        os.replace(staging / questions_name,
+                   out_dir / questions_name)
+        # Commit point: everything the new pack references
+        # is already in place under immutable names.
+        os.replace(staging / "pack.json", out_dir / "pack.json")
+        # Prune only after the commit, keeping the previous
+        # generation's referenced files for in-flight
+        # readers. A pre-render pack still removes an
+        # earlier film pack's film-stills (Opus PR8 stale
+        # cleanup): they must not sit beside its null film
+        # hash once the new pack is the published one.
+        dest = out_dir / "film-stills"
+        if dest.is_dir():
+            keep = (new_stills | old_stills) if film_mode \
+                else set()
+            for p in dest.iterdir():
+                if p.name not in keep and (p.is_file()
+                                           or p.is_symlink()):
+                    p.unlink()
+        keep_top = new_top | old_top
+        for p in out_dir.iterdir():
+            if p.name in keep_top or not p.is_file():
+                continue
+            if re.fullmatch(r"sheet-\d+(?:-[0-9a-f]+)?\.jpg",
+                            p.name) \
+                    or re.fullmatch(
+                        r"questions(?:-[0-9a-f]+)?\.json",
+                        p.name):
+                p.unlink()
+    finally:
+        os.close(fd)
 
 
 def texts_of(manifest_shot):
@@ -336,13 +574,7 @@ def main() -> int:
         shotlist = json.loads(shotlist_raw)
         cues_raw = Path(args.cues).read_bytes()
         cues = json.loads(cues_raw)
-        film_sha256 = None
-        if args.film:
-            h = hashlib.sha256()
-            with open(args.film, "rb") as fh:
-                for chunk in iter(lambda: fh.read(1 << 20), b""):
-                    h.update(chunk)
-            film_sha256 = h.hexdigest()
+        film_sha256 = None  # hashed from the snapshot below
     except (OSError, ValueError) as exc:
         print(f"build_stills_pack: cannot read inputs: {exc}")
         return 1
@@ -352,87 +584,266 @@ def main() -> int:
 
     shots = shotlist.get("shots", [])
     ids = [s["shot_id"] for s in shots]
-    by_shot = shot_stills(stills_dir, ids)
-    missing = [sid for sid in ids if sid not in by_shot]
-    if missing:
-        print("build_stills_pack: FAIL — shots without stills: "
-              + ", ".join(missing))
+    if len(set(ids)) != len(ids):
+        dup = sorted({i for i in ids if ids.count(i) > 1})
+        print("build_stills_pack: FAIL — duplicate "
+              f"shot_id(s) in shotlist: {', '.join(dup)}")
         return 1
+    if args.film:
+        # Post-render pack (CR27): the reviewed stills ARE
+        # frames of --film, extracted here (start+12f, mid,
+        # end-13f, clamped inside the shot); --stills-dir is
+        # not trusted to match it. Shot frames become film
+        # seconds at the film's MEASURED rate: the manifest
+        # must declare an fps and the film must agree with
+        # it (final_gates' 0.01 tolerance), else the probes
+        # would silently land in neighbouring shots.
+        declared = manifest_fps(manifest)
+        if declared is None:
+            print("build_stills_pack: FAIL — manifest env.fps "
+                  "is missing or invalid; refusing to guess "
+                  "the film frame rate")
+            return 1
+        fps = measured_film_fps(args.film)
+        if fps is None:
+            print("build_stills_pack: FAIL — cannot measure "
+                  "the frame rate of --film")
+            return 1
+        if abs(fps - declared) > 0.01:
+            print(f"build_stills_pack: FAIL — film fps "
+                  f"{fps:.3f} != manifest fps {declared:g}; "
+                  f"refusing to extract at either rate")
+            return 1
+    else:
+        # Pre-render pack: fps only labels frame-dialect
+        # shot windows; no film exists to measure yet.
+        # Never guess it: seconds-dialect windows need no
+        # fps, frame-dialect windows fail in shot_window_s.
+        fps = manifest_fps(manifest)
 
-    sentences = cue_texts(cues)
-    man = {s["shot_id"]: s for s in manifest.get("shots", [])}
-    fps = (manifest.get("env") or {}).get("fps", 30)
+    # Per-invocation staging inside out_dir (same
+    # filesystem, so publish is rename-only): concurrent
+    # builds sharing out_dir extract and assemble apart,
+    # and a failed build leaves the published pack intact.
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        staging = Path(tempfile.mkdtemp(
+            prefix=".build-stills-pack-", dir=out_dir))
+    except OSError as exc:
+        print(f"build_stills_pack: cannot create staging "
+              f"in {out_dir}: {exc}")
+        return 1
+    _UNOPENABLE.clear()
+    try:
+        film_path = args.film
+        if args.film:
+            # One stable film instance: snapshot the bytes
+            # first, then hash, probe and extract from the
+            # snapshot only. A re-render replacing --film
+            # mid-run can no longer put replacement frames
+            # under the original digest (or vice versa).
+            snap = staging / ("film-snapshot"
+                              + Path(args.film).suffix)
+            try:
+                shutil.copyfile(args.film, snap)
+            except OSError as exc:
+                print(f"build_stills_pack: FAIL — cannot "
+                      f"snapshot --film: {exc}")
+                return 1
+            film_path = str(snap)
+            h = hashlib.sha256()
+            with open(snap, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1 << 20), b""):
+                    h.update(chunk)
+            film_sha256 = h.hexdigest()
+            fps = measured_film_fps(film_path)
+            if fps is None or abs(fps - declared) > 0.01:
+                print("build_stills_pack: FAIL — snapshot "
+                      "frame rate does not match the "
+                      "manifest; refusing to extract")
+                return 1
+            extract_dir = staging / "film-stills"
+            extract_dir.mkdir()
+            # by_shot comes from the paths extracted by THIS
+            # invocation, never from rescanning a retained
+            # directory: a stale still from another film
+            # (e.g. N1__final-old.png) must not be admitted.
+            by_shot = {}
+            for s in shots:
+                sid = s["shot_id"]
+                try:
+                    a0, b0 = shot_window_s(s, fps)
+                except ValueError as exc:
+                    print(f"build_stills_pack: FAIL — {sid}: "
+                          f"{exc}")
+                    return 1
+                try:
+                    samples = sample_times(a0, b0, fps)
+                except ValueError as exc:
+                    print(f"build_stills_pack: FAIL — {sid}: "
+                          f"{exc}")
+                    return 1
+                entries = []
+                for lab, t in samples:
+                    if not a0 <= t < b0:
+                        print(f"build_stills_pack: FAIL — "
+                              f"{sid} {lab} sample {t:.3f}s "
+                              f"outside shot [{a0:.3f}, "
+                              f"{b0:.3f})")
+                        return 1
+                    # Shot ids are shotlist data, never a
+                    # filesystem path: reject separators /
+                    # traversal and enforce containment at
+                    # the write boundary.
+                    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", sid) \
+                            or ".." in sid:
+                        print(f"build_stills_pack: FAIL — "
+                              f"unsafe shot_id {sid!r}")
+                        return 1
+                    png = extract_dir / f"{sid}__{lab}.png"
+                    if png.resolve().parent != extract_dir.resolve():
+                        print(f"build_stills_pack: FAIL — "
+                              f"shot_id {sid!r} escapes the "
+                              f"pack tree")
+                        return 1
+                    r = subprocess.run(
+                        ["ffmpeg", "-v", "error", "-y",
+                         "-ss", seek_arg(t), "-i", film_path,
+                         "-frames:v", "1", str(png)],
+                        capture_output=True)
+                    if r.returncode != 0 or not png.exists():
+                        print(f"build_stills_pack: FAIL — no "
+                              f"frame of --film at {t:.3f}s "
+                              f"for {sid} {lab}")
+                        return 1
+                    # Content-addressed name (CR8 publish
+                    # as one generation): a later pack can
+                    # never overwrite this frame under a
+                    # pack.json that references it.
+                    digest = sha256_bytes(png.read_bytes())
+                    named = extract_dir / (
+                        f"{sid}__{lab}-{digest[:12]}.png")
+                    os.replace(png, named)
+                    entries.append((lab, named))
+                by_shot[sid] = entries
+        else:
+            # Snapshot pre-render stills into staging: hash
+            # and sheet must read the same bytes, even if
+            # the caller replaces a still mid-build.
+            snap_dir = staging / "stills-snapshot"
+            snap_dir.mkdir()
+            by_shot = {}
+            for sid, entries in shot_stills(
+                    stills_dir, ids).items():
+                staged = []
+                for lab, p in entries:
+                    dest = snap_dir / p.name
+                    if not dest.exists():
+                        shutil.copyfile(p, dest)
+                    staged.append((lab, dest))
+                by_shot[sid] = staged
+        missing = [sid for sid in ids if sid not in by_shot]
+        if missing:
+            print("build_stills_pack: FAIL — shots without "
+                  "stills: " + ", ".join(missing))
+            return 1
 
-    rows = []
-    shots_detail = []
-    for shot in shots:
-        sid = shot["shot_id"]
-        start, end = shot_window_s(shot, fps)
-        says = " ".join(sentences.get(i, "") for i in
-                        shot_sentence_ids(shot))
-        row_h = ROW_TITLE_H + THUMB_H + 6 + STRIP_H + ROW_GAP
-        rows.append((sid, shot.get("template", ""),
-                     f"{start:.1f}s–{end:.1f}s", row_h,
-                     by_shot[sid], says.strip()))
-        shots_detail.append({
-            "shot_id": sid, "template": shot.get("template", ""),
-            "span": f"{start:.1f}s–{end:.1f}s",
-            "says": says.strip(),
-            "stills": [p.name for _label, p in by_shot[sid]]})
+        sentences = cue_texts(cues)
+        rows = []
+        shots_detail = []
+        for shot in shots:
+            sid = shot["shot_id"]
+            try:
+                start, end = shot_window_s(shot, fps)
+            except ValueError as exc:
+                print(f"build_stills_pack: FAIL — {sid}: {exc}")
+                return 1
+            says = " ".join(sentences.get(i, "") for i in
+                            shot_sentence_ids(shot))
+            row_h = ROW_TITLE_H + THUMB_H + 6 + STRIP_H + ROW_GAP
+            rows.append((sid, shot.get("template", ""),
+                         f"{start:.1f}s–{end:.1f}s", row_h,
+                         by_shot[sid], says.strip()))
+            shots_detail.append({
+                "shot_id": sid,
+                "template": shot.get("template", ""),
+                "span": f"{start:.1f}s–{end:.1f}s",
+                "says": says.strip(),
+                "stills": [p.name
+                           for _label, p in by_shot[sid]],
+                # Frame bytes bound into pack.json: a mixed
+                # or interrupted publish is detectable by
+                # hash, never silently coherent.
+                "stills_sha256": {
+                    p.name: sha256_bytes(p.read_bytes())
+                    for _label, p in by_shot[sid]}})
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    per_sheet = 3
-    sheet_records = []
-    for i in range(0, len(rows), per_sheet):
-        chunk = rows[i:i + per_sheet]
-        name = f"sheet-{i // per_sheet:02d}.jpg"
-        header = (f"STILLS PACK — shots "
-                  f"{chunk[0][0]} … {chunk[-1][0]} "
-                  f"({len(rows)} shots total)")
-        draw_sheet(chunk, out_dir / name, header)
-        sheet_records.append({
-            "file": name,
-            "sha256": sha256_bytes((out_dir / name).read_bytes())})
+        per_sheet = 3
+        sheet_records = []
+        for i in range(0, len(rows), per_sheet):
+            chunk = rows[i:i + per_sheet]
+            header = (f"STILLS PACK — shots "
+                      f"{chunk[0][0]} … {chunk[-1][0]} "
+                      f"({len(rows)} shots total)")
+            tmp_sheet = staging / f".sheet-{i // per_sheet:02d}.jpg"
+            draw_sheet(chunk, tmp_sheet, header)
+            digest = sha256_bytes(tmp_sheet.read_bytes())
+            # Content-addressed (CR8): see publish().
+            name = (f"sheet-{i // per_sheet:02d}"
+                    f"-{digest[:12]}.jpg")
+            os.replace(tmp_sheet, staging / name)
+            sheet_records.append({
+                "file": name, "sha256": digest})
 
-    questions = build_questions(manifest, shotlist, cues, by_shot)
-    q_bytes = (json.dumps({"questions": questions}, indent=1,
-                          ensure_ascii=False) + "\n").encode()
-    (out_dir / "questions.json").write_bytes(q_bytes)
+        questions = build_questions(manifest, shotlist, cues,
+                                    by_shot)
+        q_bytes = (json.dumps({"questions": questions},
+                              indent=1, ensure_ascii=False)
+                   + "\n").encode()
+        q_digest = sha256_bytes(q_bytes)
+        questions_name = f"questions-{q_digest[:12]}.json"
+        (staging / questions_name).write_bytes(q_bytes)
 
-    pack = {
-        "tool": "build_stills_pack.py",
-        "inputs": {
-            "manifest_sha256": sha256_bytes(manifest_raw),
-            "shotlist_sha256": sha256_bytes(shotlist_raw),
-            "cues_sha256": sha256_bytes(cues_raw),
-            # Pre-render pack: no film exists yet, explicit
-            # null. Post-render pack (--film): the exact film
-            # bytes hashed above; scripts/release_evidence_gate.py
-            # refuses null/other-film at release (2026-12-16).
-            "film_sha256": film_sha256},
-        "shots": len(rows),
-        "shots_detail": shots_detail,
-        "sheets": sheet_records,
-        "questions_file": "questions.json",
-        "questions_sha256": sha256_bytes(q_bytes),
-        "questions": len(questions),
-    }
-    pack_bytes = (json.dumps(pack, indent=1) + "\n").encode()
-    (out_dir / "pack.json").write_bytes(pack_bytes)
-    print(f"stills pack: {len(rows)} shots, "
-          f"{len(sheet_records)} sheets, {len(questions)} muted-"
-          f"probe questions; pack_sha256 "
-          f"{sha256_bytes(pack_bytes)}")
-    if _UNOPENABLE:
-        # v2.11 (Class M1, F-45): the pack was written, but it
-        # does not show every still — the build is INCOMPLETE
-        # (exit 3) and no consumer may treat it as complete.
-        print(f"INCOMPLETE: {len(_UNOPENABLE)} still(s) could "
-              f"not be opened and are missing from the "
-              f"sheets: {', '.join(_UNOPENABLE)}")
-        return 3
-    return 0
-
+        pack = {
+            "tool": "build_stills_pack.py",
+            "inputs": {
+                "manifest_sha256": sha256_bytes(manifest_raw),
+                "shotlist_sha256": sha256_bytes(shotlist_raw),
+                "cues_sha256": sha256_bytes(cues_raw),
+                # Pre-render pack: no film exists yet,
+                # explicit null. Post-render pack (--film):
+                # the exact film bytes hashed above;
+                # scripts/release_evidence_gate.py refuses
+                # null/other-film at release (2026-12-16).
+                "film_sha256": film_sha256},
+            "shots": len(rows),
+            "shots_detail": shots_detail,
+            "sheets": sheet_records,
+            "questions_file": questions_name,
+            "questions_sha256": q_digest,
+            "questions": len(questions),
+        }
+        pack_bytes = (json.dumps(pack, indent=1)
+                      + "\n").encode()
+        (staging / "pack.json").write_bytes(pack_bytes)
+        if _UNOPENABLE:
+            # Incomplete sheets never publish: the previous
+            # pack stays untouched (exit 3, INCOMPLETE).
+            print(f"INCOMPLETE: {len(_UNOPENABLE)} still(s) "
+                  f"could not be opened and are missing from "
+                  f"the sheets: {', '.join(_UNOPENABLE)}; "
+                  f"existing pack left untouched")
+            return 3
+        publish(staging, out_dir,
+                [r["file"] for r in sheet_records],
+                bool(args.film), questions_name)
+        print(f"stills pack: {len(rows)} shots, "
+              f"{len(sheet_records)} sheets, "
+              f"{len(questions)} muted-probe questions; "
+              f"pack_sha256 {sha256_bytes(pack_bytes)}")
+        return 0
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
 
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -379,9 +379,50 @@ _tp["statement"] = {
     "headline": True,
     "groups": [{"text": "x", "at": 0.5}]}
 _runs.append(shot(_tp, sid="E21_09"))
+# CR8: clean_props carries a diagram layout, which
+# suppresses the statement before paint — that unpainted
+# transcript must not count. Removing the diagram paints
+# it, and the share cap blocks again.
+check("diagram-suppressed transcript not counted",
+      not any("narration-overlap" in f
+              for f in findings(_runs)),
+      str(findings(_runs)))
+del _tp["diagram"]
 check("transcript-run share cap blocks",
       any("narration-overlap" in f for f in findings(_runs)),
       str(findings(_runs)))
+# CR PR #8: the diagram layout suppresses the statement
+# but paints diagram.title as the headline — the painted
+# title is judged with the headline rules (incl. the
+# 4-word verbatim leg), never skipped with the statement.
+_paper_cues = {"C1": {"id": "C1", "span_start": 0.0,
+                      "span_end": 10.0,
+                      "text": "that is the story you have "
+                              "heard now look at the paper "
+                              "in december"}}
+
+
+def _title_findings(title):
+    p = clean_props()
+    p["statement"] = {"text": "QUIET HEADLINE",
+                      "headline": True,
+                      "groups": [{"text": "QUIET HEADLINE",
+                                  "at": 0.5}]}
+    p["diagram"]["title"] = title
+    v = vs.Violations()
+    vs.check_owner_viewing(
+        v, [shot(p, sid="E22_01")], 22, alignment=ALIGNMENT,
+        cues=_paper_cues, designated=DESIGNATED)
+    return [f["text"] for f in v.findings]
+
+
+check("painted diagram title transcript blocks (ep22)",
+      any("narration-overlap" in f
+          for f in _title_findings("NOW LOOK AT THE PAPER")),
+      str(_title_findings("NOW LOOK AT THE PAPER")))
+check("innocuous painted diagram title passes (ep22)",
+      _title_findings("THE DEAL") == [],
+      str(_title_findings("THE DEAL")))
 check("diagram None anchor blocks",
       bool(mutated(lambda p: p["diagram"].update(
           step_anchors=[None, p["diagram"]
@@ -702,7 +743,8 @@ _mod_spec.loader.exec_module(_mod)
 class _H:
     @staticmethod
     def W_at(cue, token, start, after=-1):
-        return {"six": 3.0, "america": 0.5}.get(token.lower(), 1.0)
+        return {"six": 3.0, "america": 0.5,
+                "barrels": 3.6}.get(token.lower(), 1.0)
 
     @staticmethod
     def W_end(cue, token, start, after=-1):
@@ -761,7 +803,8 @@ _v = _s15["props"]["value"]
 _l = _s15["props"]["label"]
 check("spec NC2 final_at is spoken onset, label with it, "
       "sync bound",
-      _v["reveal"][0] == 3.0 and _l["reveal"][0] == 1.0
+      _v["reveal"][0] == 3.0 and _l["reveal"][0] == 3.6
+      and _l["reveal"][0] >= _v["reveal"][0]
       and _v.get("sync", {}).get("word") == "six",
       json.dumps(_s15["props"])[:300])
 _src = _spec_path.read_text()
@@ -978,6 +1021,88 @@ check("reveal at hole end + tol fails (midpoint judge)",
       bool(_na.element_binding_problems(
           {"shots": [_late]}, _hole_al,
           cue_ends={"E21_080": 487.937})))
+# CR8: "two through three billion" — the $2-3B reveal
+# bound to the lower bound "two" is the same spoken range,
+# not a different number (validator already accepts it).
+_through_shot = {"shot_id": "E22_01", "start": 0.0,
+                 "end": 8.0, "template": "NumberCard2",
+                 "props": {"value": {
+                     "text": "$2-3B", "reveal": [1.0, 1.35],
+                     "sync": {"cue": "C1", "word": "two"}}}}
+_through_toks = [
+    {"token": "num<2>", "words": ["two"], "onset": 1.0,
+     "end": 1.3},
+    {"token": "through", "words": ["through"],
+     "onset": 1.3, "end": 1.6},
+    {"token": "num<3000000000>",
+     "words": ["three", "billion"], "onset": 1.6,
+     "end": 2.4}]
+check("range reveal bound to lower bound via through",
+      _na.element_binding_problems(
+          {"shots": [_through_shot]},
+          {"tokens": _through_toks},
+          cue_ends={"C1": 8.0}) == [])
+# Opus PR8: an unrelated preceding number ("five countries,
+# $950B") is NOT a range lower bound — only a to/through
+# connector or the displayed range's own lower bound carries
+# the reveal. Both mirrors (validator + narration_alignment).
+_prec_shot = {"shot_id": "E22_02", "start": 0.0, "end": 8.0,
+              "template": "NumberCard2",
+              "narration": {"cue_id": "C1"},
+              "props": {"value": {
+                  "text": "$950B", "reveal": [1.0, 1.35],
+                  "sync": {"cue": "C1", "word": "five"}}}}
+_prec_toks = [
+    {"token": "num<5>", "words": ["five"], "onset": 1.0,
+     "end": 1.3},
+    {"token": "and", "words": ["and"],
+     "onset": 1.3, "end": 1.8},
+    {"token": "num<950000000000>", "words": ["nine",
+     "hundred", "fifty", "billion"], "onset": 3.0,
+     "end": 3.8}]
+check("unrelated preceding number blocks (alignment mirror)",
+      bool(_na.element_binding_problems(
+          {"shots": [_prec_shot]}, {"tokens": _prec_toks},
+          cue_ends={"C1": 8.0})))
+_vp = vs.Violations()
+vs.check_owner_viewing(_vp, [_prec_shot], 22,
+                       alignment={"tokens": _prec_toks},
+                       cues={}, designated={})
+check("unrelated preceding number blocks (validator mirror)",
+      any("sync offset" in f["text"]
+          or "different spoken number" in f["text"]
+          for f in _vp.findings),
+      str([f["text"] for f in _vp.findings]))
+# Opus PR8: base None (unreadable figure) must report, never
+# crash formatting {base:g} in spoken_check.
+_none_shot = _copy.deepcopy(_prec_shot)
+_none_shot["props"]["value"]["text"] = "lots"
+try:
+    _none_probs = _na.element_binding_problems(
+        {"shots": [_none_shot]}, {"tokens": _prec_toks},
+        cue_ends={"C1": 8.0})
+    _none_ok = bool(_none_probs)
+except Exception as _e:  # noqa: BLE001
+    _none_ok, _none_probs = False, [repr(_e)]
+check("unreadable figure (base None) reports, no crash",
+      _none_ok, str(_none_probs))
+# Opus PR8: headline titleAt None boundary — anchor exactly
+# at painter default + early_tol is NOT a bound claim, but
+# titleAt null still judges title against measured onset.
+def _headline_none(anc):
+    sl = {"shots": [{
+        "shot_id": "E22_03", "template": "KineticStatement",
+        "start": 0.0, "end": 10.0, "duration_s": 10.0,
+        "props": {"statement": {
+            "text": "SEPTEMBER BILL", "headline": True,
+            "groups": [{"text": "SEPTEMBER BILL",
+                        "at": anc}], "out": 10.0},
+            "diagram": {"title": "SEPTEMBER",
+                        "titleAt": None}}}]}
+    return wsa.audit(sl, _asr, 0.05, 0.2)[0]
+check("headline titleAt None at boundary still judged",
+      any("BEFORE" in x for x in _headline_none(0.3)),
+      str(_headline_none(0.3)))
 _on, _hole = _na._word_onset_rel(_shot, _toks, "eight")
 check("eight does not match seventy-eight",
       _on == 6.0 and _hole is None, f"{_on} {_hole}")

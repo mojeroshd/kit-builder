@@ -1533,6 +1533,10 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
             # shares only the month and blocks.
             shared_numbers = set(_anchor_numbers(anchor)) \
                 & set(_anchor_numbers(str(el_label)))
+            # A digit token is already counted (normalized) in
+            # shared_numbers; never count it twice (CR13).
+            shared = {w for w in shared
+                      if not _re.fullmatch(r"[\d,.']+", w)}
             if len(shared) + len(shared_numbers) < 2:
                 v.add(f"{label}: LABFIX-A1 anchor-label-mismatch: "
                       f"anchor {anchor!r} shares fewer than 2 "
@@ -1934,6 +1938,48 @@ def _display_base_value(value, text):
     return None, None
 
 
+def _range_lower_value(text):
+    """(core, scaled) lower bound of a range text
+    ('$2-3B' -> (2.0, 2e9)), or None. Only this bound —
+    or a to/through connector — makes a preceding spoken
+    number the range's lower bound (Opus PR8)."""
+    if not isinstance(text, str):
+        return None
+    rng = _re.match(
+        r"^\$?\s*([\d,]+(?:\.\d+)?)\s*[-–]\s*"
+        r"\$?\s*([\d,]+(?:\.\d+)?)\s*([%MkKBxX]?)$",
+        text.strip())
+    if not rng:
+        return None
+    scale = _ANCHOR_UNIT_SCALES.get(rng.group(3).upper())
+    if scale is None:
+        return None
+    core = float(rng.group(1).replace(",", ""))
+    return core, core * scale
+
+
+def _diagram_title_at(props):
+    """When layout paints the diagram title: layout.mjs
+    resolveBeat(dg.titleAt ?? 0.1) — null/absent is 0.1 and
+    a {word: i} beat is that word's time (CR14)."""
+    dg = props.get("diagram") or {}
+    if not isinstance(dg, dict) or dg.get("title") is None:
+        return None
+    ta = dg.get("titleAt")
+    if ta is None:
+        return 0.1
+    if isinstance(ta, dict) and isinstance(ta.get("word"), int) \
+            and not isinstance(ta.get("word"), bool):
+        words = props.get("words") or \
+            (props.get("statement") or {}).get("words") or []
+        i = ta["word"]
+        ta = words[i].get("at") if 0 <= i < len(words) \
+            and isinstance(words[i], dict) else None
+    if isinstance(ta, (int, float)) and not isinstance(ta, bool):
+        return float(ta)
+    return None
+
+
 def _first_reveal_times(props):
     """Shot-relative times of the first painted text elements
     (first-reveal offset gate). A diagram's title paints at
@@ -1966,11 +2012,9 @@ def _first_reveal_times(props):
     _dg = props.get("diagram") or {}
     if _dg.get("steps"):
         firsts.append(min(_dg["steps"]))
-    if _dg.get("title"):
-        _ta = _dg.get("titleAt", 0.1)
-        if isinstance(_ta, (int, float)) \
-                and not isinstance(_ta, bool):
-            firsts.append(float(_ta))
+    _ta = _diagram_title_at(props)
+    if _ta is not None:
+        firsts.append(_ta)
     st = props.get("statement") or {}
     if st.get("words"):
         firsts.append(st["words"][0]["at"])
@@ -1979,6 +2023,40 @@ def _first_reveal_times(props):
     elif st.get("reveal"):
         firsts.append(st["reveal"][0])
     return firsts
+
+
+def _headline_is_transcript(text, narr):
+    """Headline transcript rule (statement and painted
+    diagram title alike — never the weaker label rule):
+    >=60% content-word overlap with the shot's narration
+    and (>=7 words or a >=6-word verbatim run), or a
+    >=4-word headline that is 100% verbatim narration
+    (E21_02 'NOW LOOK AT THE PAPER'; the 6/7 caps alone
+    let it pass). Mirror of text_overlap_report's rule."""
+    a_words = _re.findall(r"[a-z0-9']+", (text or "").lower())
+    b_words = _re.findall(r"[a-z0-9']+", (narr or "").lower())
+    a_content = {w for w in a_words
+                 if len(w) >= 3 and w not in _SYNC_STOPWORDS}
+    b_content = {w for w in b_words
+                 if len(w) >= 3 and w not in _SYNC_STOPWORDS}
+    overlap = (len(a_content & b_content)
+               / len(a_content)) if a_content else 0.0
+    run = 0
+    for i in range(len(a_words)):
+        for j in range(len(b_words)):
+            k = 0
+            while i + k < len(a_words) \
+                    and j + k < len(b_words) \
+                    and a_words[i + k] == b_words[j + k]:
+                k += 1
+            run = max(run, k)
+    n_words = len((text or "").split())
+    return bool(
+        overlap >= OVERLAP_CONTENT_FRAC and (
+            n_words >= OVERLAP_TRANSCRIPT_MIN_WORDS
+            or run >= OVERLAP_VERBATIM_RUN_MIN)
+        or ((overlap == 1.0 or not a_content)
+            and n_words >= 4 and run >= 4))
 
 
 def check_owner_viewing(v, shots, ep_num, alignment=None,
@@ -2067,6 +2145,21 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
         sid = s.get("shot_id")
         props = s.get("props") or {}
         st = props.get("statement") or {}
+        # A diagram layout removes the statement before
+        # paint (layout.mjs heroDiagramElements): the
+        # transcript check judges painted text only.
+        _dg = props.get("diagram") or {}
+        _suppressed = _dg.get("layout") is not None
+        # Narration text for the transcript checks below:
+        # the shot's own cues, alignment words as fallback.
+        cue_ids = _shot_cue_ids(s)
+        narr = " ".join(
+            (cues or {}).get(c, {}).get("text", "")
+            for c in cue_ids)
+        if not narr.strip() and tokens:
+            narr = " ".join(
+                str(t.get("token") or "")
+                for _i, t in _shot_alignment(s, tokens))
         if st.get("text"):
             n_words = len(st["text"].split())
             if n_words > cap:
@@ -2075,50 +2168,20 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
                       f"or not) — key claim/number/question "
                       f"only, never a narration transcript",
                       check_id=cid)
-            # Narration overlap, measured against the shot's
-            # own cue text (alignment words as fallback).
-            cue_ids = _shot_cue_ids(s)
-            narr = " ".join(
-                (cues or {}).get(c, {}).get("text", "")
-                for c in cue_ids)
-            if not narr.strip() and tokens:
-                narr = " ".join(
-                    str(t.get("token") or "")
-                    for _i, t in _shot_alignment(s, tokens))
-            if narr.strip():
-                a_words = _re.findall(
-                    r"[a-z0-9']+", st["text"].lower())
-                b_words = _re.findall(
-                    r"[a-z0-9']+", narr.lower())
-                a_content = {w for w in a_words
-                             if len(w) >= 3
-                             and w not in _SYNC_STOPWORDS}
-                b_content = {w for w in b_words
-                             if len(w) >= 3
-                             and w not in _SYNC_STOPWORDS}
-                overlap = (len(a_content & b_content)
-                           / len(a_content)) if a_content else 0.0
-                run = 0
-                for i in range(len(a_words)):
-                    for j in range(len(b_words)):
-                        k = 0
-                        while i + k < len(a_words) \
-                                and j + k < len(b_words) \
-                                and a_words[i + k] == b_words[j + k]:
-                            k += 1
-                        run = max(run, k)
-                if overlap >= OVERLAP_CONTENT_FRAC and (
-                        n_words >= OVERLAP_TRANSCRIPT_MIN_WORDS
-                        or run >= OVERLAP_VERBATIM_RUN_MIN) \
-                        or (overlap == 1.0 and n_words >= 4
-                            and run >= 4):
-                    # The second leg: a 4-5 word headline/
-                    # question that is 100% verbatim
-                    # narration is a transcript (E21_02
-                    # 'NOW LOOK AT THE PAPER'); the 6/7
-                    # caps alone let it pass. Mirror of
-                    # text_overlap_report's rule.
-                    transcript_runs.append(sid)
+            if narr.strip() and not _suppressed and \
+                    _headline_is_transcript(st["text"], narr):
+                transcript_runs.append(sid)
+        if _suppressed and _dg.get("title") \
+                and narr.strip() and sid not in transcript_runs \
+                and _headline_is_transcript(_dg["title"], narr):
+            # The diagram layout suppresses the statement
+            # but paints diagram.title as the headline:
+            # judge the painted title's transcript content
+            # with the headline rules (incl. the 4-word
+            # verbatim leg), never the label rules — an
+            # innocuous caption must not launder a painted
+            # narration transcript (CR PR #8).
+            transcript_runs.append(sid)
         if s.get("template") == "QuoteCard" and s.get("asset"):
             if (props.get("quote") or {}).get("zone") != "lower":
                 v.add(f"{sid}: QuoteCard over a photo must "
@@ -2188,7 +2251,8 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
 
 
 def _claim_states(designated, claim_id, base, tol):
-    if not claim_id or not designated:
+    if base is None or tol is None \
+            or not claim_id or not designated:
         return False
     vals = designated.get(str(claim_id).strip())
     if not vals:
@@ -2202,6 +2266,8 @@ def _spoken_number_windows(shot, tokens, base, tol):
     token ("from $2.90" one ASR atom) carries its atom span
     as a window: the word's true onset is bounded by it,
     never timed at the atom start alone."""
+    if base is None or tol is None:
+        return []
     lo = shot.get("start") or 0.0
     out = []
     for i, t in _shot_alignment(shot, tokens):
@@ -2229,7 +2295,7 @@ def _spoken_number_windows(shot, tokens, base, tol):
 
 def _judge_number_timing(v, sid, what, at, base, tol, claim,
                          sync, shot, tokens, designated,
-                         cid):
+                         cid, range_lower=None):
     """One displayed figure's value+timing binding. `at` is
     the shot-relative reveal/anchor time; `sync` is the
     declared {cue, word} binding or None.
@@ -2284,11 +2350,43 @@ def _judge_number_timing(v, sid, what, at, base, tol, claim,
         # Sync word inside a spoken number phrase (any num
         # token in the shot, e.g. a range's first bound
         # 'two' in $2-3B): its onset/hole is the reveal.
+        # CR16: only the number token that speaks THIS value,
+        # or the lower bound of its spoken range ('two to
+        # three billion'), carries the reveal.
         num_words = set()
-        for _i, t in _shot_alignment(shot, tokens):
-            if str(t.get("token") or "").startswith("num<"):
-                num_words |= {_sync_norm(w)
-                              for w in t.get("words") or []}
+        _al = [t for _i, t in _shot_alignment(shot, tokens)]
+
+        def _nval(t):
+            tk = str(t.get("token") or "")
+            try:
+                return float(tk[4:-1]) if tk.startswith("num<") \
+                    and tk.endswith(">") else None
+            except ValueError:
+                return None
+        for _k, t in enumerate(_al):
+            _x = _nval(t)
+            if _x is None or abs(_x - base) > tol:
+                continue
+            num_words |= {_sync_norm(w)
+                          for w in t.get("words") or []}
+            for _j in (_k - 1, _k - 2):  # range lower bound
+                # Opus PR8: a preceding number carries the
+                # reveal ONLY as a range lower bound — a
+                # to/through connector between it and this
+                # value, or it equals the displayed range's
+                # own lower bound. Adjacency / "and" (five
+                # countries and $950B) is another number.
+                _pv = _nval(_al[_j]) if _j >= 0 else None
+                if _pv is None or _pv >= base:
+                    continue
+                _conn = _j == _k - 2 and _al[_k - 1].get(
+                    "token") in ("to", "through")
+                _own = range_lower is not None and any(
+                    abs(_pv - _b) <= max(tol, 0.51)
+                    for _b in range_lower)
+                if _conn or _own:
+                    num_words |= {_sync_norm(w) for w in
+                                  _al[_j].get("words") or []}
         if _sync_norm(str(word).split()[0]) in num_words:
             if onset is not None:
                 if abs(at - onset) > SYNC_TOL_S + 1e-6:
@@ -2364,7 +2462,10 @@ def _check_number_sync(v, shot, tokens, designated, cid):
                     v, sid, f"counter anchor {i}",
                     anch.get("at"), a_base, a_tol,
                     val.get("claim"), anch.get("sync"),
-                    shot, tokens, designated, cid)
+                    shot, tokens, designated, cid,
+                    range_lower=_range_lower_value(
+                        val.get("text")
+                        or val.get("valueText")))
             first_at = anchors[0].get("at") \
                 if isinstance(anchors[0], dict) else None
         else:
@@ -2373,7 +2474,9 @@ def _check_number_sync(v, shot, tokens, designated, cid):
                 v, sid, "value reveal",
                 reveal[0] if reveal else None, base, tol,
                 val.get("claim"), val.get("sync"),
-                shot, tokens, designated, cid)
+                shot, tokens, designated, cid,
+                range_lower=_range_lower_value(
+                    val.get("text") or val.get("valueText")))
             first_at = reveal[0] if reveal else None
         label = props.get("label") or {}
         lab_reveal = label.get("reveal") or []
@@ -2422,7 +2525,8 @@ def _check_number_sync(v, shot, tokens, designated, cid):
             v, sid, f"compare item {i} "
             f"({item.get('label')!r})", item.get("at"),
             base, tol, item.get("claim"),
-            item.get("sync"), shot, tokens, designated, cid)
+            item.get("sync"), shot, tokens, designated, cid,
+            range_lower=_range_lower_value(item.get("text")))
     delta = compare.get("delta") or {}
     if delta.get("text"):
         sync = delta.get("sync") or {}
@@ -2496,7 +2600,9 @@ def _judge_diagram_sub(v, sid, i, node, step, shot, tokens,
                   check_id=cid)
             return
         at = float(sub_at)
-        if at < float(step) - SYNC_TOL_S - 1e-6:
+        # Order, not sync: the tolerance never lets the sub
+        # paint before its node (CR05).
+        if at < float(step) - 1e-6:
             v.add(f"{sid}: diagram node {i} sub {sub!r} "
                   f"paints at {at:.2f}s, before its node "
                   f"at {float(step):.2f}s", check_id=cid)
@@ -2816,6 +2922,11 @@ def _timeline_encoded_date(label, anchor):
         for m in _re2.finditer(r"\b(1[5-9]\d\d|20\d\d)\b",
                                str(text or "")):
             years.add(int(m.group(1)))
+        # CR18: a numeric YYYY-MM label names its month too.
+        for m in _re2.finditer(
+                r"\b(?:1[5-9]\d\d|20\d\d)-(0[1-9]|1[0-2])\b",
+                str(text or "")):
+            months.add(int(m.group(1)))
         i = 0
         while i < len(words):
             y = _spoken_year(words, i)
@@ -2868,7 +2979,10 @@ def _check_chart_element_sync(v, shot, tokens, designated,
                             else el.get("anchor"))
             _encoded, _date_problem = _timeline_encoded_date(
                 label, _anchor_text)
-            _placed = el.get("at") or el.get("from")
+            # CR19: layout places an event bar by `from`
+            # and a milestone by `at` (layout.mjs evT/miles).
+            _placed = el.get("from") if kind == "event" \
+                else el.get("at")
             if _date_problem:
                 v.add(f"{sid}: {what} {_date_problem} — "
                       f"the painted date must be one date",
@@ -8263,10 +8377,9 @@ def _main_inner(v: Violations) -> int:
                                   (_dg2.get("steps") or []))
                       if x is not None]
             _firsts = list(_steps[:1])
-            if _dg2.get("title") is not None:
-                _ta = _num(_dg2.get("titleAt", 0.1))
-                if _ta is not None:
-                    _firsts.append(_ta)
+            _ta = _diagram_title_at(props)
+            if _ta is not None:
+                _firsts.append(_ta)
             if _firsts and min(_firsts) > _first_max + 1e-6:
                 v.add(f"{sid}: diagram first painted element at "
                       f"{min(_firsts):.2f}s > {_first_max}s — "

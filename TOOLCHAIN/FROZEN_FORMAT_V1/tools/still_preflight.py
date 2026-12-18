@@ -211,7 +211,7 @@ def _engaged_episode(shotlist):
     return declared
 
 
-def _bindable_reveal_count(shotlist_doc):
+def _bindable_reveal_count(shotlist_doc, early_tol=0.05):
     """Reveals the acoustic binding could judge: statement
     words/groups, headline groups, and element bindings
     (diagram steps/subs, timeline/unitgrid elements,
@@ -225,6 +225,26 @@ def _bindable_reveal_count(shotlist_doc):
         n += len(st.get("words") or [])
         n += len(st.get("groups") or [])
         dg = props.get("diagram") or {}
+        if st.get("headline") and dg.get("title") \
+                and st.get("groups"):
+            # A judged painted title increments
+            # acoustic_checked in word_sync_audit (bound
+            # claim past the painter default, or titleAt
+            # absent/null), so it must be in the bindable
+            # total too — otherwise its measured check
+            # offsets another unchecked reveal and the
+            # coverage total passes (CR8, same offset class
+            # as UnitGrid2 highlighted below). The exempt
+            # headline-first title (explicit titleAt,
+            # anchor at shot start) is not judged and not
+            # counted.
+            _ats = [g.get("at", 0) for g in st["groups"]
+                    if isinstance(g, dict)
+                    and isinstance(g.get("at", 0),
+                                   (int, float))]
+            if _ats and (min(_ats) > 0.1 + early_tol
+                         or dg.get("titleAt") is None):
+                n += 1
         n += len(dg.get("steps") or [])
         n += sum(1 for nd in dg.get("nodes") or []
                  if isinstance(nd, dict)
@@ -232,6 +252,14 @@ def _bindable_reveal_count(shotlist_doc):
         chart = props.get("chart") or {}
         for key in ("events", "milestones", "states"):
             n += len(chart.get(key) or [])
+        if shot.get("template") == "UnitGrid2" \
+                and not chart.get("states") \
+                and chart.get("highlighted") is not None:
+            # Single-state form: element_binding_problems
+            # judges it as one state element, so it must be
+            # in the bindable total or its acoustic check
+            # could offset another unchecked reveal (CR8).
+            n += 1
         val = props.get("value") or {}
         n += len(val.get("anchors") or [])
         if val.get("sync"):
@@ -250,8 +278,11 @@ def _acoustic_unchecked(silences, bindable_reveals,
     layer is INCOMPLETE, never PASS (E21 visual round:
     headline/element reveals skipped acoustic judging, so
     a measured master could still certify nothing)."""
+    # CR10: coverage, not one-hit — every bindable reveal
+    # must be acoustically checked; a skipped reveal is an
+    # absent check, never a pass.
     return (silences is not None and bindable_reveals > 0
-            and not acoustic_checked)
+            and (acoustic_checked or 0) < bindable_reveals)
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -2084,6 +2115,8 @@ def run_endcard_layer(shotlist, catalogue_path):
     if Path(catalogue_path).is_file():
         cat_bytes = Path(catalogue_path).read_bytes()
         layer["catalogue_sha256"] = sha256_bytes(cat_bytes)
+        layer["catalogue_endcard_sha256"] = \
+            __import__("endcard_catalogue").endcard_catalogue_sha256(cat_bytes)
     # Root-fix batch 2, item 5: a REAL episode packet — one
     # whose shotlist declares its episode identity, the same
     # scoping the E13+ BarChart ban uses — may not ship an
@@ -2892,7 +2925,8 @@ def _main_run(holder) -> int:
     # EXIST, the binding must engage — an unlocatable or
     # unmeasurable master is INCOMPLETE, never a quiet pass.
     _bindable_reveals = _bindable_reveal_count(
-        shotlist_doc)
+        shotlist_doc,
+        _spec_ws["word_sync"]["early_tolerance_s"])
     _has_text_shots = _bindable_reveals > 0
     _master_sha = None
     _journal_p = a.tts_journal or str(
@@ -2993,9 +3027,10 @@ def _main_run(holder) -> int:
         print(f"PREFLIGHT INCOMPLETE at word-sync: "
               f"{len(silences)} silence(s) measured and "
               f"{_bindable_reveals} bindable reveal(s) "
-              f"present, but acoustic_checked == 0 — no "
-              f"reveal was verified against the master's "
-              f"acoustic onsets (lib-2.16)")
+              f"present, but only {stats['acoustic_checked']} "
+              f"verified against the master's acoustic "
+              f"onsets — unchecked reveals are not a pass "
+              f"(lib-2.16, CR10)")
         print("no preflight record written — the full render "
               "must not start")
         return cr.EXIT_INCOMPLETE
@@ -3259,6 +3294,50 @@ def _main_run(holder) -> int:
     shotlist = json.loads(shotlist_raw)
     ids = [s["shot_id"] for s in shotlist["shots"]]
     by_shot = bsp.shot_stills(Path(a.stills_dir), ids)
+    # The stills band/face layers judge below must be the
+    # stills the pack shows (CR8): the builder hashed its
+    # snapshot into pack stills_sha256, then this rescan
+    # re-read the originals — a still swapped between the
+    # two would be judged new while the pack (and the
+    # review bound to it) shows old, with no mismatch
+    # recorded. Compare before any layer runs. Film mode:
+    # pack stills are extracted frames, so verify them
+    # against pack_dir/film-stills, not the stills dir.
+    if (pack.get("inputs") or {}).get("film_sha256") is None:
+        _actual_stills = {
+            p.name: sha256_bytes(p.read_bytes())
+            for entries in by_shot.values()
+            for _lab, p in entries}
+    else:
+        # Only the pack's referenced frames: publish keeps
+        # the previous generation's files beside them for
+        # in-flight readers (CR8 one-generation publish),
+        # and those retained files are not judged here.
+        _film_stills = pack_dir / "film-stills"
+        _actual_stills = {}
+        for _detail in pack.get("shots_detail") or []:
+            for _name in (_detail.get("stills_sha256")
+                          or {}):
+                _p = _film_stills / _name
+                if _p.is_file():
+                    _actual_stills[_name] = sha256_bytes(
+                        _p.read_bytes())
+    _still_problems = bsp.pack_stills_problems(
+        pack, _actual_stills)
+    if _still_problems:
+        print("PREFLIGHT FAIL: judged stills do not match "
+              "the pack's recorded stills:")
+        for _prob in _still_problems:
+            print(f"  - {_prob}")
+        print("no preflight record written — the full "
+              "render must not start")
+        return 1
+    _missing_shots = [sid for sid in ids if sid not in by_shot]
+    if _missing_shots:
+        print("PREFLIGHT FAIL: shots without stills in "
+              + str(a.stills_dir) + ": "
+              + ", ".join(_missing_shots))
+        return 1
     probes = []
     for shot in shotlist["shots"]:
         sid = shot["shot_id"]

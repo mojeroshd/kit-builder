@@ -11,6 +11,14 @@ so its failure modes are completeness failures:
     no question for a template without a key reading
   * one shot without a still -> exit 1 naming the shot (a pack
     missing shots must never assemble)
+  * post-render (--film) pack: the extracted PNGs and the
+    sheet crops show the film's own pixels at each shot's
+    start/mid/final moments (distinguishable colour per
+    probe, never the caller stills); a stale still retained
+    in the output dir is not admitted; manifest fps missing
+    or disagreeing with the film's measured fps fails; a
+    short shot's probes stay inside the shot; concurrent
+    builds sharing one output dir publish one coherent pack
 
 Usage: python3 tools/stills_pack_negative_tests.py (exit 0 = pass)
 """
@@ -29,6 +37,82 @@ HERE = Path(__file__).resolve().parent
 def run(args):
     return subprocess.run([sys.executable, *args], capture_output=True,
                           text=True)
+
+
+def make_film(path, segments, fps=30):
+    """A film whose colour changes per segment, so a frame
+    extracted at the wrong moment is visibly the wrong
+    colour. segments: [(duration_s, (r, g, b)), ...]."""
+    cmd = ["ffmpeg", "-v", "error", "-y"]
+    for dur, (r, g, b) in segments:
+        cmd += ["-f", "lavfi", "-i",
+                f"color=c=0x{r:02x}{g:02x}{b:02x}"
+                f":s=320x180:d={dur}:r={fps}"]
+    cmd += ["-filter_complex",
+            f"concat=n={len(segments)}:v=1:a=0",
+            "-pix_fmt", "yuv420p", str(path)]
+    subprocess.run(cmd, check=True, capture_output=True)
+
+
+def mean_color(img, box=None):
+    if box:
+        img = img.crop(box)
+    px = list(img.convert("RGB").getdata())
+    return tuple(sum(c[i] for c in px) / len(px) for i in range(3))
+
+
+def color_dist(a, b):
+    return sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5
+
+
+def is_color(img, want, box=None):
+    """Mean colour within codec/JPEG tolerance of `want`
+    (the palette colours are >140 apart, so 45 cannot
+    confuse one probe moment with another)."""
+    return color_dist(mean_color(img, box), want) < 45
+
+
+def case_args(td, manifest, shotlist, cues, out_name="pack"):
+    """Write one case's inputs; return (base CLI args, out)."""
+    stills = td / "stills"; stills.mkdir(exist_ok=True)
+    pm = td / "manifest.json"; pm.write_text(json.dumps(manifest))
+    ps = td / "shotlist.json"; ps.write_text(json.dumps(shotlist))
+    pc = td / "cues.json"; pc.write_text(json.dumps(cues))
+    out = td / out_name
+    return ([str(HERE / "build_stills_pack.py"),
+             "--stills-dir", str(stills), "--manifest", str(pm),
+             "--shotlist", str(ps), "--cues", str(pc),
+             "--out", str(out)], out)
+
+
+def pack_of(out):
+    return json.loads((out / "pack.json").read_text())
+
+
+def still_path(out, pack, sid, lab):
+    """Film-still path resolved through pack.json (content-
+    addressed names, CR8) — the reader contract."""
+    for detail in pack["shots_detail"]:
+        if detail["shot_id"] == sid:
+            for name in detail["stills"]:
+                if name.startswith(f"{sid}__{lab}-"):
+                    return out / "film-stills" / name
+    raise AssertionError(f"no {sid} {lab} still in pack")
+
+
+def questions_of(out, pack):
+    return {q["qid"]: q for q in json.loads(
+        (out / pack["questions_file"]).read_text())["questions"]}
+
+
+def sheet_crop(sheet, row, col):
+    """Centre box of one thumbnail on a contact sheet.
+    Layout constants mirror build_stills_pack.draw_sheet;
+    the PIXELS inside are the evidence being judged."""
+    row_h = 34 + 248 + 6 + 72 + 24
+    x = 24 + 14 + col * (440 + 14)
+    y = 64 + row * row_h + 34
+    return (x + 140, y + 70, x + 180, y + 110)
 
 
 def main() -> int:
@@ -98,7 +182,7 @@ def main() -> int:
                 hashlib.sha256(
                     (out / s["file"]).read_bytes()).hexdigest()
                 == s["sha256"] for s in pack["sheets"])
-            q_bytes = (out / "questions.json").read_bytes()
+            q_bytes = (out / pack["questions_file"]).read_bytes()
             expect("pack hash chain matches the files on disk",
                    sheets_ok and hashlib.sha256(
                        q_bytes).hexdigest() == pack["questions_sha256"]
@@ -120,14 +204,88 @@ def main() -> int:
                    and "Q-P1" not in qs,
                    json.dumps(qs)[:300])
 
-        film = td / "final.mp4"; film.write_bytes(b"film-bytes")
+        # Post-render pack, judged on PIXELS: each shot's
+        # start/mid/final third of the film is a different
+        # colour, all far from the brown caller stills, so a
+        # pack showing caller stills or frames from the
+        # wrong moment fails here even with right filenames.
+        palette = [(255, 0, 0), (0, 255, 0), (0, 0, 255),
+                   (255, 255, 0), (255, 0, 255), (0, 255, 255),
+                   (255, 128, 0), (128, 0, 255), (255, 255, 255)]
+        film = td / "final.mp4"
+        make_film(film, [(10 / 3, c) for c in palette], fps=30)
+        # Stale stills retained in the output dir from some
+        # other film: the pack must not admit them (the old
+        # rescan let N1__final-old.png win the key still).
+        stale = out / "film-stills"; stale.mkdir(exist_ok=True)
+        for name in ("N1__final-old.png", "M1__start-old.png"):
+            Image.new("RGB", (320, 180), (120, 110, 95)).save(
+                stale / name)
         r = run(base + ["--film", str(film)])
         pack2 = json.loads((out / "pack.json").read_text()) \
             if r.returncode == 0 else {}
         expect("post-render pack binds exact film hash",
                pack2.get("inputs", {}).get("film_sha256")
-               == hashlib.sha256(b"film-bytes").hexdigest(),
+               == hashlib.sha256(film.read_bytes()).hexdigest()
+               and [n.rsplit("-", 1)[0]
+                    for n in pack2["shots_detail"][0]["stills"]]
+               == ["N1__start", "N1__mid", "N1__final"]
+               and not (stale / "N1__final-old.png").exists()
+               and not (stale / "M1__start-old.png").exists(),
                r.stdout[-200:] + r.stderr[-200:])
+        if r.returncode == 0:
+            labels = ("start", "mid", "final")
+            pngs_ok = all(
+                is_color(Image.open(
+                    still_path(out, pack2, sid, lab)),
+                    palette[row * 3 + col])
+                for row, sid in enumerate(("N1", "M1", "P1"))
+                for col, lab in enumerate(labels))
+            sheet = Image.open(out / pack2["sheets"][0]["file"])
+            crops_ok = all(
+                is_color(sheet, palette[row * 3 + col],
+                         sheet_crop(sheet, row, col))
+                for row in range(3) for col in range(3))
+            qs2 = questions_of(out, pack2)
+            expect("extracted stills and sheet crops show the "
+                   "film's pixels at each probe moment, not "
+                   "the caller stills",
+                   pngs_ok and crops_ok
+                   and qs2.get("Q-N1", {}).get("key_still")
+                   .startswith("N1__final-"),
+                   f"pngs={pngs_ok} crops={crops_ok}")
+        published = (out / "pack.json").read_bytes()
+        # Measured fps vs manifest: a 24 fps film under a
+        # 30 fps manifest must fail, not extract at either
+        # rate; a manifest with no fps must fail, not
+        # silently become 30. Neither failure may disturb
+        # the pack already published in the output dir.
+        film24 = td / "film24.mp4"
+        make_film(film24, [(5, (0, 0, 255))], fps=24)
+        r = run(base + ["--film", str(film24)])
+        expect("post-render pack refuses a film whose "
+               "measured fps disagrees with the manifest",
+               r.returncode == 1 and "fps" in r.stdout
+               and (out / "pack.json").read_bytes() == published,
+               r.stdout[-200:] + r.stderr[-200:])
+        nofps = dict(manifest, env={"width": 960, "height": 540})
+        pm2 = td / "manifest-nofps.json"
+        pm2.write_text(json.dumps(nofps))
+        base2 = [str(HERE / "build_stills_pack.py"),
+                 "--stills-dir", str(stills),
+                 "--manifest", str(pm2), "--shotlist", str(ps),
+                 "--cues", str(pc), "--out", str(out)]
+        r = run(base2 + ["--film", str(film)])
+        expect("post-render pack refuses a manifest with no "
+               "fps instead of assuming 30",
+               r.returncode == 1 and "fps" in r.stdout
+               and (out / "pack.json").read_bytes() == published,
+               r.stdout[-200:] + r.stderr[-200:])
+        bad = td / "bad.mp4"; bad.write_bytes(b"film-bytes")
+        r = run(base + ["--film", str(bad)])
+        expect("post-render pack refuses a film it cannot "
+               "extract review frames from (CR27)",
+               r.returncode == 1, r.stdout[-200:])
         (stills / "P1.png").unlink()
         r = run(base)
         expect("a shot without a still fails the build, named",
@@ -211,8 +369,7 @@ def main() -> int:
                                         "D1__mid.png",
                                         "D1__final.png"],
                    json.dumps(d1.get("stills")))
-            qs = {q["qid"]: q for q in json.loads(
-                (out / "questions.json").read_text())["questions"]}
+            qs = questions_of(out, pack)
             exp = qs.get("Q-D1", {}).get("expected", {})
             expect("ShareDonut expected reading comes from the "
                    "shotlist props (title, values, total)",
@@ -222,6 +379,339 @@ def main() -> int:
                    and exp.get("total") == "LOCATED GOLD 100%",
                    json.dumps(exp)[:200])
 
+    # ---- measured fps drives the extraction offsets ----------
+    # A 24 fps film with a 24 fps manifest and frame-dialect
+    # shots (3 s each): probes must land at 24 fps moments.
+    # Extracting at an assumed 30 would put M1's start probe
+    # at 2.8 s (N1's last colour) instead of 3.5 s (M1's
+    # first colour), so the pixels decide.
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        palette = [(255, 0, 0), (0, 255, 0), (0, 0, 255),
+                   (255, 255, 0), (255, 0, 255), (0, 255, 255),
+                   (255, 128, 0), (128, 0, 255), (255, 255, 255)]
+        film = td / "film24.mp4"
+        make_film(film, [(1, c) for c in palette], fps=24)
+        manifest = {"env": {"width": 960, "height": 540,
+                            "fps": 24},
+                    "shots": [{"shot_id": s, "elements": []}
+                              for s in ("N1", "M1", "P1")]}
+        shotlist = {"shots": [
+            {"shot_id": sid, "template": "PhotoFull",
+             "start_frame": i * 72, "end_frame": (i + 1) * 72}
+            for i, sid in enumerate(("N1", "M1", "P1"))]}
+        base, out = case_args(td, manifest, shotlist,
+                              {"sentences": []})
+        r = run(base + ["--film", str(film)])
+        pack24 = pack_of(out) if r.returncode == 0 else {}
+        ok = r.returncode == 0 and all(
+            is_color(Image.open(
+                still_path(out, pack24, sid, lab)),
+                palette[row * 3 + col])
+            for row, sid in enumerate(("N1", "M1", "P1"))
+            for col, lab in enumerate(("start", "mid", "final")))
+        expect("extraction offsets use the film's measured "
+               "24 fps, proven by probe pixels", ok,
+               r.stdout[-200:] + r.stderr[-200:])
+
+    # ---- short shots: probes stay inside the shot ------------
+    # B is 0.3 s: the nominal start probe (1.4 s) is in C
+    # and the nominal final probe (0.867 s) is in A. Every
+    # B still must show B's colour. A degenerate window
+    # (end <= start) fails instead of sampling a neighbour.
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        film = td / "short.mp4"
+        make_film(film, [(1, (255, 0, 0)), (0.3, (0, 255, 0)),
+                         (1.7, (0, 0, 255))], fps=30)
+        manifest = {"env": {"width": 960, "height": 540,
+                            "fps": 30},
+                    "shots": [{"shot_id": s, "elements": []}
+                              for s in ("A", "B", "C")]}
+        shotlist = {"shots": [
+            {"shot_id": "A", "template": "PhotoFull",
+             "start": 0.0, "end": 1.0},
+            {"shot_id": "B", "template": "PhotoFull",
+             "start": 1.0, "end": 1.3},
+            {"shot_id": "C", "template": "PhotoFull",
+             "start": 1.3, "end": 3.0}]}
+        base, out = case_args(td, manifest, shotlist,
+                              {"sentences": []})
+        r = run(base + ["--film", str(film)])
+        pack_short = pack_of(out) if r.returncode == 0 else {}
+        want = {"A": (255, 0, 0), "B": (0, 255, 0),
+                "C": (0, 0, 255)}
+        ok = r.returncode == 0 and all(
+            is_color(Image.open(
+                still_path(out, pack_short, sid, lab)), colour)
+            for sid, colour in want.items()
+            for lab in ("start", "mid", "final"))
+        expect("short shot's probes are clamped inside it, "
+               "no neighbour frames", ok,
+               r.stdout[-200:] + r.stderr[-200:])
+        shotlist["shots"][1]["end"] = 1.0
+        base, out = case_args(td, manifest, shotlist,
+                              {"sentences": []},
+                              out_name="pack-degenerate")
+        r = run(base + ["--film", str(film)])
+        expect("degenerate shot window fails the build",
+               r.returncode == 1 and "B" in r.stdout,
+               r.stdout[-200:] + r.stderr[-200:])
+
+    # ---- concurrent builds sharing one output dir ------------
+    # Two builds for different films (solid red vs solid
+    # blue), same inputs and output dir, launched together.
+    # Whichever publishes last, the published pack must be
+    # coherent: its film hash, film-stills pixels, sheet
+    # pixels and sheet hashes all from that one film.
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        manifest = {"env": {"width": 960, "height": 540,
+                            "fps": 30},
+                    "shots": [{"shot_id": s, "elements": []}
+                              for s in ("N1", "M1", "P1")]}
+        shotlist = {"shots": [
+            {"shot_id": sid, "template": "PhotoFull",
+             "start_frame": i * 300, "end_frame": (i + 1) * 300}
+            for i, sid in enumerate(("N1", "M1", "P1"))]}
+        base, out = case_args(td, manifest, shotlist,
+                              {"sentences": []})
+        films = {}
+        for name, colour in (("red", (255, 0, 0)),
+                             ("blue", (0, 0, 255))):
+            f = td / f"{name}.mp4"
+            make_film(f, [(30, colour)], fps=30)
+            films[hashlib.sha256(f.read_bytes()).hexdigest()] \
+                = colour
+            films[name] = f
+        procs = [subprocess.Popen(
+                     [sys.executable, *base, "--film",
+                      str(films[name])],
+                     stdout=subprocess.PIPE,
+                     stderr=subprocess.PIPE, text=True)
+                 for name in ("red", "blue")]
+        results = [p.communicate() for p in procs]
+        pack = json.loads((out / "pack.json").read_text()) \
+            if all(p.returncode == 0 for p in procs) else {}
+        colour = films.get(
+            pack.get("inputs", {}).get("film_sha256"))
+        sheet = Image.open(
+            out / pack["sheets"][0]["file"]) if colour \
+            else None
+        ok = colour is not None and all(
+            hashlib.sha256((out / s["file"]).read_bytes())
+            .hexdigest() == s["sha256"]
+            for s in pack["sheets"]) and all(
+            is_color(Image.open(
+                still_path(out, pack, sid, lab)), colour)
+            for sid in ("N1", "M1", "P1")
+            for lab in ("start", "mid", "final")) and all(
+            is_color(sheet, colour, sheet_crop(sheet, row, col))
+            for row in range(3) for col in range(3))
+        expect("concurrent builds sharing an output dir "
+               "publish one coherent pack, frames unmixed", ok,
+               " ".join(r[0][-120:] + r[1][-120:]
+                        for r in results))
+
+    # Short / one-frame shots: probes chronological, in-shot.
+    import build_stills_pack as _bsp
+    _one = _bsp.sample_times(10 / 30, 11 / 30, 30)
+    expect("one-frame shot probes all on its sole frame",
+           all(abs(t - 10 / 30) < 1e-9 for _l, t in _one),
+           str(_one))
+    _short = _bsp.sample_times(0.0, 10 / 30, 30)
+    expect("short-shot probes chronological, final latest",
+           [t for _l, t in _short] == sorted(
+               t for _l, t in _short)
+           and abs(_short[-1][1] - 9 / 30) < 1e-9, str(_short))
+    try:
+        _bsp.shot_window_s({"start_frame": 0, "end_frame": 30},
+                           None)
+        _raised = False
+    except ValueError:
+        _raised = True
+    expect("frame dialect without fps refuses, never guesses",
+           _raised)
+    # Opus PR8: one still file belongs to ONE shot — the
+    # longest matching shot_id. N1__final.png must not also
+    # serve shot N1 (prefix) when N1__final is its own shot,
+    # and duplicate shot_ids in the shotlist fail the build.
+    with tempfile.TemporaryDirectory() as td2:
+        td2 = Path(td2)
+        sd = td2 / "stills"; sd.mkdir()
+        for name in ("N1__final.png", "N1.png"):
+            Image.new("RGB", (64, 36), (90, 90, 90)).save(
+                sd / name)
+        got = _bsp.shot_stills(sd, ["N1", "N1__final"])
+        expect("still assigned to longest shot_id only (dedupe)",
+               [p.name for _l, p in got.get("N1", [])]
+               == ["N1.png"]
+               and [p.name for _l, p in got.get("N1__final", [])]
+               == ["N1__final.png"], str(got))
+        # Stale cleanup: a pre-render pack published over an
+        # earlier film pack removes its film-stills.
+        manifest = {"env": {"fps": 30}, "shots": [
+            {"shot_id": "N1", "elements": []}]}
+        shotlist = {"shots": [
+            {"shot_id": "N1", "template": "PhotoFull",
+             "start": 0.0, "end": 10.0}]}
+        args, out = case_args(td2, manifest, shotlist,
+                              {"sentences": []})
+        stale = out / "film-stills"
+        stale.mkdir(parents=True)
+        (stale / "OLD__final.png").write_bytes(b"stale")
+        r = run(args)
+        expect("pre-render publish removes stale film-stills",
+               r.returncode == 0
+               and not (stale / "OLD__final.png").exists(),
+               r.stdout + r.stderr)
+        dup = {"shots": [shotlist["shots"][0],
+                         dict(shotlist["shots"][0])]}
+        args2, _o2 = case_args(td2, manifest, dup,
+                               {"sentences": []},
+                               out_name="pack2")
+        r2 = run(args2)
+        expect("duplicate shot_id fails the build",
+               r2.returncode != 0
+               and "duplicate" in (r2.stdout + r2.stderr),
+               r2.stdout + r2.stderr)
+    # CR8: seek floored to microseconds, never rounded
+    # past the intended frame's PTS.
+    expect("seek_arg floors, never rounds up",
+           _bsp.seek_arg(2 / 30) == "0.066666"
+           and _bsp.seek_arg(14 / 30) == "0.466666"
+           and _bsp.seek_arg(0.0) == "0.000000")
+    # CR8 one-frame shot, judged on pixels: frame 2 is
+    # green, frame 3 blue; every probe must show green.
+    with tempfile.TemporaryDirectory() as td3:
+        td3 = Path(td3)
+        frames = td3 / "frames"; frames.mkdir()
+        for i, colour in enumerate(
+                [(255, 0, 0), (255, 255, 0), (0, 255, 0),
+                 (0, 0, 255), (255, 0, 255)]):
+            Image.new("RGB", (320, 180), colour).save(
+                frames / f"f{i:02d}.png")
+        film1 = td3 / "oneframe.mp4"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-framerate", "30",
+             "-i", str(frames / "f%02d.png"),
+             "-pix_fmt", "yuv420p", str(film1)],
+            check=True, capture_output=True)
+        manifest = {"env": {"fps": 30}, "shots": [
+            {"shot_id": "N1", "elements": []}]}
+        shotlist = {"shots": [
+            {"shot_id": "N1", "template": "PhotoFull",
+             "start_frame": 2, "end_frame": 3}]}
+        args, out = case_args(td3, manifest, shotlist,
+                              {"sentences": []})
+        r = run(args + ["--film", str(film1)])
+        pack1 = pack_of(out) if r.returncode == 0 else {}
+        expect("one-frame shot extracts its sole frame, "
+               "never the next",
+               r.returncode == 0 and all(
+                   is_color(Image.open(
+                       still_path(out, pack1, "N1", lab)),
+                       (0, 255, 0))
+                   for lab in ("start", "mid", "final")),
+               r.stdout[-200:] + r.stderr[-200:])
+    # CR8 publish as one generation: sabotage the questions
+    # replace (destination pre-created as a directory) after
+    # sheets moved — the previous pack.json and every file
+    # it references must survive byte-true. Then two more
+    # generations: previous referenced files retained one
+    # generation, pruned after the next.
+    with tempfile.TemporaryDirectory() as td4:
+        td4 = Path(td4)
+        def manifest_n(n):
+            return {"env": {"fps": 30}, "shots": [
+                {"shot_id": "N1", "template": "NumberCard",
+                 "elements": [
+                     {"id": "N1:value", "kind": "text",
+                      "text": f"${n}"},
+                     {"id": "N1:value-label", "kind": "text",
+                      "text": "HELD"}]}]}
+        manifest = manifest_n(1)
+        shotlist = {"shots": [
+            {"shot_id": "N1", "template": "NumberCard",
+             "start": 0.0, "end": 10.0}]}
+        args, out = case_args(td4, manifest, shotlist,
+                              {"sentences": []})
+        stills4 = td4 / "stills"
+        gens = []
+        for gi, colour in enumerate(
+                [(255, 0, 0), (0, 255, 0), (0, 0, 255),
+                 (255, 255, 0)], start=1):
+            Image.new("RGB", (320, 180), colour).save(
+                stills4 / "N1__final.png")
+            (td4 / "manifest.json").write_text(
+                json.dumps(manifest_n(gi)))
+            r = run(args)
+            assert r.returncode == 0, r.stdout + r.stderr
+            gens.append(pack_of(out))
+            if len(gens) == 1:
+                # Sabotage generation 2's questions replace.
+                Image.new("RGB", (320, 180), (0, 255, 0)).save(
+                    stills4 / "N1__final.png")
+                # Learn gen2's questions name from a dry
+                # build into a scratch out, then block it.
+                args_s, out_s = case_args(
+                    td4, manifest_n(2), shotlist,
+                    {"sentences": []}, out_name="scratch")
+                # case_args rewrote stills dir inputs only;
+                # scratch shares the same stills.
+                r_s = run(args_s)
+                assert r_s.returncode == 0, r_s.stdout
+                q_name = pack_of(out_s)["questions_file"]
+                (out / q_name).mkdir()
+                before = (out / "pack.json").read_bytes()
+                r_bad = run(args)
+                gen1 = gens[0]
+                referenced = [s["file"] for s in gen1["sheets"]] \
+                    + [gen1["questions_file"]]
+                expect("sabotaged publish leaves previous "
+                       "generation coherent",
+                       r_bad.returncode != 0
+                       and (out / "pack.json").read_bytes()
+                       == before
+                       and all(
+                           hashlib.sha256(
+                               (out / s["file"]).read_bytes())
+                           .hexdigest() == s["sha256"]
+                           for s in gen1["sheets"])
+                       and (out / gen1["questions_file"])
+                       .is_file(),
+                       r_bad.stdout[-200:] + r_bad.stderr[-200:])
+                (out / q_name).rmdir()
+        # gens: 1 red, 2 green, 3 blue, 4 yellow published.
+        expect("previous generation retained, older pruned",
+               all((out / s["file"]).is_file()
+                   for s in gens[2]["sheets"])
+               and not any((out / s["file"]).exists()
+                           for s in gens[0]["sheets"]
+                           if s["file"] not in
+                           {x["file"] for x in gens[3]["sheets"]}
+                           | {x["file"] for x in gens[2]["sheets"]}),
+               str([g["sheets"] for g in gens]))
+    # CR8 pack still hashes: helper verdicts.
+    _pack = {"shots_detail": [{
+        "shot_id": "N1",
+        "stills_sha256": {"N1__final.png": "a" * 64}}]}
+    expect("pack_stills_problems: match passes, tamper/"
+           "missing/extra/absent-hash fail named",
+           _bsp.pack_stills_problems(
+               _pack, {"N1__final.png": "a" * 64}) == []
+           and any("changed" in p for p in
+                   _bsp.pack_stills_problems(
+                       _pack, {"N1__final.png": "b" * 64}))
+           and any("missing" in p for p in
+                   _bsp.pack_stills_problems(_pack, {}))
+           and any("does not show" in p for p in
+                   _bsp.pack_stills_problems(
+                       _pack, {"N1__final.png": "a" * 64,
+                               "X.png": "c" * 64}))
+           and _bsp.pack_stills_problems(
+               {"shots_detail": [{"shot_id": "N1"}]},
+               {"N1__final.png": "a" * 64}) != [])
     print("STILLS PACK TESTS: " + ("FAIL" if failures else "PASS"))
     return 1 if failures else 0
 

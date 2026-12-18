@@ -50,8 +50,11 @@ class Gate(unittest.TestCase):
             json.dumps({"deliverable": {
                 "sha256": sample_sha}}))
         (build / "text-overlap-report.json").write_text(
-            json.dumps({"verdict": "PASS",
-                        "film_sha256": film_sha}))
+            json.dumps({"verdict": "PASS", "stage": "final",
+                        "film_sha256": film_sha,
+                        "inputs": {"shotlist_sha256":
+                                   hashlib.sha256(
+                                       b"{}").hexdigest()}}))
         (build / "cold-review-triage.json").write_text(
             json.dumps({"film_sha256": film_sha,
                         "sample_sha256": sample_sha,
@@ -153,6 +156,24 @@ class Gate(unittest.TestCase):
         self.assertTrue(any("stills pack" in x
                             for x in self.problems()))
 
+    def test_text_overlap_preflight_stage_blocks(self):
+        # CR PR #8: a preflight declaration report bound
+        # to the film hash is not final evidence.
+        self.mutate("build/text-overlap-report.json",
+                    stage="preflight")
+        self.assert_blocks("text-overlap report stage")
+        self.mutate("build/text-overlap-report.json",
+                    stage=None)
+        self.assert_blocks("text-overlap report stage")
+
+    def test_text_overlap_shotlist_mismatch_blocks(self):
+        self.mutate("build/text-overlap-report.json",
+                    inputs={"shotlist_sha256": "0" * 64})
+        self.assert_blocks("text-overlap inputs.shotlist_sha256")
+        self.mutate("build/text-overlap-report.json",
+                    inputs={})
+        self.assert_blocks("text-overlap inputs.shotlist_sha256")
+
     def test_stale_triage_pairing_blocks(self):
         p = self.packet / "build/cold-review-triage.json"
         d = json.loads(p.read_text())
@@ -240,6 +261,37 @@ class Gate(unittest.TestCase):
         self.mutate("build/preflight-record.json",
                     endcard={"catalogue_sha256": "0" * 64})
         self.assert_blocks("endcard.catalogue_sha256")
+
+    def test_catalogue_projection_agrees_with_d6(self):
+        # CR8 architecture: a projection-bearing record
+        # stays current through a current_film/updated
+        # edit (whole-file sha stale) exactly as at D6;
+        # a projection mismatch still blocks.
+        import endcard_catalogue
+        catalogue = ROOT / "docs/series-catalogue.json"
+        proj = endcard_catalogue.endcard_catalogue_sha256(
+            catalogue.read_bytes())
+        self.mutate("build/preflight-record.json",
+                    endcard={
+                        "catalogue_sha256": "0" * 64,
+                        "catalogue_endcard_sha256": proj})
+        self.assertEqual(self.problems(), [])
+        self.mutate("build/preflight-record.json",
+                    endcard={
+                        "catalogue_sha256": "0" * 64,
+                        "catalogue_endcard_sha256": "0" * 64})
+        self.assert_blocks("catalogue_endcard_sha256")
+
+    def test_catalogue_projection_bad_json_returns_none(self):
+        # Opus PR8: malformed catalogue must not crash the
+        # digest; None mismatches every recorded hash and
+        # blocks at every caller.
+        import endcard_catalogue
+        for bad in (b"{not json", b"", b"[1,2]", b'"x"',
+                    b"null", None):
+            self.assertIsNone(
+                endcard_catalogue.endcard_catalogue_sha256(bad),
+                repr(bad))
 
     def test_preflight_denylist_other_film_blocks(self):
         self.mutate(

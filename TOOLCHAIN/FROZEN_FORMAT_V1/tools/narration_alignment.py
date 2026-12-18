@@ -467,13 +467,34 @@ def _display_figure(value, text):
                 return None, None
             dec = len(m.group(1).split(".")[1]) \
                 if "." in m.group(1) else 0
-            return (float(m.group(1).replace(",", ""))
+            sign = -1.0 if text.strip().startswith("-") \
+                else 1.0  # CR08: validator parity
+            return (sign * float(m.group(1).replace(",", ""))
                     * scale,
                     0.51 * (10 ** (-dec)) * scale + 1e-9)
     if isinstance(value, (int, float)) \
             and not isinstance(value, bool):
         return float(value), 0.51 + 1e-9
     return None, None
+
+
+def _range_lower_figure(text):
+    """(core, scaled) lower bound of a range text, or None;
+    mirrors validate_shotlist._range_lower_value."""
+    import re as _re
+    if not isinstance(text, str):
+        return None
+    rng = _re.match(
+        r"^\$?\s*([\d,]+(?:\.\d+)?)\s*[-–]\s*"
+        r"\$?\s*([\d,]+(?:\.\d+)?)\s*([%MkKBxX]?)$",
+        text.strip())
+    if not rng:
+        return None
+    scale = _FIGURE_SCALES.get(rng.group(3).upper())
+    if scale is None:
+        return None
+    core = float(rng.group(1).replace(",", ""))
+    return core, core * scale
 
 
 def _figure_spoken(shot, tokens, base, tol):
@@ -582,6 +603,11 @@ def _timeline_encoded_date(label, anchor):
         for m in _re2.finditer(r"\b(1[5-9]\d\d|20\d\d)\b",
                                str(text or "")):
             years.add(int(m.group(1)))
+        # CR18: a numeric YYYY-MM label names its month too.
+        for m in _re2.finditer(
+                r"\b(?:1[5-9]\d\d|20\d\d)-(0[1-9]|1[0-2])\b",
+                str(text or "")):
+            months.add(int(m.group(1)))
         i = 0
         while i < len(words):
             y = _spoken_year(words, i)
@@ -601,7 +627,8 @@ def _timeline_encoded_date(label, anchor):
 
 
 
-def _spoken_number_windows(shot, tokens, base, tol):
+def _spoken_number_windows(shot, tokens, base, tol,
+                           silences=None):
     """[(onset_rel, window_or_None)] for spoken num tokens
     matching base±tol; shared-atom tokens carry their atom
     span as a window (validate_shotlist mirror)."""
@@ -621,6 +648,9 @@ def _spoken_number_windows(shot, tokens, base, tol):
                 continue
         except ValueError:
             continue
+        if silences is not None:  # CR09: acoustic onset
+            onset = _refine(float(onset), t.get("end"),
+                            silences)
         rel = float(onset) - lo
         window = None
         if i > 0 and t.get("atom_first") is not None \
@@ -660,7 +690,10 @@ def _diagram_sub_problems(sid, i, node, step, shot, tokens,
     if stats is not None and sub_at is not None:
         stats["element_reveals"] = \
             stats.get("element_reveals", 0) + 1
-        if silences:
+
+    def _counted():  # CR09/CR11: after the measured check
+        if stats is not None and sub_at is not None \
+                and silences is not None:
             stats["acoustic_checked"] = \
                 stats.get("acoustic_checked", 0) + 1
     figure_only = bool(_re.match(
@@ -674,7 +707,7 @@ def _diagram_sub_problems(sid, i, node, step, shot, tokens,
                     f"{sub_at!r} is not a shot-relative "
                     f"time"]
         at = float(sub_at)
-        if at < float(step) - tol - 1e-6:
+        if at < float(step) - 1e-6:  # order, not sync (CR05)
             problems.append(
                 f"{sid}: diagram node {i} sub {sub!r} "
                 f"paints at {at:.2f}s, before its node "
@@ -747,7 +780,7 @@ def _diagram_sub_problems(sid, i, node, step, shot, tokens,
     if figure_only:
         base, ftol = _display_figure(None, str(sub))
         spoken = _spoken_number_windows(
-            shot, tokens, base, ftol) \
+            shot, tokens, base, ftol, silences=silences) \
             if base is not None else []
         if not spoken:
             problems.append(
@@ -764,6 +797,7 @@ def _diagram_sub_problems(sid, i, node, step, shot, tokens,
                 cands.append((window[0] + window[1]) / 2)
             return min(abs(at - c) for c in cands)
         best = min(spoken, key=_dist)
+        _counted()
         if _dist(best) > tol + 1e-6:
             onset, window = best
             where = (f"spoken number window "
@@ -785,7 +819,8 @@ def _diagram_sub_problems(sid, i, node, step, shot, tokens,
             f"content word spoken in this shot — its "
             f"reveal binds nothing the viewer hears; "
             f"reword the sub to spoken words or drop it")
-    elif min(abs(at - o) for o in own) > tol + 1e-6:
+    elif _counted() or min(abs(at - o) for o in own) \
+            > tol + 1e-6:
         problems.append(
             f"{sid}: diagram node {i} sub {sub!r} paints "
             f"at {at:.2f}s, off its own spoken word "
@@ -912,7 +947,9 @@ def element_binding_problems(shotlist, alignment,
             stats["element_reveals"] = \
                 stats.get("element_reveals", 0) + 1
         stamped_onset = onset
-        if onset is not None and silences:
+        if onset is not None and silences is not None:
+            # CR11: a measured master with no pauses ([])
+            # is still a measurement; count the check.
             # Acoustic onset: the stamp may sit in the
             # measured pause before the word (lib-2.16);
             # the reveal is judged against when the word
@@ -1085,7 +1122,10 @@ def element_binding_problems(shotlist, alignment,
                     _enc, _dprob = _timeline_encoded_date(
                         label, el.get("anchor") or
                         (sync or {}).get("word"))
-                    _placed = el.get("at") or el.get("from")
+                    # CR19: layout places an event bar by `from`
+                    # and a milestone by `at` (layout.mjs evT/miles).
+                    _placed = el.get("from") if kind == "event" \
+                        else el.get("at")
                     if _dprob:
                         problems.append(
                             f"{sid}: {tpl} {kind} {i} "
@@ -1108,7 +1148,61 @@ def element_binding_problems(shotlist, alignment,
                           el.get("anchor_onset_s")))
         val = props.get("value") or {}
 
-        def spoken_check(what, base, tol):
+        def spoken_check(what, base, tol, sync=None,
+                         range_lower=None):
+            if base is None or tol is None:
+                # Opus PR8: unreadable figure reports,
+                # never crashes formatting {base:g}.
+                problems.append(
+                    f"{sid}: {what} carries no readable "
+                    f"figure — an unbound number cannot "
+                    f"reveal")
+                return
+            # CR16: a sync word that is a word of a spoken
+            # number must belong to THIS figure's token (or
+            # its range's lower bound), never another one.
+            w = _bind_norm(str((sync or {}).get("word") or "")
+                           .split()[0] if isinstance(sync, dict)
+                           and sync.get("word") else "")
+            lo, hi = shot.get("start") or 0.0, shot.get("end") or 0.0
+            al = [t for t in tokens if isinstance(t.get("onset"),
+                  (int, float)) and lo - 0.05 <= t["onset"] < hi + 0.05]
+
+            def nv(t):
+                k = str(t.get("token") or "")
+                try:
+                    return float(k[4:-1]) if k.startswith("num<") else None
+                except ValueError:
+                    return None
+            own, anyn = set(), set()
+            for k, t in enumerate(al):
+                ws = {_bind_norm(x) for x in t.get("words") or []}
+                if nv(t) is not None:
+                    anyn |= ws
+                if base is not None and nv(t) is not None \
+                        and abs(nv(t) - base) <= tol:
+                    own |= ws
+                    for j in (k - 1, k - 2):  # range lower bound
+                        # Opus PR8 mirror: preceding number
+                        # only via to/through connector or as
+                        # the displayed range's own lower
+                        # bound; adjacency/"and" is another
+                        # number.
+                        pv = nv(al[j]) if j >= 0 else None
+                        if pv is None or pv >= base:
+                            continue
+                        conn = j == k - 2 and al[k - 1].get(
+                            "token") in ("to", "through")
+                        own_b = range_lower is not None and any(
+                            abs(pv - b) <= max(tol, 0.51)
+                            for b in range_lower)
+                        if conn or own_b:
+                            own |= {_bind_norm(x) for x in
+                                    al[j].get("words") or []}
+            if w and w in anyn and w not in own:
+                problems.append(
+                    f"{sid}: {what} sync word {w!r} belongs to a "
+                    f"different spoken number than {base:g}")
             if base is not None and not _figure_spoken(
                     shot, tokens, base, tol):
                 problems.append(
@@ -1151,8 +1245,12 @@ def element_binding_problems(shotlist, alignment,
                         _a_base = float(
                             anch["value"]) * _scale
                         _a_tol = _card_tol
-                    spoken_check(f"counter anchor {i}",
-                                 _a_base, _a_tol)
+                    spoken_check(
+                        f"counter anchor {i}", _a_base,
+                        _a_tol, anch.get("sync"),
+                        range_lower=_range_lower_figure(
+                            val.get("text")
+                            or val.get("valueText")))
         elif val.get("sync"):
             reveal = val.get("reveal") or []
             judge(sid, "value reveal",
@@ -1161,7 +1259,11 @@ def element_binding_problems(shotlist, alignment,
             _v_base, _v_tol = _display_figure(
                 val.get("value"),
                 val.get("text") or val.get("valueText"))
-            spoken_check("value reveal", _v_base, _v_tol)
+            spoken_check(
+                "value reveal", _v_base, _v_tol,
+                val.get("sync"),
+                range_lower=_range_lower_figure(
+                    val.get("text") or val.get("valueText")))
         compare = props.get("compare") or {}
         for i, item in enumerate(compare.get("items")
                                  or []):
@@ -1174,7 +1276,9 @@ def element_binding_problems(shotlist, alignment,
                 spoken_check(
                     f"compare item {i} "
                     f"({item.get('label')!r})",
-                    _c_base, _c_tol)
+                    _c_base, _c_tol, item.get("sync"),
+                    range_lower=_range_lower_figure(
+                        item.get("text")))
         label = props.get("label") or {}
         if label.get("text") and val:
             lab_reveal = label.get("reveal") or []

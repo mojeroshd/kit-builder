@@ -295,6 +295,13 @@ def run_advisory_checks(args, spec_path, runner=None,
             triage = getattr(args, "text_scan_triage", None)
             if triage:
                 cmd += ["--triage", str(triage)]
+            assets_dir = getattr(
+                args, "text_scan_assets_dir", None)
+            if assets_dir:
+                # Period-signage clears only on source-photo
+                # evidence (CR8); forward where the pool
+                # assets live or the scan fails closed.
+                cmd += ["--assets-dir", str(assets_dir)]
             rc, out = runner(cmd)
         bound = (f"sampled {n_stills} still(s), bound "
                  f"{max_stills}")
@@ -1668,6 +1675,7 @@ def eye_framing_check(film, shotlist_path, pool_path,
                 # on a full film. Judging is sequential, so
                 # the previous frame is never needed again.
                 frame = str(Path(td) / "eye-frame.png")
+                Path(frame).unlink(missing_ok=True)
                 r = run(["ffmpeg", "-v", "error", "-y", "-ss", str(t),
                          "-i", str(film), "-frames:v", "1", frame])
                 if r.returncode != 0 or not Path(frame).exists():
@@ -1808,6 +1816,10 @@ def main() -> int:
                          "(period-signage vs undeclared-"
                          "overlay; untriaged/undeclared flags "
                          "BLOCK under --require-film-checks)")
+    ap.add_argument("--text-scan-assets-dir",
+                    help="directory holding the pool assets' "
+                         "source photographs for the text "
+                         "scan's period-signage evidence")
     ap.add_argument("--text-scan-max-stills", type=int,
                     default=TEXT_SCAN_DEFAULT_MAX_STILLS,
                     help="OCR bound for the advisory text "

@@ -32,7 +32,13 @@ untriaged flag, a stale entry naming no current flag, a
 missing reason, or a hash mismatch BLOCKS (exit 4). The
 record must cover exactly this run's flag set, so a triage
 written for another film or another stills sample cannot
-discharge these flags.
+discharge these flags. A period-signage classification is
+evidence, not declaration (CR, PR #8): it clears only when
+the flagged word is OCR-readable on the shot's SOURCE
+photograph (pool asset file, resolved under --assets-dir
+or assets/ beside the pool/shotlist). No source photo, or
+the word absent from it, fails closed — an undeclared
+overlay cannot clear by being named signage.
 
 OCR route: the system tesseract binary — the same route the
 DocPage band pipelines use (episode builds' make_pool.py) — with
@@ -111,7 +117,8 @@ def tokens(text):
     return out
 
 
-def ocr_words(img, region=None, scale=1.0, frame=None, psm=11):
+def ocr_words(img, region=None, scale=1.0, frame=None, psm=11,
+              edge_words=None, word_boxes=None):
     """One tesseract pass over a prepared image -> {word: conf}.
 
     When the image is an upscaled crop (region = its box in the
@@ -159,7 +166,16 @@ def ocr_words(img, region=None, scale=1.0, frame=None, psm=11):
             except (KeyError, TypeError, ValueError):
                 bx = None
             if bx is not None:
-                tol = 3.0
+                # The OCR box of a truncated word ends at the
+                # last whole letter, up to a letter-width short
+                # of the crop edge (HOUSEKEE's box ended 5 px
+                # inside a tile that cut HOUSEKEEPING, PR #8
+                # recheck) — a fixed 3 px tolerance lets that
+                # fragment through as a second, untriaged flag.
+                # Scale the tolerance to the word's height; the
+                # overlapping neighbour tile and the whole-frame
+                # pass read any complete word this drops.
+                tol = max(3.0, 0.35 * bh)
                 cut = (
                     (region[0] > 0 and bx <= region[0] + tol)
                     or (region[1] > 0 and by <= region[1] + tol)
@@ -168,22 +184,49 @@ def ocr_words(img, region=None, scale=1.0, frame=None, psm=11):
                     or (region[3] < frame[1]
                         and by + bh >= region[3] - tol))
                 if cut:
+                    # Dropped here, but recorded: scan_still
+                    # re-admits an edge word no other pass
+                    # recovered whole, so a complete word
+                    # straddling two tiles is not lost.
+                    if edge_words is not None:
+                        for w in tokens(text):
+                            prev = edge_words.get(w)
+                            regions = (prev[1] if prev
+                                       else set())
+                            regions.add(region)
+                            edge_words[w] = (
+                                max(conf, prev[0]) if prev
+                                else conf, regions,
+                                (bx, by, bw, bh))
                     continue
         for w in tokens(text):
             if conf > words.get(w, -1):
                 words[w] = conf
+            if word_boxes is not None and region is not None \
+                    and bx is not None:
+                # (box, conf): edge-word vetoes may only use
+                # reads meeting --min-conf (CR PR #8).
+                word_boxes.setdefault(w, []).append(
+                    ((bx, by, bw, bh), conf))
     return words
 
 
-def scan_still(path):
-    """All passes over one still -> {word: best_conf}."""
+def scan_still(path, min_conf=40.0):
+    """All passes over one still -> {word: best_conf}.
+    `min_conf` gates the edge-word vetoes below: only a
+    recovered read meeting it may suppress an edge word."""
     src = Image.open(path).convert("L")
     frame = (src.width, src.height)
     found = {}
     big = ImageOps.autocontrast(src, cutoff=1)
     big = big.resize((big.width * 2, big.height * 2), Image.LANCZOS)
-    for w, c in ocr_words(big).items():
+    found_boxes = {}
+    for w, c in ocr_words(big, region=(0, 0, frame[0],
+                                       frame[1]),
+                          scale=2.0, frame=frame,
+                          word_boxes=found_boxes).items():
         found[w] = max(c, found.get(w, -1))
+    edge_found = {}
     cols, rows = 3, 2
     tw, th = src.width / cols, src.height / rows
     for r_ in range(rows):
@@ -198,7 +241,9 @@ def scan_still(path):
                 (int(tile.width * scale), int(tile.height * scale)),
                 Image.LANCZOS)
             for w, cf in ocr_words(tile, region=(x0, y0, x1, y1),
-                                   scale=scale, frame=frame).items():
+                                   scale=scale, frame=frame,
+                                   edge_words=edge_found,
+                                   word_boxes=found_boxes).items():
                 found[w] = max(cf, found.get(w, -1))
     # Edge strips at 4x: running heads and folios sit at the page's
     # top and bottom edges, at a scale no wider pass reaches. Each
@@ -215,8 +260,54 @@ def scan_still(path):
         for psm in (11, 6):
             for w, cf in ocr_words(strip, region=(0, y0, src.width, y1),
                                    scale=4.0, frame=frame,
-                                   psm=psm).items():
+                                   psm=psm,
+                                   edge_words=edge_found,
+                                   word_boxes=found_boxes).items():
                 found[w] = max(cf, found.get(w, -1))
+    # Re-admit edge words no pass recovered whole: a fragment
+    # (HOUSEKEE) is dropped only when a longer recovered word
+    # contains it; a complete word both neighbouring tiles
+    # edge-dropped stays evidence, never silently lost.
+    for w, (cf, sightings, box) in edge_found.items():
+        if len(sightings) < 2:
+            # One sighting is a tile-edge garble; a complete
+            # word straddling a boundary is read whole (and
+            # edge-dropped) by both neighbouring tiles.
+            continue
+        # A fragment/garble sits inside the box of the whole
+        # word another pass recovered; a complete straddling
+        # word overlaps no recovered box.
+        def _overlaps(b):
+            ix = max(0.0, min(box[0] + box[2], b[0] + b[2])
+                     - max(box[0], b[0]))
+            iy = max(0.0, min(box[1] + box[3], b[1] + b[3])
+                     - max(box[1], b[1]))
+            return ix * iy > 0.3 * max(1.0, box[2] * box[3])
+        # Containment veto (CR PR #8): a longer recovered
+        # word suppresses this edge word only when that
+        # read meets --min-conf AND its box overlaps the
+        # edge word's box — a weak read, or the same
+        # spelling elsewhere in the frame (a separate
+        # HOUSE overlay beside HOUSEKEEPING signage), must
+        # not remove the word from triage. No box for the
+        # longer word: no suppression.
+        if any(w != other and w in other
+               and found.get(other, -1) >= min_conf
+               and any(conf >= min_conf and _overlaps(b)
+                       for b, conf
+                       in found_boxes.get(other, []))
+               for other in found):
+            continue
+        # Overlap veto: only boxes read at >= --min-conf
+        # may suppress; a weak overlapping garble cannot.
+        if any(_overlaps(b)
+               for other, boxes in found_boxes.items()
+               if other != w
+               for b, conf in boxes if conf >= min_conf):
+            continue
+        # Keep the strongest read: a weak whole-frame hit
+        # must not suppress the tiles' whole-word recovery.
+        found[w] = max(cf, found.get(w, -1))
     return found
 
 
@@ -236,7 +327,14 @@ def _levenshtein(a, b):
 TRIAGE_CLASSES = ("period-signage", "undeclared-overlay")
 
 
-def triage_verdict(flags, triage, film_sha256):
+def _in_source(word, words):
+    # Exact normalized match only: one-edit tolerance
+    # cannot tell an OCR garble from altered signage
+    # (SAFE cleared by a source reading SALE).
+    return word.upper() in {str(w).upper() for w in words}
+
+
+def triage_verdict(flags, triage, film_sha256, source_words=None):
     """(status, counts) for one run's flags against a
     triage record. status 'triaged' only when the record
     is bound to this film hash, covers exactly the flag
@@ -280,7 +378,15 @@ def triage_verdict(flags, triage, film_sha256):
         cls = seen.get(key)
         if cls is None:
             counts["untriaged"] += 1
-        elif cls == "period-signage":
+        elif cls == "period-signage" and source_words \
+                and _in_source(key[1],
+                               source_words.get(key[0], ())):
+            # Evidence, not declaration: signage must be
+            # readable on the source photograph itself
+            # (source_words = shot -> words OCR'd from its
+            # asset). Missing source evidence (None, or no
+            # entry for the shot) fails closed below: the
+            # classification alone never clears a flag.
             counts["period_signage"] += 1
         else:
             counts["undeclared_overlay"] += 1
@@ -315,6 +421,13 @@ def main() -> int:
                     help="flags without a complete, "
                          "hash-bound period-signage triage "
                          "BLOCK (exit 4)")
+    ap.add_argument("--assets-dir",
+                    help="directory holding the pool assets' "
+                         "source photographs (default: "
+                         "assets/ beside the pool or "
+                         "shotlist); a period-signage "
+                         "classification clears only when "
+                         "the word OCRs from that source")
     args = ap.parse_args()
 
     manifest = json.loads(Path(args.manifest).read_text())
@@ -368,7 +481,7 @@ def main() -> int:
         found = {}
         try:
             for p in paths:
-                for w, c in scan_still(p).items():
+                for w, c in scan_still(p, min_conf=args.min_conf).items():
                     found[w] = max(c, found.get(w, -1))
         except OcrUnavailable as exc:
             # v2.11 (Class M1, F-44): this shot's scan did
@@ -431,8 +544,46 @@ def main() -> int:
                 print(f"TRIAGE blocked: triage record "
                       f"unreadable ({e})")
                 triage = None
+        # Period-signage evidence: OCR each flagged shot's
+        # source photograph (pool asset file) and pass the
+        # measured words in. Only flagged shots are scanned.
+        # A source that cannot be resolved or OCR'd leaves
+        # the shot absent from source_words, and
+        # triage_verdict fails that flag closed.
+        source_words = {}
+        _dirs = [Path(args.assets_dir)] if args.assets_dir \
+            else []
+        for _base in (Path(args.pool).parent,
+                      Path(args.shotlist).parent):
+            _dirs += [_base / "assets", _base]
+        for sid in sorted({f["shot_id"]
+                           for f in report["flags"]}):
+            _shot = shotlist.get(sid) or {}
+            _file = (pool.get(_shot.get("asset_id") or "")
+                     or {}).get("file")
+            _src = next((d / _file for d in _dirs
+                         if _file and (d / _file).is_file()),
+                        None)
+            if _src is None:
+                print(f"TRIAGE source photo for {sid} "
+                      f"unresolved (asset file {_file!r}) "
+                      f"— period-signage cannot clear "
+                      f"without source evidence")
+                continue
+            try:
+                _found = scan_still(_src, min_conf=args.min_conf)
+            except (OcrUnavailable, OSError) as exc:
+                print(f"TRIAGE source photo for {sid} "
+                      f"unreadable ({exc}) — period-"
+                      f"signage cannot clear without "
+                      f"source evidence")
+                continue
+            source_words[sid] = {
+                w for w, c in _found.items()
+                if c >= args.min_conf}
         status, counts = triage_verdict(
-            report["flags"], triage, film_sha)
+            report["flags"], triage, film_sha,
+            source_words=source_words)
         report["triage"] = {"status": status,
                             "film_sha256": film_sha,
                             **counts}

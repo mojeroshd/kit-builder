@@ -245,13 +245,50 @@ def _prop_windows(shot):
     if dg.get("layout") and isinstance(dg.get("out"), (int, float)):
         steps = dg.get("steps") or []
         if dg.get("title"):
-            at = float(dg["titleAt"]) \
-                if isinstance(dg.get("titleAt"), (int, float)) \
-                else float(steps[0]) if steps else 0.0
-            out.append({"texts": [dg["title"]],
-                        "entries": [("title", dg["title"], set())],
-                        "reveal": [at, at + 0.35],
-                        "out": float(dg["out"])})
+            # Resolve titleAt as layout.mjs does
+            # (resolveBeat(dg.titleAt ?? 0.1)): absent/null
+            # paints at 0.1, {word: i} at that word's time,
+            # a number is itself. Guessing the first step
+            # judged the title's hold from the wrong onset.
+            _ta = dg.get("titleAt")
+            at = None
+            if _ta is None:
+                at = 0.1
+            elif isinstance(_ta, dict) and isinstance(
+                    _ta.get("word"), int) \
+                    and not isinstance(_ta.get("word"), bool):
+                _words = (shot.get("props") or {}).get(
+                    "words") or ((shot.get("props") or {})
+                                 .get("statement") or {}
+                                 ).get("words") or []
+                _i = _ta["word"]
+                if 0 <= _i < len(_words) \
+                        and isinstance(_words[_i], dict) \
+                        and isinstance(_words[_i].get("at"),
+                                       (int, float)) \
+                        and not isinstance(
+                            _words[_i].get("at"), bool):
+                    at = float(_words[_i]["at"])
+            elif isinstance(_ta, (int, float)) \
+                    and not isinstance(_ta, bool):
+                at = float(_ta)
+            if at is None:
+                # Unresolved beat: no invented onset. The
+                # window carries the marker and gate_text_hold
+                # fails it; 0.1 is only absent/null.
+                out.append({"texts": [dg["title"]],
+                            "entries": [("title", dg["title"],
+                                         {"diagram-title"})],
+                            "reveal": [0.0, 0.0],
+                            "out": float(dg["out"]),
+                            "unresolved_title_at": _ta})
+                at = None
+            if at is not None:
+                out.append({"texts": [dg["title"]],
+                            "entries": [("title", dg["title"],
+                                         {"diagram-title"})],
+                            "reveal": [at, at + 0.35],
+                            "out": float(dg["out"])})
         for i, node in enumerate(dg.get("nodes") or []):
             at = float(steps[i]) if i < len(steps) else 0.0
             sub_at = node.get("sub_at")
@@ -262,8 +299,15 @@ def _prop_windows(shot):
                 k_at = float(sub_at) if k == "sub" \
                     and isinstance(sub_at, (int, float)) \
                     and not isinstance(sub_at, bool) else at
+                # Node+field identity (layout.mjs textEl id
+                # <sid>:diagram-node-<i>-<title|sub|value>):
+                # a node whose text == sub must not let the
+                # title bind to the later sub window (CR20).
+                role = {"text": "title", "sub": "sub",
+                        "valueText": "value"}[k]
                 out.append({"texts": [node[k]],
-                            "entries": [(k, node[k], set())],
+                            "entries": [(k, node[k],
+                                         {f"diagram-node-{i}-{role}"})],
                             "reveal": [k_at, k_at + 0.35],
                             "out": float(dg["out"])})
     # Compare event: title/items/delta windows from their beats.
@@ -514,6 +558,17 @@ def gate_text_hold(mshots, sshots, limits, fps):
                               "element binds to no window, so no gate "
                               "has measured its hold (skipped is not "
                               "passed)"})
+                continue
+            if win.get("unresolved_title_at") is not None \
+                    or "unresolved_title_at" in win:
+                violations.append({
+                    "shot_id": sid, "element": e["id"],
+                    "kind": "text_hold_unresolved_title_at",
+                    "detail": f"diagram titleAt "
+                              f"{win.get('unresolved_title_at')!r} "
+                              f"does not resolve to a reveal "
+                              f"time; no hold can be computed "
+                              f"from an invented onset"})
                 continue
             # Window sanity before any hold is computed (v2.7,
             # harvest-6 F-4): an inverted window (reveal [2.0, 1.5])
@@ -916,7 +971,18 @@ def compute(shotlist, manifest, limits, spec=None):
                     "shot_id": sid, "kind": "manifest_parity",
                     "detail": detail})
                 g["status"] = "fail"
-    return {"window_gates": result}
+    # Scope stamp (CR PR #8): these verdicts derive from
+    # authored windows and layout-manifest endpoints —
+    # preflight data, not rendered-frame evidence. A PASS
+    # here is planning validation; it must never be
+    # consumed as final proof of readable on-screen
+    # duration. Verdicts/statuses are unchanged.
+    for g in result.values():
+        g["scope"] = "preflight-data"
+        g["evidence"] = "preflight-data"
+    return {"window_gates": result,
+            "scope": "preflight-data",
+            "evidence": "preflight-data"}
 
 
 def all_pass(record):
