@@ -373,6 +373,15 @@ SUPERSEDED_PHRASES = (
     # re-run is no longer the only route.
     'final_gates re-runs on the exact bytes',
     'final_gates re-runs on the exact film bytes',
+    # Check tiering (owner-approved 2026-12-16): the
+    # 92 deciding/precondition/carve-out set no longer
+    # decides release; 15 tier-1 checks do.
+    'plus preconditions and carve-outs decide release',
+    '92 checks block release today',
+    '99 checks block something today',
+    # Tier swap (شورا 2026-12-17): frame_count merged
+    # into tier-1 media; clipped text promoted.
+    'media contract, frame-count duration, silence',
 )
 
 # Named-route mandates banned from the skills archive too
@@ -387,9 +396,16 @@ SKILL_BANNED_PHRASES = (
 
 
 def superseded_phrase_errors(documents):
+    # Whitespace-normalized: a superseded phrase wrapped
+    # across lines is still the superseded phrase
+    # (CodeRabbit on PR #6: STAGE_RULES carried it split
+    # by a newline and the raw substring check missed it).
+    def norm(text):
+        return ' '.join(text.lower().split())
     return [f'Superseded phrase in {name}: {phrase}'
-            for name, text in documents.items() for phrase in SUPERSEDED_PHRASES
-            if phrase.lower() in text.lower()]
+            for name, text in documents.items()
+            for phrase in SUPERSEDED_PHRASES
+            if norm(phrase) in norm(text)]
 
 
 # Reversal template, per entry (verifier item 5, 2026-12-10).
@@ -877,6 +893,10 @@ class RulesDocumentation(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertTrue(superseded_phrase_errors(
                     {'docs/RULES.md': 'prefix ' + phrase + ' suffix'}))
+                wrapped = phrase.replace(' ', '\n', 1)
+                self.assertTrue(superseded_phrase_errors(
+                    {'docs/RULES.md':
+                     'prefix ' + wrapped + ' suffix'}))
         for skill in sorted((ROOT / 'skills').glob('*/SKILL.md')):
             text = skill.read_text(encoding='utf-8')
             for phrase in SKILL_BANNED_PHRASES:

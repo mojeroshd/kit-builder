@@ -9,11 +9,17 @@ at upload, and the hash-comparing release_check accepted a
 final_gates FAIL, a REJECTED cold pass and approved=false.
 This module is the closure:
 
-- The six categories, the preconditions and the carve-outs
-  are recomputed here from the packet's per-check verdicts
-  (lean_contract.category_report + release_ready). Any
-  category verdict declared in release.json is ignored — a
-  declared PASS over a deciding FAIL refuses.
+- The six categories are recomputed here from the
+  packet's per-check verdicts (lean_contract.
+  category_report + release_ready), decided ONLY by the
+  fifteen tier-1 checks (check tiering, owner-approved
+  شورا ruling 2026-12-16): viewer-breaking / factual /
+  legal / broken-audio-video failures block; every other
+  check's FAIL/INCOMPLETE is reported in the result
+  (advisory_findings / advisory_incomplete /
+  non_category), fix-next-time, never refusing release.
+  Any category verdict declared in release.json is
+  ignored — a declared PASS over a tier-1 FAIL refuses.
 - The verdict documents and release.json must be the bytes
   committed at the named commit (git blob equality), so the
   verdicts judged are the verdicts on record, not a working
@@ -50,14 +56,11 @@ This module is the closure:
   alone cannot authenticate the message's origin, the
   chat record is the audit trail. E18 keeps the
   identity form it sealed under.
-- Comparison evidence (verifier item 8): stage.m1_
-  comparison_evidence is a deciding claim_binding member
-  whose verdict counts only from the gating producer's
-  document, where it is recomputed from the packet's
-  typed transcript + comments artifacts (or M1 waiver) —
-  missing comparison evidence blocks release even if the
-  comparison stage sealed before the check existed or
-  the artifacts were deleted after sealing.
+- Producer-owned verdicts count only from their
+  producer's document. For a tier-1 id a declared PASS
+  elsewhere reads INCOMPLETE and refuses; for a demoted
+  id it reads INCOMPLETE and is reported advisory —
+  declaration never decides either way.
 - Duplicate or unknown check ids refuse (merge_check_verdicts
   / load_verdicts_doc, WS3); a missing field refuses; a hash
   mismatch refuses. Absence is never a pass.
@@ -187,6 +190,7 @@ _GATING_EVIDENCE = {
        for rid in lc.GATING_PRODUCER_IDS
        if rid.startswith("stage.")},
     "upload.package_metadata": "package_sha256",
+    "upload.caption_binding": "final_package_sha256",
     "render.preflight_binding": "render_inputs_sha256",
 }
 
@@ -196,22 +200,38 @@ def _producer_origin(doc, verdicts, what):
 
     The gating-producers document owns exactly
     GATING_PRODUCER_IDS (count equality — the producer
-    always emits all ten, INCOMPLETE where an input is
-    missing, so a partial document is not its output)
-    and must carry the evidence hash for every PASS.
+    always emits all thirteen, INCOMPLETE where an
+    input is missing, so a partial document is not its
+    output) at schema 2 and must carry the evidence
+    hash for every PASS. Migration (2026-12-16
+    tiering): a schema-1 document carrying exactly the
+    twelve pre-tiering ids is still consumed for those
+    twelve; the absent tier-1 caption verdict reads
+    INCOMPLETE (injected by _verdicts_from_doc) and
+    refuses release by name until the packet's gating
+    document is regenerated with the current producer
+    — the whole packet is never rejected for the
+    schema step alone, and the missing tier-1 verdict
+    is never a pass.
     The conversion document owns only conversion ids.
     Any other document is generic: its verdicts for
     producer-owned ids are declarations and read
     INCOMPLETE at release (see release_check)."""
     kind = doc.get("kind")
     if kind == "gating_verdicts":
-        if doc.get("schema") != 1 \
-                or set(verdicts) != lc.GATING_PRODUCER_IDS:
+        legacy = lc.GATING_PRODUCER_IDS - {
+            "upload.caption_binding"}
+        current = doc.get("schema") == 2 and \
+            set(verdicts) == lc.GATING_PRODUCER_IDS
+        migrated = doc.get("schema") == 1 and \
+            set(verdicts) == legacy
+        if not (current or migrated):
             raise ReleaseRefused(
                 f"{what} claims kind gating_verdicts but "
-                "does not carry schema 1 and exactly the "
-                "twelve gating-producer ids — not the "
-                "producer's output")
+                "does not carry schema 2 and exactly the "
+                "thirteen gating-producer ids (or the "
+                "schema-1 twelve-id pre-tiering shape) — "
+                "not the producer's output")
         evidence = doc.get("evidence")
         if not isinstance(evidence, dict):
             raise ReleaseRefused(
@@ -242,7 +262,7 @@ def _producer_origin(doc, verdicts, what):
 
 def _verdicts_from_doc(doc, what, binding):
     """One verdict document -> ({registry id: verdict},
-    origin). Origin names the producer shape the
+    origin, evidence). Origin names the producer shape the
     document proved: 'gating', 'conversion',
     'check_render', 'preflight' or 'generic'.
 
@@ -288,7 +308,17 @@ def _verdicts_from_doc(doc, what, binding):
             raise ReleaseRefused(
                 f"{what}: {exc}") from exc
         verdicts = dict(parsed["verdicts"])
-        return verdicts, _producer_origin(doc, verdicts, what)
+        origin = _producer_origin(doc, verdicts, what)
+        if origin == "gating" and \
+                "upload.caption_binding" not in verdicts:
+            # Schema-1 migration: the pre-tiering
+            # producer emitted no caption verdict; it
+            # reads INCOMPLETE, never absent-as-pass.
+            verdicts["upload.caption_binding"] = \
+                "INCOMPLETE"
+        evidence = doc.get("evidence") \
+            if origin == "gating" else None
+        return verdicts, origin, evidence
     if doc.get("tool") == "check_render" \
             and isinstance(doc.get("sections"), dict):
         # Seventh verdict A: check_render's outcomes
@@ -318,7 +348,7 @@ def _verdicts_from_doc(doc, what, binding):
                 raise ReleaseRefused(
                     f"{what}: check_render section {sec} "
                     f"outcome {outcome!r} is not a verdict")
-        return lc.merge_check_verdicts(out), 'check_render'
+        return lc.merge_check_verdicts(out), 'check_render', None
     if "check_verdicts" in doc:
         # F5: unmapped/findings/incomplete refuse in
         # this shape exactly as in the verdicts shape.
@@ -345,7 +375,7 @@ def _verdicts_from_doc(doc, what, binding):
         if verdicts.get("preflight.validator") == "FAIL" \
                 and "validator" in lc.excused_layers(doc):
             verdicts["preflight.validator"] = "PASS"
-        return verdicts, 'preflight'
+        return verdicts, 'preflight', None
     raise ReleaseRefused(
         f"{what} is neither a producer verdict document "
         "nor a preflight record — a plain verdict map is "
@@ -699,6 +729,7 @@ def release_check(release_path, film_path, verdict_paths,
                   plan_frames, audio_master=None, spec=None,
                   repo=None, commit=None, snapshot_dir=None,
                   keep_snapshot=False, final_gates_runner=None,
+                  final_package_sha256=None,
                   _allow_uncommitted_for_tests=False):
     """Recompute the release predicate. Returns the result
     dict on PASS; raises ReleaseRefused naming every reason
@@ -735,6 +766,7 @@ def release_check(release_path, film_path, verdict_paths,
     binding = _release_binding(release)
     maps = []
     origins = {}
+    gating_evidence = None
     actions_gates = None
     actions_check_render = None
     for vp in verdict_paths:
@@ -763,8 +795,11 @@ def release_check(release_path, film_path, verdict_paths,
                 _actions_check_render_evidence(
                     doc, f"verdict document {vp}", binding)
             continue
-        verdict_map, origin = _verdicts_from_doc(
-            doc, f"verdict document {vp}", binding)
+        verdict_map, origin, evidence = \
+            _verdicts_from_doc(
+                doc, f"verdict document {vp}", binding)
+        if origin == "gating":
+            gating_evidence = evidence
         maps.append(verdict_map)
         for rid in verdict_map:
             origins[rid] = origin
@@ -820,7 +855,7 @@ def release_check(release_path, film_path, verdict_paths,
                 "packet names the master by hash, not "
                 "the caller")
         # A: producer-owned ids count only from their
-        # producer's document. The twelve gating ids
+        # producer's document. The thirteen gating ids
         # (gating_producers.py) and the conversion ids
         # (conversion_checks.py, incl. the deciding P2
         # precondition) declared in any other document
@@ -846,7 +881,8 @@ def release_check(release_path, film_path, verdict_paths,
                 # stage- or origin-dropped). PASS and
                 # NOT_APPLICABLE outside the producer
                 # document are declarations.
-                if verdicts[rid] == "PASS":
+                if verdicts[rid] == "PASS" \
+                        and lc.is_tier1(rid):
                     problems.append(
                         f"{rid} PASS was declared outside "
                         f"its producer's {want_origin} "
@@ -854,17 +890,54 @@ def release_check(release_path, film_path, verdict_paths,
                         "at release")
                 verdicts[rid] = "INCOMPLETE"
         # A gating producer that ran and could not judge
-        # (INCOMPLETE) refuses by name at release, even
-        # where stage scoping would exclude the id from
-        # its category (D12 at final_package): absence
-        # of judgement is never a pass.
+        # a TIER-1 id (INCOMPLETE) refuses by name at
+        # release: absence of judgement is never a pass.
+        # A demoted gating INCOMPLETE is reported in
+        # advisory_incomplete, never refusing (tiering
+        # 2026-12-16).
         for rid in sorted(lc.GATING_PRODUCER_IDS):
-            if verdicts.get(rid) == "INCOMPLETE" \
+            if lc.is_tier1(rid) \
+                    and verdicts.get(rid) == "INCOMPLETE" \
                     and origins.get(rid) == "gating":
+                hint = ("; regenerate the gating "
+                        "document with the current "
+                        "producer (schema 2) after the "
+                        "final_package seal"
+                        if rid == "upload.caption_binding"
+                        else "")
                 problems.append(
                     f"{rid} recomputes INCOMPLETE from "
                     "its producer — the gating check "
-                    "could not judge this packet")
+                    "could not judge this packet" + hint)
+        # Same-seal guarantee (tiering): a caption PASS
+        # attests the final_package seal the producer
+        # read (evidence.final_package_sha256); it
+        # counts only when that digest IS the seal
+        # being released, named by the caller from the
+        # current state record. A replaced seal with a
+        # stale verdict document refuses here, in the
+        # recompute itself — not only on the upload
+        # route's independent caption checks.
+        if verdicts.get("upload.caption_binding") == \
+                "PASS" and origins.get(
+                    "upload.caption_binding") == "gating":
+            judged = (gating_evidence or {}).get(
+                "final_package_sha256")
+            if not final_package_sha256:
+                problems.append(
+                    "upload.caption_binding PASS is not "
+                    "bound to the seal being released — "
+                    "the current final_package digest "
+                    "was not named; absence is never a "
+                    "pass")
+            elif judged != final_package_sha256:
+                problems.append(
+                    "upload.caption_binding PASS judged "
+                    f"final_package {judged}, not the "
+                    "seal being released "
+                    f"({final_package_sha256}) — "
+                    "regenerate the gating document "
+                    "against the current seal")
         for rid in sorted(lc.UNDERIVED_GATING_IDS):
             if verdicts.get(rid) == "PASS":
                 problems.append(
@@ -909,7 +982,15 @@ def release_check(release_path, film_path, verdict_paths,
                            audio_master=audio_master,
                            spec=spec)
             gates_source = "local re-run"
-        gate_verdicts = gates.get("verdicts") or {}
+        gate_verdicts = dict(gates.get("verdicts") or {})
+        # Omitted demoted final gates (loudness,
+        # av_parity) read INCOMPLETE and are reported
+        # advisory — absence is reported, never silent
+        # and never blocking (tiering 2026-12-16).
+        for rid in FINAL_GATES_IDS:
+            if rid not in gate_verdicts \
+                    and not lc.is_tier1(rid):
+                gate_verdicts[rid] = "INCOMPLETE"
         if not gates.get("file_sha256"):
             problems.append(
                 "final_gates reported no file_sha256 — "
@@ -920,8 +1001,13 @@ def release_check(release_path, film_path, verdict_paths,
                 "final_gates judged bytes hashing to "
                 f"{gates['file_sha256']}, not the snapshot "
                 f"{film_sha}")
+        # Tiering: only tier-1 final_gates verdicts are
+        # required evidence; a missing demoted gate is
+        # reported through advisory_incomplete below,
+        # never refusing release.
         missing_gates = [rid for rid in FINAL_GATES_IDS
-                         if rid not in gate_verdicts]
+                         if lc.is_tier1(rid)
+                         and rid not in gate_verdicts]
         if missing_gates:
             # The --audio-master hint names its own gate
             # only: appended unconditionally, a missing
@@ -941,17 +1027,30 @@ def release_check(release_path, film_path, verdict_paths,
                 "malformed check pairs "
                 f"({gates['duplicate_checks']!r}) — "
                 "refused, never last-wins")
-        # An advisory/shadow-role FAIL is reported
-        # through category_report's advisory_findings /
-        # non_category and never blocks here either —
-        # the registry role decides, mirroring
-        # release_ready. Deciding gates still fail closed.
+        # Tiering (2026-12-16): a demoted final_gates
+        # FAIL (loudness, av_parity, eye_framing is
+        # tier 1) is reported through category_report's
+        # advisory_findings and never blocks here — the
+        # registry tier decides, mirroring release_ready.
+        # final_gates still exits 1 on ANY default-gate
+        # failure, so that exact exit is excused only
+        # when a demoted FAIL the child itself emitted
+        # explains it (review 8): a demoted INCOMPLETE —
+        # including one inserted above for an omitted
+        # gate — never explains a nonzero exit, and any
+        # other nonzero exit is an abnormal termination,
+        # refused as unjudged bytes, never a pass.
         failed_gates = [
             rid for rid, v in gate_verdicts.items()
-            if v != "PASS"
-            and lc.CHECK_REGISTRY.get(rid, {}).get("role")
-            not in ("advisory", "shadow")]
-        if failed_gates or gates.get("exit_code") != 0:
+            if v != "PASS" and lc.is_tier1(rid)]
+        demoted_failed = [
+            rid for rid, v in gate_verdicts.items()
+            if v == "FAIL" and not lc.is_tier1(rid)]
+        exit_code = gates.get("exit_code")
+        if failed_gates or (
+                exit_code != 0
+                and not (exit_code == 1
+                         and demoted_failed)):
             problems.append(
                 "final_gates FAIL on the exact upload bytes: "
                 + (", ".join(sorted(failed_gates))
@@ -979,11 +1078,10 @@ def release_check(release_path, film_path, verdict_paths,
                     f"{report['preconditions']}, not PASS")
             if report.get("blocking_today") != "PASS":
                 problems.append(
-                    "blocks_today shadow/advisory entries "
-                    f"recompute {report.get('blocking_today')}"
-                    ", not PASS — a blocker without a "
-                    "disposition decides (none remain "
-                    "after the flip)")
+                    "blocking_today side class recomputes "
+                    f"{report.get('blocking_today')}, not "
+                    "PASS — no side class decides under "
+                    "tiering")
             if report.get("na_refused"):
                 problems.append(
                     "NOT_APPLICABLE refused for "
@@ -996,6 +1094,7 @@ def release_check(release_path, film_path, verdict_paths,
                 # production_line has none after era
                 # deletion family 6.
                 if entry["disposition"] == "carve_out" \
+                        and lc.is_tier1(rid) \
                         and entry["verdict"] != "PASS" \
                         and not (
                             entry["verdict"]
@@ -1016,10 +1115,16 @@ def release_check(release_path, film_path, verdict_paths,
             "preconditions": report["preconditions"],
             "non_category": report["non_category"],
             "advisory_findings": report["advisory_findings"],
+            "advisory_incomplete":
+                report["advisory_incomplete"],
+            "tier1_members": report["tier1_members"],
             "final_gates": {
                 rid: gate_verdicts[rid]
-                for rid in FINAL_GATES_IDS},
+                for rid in FINAL_GATES_IDS
+                if rid in gate_verdicts},
             "final_gates_source": gates_source,
+            "final_package_sha256":
+                final_package_sha256,
             "cold_pass_by": release["cold_pass"]["by"],
             "owner_approved": True,
         }
@@ -1052,6 +1157,22 @@ def main(argv=None):
                     help="the audio master the film was "
                          "assembled from (sync_offset leg)")
     ap.add_argument("--spec")
+    ap.add_argument("--final-package-sha256",
+                    help="digest of the final_package "
+                         "seal being released, from the "
+                         "current state record — the "
+                         "caption verdict must have "
+                         "judged exactly this seal; "
+                         "omit it and pass --state to "
+                         "read the digest from the "
+                         "state record instead")
+    ap.add_argument("--state",
+                    help="episode state record; its "
+                         "final_package seal digest is "
+                         "the release authorization "
+                         "when --final-package-sha256 "
+                         "is omitted (both given must "
+                         "agree)")
     ap.add_argument("--repo", required=True,
                     help="repository holding the packet")
     ap.add_argument("--commit", required=True,
@@ -1061,6 +1182,37 @@ def main(argv=None):
                     help="keep the judged snapshot and print "
                          "its path (the upload streams it)")
     args = ap.parse_args(argv)
+    final_package_sha256 = args.final_package_sha256
+    if args.state:
+        try:
+            record = json.loads(
+                Path(args.state).read_text(
+                    encoding="utf-8"))
+            state_digest = record.get(
+                "stages", {}).get(
+                    "final_package", {}).get("sha256")
+        except (OSError, ValueError, AttributeError) \
+                as exc:
+            print(f"refusing: the state record "
+                  f"{args.state} cannot supply the "
+                  f"final_package digest: {exc}",
+                  file=sys.stderr)
+            return 1
+        if not state_digest:
+            print(f"refusing: the state record "
+                  f"{args.state} carries no "
+                  f"final_package seal digest",
+                  file=sys.stderr)
+            return 1
+        if final_package_sha256 and \
+                final_package_sha256 != state_digest:
+            print("refusing: --final-package-sha256 "
+                  f"({final_package_sha256}) disagrees "
+                  "with the state record's "
+                  f"final_package seal ({state_digest})",
+                  file=sys.stderr)
+            return 1
+        final_package_sha256 = state_digest
     try:
         result = release_check(
             args.release, args.film, args.verdicts,
@@ -1068,7 +1220,9 @@ def main(argv=None):
             spec=args.spec, repo=args.repo,
             commit=args.commit,
             snapshot_dir=args.snapshot_dir,
-            keep_snapshot=args.keep_snapshot)
+            keep_snapshot=args.keep_snapshot,
+            final_package_sha256=
+            final_package_sha256)
     except ReleaseRefused as exc:
         print(str(exc), file=sys.stderr)
         return 1

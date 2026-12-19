@@ -3,6 +3,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import stat
 import sys
 import tempfile
 import unittest
@@ -1245,7 +1246,9 @@ class VisibilityOrderingTests(unittest.TestCase):
 
     def run_visibility(self, fail_at=None, up_rec_video_id="VID",
                        up_rec_sha="a" * 64, up_rec_checked="a" * 64,
-                       catalogue_text=None):
+                       catalogue_text=None,
+                       caption_final_package="b" * 64,
+                       reseal_on_check=None):
         import contextlib
         import io
         import types
@@ -1289,11 +1292,19 @@ class VisibilityOrderingTests(unittest.TestCase):
                       "ruling_sha256": None, "qc_status": "advisory",
                       "final_package_date": "2026-12-10",
                       "final_package_sha256": "b" * 64}
+            seal_checks = []
+            def seal_check(state_path, report):
+                seal_checks.append(state_path)
+                if reseal_on_check == len(seal_checks):
+                    raise up.UploadError(
+                        "refusing: the final_package seal "
+                        "changed during set-visibility")
             with mock.patch.object(up, "load_client", return_value={}), \
                     mock.patch.object(up, "access_token", return_value="tok"), \
                     mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
                     mock.patch.object(up, "_release_recompute_step", return_value={"film_sha256": "a" * 64, "commit": "abc", "categories": {}, "cold_pass_by": "fixture"}), \
-                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt"}), \
+                    mock.patch.object(up, "_assert_final_package_unchanged", side_effect=seal_check), \
+                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt", "final_package_sha256": caption_final_package}), \
                     mock.patch.object(up, "verify_captions", return_value=1), \
                     mock.patch.object(up, "_catalogue_step", return_value={"ok": True, "topic": "Some Topic"}), \
                     mock.patch.object(up, "_scheduled_publish_ats", return_value=[]), \
@@ -1365,6 +1376,48 @@ class VisibilityOrderingTests(unittest.TestCase):
         self.assertEqual(calls, ["verify_state_record",
                                  "verify_channel",
                                  "update_video_status"])
+
+    def test_caption_binding_on_replacement_seal_refused(self):
+        # CodeRabbit PR #6 review 3: a reseal after the
+        # recompute captured its digest must not let the
+        # caption check judge the replacement seal while
+        # the record binds the captured one.
+        calls, error = self.run_visibility(
+            caption_final_package="d" * 64)
+        self.assertIsNotNone(error)
+        self.assertIn("re-recorded during set-visibility",
+                      str(error))
+        self.assertEqual(calls, ["verify_state_record"])
+        self.assertNotIn("verify_channel", calls)
+        self.assertNotIn("update_video_status", calls)
+
+    def test_late_reseal_refused_before_update(self):
+        # Checks: after captions (1), before catalogue
+        # (2), immediately before videos.update (3).
+        # A reseal surfacing only at the last check
+        # still refuses before scheduling.
+        calls, error = self.run_visibility(reseal_on_check=3)
+        self.assertIsNotNone(error)
+        self.assertIn("seal changed", str(error))
+        self.assertIn("verify_channel", calls)
+        self.assertNotIn("update_video_status", calls)
+
+    def test_final_package_hold_reads_current_seal(self):
+        report = {"final_package_sha256": "b" * 64}
+        with mock.patch.object(
+                up, "_load_state_record",
+                return_value=(None, {"stages": {
+                    "final_package": {"sha256": "b" * 64}}})):
+            up._assert_final_package_unchanged(
+                "state.json", report)
+        with mock.patch.object(
+                up, "_load_state_record",
+                return_value=(None, {"stages": {
+                    "final_package": {"sha256": "d" * 64}}})):
+            with self.assertRaisesRegex(
+                    up.UploadError, "seal changed"):
+                up._assert_final_package_unchanged(
+                    "state.json", report)
 
     def test_malformed_catalogue_refused_before_any_call(self):
         # Round-3 P14: a misshapen catalogue (here a JSON
@@ -1444,8 +1497,9 @@ class VisibilityOrderingTests(unittest.TestCase):
             with mock.patch.object(up, "load_client", return_value={}), \
                     mock.patch.object(up, "access_token", return_value="tok"), \
                     mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
-                    mock.patch.object(up, "_release_recompute_step", return_value={"film_sha256": "a" * 64, "commit": "abc", "categories": {}, "cold_pass_by": "fixture"}), \
-                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt"}), \
+                    mock.patch.object(up, "_release_recompute_step", return_value={"film_sha256": "a" * 64, "commit": "abc", "categories": {}, "cold_pass_by": "fixture", "advisory_findings": ["final_gates.loudness"], "advisory_incomplete": [], "non_category": {}, "final_gates": {"final_gates.loudness": "FAIL"}, "tier1_members": []}), \
+                    mock.patch.object(up, "_assert_final_package_unchanged", return_value=None), \
+                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt", "final_package_sha256": "b" * 64}), \
                     mock.patch.object(up, "verify_captions", return_value=1), \
                     mock.patch.object(up, "_catalogue_step", return_value={"ok": True, "topic": "Some Topic"}), \
                     mock.patch.object(up, "verify_state_record", side_effect=recorder("verify_state_record", report)), \
@@ -1475,6 +1529,12 @@ class VisibilityOrderingTests(unittest.TestCase):
         self.assertEqual(
             record["thumbnail_sha256"],
             _hl.sha256(b"thumbnail-bytes").hexdigest())
+        # Tiering: advisory findings ride in the
+        # visibility record, never omitted.
+        self.assertEqual(
+            record["release_recompute"]
+            ["advisory_findings"],
+            ["final_gates.loudness"])
 
     def test_thumbnail_failure_means_no_update(self):
         calls, error, _out = self.run_visibility_with_thumbnail(
@@ -1542,6 +1602,277 @@ def _jpeg_bytes(image_bytes, width=160, height=90):
         capture_output=True)
     assert result.returncode == 0, result.stderr
     return result.stdout
+
+
+class StateLockTests(unittest.TestCase):
+    """CodeRabbit PR #6 review 4: the authorized
+    final_package seal is held stable through
+    scheduling by serializing record_stage with
+    cmd_set_visibility on one state-record lock —
+    a re-record cannot complete after the last
+    digest re-read while the YouTube update is
+    pending, and the guard cannot refuse over a
+    concurrent reseal after the catalogue append."""
+
+    def _episode_state(self):
+        sys.path.insert(0, str(
+            Path(__file__).resolve().parents[1]
+            / "TOOLCHAIN" / "SYSTEM" / "scripts"
+            / "python"))
+        import episode_state as E
+        return E
+
+    def test_record_stage_blocks_while_lock_held(self):
+        import threading
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            outcome = []
+            def rerecord():
+                try:
+                    E.record_stage(
+                        state, "no-such-stage", "x.md",
+                        "test")
+                except ValueError as exc:
+                    outcome.append(str(exc))
+            with E.state_lock(state):
+                worker = threading.Thread(
+                    target=rerecord, daemon=True)
+                worker.start()
+                worker.join(timeout=0.5)
+                self.assertTrue(
+                    worker.is_alive(),
+                    "record_stage completed while "
+                    "the state lock was held")
+                self.assertEqual(outcome, [])
+            worker.join(timeout=5)
+            self.assertFalse(worker.is_alive())
+            self.assertIn("Unknown episode stage",
+                          outcome[0])
+
+    def test_set_visibility_holds_lock_through_update(self):
+        import threading
+        import types
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            held = []
+            def locked_body(args):
+                # A stage writer contending during the
+                # operation must wait: the lock is held
+                # for the whole body.
+                acquired = []
+                def contender():
+                    with E.state_lock(state):
+                        acquired.append(True)
+                worker = threading.Thread(
+                    target=contender, daemon=True)
+                worker.start()
+                worker.join(timeout=0.5)
+                held.append(worker.is_alive()
+                            and not acquired)
+                return worker
+            args = types.SimpleNamespace(state=state)
+            with mock.patch.object(
+                    up, "_cmd_set_visibility_locked",
+                    side_effect=locked_body):
+                worker = up.cmd_set_visibility(args)
+            self.assertEqual(held, [True])
+            worker.join(timeout=5)
+            self.assertFalse(worker.is_alive())
+            # Released afterwards: a re-record's lock
+            # is free again.
+            with E.state_lock(state):
+                pass
+
+    def test_one_lock_namespace_regardless_of_adjacent_access(self):
+        # Reviews 5-6: one caller cannot write beside
+        # the record, the other can — both must still
+        # take the SAME lock, so the stage writer
+        # waits until the release path finishes.
+        import builtins
+        import threading
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            real_open = builtins.open
+            denied_thread = threading.get_ident()
+            def denying_open(file, *a, **kw):
+                # Denial applies to ONE caller only
+                # (review 8): the stage writer thread
+                # keeps normal adjacent access, so an
+                # implementation that picks an adjacent
+                # lock when permitted and a common
+                # fallback otherwise still fails here —
+                # the two callers would take different
+                # locks and the writer would not wait.
+                if (threading.get_ident()
+                        == denied_thread
+                        and str(file).startswith(tmp)):
+                    raise PermissionError(
+                        "read-only state directory")
+                return real_open(file, *a, **kw)
+            acquired = []
+            def stage_writer():
+                # Normal access beside the record, and
+                # a different caller environment
+                # (review 7): the namespace must not
+                # move with XDG_CACHE_HOME or home.
+                with mock.patch.dict(
+                        os.environ,
+                        {"XDG_CACHE_HOME": "/nonexistent",
+                         "HOME": "/nonexistent"}):
+                    with E.state_lock(state):
+                        acquired.append(True)
+            with mock.patch.object(
+                    builtins, "open", denying_open):
+                with E.state_lock(state):
+                    worker = threading.Thread(
+                        target=stage_writer, daemon=True)
+                    worker.start()
+                    worker.join(timeout=0.5)
+                    self.assertTrue(
+                        worker.is_alive(),
+                        "callers took different locks "
+                        "for the same record")
+                    self.assertEqual(acquired, [])
+            worker.join(timeout=5)
+            self.assertEqual(acquired, [True])
+
+
+    def test_symlinked_lock_file_refuses(self):
+        # Review 9 major: a lock entry redirected by
+        # another local identity must never be followed
+        # or have its target's permissions widened.
+        import hashlib
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            key = hashlib.sha256(
+                str(Path(state).resolve()).encode(
+                    "utf-8")).hexdigest()
+            lock_dir = Path("/tmp/episode-state-locks")
+            lock_dir.mkdir(parents=True, exist_ok=True)
+            lock_path = lock_dir / f"{key}.lock"
+            target = Path(tmp) / "victim.txt"
+            target.write_text("keep", encoding="utf-8")
+            target.chmod(0o600)
+            if lock_path.is_symlink() or lock_path.exists():
+                lock_path.unlink()
+            lock_path.symlink_to(target)
+            try:
+                with self.assertRaises(OSError):
+                    with E.state_lock(state):
+                        pass
+                self.assertEqual(
+                    target.stat().st_mode & 0o777, 0o600)
+            finally:
+                lock_path.unlink()
+
+    def test_sticky_lock_dir_mode_normalized(self):
+        # Review 10 major: mkdir(0o1777) is masked by
+        # umask (022 -> 0o1755, 077 -> 0o1700); a
+        # sticky-but-restrictive directory owned by
+        # the caller must still be normalized to
+        # 0o1777 or the second identity cannot lock.
+        E = self._episode_state()
+        lock_dir = Path("/tmp/episode-state-locks")
+        lock_dir.mkdir(parents=True, exist_ok=True)
+        if lock_dir.stat().st_uid != os.geteuid():
+            self.skipTest(
+                "lock directory owned by another "
+                "identity on this host")
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            for restrictive in (0o1755, 0o1700):
+                lock_dir.chmod(restrictive)
+                with E.state_lock(state):
+                    pass
+                self.assertEqual(
+                    lock_dir.stat().st_mode & 0o7777,
+                    0o1777)
+
+    def test_existing_lock_reopened_without_creat(self):
+        # Review 10 additional minor: with Linux
+        # fs.protected_regular, an O_CREAT open of
+        # another identity's existing lock in the
+        # sticky directory is refused; existing locks
+        # must be reopened without O_CREAT.
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            with E.state_lock(state):
+                pass  # lock file now exists
+            real_open = os.open
+            lock_opens = []
+            def recording_open(path, flags, *a, **kw):
+                if str(path).endswith(".lock"):
+                    lock_opens.append(flags)
+                return real_open(path, flags, *a, **kw)
+            with mock.patch.object(
+                    E.os, "open", recording_open):
+                with E.state_lock(state):
+                    pass
+            self.assertTrue(lock_opens)
+            for flags in lock_opens:
+                self.assertFalse(
+                    flags & os.O_CREAT,
+                    "existing lock reopened with "
+                    "O_CREAT")
+
+
+    def test_foreign_owned_lock_dir_refuses(self):
+        # Review 11 minor: a 0o1777 directory owned by
+        # an untrusted identity is refused — its owner
+        # can replace lock entries despite the sticky
+        # bit. Simulated by reporting a foreign owner
+        # for the directory descriptor.
+        import types
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            real_fstat = os.fstat
+            def foreign_dir_fstat(fd):
+                st = real_fstat(fd)
+                if stat.S_ISDIR(st.st_mode):
+                    return types.SimpleNamespace(
+                        st_mode=0o040000 | 0o1777,
+                        st_uid=os.geteuid() + 4242,
+                        st_nlink=st.st_nlink,
+                        st_dev=st.st_dev, st_ino=st.st_ino)
+                return st
+            with mock.patch.object(
+                    E.os, "fstat", foreign_dir_fstat):
+                with self.assertRaises(OSError):
+                    with E.state_lock(state):
+                        pass
+
+    def test_foreign_owned_lock_file_refuses(self):
+        # Review 11 major: a pre-created lock file
+        # owned by an untrusted identity is refused
+        # before its mode is widened — its owner could
+        # unlink/recreate it and split the lock.
+        import types
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            with E.state_lock(state):
+                pass  # lock file now exists, ours
+            real_fstat = os.fstat
+            def foreign_file_fstat(fd):
+                st = real_fstat(fd)
+                if stat.S_ISREG(st.st_mode):
+                    return types.SimpleNamespace(
+                        st_mode=st.st_mode,
+                        st_uid=os.geteuid() + 4242,
+                        st_nlink=1,
+                        st_dev=st.st_dev, st_ino=st.st_ino)
+                return st
+            with mock.patch.object(
+                    E.os, "fstat", foreign_file_fstat):
+                with self.assertRaises(OSError):
+                    with E.state_lock(state):
+                        pass
 
 
 class ThumbnailBindingTests(unittest.TestCase):
@@ -1777,7 +2108,8 @@ class CatalogueBlockingTests(unittest.TestCase):
                     mock.patch.object(up, "access_token", return_value="tok"), \
                     mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
                     mock.patch.object(up, "_release_recompute_step", side_effect=release_side), \
-                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt"}), \
+                    mock.patch.object(up, "_assert_final_package_unchanged", return_value=None), \
+                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt", "final_package_sha256": "b" * 64}), \
                     mock.patch.object(up, "verify_captions", return_value=1), \
                     mock.patch.object(up, "_scheduled_publish_ats", return_value=[]), \
                     mock.patch.object(up, "validate_publish_slot", return_value=None), \
@@ -2106,7 +2438,8 @@ class UploadBindingTests(unittest.TestCase):
                 mock.patch.object(up, "access_token", return_value="tok"), \
                 mock.patch.object(up, "_release_recompute_step", return_value={"film_sha256": "a" * 64, "commit": "abc", "categories": {}, "cold_pass_by": "fixture"}), \
                 mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
-                mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt"}), \
+                mock.patch.object(up, "_assert_final_package_unchanged", return_value=None), \
+                mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt", "final_package_sha256": json.loads(Path(state).read_text())["stages"]["final_package"]["sha256"]}), \
                 mock.patch.object(up, "verify_captions", return_value=1), \
                 mock.patch.object(up, "_catalogue_step", return_value={"ok": True, "topic": "Some Topic"}), \
                 mock.patch.object(up, "_scheduled_publish_ats", return_value=[]), \
@@ -2418,14 +2751,21 @@ class FlipRouteTests(unittest.TestCase):
             @staticmethod
             def release_check(release, video, verdicts,
                               plan_frames, audio_master=None,
-                              repo=None, commit=None):
+                              repo=None, commit=None,
+                              final_package_sha256=None):
                 seen.update(
                     release=release, video=video,
                     verdicts=verdicts,
                     plan_frames=plan_frames,
                     audio_master=audio_master, repo=repo,
-                    commit=commit)
-                return {"film_sha256": "f" * 64}
+                    commit=commit,
+                    final_package_sha256=
+                    final_package_sha256)
+                return {"film_sha256": "f" * 64,
+                        "advisory_findings": [
+                            "final_gates.loudness"],
+                        "advisory_incomplete": [
+                            "final_gates.av_parity"]}
 
         args = types.SimpleNamespace(
             release="release.json", video="film.mp4",
@@ -2433,14 +2773,29 @@ class FlipRouteTests(unittest.TestCase):
             audio_master="master.m4a", repo="repo",
             commit="abc123")
         report = {"episode": "e18-continental-dollar",
-                  "video_sha256": "f" * 64}
+                  "video_sha256": "f" * 64,
+                  "final_package_sha256": "e" * 64}
+        import contextlib
+        import io
+        out = io.StringIO()
         with mock.patch.object(
                 up, "_release_check_module",
-                return_value=FakeReleaseCheck):
+                return_value=FakeReleaseCheck), \
+                contextlib.redirect_stdout(out):
             result = up._release_recompute_step(args, report)
+        # Tiering: the print names the tier-1
+        # authorization and the advisory findings —
+        # never an all-pass final_gates claim.
+        self.assertIn("fifteen tier-1", out.getvalue())
+        self.assertIn("final_gates.loudness",
+                      out.getvalue())
+        self.assertNotIn("final_gates PASS",
+                         out.getvalue())
         self.assertEqual(result["film_sha256"], "f" * 64)
         self.assertEqual(seen["audio_master"], "master.m4a")
         self.assertEqual(seen["plan_frames"], 100)
+        self.assertEqual(seen["final_package_sha256"],
+                         "e" * 64)
 
     def _state(self, episode, stages):
         state = {"schema": self.E.SCHEMA,

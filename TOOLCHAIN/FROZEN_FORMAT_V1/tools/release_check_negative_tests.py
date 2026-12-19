@@ -37,14 +37,16 @@ FILM = b"fake film bytes for the release recompute"
 
 
 def all_pass_verdicts():
-    """Every deciding/precondition/carve-out member PASS —
-    the honest packet. final_gates verdicts are deliberately
-    absent: the re-run supplies them."""
+    """Every tier-1/deciding/precondition/carve-out
+    member PASS — the honest packet. final_gates
+    verdicts are deliberately absent: the re-run
+    supplies them."""
     out = {}
     for rid, entry in lc.CHECK_REGISTRY.items():
         if entry["role"] in ("core", "subordinate",
                              "precondition") \
                 or entry.get("disposition") == "carve_out" \
+                or entry.get("tier") == 1 \
                 or (entry["blocks_today"]
                     and not entry.get("disposition")):
             if rid.startswith("final_gates."):
@@ -123,11 +125,12 @@ class Packet:
             gp = self.root / "gating-verdicts.json"
             gp.write_text(json.dumps(
                 {**self.binding, "kind": "gating_verdicts",
-                 "schema": 1,
+                 "schema": 2,
                  "evidence": {
                      "state_sha256": "b" * 64,
                      "package_sha256": "c" * 64,
-                     "render_inputs_sha256": "d" * 64},
+                     "render_inputs_sha256": "d" * 64,
+                     "final_package_sha256": "e" * 64},
                  "verdicts": gating, "findings": [],
                  "incomplete": [], "unmapped": []}))
             docs.append(gp)
@@ -172,6 +175,7 @@ class Packet:
 
     def check(self, rp, vps, runner=None, **kw):
         kw.setdefault("_allow_uncommitted_for_tests", True)
+        kw.setdefault("final_package_sha256", "e" * 64)
         return rc.release_check(
             rp, self.film, vps, 100,
             audio_master=str(self.audio),
@@ -213,28 +217,42 @@ def main():
                     {**p.binding, "verdicts": p.verdicts,
                      "findings": [], "incomplete": [],
                      "unmapped": []}))
-        # FLIP: check_render PASS declared in a generic
-        # document refuses — only the outcomes document
-        # is evidence.
-        refused(p, "declared check_render PASS refuses",
-                "check_render.a_manifest PASS was declared "
-                "outside its producer",
-                verdict_text=json.dumps(
-                    {**p.binding,
-                     "verdicts": {
-                         r: "PASS" for r in
-                         lc.CHECK_RENDER_PRODUCER_IDS},
-                     "findings": [], "incomplete": [],
-                     "unmapped": []}))
+        # Tiering: check_render is demoted EXCEPT
+        # j_single_line_text (tier 1, شورا 2026-12-17) —
+        # a declared PASS in a generic document reads
+        # INCOMPLETE and REFUSES on the tier-1 member;
+        # the demoted members alone would be advisory.
+        rp, vps = p.write()
+        vps = [x for x in vps
+               if x.name != "check-render.json"]
+        declared_cr = Path(td) / "declared-cr.json"
+        declared_cr.write_text(json.dumps(
+            {**p.binding,
+             "verdicts": {
+                 r: "PASS" for r in
+                 lc.CHECK_RENDER_PRODUCER_IDS},
+             "findings": [], "incomplete": [],
+             "unmapped": []}))
+        try:
+            result = p.check(rp, vps + [declared_cr])
+            refused_ok = False
+        except Exception as e:
+            refused_ok = ("check_render.j_single_line_text"
+                          in str(e))
+            result = str(e)
+        expect("declared check_render PASS refuses on "
+               "tier-1 j_single_line_text (clipped text)",
+               refused_ok, str(result))
         # A gating document missing an id is not the
         # producer's output.
         gating = {r: "PASS" for r in lc.GATING_PRODUCER_IDS}
         del gating["stage.record_integrity"]
         refused(p, "partial gating document refuses",
-                "exactly the twelve gating-producer ids",
+                "schema 2 and exactly the "
+                "thirteen gating-producer ids",
                 verdict_text=json.dumps(
                     {**p.binding, "kind": "gating_verdicts",
-                     "schema": 1,
+                     "schema": 2,
                      "evidence": {"state_sha256": "b" * 64,
                                   "package_sha256":
                                       "c" * 64,
@@ -248,7 +266,7 @@ def main():
                 "carries no evidence",
                 verdict_text=json.dumps(
                     {**p.binding, "kind": "gating_verdicts",
-                     "schema": 1, "evidence": {},
+                     "schema": 2, "evidence": {},
                      "verdicts": gating, "findings": [],
                      "incomplete": [], "unmapped": []}))
         # Wrong binding on the gating document refuses.
@@ -256,7 +274,7 @@ def main():
                 "binds episode",
                 verdict_text=json.dumps(
                     {**p.binding, "episode": 17,
-                     "kind": "gating_verdicts", "schema": 1,
+                     "kind": "gating_verdicts", "schema": 2,
                      "evidence": {"state_sha256": "b" * 64,
                                   "package_sha256":
                                       "c" * 64,
@@ -265,12 +283,23 @@ def main():
                      "verdicts": gating, "findings": [],
                      "incomplete": [], "unmapped": []}))
 
-        # A gating INCOMPLETE refuses by name even where
-        # stage scoping excludes the id (D12).
+        # A tier-1 gating INCOMPLETE refuses by name;
+        # a demoted gating INCOMPLETE (D12) is reported
+        # advisory and releases (tiering 2026-12-16).
+        v = dict(p.verdicts)
+        v["stage.x8_claim_verification"] = "INCOMPLETE"
+        refused(p, "tier-1 gating INCOMPLETE refuses",
+                "could not judge this packet", verdicts=v)
         v = dict(p.verdicts)
         v["stage.d12_samples_measurement"] = "INCOMPLETE"
-        refused(p, "gating INCOMPLETE refuses",
-                "could not judge this packet", verdicts=v)
+        rp, vps = p.write(verdicts=v)
+        result = p.check(rp, vps)
+        expect("demoted gating INCOMPLETE releases, "
+               "reported advisory",
+               result["ok"] is True
+               and "stage.d12_samples_measurement"
+               in result["advisory_incomplete"],
+               str(result))
         # C1 FAIL under a declared PASS refuses.
         v = dict(p.verdicts)
         v["validator.claim_value_binding"] = "FAIL"
@@ -284,18 +313,22 @@ def main():
                 "licence_record recomputes INCOMPLETE",
                 verdicts=v)
 
-        # Carve-out FAIL refuses.
+        # Demoted carve-out / precondition FAILs are
+        # reported advisory and release (tiering).
         v = dict(p.verdicts)
         v["stage.a4_proof_narration"] = "FAIL"
-        refused(p, "carve-out FAIL refuses",
-                "carve-out stage.a4_proof_narration",
-                verdicts=v)
-
-        # Precondition FAIL refuses.
-        v = dict(p.verdicts)
         v["validator.episode_identity"] = "FAIL"
-        refused(p, "precondition FAIL refuses",
-                "preconditions recompute FAIL", verdicts=v)
+        v["validator.motion_checklist"] = "FAIL"
+        rp, vps = p.write(verdicts=v)
+        result = p.check(rp, vps)
+        expect("demoted carve-out/precondition/motion "
+               "FAILs release, reported advisory",
+               result["ok"] is True
+               and {"stage.a4_proof_narration",
+                    "validator.episode_identity",
+                    "validator.motion_checklist"}
+               <= set(result["advisory_findings"]),
+               str(result))
 
         # final_gates FAIL on the exact bytes refuses, even
         # when the packet declares final_gates PASS.
@@ -309,6 +342,195 @@ def main():
         except rc.ReleaseRefused as exc:
             expect("final_gates FAIL refuses",
                    "final_gates FAIL" in str(exc), str(exc))
+
+        # Deliberate demoted bad case: loudness FAIL
+        # (final_gates exits 1) releases, reported
+        # advisory; tier-1 caption FAIL refuses.
+        def loudness_runner(snapshot, plan_frames,
+                            audio_master=None, spec=None):
+            verdicts = {rid: "PASS"
+                        for rid in rc.FINAL_GATES_IDS}
+            verdicts["final_gates.loudness"] = "FAIL"
+            verdicts["final_gates.av_parity"] = "FAIL"
+            return {"verdicts": verdicts, "exit_code": 1,
+                    "file_sha256": p.sha, "output": ""}
+        rp, vps = p.write()
+        result = p.check(rp, vps, runner=loudness_runner)
+        expect("demoted loudness/av_parity FAIL releases "
+               "despite final_gates exit 1, reported",
+               result["ok"] is True
+               and {"final_gates.loudness",
+                    "final_gates.av_parity"}
+               <= set(result["advisory_findings"]),
+               str(result))
+        # Omitted demoted final gates read INCOMPLETE,
+        # reported advisory, never silent/blocking.
+        def omitted_runner(snapshot, plan_frames,
+                           audio_master=None, spec=None):
+            verdicts = {rid: "PASS"
+                        for rid in rc.FINAL_GATES_IDS
+                        if rid not in (
+                            "final_gates.loudness",
+                            "final_gates.av_parity")}
+            return {"verdicts": verdicts, "exit_code": 0,
+                    "file_sha256": p.sha, "output": ""}
+        rp, vps = p.write()
+        result = p.check(rp, vps, runner=omitted_runner)
+        expect("omitted demoted gates release, reported "
+               "advisory INCOMPLETE",
+               result["ok"] is True
+               and {"final_gates.loudness",
+                    "final_gates.av_parity"}
+               <= set(result["advisory_incomplete"])
+               and result["final_gates"][
+                   "final_gates.loudness"]
+               == "INCOMPLETE",
+               str(result))
+        # Review 8: an interrupted final_gates run is
+        # never excused by advisory evidence. Omitted
+        # demoted gates (read INCOMPLETE) with exit 1
+        # refuse — only a demoted FAIL the child itself
+        # emitted explains that exit — and an abnormal
+        # exit refuses even beside a demoted FAIL.
+        def interrupted_runner(snapshot, plan_frames,
+                               audio_master=None,
+                               spec=None):
+            verdicts = {rid: "PASS"
+                        for rid in rc.FINAL_GATES_IDS
+                        if rid not in (
+                            "final_gates.loudness",
+                            "final_gates.av_parity")}
+            return {"verdicts": verdicts, "exit_code": 1,
+                    "file_sha256": p.sha, "output": ""}
+        rp, vps = p.write()
+        try:
+            p.check(rp, vps, runner=interrupted_runner)
+            expect("exit 1 beside only demoted "
+                   "INCOMPLETE refuses", False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("exit 1 beside only demoted "
+                   "INCOMPLETE refuses",
+                   "final_gates FAIL" in str(exc),
+                   str(exc))
+        def abnormal_runner(snapshot, plan_frames,
+                            audio_master=None, spec=None):
+            verdicts = {rid: "PASS"
+                        for rid in rc.FINAL_GATES_IDS}
+            verdicts["final_gates.loudness"] = "FAIL"
+            return {"verdicts": verdicts, "exit_code": 2,
+                    "file_sha256": p.sha, "output": ""}
+        rp, vps = p.write()
+        try:
+            p.check(rp, vps, runner=abnormal_runner)
+            expect("abnormal final_gates exit refuses "
+                   "beside demoted FAIL", False,
+                   "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("abnormal final_gates exit refuses "
+                   "beside demoted FAIL",
+                   "final_gates FAIL" in str(exc),
+                   str(exc))
+        # Schema-1 twelve-id gating document (pre-
+        # tiering packet): consumed for its twelve, the
+        # absent tier-1 caption verdict refuses by name
+        # with the regeneration migration, never a
+        # whole-packet schema rejection or a pass.
+        v = dict(p.verdicts)
+        del v["upload.caption_binding"]
+        rp, vps = p.write(verdicts=v)
+        gp = [x for x in vps
+              if x.name == "gating-verdicts.json"][0]
+        gdoc = json.loads(gp.read_text())
+        gdoc["schema"] = 1
+        gp.write_text(json.dumps(gdoc))
+        try:
+            p.check(rp, vps)
+            expect("legacy schema-1 gating document "
+                   "refuses on absent caption verdict",
+                   False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("legacy schema-1 gating document "
+                   "refuses on absent caption verdict",
+                   "upload.caption_binding recomputes "
+                   "INCOMPLETE" in str(exc)
+                   and "regenerate the gating document"
+                   in str(exc)
+                   and "not the producer's output"
+                   not in str(exc), str(exc))
+        # Same-seal: caption PASS judged a different
+        # final_package seal than the one being
+        # released refuses; unnamed seal refuses too.
+        rp, vps = p.write()
+        try:
+            p.check(rp, vps,
+                    final_package_sha256="9" * 64)
+            expect("caption PASS on a replaced seal "
+                   "refuses", False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("caption PASS on a replaced seal "
+                   "refuses",
+                   "not the seal being released"
+                   in str(exc), str(exc))
+        try:
+            p.check(rp, vps, final_package_sha256=None)
+            expect("caption PASS with unnamed seal "
+                   "refuses", False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("caption PASS with unnamed seal "
+                   "refuses",
+                   "not bound to the seal being "
+                   "released" in str(exc), str(exc))
+        # Standalone CLI (CodeRabbit PR #6 review 4):
+        # --final-package-sha256 is no longer required
+        # at parse time; --state supplies the digest
+        # from the state record, and a flag that
+        # disagrees with the record refuses before
+        # any recompute.
+        state_path = p.root / "episode-state.json"
+        state_path.write_text(json.dumps({"stages": {
+            "final_package": {"sha256": "e" * 64}}}))
+        cli = ["--release", "r.json", "--film", "f.mp4",
+               "--verdicts", "v.json",
+               "--plan-frames", "1",
+               "--audio-master", "a.wav",
+               "--repo", ".", "--commit", "abc"]
+        # Capturing double: assert the digest main()
+        # actually passes, not just its exit code
+        # (CodeRabbit PR #6 review 5).
+        seen = {}
+        real_release_check = rc.release_check
+        def capturing_double(*a, **kw):
+            seen.update(kw)
+            return {"ok": True}
+        rc.release_check = capturing_double
+        try:
+            code = rc.main(cli + [
+                "--state", str(state_path)])
+            expect("standalone CLI: --state supplies "
+                   "the digest (no parse refusal)",
+                   code == 0
+                   and seen.get("final_package_sha256")
+                   == "e" * 64,
+                   f"exit {code}, seen {seen}")
+            seen.clear()
+            code = rc.main(cli + [
+                "--state", str(state_path),
+                "--final-package-sha256", "9" * 64])
+            expect("standalone CLI: flag/state digest "
+                   "disagreement refuses before "
+                   "recompute",
+                   code == 1 and not seen,
+                   f"exit {code}, seen {seen}")
+        except SystemExit as exc:
+            expect("standalone CLI: --state supplies "
+                   "the digest (no parse refusal)",
+                   False, f"SystemExit {exc.code}")
+        finally:
+            rc.release_check = real_release_check
+        v = dict(p.verdicts)
+        v["upload.caption_binding"] = "FAIL"
+        refused(p, "tier-1 caption FAIL refuses",
+                "word_sync recomputes FAIL", verdicts=v)
 
         # final_gates judging other bytes refuses.
         rp, vps = p.write()
@@ -545,33 +767,37 @@ def main():
         refused(p, "declared F7 PASS without cold_pass "
                 "refuses", "no cold_pass",
                 release=rel(cold_pass=None), verdicts=v)
-        # Missing comparison evidence: the producer's
-        # INCOMPLETE (artifacts absent) refuses by name,
-        # and its FAIL fails claim_binding — neither
-        # releases on the comparison seal's say-so.
-        v = dict(p.verdicts)
-        v["stage.m1_comparison_evidence"] = "INCOMPLETE"
-        refused(p, "comparison evidence INCOMPLETE refuses",
-                "stage.m1_comparison_evidence recomputes "
-                "INCOMPLETE", verdicts=v)
-        v = dict(p.verdicts)
-        v["stage.m1_comparison_evidence"] = "FAIL"
-        refused(p, "comparison evidence FAIL refuses",
-                "category claim_binding recomputes FAIL",
-                verdicts=v)
+        # Comparison evidence is demoted at release
+        # (tiering): INCOMPLETE/FAIL reported advisory,
+        # releases; a gating document missing the id
+        # still refuses as malformed producer shape.
+        for verdict in ("INCOMPLETE", "FAIL"):
+            v = dict(p.verdicts)
+            v["stage.m1_comparison_evidence"] = verdict
+            rp, vps = p.write(verdicts=v)
+            result = p.check(rp, vps)
+            expect(f"demoted comparison {verdict} "
+                   "releases, reported advisory",
+                   result["ok"] is True
+                   and "stage.m1_comparison_evidence" in
+                   result["advisory_incomplete"
+                          if verdict == "INCOMPLETE"
+                          else "advisory_findings"],
+                   str(result))
         v = dict(p.verdicts)
         del v["stage.m1_comparison_evidence"]
         refused(p, "comparison evidence absent refuses",
-                "exactly the twelve gating-producer ids",
+                "exactly the thirteen gating-producer ids",
                 verdicts=v)
-        refused(p, "declared comparison PASS refuses",
-                "stage.m1_comparison_evidence PASS was "
+        # A declared tier-1 caption PASS refuses: only
+        # the gating producer's document is evidence.
+        refused(p, "declared tier-1 caption PASS refuses",
+                "upload.caption_binding PASS was "
                 "declared outside its producer",
                 verdict_text=json.dumps(
                     {**p.binding,
                      "verdicts": {
-                         "stage.m1_comparison_evidence":
-                             "PASS"},
+                         "upload.caption_binding": "PASS"},
                      "findings": [], "incomplete": [],
                      "unmapped": []}))
 
@@ -616,7 +842,7 @@ def main():
             for rid in ("preflight.word_sync",
                         "validator.claim_value_binding",
                         "validator.licence_allowlist",
-                        "validator.template_contracts"):
+                        "upload.caption_binding"):
                 v = dict(p2.verdicts)
                 v[rid] = "NOT_APPLICABLE"
                 refused(p2, f"{rid} NA refuses",

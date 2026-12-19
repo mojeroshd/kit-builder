@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gating producers (lean-contract migration, 2026-12-10).
 
-The twelve gating registry ids: the nine that had no producer after
+The thirteen gating registry ids: the nine that had no producer after
 red-team landed 1 (seventh verdict A) — their verdicts
 could only be declared, so release_check read them
 INCOMPLETE and no complete packet could release:
@@ -38,8 +38,20 @@ INCOMPLETE and no complete packet could release:
                                   every open entry)
   upload.package_metadata         youtube_upload.
                                   parse_publication_package
+  upload.caption_binding          youtube_upload bound
+                                  caption hash in the
+                                  sealed record (tier 1,
+                                  2026-12-16 tiering)
   render.preflight_binding        package_render_inputs.
                                   verify_inputs
+
+Cutover (review 12): the schema-2 gating document
+is regenerated from the packet by this producer at
+seal/schedule time, never carried across a code
+rollback — a verifier taking over regenerates it
+with its matching producer and rechecks the packet
+it is judging; a prior artifact is evidence only
+for the packet it still matches.
 
 This module invents no check: every verdict is the
 existing computation's error list, mapped honestly —
@@ -60,10 +72,14 @@ reached adjudication validation => INCOMPLETE, never
 a guessed PASS or FAIL.
 
 Output: ONE verdict document, kind 'gating_verdicts',
-schema 1, carrying exactly the twelve ids, the packet
+schema 2 (schema 1 was the twelve-id pre-tiering shape;
+release_check still consumes it for those twelve, with
+the absent caption verdict INCOMPLETE), carrying
+exactly the thirteen ids, the packet
 binding {episode, inputs_sha256, tool_commit} and the
 evidence hashes of the bytes judged {state_sha256,
-package_sha256, render_inputs_sha256} (null where the
+package_sha256, render_inputs_sha256,
+final_package_sha256} (null where the
 input was absent — release_check refuses a PASS whose
 evidence hash is missing). release_check accepts
 these ids only from this document shape.
@@ -80,7 +96,15 @@ packet still gets an honest document (missing input =
 INCOMPLETE for its ids); the binding flags are
 required — an unbound document is declaration.
 Exit: 0 all PASS, 1 any FAIL/INCOMPLETE, 2 binding
-refused (no document emitted).
+refused (no document emitted). The document is
+written on exit 1 as well: exit 1 means "not
+release-ready", not "no usable document" — before
+the final_package seal the caption verdict is
+INCOMPLETE by design, so a pre-final invocation
+writes an honest intermediate document and exits 1;
+callers that need a release-ready verdict run it
+after sealing, and the private viewing upload does
+not require this producer to pass.
 """
 import argparse
 import contextlib
@@ -110,6 +134,7 @@ GATING_IDS = (
     'stage.x8_claim_verification',
     'stage.production_line',
     'upload.package_metadata',
+    'upload.caption_binding',
     'render.preflight_binding',
 )
 # Stages a release packet must carry before upload.
@@ -181,23 +206,92 @@ def _render_inputs_digest(inputs):
     return digest.hexdigest() if found else None
 
 
-def _state_verdicts(state_path, episode):
+_STATE_ABSENT = object()
+
+
+def _strict_json_loads(text):
+    """json.loads rejecting duplicate keys at every
+    object level (review 12): a duplicated caption
+    spelling must not silently resolve to the last
+    value before the conflict check sees it."""
+    def no_dupes(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(
+                    f'duplicate JSON key {key!r} — '
+                    'ambiguous bindings refuse, never '
+                    'resolve to the last value')
+            obj[key] = value
+        return obj
+    return json.loads(text, object_pairs_hook=no_dupes)
+
+
+def _state_snapshot(state_path):
+    """One read of the state record (review 11):
+    (evidence_sha256, record|None, load_error|None).
+    The stage verdicts and the caption verdict judge
+    this single snapshot, so state_sha256 and
+    final_package_sha256 always describe the same
+    record even if record_stage replaces the file
+    between the two computations. Validation mirrors
+    episode_state.load on the bytes actually read."""
+    if state_path is None:
+        return None, None, _STATE_ABSENT
+    state_path = Path(state_path)
+    if state_path.is_symlink():
+        return None, None, ValueError(
+            'Episode state record missing or unsafe: '
+            + str(state_path))
+    try:
+        data = state_path.read_bytes()
+    except FileNotFoundError:
+        # Absent at the one snapshot (review 12): the
+        # verdicts stay INCOMPLETE even if the record
+        # appears a moment later — no helper re-checks
+        # existence and judges a different record.
+        return None, None, _STATE_ABSENT
+    except OSError as exc:
+        return None, None, ValueError(
+            'Episode state record unreadable: '
+            + str(state_path) + ': ' + str(exc))
+    evidence_sha = _sha256_bytes(data)
+    try:
+        record = json.loads(data.decode('utf-8'))
+    except (ValueError, UnicodeDecodeError) as exc:
+        return evidence_sha, None, ValueError(
+            'Episode state record unreadable: '
+            + str(state_path) + ': ' + str(exc))
+    if not isinstance(record, dict) \
+            or record.get('schema') != E.SCHEMA:
+        return evidence_sha, None, ValueError(
+            'Unknown episode state schema: '
+            + str(state_path))
+    if record.get('state_sha256') != E._seal(record):
+        return evidence_sha, None, ValueError(
+            'Episode state record has been altered '
+            'since it was sealed: ' + str(state_path))
+    return evidence_sha, record, None
+
+
+def _state_verdicts(state_path, episode, snapshot=None):
     """The eight stage.* verdicts + state evidence hash.
     Returns ({rid: (verdict, findings)}, sha|None).
     Raises ValueError when the record's episode identity
     contradicts the binding episode — no document may
     bind verdicts to the wrong episode."""
     ids = [r for r in GATING_IDS if r.startswith('stage.')]
-    if state_path is None or not Path(state_path).is_file():
+    if snapshot is None:
+        snapshot = _state_snapshot(state_path)
+    evidence_sha, record, load_exc = snapshot
+    if load_exc is _STATE_ABSENT:
         reason = ('no episode-state record supplied — '
                   'the seal computations cannot run')
         return {r: ('INCOMPLETE', [reason]) for r in ids}, None
     state_path = Path(state_path)
-    evidence_sha = _sha256_bytes(state_path.read_bytes())
     base = state_path.parent
-    try:
-        record = E.load(str(state_path))
-    except (ValueError, OSError) as exc:
+    if load_exc is not None:
+        exc = load_exc
         # Present but unreadable / schema / self-hash:
         # judged, and bad. Record integrity FAILs; the
         # computations that need a loaded record cannot
@@ -444,18 +538,105 @@ def _render_verdict(inputs_path):
         digest
 
 
+def _caption_verdict(state_path, snapshot=None):
+    """upload.caption_binding (tier 1, 2026-12-16): the
+    FINAL sealed record must bind a caption hash.
+    PASS requires the final_package stage sealed, its
+    artifact bytes hashing to the digest the sealed
+    state record binds for that stage, and a caption
+    hash bound in those verified bytes — a pre-final
+    full_render hash, an unverified artifact, or a
+    digest mismatch never PASSes. No final_package
+    seal yet / no bound hash reads INCOMPLETE (absence
+    is never a pass; regenerate after the seal);
+    conflicting bound hashes and a digest mismatch
+    FAIL. Returns ((verdict, findings),
+    final_package_sha256|None): the evidence names the
+    exact final seal judged. The SRT/alignment
+    validation and insert/read-back refusal stay on
+    the upload route."""
+    if snapshot is None:
+        snapshot = _state_snapshot(state_path)
+    _evidence_sha, record, load_exc = snapshot
+    if load_exc is _STATE_ABSENT:
+        return ('INCOMPLETE',
+                ['no episode-state record supplied — '
+                 'the bound caption hash cannot be '
+                 'judged']), None
+    state_path = Path(state_path)
+    if load_exc is not None:
+        return ('FAIL',
+                ['episode-state record did not load: '
+                 + str(load_exc)]), None
+    stages = record.get('stages', {})
+    entry = stages.get('final_package') \
+        if isinstance(stages, dict) else None
+    if not isinstance(entry, dict):
+        return ('INCOMPLETE',
+                ['final_package is not sealed yet — '
+                 'the tier-1 caption binding is judged '
+                 'on the final seal, not the pre-final '
+                 'full_render record; regenerate after '
+                 'the seal']), None
+    rel = entry.get('artifact', '')
+    digest = entry.get('sha256', '')
+    artifact = state_path.parent / rel if rel else None
+    if artifact is None or not artifact.is_file() \
+            or not re.fullmatch(r'[0-9a-f]{64}',
+                                str(digest)):
+        return ('INCOMPLETE',
+                ['sealed final_package artifact or its '
+                 'bound digest is missing — the caption '
+                 'binding cannot be judged']), None
+    try:
+        data = artifact.read_bytes()
+    except OSError as exc:
+        return ('INCOMPLETE',
+                ['sealed final_package artifact could '
+                 'not be read: ' + str(exc)]), digest
+    if _sha256_bytes(data) != digest:
+        return ('FAIL',
+                ['final_package artifact bytes do not '
+                 'hash to the digest the sealed state '
+                 'record binds — the caption hash in '
+                 'unverified bytes is not evidence']), \
+            digest
+    try:
+        doc = _strict_json_loads(data.decode('utf-8'))
+        bound = Y._bound_caption_sha(doc)
+    except (Y.UploadError, ValueError,
+            UnicodeDecodeError) as exc:
+        return ('FAIL', [str(exc)]), digest
+    if not bound or not re.fullmatch(r'[0-9a-f]{64}',
+                                     bound):
+        return ('INCOMPLETE',
+                ['sealed final_package binds no caption '
+                 'hash — captions presence is '
+                 'unjudged']), digest
+    return ('PASS', []), digest
+
 def gating_verdicts(state=None, package=None,
                     render_inputs=None, episode=None):
     """({rid: (verdict, findings)}, evidence dict) for
-    exactly the twelve gating ids."""
-    verdicts, state_sha = _state_verdicts(state, episode)
+    exactly the thirteen gating ids."""
+    # Reviews 11-12: one state snapshot for both the
+    # stage verdicts and the caption verdict, taken
+    # even when the record is absent at that moment.
+    snapshot = _state_snapshot(state)
+    verdicts, state_sha = _state_verdicts(
+        state, episode, snapshot=snapshot)
     verdicts['upload.package_metadata'], package_sha = \
         _package_verdict(package)
+    verdicts['upload.caption_binding'], \
+        final_package_sha = _caption_verdict(
+            state, snapshot=snapshot)
     verdicts['render.preflight_binding'], render_sha = \
         _render_verdict(render_inputs)
     evidence = {'state_sha256': state_sha,
                 'package_sha256': package_sha,
-                'render_inputs_sha256': render_sha}
+                'render_inputs_sha256': render_sha,
+                'final_package_sha256':
+                    final_package_sha}
     return {rid: verdicts[rid] for rid in GATING_IDS}, \
         evidence
 
@@ -497,7 +678,7 @@ def verdict_document(state=None, package=None,
                  else 'incomplete',
                  'text': text} for text in rows)
     return {
-        'kind': 'gating_verdicts', 'schema': 1,
+        'kind': 'gating_verdicts', 'schema': 2,
         'producer': 'gating_producers.py',
         'episode': episode,
         'inputs_sha256': binding['inputs_sha256'],

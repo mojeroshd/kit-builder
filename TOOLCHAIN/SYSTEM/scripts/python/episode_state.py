@@ -178,12 +178,15 @@ its first seal and faces the same checks (D6/D15 machine
 rules, V1 journal binding, backfill refusal); closed
 packets are hash-only and never re-judged.
 """
+import contextlib
 import csv
+import fcntl
 import io
 import re
 import hashlib
 import json
 import os
+import stat
 import subprocess
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -12669,7 +12672,213 @@ def verify_previous(path, transition):
     return prev
 
 
-def record_stage(path, stage, artifact, recorded_by, on=None,
+def _trusted_lock_uids():
+    """Identities allowed to own the state-lock
+    directory or an existing lock file (review 11):
+    root, the caller itself, and any other authorized
+    role identity the operator lists explicitly in
+    EPISODE_STATE_LOCK_TRUSTED_UIDS (comma-separated
+    numeric UIDs). A foreign-owned directory can be
+    renamed/unlinked by its owner despite the sticky
+    bit, and a foreign-owned lock file can be replaced
+    by its owner after the pathname check — either
+    lets two callers hold different inodes, so neither
+    is ever trusted on mode alone."""
+    trusted = {0, os.geteuid()}
+    listed = os.environ.get(
+        'EPISODE_STATE_LOCK_TRUSTED_UIDS', '')
+    for part in listed.split(','):
+        part = part.strip()
+        if not part:
+            continue
+        if not part.isdigit():
+            raise OSError(
+                'EPISODE_STATE_LOCK_TRUSTED_UIDS '
+                f'entry {part!r} is not a numeric UID; '
+                'refusing rather than guessing the '
+                'trusted lock owners')
+        trusted.add(int(part))
+    return trusted
+
+
+@contextlib.contextmanager
+def state_lock(path):
+    """Serialize state-record writers against a
+    set-visibility operation (CodeRabbit PR #6,
+    review 4): the release recompute authorizes one
+    final_package seal, so a re-record must not
+    complete between that authorization and the
+    YouTube update — nor between the catalogue
+    append / thumbnail set and a later refusal.
+    record_stage and youtube_upload's
+    cmd_set_visibility both hold this lock for
+    their whole operation; the digest re-reads
+    inside stay as the belt to this brace. One
+    lock namespace for both roles (reviews 5-7):
+    the lock always lives in a fixed system temp
+    directory, keyed only by the record's
+    canonical path — never beside the record and
+    never derived from the caller's environment
+    or home, so a readable packet in a read-only
+    directory still schedules and the two callers
+    can never pick different files for the same
+    record. If the lock cannot be opened at all,
+    the operation refuses before any side effect."""
+    key = hashlib.sha256(
+        str(Path(path).resolve()).encode(
+            'utf-8')).hexdigest()
+    lock_dir = Path('/tmp/episode-state-locks')
+    # Reviews 8-10: the two roles may run under
+    # different identities, so the shared directory
+    # is world-writable WITH the sticky bit (like
+    # /tmp itself): both authorized callers can
+    # create/open the lock, but no other local
+    # identity can unlink or replace an active lock
+    # entry. Never chmod by name blindly: open the
+    # directory itself with O_NOFOLLOW, validate
+    # the descriptor, and normalize its mode to
+    # exactly 0o1777 through the descriptor when we
+    # own it — mkdir's mode is masked by umask, so
+    # a sticky directory can still arrive 0o1755 or
+    # 0o1700 and shut the second identity out. A
+    # directory owned by another identity is trusted
+    # only when that owner is root or an explicitly
+    # listed authorized UID (review 11: the sticky
+    # bit does not stop the directory owner replacing
+    # entries) and it is already exactly 0o1777. Open
+    # the lock with O_NOFOLLOW, widening only the
+    # validated regular-file inode; an existing
+    # lock is reopened WITHOUT O_CREAT (Linux
+    # fs.protected_regular refuses O_CREAT opens of
+    # another identity's file in a sticky
+    # world-writable directory), creating with
+    # O_EXCL only when absent. Anything else
+    # refuses before any side effect — no fallback
+    # location is ever selected.
+    # Provisioning (review 12): the namespace is
+    # created by the first trusted caller after any
+    # /tmp reset; a foreign-owned pre-created
+    # directory refuses (availability traded for
+    # never trusting a replaceable lock namespace
+    # on this single-operator host) until an
+    # operator removes it and a trusted role
+    # recreates it.
+    try:
+        os.mkdir(lock_dir, 0o1777)
+    except FileExistsError:
+        pass
+    try:
+        dir_fd = os.open(
+            lock_dir,
+            os.O_RDONLY | os.O_DIRECTORY
+            | os.O_NOFOLLOW)
+    except OSError as exc:
+        raise OSError(
+            f'state lock directory {lock_dir} is not '
+            f'a real directory; refusing: {exc}'
+        ) from exc
+    try:
+        dir_stat = os.fstat(dir_fd)
+        if not stat.S_ISDIR(dir_stat.st_mode):
+            raise OSError(
+                f'state lock directory {lock_dir} '
+                'is not a real directory; refusing')
+        if dir_stat.st_uid not in _trusted_lock_uids():
+            raise OSError(
+                f'state lock directory {lock_dir} '
+                f'is owned by untrusted uid '
+                f'{dir_stat.st_uid}; refusing rather '
+                'than trusting a directory whose owner '
+                'can replace lock entries despite the '
+                'sticky bit')
+        if dir_stat.st_uid == os.geteuid():
+            if stat.S_IMODE(dir_stat.st_mode) \
+                    != 0o1777:
+                os.fchmod(dir_fd, 0o1777)
+        elif stat.S_IMODE(dir_stat.st_mode) \
+                != 0o1777:
+            raise OSError(
+                f'state lock directory {lock_dir} '
+                'is not sticky world-writable '
+                '(0o1777) and is owned by another '
+                'identity; refusing rather than '
+                'trusting a replaceable or '
+                'unreachable lock')
+    finally:
+        os.close(dir_fd)
+    lock_path = lock_dir / f'{key}.lock'
+    fd = None
+    for _attempt in range(10):
+        try:
+            fd = os.open(lock_path,
+                         os.O_RDWR | os.O_NOFOLLOW)
+            break
+        except FileNotFoundError:
+            try:
+                fd = os.open(
+                    lock_path,
+                    os.O_RDWR | os.O_CREAT
+                    | os.O_EXCL | os.O_NOFOLLOW,
+                    0o666)
+                break
+            except FileExistsError:
+                continue
+    if fd is None:
+        raise OSError(
+            f'state lock {lock_path} kept appearing '
+            'and vanishing; refusing')
+    try:
+        file_stat = os.fstat(fd)
+        if not stat.S_ISREG(file_stat.st_mode) or \
+                file_stat.st_nlink != 1:
+            raise OSError(
+                f'state lock {lock_path} is not a '
+                'single-link regular file; refusing')
+        if file_stat.st_uid not in _trusted_lock_uids():
+            # Review 11: an attacker-owned pre-created
+            # lock can be unlinked and recreated by its
+            # owner even in a trusted sticky directory,
+            # so two callers could lock different
+            # inodes. Refuse before widening its mode.
+            raise OSError(
+                f'state lock {lock_path} is owned by '
+                f'untrusted uid {file_stat.st_uid}; '
+                'refusing rather than locking a '
+                'replaceable entry')
+        try:
+            os.fchmod(fd, 0o666)
+        except OSError:
+            pass
+        handle = os.fdopen(fd, 'a+')
+        fd = None
+    finally:
+        if fd is not None:
+            os.close(fd)
+    with handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        try:
+            # The entry we locked must still be the
+            # entry at the path, or cooperating
+            # callers could hold different inodes.
+            path_stat = os.lstat(lock_path)
+            held = os.fstat(handle.fileno())
+            if stat.S_ISLNK(path_stat.st_mode) or \
+                    (path_stat.st_dev, path_stat.st_ino) \
+                    != (held.st_dev, held.st_ino):
+                raise OSError(
+                    f'state lock {lock_path} was '
+                    'replaced; refusing')
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+
+
+def record_stage(path, *args, **kwargs):
+    with state_lock(path):
+        return _record_stage_locked(path, *args, **kwargs)
+
+
+def _record_stage_locked(path, stage, artifact, recorded_by, on=None,
                  checks=None, attestations=None, cold_review=None,
                  stills_review=None, byte_source=None, evidence=None,
                  backfill_register=None, preflight=None,

@@ -2020,7 +2020,9 @@ def _release_recompute_step(args, report):
             args.release, args.video, args.verdicts,
             args.plan_frames,
             audio_master=args.audio_master,
-            repo=args.repo, commit=args.commit)
+            repo=args.repo, commit=args.commit,
+            final_package_sha256=report.get(
+                "final_package_sha256"))
     except rc.ReleaseRefused as exc:
         raise UploadError(f"refusing: {exc}") from exc
     if result["film_sha256"] != report["video_sha256"]:
@@ -2028,13 +2030,20 @@ def _release_recompute_step(args, report):
             "refusing: the release recompute judged film "
             f"{result['film_sha256']}, not the sealed "
             f"deliverable {report['video_sha256']}")
-    print("release recompute verified: six categories, "
-          "preconditions and carve-outs PASS from the "
-          "packet verdicts at the committed commit; "
-          "final_gates PASS on the exact film bytes "
+    advisory = sorted(
+        set(result.get("advisory_findings") or [])
+        | set(result.get("advisory_incomplete") or []))
+    print("release recompute verified: the fifteen "
+          "tier-1 checks PASS from the packet verdicts "
+          "at the committed commit and the tier-1 "
+          "final gates pass on the exact film bytes "
           f"({result.get('final_gates_source')}); "
-          "independent cold pass and owner approval bound "
-          "to the same hash.")
+          "independent cold pass and owner approval "
+          "bound to the same hash. Advisory findings "
+          "reported, not blocking (check tiering "
+          "2026-12-16): "
+          + (", ".join(advisory) if advisory
+             else "none") + ".")
     return result
 
 
@@ -2356,7 +2365,47 @@ def cmd_studio_readback(args):
     return 0
 
 
+def _assert_final_package_unchanged(state_path, report):
+    """Same-seal hold (CodeRabbit PR #6, review 3): the
+    release recompute authorizes the final_package seal
+    verify_state_record captured. Re-read the state
+    record and refuse if that seal was re-recorded
+    since — a replacement seal must regenerate its
+    evidence and rerun set-visibility, never ride the
+    captured digest into the visibility record while
+    later checks read the replacement."""
+    _mod, record = _load_state_record(state_path)
+    current = record.get("stages", {}).get(
+        "final_package", {}).get("sha256")
+    if current != report.get("final_package_sha256"):
+        raise UploadError(
+            "refusing: the final_package seal changed "
+            "during set-visibility (captured "
+            f"{report.get('final_package_sha256')!r}, "
+            f"now {current!r}) — the release recompute "
+            "authorized the captured seal, not its "
+            "replacement; regenerate the evidence for "
+            "the new seal and rerun set-visibility")
+
+
 def cmd_set_visibility(args):
+    """Hold the state-record lock for the WHOLE
+    operation (CodeRabbit PR #6, review 4): the
+    release recompute authorizes one final_package
+    seal, so a re-record (episode_state.record_stage,
+    same lock) cannot complete between that
+    authorization and the YouTube update, and the
+    seal guard can no longer refuse after the
+    catalogue append or thumbnail set over a
+    concurrent reseal. The digest re-reads inside
+    stay as the belt to this brace."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import episode_state as state_mod
+    with state_mod.state_lock(args.state):
+        return _cmd_set_visibility_locked(args)
+
+
+def _cmd_set_visibility_locked(args):
     """The visibility change — the only one the tool can make.
     Approval is not a flag: --state names the episode's state record
     and verify_state_record checks every stage under
@@ -2556,6 +2605,18 @@ def cmd_set_visibility(args):
         print("captions re-verified against the "
               "sealed record and the sealed alignment "
               "(validate_srt, ±100 ms bound).")
+        if caption_binding.get("final_package_sha256") \
+                != report["final_package_sha256"]:
+            raise UploadError(
+                "refusing: the caption binding judged "
+                "final_package "
+                f"{caption_binding.get('final_package_sha256')!r}, "
+                "not the seal the release recompute "
+                f"authorized ({report['final_package_sha256']!r}) "
+                "— the seal was re-recorded during "
+                "set-visibility; regenerate the evidence "
+                "for the new seal and rerun")
+        _assert_final_package_unchanged(args.state, report)
     if thumbnail_sha256 is not None \
             and up_rec.get("thumbnail_sha256") is not None \
             and up_rec["thumbnail_sha256"] \
@@ -2592,6 +2653,7 @@ def cmd_set_visibility(args):
           f"{report['repair_requests']} (visibility, item J)")
     catalogue_verdict = None
     if getattr(args, "catalogue", None):
+        _assert_final_package_unchanged(args.state, report)
         # Round 4, W3: the catalogue step runs BEFORE the
         # visibility change — append, compare, and only
         # then visibility. A catalogue that disagrees
@@ -2615,6 +2677,7 @@ def cmd_set_visibility(args):
                   f"published ({args.video_id}) and the "
                   f"catalogue matches the channel's uploads")
     if thumbnail_bytes is not None:
+        _assert_final_package_unchanged(args.state, report)
         # Programme item (b): the custom thumbnail is set
         # NOW — on the still-private, still-unscheduled
         # draft, before publishAt exists. E13 set it after
@@ -2635,6 +2698,7 @@ def cmd_set_visibility(args):
               "Tue/Thu/Sat 16:00 America/New_York long-lane slot "
               "for its date (a Short that day is the other "
               "lane and does not consume it)")
+        _assert_final_package_unchanged(args.state, report)
         sent = update_video_status(
             token, args.video_id,
             publish_at=args.publish_at,
@@ -2643,6 +2707,7 @@ def cmd_set_visibility(args):
               f"{args.publish_at} (UTC); YouTube flips it to public "
               "then.")
     else:
+        _assert_final_package_unchanged(args.state, report)
         sent = update_video_status(
             token, args.video_id, privacy_status="public",
             _gate=_mint_gate_proof("visibility", args.video_id))
@@ -2667,6 +2732,20 @@ def cmd_set_visibility(args):
             "commit": release_result["commit"],
             "categories": release_result["categories"],
             "cold_pass_by": release_result["cold_pass_by"],
+            # Tiering: release authorization is the
+            # tier-1 set; the advisory findings ride in
+            # the record for follow-up, never omitted
+            # behind an all-pass receipt.
+            "tier1_members":
+                release_result.get("tier1_members"),
+            "advisory_findings":
+                release_result.get("advisory_findings"),
+            "advisory_incomplete":
+                release_result.get("advisory_incomplete"),
+            "non_category":
+                release_result.get("non_category"),
+            "final_gates":
+                release_result.get("final_gates"),
         }
     if catalogue_verdict is not None:
         # Round 4, W3: the verdict was computed BEFORE
