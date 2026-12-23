@@ -2112,7 +2112,7 @@
     },
     "focal": {
      "x": 0.68,
-     "y": 0.25
+     "y": 0.07
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2188,13 +2188,13 @@
     },
     "focal": {
      "x": 0.407,
-     "y": 0.772
+     "y": 0.95
     },
     "camera": {
-     "scaleFrom": 1.13,
-     "scaleTo": 1.0,
-     "txFrom": 1.0,
-     "txTo": -1.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
     }
    },
    "asset_id": "mp-02",
