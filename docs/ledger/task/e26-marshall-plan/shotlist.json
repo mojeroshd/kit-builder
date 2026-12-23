@@ -820,28 +820,18 @@
    "narration": {
     "cue_id": "E26_022"
    },
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "props": {
-    "value": {
-     "text": "$8",
-     "claim": "C05",
+    "card": {
+     "title": "$8 BILLION",
+     "subline": "1947 GOLD AND DOLLAR DEFICIT",
      "reveal": [
-      4.74,
-      4.94
+      0.1,
+      0.8
      ],
      "out": 6.18,
-     "sync": {
-      "cue": "E26_022",
-      "word": "eight"
-     }
-    },
-    "label": {
-     "text": "BILLION DOLLARS \u00b7 1947 DEFICIT",
-     "reveal": [
-      3.68,
-      4.13
-     ],
-     "out": 6.18
+     "claim": "C05",
+     "valueText": "$8"
     },
     "focal": {
      "x": 0.5,
@@ -851,25 +841,7 @@
      "scaleFrom": 1.0,
      "scaleTo": 1.13,
      "txFrom": -1.0,
-     "txTo": 1.0,
-     "tyFrom": 0.0,
-     "tyTo": 0.0
-    },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0,
-       "scale": 1.0,
-       "x": 0,
-       "y": 0
-      },
-      {
-       "at": 6.18,
-       "scale": 1.13,
-       "x": 1,
-       "y": 0
-      }
-     ]
+     "txTo": 1.0
     }
    },
    "asset_id": "bank-03",
@@ -1014,8 +986,8 @@
      "text": "$400",
      "claim": "C06",
      "reveal": [
-      3.929,
-      4.379
+      4.259,
+      4.709
      ],
      "out": 7.5,
      "sync": {
@@ -1880,8 +1852,8 @@
     "label": {
      "text": "COUNTERPART \u00b7 AMERICAN AGREEMENT",
      "reveal": [
-      0.0,
-      0.45
+      1.26,
+      1.71
      ],
      "out": 8.42
     },
@@ -2163,56 +2135,28 @@
    "narration": {
     "cue_id": "E26_055"
    },
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "props": {
-    "value": {
-     "text": "$13.3",
+    "card": {
+     "title": "$13.3 BILLION",
+     "subline": "DELIVERED 1948-1952",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.82,
      "claim": "C01",
-     "reveal": [
-      4.4,
-      4.6
-     ],
-     "out": 6.32,
-     "sync": {
-      "cue": "E26_055",
-      "word": "thirteen"
-     }
-    },
-    "label": {
-     "text": "BILLION DOLLARS \u00b7 DELIVERED 1948-1952",
-     "reveal": [
-      4.04,
-      4.49
-     ],
-     "out": 6.32
+     "valueText": "$13.3"
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0,
-     "tyFrom": 0.0,
-     "tyTo": 0.0
-    },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0,
-       "scale": 1.0,
-       "x": 0,
-       "y": 0
-      },
-      {
-       "at": 6.32,
-       "scale": 1.13,
-       "x": 1,
-       "y": 0
-      }
-     ]
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
     }
    },
    "asset_id": "mp-05",
@@ -2344,8 +2288,8 @@
      "text": "$11.82B",
      "claim": "C16",
      "reveal": [
-      3.032,
-      3.482
+      3.702,
+      4.152
      ],
      "out": 8.76,
      "sync": {
@@ -2450,28 +2394,18 @@
    "narration": {
     "cue_id": "E26_065"
    },
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "props": {
-    "value": {
-     "text": "$147.5M",
-     "claim": "C17",
+    "card": {
+     "title": "IRELAND \u00b7 $147.5 MILLION",
+     "subline": "NEUTRAL, STILL INCLUDED",
      "reveal": [
-      1.92,
-      2.37
+      0.1,
+      0.8
      ],
      "out": 3.84,
-     "sync": {
-      "cue": "E26_065",
-      "word": "forty-seven"
-     }
-    },
-    "label": {
-     "text": "IRELAND \u00b7 NEUTRAL, STILL INCLUDED",
-     "reveal": [
-      0.0,
-      0.45
-     ],
-     "out": 3.84
+     "claim": "C17",
+     "valueText": "$147.5M"
     },
     "focal": {
      "x": 0.5,
@@ -2481,25 +2415,7 @@
      "scaleFrom": 1.0,
      "scaleTo": 1.13,
      "txFrom": -1.0,
-     "txTo": 1.0,
-     "tyFrom": 0.0,
-     "tyTo": 0.0
-    },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0,
-       "scale": 1.0,
-       "x": 0,
-       "y": 0
-      },
-      {
-       "at": 3.84,
-       "scale": 1.13,
-       "x": 1,
-       "y": 0
-      }
-     ]
+     "txTo": 1.0
     }
    },
    "asset_id": "dublin-01",
@@ -2554,56 +2470,28 @@
    "narration": {
     "cue_id": "E26_067"
    },
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "props": {
-    "value": {
-     "text": "$29.3M",
-     "claim": "C17",
+    "card": {
+     "title": "ICELAND \u00b7 $29.3 MILLION",
+     "subline": "SMALL, STRATEGIC",
      "reveal": [
-      1.2,
-      1.65
+      0.1,
+      0.8
      ],
      "out": 2.94,
-     "sync": {
-      "cue": "E26_067",
-      "word": "nine"
-     }
-    },
-    "label": {
-     "text": "ICELAND \u00b7 SMALL, STRATEGIC",
-     "reveal": [
-      0.0,
-      0.45
-     ],
-     "out": 2.94
+     "claim": "C17",
+     "valueText": "$29.3M"
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0,
-     "tyFrom": 0.0,
-     "tyTo": 0.0
-    },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0,
-       "scale": 1.0,
-       "x": 0,
-       "y": 0
-      },
-      {
-       "at": 2.94,
-       "scale": 1.13,
-       "x": 1,
-       "y": 0
-      }
-     ]
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
     }
    },
    "asset_id": "reykjavik-03",
@@ -2664,8 +2552,8 @@
      "text": "$706.7M",
      "claim": "C17",
      "reveal": [
-      4.07,
-      4.52
+      3.48,
+      3.93
      ],
      "out": 5.92,
      "sync": {
@@ -2767,28 +2655,56 @@
    "narration": {
     "cue_id": "E26_071"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "HALF THE AID",
-     "subline": "FOOD \u00b7 FEED \u00b7 FERTILIZER \u00b7 FUEL",
+    "value": {
+     "text": "50%",
+     "claim": "C18",
      "reveal": [
-      0.1,
-      0.8
+      1.84,
+      2.29
      ],
      "out": 7.4,
-     "claim": "C18",
-     "valueText": "50%"
+     "sync": {
+      "cue": "E26_071",
+      "word": "half"
+     }
+    },
+    "label": {
+     "text": "FOOD \u00b7 FEED \u00b7 FERTILIZER \u00b7 FUEL",
+     "reveal": [
+      2.98,
+      3.43
+     ],
+     "out": 7.4
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.13,
-     "scaleTo": 1.0,
-     "txFrom": 1.0,
-     "txTo": -1.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 7.4,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "grain-02",
@@ -2903,18 +2819,28 @@
      "E26_077"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "139 PROJECTS",
-     "subline": "$2.25 BILLION TOTAL COST",
+    "value": {
+     "text": "139",
+     "claim": "C20",
      "reveal": [
-      0.1,
-      0.8
+      4.346,
+      4.796
      ],
      "out": 14.78,
-     "claim": "C20",
-     "valueText": "139"
+     "sync": {
+      "cue": "E26_077",
+      "word": "thirty-nine"
+     }
+    },
+    "label": {
+     "text": "APPROVED PROJECTS \u00b7 $2.25 BILLION COST",
+     "reveal": [
+      5.46,
+      5.91
+     ],
+     "out": 14.78
     },
     "focal": {
      "x": 0.5,
@@ -2922,9 +2848,27 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.02,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 14.78,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "bridge-03",
@@ -3034,8 +2978,8 @@
      "text": "50%",
      "claim": "C22",
      "reveal": [
-      7.998,
-      8.448
+      7.558,
+      8.008
      ],
      "out": 10.4,
      "sync": {
@@ -3046,8 +2990,8 @@
     "label": {
      "text": "OF QUOTAS GONE \u00b7 END OF 1949",
      "reveal": [
-      6.842,
-      7.292
+      7.06,
+      7.51
      ],
      "out": 10.4
     },
@@ -3178,18 +3122,28 @@
    "narration": {
     "cue_id": "E26_086"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "TARGET: +30% INDUSTRY",
-     "subline": "+15% AGRICULTURE VS 1938",
+    "value": {
+     "text": "+30%",
+     "claim": "C23",
      "reveal": [
-      0.1,
-      0.8
+      1.776,
+      2.226
      ],
      "out": 7.46,
-     "claim": "C23",
-     "valueText": "+30%"
+     "sync": {
+      "cue": "E26_086",
+      "word": "thirty"
+     }
+    },
+    "label": {
+     "text": "INDUSTRY TARGET \u00b7 +15% AGRICULTURE",
+     "reveal": [
+      0.54,
+      0.99
+     ],
+     "out": 7.46
     },
     "focal": {
      "x": 0.5,
@@ -3199,7 +3153,25 @@
      "scaleFrom": 1.0,
      "scaleTo": 1.13,
      "txFrom": -1.0,
-     "txTo": 1.0
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 7.46,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "steel-01",
@@ -3225,8 +3197,8 @@
      "text": "+35%",
      "claim": "C23",
      "reveal": [
-      3.509,
-      3.959
+      2.719,
+      3.169
      ],
      "out": 9.16,
      "sync": {
@@ -3237,8 +3209,8 @@
     "label": {
      "text": "INDUSTRY ABOVE 1938 \u00b7 END OF 1951",
      "reveal": [
-      2.399,
-      2.849
+      3.599,
+      4.049
      ],
      "out": 9.16
     },
@@ -3285,66 +3257,28 @@
    "narration": {
     "cue_id": "E26_089"
    },
-   "template": "PhotoCard",
-   "props": {
-    "card": {
-     "title": "+11% AGRICULTURE",
-     "subline": "STILL NOT SELF-FEEDING",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 10.795,
-     "claim": "C23",
-     "valueText": "+11%"
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": 6.0,
-     "txTo": -6.0
-    }
-   },
-   "asset_id": "copenhagen-02",
-   "asset": {
-    "file": "copenhagen-02.jpg"
-   },
-   "credit": "Library of Congress"
-  },
-  {
-   "shot_id": "E26_74",
-   "start": 550.867,
-   "end": 555.987,
-   "duration_s": 5.12,
-   "narration": {
-    "cue_id": "E26_090"
-   },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "+33%",
-     "claim": "C24",
+     "text": "+11%",
+     "claim": "C23",
      "reveal": [
-      2.56,
-      3.01
+      2.233,
+      2.683
      ],
-     "out": 5.12,
+     "out": 10.795,
      "sync": {
-      "cue": "E26_090",
-      "word": "thirty-three"
+      "cue": "E26_089",
+      "word": "eleven"
      }
     },
     "label": {
-     "text": "GNP \u00b7 FOUR MARSHALL YEARS",
+     "text": "AGRICULTURE \u00b7 STILL NOT SELF-FEEDING",
      "reveal": [
-      1.426,
-      1.876
+      0.0,
+      0.45
      ],
-     "out": 5.12
+     "out": 10.795
     },
     "focal": {
      "x": 0.5,
@@ -3367,12 +3301,50 @@
        "y": 0
       },
       {
-       "at": 5.12,
+       "at": 10.795,
        "scale": 1.13,
        "x": 1,
        "y": 0
       }
      ]
+    }
+   },
+   "asset_id": "copenhagen-02",
+   "asset": {
+    "file": "copenhagen-02.jpg"
+   },
+   "credit": "Library of Congress"
+  },
+  {
+   "shot_id": "E26_74",
+   "start": 550.867,
+   "end": 555.987,
+   "duration_s": 5.12,
+   "narration": {
+    "cue_id": "E26_090"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "GNP +33%",
+     "subline": "FOUR MARSHALL YEARS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.12,
+     "claim": "C24",
+     "valueText": "+33%"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
     }
    },
    "asset_id": "market-01",
@@ -3442,18 +3414,28 @@
    "narration": {
     "cue_id": "E26_092"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "INVESTMENT 20% OF GNP",
-     "subline": "ONE-THIRD ABOVE PREWAR",
+    "value": {
+     "text": "20%",
+     "claim": "C24",
      "reveal": [
-      0.1,
-      0.8
+      1.48,
+      1.93
      ],
      "out": 5.92,
-     "claim": "C24",
-     "valueText": "20%"
+     "sync": {
+      "cue": "E26_092",
+      "word": "twenty"
+     }
+    },
+    "label": {
+     "text": "INVESTMENT OF GNP \u00b7 ABOVE PREWAR",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 5.92
     },
     "focal": {
      "x": 0.5,
@@ -3463,7 +3445,25 @@
      "scaleFrom": 1.0,
      "scaleTo": 1.13,
      "txFrom": -1.0,
-     "txTo": 1.0
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 5.92,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "crane-04",
