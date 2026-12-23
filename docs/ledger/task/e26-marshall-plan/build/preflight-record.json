@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-23T23:51:10.645312+00:00",
+ "created": "2026-12-23T23:56:42.327601+00:00",
  "episode": 26,
- "shotlist_sha256": "e6ad2d9f7385a6ae16f784ccf8108a2819778a45fde51b50032d785e83bbf378",
- "data_sha256": "3d50599225047bba9200b1cd3f43dfe55d7d2e9cade7733277721cedcf220359",
+ "shotlist_sha256": "26a3c3b6c66d95e56ffb7c7e224b05ce85f6a30043f31bd93028553156f34851",
+ "data_sha256": "043c8e7153e881117c71edd1874d44d337a824a1516330c436756eee61f13000",
  "pool_sha256": "1f26de035daf0a3d3549beffb8783bfc62427dcca6fba90eddb7fda245e29244",
  "cues_sha256": "25f5e99e1b200abb453e58a79de6f5e8300365c61e2f06ecad88da72c1eeeb4f",
- "manifest_sha256": "eb438ae3bd4fdc6c246d59e3fdaec8534995182c5ac1d76b1649a1c5137639f9",
- "manifest_540p_sha256": "c2129c4e78c2ee00d72421d0a8c9b2eb684030ceb98c8b0078e83838bcd64c42",
- "pack_sha256": "3d4ac20cbb7f9315c59b70756bbc1dea03a96121ea2220d333a16354eb29c7fc",
+ "manifest_sha256": "4dc7324092b0ade637d0358e34859e64634ee546e6210a7a4ce85e35297a9e0e",
+ "manifest_540p_sha256": "781b0d7ff64599ba9af91c2da2f814fc475f3071deed5db45a1d525726517121",
+ "pack_sha256": "68ccef0f4fa982d3a680bd0d0bfa82e496fcbc5db3a8cabc0ba469de334cde50",
  "pack_dir": "/tmp/e26-preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/kit-wt-e26/runtime/e26/scenes/stills",
  "fps": 30,
@@ -1973,16 +1973,16 @@
     "faces": [
      {
       "box": [
-       594.1872829861111,
-       193.86696410334966,
-       176.65388518688724,
-       181.95357179330065
+       595.0296223958334,
+       205.55011393229168,
+       164.11796874999993,
+       157.4616861979167
       ],
       "source": "detector",
-      "dy": 0.31548121673846763,
-      "end_h_frac": 0.3222079637331483,
-      "start_h_frac": 0.3158916176967025,
-      "asset_share": 0.22189459974792763,
+      "dy": 0.25513163234359876,
+      "end_h_frac": 0.2733709829824943,
+      "start_h_frac": 0.2733709829824943,
+      "asset_share": 0.19202644658282522,
       "start_shows": [
        "top",
        "bottom"
@@ -4063,9 +4063,9 @@
    {
     "shot_id": "E26_50",
     "rule": "EYE_TARGET",
-    "dy": 0.31548121673846763,
-    "end_h_frac": 0.3222079637331483,
-    "asset_share": 0.22189459974792763,
+    "dy": 0.25513163234359876,
+    "end_h_frac": 0.2733709829824943,
+    "asset_share": 0.19202644658282522,
     "overflow_start_px": 0.0,
     "overflow_end_px": 0.0
    }
@@ -5382,7 +5382,7 @@
   {
    "shot_id": "E26_50",
    "key_still": "E26_50__final.jpg",
-   "key_still_sha256": "7b059cf9c91ee60a552dfed9e326fff51da17064520b6f426c6342a4c93b3a4f",
+   "key_still_sha256": "54420f30125544f00f6c96d4b2cdbf09702f2ca056dd291afb639909e02dd92c",
    "frame_in_shot": 310,
    "fps": 30
   },
@@ -18012,41 +18012,41 @@
       "carrier": 0,
       "source": "detector",
       "raw": {
-       "x": 594.19,
-       "y": 193.87,
-       "w": 176.65,
-       "h": 181.95,
-       "score": 0.7626,
+       "x": 595.03,
+       "y": 205.55,
+       "w": 164.12,
+       "h": 157.46,
+       "score": 0.7324,
        "landmarks": {
         "right_eye": [
-         636.5,
-         241.72
+         638.99,
+         249.27
         ],
         "left_eye": [
-         699.1,
-         253.64
+         697.59,
+         256.14
         ],
         "nose": [
-         648.62,
-         284.06
+         657.13,
+         284.99
         ],
         "right_mouth": [
-         626.18,
-         315.46
+         632.11,
+         312.07
         ],
         "left_mouth": [
-         676.46,
-         326.5
+         679.88,
+         319.45
         ]
        },
        "mouth": [
         [
-         626.18,
-         315.46
+         632.11,
+         312.07
         ],
         [
-         676.46,
-         326.5
+         679.88,
+         319.45
         ]
        ]
       },
@@ -18058,137 +18058,94 @@
        "cover_scale": 1.875,
        "focal": [
         0.68,
-        0.07
+        0.02
        ]
       },
       "protected": true,
       "violations": [],
       "derived_at": {
        "0": {
-        "x": 1114.1,
-        "y": 331.48,
-        "w": 331.23,
-        "h": 341.16
+        "x": 1115.68,
+        "y": 376.26,
+        "w": 307.72,
+        "h": 295.24
        },
        "30": {
-        "x": 1114.46,
-        "y": 330.99,
-        "w": 332.0,
-        "h": 341.96
+        "x": 1115.68,
+        "y": 376.26,
+        "w": 307.72,
+        "h": 295.24
        },
        "60": {
-        "x": 1115.11,
-        "y": 330.11,
-        "w": 333.4,
-        "h": 343.4
+        "x": 1115.68,
+        "y": 376.26,
+        "w": 307.72,
+        "h": 295.24
        },
        "90": {
-        "x": 1115.73,
-        "y": 329.28,
-        "w": 334.72,
-        "h": 344.76
+        "x": 1115.68,
+        "y": 376.26,
+        "w": 307.72,
+        "h": 295.24
        },
        "120": {
-        "x": 1116.21,
-        "y": 328.62,
-        "w": 335.76,
-        "h": 345.84
+        "x": 1115.68,
+        "y": 376.26,
+        "w": 307.72,
+        "h": 295.24
        },
        "150": {
-        "x": 1116.56,
-        "y": 328.15,
-        "w": 336.52,
-        "h": 346.61
+        "x": 1115.68,
+        "y": 376.26,
+        "w": 307.72,
+        "h": 295.24
        },
        "180": {
-        "x": 1116.8,
-        "y": 327.82,
-        "w": 337.03,
-        "h": 347.14
+        "x": 1115.68,
+        "y": 376.26,
+        "w": 307.72,
+        "h": 295.24
        },
        "210": {
-        "x": 1116.96,
-        "y": 327.6,
-        "w": 337.38,
-        "h": 347.5
+        "x": 1115.68,
+        "y": 376.26,
+        "w": 307.72,
+        "h": 295.24
        },
        "240": {
-        "x": 1117.07,
-        "y": 327.46,
-        "w": 337.6,
-        "h": 347.73
+        "x": 1115.68,
+        "y": 376.26,
+        "w": 307.72,
+        "h": 295.24
        },
        "270": {
-        "x": 1117.13,
-        "y": 327.38,
-        "w": 337.74,
-        "h": 347.87
+        "x": 1115.68,
+        "y": 376.26,
+        "w": 307.72,
+        "h": 295.24
        },
        "300": {
-        "x": 1117.17,
-        "y": 327.32,
-        "w": 337.83,
-        "h": 347.96
+        "x": 1115.68,
+        "y": 376.26,
+        "w": 307.72,
+        "h": 295.24
        },
        "311": {
-        "x": 1117.18,
-        "y": 327.31,
-        "w": 337.85,
-        "h": 347.99
+        "x": 1115.68,
+        "y": 376.26,
+        "w": 307.72,
+        "h": 295.24
        }
       },
-      "max_width_px": 337.85,
-      "max_width_frac": 0.17596,
-      "max_width_frame": 311,
+      "max_width_px": 307.72,
+      "max_width_frac": 0.16027,
+      "max_width_frame": 0,
       "max_coverage": 0.0
      }
     ],
     "violations": [],
     "adjudicated": [],
-    "review_band": [
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 630.64,
-       "y": 221.14,
-       "w": 35.74,
-       "h": 42.2,
-       "score": 0.3666,
-       "landmarks": {
-        "right_eye": [
-         642.69,
-         237.85
-        ],
-        "left_eye": [
-         652.77,
-         238.42
-        ],
-        "nose": [
-         647.33,
-         244.65
-        ],
-        "right_mouth": [
-         643.92,
-         251.7
-        ],
-        "left_mouth": [
-         651.16,
-         252.94
-        ]
-       },
-       "mouth": [
-        [
-         643.92,
-         251.7
-        ],
-        [
-         651.16,
-         252.94
-        ]
-       ]
-      }
-     }
-    ],
+    "review_band": [],
     "glance": [],
     "cross_check_review": [],
     "incomplete_reasons": []
@@ -36391,49 +36348,6 @@
     }
    },
    {
-    "shot_id": "E26_50",
-    "kind": "review_band",
-    "face": {
-     "x": 630.64,
-     "y": 221.14,
-     "w": 35.74,
-     "h": 42.2,
-     "score": 0.3666,
-     "landmarks": {
-      "right_eye": [
-       642.69,
-       237.85
-      ],
-      "left_eye": [
-       652.77,
-       238.42
-      ],
-      "nose": [
-       647.33,
-       244.65
-      ],
-      "right_mouth": [
-       643.92,
-       251.7
-      ],
-      "left_mouth": [
-       651.16,
-       252.94
-      ]
-     },
-     "mouth": [
-      [
-       643.92,
-       251.7
-      ],
-      [
-       651.16,
-       252.94
-      ]
-     ]
-    }
-   },
-   {
     "shot_id": "E26_51",
     "kind": "review_band",
     "face": {
@@ -43322,7 +43236,7 @@
   "dir": "/home/hatch/workspace/studio-work/kit-wt-e26/runtime/e26/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 255,
-  "fingerprint": "b44c1a3871e202a8709d6f9ab27afee3b9a7294c35dcadd0440e560364caf50b",
+  "fingerprint": "3117791193a3c6b52ed96c1b2f7cd07e3a66a9d3bc019203ddc17af9b72bb261",
   "files": [
    {
     "name": "E26_01__final.jpg",
@@ -43914,15 +43828,15 @@
    },
    {
     "name": "E26_50__final.jpg",
-    "sha256": "7b059cf9c91ee60a552dfed9e326fff51da17064520b6f426c6342a4c93b3a4f"
+    "sha256": "54420f30125544f00f6c96d4b2cdbf09702f2ca056dd291afb639909e02dd92c"
    },
    {
     "name": "E26_50__mid.jpg",
-    "sha256": "92f710e327d8319522bfeb285f94a75fbcd062ac971dc36660a83b74425acf5f"
+    "sha256": "54420f30125544f00f6c96d4b2cdbf09702f2ca056dd291afb639909e02dd92c"
    },
    {
     "name": "E26_50__start.jpg",
-    "sha256": "ebc09479c8853747a74608d051893477517f42158363a285acc3153bb9a8216e"
+    "sha256": "54420f30125544f00f6c96d4b2cdbf09702f2ca056dd291afb639909e02dd92c"
    },
    {
     "name": "E26_51__final.jpg",
@@ -44347,7 +44261,7 @@
   ]
  },
  "receipt": {
-  "run_id": "5d7729c72b032067",
+  "run_id": "c29155a5194ba38c",
   "tools": {
    "still_preflight.py": "41fca7080caac5b1087232d4653adeaebbcba621d5e204d6be834469ed168b84",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -44371,7 +44285,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "0610e01c065f094932cabd1ad5c693bdcb6de3cf",
+   "commit": "ede6c77e62be791ee206a5a8b5c20fe68d19f90a",
    "dirty": false
   },
   "exit_status": "complete"
@@ -44384,15 +44298,15 @@
   "layers": {
    "zoom_framing": {
     "findings": [
-     "E26_50: rule EYE_TARGET (dy=0.31548121673846763, end_h_frac=0.3222079637331483, asset_share=0.22189459974792763)"
+     "E26_50: rule EYE_TARGET (dy=0.25513163234359876, end_h_frac=0.2733709829824943, asset_share=0.19202644658282522)"
     ],
     "count": 1
    }
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "3c6d5db216b4fc7876e4958e6b49c15dfb5dabe07feed211e5c1dac405aeeebf",
- "tool_commit": "0610e01c065f094932cabd1ad5c693bdcb6de3cf",
+ "inputs_sha256": "992c787e6c5cbe26ff79fb311cead34d945dc3b285843ebc2304fff96cad802c",
+ "tool_commit": "ede6c77e62be791ee206a5a8b5c20fe68d19f90a",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -44459,5 +44373,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "ce87974a122a462ba74972689dbcab3a55c18dd26411173262c5c49877c51926"
+ "record_sha256": "65b6f46f56acbb696b88fcd2627e07188dbdc52474f73b727c56d4cc46206791"
 }
