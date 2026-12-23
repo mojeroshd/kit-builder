@@ -2771,6 +2771,27 @@
    "line_year": 1948,
    "source_year": 1950,
    "source_date_text": "1950"
+  },
+  "steel-03": {
+   "file": "steel-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed directly 2026-12-23 (anachronism/face replacement): steel plant worker in goggles at blast furnace, 1941; German coal, steel and industry inside Western system",
+   "narration_line": "E26_054 \u2014 Even occupied West Germany was brought in: German coal, steel, and industry were treated as necessary to European recovery, under Western supervision.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2017691656/",
+   "license_provenance_note": "No known restrictions on publication (Library of Congress item page)",
+   "source_page_url": "https://www.loc.gov/item/2017691656/",
+   "subject": "Steel Production. Worker at steel plant. A flue blower in a blast furnace boiler house performs an inportant duty. Republic, Youngstown",
+   "depicted_period": [
+    1941,
+    1941
+   ],
+   "line_year": 1948,
+   "source_year": 1941,
+   "source_date_text": "1941-01-01"
   }
  },
  "arkivism_searched": "N",

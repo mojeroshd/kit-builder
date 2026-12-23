@@ -10602,7 +10602,7 @@
      "id": "E26_50:credit",
      "shot_id": "E26_50",
      "kind": "credit",
-     "text": "Hebenstreit",
+     "text": "Library of Congress",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -10618,7 +10618,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 200.72,
+      "w": 301.74,
       "h": 57.15
      },
      "frames": {
@@ -10650,8 +10650,8 @@
       "tyTo": 0
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.68,
+      "y": 0.25
      }
     },
     {
@@ -10722,7 +10722,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 200.72,
+      "w": 301.74,
       "h": 57.15
      },
      "frames": {

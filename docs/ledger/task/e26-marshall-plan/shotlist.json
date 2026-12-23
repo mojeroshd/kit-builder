@@ -2111,8 +2111,8 @@
      "out": 10.36
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.68,
+     "y": 0.25
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2121,11 +2121,11 @@
      "txTo": 0.0
     }
    },
-   "asset_id": "steel-de-01",
+   "asset_id": "steel-03",
    "asset": {
-    "file": "steel-de-01.jpg"
+    "file": "steel-03.jpg"
    },
-   "credit": "Hebenstreit"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_51",
