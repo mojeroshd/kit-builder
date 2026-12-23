@@ -3,7 +3,7 @@
  "date": "2026-12-23",
  "preflight": {
   "artifact": "build/preflight-record.json",
-  "sha256": "d94a0fc03be89deb3af4f9260c027eab1b37490c666b2853a8d6add540f4404a"
+  "sha256": "f90ba822210c851501dddbdd4fbe93de1be0a7b5a791867f34bd4cf64e821f92"
  },
  "shotlist": {
   "artifact": "shotlist.json",
