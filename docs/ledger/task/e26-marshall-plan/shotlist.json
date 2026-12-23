@@ -1444,11 +1444,11 @@
      "txTo": 0.0
     }
    },
-   "asset_id": "ironcurtain-01",
+   "asset_id": "molotov-03",
    "asset": {
-    "file": "ironcurtain-01.jpg"
+    "file": "molotov-03.jpg"
    },
-   "credit": "Verfasser unbekannt, Zeitdokument von 1960."
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_36",
@@ -2001,7 +2001,7 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.3
     },
     "camera": {
      "scaleFrom": 1.13,
@@ -2010,11 +2010,11 @@
      "txTo": -1.0
     }
    },
-   "asset_id": "mp-de-05",
+   "asset_id": "mp-04",
    "asset": {
-    "file": "mp-de-05.jpg"
+    "file": "mp-04.jpg"
    },
-   "credit": "Ostarrichi"
+   "credit": "E. Spreckmeester  (also credited as \"I. Spreekmeester\"), published  Economic Cooperation Administration"
   },
   {
    "shot_id": "E26_48",
@@ -2121,11 +2121,11 @@
      "txTo": 0.0
     }
    },
-   "asset_id": "steel-de-06",
+   "asset_id": "steel-de-01",
    "asset": {
-    "file": "steel-de-06.jpg"
+    "file": "steel-de-01.jpg"
    },
-   "credit": "Rc1959"
+   "credit": "Hebenstreit"
   },
   {
    "shot_id": "E26_51",
@@ -2187,8 +2187,8 @@
      "valueText": "$13,325.8"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.407,
+     "y": 0.772
     },
     "camera": {
      "scaleFrom": 1.13,
@@ -2197,11 +2197,11 @@
      "txTo": -1.0
     }
    },
-   "asset_id": "mp-de-04",
+   "asset_id": "mp-02",
    "asset": {
-    "file": "mp-de-04.jpg"
+    "file": "mp-02.jpg"
    },
-   "credit": "scanned by  NobbiP"
+   "credit": "Reyn Dirksen"
   },
   {
    "shot_id": "E26_53",

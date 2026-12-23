@@ -7311,7 +7311,7 @@
      "id": "E26_35:credit",
      "shot_id": "E26_35",
      "kind": "credit",
-     "text": "Verfasser unbekannt, Zeitdokument von 1960.",
+     "text": "Library of Congress",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -7327,7 +7327,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 640.71,
+      "w": 301.74,
       "h": 57.15
      },
      "frames": {
@@ -7435,7 +7435,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 640.71,
+      "w": 301.74,
       "h": 57.15
      },
      "frames": {
@@ -9990,7 +9990,7 @@
      "id": "E26_47:credit",
      "shot_id": "E26_47",
      "kind": "credit",
-     "text": "Ostarrichi",
+     "text": "E. Spreckmeester  (also credited as \"I. Spreekmeester\"), published  Economic Cooperation Administration",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -10006,7 +10006,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 178.86,
+      "w": 1378.82,
       "h": 57.15
      },
      "frames": {
@@ -10039,7 +10039,7 @@
      },
      "focal": {
       "x": 0.5,
-      "y": 0.4
+      "y": 0.3
      }
     },
     {
@@ -10118,7 +10118,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 178.86,
+      "w": 1378.82,
       "h": 57.15
      },
      "frames": {
@@ -10602,7 +10602,7 @@
      "id": "E26_50:credit",
      "shot_id": "E26_50",
      "kind": "credit",
-     "text": "Rc1959",
+     "text": "Hebenstreit",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -10618,7 +10618,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 149.91,
+      "w": 200.72,
       "h": 57.15
      },
      "frames": {
@@ -10722,7 +10722,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 149.91,
+      "w": 200.72,
       "h": 57.15
      },
      "frames": {
@@ -11034,7 +11034,7 @@
      "id": "E26_52:credit",
      "shot_id": "E26_52",
      "kind": "credit",
-     "text": "scanned by  NobbiP",
+     "text": "Reyn Dirksen",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -11050,7 +11050,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 305.77,
+      "w": 225.26,
       "h": 57.15
      },
      "frames": {
@@ -11082,8 +11082,8 @@
       "tyTo": 0
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.407,
+      "y": 0.772
      }
     },
     {
@@ -11154,7 +11154,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 305.77,
+      "w": 225.26,
       "h": 57.15
      },
      "frames": {

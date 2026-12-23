@@ -2063,8 +2063,8 @@
    "source_page_url": "https://www.loc.gov/item/2018650340/",
    "subject": "Modern Athens A street in Athens, ancient center of Greek culture, and modern capital and metropolis of Greece.",
    "depicted_period": [
-    1947,
-    1947
+    1943,
+    1943
    ],
    "line_year": 1947,
    "source_year": 1943,
@@ -2092,8 +2092,8 @@
    "source_page_url": "https://www.loc.gov/item/2017885812/",
    "subject": "Old State Bank Building, Decatur, Morgan County, Alabama",
    "depicted_period": [
-    1947,
-    1947
+    1939,
+    1939
    ],
    "line_year": 1947,
    "source_year": 1939,
@@ -2165,8 +2165,8 @@
    "source_page_url": "https://www.loc.gov/item/2017809730/",
    "subject": "Cars unloading wheat at grain elevator. Minneapolis, Minnesota",
    "depicted_period": [
-    1946,
-    1946
+    1939,
+    1939
    ],
    "line_year": 1946,
    "source_year": 1939,
@@ -2690,6 +2690,87 @@
     "checked_on": "2026-12-23",
     "identity_audit_ref": "ironcurtain-02"
    }
+  },
+  "molotov-03": {
+   "file": "molotov-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed directly 2026-12-23 (anachronism replacement): Stalin in uniform with Allied officials, Tehran 1943; refusal drew Cold War line",
+   "narration_line": "E26_037 \u2014 Prague withdrew, Poland stayed away, and the refusal drew the Cold War's economic line across Europe.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2017877338/",
+   "source_page_url": "https://www.loc.gov/item/2017877338/",
+   "subject": "Teheran, Iran. Dec. 1943. Standing outside the Russian Embassy, left to right: unidentified British officer, General George C. Marshall, Chief of staff of USA, shaking hands with Sir Archibald Clark Keer, British Ambassador to the USSR, Harry Hopkins, Marshal Stalin's interpreter, Marshal Josef Stalin, Foreign minister Molotov, General Voroshilov. Picture was taken during the Teheran conference",
+   "depicted_period": [
+    1943,
+    1943
+   ],
+   "line_year": 1948,
+   "source_year": 1943,
+   "source_date_text": "1943-01-01",
+   "license_provenance_note": "No known restrictions on publication (Library of Congress item page)"
+  },
+  "mp-04": {
+   "file": "mp-04.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed directly 2026-12-23 (anachronism replacement): Marshall Plan poster, flags windmill, together; demanding the receipts",
+   "narration_line": "E26_050 \u2014 That was demanding the receipts.",
+   "credit": "E. Spreckmeester  (also credited as \"I. Spreekmeester\"), published  Economic Cooperation Administration",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Marshall_Plan_poster.JPG",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Marshall_Plan_poster.JPG",
+   "subject": "Marshall Plan poster.JPG",
+   "depicted_period": [
+    1950,
+    1950
+   ],
+   "line_year": 1948,
+   "source_year": 1950,
+   "source_date_text": "1950"
+  },
+  "steel-de-01": {
+   "file": "steel-de-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed directly 2026-12-23 (anachronism replacement): German factory machinery 1944; German coal, steel and industry inside Western system",
+   "narration_line": "E26_054 \u2014 Even occupied West Germany was brought in: German coal, steel, and industry were treated as necessary to European recovery, under Western supervision.",
+   "credit": "Hebenstreit",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-635-3966-15,_Panzerfabrik_in_Deutschland.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-635-3966-15,_Panzerfabrik_in_Deutschland.jpg",
+   "subject": "Bundesarchiv Bild 101I-635-3966-15, Panzerfabrik in Deutschland.jpg",
+   "depicted_period": [
+    1944,
+    1944
+   ],
+   "line_year": 1948,
+   "source_year": 1944,
+   "source_date_text": "1944 date QS:P571,+1944-00-00T00:00:00Z/9"
+  },
+  "mp-02": {
+   "file": "mp-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed directly 2026-12-23 (anachronism replacement): Marshall Plan poster 1950, Europe flags to the mast; exact country table total",
+   "narration_line": "E26_056 \u2014 The exact country table totals thirteen thousand three hundred twenty-five point eight million dollars.",
+   "credit": "Reyn Dirksen",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Europe_Plan_Marshall._Poster_1947.JPG",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Europe_Plan_Marshall._Poster_1947.JPG",
+   "subject": "Europe Plan Marshall. Poster 1947.JPG",
+   "depicted_period": [
+    1950,
+    1950
+   ],
+   "line_year": 1948,
+   "source_year": 1950,
+   "source_date_text": "1950"
   }
  },
  "arkivism_searched": "N",
