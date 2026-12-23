@@ -1,0 +1,21 @@
+{
+ "notes": "E26 banned list from packaging.md Avoid line (2026-12-23): claiming $13B was cash handed over, claiming America alone rebuilt Europe, understating destruction scale. Literal forms scanned; judgement items stay with fresh-eyes pass. The narration's own negated form 'rarely handed over suitcases of cash' is the refutation, not the banned assertion; judgement-only, no literal pattern.",
+ "patterns": [
+  {
+   "id": "B1",
+   "match": "cash handed over",
+   "negated_by": []
+  },
+  {
+   "id": "B2",
+   "match": "america alone rebuilt europe",
+   "negated_by": []
+  },
+  {
+   "id": "B3",
+   "match": "thirteen billion in cash",
+   "negated_by": []
+  }
+ ],
+ "refutations": []
+}

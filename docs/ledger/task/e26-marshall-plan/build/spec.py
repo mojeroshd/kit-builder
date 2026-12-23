@@ -116,12 +116,13 @@ def build_spec(H):
             return r
         return f
 
-    def KS(sid, text, groups, zone="lower", claim=None, transition=None, focal=None, camera=None, offsets=None):
+    def KS(sid, text, groups, zone="lower", claim=None, transition=None, focal=None, camera=None, offsets=None, out_trim=0.0):
         # groups: [(group_text, cue, spoken_word)] — each
         # headline group lands on its spoken word.
         def f(s, e):
             r = H.ks_groups(text, groups, A.get(sid), s, e, zone=zone)
             r["props"]["statement"]["headline"] = True
+            if out_trim: r["props"]["statement"]["out"] = round(e-s-out_trim,3)
             if claim: r["props"]["statement"]["claim"] = claim
             r["props"]["focal"] = focal or focal_for(A.get(sid))
             r["props"]["camera"] = camera or {"scaleFrom": 1.0,
@@ -235,13 +236,13 @@ def build_spec(H):
             return {"template": "MapShot", "asset": A[sid],
                     "props": props}
         return f
-    def QC(sid, text, attribution, cue, word):
+    def QC(sid, text, attribution, cue, word, out_trim=0.0):
         def f(s,e):
             dur=round(e-s,3)
             return {"template":"QuoteCard","asset":A[sid],"props":{
                 "focal":focal_for(A[sid]),"camera":GENTLE,
-                "quote":{"text":text,"zone":"lower","reveal":reveal(cue,word,s,dur,0.4),"out":dur},
-                "attribution":{"text":attribution,"reveal":reveal(cue,word,s,dur,0.4),"out":dur}}}
+                "quote":{"text":text,"zone":"lower","reveal":reveal(cue,word,s,dur,0.4),"out":round(dur-out_trim,3)},
+                "attribution":{"text":attribution,"reveal":reveal(cue,word,s,dur,0.4),"out":round(dur-out_trim,3)}}}
         return f
     def UG(sid,title,source,total,highlighted,count_text,claim):
         return CHART("UnitGrid2",sid,title,source,lambda s,dur:{
@@ -258,9 +259,9 @@ def build_spec(H):
     PANL={"scaleFrom":1.12,"scaleTo":1.12,"txFrom":6.0,"txTo":-6.0}
     PANR={"scaleFrom":1.12,"scaleTo":1.12,"txFrom":-6.0,"txTo":6.0}
     return {
-        "S1": NC("S1",'$13','BILLION DOLLARS · 1948',"C01","E26_001",'In',camera=None) if False else NC("S1",'$13','BILLION DOLLARS · 1948',"C01","E26_001",'In'),
+        "S1": NC("S1",'$13','BILLION DOLLARS · 1948',"C01","E26_001",'billion',label_word=("E26_001",'billion')),
         "S2": PC("S2",'WEST GERMANY','THE ENEMY, REBUILT',"E26_002",'More',camera=PULL),
-        "S3": KS("S3",'APPROVED GOODS. MATCHING CURRENCY.',[('APPROVED GOODS. MATCHING CURRENCY.',"E26_003",'Every')],camera=PANL),
+        "S3": KS("S3",'APPROVED GOODS. MATCHING CURRENCY.',[('APPROVED GOODS. MATCHING CURRENCY.',"E26_003",'Every')],camera=PANL,out_trim=0.6),
         "S4": KS("S4",'GENEROSITY? STRATEGY? INFLUENCE?',[('GENEROSITY? STRATEGY? INFLUENCE?',"E26_004",'So')],camera=PANR),
         "S5": PC("S5",'485,000 + 415,000','GERMAN RESIDENTIAL BUILDINGS',"E26_005",'Start',camera=STILL,claim="C02",value_text='485,000'),
         "S6": PC("S6",'485,000 DESTROYED','415,000 HEAVILY DAMAGED',"E26_006",'In',camera=GENTLE,claim="C02",value_text='485,000'),
@@ -269,37 +270,37 @@ def build_spec(H):
         "S9": PC("S9",'30% OF HOMES','BRITAIN DESTROYED OR DAMAGED',"E26_010",'Britain',camera=PANR,claim="C03",value_text='30%'),
         "S10": PC("S10",'20% OF HOMES','FRANCE · BELGIUM · NETHERLANDS',"E26_011",'In',camera=STILL,claim="C03",value_text='20%'),
         "S11": PF("S11",'BRIDGES · RAIL · PORTS',"E26_012",'Bridges',camera=GENTLE),
-        "S12": KS("S12",'HUNDREDS OF THOUSANDS OF BUILDINGS',[('HUNDREDS OF THOUSANDS OF BUILDINGS',"E26_013",'Put')],camera=PULL),
+        "S12": KS("S12",'HUNDREDS OF THOUSANDS OF BUILDINGS',[('HUNDREDS OF THOUSANDS OF BUILDINGS',"E26_013",'Put')],camera=PULL,zone="center"),
         "S13": PC("S13",'HOUSING · BRIDGES · POWER','EVERYTHING AT ONCE',"E26_014",'Rebuilding',camera=PANL),
-        "S14": PC("S14",'WINTER 1946-47','COAL COULD NOT MOVE',"E26_015",'Then',camera=PANR,claim="C04",value_text='WINTER'),
-        "S15": PC("S15",'COAL COULD NOT MOVE','RAILROADS FROZEN',"E26_016",'Railroads',camera=STILL,claim="C04",value_text='COAL'),
-        "S16": PC("S16",'RATIONED BREAD','LONDON · NO HEAT',"E26_017",'Londoners',camera=GENTLE,claim="C04",value_text='RATIONED'),
+        "S14": PC("S14",'WINTER 1946-47','COAL COULD NOT MOVE',"E26_015",'Then',camera=PANR,claim="C04",value_text='1946'),
+        "S15": PC("S15",'COAL COULD NOT MOVE','RAILROADS FROZEN',"E26_016",'Railroads',camera=STILL,claim="C04",value_text='1947'),
+        "S16": PC("S16",'RATIONED BREAD','LONDON · NO HEAT',"E26_017",'Londoners',camera=GENTLE,claim="C04",value_text='1947'),
         "S17": PC("S17",'200 GRAMS','PARIS DAILY BREAD RATION',"E26_018",'Paris',camera=PULL,claim="C04",value_text='200'),
         "S18": PC("S18",'-20% TO -30%','MILK · MEAT · GRAIN',"E26_019",'Harvests',camera=PANL,claim="C04",value_text='-20%'),
         "S19": KS("S19",'PRICED IN DOLLARS',[('PRICED IN DOLLARS',"E26_020",'Europe')],camera=PANR),
-        "S20": NC("S20",'$8','BILLION DOLLARS · 1947 DEFICIT',"C05","E26_021",'That',camera=None) if False else NC("S20",'$8','BILLION DOLLARS · 1947 DEFICIT',"C05","E26_021",'That'),
-        "S21": NC("S21",'$8','BILLION DOLLARS · 1947 DEFICIT',"C05","E26_022",'In',camera=None) if False else NC("S21",'$8','BILLION DOLLARS · 1947 DEFICIT',"C05","E26_022",'In'),
+        "S20": KS("S20",'A NAME FOR THE SHORTAGE',[('A NAME FOR THE SHORTAGE',"E26_021",'That')],camera=STILL,out_trim=0.9),
+        "S21": PC("S21",'$8 BILLION','1947 GOLD AND DOLLAR DEFICIT',"E26_022",'In',camera=GENTLE,claim="C05",value_text='$8'),
         "S22": KS("S22",'TOO SMALL FOR A CONTINENT',[('TOO SMALL FOR A CONTINENT',"E26_023",'Exports')],camera=PULL),
         "S23": KS("S23",'NO IMPORTS. NO PRODUCTION. NO EXPORTS.',[('NO IMPORTS. NO PRODUCTION. NO EXPORTS.',"E26_024",'Without')],camera=PANL),
         "S24": PC("S24",'HUNGER RECRUITS','COMMUNIST PARTIES GROWING',"E26_025",'Hunger',camera=PANR),
         "S25": PC("S25",'$400 MILLION','GREECE AND TURKEY · 1947',"E26_026",'In',camera=STILL,claim="C06",value_text='$400'),
         "S26": KS("S26",'TWO COUNTRIES CANNOT FEED A CONTINENT',[('TWO COUNTRIES CANNOT FEED A CONTINENT',"E26_027",'But')],camera=GENTLE),
         "S27": PC("S27",'5 JUNE 1947','MARSHALL AT HARVARD',"E26_028",'On',camera=PULL,claim="C07",value_text='5'),
-        "S28": QC("S28",'deterioration of a very grave character','GEORGE MARSHALL · 1947',"E26_029","substantial"),
+        "S28": QC("S28",'deterioration of a very grave character','GEORGE MARSHALL · 1947',"E26_029","substantial",out_trim=0.7),
         "S29": KS("S29",'A JOINT EUROPEAN PROGRAM',[('A JOINT EUROPEAN PROGRAM',"E26_031",'Then')],camera=PANR),
         "S30": KS("S30",'ONE SHARED SHOPPING LIST',[('ONE SHARED SHOPPING LIST',"E26_032",'Former')],camera=STILL),
-        "S31": PC("S31",'BEVIN AND BIDAULT','INVITE MOSCOW TO PARIS',"E26_033",'Britains',camera=GENTLE),
+        "S31": PC("S31",'BEVIN AND BIDAULT','INVITE MOSCOW TO PARIS',"E26_033",'Britains',camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
         "S32": PC("S32",'2 JULY 1947','MOLOTOV WALKS OUT',"E26_034",'On',camera=PULL,claim="C08",value_text='2'),
         "S33": KS("S33",'NO WESTERN SCRUTINY',[('NO WESTERN SCRUTINY',"E26_035",'Moscow')],camera=PANL),
-        "S34": PC("S34",'SUMMONED TO MOSCOW','CZECHOSLOVAKIA REVERSES',"E26_036",'Czechoslovakia',camera=PANR,claim="C09",value_text='SUMMONED'),
-        "S35": KS("S35",'THE ECONOMIC LINE OF THE COLD WAR',[('THE ECONOMIC LINE OF THE COLD WAR',"E26_037",'Prague')],camera=STILL),
-        "S36": NC("S36",'$22.4','BILLION DOLLARS · SIXTEEN NATIONS',"C10","E26_038",'Sixteen',camera=None) if False else NC("S36",'$22.4','BILLION DOLLARS · SIXTEEN NATIONS',"C10","E26_038",'Sixteen'),
-        "S37": NC("S37",'$22.4','BILLION DOLLARS · FOUR-YEAR NEED',"C10","E26_039",'They',camera=None) if False else NC("S37",'$22.4','BILLION DOLLARS · FOUR-YEAR NEED',"C10","E26_039",'They'),
+        "S34": PC("S34",'SUMMONED TO MOSCOW','CZECHOSLOVAKIA REVERSES',"E26_036",'Czechoslovakia',camera=PANR,claim="C09",value_text='1947'),
+        "S35": KS("S35",'EUROPE SPLIT IN TWO',[('EUROPE SPLIT IN TWO',"E26_037",'Prague')],camera=STILL),
+        "S36": KS("S36",'SIXTEEN NATIONS IN PARIS',[('SIXTEEN NATIONS IN PARIS',"E26_038",'Sixteen')],camera=GENTLE),
+        "S37": NC("S37",'$22.4','BILLION DOLLARS · FOUR-YEAR NEED',"C10","E26_039",'billion',label_word=("E26_039",'need'),vspan=0.2),
         "S38": PC("S38",'$17 BILLION','TRUMAN TRIMS THE REQUEST',"E26_040",'Truman',camera=PANL,claim="C11",value_text='$17'),
-        "S39": PC("S39",'3 APRIL 1948','THE ACT BECOMES LAW',"E26_041",'On',camera=PANR,claim="C11",value_text='3'),
-        "S40": KS("S40",'THE MARSHALL PLAN BECAME LAW',[('THE MARSHALL PLAN BECAME LAW',"E26_042",'The')],camera=STILL),
-        "S41": PC("S41",'HOFFMAN AND HARRIMAN','WASHINGTON AND PARIS',"E26_043",'Paul',camera=GENTLE,claim="C12",value_text='HOFFMAN'),
-        "S42": PC("S42",'NOT SUITCASES OF CASH','APPROVED GOODS SHIPPED',"E26_044",'America',camera=PULL),
+        "S39": PC("S39",'3 APRIL 1948','THE ACT BECOMES LAW',"E26_041",'On',camera={"scaleFrom":1.0,"scaleTo":1.4,"txFrom":-1.0,"txTo":1.0},claim="C11",value_text='3'),
+        "S40": KS("S40",'THE MARSHALL PLAN BECAME LAW',[('THE MARSHALL PLAN BECAME LAW',"E26_042",'The')],camera=STILL,zone="center"),
+        "S41": PC("S41",'HOFFMAN AND HARRIMAN','WASHINGTON AND PARIS',"E26_043",'Paul',camera=GENTLE,claim="C12",value_text='1948'),
+        "S42": PC("S42",'NOT CASH IN HAND','APPROVED GOODS SHIPPED',"E26_044",'America',camera=PULL),
         "S43": KS("S43",'THE COUNTERPART ACCOUNT',[('THE COUNTERPART ACCOUNT',"E26_046",'A')],camera=PANL),
         "S44": PC("S44",'95%','COUNTERPART · AMERICAN AGREEMENT',"E26_047",'Ninety-five',camera=PANR,claim="C13",value_text='95%'),
         "S45": PC("S45",'5%','UNITED STATES USE',"E26_048",'Five',camera=STILL,claim="C13",value_text='5%'),
@@ -308,35 +309,35 @@ def build_spec(H):
         "S48": PC("S48",'16 APRIL 1948','OEEC FOUNDED IN PARIS',"E26_051",'The',camera=PANL,claim="C14",value_text='16'),
         "S49": DP("S49",'MARSHALL-PLAN-ZUG TIMETABLE · 1950',"E26_053",'They',move="push-in",band_none="own-graphic timetable shown whole; readable table is the passage"),
         "S50": PC("S50",'GERMAN COAL AND STEEL','INSIDE THE WESTERN SYSTEM',"E26_054",'Even',camera=STILL),
-        "S51": NC("S51",'$13.3','BILLION DOLLARS DELIVERED',"C01","E26_055",'Between',camera=None) if False else NC("S51",'$13.3','BILLION DOLLARS DELIVERED',"C01","E26_055",'Between'),
+        "S51": PC("S51",'$13.3 BILLION','DELIVERED 1948-1952',"E26_055",'Between',camera=PULL,claim="C01",value_text='$13.3',out_trim=0.5),
         "S52": PC("S52",'$13,325.8 MILLION','EXACT COUNTRY TABLE TOTAL',"E26_056",'The',camera=PULL,claim="C01",value_text='$13,325.8'),
-        "S53": CHART("BarChart","S53",'COUNTRY ALLOCATIONS, $ BILLIONS','CRS R45079 / USAID country table, $ billions',lambda s,dur:{"bars":[{"label":"UK","value":3.19,"valueText":"$3.19","claim":"C15"},{"label":"FRANCE","value":2.71,"valueText":"$2.71","claim":"C15"},{"label":"ITALY","value":1.51,"valueText":"$1.51","claim":"C15"},{"label":"W GERMANY","value":1.39,"valueText":"$1.39","claim":"C15"},{"label":"NETHERLANDS","value":1.08,"valueText":"$1.08","claim":"C15"}],"highlight":'UK',"reveal":[0.1,min(3.0,dur)],"out":dur}),
+        "S53": CHART("BarChart","S53",'COUNTRY ALLOCATIONS, $ BILLIONS','CRS R45079 / USAID country table, $ billions',lambda s,dur:{"bars":[{"label":"UK","value":3.19,"valueText":"$3.19B","claim":"C15"},{"label":"FRANCE","value":2.71,"valueText":"$2.71B","claim":"C15"},{"label":"ITALY","value":1.51,"valueText":"$1.51B","claim":"C15"},{"label":"W GERMANY","value":1.39,"valueText":"$1.39B","claim":"C15"},{"label":"NETHERLANDS","value":1.08,"valueText":"$1.08B","claim":"C15"}],"highlight":'UK',"reveal":[0.1,min(3.0,dur)],"out":dur}),
         "S54": PC("S54",'$11.82B GRANTS','$1.51B LOANS',"E26_062",'Most',camera=PANR,claim="C16",value_text='$11.82B'),
-        "S55": KS("S55",'WHY THE NON-COMBATANTS?',[('WHY THE NON-COMBATANTS?',"E26_063",'Aid')],camera=STILL),
-        "S56": PC("S56",'IRELAND · $147.5 MILLION','NEUTRAL, STILL INCLUDED',"E26_065",'Ireland',camera=GENTLE,claim="C17",value_text='IRELAND'),
-        "S57": PC("S57",'SWEDEN · $107.3 MILLION','NEUTRAL, STILL INCLUDED',"E26_066",'Sweden',camera=PULL,claim="C17",value_text='SWEDEN'),
-        "S58": PC("S58",'ICELAND · $29.3 MILLION','SMALL, STRATEGIC',"E26_067",'Iceland',camera=PANL,claim="C17",value_text='ICELAND'),
-        "S59": PC("S59",'TURKEY · $225.1 MILLION','SOUTHEASTERN FLANK',"E26_068",'Turkey',camera=PANR,claim="C17",value_text='TURKEY'),
-        "S60": PC("S60",'GREECE · $706.7 MILLION','OCCUPATION, THEN CIVIL WAR',"E26_069",'Greece',camera=STILL,claim="C17",value_text='GREECE'),
+        "S55": KS("S55",'WHY THE NON-COMBATANTS?',[('WHY THE NON-COMBATANTS?',"E26_063",'Aid')],camera=STILL,zone="center",focal={"x":0.5,"y":0.3}),
+        "S56": PC("S56",'IRELAND · $147.5 MILLION','NEUTRAL, STILL INCLUDED',"E26_065",'Ireland',camera=GENTLE,claim="C17",value_text='$147.5M'),
+        "S57": PC("S57",'SWEDEN · $107.3 MILLION','NEUTRAL, STILL INCLUDED',"E26_066",'Sweden',camera=PULL,claim="C17",value_text='$107.3M'),
+        "S58": PC("S58",'ICELAND · $29.3 MILLION','SMALL, STRATEGIC',"E26_067",'Iceland',camera=PANL,claim="C17",value_text='$29.3M'),
+        "S59": PC("S59",'TURKEY · $225.1 MILLION','SOUTHEASTERN FLANK',"E26_068",'Turkey',camera=PANR,claim="C17",value_text='$225.1M'),
+        "S60": PC("S60",'GREECE · $706.7 MILLION','OCCUPATION, THEN CIVIL WAR',"E26_069",'Greece',camera=STILL,claim="C17",value_text='$706.7M'),
         "S61": KS("S61",'A TRADING SYSTEM, NOT A BENEFIT',[('A TRADING SYSTEM, NOT A BENEFIT',"E26_070",'The')],camera=GENTLE),
-        "S62": PC("S62",'HALF THE AID','FOOD · FEED · FERTILIZER · FUEL',"E26_071",'In',camera=PULL,claim="C18",value_text='HALF'),
+        "S62": PC("S62",'HALF THE AID','FOOD · FEED · FERTILIZER · FUEL',"E26_071",'In',camera=PULL,claim="C18",value_text='50%'),
         "S63": PC("S63",'50% BY 1949','RAW MATERIALS AND MACHINERY',"E26_072",'By',camera=PANL,claim="C18",value_text='50%'),
         "S64": CHART("BarChart","S64",'WHAT THE DOLLARS BOUGHT, %','DeLong 1991 composition, percent of aid',lambda s,dur:{"bars":[{"label":"GOODS+INPUTS","value":60,"valueText":"60%","claim":"C19"},{"label":"FUEL","value":17,"valueText":"17%","claim":"C19"},{"label":"MACHINERY","value":17,"valueText":"17%","claim":"C19"}],"highlight":'GOODS+INPUTS',"reveal":[0.1,min(3.0,dur)],"out":dur}),
         "S65": PC("S65",'139 PROJECTS','$2.25 BILLION TOTAL COST',"E26_076",'The',camera=STILL,claim="C20",value_text='139'),
         "S66": KS("S66",'COUNTERPART PAID THE REST',[('COUNTERPART PAID THE REST',"E26_078",'Counterpart')],camera=GENTLE),
-        "S67": PC("S67",'EUROPEAN PAYMENTS UNION','$350 MILLION UNITED STATES BACKING',"E26_079",'In',camera=PULL,claim="C21",value_text='EUROPEAN'),
+        "S67": PC("S67",'EUROPEAN PAYMENTS UNION','$350 MILLION UNITED STATES BACKING',"E26_079",'In',camera=PULL,claim="C21",value_text='$350M'),
         "S68": PC("S68",'50% OF QUOTAS GONE','END OF 1949',"E26_081",'The',camera=PANL,claim="C22",value_text='50%'),
-        "S69": PC("S69",'TRADE ALMOST DOUBLED','1947 TO END OF 1951',"E26_083",'By',camera=PANR,claim="C22",value_text='TRADE'),
+        "S69": PC("S69",'TRADE ALMOST DOUBLED','1947 TO END OF 1951',"E26_083",'By',camera=PANR,claim="C22",value_text='75%'),
         "S70": KS("S70",'CONTAINMENT BY LEDGER',[('CONTAINMENT BY LEDGER',"E26_085",'This')],camera=STILL),
-        "S71": PC("S71",'TARGET: +30% INDUSTRY','+15% AGRICULTURE VS 1938',"E26_086",'The',camera=GENTLE,claim="C23",value_text='TARGET:'),
+        "S71": PC("S71",'TARGET: +30% INDUSTRY','+15% AGRICULTURE VS 1938',"E26_086",'The',camera=GENTLE,claim="C23",value_text='+30%'),
         "S72": PC("S72",'+35% INDUSTRY','ABOVE 1938 BY END OF 1951',"E26_087",'By',camera=PULL,claim="C23",value_text='+35%'),
         "S73": PC("S73",'+11% AGRICULTURE','STILL NOT SELF-FEEDING',"E26_089",'Agricultural',camera=PANL,claim="C23",value_text='+11%'),
-        "S74": PC("S74",'GNP +33%','FOUR MARSHALL YEARS',"E26_090",'Total',camera=PANR,claim="C24",value_text='GNP'),
-        "S75": CHART("BarChart","S75",'DOLLAR DEFICIT, $ BILLIONS','CRS R45079 dollar deficit, $ billions',lambda s,dur:{"bars":[{"label":"1947","value":8,"valueText":"$8","claim":"C05"},{"label":"1949","value":4.5,"valueText":"$4.5","claim":"C05"},{"label":"1952","value":2.25,"valueText":"$2.25","claim":"C05"}],"highlight":'1947',"reveal":[0.1,min(3.0,dur)],"out":dur}),
-        "S76": PC("S76",'INVESTMENT 20% OF GNP','ONE-THIRD ABOVE PREWAR',"E26_092",'Investment',camera=GENTLE,claim="C24",value_text='INVESTMENT'),
+        "S74": PC("S74",'GNP +33%','FOUR MARSHALL YEARS',"E26_090",'Total',camera=PANR,claim="C24",value_text='+33%'),
+        "S75": CHART("BarChart","S75",'DOLLAR DEFICIT, $ BILLIONS','CRS R45079 dollar deficit, $ billions',lambda s,dur:{"bars":[{"label":"1947","value":8,"valueText":"$8","claim":"C05"},{"label":"1949","value":4.5,"valueText":"$4.5","claim":"C05"},{"label":"1952","value":2.25,"valueText":"$2.25B","claim":"C05"}],"highlight":'1947',"reveal":[0.1,min(3.0,dur)],"out":dur}),
+        "S76": PC("S76",'INVESTMENT 20% OF GNP','ONE-THIRD ABOVE PREWAR',"E26_092",'Investment',camera=GENTLE,claim="C24",value_text='20%'),
         "S77": KS("S77",'DID IT WORK? MOSTLY, YES.',[('DID IT WORK? MOSTLY, YES.',"E26_093",'So')],camera=PULL),
         "S78": KS("S78",'EUROPE DID MOST OF THE REBUILDING',[('EUROPE DID MOST OF THE REBUILDING',"E26_095",'Europes')],camera=PANL),
-        "S79": PC("S79",'NOT EASTERN EUROPE','CONVERTIBILITY WAITED TO 1958',"E26_096",'It',camera=PANR,claim="C27",value_text='NOT'),
+        "S79": PC("S79",'NOT EASTERN EUROPE','CONVERTIBILITY WAITED TO 1958',"E26_096",'It',camera=STILL,claim="C27",value_text='1958'),
         "S80": KS("S80",'THE GAP BROKE. TRADE RESTARTED.',[('THE GAP BROKE. TRADE RESTARTED.',"E26_097",'But')],camera=STILL),
         "S81": PC("S81",'31 DECEMBER 1951','ENDED SIX MONTHS EARLY',"E26_098",'The',camera=GENTLE,claim="C25",value_text='31'),
         "S82": KS("S82",'A PARTNER, NOT A RUIN',[('A PARTNER, NOT A RUIN',"E26_099",'The')],camera=PULL),

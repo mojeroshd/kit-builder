@@ -14,7 +14,9 @@ def norm(s): return re.sub(r"[^a-z0-9]", "", s.lower())
 def word_onset(cue, token, after_idx=-1):
     c = cues[cue]; lo, hi = c["span_start"], c["span_end"]
     cand = [w for w in words if lo - 0.3 <= w["start"] < hi + 0.3]
-    hits = [w for w in cand if norm(token) in [norm(t) for t in w["word"].split()]]
+    ALIAS = {"thirteen": "13", "eight": "8", "twentytwo": "224", "thirteenpointthree": "133"}
+    want = "133" if (cue == "E26_055" and norm(token) == "thirteen") else ALIAS.get(norm(token), norm(token))
+    hits = [w for w in cand if want in [norm(t) for t in w["word"].split()]]
     if hits:
         idx = after_idx if -len(hits) <= after_idx < len(hits) else -1
         return hits[idx]["start"]
