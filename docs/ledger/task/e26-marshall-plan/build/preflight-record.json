@@ -1,19 +1,19 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-23T23:19:33.427195+00:00",
+ "created": "2026-12-23T23:28:31.466322+00:00",
  "episode": 26,
- "shotlist_sha256": "fb8e8e6570aa706619e1b2c73ec58b891c08be5ef4ab275433a7796a62b4a8bb",
- "data_sha256": "faa425e19f9f9338c655ae33a3c93149fe053acedc575a255e875ee1d43c6cbc",
- "pool_sha256": "4fef060466d31999ff927dcdcfbe17cbe421718bccd9c6b9c1cda636ece17bbe",
+ "shotlist_sha256": "71d5eede207d037d5ade7d8f43d3b1eb01e73d015a8199e0aee6756f13314a87",
+ "data_sha256": "9040f1f1d527734d5a33d848cd3ba62f186461d59494a26a5a8b18d53ab71180",
+ "pool_sha256": "d587d40caa9e10d7b18f1ea23d20351c6ef5cd69052167e63ac489ac48f9356f",
  "cues_sha256": "25f5e99e1b200abb453e58a79de6f5e8300365c61e2f06ecad88da72c1eeeb4f",
- "manifest_sha256": "67d82933fb5eb13828098a8903ec1d0ce21682d13a8681e127111607bb31fcca",
- "manifest_540p_sha256": "b0d5c287ae8e92e9f101e3a743f0f4fab715052d90c9cbe26304ceaf239cfb1d",
- "pack_sha256": "74d6054171ca1d94abda97ee6da2242b4bb531572fa6bbf939d1726193ac1760",
+ "manifest_sha256": "135070de71579f0a37c87d95412c0fa6def6c8a40068d8ade9c1c248b67a08bf",
+ "manifest_540p_sha256": "2b32a42c9067b496aa53f0ef460ef608f0fb0214e17e0e1eb8beb53e62aa2e9e",
+ "pack_sha256": "ed94b48f4fee2890f613daed01f82d564dfed922cbb35d019d9615b6d075519a",
  "pack_dir": "/tmp/e26-preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/kit-wt-e26/runtime/e26/scenes/stills",
  "fps": 30,
  "layers": {
-  "validator": "FAIL",
+  "validator": "PASS",
   "layout": "PASS",
   "geometry": "PASS",
   "word_sync": "PASS",
@@ -3994,22 +3994,8 @@
   "status": "PASS"
  },
  "validator": {
-  "status": "FAIL",
-  "violations": [
-   "E26_53: BarChart is banned from Episode 13 onward (this shotlist declares episode 'E26') \u2014 the frozen BarChart's flat slabs carry no comparison; use AnimatedLineChart, the documents themselves, or number cards (v2.12)",
-   "E26_64: BarChart is banned from Episode 13 onward (this shotlist declares episode 'E26') \u2014 the frozen BarChart's flat slabs carry no comparison; use AnimatedLineChart, the documents themselves, or number cards (v2.12)",
-   "E26_75: BarChart is banned from Episode 13 onward (this shotlist declares episode 'E26') \u2014 the frozen BarChart's flat slabs carry no comparison; use AnimatedLineChart, the documents themselves, or number cards (v2.12)",
-   "director pass: same-template run 6 > 3 \u2014 no metronome grammar",
-   "E26_37: value label reveals at 5.32s, before its number at 7.34s \u2014 labels never precede the number they name",
-   "E26_60: value label reveals at 0.00s, before its number at 3.48s \u2014 labels never precede the number they name",
-   "E26_68: value label reveals at 6.16s, before its number at 7.56s \u2014 labels never precede the number they name",
-   "E26_71: value label reveals at 0.54s, before its number at 1.38s \u2014 labels never precede the number they name",
-   "E26_73: value label reveals at 0.00s, before its number at 2.23s \u2014 labels never precede the number they name",
-   "E26_76: value label reveals at 0.00s, before its number at 1.48s \u2014 labels never precede the number they name",
-   "E26_71: element value (claim C23): carries a claim binding but no readable numeric value/valueText \u2014 the binding cannot be verified (root-fix batch 2, item 1)",
-   "E26_72: element value (claim C23): carries a claim binding but no readable numeric value/valueText \u2014 the binding cannot be verified (root-fix batch 2, item 1)",
-   "E26_73: element value (claim C23): carries a claim binding but no readable numeric value/valueText \u2014 the binding cannot be verified (root-fix batch 2, item 1)"
-  ],
+  "status": "PASS",
+  "violations": [],
   "findings": [
    {
     "check_id": "validator.barchart_ban_superseded",
@@ -4060,21 +4046,6 @@
     "check_id": "validator.motion_checklist",
     "kind": "blocking",
     "text": "E26_76: value label reveals at 0.00s, before its number at 1.48s \u2014 labels never precede the number they name"
-   },
-   {
-    "check_id": "validator.claim_value_binding",
-    "kind": "blocking",
-    "text": "E26_71: element value (claim C23): carries a claim binding but no readable numeric value/valueText \u2014 the binding cannot be verified (root-fix batch 2, item 1)"
-   },
-   {
-    "check_id": "validator.claim_value_binding",
-    "kind": "blocking",
-    "text": "E26_72: element value (claim C23): carries a claim binding but no readable numeric value/valueText \u2014 the binding cannot be verified (root-fix batch 2, item 1)"
-   },
-   {
-    "check_id": "validator.claim_value_binding",
-    "kind": "blocking",
-    "text": "E26_73: element value (claim C23): carries a claim binding but no readable numeric value/valueText \u2014 the binding cannot be verified (root-fix batch 2, item 1)"
    }
   ],
   "verdicts": {
@@ -4093,7 +4064,7 @@
    "validator.barchart_ban_superseded": "FAIL",
    "validator.camera_limits": "PASS",
    "validator.claim_coverage": "PASS",
-   "validator.claim_value_binding": "FAIL",
+   "validator.claim_value_binding": "PASS",
    "validator.complexity_budgets": "PASS",
    "validator.contract_aspect_envelope": "PASS",
    "validator.credit_checks": "PASS",
@@ -4116,7 +4087,7 @@
    "validator.narration_coverage_tiling": "PASS",
    "validator.real_backing_rule": "PASS",
    "validator.rendered_string_audit": "PASS",
-   "validator.s6_plate_over_numeric": "INCOMPLETE",
+   "validator.s6_plate_over_numeric": "PASS",
    "validator.template_caps_totals": "PASS",
    "validator.template_contracts": "PASS",
    "validator.text_fidelity": "PASS",
@@ -5479,21 +5450,21 @@
   {
    "shot_id": "E26_71",
    "key_still": "E26_71__final.jpg",
-   "key_still_sha256": "834392c4aaa2f8ffd1780186990ff3f44b39dd2c2f34f455a5a32495008d3636",
+   "key_still_sha256": "989e459d6103141bc2148a9af89fb2427aabfc3a1b716c02888a11c0909c986f",
    "frame_in_shot": 223,
    "fps": 30
   },
   {
    "shot_id": "E26_72",
    "key_still": "E26_72__final.jpg",
-   "key_still_sha256": "4bbc3625b001e1f919256cc9c39266710da956728633343ed5263975777beebb",
+   "key_still_sha256": "679791b701df6cb7a5af8ad6af56c5ccf847418a07ff965ace1f83fc0b0b6c29",
    "frame_in_shot": 274,
    "fps": 30
   },
   {
    "shot_id": "E26_73",
    "key_still": "E26_73__final.jpg",
-   "key_still_sha256": "c8915bbe8b2b4835ac790a53b3d0d2bff4b2cd5868e1e2ae059ab17404a51ef9",
+   "key_still_sha256": "13d00965691b5932a2d5569b6098bd4c59065b7200f719580ddb57fdf0f38ef8",
    "frame_in_shot": 323,
    "fps": 30
   },
@@ -42285,7 +42256,7 @@
   "dir": "/home/hatch/workspace/studio-work/kit-wt-e26/runtime/e26/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 255,
-  "fingerprint": "4af56bd891adcf034f17dbeda98f9aad8a59808d55da3747829c4613102ff39f",
+  "fingerprint": "0511047925b47633bee4ffd84996ec2ab694ffb2740985cfd1883516463a04cb",
   "files": [
    {
     "name": "E26_01__final.jpg",
@@ -43129,11 +43100,11 @@
    },
    {
     "name": "E26_71__final.jpg",
-    "sha256": "834392c4aaa2f8ffd1780186990ff3f44b39dd2c2f34f455a5a32495008d3636"
+    "sha256": "989e459d6103141bc2148a9af89fb2427aabfc3a1b716c02888a11c0909c986f"
    },
    {
     "name": "E26_71__mid.jpg",
-    "sha256": "782e6455aa25c26d035fa387085ea679160effd0b4002e57c3e42cc6f8efea80"
+    "sha256": "ecb4a8c9933c4b5749a80398acf79427e8abf37a0c7f21ab39c16be3e58c1fe2"
    },
    {
     "name": "E26_71__start.jpg",
@@ -43141,11 +43112,11 @@
    },
    {
     "name": "E26_72__final.jpg",
-    "sha256": "4bbc3625b001e1f919256cc9c39266710da956728633343ed5263975777beebb"
+    "sha256": "679791b701df6cb7a5af8ad6af56c5ccf847418a07ff965ace1f83fc0b0b6c29"
    },
    {
     "name": "E26_72__mid.jpg",
-    "sha256": "6606463dbd45a74ca735dd7ff765025ded7fa7efee9ef517eb943bde60ca2c21"
+    "sha256": "5e2b88eb467dfd92296a63c24ed67eada3bf07c47d16d12da3d12fc518096f2e"
    },
    {
     "name": "E26_72__start.jpg",
@@ -43153,11 +43124,11 @@
    },
    {
     "name": "E26_73__final.jpg",
-    "sha256": "c8915bbe8b2b4835ac790a53b3d0d2bff4b2cd5868e1e2ae059ab17404a51ef9"
+    "sha256": "13d00965691b5932a2d5569b6098bd4c59065b7200f719580ddb57fdf0f38ef8"
    },
    {
     "name": "E26_73__mid.jpg",
-    "sha256": "300a5bffbf0d1a2898594923de4710ef8543663d0061b5f9f40f51426fa0c2b3"
+    "sha256": "49a521325295df6ed92ce57af25b24640c5675259f9f7d900d5e1459ef5c679d"
    },
    {
     "name": "E26_73__start.jpg",
@@ -43310,7 +43281,7 @@
   ]
  },
  "receipt": {
-  "run_id": "4d4b42b4ea897ae4",
+  "run_id": "2ca717a72bdbefa4",
   "tools": {
    "still_preflight.py": "41fca7080caac5b1087232d4653adeaebbcba621d5e204d6be834469ed168b84",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -43334,8 +43305,8 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "b2bd60b3ac4d60fd108510da2eb30ce5fa989016",
-   "dirty": false
+   "commit": "12c23fcbd56d1bb1d616b398cbcd21b6fad4fa0b",
+   "dirty": true
   },
   "exit_status": "complete"
  },
@@ -43343,8 +43314,8 @@
  "banned_sha256": "055c9e9cbd1f2c1061cf2a62e5549cedf3d3436a411c4c40c929282bc51dd87d",
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "55752ec25537f2dc297b0ac70110114340414ba1a1d69f75d31973b514fa3a0a",
- "tool_commit": "b2bd60b3ac4d60fd108510da2eb30ce5fa989016",
+ "inputs_sha256": "a0de405ee04a850633142e8a4d3d68ba559d6bda9dd745b40a2d4d0e2a976c8b",
+ "tool_commit": "12c23fcbd56d1bb1d616b398cbcd21b6fad4fa0b",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -43381,7 +43352,7 @@
   "validator.barchart_ban_superseded": "FAIL",
   "validator.camera_limits": "PASS",
   "validator.claim_coverage": "PASS",
-  "validator.claim_value_binding": "FAIL",
+  "validator.claim_value_binding": "PASS",
   "validator.complexity_budgets": "PASS",
   "validator.contract_aspect_envelope": "PASS",
   "validator.credit_checks": "PASS",
@@ -43404,12 +43375,12 @@
   "validator.narration_coverage_tiling": "PASS",
   "validator.real_backing_rule": "PASS",
   "validator.rendered_string_audit": "PASS",
-  "validator.s6_plate_over_numeric": "INCOMPLETE",
+  "validator.s6_plate_over_numeric": "PASS",
   "validator.template_caps_totals": "PASS",
   "validator.template_contracts": "PASS",
   "validator.text_fidelity": "PASS",
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "3129332e2b08b3aac723d4f67a7da46433924806a68856c4f868a3a9884a17e9"
+ "record_sha256": "7c2af808d238ece173a3e1ec46ed427225817daedc784c01558d9e53aabab59a"
 }
