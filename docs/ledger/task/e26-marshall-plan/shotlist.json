@@ -2825,8 +2825,8 @@
      "text": "139",
      "claim": "C20",
      "reveal": [
-      4.346,
-      4.796
+      3.956,
+      4.406
      ],
      "out": 14.78,
      "sync": {
@@ -2990,8 +2990,8 @@
     "label": {
      "text": "OF QUOTAS GONE \u00b7 END OF 1949",
      "reveal": [
-      7.06,
-      7.51
+      6.16,
+      6.61
      ],
      "out": 10.4
     },
@@ -3128,8 +3128,8 @@
      "text": "+30%",
      "claim": "C23",
      "reveal": [
-      1.776,
-      2.226
+      1.376,
+      1.826
      ],
      "out": 7.46,
      "sync": {
@@ -3138,7 +3138,7 @@
      }
     },
     "label": {
-     "text": "INDUSTRY TARGET \u00b7 +15% AGRICULTURE",
+     "text": "INDUSTRIAL TARGET \u00b7 +15% AGRICULTURE",
      "reveal": [
       0.54,
       0.99
@@ -3273,7 +3273,7 @@
      }
     },
     "label": {
-     "text": "AGRICULTURE \u00b7 STILL NOT SELF-FEEDING",
+     "text": "AGRICULTURAL PRODUCTION \u00b7 ABOVE PREWAR",
      "reveal": [
       0.0,
       0.45

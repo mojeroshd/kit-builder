@@ -14787,7 +14787,7 @@
       "h": 227.95
      },
      "frames": {
-      "from": 126,
+      "from": 114,
       "to": 443
      }
     },
@@ -14807,7 +14807,7 @@
       "h": 199.95
      },
      "frames": {
-      "from": 130,
+      "from": 119,
       "to": 443
      }
     },
@@ -14900,7 +14900,7 @@
       "h": 227.95
      },
      "frames": {
-      "from": 126,
+      "from": 114,
       "to": 443
      },
      "basis": "element",
@@ -14919,7 +14919,7 @@
       "h": 199.95
      },
      "frames": {
-      "from": 130,
+      "from": 119,
       "to": 443
      },
      "basis": "element",
@@ -15511,7 +15511,7 @@
       "h": 74.98
      },
      "frames": {
-      "from": 207,
+      "from": 180,
       "to": 312
      }
     },
@@ -15531,7 +15531,7 @@
       "h": 46.98
      },
      "frames": {
-      "from": 212,
+      "from": 185,
       "to": 312
      }
     }
@@ -15625,7 +15625,7 @@
       "h": 74.98
      },
      "frames": {
-      "from": 207,
+      "from": 180,
       "to": 312
      },
      "basis": "element",
@@ -15644,7 +15644,7 @@
       "h": 46.98
      },
      "frames": {
-      "from": 212,
+      "from": 185,
       "to": 312
      },
      "basis": "element",
@@ -16157,7 +16157,7 @@
       "h": 227.95
      },
      "frames": {
-      "from": 49,
+      "from": 37,
       "to": 224
      }
     },
@@ -16177,7 +16177,7 @@
       "h": 199.95
      },
      "frames": {
-      "from": 53,
+      "from": 41,
       "to": 224
      }
     },
@@ -16188,9 +16188,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 530.42,
+      "x": 508.54,
       "y": 601.17,
-      "w": 859.15,
+      "w": 902.92,
       "h": 74.98
      },
      "frames": {
@@ -16203,14 +16203,14 @@
      "shot_id": "E26_71",
      "kind": "text",
      "role": "value-label",
-     "text": "INDUSTRY TARGET · +15% AGRICULTURE",
+     "text": "INDUSTRIAL TARGET · +15% AGRICULTURE",
      "fontKey": "garamond400",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 554.42,
+      "x": 532.54,
       "y": 615.17,
-      "w": 811.15,
+      "w": 854.92,
       "h": 46.98
      },
      "frames": {
@@ -16270,7 +16270,7 @@
       "h": 227.95
      },
      "frames": {
-      "from": 49,
+      "from": 37,
       "to": 224
      },
      "basis": "element",
@@ -16289,7 +16289,7 @@
       "h": 199.95
      },
      "frames": {
-      "from": 53,
+      "from": 41,
       "to": 224
      },
      "basis": "element",
@@ -16302,9 +16302,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 530.42,
+      "x": 508.54,
       "y": 601.17,
-      "w": 859.15,
+      "w": 902.92,
       "h": 74.98
      },
      "frames": {
@@ -16321,9 +16321,9 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 554.42,
+      "x": 532.54,
       "y": 615.17,
-      "w": 811.15,
+      "w": 854.92,
       "h": 46.98
      },
      "frames": {
@@ -16728,9 +16728,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 523.73,
+      "x": 456.96,
       "y": 601.17,
-      "w": 872.53,
+      "w": 1006.08,
       "h": 74.98
      },
      "frames": {
@@ -16743,14 +16743,14 @@
      "shot_id": "E26_73",
      "kind": "text",
      "role": "value-label",
-     "text": "AGRICULTURE · STILL NOT SELF-FEEDING",
+     "text": "AGRICULTURAL PRODUCTION · ABOVE PREWAR",
      "fontKey": "garamond400",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 547.73,
+      "x": 480.96,
       "y": 615.17,
-      "w": 824.53,
+      "w": 958.08,
       "h": 46.98
      },
      "frames": {
@@ -16842,9 +16842,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 523.73,
+      "x": 456.96,
       "y": 601.17,
-      "w": 872.53,
+      "w": 1006.08,
       "h": 74.98
      },
      "frames": {
@@ -16861,9 +16861,9 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 547.73,
+      "x": 480.96,
       "y": 615.17,
-      "w": 824.53,
+      "w": 958.08,
       "h": 46.98
      },
      "frames": {
