@@ -416,10 +416,10 @@
   "shot_id": "E26_50",
   "kind": "false_face",
   "face": [
-   0.4,
-   0.3,
-   0.05,
-   0.09
+   0.597,
+   0.226,
+   0.03,
+   0.052
   ],
   "by": "agent (E26 preflight, 2026-12-23)",
   "note": "Viewed backing steel-de-01.jpg directly 2026-12-23: small background worker figure at machinery, not shot subject or zoom target; plate lower-right does not cover the figure.",
@@ -606,6 +606,19 @@
   ],
   "by": "Muse (E26 preflight, 2026-12-23)",
   "note": "Viewed backing directly 2026-12-23: illustrated poster figure, not a photographic subject face or zoom target.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E26_50",
+  "kind": "false_face",
+  "face": [
+   0.006,
+   0.364,
+   0.023,
+   0.043
+  ],
+  "by": "agent (E26 preflight, 2026-12-23)",
+  "note": "Viewed backing steel-de-01.jpg directly 2026-12-23: edge/background figure fragment at frame left, not shot subject; plate does not cover it.",
   "expires": "2027-01-31"
  }
 ]
