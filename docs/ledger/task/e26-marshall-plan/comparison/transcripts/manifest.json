@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "type": "transcript",
+      "file": "xM0NNsoJ_OM.txt",
+      "video_id": "xM0NNsoJ_OM",
+      "origin": "agent_fetched",
+      "method": "yt-dlp captions",
+      "date": "2026-12-23",
+      "sha256": "3cbedc4b2c8c269a50312f346527d6afb56dc9567a929617ac28f9c47f215ebb",
+      "bytes": 29976
+    },
+    {
+      "type": "transcript",
+      "file": "BAC7MifwZaM.txt",
+      "video_id": "BAC7MifwZaM",
+      "origin": "agent_fetched",
+      "method": "yt-dlp captions",
+      "date": "2026-12-23",
+      "sha256": "ccbd2d5ad852bc34fe709c8062e32ae07222b8245eba4696a44bd0df3e800fce",
+      "bytes": 28461
+    },
+    {
+      "type": "transcript",
+      "file": "cwy0sgoHRkY.txt",
+      "video_id": "cwy0sgoHRkY",
+      "origin": "agent_fetched",
+      "method": "yt-dlp captions",
+      "date": "2026-12-23",
+      "sha256": "4587f6bd7b30bae0008cf6d141512cf30002089b729e726c7941c630ec2f4586",
+      "bytes": 32303
+    }
+  ]
+}

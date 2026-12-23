@@ -1,7 +1,13 @@
 {
- "source": "s-delong",
- "url": "https://faculty.econ.ucdavis.edu/faculty/alolmstead/DeLong.pdf",
- "accessed": "2026-12-23",
- "excerpt_sha256": "a89aaa6b5f18ed2d6726c34e13768813a73f35cb702cb6ddf69d4ee77ba134d3",
- "method": "browser search/open result excerpt recorded; claim ledger binds claim to this URL"
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://faculty.econ.ucdavis.edu/faculty/alolmstead/DeLong.pdf",
+  "final_url": "https://faculty.econ.ucdavis.edu/faculty/alolmstead/DeLong.pdf",
+  "http_status": 200,
+  "response_sha256": "4ad23c03850bacfad642f456a3d4c86282ab108b37a2145b84747e80b4464aaa",
+  "response_bytes": 145314,
+  "snapshot_sha256": "4ad23c03850bacfad642f456a3d4c86282ab108b37a2145b84747e80b4464aaa",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T22:09:13.298851+00:00"
 }

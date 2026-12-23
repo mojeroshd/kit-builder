@@ -1,0 +1,23 @@
+{
+ "demand_evidence": {
+  "status": "done",
+  "evidence": {
+   "artifact": "demand/outlier-marshall.json/outlier-2026-12-23.json",
+   "sha256": "e6134c1c321ce1e84dc6340361eb0041439cf019987afe391504e07bcb89af6e"
+  }
+ },
+ "catalogue_updated": {
+  "status": "done",
+  "evidence": {
+   "artifact": "series-catalogue-snapshot.json",
+   "sha256": "6ab600944d3e5531a41141d6b7d0c6495f3351efae657ca07974a3e494175b00"
+  }
+ },
+ "packaging": {
+  "status": "done",
+  "evidence": {
+   "artifact": "packaging.md",
+   "sha256": "7949d1843f3895a971c4bc54a17d1bd8d992431421cb093728f9f5cb3c7a8f7b"
+  }
+ }
+}

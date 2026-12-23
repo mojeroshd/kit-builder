@@ -1,0 +1,16 @@
+{
+ "claims_verified": {
+  "status": "done",
+  "evidence": {
+   "artifact": "claim-verification.json",
+   "sha256": "02a072d116e5e13bc3be07a288cb9ccc14a84bf2149857e3eb1d5d663484e293"
+  }
+ },
+ "quotes_verified": {
+  "status": "done",
+  "evidence": {
+   "artifact": "quotes-plan.json",
+   "sha256": "80a1c558b362765a092db4c8ac32ce91196ad657b5db9714b66a7b97cafdf020"
+  }
+ }
+}

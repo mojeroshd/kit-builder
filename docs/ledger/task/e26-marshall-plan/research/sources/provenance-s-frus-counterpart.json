@@ -1,7 +1,13 @@
 {
- "source": "s-frus-counterpart",
- "url": "https://history.state.gov/historicaldocuments/frus1951v03p1/d96",
- "accessed": "2026-12-23",
- "excerpt_sha256": "706ee3485d6190fb2e0e33ddf5af08c6ad071cc76020f1266f724838ad2c8f1c",
- "method": "browser search/open result excerpt recorded; claim ledger binds claim to this URL"
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://history.state.gov/historicaldocuments/frus1951v03p1/d96",
+  "final_url": "https://history.state.gov/historicaldocuments/frus1951v03p1/d96",
+  "http_status": 200,
+  "response_sha256": "d276374be37b056ceaa1bb49b1f2e23d9f50be66f4d8a3099d77c561433f5483",
+  "response_bytes": 46972,
+  "snapshot_sha256": "d276374be37b056ceaa1bb49b1f2e23d9f50be66f4d8a3099d77c561433f5483",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T22:09:15.301890+00:00"
 }

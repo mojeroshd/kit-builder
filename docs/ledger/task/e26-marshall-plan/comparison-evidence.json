@@ -1,0 +1,57 @@
+{
+ "competitors": [
+  {
+   "video_id": "xM0NNsoJ_OM",
+   "role": "relevant",
+   "comments": {
+    "artifact": "comparison/comments/xM0NNsoJ_OM/comments.json",
+    "sha256": "f0068503ad14ed484bc5e262866046ee369096d35c1bfea91a9e8f02e970af3e",
+    "count": 50,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/xM0NNsoJ_OM.txt",
+    "sha256": "3cbedc4b2c8c269a50312f346527d6afb56dc9567a929617ac28f9c47f215ebb",
+    "origin": "agent_fetched",
+    "method": "scripts/transcript_fetch.py",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "video_id": "BAC7MifwZaM",
+   "role": "relevant",
+   "comments": {
+    "artifact": "comparison/comments/BAC7MifwZaM/comments.json",
+    "sha256": "6ea0c96768ef6d1c335831cf57932518dd2d2992df4af4bdaae80ea05ba511ee",
+    "count": 6,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/BAC7MifwZaM.txt",
+    "sha256": "ccbd2d5ad852bc34fe709c8062e32ae07222b8245eba4696a44bd0df3e800fce",
+    "origin": "agent_fetched",
+    "method": "scripts/transcript_fetch.py",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "video_id": "cwy0sgoHRkY",
+   "role": "relevant",
+   "comments": {
+    "artifact": "comparison/comments/cwy0sgoHRkY/comments.json",
+    "sha256": "b64b2d62a66cbcd35f80fafcf8d0edead74b692abff43dd47c5ac3d658a83cb7",
+    "count": 6,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/cwy0sgoHRkY.txt",
+    "sha256": "4587f6bd7b30bae0008cf6d141512cf30002089b729e726c7941c630ec2f4586",
+    "origin": "agent_fetched",
+    "method": "scripts/transcript_fetch.py",
+    "date": "2026-12-23"
+   }
+  }
+ ],
+ "date": "2026-12-23",
+ "note": "Long-form Marshall Plan competitors fetched live 2026-12-23 for seal evidence; packaging angle in angle-hook.md/packaging.md."
+}

@@ -1,0 +1,528 @@
+{
+ "schema": "timeledger.claim-verification.v1",
+ "date": "2026-12-23",
+ "episode": 26,
+ "narration_sha256": "53075dbe08d3a6d4e3dbc5947089bbd7251f35df0b506f3a39c71ac8fbac8803",
+ "claim_ledger": {
+  "artifact": "claim-ledger.csv",
+  "sha256": "dd30a43e2df328249be931157c11c63e751cecc8dab9e11aaf69f6b1182309cf"
+ },
+ "sources": [
+  {
+   "id": "S-BROOKINGS-EPU",
+   "locator": "http://brookings.edu/wp-content/uploads/2016/06/11_global_economy_lombardi.pdf",
+   "snapshot": {
+    "artifact": "research/sources/s-brookings-epu-snapshot",
+    "sha256": "d2bd041be810f0b3ff55b37dadebf9b8a8df2b4686faeec402a2e3e833d67466"
+   },
+   "pinpoint": "Brookings EPU box: created 1950, US contributed $350M from Marshall Plan, quota 15% trade, dissolved end 1958 on convertibility.",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-brookings-epu.json",
+    "sha256": "73686242b2bc1e5243c8528ab4060e2ce20bc4285ae36c62aada928071ac0586"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-brookings-epu.txt",
+    "sha256": "e6c161ef05d12b4c005b79b6302f0a83b08c5ef2cc098d599674a86c00d26174"
+   }
+  },
+  {
+   "id": "S-CRS",
+   "locator": "https://www.everycrsreport.com/reports/R45079.html",
+   "snapshot": {
+    "artifact": "research/sources/s-crs-snapshot",
+    "sha256": "8fee7340f6ddf8a8475c4b50fccd3dd1e9f8ecd11b1f4551b7303f14da7c8b37"
+   },
+   "pinpoint": "European countries and between Europe and the rest of the world.",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-crs.json",
+    "sha256": "2871fa5e453e7597cdf03bf9d060b26eac5ce10e27d75df52d49d1faa18b0c7d"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-crs.txt",
+    "sha256": "270a89e6dd4755d7f4b2618fddc7ce8af3c9c36d04c62f8b6bb0e155b30647ec"
+   }
+  },
+  {
+   "id": "S-DELONG",
+   "locator": "https://faculty.econ.ucdavis.edu/faculty/alolmstead/DeLong.pdf",
+   "snapshot": {
+    "artifact": "research/sources/s-delong-snapshot",
+    "sha256": "4ad23c03850bacfad642f456a3d4c86282ab108b37a2145b84747e80b4464aaa"
+   },
+   "pinpoint": "DeLong 1991: first year half aid food; overall 60% primary/intermediate, one-sixth fuel, one-sixth machinery/vehicles; aid less than 3% recipient GDP flow.",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-delong.json",
+    "sha256": "32732fab4e25491ca6ca19f95436b5888b9b20d57fce7dd4d9a9df7c9e523a8a"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-delong.txt",
+    "sha256": "703fbfa783e40d80b0adeca088db031912b3deeec634ec86d2d88bd927b9887e"
+   }
+  },
+  {
+   "id": "S-ECA-1952",
+   "locator": "https://archive.org/stream/sim_department-of-state-bulletin_1952-01-14_26_655/sim_department-of-state-bulletin_1952-01-14_26_655_djvu.txt",
+   "snapshot": {
+    "artifact": "research/sources/s-eca-1952-snapshot",
+    "sha256": "01678b2ce63b02f015103105de798d35bf2395e07032052da5e6aa1917750960"
+   },
+   "pinpoint": "ACHIEVEMENTS OF THE MARSHALL PLAN",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-eca-1952.json",
+    "sha256": "a0e1bfd185b0e85fcf84b84d602037f6cbc1934505f22af5701e6450dd1dde32"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-eca-1952.txt",
+    "sha256": "21b407eccca7c717561e7f6554f6a5e19ad0f153845720ad715b6e3273e55f87"
+   }
+  },
+  {
+   "id": "S-FRUS-COUNTERPART",
+   "locator": "https://history.state.gov/historicaldocuments/frus1951v03p1/d96",
+   "snapshot": {
+    "artifact": "research/sources/s-frus-counterpart-snapshot",
+    "sha256": "d276374be37b056ceaa1bb49b1f2e23d9f50be66f4d8a3099d77c561433f5483"
+   },
+   "pinpoint": "The Administrator for Economic Cooperation (Foster) to all ECA European Missions",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-frus-counterpart.json",
+    "sha256": "8f00f3021913833ec2b638ddf441f250ff31fcb719c359667f0bc4eaccf917a3"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-frus-counterpart.txt",
+    "sha256": "1d18bd768f644f176d609c849471a58d7567080302f777f4af4f1a778603c8f9"
+   }
+  },
+  {
+   "id": "S-FRUS-CZ",
+   "locator": "https://history.state.gov/historicaldocuments/frus1947v03/d193",
+   "snapshot": {
+    "artifact": "research/sources/s-frus-cz-snapshot",
+    "sha256": "5215b2acc123295091beaf775581dd14fec37d5929dda915aa6684d507a225c3"
+   },
+   "pinpoint": "Historical Documents - Office of the Historian",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-frus-cz.json",
+    "sha256": "d5bc033b7d4801a92f544d9fc26272fd15985759e93018ed66458854d1f1c5a4"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-frus-cz.txt",
+    "sha256": "3f99c278757661155dba7c142cb21a57888d3104b3a5a1e96af566dec6422ade"
+   }
+  },
+  {
+   "id": "S-MARSHALL-FOUNDATION",
+   "locator": "https://www.marshallfoundation.org/wp-content/uploads/2014/05/Chapter_1.pdf",
+   "snapshot": {
+    "artifact": "research/sources/s-marshall-foundation-snapshot",
+    "sha256": "0aba41195b49b63363a913bf2a5b9add1854c71bbb89b988e246cbe10b36dc61"
+   },
+   "pinpoint": "Marshall Foundation chapter: winter 1946-47, railroads could not deliver coal, London rationed bread no heat 8-4, Paris bread ration halved to 200g, milk/meat/grain fell 20-30%.",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-marshall-foundation.json",
+    "sha256": "c632bbe157e1fd97b879d6102edbf79195e79fd389bb757218b5ec612fc22831"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-marshall-foundation.txt",
+    "sha256": "0f41a6b43c3b72e8f5ab0c1865527661acc94b28dd6866198067e0886f6afbbb"
+   }
+  },
+  {
+   "id": "S-NARA",
+   "locator": "https://www.archives.gov/milestone-documents/marshall-plan",
+   "snapshot": {
+    "artifact": "research/sources/s-nara-snapshot",
+    "sha256": "061a15066848a953156bffe9d26a15f45092e657e44018135d8ba25be9874020"
+   },
+   "pinpoint": "United States provide economic assistance to restore the economic infrastructure of postwar Europe.",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-nara.json",
+    "sha256": "174e5537203577d5d92f73f88c5d76e621c11acfded22a187c851db74ee45904"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-nara.txt",
+    "sha256": "fe6dc1b58afd30a8967f10299946c8c11f4924ecbd25c6a0cf8226aef7634d74"
+   }
+  },
+  {
+   "id": "S-SPEECH",
+   "locator": "https://history.state.gov/historicaldocuments/frus1947v03/d140",
+   "snapshot": {
+    "artifact": "research/sources/s-speech-snapshot",
+    "sha256": "bc96653a0945ce68f45595c87f49874661d307dfff813d7dd2b3cb6339fef3d9"
+   },
+   "pinpoint": "Remarks by the Honorable George C. Marshall",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-speech.json",
+    "sha256": "7cdd9dd7bc4cfb9838f7125df397a47559c43fed26c9e5d238418d873b73218b"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-speech.txt",
+    "sha256": "46085dd052375467725b4d9f7bf38b38e04d960d1870ffe6e18429337695e7f3"
+   }
+  },
+  {
+   "id": "S-STATE-MILESTONE",
+   "locator": "https://history.state.gov/milestones/1945-1952/marshall-plan",
+   "snapshot": {
+    "artifact": "research/sources/s-state-milestone-snapshot",
+    "sha256": "6b79914f70ab270bed31e1804d867956aabeb514a772acc2d2c4bcdb6247945f"
+   },
+   "pinpoint": "Milestones in the History of U.S. Foreign Relations",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-state-milestone.json",
+    "sha256": "59ee45edb7450690031fb3fc3cb800761633bb9da85558fdaf96dbb71a9aab64"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-state-milestone.txt",
+    "sha256": "110c949fde51c9c9efbbc937defbc951dd967b564427bb83962dfb753682c294"
+   }
+  },
+  {
+   "id": "S-USSBS",
+   "locator": "https://www.ibiblio.org/hyperwar/AAF/USSBS/ETO-Summary",
+   "snapshot": {
+    "artifact": "research/sources/s-ussbs-snapshot",
+    "sha256": "a6cbaebc1a8719719cdc46f2eb1e84cf5c98ed0fd73f48e92144a56d2688f39d"
+   },
+   "pinpoint": "Please wait for the document download to complete before you start clicking on the Table of Contents links.",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-ussbs.json",
+    "sha256": "6dea8c6b568ec44410d9e102924fbf346f540358ca8fd71403d9f5ff1f5539ed"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-ussbs.txt",
+    "sha256": "24c640f2665770b47f16db43b546d6ed0f829e801db4b0401b0b32ac3a870a14"
+   }
+  },
+  {
+   "id": "S-CONGRESS",
+   "locator": "https://www.congress.gov/crs_external_products/RL/PDF/97-62/97-62.3.pdf",
+   "snapshot": {
+    "artifact": "research/sources/s-congress-snapshot",
+    "sha256": "4344b0c20dad6b6fcbf66de96daf3f4d401016784fb99fc818b61208af1dceb1"
+   },
+   "pinpoint": "eventually provided roughly $13.3 billion of assistance to 16 countries",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-congress.json",
+    "sha256": "1a2daaa06459a9cd089937107dcd5b7971f2dd3b3a78beb83a5ce48b34a7c7b9"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-congress.txt",
+    "sha256": "0e3a594c9a22e8c3581aad460cf8b207c59968ea9a58d1d0e140121c3214de76"
+   }
+  }
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "verdict": "confirmed",
+   "source": "https://www.everycrsreport.com/reports/R45079.html",
+   "source_evidence": "S-CRS",
+   "note": "Hook total about $13 billion sent from 1948 to rebuild Europe; exact table $13,325.8M Apr 1948-Jun 1952"
+  },
+  {
+   "id": "C02",
+   "verdict": "confirmed",
+   "source": "https://www.ibiblio.org/hyperwar/AAF/USSBS/ETO-Summary",
+   "source_evidence": "S-USSBS",
+   "note": "German air attack destroyed 485,000 residential buildings, heavily damaged 415,000, about 20% of dwelling units, about 40% in some 50 target cities, 7.5M homeless"
+  },
+  {
+   "id": "C03",
+   "verdict": "confirmed",
+   "source": "https://www.ibiblio.org/hyperwar/AAF/USSBS/ETO-Summary",
+   "source_evidence": "S-USSBS",
+   "note": "Homes destroyed or damaged about 30% Britain and about 20% France Belgium Netherlands; transport disrupted by bombing bridges and rail centers"
+  },
+  {
+   "id": "C04",
+   "verdict": "confirmed",
+   "source": "https://www.marshallfoundation.org/wp-content/uploads/2014/05/Chapter_1.pdf",
+   "source_evidence": "S-MARSHALL-FOUNDATION",
+   "note": "Winter 1946-47 coal transport failure, London rationed bread and no heat 8am-4pm, Paris bread ration halved to 200 grams, milk meat grain down 20-30%"
+  },
+  {
+   "id": "C05",
+   "verdict": "confirmed",
+   "source": "https://www.everycrsreport.com/reports/R45079.html",
+   "source_evidence": "S-CRS",
+   "note": "Gold and dollar deficit over $8B in 1947, $4.5B in 1949, about half that by 1952, near balance first half 1953"
+  },
+  {
+   "id": "C06",
+   "verdict": "confirmed",
+   "source": "https://history.state.gov/milestones/1945-1952/marshall-plan",
+   "source_evidence": "S-STATE-MILESTONE",
+   "note": "Truman Doctrine March 1947 aid to Greece and Turkey $400M (narration: asked Congress)"
+  },
+  {
+   "id": "C07",
+   "verdict": "confirmed",
+   "source": "https://history.state.gov/historicaldocuments/frus1947v03/d140",
+   "source_evidence": "S-SPEECH",
+   "note": "Marshall Harvard speech 5 June 1947: needs next 3-4 years greater than ability to pay, grave deterioration, joint European program, initiative from Europe"
+  },
+  {
+   "id": "C08",
+   "verdict": "confirmed",
+   "source": "https://history.state.gov/milestones/1945-1952/marshall-plan",
+   "source_evidence": "S-STATE-MILESTONE",
+   "note": "Molotov walked out Paris 2 July 1947 rejecting joint program"
+  },
+  {
+   "id": "C09",
+   "verdict": "confirmed",
+   "source": "https://history.state.gov/historicaldocuments/frus1947v03/d193",
+   "source_evidence": "S-FRUS-CZ",
+   "note": "Czechoslovakia accepted then withdrew after Stalin/Molotov pressure in Moscow July 1947; participation treated as act against USSR"
+  },
+  {
+   "id": "C10",
+   "verdict": "confirmed",
+   "source": "https://www.everycrsreport.com/reports/R45079.html",
+   "source_evidence": "S-CRS",
+   "note": "CEEC 16 nations Paris 12 July-22 Sep 1947 requested $22.4B over four years"
+  },
+  {
+   "id": "C11",
+   "verdict": "confirmed",
+   "source": "https://www.archives.gov/milestone-documents/marshall-plan",
+   "source_evidence": "S-NARA",
+   "note": "Truman proposed about $17B; Czechoslovak communist coup Feb 1948; Economic Cooperation Act signed 3 Apr 1948"
+  },
+  {
+   "id": "C12",
+   "verdict": "confirmed",
+   "source": "https://www.everycrsreport.com/reports/R45079.html",
+   "source_evidence": "S-CRS",
+   "note": "ECA created by Act 3 Apr 1948, Paul Hoffman administrator ex-Studebaker, Harriman special representative Paris"
+  },
+  {
+   "id": "C13",
+   "verdict": "confirmed",
+   "source": "https://history.state.gov/historicaldocuments/frus1951v03p1/d96",
+   "source_evidence": "S-FRUS-COUNTERPART",
+   "note": "Counterpart: local-currency equivalent deposited, 95% jointly controlled for recovery/stabilization, 5% US administrative and scarce materials"
+  },
+  {
+   "id": "C14",
+   "verdict": "confirmed",
+   "source": "https://www.everycrsreport.com/reports/R45079.html",
+   "source_evidence": "S-CRS",
+   "note": "OEEC founded Paris 16 Apr 1948 by 16 states to allocate aid, joint program, trade liberalization obligations"
+  },
+  {
+   "id": "C15",
+   "verdict": "confirmed",
+   "source": "https://www.everycrsreport.com/reports/R45079.html",
+   "source_evidence": "S-CRS",
+   "note": "Country totals $M: UK 3189.8 France 2713.6 Italy 1508.8 West Germany 1390.6 Netherlands 1083.5"
+  },
+  {
+   "id": "C16",
+   "verdict": "confirmed",
+   "source": "https://www.everycrsreport.com/reports/R45079.html",
+   "source_evidence": "S-CRS",
+   "note": "Grants $11,820.7M vs loans $1,505.1M of $13,325.8M total"
+  },
+  {
+   "id": "C17",
+   "verdict": "confirmed",
+   "source": "https://www.everycrsreport.com/reports/R45079.html",
+   "source_evidence": "S-CRS",
+   "note": "Non-combatant/peripheral totals $M: Ireland 147.5 Sweden 107.3 Iceland 29.3 Turkey 225.1 Greece 706.7"
+  },
+  {
+   "id": "C18",
+   "verdict": "confirmed",
+   "source": "https://www.everycrsreport.com/reports/R45079.html",
+   "source_evidence": "S-CRS",
+   "note": "Food-related aid roughly 50% early 1948 falling to 27% by 1949; raw materials and machinery 20% rising to roughly 50%"
+  },
+  {
+   "id": "C19",
+   "verdict": "confirmed",
+   "source": "https://faculty.econ.ucdavis.edu/faculty/alolmstead/DeLong.pdf",
+   "source_evidence": "S-DELONG",
+   "note": "Overall about 60% primary/intermediate inputs, one-sixth fuel, one-sixth machinery vehicles other"
+  },
+  {
+   "id": "C20",
+   "verdict": "confirmed",
+   "source": "https://www.congress.gov/crs_external_products/RL/PDF/97-62/97-62.3.pdf",
+   "source_evidence": "S-CONGRESS",
+   "note": "139 projects by 30 June 1951 cost $2.25B total, Marshall funds directly $565M"
+  },
+  {
+   "id": "C21",
+   "verdict": "confirmed",
+   "source": "http://brookings.edu/wp-content/uploads/2016/06/11_global_economy_lombardi.pdf",
+   "source_evidence": "S-BROOKINGS-EPU",
+   "note": "European Payments Union 1950 multilateral net settlement backed by $350M US Marshall funds"
+  },
+  {
+   "id": "C22",
+   "verdict": "confirmed",
+   "source": "https://www.everycrsreport.com/reports/R45079.html",
+   "source_evidence": "S-CRS",
+   "note": "Quota restrictions eliminated 50% end 1949, 75% Feb 1951; intra-European trade volume end 1951 almost double 1947"
+  },
+  {
+   "id": "C23",
+   "verdict": "confirmed",
+   "source": "https://www.everycrsreport.com/reports/R45079.html",
+   "source_evidence": "S-CRS",
+   "note": "Targets industry +30% and agriculture +15% vs 1938; by end 1951 industry +35% vs 1938 and +55% in four years; agriculture for consumption +11%, population +25M"
+  },
+  {
+   "id": "C24",
+   "verdict": "confirmed",
+   "source": "https://www.everycrsreport.com/reports/R45079.html",
+   "source_evidence": "S-CRS",
+   "note": "GNP rose roughly 33% during four Marshall years; investment about 20% of GNP one-third above prewar"
+  },
+  {
+   "id": "C25",
+   "verdict": "confirmed",
+   "source": "https://archive.org/stream/sim_department-of-state-bulletin_1952-01-14_26_655/sim_department-of-state-bulletin_1952-01-14_26_655_djvu.txt",
+   "source_evidence": "S-ECA-1952",
+   "note": "ERP ended 31 Dec 1951 six months before 30 June 1952 schedule; functions to Mutual Security Agency"
+  },
+  {
+   "id": "C26",
+   "verdict": "confirmed",
+   "source": "https://www.everycrsreport.com/reports/R45079.html",
+   "source_evidence": "S-CRS",
+   "note": "Aims included production, stable currencies/budgets, trade stimulation, preventing communist expansion; stability diminished domestic communist strength"
+  },
+  {
+   "id": "C27",
+   "verdict": "confirmed",
+   "source": "http://brookings.edu/wp-content/uploads/2016/06/11_global_economy_lombardi.pdf",
+   "source_evidence": "S-BROOKINGS-EPU",
+   "note": "Currencies fully convertible only 1958 (EPU wound down Dec 1958 on convertibility return)"
+  },
+  {
+   "id": "C28",
+   "verdict": "confirmed",
+   "source": "https://faculty.econ.ucdavis.edu/faculty/alolmstead/DeLong.pdf",
+   "source_evidence": "S-DELONG",
+   "note": "Aid small relative to recipient economies (less than 3% GDP flow, DeLong) so conditionality/coordination channel central"
+  }
+ ],
+ "unresolved": [],
+ "notes": "28 claims verified Stage A against primary anchors (FRUS/NARA/CRS/USSBS/ECA/DeLong); provenance+transcription per source in research/sources/. Spoken billion/million forms declared as roundings of ledger values. Britannica and CVCE fetches bot-blocked 2026-12-23 (403/closed); their claims remapped to fetched USSBS/State/CRS sources covering the same facts.",
+ "spoken_figures": [
+  {
+   "exact": 13,
+   "spoken": 13000000000.0,
+   "written": "thirteen billion"
+  },
+  {
+   "exact": 13.3,
+   "spoken": 13300000000.0,
+   "written": "thirteen point three billion"
+  },
+  {
+   "exact": 8,
+   "spoken": 8000000000.0,
+   "written": "eight billion"
+  },
+  {
+   "exact": 4.5,
+   "spoken": 4500000000.0,
+   "written": "four point five billion"
+  },
+  {
+   "exact": 22.4,
+   "spoken": 22400000000.0,
+   "written": "twenty-two point four billion"
+  },
+  {
+   "exact": 17,
+   "spoken": 17000000000.0,
+   "written": "seventeen billion"
+  },
+  {
+   "exact": 1,
+   "spoken": 1000000000.0,
+   "written": "one billion"
+  },
+  {
+   "exact": 565,
+   "spoken": 565000000.0,
+   "written": "five hundred sixty-five million"
+  },
+  {
+   "exact": 400,
+   "spoken": 400000000.0,
+   "written": "four hundred million"
+  },
+  {
+   "exact": 8,
+   "spoken": 8000000.0,
+   "written": "eight million"
+  },
+  {
+   "exact": 25,
+   "spoken": 25000000.0,
+   "written": "twenty-five million"
+  },
+  {
+   "exact": 1.39,
+   "spoken": 1000000000.0,
+   "written": "a billion"
+  },
+  {
+   "exact": 7.5,
+   "spoken": 7500000.0,
+   "written": "seven and a half million"
+  },
+  {
+   "exact": 0.5,
+   "spoken": 500000.0,
+   "written": "half million"
+  }
+ ],
+ "figure_exemptions": [
+  {
+   "figure": "26",
+   "reason_code": "episode-number"
+  },
+  {
+   "figure": "nineteen twenty-nine",
+   "reason_code": "date"
+  }
+ ],
+ "comparisons": [
+  {
+   "phrase": "almost double",
+   "claim_id": "C22"
+  },
+  {
+   "phrase": "another four hundred",
+   "claim_id": "C06"
+  },
+  {
+   "phrase": "grown by about twenty-five million",
+   "claim_id": "C23"
+  },
+  {
+   "phrase": "more than a billion",
+   "claim_id": "C15"
+  },
+  {
+   "phrase": "more than eight billion",
+   "claim_id": "C05"
+  },
+  {
+   "phrase": "one-third higher",
+   "claim_id": "C24"
+  },
+  {
+   "phrase": "rose by roughly thirty-three percent",
+   "claim_id": "C24"
+  }
+ ]
+}

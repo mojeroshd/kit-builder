@@ -1,0 +1,118 @@
+{
+ "episode": "E26",
+ "status": "seam 277.22s + 1.6s chapter beat THE RECEIPTS; narration 633.33s",
+ "shots": 85,
+ "story_sheet": {
+  "open_loop_first_30s": "$13B to rebuild the bombed continent \u2014 and demanded the receipts",
+  "re_hooks_60_90s": [
+   "dollar gap $8B",
+   "eleven minutes at Harvard",
+   "sixteen signatures",
+   "counterpart 95/5",
+   "why the neutrals?"
+  ],
+  "close_loops": [
+   "results +35% industry",
+   "convertibility waited to 1958",
+   "NEXT 1929 ONE MAN"
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": "The hook",
+   "shots": "S1-S4",
+   "question": "Why pay to rebuild the enemy?",
+   "hero_shot": "S1"
+  },
+  {
+   "n": 2,
+   "title": "The continent of rubble",
+   "shots": "S5-S19",
+   "question": "How bad was it?",
+   "hero_shot": "S12"
+  },
+  {
+   "n": 3,
+   "title": "The dollar gap",
+   "shots": "S20-S26",
+   "question": "Why could Europe not pay?",
+   "hero_shot": "S21"
+  },
+  {
+   "n": 4,
+   "title": "Eleven minutes at Harvard",
+   "shots": "S27-S36",
+   "question": "Who proposed it, who walked out?",
+   "hero_shot": "S28"
+  },
+  {
+   "n": 5,
+   "title": "Sixteen signatures, one bill",
+   "shots": "S37-S41",
+   "question": "What did Congress pass?",
+   "hero_shot": "S37"
+  },
+  {
+   "n": 6,
+   "title": "The receipts",
+   "shots": "S42-S52",
+   "question": "How did the money actually move?",
+   "hero_shot": "S42"
+  },
+  {
+   "n": 7,
+   "title": "Who got what, and why the neutrals?",
+   "shots": "S53-S61",
+   "question": "Who got what?",
+   "hero_shot": "S53"
+  },
+  {
+   "n": 8,
+   "title": "What the money bought",
+   "shots": "S62-S70",
+   "question": "What did it buy?",
+   "hero_shot": "S64"
+  },
+  {
+   "n": 9,
+   "title": "Did it work?",
+   "shots": "S71-S85",
+   "question": "Did it work?",
+   "hero_shot": "S75"
+  }
+ ],
+ "seam": {
+  "hold_s": 1.6,
+  "chapter_title": "THE RECEIPTS",
+  "note": "split 277.22s, 1.6s seam silence, music bridge swell"
+ },
+ "hero_holds": [
+  "S1 $13B",
+  "S37 $22.4B need",
+  "S53 allocations chart",
+  "S64 composition chart",
+  "S75 dollar deficit chart"
+ ],
+ "transitions": {
+  "default": "hard cut",
+  "dissolve": "seam + EndCard only",
+  "wipe": "none"
+ },
+ "rhythm": "unique period photo/document every scene, no repeats; numbers with units reveal on spoken unit; cameras cycle push-in/pull-out/pan-left/pan-right",
+ "targets": {
+  "archival_asset_backed_min": 0.55,
+  "bare_matte_max": 0.12,
+  "diagrams_max": 12,
+  "motion_min": 0.15,
+  "slideshow_max": 0.4,
+  "same_template_run_max": 3
+ },
+ "not_restored": [
+  "SFX",
+  "horn motif",
+  "decorative stock",
+  "floating icons",
+  "repeated image"
+ ]
+}

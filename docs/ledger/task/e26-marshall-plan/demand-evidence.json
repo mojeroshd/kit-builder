@@ -1,0 +1,11 @@
+{
+ "query": "marshall plan",
+ "subject_terms": [
+  "marshall plan"
+ ],
+ "outlier": {
+  "artifact": "demand/outlier-marshall.json/outlier-2026-12-23.json",
+  "sha256": "e6134c1c321ce1e84dc6340361eb0041439cf019987afe391504e07bcb89af6e"
+ },
+ "note": "Live gate1_outlier.py run 2026-12-23; topic proof card owner-approved 2026-12-23 (MEMORY.md), evidence files bound into packet at seal time."
+}

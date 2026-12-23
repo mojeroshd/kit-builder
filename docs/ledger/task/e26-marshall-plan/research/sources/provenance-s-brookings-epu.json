@@ -1,7 +1,13 @@
 {
- "source": "s-brookings-epu",
- "url": "http://brookings.edu/wp-content/uploads/2016/06/11_global_economy_lombardi.pdf",
- "accessed": "2026-12-23",
- "excerpt_sha256": "0182a925d929518d9b4584fb3fac8b06cd32e03a980125c921c6811f654447d9",
- "method": "browser search/open result excerpt recorded; claim ledger binds claim to this URL"
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "http://brookings.edu/wp-content/uploads/2016/06/11_global_economy_lombardi.pdf",
+  "final_url": "https://www.brookings.edu/wp-content/uploads/2016/06/11_global_economy_lombardi.pdf",
+  "http_status": 200,
+  "response_sha256": "d2bd041be810f0b3ff55b37dadebf9b8a8df2b4686faeec402a2e3e833d67466",
+  "response_bytes": 392705,
+  "snapshot_sha256": "d2bd041be810f0b3ff55b37dadebf9b8a8df2b4686faeec402a2e3e833d67466",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T22:09:11.702235+00:00"
 }

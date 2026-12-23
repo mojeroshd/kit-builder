@@ -1,7 +1,13 @@
 {
- "source": "s-marshall-foundation",
- "url": "https://www.marshallfoundation.org/wp-content/uploads/2014/05/Chapter_1.pdf",
- "accessed": "2026-12-23",
- "excerpt_sha256": "72b1121cfedee26f35cbc2a5e44950c5ac9056b5590dc69969a8049607e98bc8",
- "method": "browser search/open result excerpt recorded; claim ledger binds claim to this URL"
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.marshallfoundation.org/wp-content/uploads/2014/05/Chapter_1.pdf",
+  "final_url": "https://www.marshallfoundation.org/wp-content/uploads/2014/05/Chapter_1.pdf",
+  "http_status": 200,
+  "response_sha256": "0aba41195b49b63363a913bf2a5b9add1854c71bbb89b988e246cbe10b36dc61",
+  "response_bytes": 361176,
+  "snapshot_sha256": "0aba41195b49b63363a913bf2a5b9add1854c71bbb89b988e246cbe10b36dc61",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T22:09:16.826033+00:00"
 }

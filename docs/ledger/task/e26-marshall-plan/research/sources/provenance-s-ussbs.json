@@ -1,7 +1,13 @@
 {
- "source": "s-ussbs",
- "url": "https://www.ibiblio.org/hyperwar/AAF/USSBS/ETO-Summary",
- "accessed": "2026-12-23",
- "excerpt_sha256": "cbfab5a32714afc6002f430e724bdcef76d03097521523b455b9753af45707ac",
- "method": "browser search/open result excerpt recorded; claim ledger binds claim to this URL"
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.ibiblio.org/hyperwar/AAF/USSBS/ETO-Summary",
+  "final_url": "https://www.ibiblio.org/hyperwar/AAF/USSBS/ETO-Summary",
+  "http_status": 200,
+  "response_sha256": "a6cbaebc1a8719719cdc46f2eb1e84cf5c98ed0fd73f48e92144a56d2688f39d",
+  "response_bytes": 86506,
+  "snapshot_sha256": "a6cbaebc1a8719719cdc46f2eb1e84cf5c98ed0fd73f48e92144a56d2688f39d",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T22:09:19.743446+00:00"
 }

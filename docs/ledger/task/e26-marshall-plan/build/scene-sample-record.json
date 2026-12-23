@@ -1,0 +1,13 @@
+{
+ "episode": 26,
+ "date": "2026-12-23",
+ "preflight": {
+  "artifact": "build/preflight-record.json",
+  "sha256": "d94a0fc03be89deb3af4f9260c027eab1b37490c666b2853a8d6add540f4404a"
+ },
+ "shotlist": {
+  "artifact": "shotlist.json",
+  "sha256": "1ac58890b1dbe426f19f6842d5d5f687c2d3833c6ff2ca5ecc1a9c1b7b1be20d"
+ },
+ "note": "85 scenes, 84 unique licence-bound viewed images, preflight all core layers PASS 2026-12-23 (re-run with --data binding data_sha256 1a3ef774...)."
+}

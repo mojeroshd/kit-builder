@@ -1,0 +1,21 @@
+{
+ "schema": "timeledger.samples-completion-manifest.v1",
+ "episode": 26,
+ "date": "2026-12-23",
+ "episode_duration_s": 639.83,
+ "inputs": {
+  "mix": {
+   "file": "mix-mastered.wav",
+   "sha256": "64665ea2e16deef1ccfd55fddf319e0b86675d3219faf7a7e0a0d81dad9a68d9"
+  },
+  "narration": {
+   "file": "narration-master.wav",
+   "sha256": "c64475afc6d21804faf85d663cc27356f20e9a3aec1756f5193462ad31d5641b"
+  }
+ },
+ "preflight": {
+  "artifact": "build/preflight-record.json",
+  "sha256": "d94a0fc03be89deb3af4f9260c027eab1b37490c666b2853a8d6add540f4404a"
+ },
+ "note": "Scene sample evidence is the preflight stills pack (85 shots x start/mid/final, viewed) bound in build/preflight-record.json; no separate samples.mp4 rendered for E26 r1."
+}

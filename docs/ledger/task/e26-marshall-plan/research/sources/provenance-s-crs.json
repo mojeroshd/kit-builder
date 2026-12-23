@@ -1,7 +1,13 @@
 {
- "source": "s-crs",
- "url": "https://www.everycrsreport.com/reports/R45079.html",
- "accessed": "2026-12-23",
- "excerpt_sha256": "65c4befdf64625f703b3633b954d698785ccceb2a039bec6f53dc116bdb1d5ee",
- "method": "browser search/open result excerpt recorded; claim ledger binds claim to this URL"
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.everycrsreport.com/reports/R45079.html",
+  "final_url": "https://www.everycrsreport.com/reports/R45079.html",
+  "http_status": 200,
+  "response_sha256": "8fee7340f6ddf8a8475c4b50fccd3dd1e9f8ecd11b1f4551b7303f14da7c8b37",
+  "response_bytes": 153030,
+  "snapshot_sha256": "8fee7340f6ddf8a8475c4b50fccd3dd1e9f8ecd11b1f4551b7303f14da7c8b37",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T22:09:12.596149+00:00"
 }

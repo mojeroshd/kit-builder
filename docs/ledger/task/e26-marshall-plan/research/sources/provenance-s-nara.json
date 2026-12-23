@@ -1,7 +1,13 @@
 {
- "source": "s-nara",
- "url": "https://www.archives.gov/milestone-documents/marshall-plan",
- "accessed": "2026-12-23",
- "excerpt_sha256": "81601ca0179bfb524f2ef9b7c04087c3f43fc579c16efeed02cdd1ce8ade23f8",
- "method": "browser search/open result excerpt recorded; claim ledger binds claim to this URL"
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.archives.gov/milestone-documents/marshall-plan",
+  "final_url": "https://www.archives.gov/milestone-documents/marshall-plan",
+  "http_status": 200,
+  "response_sha256": "061a15066848a953156bffe9d26a15f45092e657e44018135d8ba25be9874020",
+  "response_bytes": 49334,
+  "snapshot_sha256": "061a15066848a953156bffe9d26a15f45092e657e44018135d8ba25be9874020",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T22:09:17.389539+00:00"
 }

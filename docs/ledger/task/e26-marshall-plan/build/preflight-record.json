@@ -1,9 +1,9 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-23T21:55:19.058747+00:00",
+ "created": "2026-12-23T22:26:50.955642+00:00",
  "episode": 26,
  "shotlist_sha256": "1ac58890b1dbe426f19f6842d5d5f687c2d3833c6ff2ca5ecc1a9c1b7b1be20d",
- "data_sha256": null,
+ "data_sha256": "1a3ef774ff54a56152bd886794fa9d2ce943089a7b09db93c9f1cdcc29512571",
  "pool_sha256": "9446cfb4c51429afc2d9280be9e447a81f6f67670a93cfbbab37290454badb9e",
  "cues_sha256": "25f5e99e1b200abb453e58a79de6f5e8300365c61e2f06ecad88da72c1eeeb4f",
  "manifest_sha256": "946b9507491fa6604bce43ddfacda06c824a96da6c3814c83c496239119c7b81",
@@ -4011,11 +4011,6 @@
     "check_id": "validator.barchart_ban_superseded",
     "kind": "blocking",
     "text": "E26_75: BarChart is banned from Episode 13 onward (this shotlist declares episode 'E26') \u2014 the frozen BarChart's flat slabs carry no comparison; use AnimatedLineChart, the documents themselves, or number cards (v2.12)"
-   },
-   {
-    "check_id": "validator.motion_checklist",
-    "kind": "blocking",
-    "text": "director pass: no chapter map declared (>=2 chapters with question + hero hold) \u2014 a shotlist without a director pass does not seal scene_sample (docs/RULES.md S24)"
    },
    {
     "check_id": "validator.motion_checklist",
@@ -43327,7 +43322,7 @@
   ]
  },
  "receipt": {
-  "run_id": "d6490657cfa19a96",
+  "run_id": "5d6027764b1c2934",
   "tools": {
    "still_preflight.py": "41fca7080caac5b1087232d4653adeaebbcba621d5e204d6be834469ed168b84",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -43351,17 +43346,17 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "fe427d5a4297fcbfe7ea5cc27585a21f6fbe8a18",
+   "commit": "2209afe3c04a5d5d65ea16a2c74fdecce5b15f30",
    "dirty": true
   },
   "exit_status": "complete"
  },
- "claims_sha256": "5e1ab61395a209b62e466bf4bdd8f02cadddf8610002977d0e12d6314bd36350",
+ "claims_sha256": "dd30a43e2df328249be931157c11c63e751cecc8dab9e11aaf69f6b1182309cf",
  "banned_sha256": "055c9e9cbd1f2c1061cf2a62e5549cedf3d3436a411c4c40c929282bc51dd87d",
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "947cbb0f58774a09fa56cd6be76c97196eb0d216663c02ffdb5fb6995faf6621",
- "tool_commit": "fe427d5a4297fcbfe7ea5cc27585a21f6fbe8a18",
+ "tool_commit": "2209afe3c04a5d5d65ea16a2c74fdecce5b15f30",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -43428,5 +43423,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "0d1fcbcab332a6ee86072764e9f172b52c23a18f60a8725d0d6b57520964077d"
+ "record_sha256": "f8302e302920300bd8ff4a9a9c4b62120279b86669eb66bd1d4b7e7b42adc968"
 }
