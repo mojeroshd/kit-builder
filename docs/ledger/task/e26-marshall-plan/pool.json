@@ -854,6 +854,21 @@
     "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
     "checked_on": "2026-12-23",
     "identity_audit_ref": "capitol-01"
+   },
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "967412edaab99a2a9002893d3c658508821db76d268ac572a01873ce13e1adf7",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
    }
   },
   "hoffman-09": {
@@ -999,6 +1014,21 @@
     "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
     "checked_on": "2026-12-23",
     "identity_audit_ref": "mp-de-01"
+   },
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "20726d1cbd0af1f39954b68546ba9d3c77beb6e358775ecd25da1ba0893d04c6",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
    }
   },
   "mp-de-02": {
@@ -1231,6 +1261,21 @@
     "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
     "checked_on": "2026-12-23",
     "identity_audit_ref": "bank-02"
+   },
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "73072fd2d4aefce2b8f4468d89951c9f22b0948b86db425b1b5cd95cdc9f3e66",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
    }
   },
   "dublin-01": {
@@ -1376,6 +1421,21 @@
     "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
     "checked_on": "2026-12-23",
     "identity_audit_ref": "mp-gr-01"
+   },
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "1da495ebcdc54e279ba6891f5f58f85ad56cf986a7a5bf00122f79f69bd7dee7",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
    }
   },
   "fishing-04": {
@@ -1507,6 +1567,21 @@
     "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
     "checked_on": "2026-12-23",
     "identity_audit_ref": "bridge-03"
+   },
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "3f60b6687361bd7527e20c62388dd80c1eae77c8fc7d63bfdfea86178c75e769",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
    }
   },
   "housing-04": {
@@ -1594,6 +1669,21 @@
     "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
     "checked_on": "2026-12-23",
     "identity_audit_ref": "ship-02"
+   },
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "a6ac12b11b4d4fce979bcb2e20323ffe2897e188247b8e7a59c37036cb120c8c",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
    }
   },
   "ship-03": {
@@ -1681,6 +1771,21 @@
     "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
     "checked_on": "2026-12-23",
     "identity_audit_ref": "steel-01"
+   },
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "65c31e0dbe6ee9ba4eef3e383d9877504b2d147a141099b7f5bff0c7e9fe8458",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
    }
   },
   "copenhagen-02": {
@@ -1710,6 +1815,21 @@
     "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
     "checked_on": "2026-12-23",
     "identity_audit_ref": "copenhagen-02"
+   },
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "25e085f747c7277704d29f246c16ee68a800dc3196ae5e7fdb8c339bf09b5396",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
    }
   },
   "market-01": {
@@ -1768,6 +1888,21 @@
     "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
     "checked_on": "2026-12-23",
     "identity_audit_ref": "crane-04"
+   },
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "d20c6a0e85ec669ccd7e62f1fccb5ff982ebdbe8145eef00a331a3a19b7c2943",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
    }
   },
   "mp-fr-04": {
@@ -2044,6 +2179,21 @@
     "checked_by": "direct visual audit 2026-12-23",
     "checked_on": "2026-12-23",
     "identity_audit_ref": "grain-02"
+   },
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "dd631351891062d28368e6cad46dd171e13f63b33bc0d1971f7afe08dee08796",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
    }
   },
   "mp-01": {
@@ -2190,6 +2340,21 @@
     "checked_by": "direct visual audit 2026-12-23",
     "checked_on": "2026-12-23",
     "identity_audit_ref": "harvard-03"
+   },
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "672241d1f8c3ff797e4ed7471e284ee19d64c17763f46625ca53a50755e71116",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
    }
   },
   "harvard-01": {
@@ -2306,6 +2471,21 @@
     "checked_by": "direct visual audit 2026-12-23",
     "checked_on": "2026-12-23",
     "identity_audit_ref": "steel-de-05"
+   },
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "9bad3e03e7d5daaf56ff62328ca6c93e71dca9f69254cb88c9329a1535e26393",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
    }
   },
   "ship-04": {
