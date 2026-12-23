@@ -83,9 +83,12 @@
   }
  ],
  "seam": {
+  "shot_id": "E26_41",
   "hold_s": 1.6,
   "chapter_title": "THE RECEIPTS",
-  "note": "split 277.22s, 1.6s seam silence, music bridge swell"
+  "chapter_card_shot_id": "E26_42",
+  "transition_in": "dissolve",
+  "note": "split 277.22s, 1.6s seam silence, S42 opens part 2 with music bridge swell"
  },
  "hero_holds": [
   "S1 $13B",

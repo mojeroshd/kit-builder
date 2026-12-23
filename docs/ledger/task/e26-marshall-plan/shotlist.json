@@ -820,18 +820,28 @@
    "narration": {
     "cue_id": "E26_022"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "$8 BILLION",
-     "subline": "1947 GOLD AND DOLLAR DEFICIT",
+    "value": {
+     "text": "$8",
+     "claim": "C05",
      "reveal": [
-      0.1,
-      0.8
+      4.74,
+      4.94
      ],
      "out": 6.18,
-     "claim": "C05",
-     "valueText": "$8"
+     "sync": {
+      "cue": "E26_022",
+      "word": "eight"
+     }
+    },
+    "label": {
+     "text": "BILLION DOLLARS \u00b7 1947 DEFICIT",
+     "reveal": [
+      3.68,
+      4.13
+     ],
+     "out": 6.18
     },
     "focal": {
      "x": 0.5,
@@ -841,7 +851,25 @@
      "scaleFrom": 1.0,
      "scaleTo": 1.13,
      "txFrom": -1.0,
-     "txTo": 1.0
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.18,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "bank-03",
@@ -980,18 +1008,28 @@
    "narration": {
     "cue_id": "E26_026"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "$400 MILLION",
-     "subline": "GREECE AND TURKEY \u00b7 1947",
+    "value": {
+     "text": "$400",
+     "claim": "C06",
      "reveal": [
-      0.1,
-      0.8
+      3.929,
+      4.379
      ],
      "out": 7.5,
-     "claim": "C06",
-     "valueText": "$400"
+     "sync": {
+      "cue": "E26_026",
+      "word": "hundred"
+     }
+    },
+    "label": {
+     "text": "MILLION DOLLARS \u00b7 GREECE AND TURKEY",
+     "reveal": [
+      4.26,
+      4.71
+     ],
+     "out": 7.5
     },
     "focal": {
      "x": 0.535,
@@ -999,9 +1037,27 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.02,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 7.5,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "truman-01",
@@ -1539,28 +1595,56 @@
    "narration": {
     "cue_id": "E26_040"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "$17 BILLION",
-     "subline": "TRUMAN TRIMS THE REQUEST",
+    "value": {
+     "text": "$17",
+     "claim": "C11",
      "reveal": [
-      0.1,
-      0.8
+      1.923,
+      2.373
      ],
      "out": 10.0,
-     "claim": "C11",
-     "valueText": "$17"
+     "sync": {
+      "cue": "E26_040",
+      "word": "seventeen"
+     }
+    },
+    "label": {
+     "text": "BILLION DOLLARS \u00b7 TRUMAN REQUEST",
+     "reveal": [
+      1.78,
+      2.23
+     ],
+     "out": 10.0
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": 6.0,
-     "txTo": -6.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 10.0,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "capitol-01",
@@ -1778,28 +1862,56 @@
    "narration": {
     "cue_id": "E26_047"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "95%",
-     "subline": "COUNTERPART \u00b7 AMERICAN AGREEMENT",
+    "value": {
+     "text": "95%",
+     "claim": "C13",
      "reveal": [
-      0.1,
-      0.8
+      0.0,
+      0.45
      ],
      "out": 8.42,
-     "claim": "C13",
-     "valueText": "95%"
+     "sync": {
+      "cue": "E26_047",
+      "word": "Ninety-five"
+     }
+    },
+    "label": {
+     "text": "COUNTERPART \u00b7 AMERICAN AGREEMENT",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 8.42
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6.0,
-     "txTo": 6.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 8.42,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "mp-de-01",
@@ -2051,28 +2163,56 @@
    "narration": {
     "cue_id": "E26_055"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "$13.3 BILLION",
-     "subline": "DELIVERED 1948-1952",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 5.82,
+    "value": {
+     "text": "$13.3",
      "claim": "C01",
-     "valueText": "$13.3"
+     "reveal": [
+      4.4,
+      4.6
+     ],
+     "out": 6.32,
+     "sync": {
+      "cue": "E26_055",
+      "word": "thirteen"
+     }
+    },
+    "label": {
+     "text": "BILLION DOLLARS \u00b7 DELIVERED 1948-1952",
+     "reveal": [
+      4.04,
+      4.49
+     ],
+     "out": 6.32
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.13,
-     "scaleTo": 1.0,
-     "txFrom": 1.0,
-     "txTo": -1.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.32,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "mp-05",
@@ -2198,28 +2338,56 @@
    "narration": {
     "cue_id": "E26_062"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "$11.82B GRANTS",
-     "subline": "$1.51B LOANS",
+    "value": {
+     "text": "$11.82B",
+     "claim": "C16",
      "reveal": [
-      0.1,
-      0.8
+      3.032,
+      3.482
      ],
      "out": 8.76,
-     "claim": "C16",
-     "valueText": "$11.82B"
+     "sync": {
+      "cue": "E26_062",
+      "word": "eleven"
+     }
+    },
+    "label": {
+     "text": "GRANTS \u00b7 $1.51B LOANS",
+     "reveal": [
+      4.58,
+      5.03
+     ],
+     "out": 8.76
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6.0,
-     "txTo": 6.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 8.76,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "bank-02",
@@ -2282,18 +2450,28 @@
    "narration": {
     "cue_id": "E26_065"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "IRELAND \u00b7 $147.5 MILLION",
-     "subline": "NEUTRAL, STILL INCLUDED",
+    "value": {
+     "text": "$147.5M",
+     "claim": "C17",
      "reveal": [
-      0.1,
-      0.8
+      1.92,
+      2.37
      ],
      "out": 3.84,
-     "claim": "C17",
-     "valueText": "$147.5M"
+     "sync": {
+      "cue": "E26_065",
+      "word": "forty-seven"
+     }
+    },
+    "label": {
+     "text": "IRELAND \u00b7 NEUTRAL, STILL INCLUDED",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 3.84
     },
     "focal": {
      "x": 0.5,
@@ -2303,7 +2481,25 @@
      "scaleFrom": 1.0,
      "scaleTo": 1.13,
      "txFrom": -1.0,
-     "txTo": 1.0
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 3.84,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "dublin-01",
@@ -2358,28 +2554,56 @@
    "narration": {
     "cue_id": "E26_067"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "ICELAND \u00b7 $29.3 MILLION",
-     "subline": "SMALL, STRATEGIC",
+    "value": {
+     "text": "$29.3M",
+     "claim": "C17",
      "reveal": [
-      0.1,
-      0.8
+      1.2,
+      1.65
      ],
      "out": 2.94,
-     "claim": "C17",
-     "valueText": "$29.3M"
+     "sync": {
+      "cue": "E26_067",
+      "word": "nine"
+     }
+    },
+    "label": {
+     "text": "ICELAND \u00b7 SMALL, STRATEGIC",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 2.94
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": 6.0,
-     "txTo": -6.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 2.94,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "reykjavik-03",
@@ -2434,18 +2658,28 @@
    "narration": {
     "cue_id": "E26_069"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "GREECE \u00b7 $706.7 MILLION",
-     "subline": "OCCUPATION, THEN CIVIL WAR",
+    "value": {
+     "text": "$706.7M",
+     "claim": "C17",
      "reveal": [
-      0.1,
-      0.8
+      4.07,
+      4.52
      ],
      "out": 5.92,
-     "claim": "C17",
-     "valueText": "$706.7M"
+     "sync": {
+      "cue": "E26_069",
+      "word": "hundred"
+     }
+    },
+    "label": {
+     "text": "GREECE \u00b7 OCCUPATION, THEN CIVIL WAR",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 5.92
     },
     "focal": {
      "x": 0.5,
@@ -2453,9 +2687,27 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.02,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 5.92,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "mp-gr-01",
@@ -2776,28 +3028,56 @@
      "E26_082"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "50% OF QUOTAS GONE",
-     "subline": "END OF 1949",
+    "value": {
+     "text": "50%",
+     "claim": "C22",
      "reveal": [
-      0.1,
-      0.8
+      7.998,
+      8.448
      ],
      "out": 10.4,
-     "claim": "C22",
-     "valueText": "50%"
+     "sync": {
+      "cue": "E26_082",
+      "word": "fifty"
+     }
+    },
+    "label": {
+     "text": "OF QUOTAS GONE \u00b7 END OF 1949",
+     "reveal": [
+      6.842,
+      7.292
+     ],
+     "out": 10.4
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": 6.0,
-     "txTo": -6.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 10.4,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "ship-02",
@@ -2939,28 +3219,56 @@
      "E26_088"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "+35% INDUSTRY",
-     "subline": "ABOVE 1938 BY END OF 1951",
+    "value": {
+     "text": "+35%",
+     "claim": "C23",
      "reveal": [
-      0.1,
-      0.8
+      3.509,
+      3.959
      ],
      "out": 9.16,
-     "claim": "C23",
-     "valueText": "+35%"
+     "sync": {
+      "cue": "E26_087",
+      "word": "thirty-five"
+     }
+    },
+    "label": {
+     "text": "INDUSTRY ABOVE 1938 \u00b7 END OF 1951",
+     "reveal": [
+      2.399,
+      2.849
+     ],
+     "out": 9.16
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.13,
-     "scaleTo": 1.0,
-     "txFrom": 1.0,
-     "txTo": -1.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 9.16,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "steel-de-05",
@@ -3015,28 +3323,56 @@
    "narration": {
     "cue_id": "E26_090"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "GNP +33%",
-     "subline": "FOUR MARSHALL YEARS",
+    "value": {
+     "text": "+33%",
+     "claim": "C24",
      "reveal": [
-      0.1,
-      0.8
+      2.56,
+      3.01
      ],
      "out": 5.12,
-     "claim": "C24",
-     "valueText": "+33%"
+     "sync": {
+      "cue": "E26_090",
+      "word": "thirty-three"
+     }
+    },
+    "label": {
+     "text": "GNP \u00b7 FOUR MARSHALL YEARS",
+     "reveal": [
+      1.426,
+      1.876
+     ],
+     "out": 5.12
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6.0,
-     "txTo": 6.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 5.12,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "market-01",

@@ -191,6 +191,10 @@
     "voice": {
       "artifact": "build/voice-record.md",
       "checks": {
+        "listening_record": {
+          "artifact": "build/listening-record.json",
+          "sha256": "7d849536bbce59b669ecdffd187d68a8cbf9a22f77eddcd7363858a7da080cc9"
+        },
         "narration_alignment": {
           "artifact": "narration-alignment.json",
           "sha256": "08430cd7271b5b6d6b03294786be879dc411bf2eb859393b6434879ae5a4a89c"
@@ -229,5 +233,5 @@
       "sha256": "27c443f50ecbcdb5c8580236311ad49bc6dd07d8e19b48ffc76e36f526705d96"
     }
   },
-  "state_sha256": "27093f192fbcfaca45c72cc4a597fb91f49c715f8c1cf8f0d5085de94b28702b"
+  "state_sha256": "ddca150d88acd81d419654a422bdf29edeb6d13f20981aaece6782098e3b79de"
 }
