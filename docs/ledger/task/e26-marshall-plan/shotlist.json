@@ -980,28 +980,18 @@
    "narration": {
     "cue_id": "E26_026"
    },
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "props": {
-    "value": {
-     "text": "$400",
-     "claim": "C06",
+    "card": {
+     "title": "$400 MILLION",
+     "subline": "GREECE AND TURKEY \u00b7 1947",
      "reveal": [
-      4.259,
-      4.709
+      0.1,
+      0.8
      ],
      "out": 7.5,
-     "sync": {
-      "cue": "E26_026",
-      "word": "hundred"
-     }
-    },
-    "label": {
-     "text": "MILLION DOLLARS \u00b7 GREECE AND TURKEY",
-     "reveal": [
-      4.26,
-      4.71
-     ],
-     "out": 7.5
+     "claim": "C06",
+     "valueText": "$400"
     },
     "focal": {
      "x": 0.535,
@@ -1009,27 +999,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0,
-     "tyFrom": 0.0,
-     "tyTo": 0.0
-    },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0,
-       "scale": 1.0,
-       "x": 0,
-       "y": 0
-      },
-      {
-       "at": 7.5,
-       "scale": 1.13,
-       "x": 1,
-       "y": 0
-      }
-     ]
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
     }
    },
    "asset_id": "truman-01",
@@ -1089,28 +1061,56 @@
    "narration": {
     "cue_id": "E26_028"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "5 JUNE 1947",
-     "subline": "MARSHALL AT HARVARD",
+    "value": {
+     "text": "5",
+     "claim": "C07",
      "reveal": [
-      0.1,
-      0.8
+      0.66,
+      1.11
      ],
      "out": 5.28,
-     "claim": "C07",
-     "valueText": "5"
+     "sync": {
+      "cue": "E26_028",
+      "word": "fifth"
+     }
+    },
+    "label": {
+     "text": "JUNE 1947 \u00b7 MARSHALL AT HARVARD",
+     "reveal": [
+      0.52,
+      0.97
+     ],
+     "out": 5.28
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.13,
-     "scaleTo": 1.0,
-     "txFrom": 1.0,
-     "txTo": -1.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 5.28,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "harvard-03",

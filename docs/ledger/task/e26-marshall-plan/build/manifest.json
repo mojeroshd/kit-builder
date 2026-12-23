@@ -5113,7 +5113,7 @@
   },
   {
    "shot_id": "E26_25",
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "elements": [
     {
      "id": "E26_25:credit",
@@ -5160,106 +5160,71 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1.13,
-      "txFrom": -1,
-      "txTo": 1,
+      "scaleTo": 1.02,
+      "txFrom": 0,
+      "txTo": 0,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
       "x": 0.535,
       "y": 0.19
-     },
-     "campath": {
-      "keys": [
-       {
-        "at": 0,
-        "scale": 1,
-        "x": 0,
-        "y": 0,
-        "blur": 0
-       },
-       {
-        "at": 7.5,
-        "scale": 1.13,
-        "x": 1,
-        "y": 0,
-        "blur": 0
-       }
-      ]
      }
     },
     {
-     "id": "E26_25:value-plate",
+     "id": "E26_25:card-plate",
      "shot_id": "E26_25",
      "kind": "plate",
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 738.5,
-      "y": 361.23,
-      "w": 443.01,
-      "h": 227.95
+      "x": 1348.17,
+      "y": 859.37,
+      "w": 507.83,
+      "h": 156.63
      },
      "frames": {
-      "from": 123,
+      "from": 0,
       "to": 225
      }
     },
     {
-     "id": "E26_25:value",
+     "id": "E26_25:card-title",
      "shot_id": "E26_25",
      "kind": "text",
-     "role": "value",
-     "text": "$400",
-     "fontKey": "playfair900",
-     "fontSize": 150,
+     "role": "card-title",
+     "text": "$400 MILLION",
+     "fontKey": "playfair700",
+     "fontSize": 47,
      "plate": true,
      "bbox": {
-      "x": 762.5,
-      "y": 375.23,
-      "w": 395.01,
-      "h": 199.95
+      "x": 1362.17,
+      "y": 886.37,
+      "w": 347.47,
+      "h": 62.65
      },
      "frames": {
-      "from": 128,
+      "from": 3,
       "to": 225
      }
     },
     {
-     "id": "E26_25:value-label-plate",
-     "shot_id": "E26_25",
-     "kind": "plate",
-     "plate": true,
-     "frosted": true,
-     "bbox": {
-      "x": 517.84,
-      "y": 601.17,
-      "w": 884.33,
-      "h": 74.98
-     },
-     "frames": {
-      "from": 123,
-      "to": 225
-     }
-    },
-    {
-     "id": "E26_25:value-label",
+     "id": "E26_25:card-subline",
      "shot_id": "E26_25",
      "kind": "text",
-     "role": "value-label",
-     "text": "MILLION DOLLARS · GREECE AND TURKEY",
-     "fontKey": "garamond400",
+     "role": "card-subline",
+     "text": "GREECE AND TURKEY · 1947",
+     "fontKey": "garamond400i",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 541.84,
-      "y": 615.17,
-      "w": 836.33,
+      "x": 1362.17,
+      "y": 955.02,
+      "w": 479.83,
       "h": 46.98
      },
      "frames": {
-      "from": 128,
+      "from": 3,
       "to": 225
      }
     }
@@ -5303,76 +5268,57 @@
      "basis": "element"
     },
     {
-     "id": "E26_25:value-plate",
+     "id": "E26_25:card-plate",
      "shot_id": "E26_25",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 738.5,
-      "y": 361.23,
-      "w": 443.01,
-      "h": 227.95
+      "x": 1348.17,
+      "y": 859.37,
+      "w": 507.83,
+      "h": 156.63
      },
      "frames": {
-      "from": 123,
+      "from": 0,
       "to": 225
      },
      "basis": "element",
      "plate": true
     },
     {
-     "id": "E26_25:value",
+     "id": "E26_25:card-title",
      "shot_id": "E26_25",
      "kind": "text",
-     "role": "value",
+     "role": "card-title",
      "space": "frame",
      "bbox": {
-      "x": 762.5,
-      "y": 375.23,
-      "w": 395.01,
-      "h": 199.95
+      "x": 1362.17,
+      "y": 886.37,
+      "w": 347.47,
+      "h": 62.65
      },
      "frames": {
-      "from": 128,
+      "from": 3,
       "to": 225
      },
      "basis": "element",
      "plate": true
     },
     {
-     "id": "E26_25:value-label-plate",
-     "shot_id": "E26_25",
-     "kind": "plate",
-     "role": "occluder",
-     "space": "frame",
-     "bbox": {
-      "x": 517.84,
-      "y": 601.17,
-      "w": 884.33,
-      "h": 74.98
-     },
-     "frames": {
-      "from": 123,
-      "to": 225
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E26_25:value-label",
+     "id": "E26_25:card-subline",
      "shot_id": "E26_25",
      "kind": "text",
-     "role": "value-label",
+     "role": "card-subline",
      "space": "frame",
      "bbox": {
-      "x": 541.84,
-      "y": 615.17,
-      "w": 836.33,
+      "x": 1362.17,
+      "y": 955.02,
+      "w": 479.83,
       "h": 46.98
      },
      "frames": {
-      "from": 128,
+      "from": 3,
       "to": 225
      },
      "basis": "element",
@@ -5592,7 +5538,7 @@
   },
   {
    "shot_id": "E26_27",
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "elements": [
     {
      "id": "E26_27:credit",
@@ -5638,72 +5584,107 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.13,
-      "scaleTo": 1,
-      "txFrom": 1,
-      "txTo": -1,
+      "scaleFrom": 1,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 5.28,
+        "scale": 1.13,
+        "x": 1,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
-     "id": "E26_27:card-plate",
+     "id": "E26_27:value-plate",
      "shot_id": "E26_27",
      "kind": "plate",
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 1376.89,
-      "y": 859.37,
-      "w": 479.11,
-      "h": 156.63
+      "x": 897.49,
+      "y": 361.23,
+      "w": 125.02,
+      "h": 227.95
      },
      "frames": {
-      "from": 0,
+      "from": 15,
       "to": 158
      }
     },
     {
-     "id": "E26_27:card-title",
+     "id": "E26_27:value",
      "shot_id": "E26_27",
      "kind": "text",
-     "role": "card-title",
-     "text": "5 JUNE 1947",
-     "fontKey": "playfair700",
-     "fontSize": 47,
+     "role": "value",
+     "text": "5",
+     "fontKey": "playfair900",
+     "fontSize": 150,
      "plate": true,
      "bbox": {
-      "x": 1390.89,
-      "y": 886.37,
-      "w": 259.24,
-      "h": 62.65
+      "x": 921.49,
+      "y": 375.23,
+      "w": 77.02,
+      "h": 199.95
      },
      "frames": {
-      "from": 3,
+      "from": 20,
       "to": 158
      }
     },
     {
-     "id": "E26_27:card-subline",
+     "id": "E26_27:value-label-plate",
+     "shot_id": "E26_27",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 573.06,
+      "y": 601.17,
+      "w": 773.87,
+      "h": 74.98
+     },
+     "frames": {
+      "from": 11,
+      "to": 158
+     }
+    },
+    {
+     "id": "E26_27:value-label",
      "shot_id": "E26_27",
      "kind": "text",
-     "role": "card-subline",
-     "text": "MARSHALL AT HARVARD",
-     "fontKey": "garamond400i",
+     "role": "value-label",
+     "text": "JUNE 1947 · MARSHALL AT HARVARD",
+     "fontKey": "garamond400",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 1390.89,
-      "y": 955.02,
-      "w": 451.11,
+      "x": 597.06,
+      "y": 615.17,
+      "w": 725.87,
       "h": 46.98
      },
      "frames": {
-      "from": 3,
+      "from": 16,
       "to": 158
      }
     }
@@ -5747,57 +5728,76 @@
      "basis": "element"
     },
     {
-     "id": "E26_27:card-plate",
+     "id": "E26_27:value-plate",
      "shot_id": "E26_27",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 1376.89,
-      "y": 859.37,
-      "w": 479.11,
-      "h": 156.63
+      "x": 897.49,
+      "y": 361.23,
+      "w": 125.02,
+      "h": 227.95
      },
      "frames": {
-      "from": 0,
+      "from": 15,
       "to": 158
      },
      "basis": "element",
      "plate": true
     },
     {
-     "id": "E26_27:card-title",
+     "id": "E26_27:value",
      "shot_id": "E26_27",
      "kind": "text",
-     "role": "card-title",
+     "role": "value",
      "space": "frame",
      "bbox": {
-      "x": 1390.89,
-      "y": 886.37,
-      "w": 259.24,
-      "h": 62.65
+      "x": 921.49,
+      "y": 375.23,
+      "w": 77.02,
+      "h": 199.95
      },
      "frames": {
-      "from": 3,
+      "from": 20,
       "to": 158
      },
      "basis": "element",
      "plate": true
     },
     {
-     "id": "E26_27:card-subline",
+     "id": "E26_27:value-label-plate",
      "shot_id": "E26_27",
-     "kind": "text",
-     "role": "card-subline",
+     "kind": "plate",
+     "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 1390.89,
-      "y": 955.02,
-      "w": 451.11,
+      "x": 573.06,
+      "y": 601.17,
+      "w": 773.87,
+      "h": 74.98
+     },
+     "frames": {
+      "from": 11,
+      "to": 158
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E26_27:value-label",
+     "shot_id": "E26_27",
+     "kind": "text",
+     "role": "value-label",
+     "space": "frame",
+     "bbox": {
+      "x": 597.06,
+      "y": 615.17,
+      "w": 725.87,
       "h": 46.98
      },
      "frames": {
-      "from": 3,
+      "from": 16,
       "to": 158
      },
      "basis": "element",
