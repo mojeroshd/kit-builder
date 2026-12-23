@@ -308,7 +308,7 @@ def build_spec(H):
         "S47": KS("S47",'THAT WAS DEMANDING THE RECEIPTS',[('THAT WAS DEMANDING THE RECEIPTS',"E26_050",'That')],camera=PULL),
         "S48": PC("S48",'16 APRIL 1948','OEEC FOUNDED IN PARIS',"E26_051",'The',camera=PANL,claim="C14",value_text='16'),
         "S49": DP("S49",'MARSHALL-PLAN-ZUG TIMETABLE · 1950',"E26_053",'They',move="push-in",band_none="own-graphic timetable shown whole; readable table is the passage"),
-        "S50": PC("S50",'GERMAN COAL AND STEEL','INSIDE THE WESTERN SYSTEM',"E26_054",'Even',camera=STILL),
+        "S50": PC("S50",'GERMAN COAL AND STEEL','INSIDE THE WESTERN SYSTEM',"E26_054",'Even',camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
         "S51": PC("S51",'$13.3 BILLION','DELIVERED 1948-1952',"E26_055",'Between',camera=PULL,claim="C01",value_text='$13.3',out_trim=0.5),
         "S52": PC("S52",'$13,325.8 MILLION','EXACT COUNTRY TABLE TOTAL',"E26_056",'The',camera=STILL,claim="C01",value_text='$13,325.8'),
         "S53": CHART("BarChart","S53",'COUNTRY ALLOCATIONS, $ BILLIONS','CRS R45079 / USAID country table, $ billions',lambda s,dur:{"bars":[{"label":"UK","value":3.19,"valueText":"$3.19B","claim":"C15"},{"label":"FRANCE","value":2.71,"valueText":"$2.71B","claim":"C15"},{"label":"ITALY","value":1.51,"valueText":"$1.51B","claim":"C15"},{"label":"W GERMANY","value":1.39,"valueText":"$1.39B","claim":"C15"},{"label":"NETHERLANDS","value":1.08,"valueText":"$1.08B","claim":"C15"}],"highlight":'UK',"reveal":[0.1,min(3.0,dur)],"out":dur}),

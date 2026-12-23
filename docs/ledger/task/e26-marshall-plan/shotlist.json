@@ -2112,11 +2112,11 @@
     },
     "focal": {
      "x": 0.68,
-     "y": 0.0
+     "y": 0.02
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.02,
+     "scaleTo": 1.0,
      "txFrom": 0.0,
      "txTo": 0.0
     }
