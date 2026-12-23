@@ -285,7 +285,7 @@ def build_spec(H):
         "S24": PC("S24",'HUNGER RECRUITS','COMMUNIST PARTIES GROWING',"E26_025",'Hunger',camera=PANR),
         "S25": PC("S25",'$400 MILLION','GREECE AND TURKEY · 1947',"E26_026",'In',camera=STILL,claim="C06",value_text='$400'),
         "S26": KS("S26",'TWO COUNTRIES CANNOT FEED A CONTINENT',[('TWO COUNTRIES CANNOT FEED A CONTINENT',"E26_027",'But')],camera=GENTLE),
-        "S27": NC("S27",'5','JUNE 1947 · MARSHALL AT HARVARD',"C07","E26_028",'fifth',label_word=("E26_028",'June')),
+        "S27": NC("S27",'5','JUNE 1947 · MARSHALL AT HARVARD',"C07","E26_028",'fifth',label_word=("E26_028",'June'),voff=-0.42),
         "S28": QC("S28",'deterioration of a very grave character','GEORGE MARSHALL · 1947',"E26_029","substantial",out_trim=0.7),
         "S29": KS("S29",'A JOINT EUROPEAN PROGRAM',[('A JOINT EUROPEAN PROGRAM',"E26_031",'Then')],camera=PANR),
         "S30": KS("S30",'ONE SHARED SHOPPING LIST',[('ONE SHARED SHOPPING LIST',"E26_032",'Former')],camera=STILL),
