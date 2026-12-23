@@ -185,7 +185,7 @@
   "shot_id": "E26_47",
   "kind": "no_face",
   "by": "Muse (E26 preflight, 2026-12-23)",
-  "note": "Viewed backing mp-de-05.jpg on contact sheet 2026-12-23: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "note": "Viewed backing mp-04.jpg directly 2026-12-23: Marshall Plan poster, flags only, no human face.",
   "expires": "2027-01-31"
  },
  {
@@ -414,9 +414,15 @@
  },
  {
   "shot_id": "E26_50",
-  "kind": "no_face",
-  "by": "Muse (E26 preflight, 2026-12-23)",
-  "note": "Viewed backing steel-de-06 directly 2026-12-23: no engaged subject face for the zoom target; any recorded faces are small/background figures, not the shot subject.",
+  "kind": "false_face",
+  "face": [
+   0.4,
+   0.3,
+   0.05,
+   0.09
+  ],
+  "by": "agent (E26 preflight, 2026-12-23)",
+  "note": "Viewed backing steel-de-01.jpg directly 2026-12-23: small background worker figure at machinery, not shot subject or zoom target; plate lower-right does not cover the figure.",
   "expires": "2027-01-31"
  },
  {

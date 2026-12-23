@@ -9990,7 +9990,7 @@
      "id": "E26_47:credit",
      "shot_id": "E26_47",
      "kind": "credit",
-     "text": "E. Spreckmeester  (also credited as \"I. Spreekmeester\"), published  Economic Cooperation Administration",
+     "text": "E. Spreckmeester / ECA",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -10006,7 +10006,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 1378.82,
+      "w": 355.98,
       "h": 57.15
      },
      "frames": {
@@ -10118,7 +10118,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 1378.82,
+      "w": 355.98,
       "h": 57.15
      },
      "frames": {
