@@ -4491,13 +4491,13 @@
    "viewed_contact_sheet": "2026-12-24"
   },
   {
-   "file": "n201.jpg",
-   "title": "File:Charles E. Mitchell, Président de la National City Bank de New-York (Pacific and Atlantic) - btv1b53172722q.jpg",
-   "query": "E27 fix round3 Mitchell portrait distinct from E27_10",
-   "license": "Public domain",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Charles_E._Mitchell,_Pr%C3%A9sident_de_la_National_City_Bank_de_New-York_(Pacific_and_Atlantic)_-_btv1b53172722q.jpg",
-   "date": "1927",
-   "origin": "Commons",
+   "file": "d215.jpg",
+   "title": "Diagram: What Mitchell did - built sales machine, defied Fed warning, cheering Sep 1929, insider rescues",
+   "query": "E27 fix duplicate E27_83 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
    "viewed_contact_sheet": "2026-12-24"
   }
  ],
