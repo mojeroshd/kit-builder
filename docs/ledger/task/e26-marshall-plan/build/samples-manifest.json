@@ -15,7 +15,7 @@
  },
  "preflight": {
   "artifact": "build/preflight-record.json",
-  "sha256": "67d9b81f5e818d61865446abdf41ee6aa2919e33704319903895574ad7460a7a"
+  "sha256": "ace2dfcce9d9fa7101e2606edb1d48bc452d0d5bb6d461070ad65c85a92283d8"
  },
  "note": "Scene sample evidence is the preflight stills pack (85 shots x start/mid/final, viewed) bound in build/preflight-record.json; no separate samples.mp4 rendered for E26 r1."
 }
