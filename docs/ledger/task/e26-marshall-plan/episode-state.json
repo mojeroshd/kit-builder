@@ -196,14 +196,14 @@
       "artifact": "narration.md",
       "claim_verification": {
         "artifact": "claim-verification.json",
-        "sha256": "02a072d116e5e13bc3be07a288cb9ccc14a84bf2149857e3eb1d5d663484e293"
+        "sha256": "b197f35ec75edc3672639305d48ff1959db5de16e66cbaeeaaf906353f0a01e3"
       },
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "evidence": {
         "files": {
           "claim_ledger": {
             "artifact": "claim-ledger.csv",
-            "sha256": "dd30a43e2df328249be931157c11c63e751cecc8dab9e11aaf69f6b1182309cf"
+            "sha256": "621c9a9bc064b0d232f0ca1d06326486345fbd83a363cd4cbb538b15f368bebc"
           },
           "quotes_plan": {
             "artifact": "quotes-plan.json",
@@ -216,7 +216,7 @@
         "claims_verified": {
           "evidence": {
             "artifact": "claim-verification.json",
-            "sha256": "02a072d116e5e13bc3be07a288cb9ccc14a84bf2149857e3eb1d5d663484e293"
+            "sha256": "b197f35ec75edc3672639305d48ff1959db5de16e66cbaeeaaf906353f0a01e3"
           },
           "status": "done"
         },
@@ -231,7 +231,7 @@
       "prev_digest": "a84ce13c47acf40266b001bf461c103012d37d62c3403f3a207f805444f8d7d2",
       "recorded_by": "agent",
       "sealed_on": "2026-12-23T22:23:19+00:00",
-      "sha256": "53075dbe08d3a6d4e3dbc5947089bbd7251f35df0b506f3a39c71ac8fbac8803"
+      "sha256": "0801b14f0355eb102b954c02ce6de58c9f52ffff68ef7d920afe6490f714cf72"
     },
     "topic": {
       "artifact": "research-brief.md",
@@ -278,47 +278,43 @@
     "voice": {
       "artifact": "build/voice-record.md",
       "checks": {
-        "listening_record": {
-          "artifact": "build/listening-record.json",
-          "sha256": "7d849536bbce59b669ecdffd187d68a8cbf9a22f77eddcd7363858a7da080cc9"
-        },
         "narration_alignment": {
           "artifact": "narration-alignment.json",
-          "sha256": "08430cd7271b5b6d6b03294786be879dc411bf2eb859393b6434879ae5a4a89c"
+          "sha256": "9204168e496efbc403bf634a95aa1ee8dec37ddeaa0b0df87d3ac73611a74ecd"
         },
         "repair_log": {
           "artifact": "build/repair-log.md",
           "sha256": "515d972b86869f7598150bfa8d0ae58e5e308847ad4f3b4b56225a5f23e3eeb1"
         },
-        "repair_requests": 1,
+        "repair_requests": 2,
         "synthesis_requests": 2,
         "tts_journal": {
           "artifact": "build/tts-journal.jsonl",
-          "sha256": "34a55ccc1561dfb1a5776a31cb54d3b939252a9830cba60a9613ddb82ef3432b"
+          "sha256": "cf4217e712218f17018e524607f4100a2e6a56d1b39356c3d4ddb03d47119994"
         }
       },
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "line_checklist": {
         "alignment_checked": {
           "evidence": {
             "artifact": "narration-alignment.json",
-            "sha256": "08430cd7271b5b6d6b03294786be879dc411bf2eb859393b6434879ae5a4a89c"
+            "sha256": "9204168e496efbc403bf634a95aa1ee8dec37ddeaa0b0df87d3ac73611a74ecd"
           },
           "status": "done"
         },
         "narration_two_part": {
           "evidence": {
             "artifact": "build/tts-journal.jsonl",
-            "sha256": "34a55ccc1561dfb1a5776a31cb54d3b939252a9830cba60a9613ddb82ef3432b"
+            "sha256": "cf4217e712218f17018e524607f4100a2e6a56d1b39356c3d4ddb03d47119994"
           },
           "status": "done"
         }
       },
-      "prev_digest": "a998f183204e6622ead1acfd0d4e38e50e398c1de14a4989d3df0118c7f31659",
+      "prev_digest": "a3259054025a1cad14141e44b69642fa8b15e3b6af00dd68a50330e86d30e8c9",
       "recorded_by": "agent",
       "sealed_on": "2026-12-23T22:28:32+00:00",
       "sha256": "27c443f50ecbcdb5c8580236311ad49bc6dd07d8e19b48ffc76e36f526705d96"
     }
   },
-  "state_sha256": "710c81997f586bec48b53ca8bf4d46c17cc97e2cec1f37944a00b61614a7ed0a"
+  "state_sha256": "47f490208a12fc75bcc1f6552edd97aaa787dbf353a0323ad9c6a7b0e40d4e36"
 }

@@ -2,10 +2,10 @@
  "schema": "timeledger.claim-verification.v1",
  "date": "2026-12-23",
  "episode": 26,
- "narration_sha256": "53075dbe08d3a6d4e3dbc5947089bbd7251f35df0b506f3a39c71ac8fbac8803",
+ "narration_sha256": "0801b14f0355eb102b954c02ce6de58c9f52ffff68ef7d920afe6490f714cf72",
  "claim_ledger": {
   "artifact": "claim-ledger.csv",
-  "sha256": "dd30a43e2df328249be931157c11c63e751cecc8dab9e11aaf69f6b1182309cf"
+  "sha256": "621c9a9bc064b0d232f0ca1d06326486345fbd83a363cd4cbb538b15f368bebc"
  },
  "sources": [
   {

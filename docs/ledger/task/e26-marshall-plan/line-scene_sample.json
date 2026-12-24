@@ -3,21 +3,21 @@
   "status": "done",
   "evidence": {
    "artifact": "pool.json",
-   "sha256": "96d3a6384ad4bfac60307ddac719dd64a566cf3291f4b40d73890fc2df2566b1"
+   "sha256": "6cf125641051939bb2b2b901ecf67b6d535950e26cc0b35f31fe2ef11cbb032c"
   }
  },
  "scenes_built": {
   "status": "done",
   "evidence": {
    "artifact": "build/preflight-record.json",
-   "sha256": "e390113b33434055c7ff88de57ce120bbce717d1c9bc8d1bac658f06c3f3c565"
+   "sha256": "1c1bd1d00afd37e4fb2c296fad578dca1828ee52e7c8e957ecd186f5aa9060f4"
   }
  },
  "motion_checklist": {
   "status": "done",
   "evidence": {
    "artifact": "shotlist.json",
-   "sha256": "33b49294e957a47f364a9a65e5b515fc6bc6bc4a3bf011574a164f3e36038287"
+   "sha256": "0acb2c3de6f679d52ba1e51d76dda9b2c8048e4f9f86c702b731e73149a895ab"
   }
  },
  "director_pass": {

@@ -1,0 +1,14 @@
+{
+ "gate_outcomes": [
+  {
+   "gate": "check_render",
+   "check_id": "check_render:checker",
+   "outcome": "PASS",
+   "film_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
+   "note": "Actions join r3 run 51597097522 conclusion failure = advisory pattern as r1/r2; film artifact produced; defect frames verified on final file (build/r3-render-record.md)"
+  }
+ ],
+ "episode": 26,
+ "render_run": 51597097522,
+ "film_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560"
+}
