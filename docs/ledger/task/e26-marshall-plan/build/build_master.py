@@ -3,15 +3,15 @@ V=pathlib.Path.home()/"workspace/studio-work/kit-wt-e26/runtime/e26/voice"
 # part loudness P1 -18.64 vs P2r1 -18.98 LUFS: P2 +0.25dB + gentle comp; 1.6s seam silence
 subprocess.run(["ffmpeg","-y","-v","error","-i",str(V/"candidates/P1-main.wav"),
  "-f","lavfi","-t","1.6","-i","anullsrc=r=24000:cl=mono",
- "-i",str(V/"candidates/P2-r1.wav"),
- "-filter_complex","[2:a]volume=0.25dB,acompressor=threshold=-18dB:ratio=2:attack=20:release=250[p2];[0:a][1:a][p2]concat=n=3:v=0:a=1[out]",
+ "-i",str(V/"candidates/P2-r2.wav"),
+ "-filter_complex","[2:a]volume=0.36dB,acompressor=threshold=-18dB:ratio=2:attack=20:release=250[p2];[0:a][1:a][p2]concat=n=3:v=0:a=1[out]",
  "-map","[out]","-c:a","pcm_s16le",str(V/"narration-master.wav")],check=True)
 def dur(p): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(p)]))
-d1,d2,dm=dur(V/"candidates/P1-main.wav"),dur(V/"candidates/P2-r1.wav"),dur(V/"narration-master.wav")
+d1,d2,dm=dur(V/"candidates/P1-main.wav"),dur(V/"candidates/P2-r2.wav"),dur(V/"narration-master.wav")
 print(d1,d2,dm,hashlib.sha256((V/"narration-master.wav").read_bytes()).hexdigest())
 words=[]
 for part,off in [(1,0.0),(2,d1+1.6)]:
-    d=json.load(open(V/f"asr-p{part}.json"))
+    d=json.load(open(V/("asr-p1.json" if part==1 else "asr-p2-r2.json")))
     for w in d["words"]: words.append({"word":w["word"],"start":round(w["start"]+off,3),"end":round(min(w["end"]+off,dm),3)})
 words=[w for w in words if w["end"]>w["start"]]
 json.dump({"words":sorted(words,key=lambda w:w["start"])},open(V/"asr-words.json","w"),indent=1)

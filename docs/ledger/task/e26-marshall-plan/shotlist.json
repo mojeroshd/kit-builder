@@ -146,7 +146,7 @@
    "asset": {
     "file": "mp-de-03.jpg"
    },
-   "credit": "Unknown Unknown"
+   "credit": "Bundesarchiv"
   },
   {
    "shot_id": "E26_04",
@@ -340,11 +340,11 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "refugees-04",
+   "asset_id": "r2-refugees-de",
    "asset": {
-    "file": "refugees-04.jpg"
+    "file": "r2-refugees-de.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Bundesarchiv"
   },
   {
    "shot_id": "E26_09",
@@ -378,11 +378,11 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "bevin-06",
+   "asset_id": "r2-london-ruins",
    "asset": {
-    "file": "bevin-06.jpg"
+    "file": "r2-london-ruins.jpg"
    },
-   "credit": "ungenannt"
+   "credit": "Ministry of Information / IWM"
   },
   {
    "shot_id": "E26_10",
@@ -534,7 +534,7 @@
    "asset": {
     "file": "mp-fr-06.jpg"
    },
-   "credit": "Department of State. Agency for International Development. 1961-10/1/1979"
+   "credit": "U.S. Department of State / USAID"
   },
   {
    "shot_id": "E26_14",
@@ -568,11 +568,11 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "mine-03",
+   "asset_id": "r2-berlin-coal",
    "asset": {
-    "file": "mine-03.jpg"
+    "file": "r2-berlin-coal.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Bundesarchiv / Erich O. Krueger"
   },
   {
    "shot_id": "E26_15",
@@ -606,11 +606,11 @@
      "txTo": 0.0
     }
    },
-   "asset_id": "truck-04",
+   "asset_id": "r2-berlin-train",
    "asset": {
-    "file": "truck-04.jpg"
+    "file": "r2-berlin-train.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Bundesarchiv / Tarakanow"
   },
   {
    "shot_id": "E26_16",
@@ -644,11 +644,11 @@
      "txTo": 1.0
     }
    },
-   "asset_id": "copenhagen-03",
+   "asset_id": "r2-london-queue",
    "asset": {
-    "file": "copenhagen-03.jpg"
+    "file": "r2-london-queue.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Ministry of Information / IWM"
   },
   {
    "shot_id": "E26_17",
@@ -682,11 +682,11 @@
      "txTo": -1.0
     }
    },
-   "asset_id": "market-02",
+   "asset_id": "r2-paris-market",
    "asset": {
-    "file": "market-02.jpg"
+    "file": "r2-paris-market.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Ministry of Information / IWM"
   },
   {
    "shot_id": "E26_18",
@@ -1263,8 +1263,8 @@
    "template": "PhotoCard",
    "props": {
     "card": {
-     "title": "BEVIN AND BIDAULT",
-     "subline": "INVITE MOSCOW TO PARIS",
+     "title": "ERNEST BEVIN",
+     "subline": "INVITES MOSCOW TO PARIS",
      "reveal": [
       0.1,
       0.8
@@ -1272,8 +1272,8 @@
      "out": 5.253
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.246,
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1282,11 +1282,11 @@
      "txTo": 0.0
     }
    },
-   "asset_id": "bevin-07",
+   "asset_id": "bevin-05",
    "asset": {
-    "file": "bevin-07.jpg"
+    "file": "bevin-05.jpg"
    },
-   "credit": "Unknown author Unknown author"
+   "credit": "British Government"
   },
   {
    "shot_id": "E26_32",
@@ -1310,8 +1310,8 @@
      "valueText": "2"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.3,
+     "y": 0.1
     },
     "camera": {
      "scaleFrom": 1.13,
@@ -1320,9 +1320,9 @@
      "txTo": -1.0
     }
    },
-   "asset_id": "molotov-02",
+   "asset_id": "molotov-01",
    "asset": {
-    "file": "molotov-02.jpg"
+    "file": "molotov-01.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -1353,8 +1353,8 @@
      "headline": true
     },
     "focal": {
-     "x": 0.66,
-     "y": 0.219
+     "x": 0.5,
+     "y": 0.11
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -1363,9 +1363,9 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "bevin-04",
+   "asset_id": "stalin-01",
    "asset": {
-    "file": "bevin-04.jpg"
+    "file": "stalin-01.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -1444,11 +1444,11 @@
      "txTo": 0.0
     }
    },
-   "asset_id": "molotov-03",
+   "asset_id": "ironcurtain-01",
    "asset": {
-    "file": "molotov-03.jpg"
+    "file": "ironcurtain-01.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E26_36",
@@ -1507,13 +1507,13 @@
      "text": "$22.4",
      "claim": "C10",
      "reveal": [
-      7.34,
-      7.54
+      6.1,
+      6.55
      ],
      "out": 9.02,
      "sync": {
       "cue": "E26_039",
-      "word": "billion"
+      "word": "twentytwo"
      }
     },
     "label": {
@@ -1553,11 +1553,11 @@
      ]
     }
    },
-   "asset_id": "mp-01",
+   "asset_id": "bidault-02",
    "asset": {
-    "file": "mp-01.jpg"
+    "file": "bidault-02.jpg"
    },
-   "credit": "George Rodger"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E26_38",
@@ -1709,8 +1709,8 @@
   {
    "shot_id": "E26_41",
    "start": 269.06,
-   "end": 278.82,
-   "duration_s": 9.76,
+   "end": 282.08,
+   "duration_s": 13.02,
    "narration": {
     "cue_id": "E26_043"
    },
@@ -1723,7 +1723,7 @@
       0.1,
       0.8
      ],
-     "out": 9.76,
+     "out": 13.02,
      "claim": "C12",
      "valueText": "1948"
     },
@@ -1746,9 +1746,9 @@
   },
   {
    "shot_id": "E26_42",
-   "start": 278.82,
-   "end": 292.32,
-   "duration_s": 13.5,
+   "start": 282.08,
+   "end": 295.24,
+   "duration_s": 13.16,
    "narration": {
     "cue_ids": [
      "E26_044",
@@ -1764,7 +1764,7 @@
       0.1,
       0.8
      ],
-     "out": 13.5
+     "out": 13.16
     },
     "focal": {
      "x": 0.5,
@@ -1781,13 +1781,13 @@
    "asset": {
     "file": "mp-fr-01.jpg"
    },
-   "credit": "Department of State. Agency for International Development. 1961-10/1/1979"
+   "credit": "U.S. Department of State / USAID"
   },
   {
    "shot_id": "E26_43",
-   "start": 292.32,
-   "end": 299.26,
-   "duration_s": 6.94,
+   "start": 295.24,
+   "end": 302.26,
+   "duration_s": 7.02,
    "narration": {
     "cue_id": "E26_046"
    },
@@ -1798,7 +1798,7 @@
      "groups": [
       {
        "text": "THE COUNTERPART ACCOUNT",
-       "at": 4.12
+       "at": 4.32
       }
      ],
      "zone": "lower",
@@ -1806,7 +1806,7 @@
       0.05,
       0.9
      ],
-     "out": 6.94,
+     "out": 7.02,
      "headline": true
     },
     "focal": {
@@ -1820,17 +1820,17 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "dollar-02",
+   "asset_id": "mp-de-05",
    "asset": {
-    "file": "dollar-02.jpg"
+    "file": "mp-de-05.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Ostarrichi"
   },
   {
    "shot_id": "E26_44",
-   "start": 299.26,
-   "end": 307.68,
-   "duration_s": 8.42,
+   "start": 302.26,
+   "end": 310.28,
+   "duration_s": 8.02,
    "narration": {
     "cue_id": "E26_047"
    },
@@ -1843,7 +1843,7 @@
       0.0,
       0.45
      ],
-     "out": 8.42,
+     "out": 8.02,
      "sync": {
       "cue": "E26_047",
       "word": "Ninety-five"
@@ -1852,10 +1852,10 @@
     "label": {
      "text": "COUNTERPART \u00b7 AMERICAN AGREEMENT",
      "reveal": [
-      1.26,
-      1.71
+      0.96,
+      1.41
      ],
-     "out": 8.42
+     "out": 8.02
     },
     "focal": {
      "x": 0.5,
@@ -1878,7 +1878,7 @@
        "y": 0
       },
       {
-       "at": 8.42,
+       "at": 8.02,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1890,13 +1890,13 @@
    "asset": {
     "file": "mp-de-01.jpg"
    },
-   "credit": "Unknown Unknown"
+   "credit": "Bundesarchiv"
   },
   {
    "shot_id": "E26_45",
-   "start": 307.68,
-   "end": 313.74,
-   "duration_s": 6.06,
+   "start": 310.28,
+   "end": 314.88,
+   "duration_s": 4.6,
    "narration": {
     "cue_id": "E26_048"
    },
@@ -1909,7 +1909,7 @@
       0.1,
       0.8
      ],
-     "out": 6.06,
+     "out": 4.6,
      "claim": "C13",
      "valueText": "5%"
     },
@@ -1928,13 +1928,13 @@
    "asset": {
     "file": "mp-de-02.jpg"
    },
-   "credit": "Unknown Unknown"
+   "credit": "Bundesarchiv"
   },
   {
    "shot_id": "E26_46",
-   "start": 313.74,
-   "end": 322.22,
-   "duration_s": 8.48,
+   "start": 314.88,
+   "end": 322.34,
+   "duration_s": 7.46,
    "narration": {
     "cue_id": "E26_049"
    },
@@ -1953,7 +1953,7 @@
       0.05,
       0.9
      ],
-     "out": 8.48,
+     "out": 7.46,
      "headline": true
     },
     "focal": {
@@ -1975,9 +1975,9 @@
   },
   {
    "shot_id": "E26_47",
-   "start": 322.22,
-   "end": 324.82,
-   "duration_s": 2.6,
+   "start": 322.34,
+   "end": 324.64,
+   "duration_s": 2.3,
    "narration": {
     "cue_id": "E26_050"
    },
@@ -1996,7 +1996,7 @@
       0.05,
       0.9
      ],
-     "out": 2.6,
+     "out": 2.3,
      "headline": true
     },
     "focal": {
@@ -2018,9 +2018,9 @@
   },
   {
    "shot_id": "E26_48",
-   "start": 324.82,
-   "end": 333.82,
-   "duration_s": 9.0,
+   "start": 324.64,
+   "end": 333.62,
+   "duration_s": 8.98,
    "narration": {
     "cue_ids": [
      "E26_051",
@@ -2036,7 +2036,7 @@
       0.1,
       0.8
      ],
-     "out": 9.0,
+     "out": 8.98,
      "claim": "C14",
      "valueText": "16"
     },
@@ -2059,21 +2059,21 @@
   },
   {
    "shot_id": "E26_49",
-   "start": 333.82,
-   "end": 342.34,
-   "duration_s": 8.52,
+   "start": 333.62,
+   "end": 340.18,
+   "duration_s": 6.56,
    "narration": {
     "cue_id": "E26_053"
    },
    "template": "DocPage",
    "props": {
     "caption": {
-     "text": "MARSHALL-PLAN-ZUG TIMETABLE \u00b7 1950",
+     "text": "MARSHALL-PLAN-ZUG TIMETABLE \u00b7 1951",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 8.52
+     "out": 6.56
     },
     "camera_move": "push-in",
     "focus": {
@@ -2089,13 +2089,13 @@
    "asset": {
     "file": "mp-de-06.jpg"
    },
-   "credit": "Unknown author Unknown author"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E26_50",
-   "start": 342.34,
-   "end": 352.7,
-   "duration_s": 10.36,
+   "start": 340.18,
+   "end": 349.52,
+   "duration_s": 9.34,
    "narration": {
     "cue_id": "E26_054"
    },
@@ -2108,7 +2108,7 @@
       0.1,
       0.8
      ],
-     "out": 10.36
+     "out": 9.34
     },
     "focal": {
      "x": 0.68,
@@ -2129,9 +2129,9 @@
   },
   {
    "shot_id": "E26_51",
-   "start": 352.7,
-   "end": 359.02,
-   "duration_s": 6.32,
+   "start": 349.52,
+   "end": 354.68,
+   "duration_s": 5.16,
    "narration": {
     "cue_id": "E26_055"
    },
@@ -2144,7 +2144,7 @@
       0.1,
       0.8
      ],
-     "out": 5.82,
+     "out": 4.66,
      "claim": "C01",
      "valueText": "$13.3"
     },
@@ -2167,9 +2167,9 @@
   },
   {
    "shot_id": "E26_52",
-   "start": 359.02,
-   "end": 365.76,
-   "duration_s": 6.74,
+   "start": 354.68,
+   "end": 360.54,
+   "duration_s": 5.86,
    "narration": {
     "cue_id": "E26_056"
    },
@@ -2182,7 +2182,7 @@
       0.1,
       0.8
      ],
-     "out": 6.74,
+     "out": 5.86,
      "claim": "C01",
      "valueText": "$13,325.8"
     },
@@ -2205,9 +2205,9 @@
   },
   {
    "shot_id": "E26_53",
-   "start": 365.76,
-   "end": 383.216,
-   "duration_s": 17.456,
+   "start": 360.54,
+   "end": 375.006,
+   "duration_s": 14.466,
    "narration": {
     "cue_ids": [
      "E26_057",
@@ -2257,7 +2257,7 @@
       0.1,
       3.0
      ],
-     "out": 17.456
+     "out": 14.466
     },
     "source": "CRS R45079 / USAID country table, $ billions",
     "title": {
@@ -2266,7 +2266,7 @@
       0.1,
       0.4
      ],
-     "out": 17.456
+     "out": 14.466
     }
    },
    "asset_id": "grain-01",
@@ -2276,9 +2276,9 @@
   },
   {
    "shot_id": "E26_54",
-   "start": 383.216,
-   "end": 391.976,
-   "duration_s": 8.76,
+   "start": 375.006,
+   "end": 382.646,
+   "duration_s": 7.64,
    "narration": {
     "cue_id": "E26_062"
    },
@@ -2288,10 +2288,10 @@
      "text": "$11.82B",
      "claim": "C16",
      "reveal": [
-      3.702,
-      4.152
+      3.315,
+      3.765
      ],
-     "out": 8.76,
+     "out": 7.64,
      "sync": {
       "cue": "E26_062",
       "word": "eleven"
@@ -2300,10 +2300,10 @@
     "label": {
      "text": "GRANTS \u00b7 $1.51B LOANS",
      "reveal": [
-      4.58,
-      5.03
+      4.06,
+      4.51
      ],
-     "out": 8.76
+     "out": 7.64
     },
     "focal": {
      "x": 0.5,
@@ -2326,7 +2326,7 @@
        "y": 0
       },
       {
-       "at": 8.76,
+       "at": 7.64,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2334,17 +2334,17 @@
      ]
     }
    },
-   "asset_id": "bank-02",
+   "asset_id": "capitol-03",
    "asset": {
-    "file": "bank-02.jpg"
+    "file": "capitol-03.jpg"
    },
    "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_55",
-   "start": 391.976,
-   "end": 404.356,
-   "duration_s": 12.38,
+   "start": 382.646,
+   "end": 393.946,
+   "duration_s": 11.3,
    "narration": {
     "cue_ids": [
      "E26_063",
@@ -2366,7 +2366,7 @@
       0.05,
       0.9
      ],
-     "out": 12.38,
+     "out": 11.3,
      "headline": true
     },
     "focal": {
@@ -2388,9 +2388,9 @@
   },
   {
    "shot_id": "E26_56",
-   "start": 404.356,
-   "end": 408.196,
-   "duration_s": 3.84,
+   "start": 393.946,
+   "end": 397.246,
+   "duration_s": 3.3,
    "narration": {
     "cue_id": "E26_065"
    },
@@ -2403,7 +2403,7 @@
       0.1,
       0.8
      ],
-     "out": 3.84,
+     "out": 3.3,
      "claim": "C17",
      "valueText": "$147.5M"
     },
@@ -2426,9 +2426,9 @@
   },
   {
    "shot_id": "E26_57",
-   "start": 408.196,
-   "end": 411.576,
-   "duration_s": 3.38,
+   "start": 397.246,
+   "end": 400.246,
+   "duration_s": 3.0,
    "narration": {
     "cue_id": "E26_066"
    },
@@ -2441,7 +2441,7 @@
       0.1,
       0.8
      ],
-     "out": 3.38,
+     "out": 3.0,
      "claim": "C17",
      "valueText": "$107.3M"
     },
@@ -2460,13 +2460,13 @@
    "asset": {
     "file": "stockholm-09.jpg"
    },
-   "credit": "Unknown author Unknown author"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E26_58",
-   "start": 411.576,
-   "end": 414.516,
-   "duration_s": 2.94,
+   "start": 400.246,
+   "end": 403.046,
+   "duration_s": 2.8,
    "narration": {
     "cue_id": "E26_067"
    },
@@ -2479,7 +2479,7 @@
       0.1,
       0.8
      ],
-     "out": 2.94,
+     "out": 2.8,
      "claim": "C17",
      "valueText": "$29.3M"
     },
@@ -2502,9 +2502,9 @@
   },
   {
    "shot_id": "E26_59",
-   "start": 414.516,
-   "end": 420.816,
-   "duration_s": 6.3,
+   "start": 403.046,
+   "end": 408.646,
+   "duration_s": 5.6,
    "narration": {
     "cue_id": "E26_068"
    },
@@ -2517,7 +2517,7 @@
       0.1,
       0.8
      ],
-     "out": 6.3,
+     "out": 5.6,
      "claim": "C17",
      "valueText": "$225.1M"
     },
@@ -2536,13 +2536,13 @@
    "asset": {
     "file": "mp-tr-01.jpg"
    },
-   "credit": "Unknown author Unknown author"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E26_60",
-   "start": 420.816,
-   "end": 426.736,
-   "duration_s": 5.92,
+   "start": 408.646,
+   "end": 414.286,
+   "duration_s": 5.64,
    "narration": {
     "cue_id": "E26_069"
    },
@@ -2552,10 +2552,10 @@
      "text": "$706.7M",
      "claim": "C17",
      "reveal": [
-      3.48,
-      3.93
+      3.287,
+      3.737
      ],
-     "out": 5.92,
+     "out": 5.64,
      "sync": {
       "cue": "E26_069",
       "word": "hundred"
@@ -2567,7 +2567,7 @@
       0.0,
       0.45
      ],
-     "out": 5.92
+     "out": 5.64
     },
     "focal": {
      "x": 0.5,
@@ -2590,7 +2590,7 @@
        "y": 0
       },
       {
-       "at": 5.92,
+       "at": 5.64,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2602,13 +2602,13 @@
    "asset": {
     "file": "mp-gr-01.jpg"
    },
-   "credit": "Unknown author Unknown author  or not provided"
+   "credit": "NARA"
   },
   {
    "shot_id": "E26_61",
-   "start": 426.736,
-   "end": 437.076,
-   "duration_s": 10.34,
+   "start": 414.286,
+   "end": 424.486,
+   "duration_s": 10.2,
    "narration": {
     "cue_id": "E26_070"
    },
@@ -2619,7 +2619,7 @@
      "groups": [
       {
        "text": "A TRADING SYSTEM, NOT A BENEFIT",
-       "at": 8.8
+       "at": 0.2
       }
      ],
      "zone": "lower",
@@ -2627,7 +2627,7 @@
       0.05,
       0.9
      ],
-     "out": 10.34,
+     "out": 10.2,
      "headline": true
     },
     "focal": {
@@ -2649,9 +2649,9 @@
   },
   {
    "shot_id": "E26_62",
-   "start": 437.076,
-   "end": 444.476,
-   "duration_s": 7.4,
+   "start": 424.486,
+   "end": 431.466,
+   "duration_s": 6.98,
    "narration": {
     "cue_id": "E26_071"
    },
@@ -2661,10 +2661,10 @@
      "text": "50%",
      "claim": "C18",
      "reveal": [
-      1.84,
-      2.29
+      1.28,
+      1.73
      ],
-     "out": 7.4,
+     "out": 6.98,
      "sync": {
       "cue": "E26_071",
       "word": "half"
@@ -2673,10 +2673,10 @@
     "label": {
      "text": "FOOD \u00b7 FEED \u00b7 FERTILIZER \u00b7 FUEL",
      "reveal": [
-      2.98,
-      3.43
+      2.24,
+      2.69
      ],
-     "out": 7.4
+     "out": 6.98
     },
     "focal": {
      "x": 0.5,
@@ -2699,7 +2699,7 @@
        "y": 0
       },
       {
-       "at": 7.4,
+       "at": 6.98,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2715,9 +2715,9 @@
   },
   {
    "shot_id": "E26_63",
-   "start": 444.476,
-   "end": 454.036,
-   "duration_s": 9.56,
+   "start": 431.466,
+   "end": 439.006,
+   "duration_s": 7.54,
    "narration": {
     "cue_id": "E26_072"
    },
@@ -2730,7 +2730,7 @@
       0.1,
       0.8
      ],
-     "out": 9.56,
+     "out": 7.54,
      "claim": "C18",
      "valueText": "50%"
     },
@@ -2753,9 +2753,9 @@
   },
   {
    "shot_id": "E26_64",
-   "start": 454.036,
-   "end": 465.272,
-   "duration_s": 11.236,
+   "start": 439.006,
+   "end": 450.372,
+   "duration_s": 11.366,
    "narration": {
     "cue_ids": [
      "E26_073",
@@ -2791,7 +2791,7 @@
       0.1,
       3.0
      ],
-     "out": 11.236
+     "out": 11.366
     },
     "source": "DeLong 1991 composition, percent of aid",
     "title": {
@@ -2800,7 +2800,7 @@
       0.1,
       0.4
      ],
-     "out": 11.236
+     "out": 11.366
     }
    },
    "asset_id": "grain-03",
@@ -2810,9 +2810,9 @@
   },
   {
    "shot_id": "E26_65",
-   "start": 465.272,
-   "end": 480.052,
-   "duration_s": 14.78,
+   "start": 450.372,
+   "end": 463.552,
+   "duration_s": 13.18,
    "narration": {
     "cue_ids": [
      "E26_076",
@@ -2825,10 +2825,10 @@
      "text": "139",
      "claim": "C20",
      "reveal": [
-      3.956,
-      4.406
+      3.732,
+      4.182
      ],
-     "out": 14.78,
+     "out": 13.18,
      "sync": {
       "cue": "E26_077",
       "word": "thirty-nine"
@@ -2837,10 +2837,10 @@
     "label": {
      "text": "APPROVED PROJECTS \u00b7 $2.25 BILLION COST",
      "reveal": [
-      5.46,
-      5.91
+      4.92,
+      5.37
      ],
-     "out": 14.78
+     "out": 13.18
     },
     "focal": {
      "x": 0.5,
@@ -2863,7 +2863,7 @@
        "y": 0
       },
       {
-       "at": 14.78,
+       "at": 13.18,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2879,9 +2879,9 @@
   },
   {
    "shot_id": "E26_66",
-   "start": 480.052,
-   "end": 483.232,
-   "duration_s": 3.18,
+   "start": 463.552,
+   "end": 466.112,
+   "duration_s": 2.56,
    "narration": {
     "cue_id": "E26_078"
    },
@@ -2900,7 +2900,7 @@
       0.05,
       0.9
      ],
-     "out": 3.18,
+     "out": 2.56,
      "headline": true
     },
     "focal": {
@@ -2922,9 +2922,9 @@
   },
   {
    "shot_id": "E26_67",
-   "start": 483.232,
-   "end": 496.232,
-   "duration_s": 13.0,
+   "start": 466.112,
+   "end": 478.072,
+   "duration_s": 11.96,
    "narration": {
     "cue_ids": [
      "E26_079",
@@ -2940,7 +2940,7 @@
       0.1,
       0.8
      ],
-     "out": 13.0,
+     "out": 11.96,
      "claim": "C21",
      "valueText": "$350M"
     },
@@ -2959,13 +2959,13 @@
    "asset": {
     "file": "amsterdam-06.jpg"
    },
-   "credit": "Unknown author Unknown author"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E26_68",
-   "start": 496.232,
-   "end": 506.632,
-   "duration_s": 10.4,
+   "start": 478.072,
+   "end": 487.252,
+   "duration_s": 9.18,
    "narration": {
     "cue_ids": [
      "E26_081",
@@ -2978,10 +2978,10 @@
      "text": "50%",
      "claim": "C22",
      "reveal": [
-      7.558,
-      8.008
+      6.565,
+      7.015
      ],
-     "out": 10.4,
+     "out": 9.18,
      "sync": {
       "cue": "E26_082",
       "word": "fifty"
@@ -2990,10 +2990,10 @@
     "label": {
      "text": "OF QUOTAS GONE \u00b7 END OF 1949",
      "reveal": [
-      6.16,
-      6.61
+      5.4,
+      5.85
      ],
-     "out": 10.4
+     "out": 9.18
     },
     "focal": {
      "x": 0.5,
@@ -3016,7 +3016,7 @@
        "y": 0
       },
       {
-       "at": 10.4,
+       "at": 9.18,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3032,9 +3032,9 @@
   },
   {
    "shot_id": "E26_69",
-   "start": 506.632,
-   "end": 516.832,
-   "duration_s": 10.2,
+   "start": 487.252,
+   "end": 496.732,
+   "duration_s": 9.48,
    "narration": {
     "cue_ids": [
      "E26_083",
@@ -3050,7 +3050,7 @@
       0.1,
       0.8
      ],
-     "out": 10.2,
+     "out": 9.48,
      "claim": "C22",
      "valueText": "75%"
     },
@@ -3073,9 +3073,9 @@
   },
   {
    "shot_id": "E26_70",
-   "start": 516.832,
-   "end": 523.452,
-   "duration_s": 6.62,
+   "start": 496.732,
+   "end": 502.592,
+   "duration_s": 5.86,
    "narration": {
     "cue_id": "E26_085"
    },
@@ -3094,7 +3094,7 @@
       0.05,
       0.9
      ],
-     "out": 6.62,
+     "out": 5.86,
      "headline": true
     },
     "focal": {
@@ -3116,9 +3116,9 @@
   },
   {
    "shot_id": "E26_71",
-   "start": 523.452,
-   "end": 530.912,
-   "duration_s": 7.46,
+   "start": 502.592,
+   "end": 509.692,
+   "duration_s": 7.1,
    "narration": {
     "cue_id": "E26_086"
    },
@@ -3128,10 +3128,10 @@
      "text": "30%",
      "claim": "C23",
      "reveal": [
-      1.376,
-      1.826
+      1.29,
+      1.74
      ],
-     "out": 7.46,
+     "out": 7.1,
      "sync": {
       "cue": "E26_086",
       "word": "thirty"
@@ -3140,10 +3140,10 @@
     "label": {
      "text": "INDUSTRIAL TARGET \u00b7 +15% AGRICULTURE",
      "reveal": [
-      0.54,
-      0.99
+      0.6,
+      1.05
      ],
-     "out": 7.46
+     "out": 7.1
     },
     "focal": {
      "x": 0.5,
@@ -3166,7 +3166,7 @@
        "y": 0
       },
       {
-       "at": 7.46,
+       "at": 7.1,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3182,9 +3182,9 @@
   },
   {
    "shot_id": "E26_72",
-   "start": 530.912,
-   "end": 540.072,
-   "duration_s": 9.16,
+   "start": 509.692,
+   "end": 517.092,
+   "duration_s": 7.4,
    "narration": {
     "cue_ids": [
      "E26_087",
@@ -3197,10 +3197,10 @@
      "text": "35%",
      "claim": "C23",
      "reveal": [
-      2.719,
-      3.169
+      2.45,
+      2.9
      ],
-     "out": 9.16,
+     "out": 7.4,
      "sync": {
       "cue": "E26_087",
       "word": "thirty-five"
@@ -3209,10 +3209,10 @@
     "label": {
      "text": "INDUSTRY ABOVE 1938 \u00b7 END OF 1951",
      "reveal": [
-      3.599,
-      4.049
+      3.3,
+      3.75
      ],
-     "out": 9.16
+     "out": 7.4
     },
     "focal": {
      "x": 0.5,
@@ -3235,7 +3235,7 @@
        "y": 0
       },
       {
-       "at": 9.16,
+       "at": 7.4,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3243,17 +3243,17 @@
      ]
     }
    },
-   "asset_id": "steel-de-05",
+   "asset_id": "steel-de-01",
    "asset": {
-    "file": "steel-de-05.jpg"
+    "file": "steel-de-01.jpg"
    },
-   "credit": "Rc1959"
+   "credit": "Hebenstreit"
   },
   {
    "shot_id": "E26_73",
-   "start": 540.072,
-   "end": 550.867,
-   "duration_s": 10.795,
+   "start": 517.092,
+   "end": 527.697,
+   "duration_s": 10.605,
    "narration": {
     "cue_id": "E26_089"
    },
@@ -3263,10 +3263,10 @@
      "text": "11%",
      "claim": "C23",
      "reveal": [
-      2.233,
-      2.683
+      2.194,
+      2.644
      ],
-     "out": 10.795,
+     "out": 10.605,
      "sync": {
       "cue": "E26_089",
       "word": "eleven"
@@ -3278,7 +3278,7 @@
       0.0,
       0.45
      ],
-     "out": 10.795
+     "out": 10.605
     },
     "focal": {
      "x": 0.5,
@@ -3301,7 +3301,7 @@
        "y": 0
       },
       {
-       "at": 10.795,
+       "at": 10.605,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3317,9 +3317,9 @@
   },
   {
    "shot_id": "E26_74",
-   "start": 550.867,
-   "end": 555.987,
-   "duration_s": 5.12,
+   "start": 527.697,
+   "end": 532.317,
+   "duration_s": 4.62,
    "narration": {
     "cue_id": "E26_090"
    },
@@ -3332,7 +3332,7 @@
       0.1,
       0.8
      ],
-     "out": 5.12,
+     "out": 4.62,
      "claim": "C24",
      "valueText": "+33%"
     },
@@ -3355,9 +3355,9 @@
   },
   {
    "shot_id": "E26_75",
-   "start": 555.987,
-   "end": 565.327,
-   "duration_s": 9.34,
+   "start": 532.317,
+   "end": 540.997,
+   "duration_s": 8.68,
    "narration": {
     "cue_id": "E26_091"
    },
@@ -3368,13 +3368,13 @@
       {
        "label": "1947",
        "value": 8,
-       "valueText": "$8",
+       "valueText": "$8B",
        "claim": "C05"
       },
       {
        "label": "1949",
        "value": 4.5,
-       "valueText": "$4.5",
+       "valueText": "$4.5B",
        "claim": "C05"
       },
       {
@@ -3389,7 +3389,7 @@
       0.1,
       3.0
      ],
-     "out": 9.34
+     "out": 8.68
     },
     "source": "CRS R45079 dollar deficit, $ billions",
     "title": {
@@ -3398,19 +3398,19 @@
       0.1,
       0.4
      ],
-     "out": 9.34
+     "out": 8.68
     }
    },
-   "asset_id": "bank-04",
+   "asset_id": "mp-de-04",
    "asset": {
-    "file": "bank-04.jpg"
+    "file": "mp-de-04.jpg"
    }
   },
   {
    "shot_id": "E26_76",
-   "start": 565.327,
-   "end": 571.247,
-   "duration_s": 5.92,
+   "start": 540.997,
+   "end": 545.557,
+   "duration_s": 4.56,
    "narration": {
     "cue_id": "E26_092"
    },
@@ -3420,10 +3420,10 @@
      "text": "20%",
      "claim": "C24",
      "reveal": [
-      1.48,
-      1.93
+      1.14,
+      1.59
      ],
-     "out": 5.92,
+     "out": 4.56,
      "sync": {
       "cue": "E26_092",
       "word": "twenty"
@@ -3435,7 +3435,7 @@
       0.0,
       0.45
      ],
-     "out": 5.92
+     "out": 4.56
     },
     "focal": {
      "x": 0.5,
@@ -3458,7 +3458,7 @@
        "y": 0
       },
       {
-       "at": 5.92,
+       "at": 4.56,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3474,9 +3474,9 @@
   },
   {
    "shot_id": "E26_77",
-   "start": 571.247,
-   "end": 575.527,
-   "duration_s": 4.28,
+   "start": 545.557,
+   "end": 550.617,
+   "duration_s": 5.06,
    "narration": {
     "cue_ids": [
      "E26_093",
@@ -3498,7 +3498,7 @@
       0.05,
       0.9
      ],
-     "out": 4.28,
+     "out": 5.06,
      "headline": true
     },
     "focal": {
@@ -3520,9 +3520,9 @@
   },
   {
    "shot_id": "E26_78",
-   "start": 575.527,
-   "end": 585.827,
-   "duration_s": 10.3,
+   "start": 550.617,
+   "end": 561.317,
+   "duration_s": 10.7,
    "narration": {
     "cue_id": "E26_095"
    },
@@ -3541,7 +3541,7 @@
       0.05,
       0.9
      ],
-     "out": 10.3,
+     "out": 10.7,
      "headline": true
     },
     "focal": {
@@ -3563,9 +3563,9 @@
   },
   {
    "shot_id": "E26_79",
-   "start": 585.827,
-   "end": 591.687,
-   "duration_s": 5.86,
+   "start": 561.317,
+   "end": 566.897,
+   "duration_s": 5.58,
    "narration": {
     "cue_id": "E26_096"
    },
@@ -3578,7 +3578,7 @@
       0.1,
       0.8
      ],
-     "out": 5.86,
+     "out": 5.58,
      "claim": "C27",
      "valueText": "1958"
     },
@@ -3593,17 +3593,17 @@
      "txTo": 0.0
     }
    },
-   "asset_id": "ironcurtain-02",
+   "asset_id": "erp-aid-01",
    "asset": {
-    "file": "ironcurtain-02.jpg"
+    "file": "erp-aid-01.jpg"
    },
-   "credit": "Bundesministerium f\u00fcr Europa, Integration und \u00c4u\u00dferes"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_80",
-   "start": 591.687,
-   "end": 599.527,
-   "duration_s": 7.84,
+   "start": 566.897,
+   "end": 574.977,
+   "duration_s": 8.08,
    "narration": {
     "cue_id": "E26_097"
    },
@@ -3622,7 +3622,7 @@
       0.05,
       0.9
      ],
-     "out": 7.84,
+     "out": 8.08,
      "headline": true
     },
     "focal": {
@@ -3640,13 +3640,13 @@
    "asset": {
     "file": "mp-fr-04.jpg"
    },
-   "credit": "Department of State. Agency for International Development. 1961-10/1/1979"
+   "credit": "U.S. Department of State / USAID"
   },
   {
    "shot_id": "E26_81",
-   "start": 599.527,
-   "end": 608.707,
-   "duration_s": 9.18,
+   "start": 574.977,
+   "end": 585.857,
+   "duration_s": 10.88,
    "narration": {
     "cue_id": "E26_098"
    },
@@ -3656,16 +3656,16 @@
      "title": "31 DECEMBER 1951",
      "subline": "ENDED SIX MONTHS EARLY",
      "reveal": [
-      0.1,
-      0.8
+      1.4,
+      2.1
      ],
-     "out": 9.18,
+     "out": 10.88,
      "claim": "C25",
      "valueText": "31"
     },
     "focal": {
-     "x": 0.208,
-     "y": 0.313
+     "x": 0.676,
+     "y": 0.2
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -3674,17 +3674,17 @@
      "txTo": 1.0
     }
    },
-   "asset_id": "truman-02",
+   "asset_id": "marshall-03",
    "asset": {
-    "file": "truman-02.jpg"
+    "file": "marshall-03.jpg"
    },
    "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_82",
-   "start": 608.707,
-   "end": 618.007,
-   "duration_s": 9.3,
+   "start": 585.857,
+   "end": 593.437,
+   "duration_s": 7.58,
    "narration": {
     "cue_id": "E26_099"
    },
@@ -3703,7 +3703,7 @@
       0.05,
       0.9
      ],
-     "out": 9.3,
+     "out": 7.58,
      "headline": true
     },
     "focal": {
@@ -3725,9 +3725,9 @@
   },
   {
    "shot_id": "E26_83",
-   "start": 618.007,
-   "end": 626.027,
-   "duration_s": 8.02,
+   "start": 593.437,
+   "end": 600.657,
+   "duration_s": 7.22,
    "narration": {
     "cue_id": "E26_100"
    },
@@ -3746,7 +3746,7 @@
       0.05,
       0.9
      ],
-     "out": 8.02,
+     "out": 7.22,
      "headline": true
     },
     "focal": {
@@ -3768,9 +3768,9 @@
   },
   {
    "shot_id": "E26_84",
-   "start": 626.027,
-   "end": 633.33,
-   "duration_s": 7.303,
+   "start": 600.657,
+   "end": 608.09,
+   "duration_s": 7.433,
    "narration": {
     "cue_ids": [
      "E26_101",
@@ -3784,7 +3784,7 @@
      "groups": [
       {
        "text": "THE RECEIPTS WERE THE POINT",
-       "at": 1.16
+       "at": 0.82
       }
      ],
      "zone": "lower",
@@ -3792,7 +3792,7 @@
       0.05,
       0.9
      ],
-     "out": 7.303,
+     "out": 7.433,
      "headline": true
     },
     "focal": {
@@ -3814,8 +3814,8 @@
   },
   {
    "shot_id": "E26_85",
-   "start": 633.33,
-   "end": 639.83,
+   "start": 608.09,
+   "end": 614.59,
    "duration_s": 6.5,
    "narration": {
     "cue_ids": []

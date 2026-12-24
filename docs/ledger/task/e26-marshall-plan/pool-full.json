@@ -7580,7 +7580,7 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File:1960_08_Helmstedt_Allied_Checkpoint_Alpha_(Grenz%C3%BCbergang).jpg",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:1960_08_Helmstedt_Allied_Checkpoint_Alpha_(Grenz%C3%BCbergang).jpg",
    "license": "CC BY-SA 4.0",
-   "credit": "Verfasser unbekannt, Zeitdokument von 1960.",
+   "credit": "Wikimedia Commons",
    "fetch_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/1960_08_Helmstedt_Allied_Checkpoint_Alpha_%28Grenz%C3%BCbergang%29.jpg/1280px-1960_08_Helmstedt_Allied_Checkpoint_Alpha_%28Grenz%C3%BCbergang%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/1960_08_Helmstedt_Allied_Checkpoint_Alpha_%28Grenz%C3%BCbergang%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "sha256": "5fc693ff62d6a0dd3d04772e9dbe66df1015f214719bab28227e390b1de2f8d7",
@@ -8363,6 +8363,114 @@
    "discovery": "Commons category: Markets in Germany",
    "verdict": "POOL",
    "note": "Licence bound to Commons file page (original source page); verify identity/face/text at scene stage."
+  },
+  "r2-refugees-de": {
+   "file": "r2-refugees-de.jpg",
+   "title": "Bundesarchiv Bild 183-R77448, Berlin, Fl\u00fcchtlinge aus dem Osten",
+   "subject": "r2",
+   "date": "1944-1946",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R77448,_Berlin,_Fl%C3%BCchtlinge_aus_dem_Osten.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R77448,_Berlin,_Fl%C3%BCchtlinge_aus_dem_Osten.jpg",
+   "license": "CC BY-SA 3.0 de",
+   "credit": "Bundesarchiv",
+   "sha256": "25bc159554ac48c11a5236215375d82722bbfaccb26c02358092d649a4df7f69",
+   "bytes": 61002,
+   "px": [
+    781,
+    522
+   ],
+   "verdict": "PASS",
+   "note": "r2 replacement, viewed directly, licence bound to Commons file page"
+  },
+  "r2-london-ruins": {
+   "file": "r2-london-ruins.jpg",
+   "title": "Flying Bomb- V1 Bomb Damage in London, England, UK, 1944 D21224",
+   "subject": "r2",
+   "date": "1944-1946",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Flying_Bomb-_V1_Bomb_Damage_in_London,_England,_UK,_1944_D21224.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Flying_Bomb-_V1_Bomb_Damage_in_London,_England,_UK,_1944_D21224.jpg",
+   "license": "Public domain",
+   "credit": "Ministry of Information / IWM",
+   "sha256": "5523de04a85496408f337d195f78388ac8483f52dcab63d19cb50d4940cb9b92",
+   "bytes": 100984,
+   "px": [
+    776,
+    800
+   ],
+   "verdict": "PASS",
+   "note": "r2 replacement, viewed directly, licence bound to Commons file page"
+  },
+  "r2-berlin-coal": {
+   "file": "r2-berlin-coal.jpg",
+   "title": "Bundesarchiv Bild 183-1985-0919-500, Berlin, Holz und Kohle f\u00fcr die Bev\u00f6lkerung, Jan 1946",
+   "subject": "r2",
+   "date": "1944-1946",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1985-0919-500,_Berlin,_Holz_und_Kohle_f%C3%BCr_die_Bev%C3%B6lkerung.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1985-0919-500,_Berlin,_Holz_und_Kohle_f%C3%BCr_die_Bev%C3%B6lkerung.jpg",
+   "license": "CC BY-SA 3.0 de",
+   "credit": "Bundesarchiv / Erich O. Krueger",
+   "sha256": "97591940682df5856f4ef2897178ae420363f58558cfcce9c704ccc74463797a",
+   "bytes": 71708,
+   "px": [
+    800,
+    567
+   ],
+   "verdict": "PASS",
+   "note": "r2 replacement, viewed directly, licence bound to Commons file page"
+  },
+  "r2-berlin-train": {
+   "file": "r2-berlin-train.jpg",
+   "title": "Bundesarchiv Bild 183-V00023-3, Bei Berlin, Hamstererzug, Sep 1946",
+   "subject": "r2",
+   "date": "1944-1946",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-V00023-3,_Bei_Berlin,_Hamstererzug.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-V00023-3,_Bei_Berlin,_Hamstererzug.jpg",
+   "license": "CC BY-SA 3.0 de",
+   "credit": "Bundesarchiv / Tarakanow",
+   "sha256": "a71916ed1e96053375ea221e7267307c50fb7debe8af54543bd0fda8e06f20e4",
+   "bytes": 74364,
+   "px": [
+    800,
+    559
+   ],
+   "verdict": "PASS",
+   "note": "r2 replacement, viewed directly, licence bound to Commons file page"
+  },
+  "r2-london-queue": {
+   "file": "r2-london-queue.jpg",
+   "title": "Britain Queues For Food- Rationing and Food Shortages in Wartime, London, 1945 D24986",
+   "subject": "r2",
+   "date": "1944-1946",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Britain_Queues_For_Food-_Rationing_and_Food_Shortages_in_Wartime,_London,_England,_UK,_1945_D24986.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Britain_Queues_For_Food-_Rationing_and_Food_Shortages_in_Wartime,_London,_England,_UK,_1945_D24986.jpg",
+   "license": "Public domain",
+   "credit": "Ministry of Information / IWM",
+   "sha256": "e0ba6cacf699e9b0de472908b5c5145e298c26dd64e86b320a0645e571e41b48",
+   "bytes": 61026,
+   "px": [
+    800,
+    533
+   ],
+   "verdict": "PASS",
+   "note": "r2 replacement, viewed directly, licence bound to Commons file page"
+  },
+  "r2-paris-market": {
+   "file": "r2-paris-market.jpg",
+   "title": "Paris, Spring 1945- Everyday Life in Liberated Paris, France, 1945 D24174 (rationed potatoes)",
+   "subject": "r2",
+   "date": "1944-1946",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Paris,_Spring_1945-_Everyday_Life_in_Liberated_Paris,_France,_1945_D24174.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Paris,_Spring_1945-_Everyday_Life_in_Liberated_Paris,_France,_1945_D24174.jpg",
+   "license": "Public domain",
+   "credit": "Ministry of Information / IWM",
+   "sha256": "71fedb551603756357b055b6e826187973921a6bc412318f87fedeeb552709cb",
+   "bytes": 133345,
+   "px": [
+    1300,
+    887
+   ],
+   "verdict": "PASS",
+   "note": "r2 replacement, viewed directly, licence bound to Commons file page"
   }
  }
 }

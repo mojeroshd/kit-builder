@@ -499,7 +499,7 @@
      "id": "E26_03:credit",
      "shot_id": "E26_03",
      "kind": "credit",
-     "text": "Unknown Unknown",
+     "text": "Bundesarchiv",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -515,7 +515,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 316.29,
+      "w": 221.7,
       "h": 57.15
      },
      "frames": {
@@ -623,7 +623,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 316.29,
+      "w": 221.7,
       "h": 57.15
      },
      "frames": {
@@ -1545,7 +1545,7 @@
      "id": "E26_08:credit",
      "shot_id": "E26_08",
      "kind": "credit",
-     "text": "Library of Congress",
+     "text": "Bundesarchiv",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -1561,7 +1561,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 221.7,
       "h": 57.15
      },
      "frames": {
@@ -1665,7 +1665,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 221.7,
       "h": 57.15
      },
      "frames": {
@@ -1761,7 +1761,7 @@
      "id": "E26_09:credit",
      "shot_id": "E26_09",
      "kind": "credit",
-     "text": "ungenannt",
+     "text": "Ministry of Information / IWM",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -1777,7 +1777,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 187.62,
+      "w": 455.18,
       "h": 57.15
      },
      "frames": {
@@ -1881,7 +1881,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 187.62,
+      "w": 455.18,
       "h": 57.15
      },
      "frames": {
@@ -2575,7 +2575,7 @@
      "id": "E26_13:credit",
      "shot_id": "E26_13",
      "kind": "credit",
-     "text": "Department of State. Agency for International Development. 1961-10/1/1979",
+     "text": "U.S. Department of State / USAID",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -2591,7 +2591,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 1039.91,
+      "w": 494.71,
       "h": 57.15
      },
      "frames": {
@@ -2695,7 +2695,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 1039.91,
+      "w": 494.71,
       "h": 57.15
      },
      "frames": {
@@ -2791,7 +2791,7 @@
      "id": "E26_14:credit",
      "shot_id": "E26_14",
      "kind": "credit",
-     "text": "Library of Congress",
+     "text": "Bundesarchiv / Erich O. Krueger",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -2807,7 +2807,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 465.13,
       "h": 57.15
      },
      "frames": {
@@ -2911,7 +2911,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 465.13,
       "h": 57.15
      },
      "frames": {
@@ -3007,7 +3007,7 @@
      "id": "E26_15:credit",
      "shot_id": "E26_15",
      "kind": "credit",
-     "text": "Library of Congress",
+     "text": "Bundesarchiv / Tarakanow",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -3023,7 +3023,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 392.33,
       "h": 57.15
      },
      "frames": {
@@ -3127,7 +3127,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 392.33,
       "h": 57.15
      },
      "frames": {
@@ -3223,7 +3223,7 @@
      "id": "E26_16:credit",
      "shot_id": "E26_16",
      "kind": "credit",
-     "text": "Library of Congress",
+     "text": "Ministry of Information / IWM",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -3239,7 +3239,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 455.18,
       "h": 57.15
      },
      "frames": {
@@ -3343,7 +3343,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 455.18,
       "h": 57.15
      },
      "frames": {
@@ -3439,7 +3439,7 @@
      "id": "E26_17:credit",
      "shot_id": "E26_17",
      "kind": "credit",
-     "text": "Library of Congress",
+     "text": "Ministry of Information / IWM",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -3455,7 +3455,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 455.18,
       "h": 57.15
      },
      "frames": {
@@ -3559,7 +3559,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 455.18,
       "h": 57.15
      },
      "frames": {
@@ -6466,7 +6466,7 @@
      "id": "E26_31:credit",
      "shot_id": "E26_31",
      "kind": "credit",
-     "text": "Unknown author Unknown author",
+     "text": "British Government",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -6482,7 +6482,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 500.51,
+      "w": 303.85,
       "h": 57.15
      },
      "frames": {
@@ -6514,8 +6514,8 @@
       "tyTo": 0
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.246,
+      "y": 0.45
      }
     },
     {
@@ -6525,9 +6525,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 1326.51,
+      "x": 1334.97,
       "y": 859.37,
-      "w": 529.49,
+      "w": 521.03,
       "h": 156.63
      },
      "frames": {
@@ -6540,14 +6540,14 @@
      "shot_id": "E26_31",
      "kind": "text",
      "role": "card-title",
-     "text": "BEVIN AND BIDAULT",
+     "text": "ERNEST BEVIN",
      "fontKey": "playfair700",
      "fontSize": 47,
      "plate": true,
      "bbox": {
-      "x": 1340.51,
+      "x": 1348.97,
       "y": 886.37,
-      "w": 501.49,
+      "w": 357.24,
       "h": 62.65
      },
      "frames": {
@@ -6560,14 +6560,14 @@
      "shot_id": "E26_31",
      "kind": "text",
      "role": "card-subline",
-     "text": "INVITE MOSCOW TO PARIS",
+     "text": "INVITES MOSCOW TO PARIS",
      "fontKey": "garamond400i",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 1340.51,
+      "x": 1348.97,
       "y": 955.02,
-      "w": 475.37,
+      "w": 493.03,
       "h": 46.98
      },
      "frames": {
@@ -6586,7 +6586,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 500.51,
+      "w": 303.85,
       "h": 57.15
      },
      "frames": {
@@ -6621,9 +6621,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 1326.51,
+      "x": 1334.97,
       "y": 859.37,
-      "w": 529.49,
+      "w": 521.03,
       "h": 156.63
      },
      "frames": {
@@ -6640,9 +6640,9 @@
      "role": "card-title",
      "space": "frame",
      "bbox": {
-      "x": 1340.51,
+      "x": 1348.97,
       "y": 886.37,
-      "w": 501.49,
+      "w": 357.24,
       "h": 62.65
      },
      "frames": {
@@ -6659,9 +6659,9 @@
      "role": "card-subline",
      "space": "frame",
      "bbox": {
-      "x": 1340.51,
+      "x": 1348.97,
       "y": 955.02,
-      "w": 475.37,
+      "w": 493.03,
       "h": 46.98
      },
      "frames": {
@@ -6730,8 +6730,8 @@
       "tyTo": 0
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.3,
+      "y": 0.1
      }
     },
     {
@@ -6946,8 +6946,8 @@
       "tyTo": 0
      },
      "focal": {
-      "x": 0.66,
-      "y": 0.219
+      "x": 0.5,
+      "y": 0.11
      }
     },
     {
@@ -7311,7 +7311,7 @@
      "id": "E26_35:credit",
      "shot_id": "E26_35",
      "kind": "credit",
-     "text": "Library of Congress",
+     "text": "Wikimedia Commons",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -7327,7 +7327,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
@@ -7435,7 +7435,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
@@ -7713,7 +7713,7 @@
      "id": "E26_37:credit",
      "shot_id": "E26_37",
      "kind": "credit",
-     "text": "George Rodger",
+     "text": "Wikimedia Commons",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -7729,7 +7729,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 242.71,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
@@ -7796,7 +7796,7 @@
       "h": 227.95
      },
      "frames": {
-      "from": 216,
+      "from": 178,
       "to": 271
      }
     },
@@ -7816,7 +7816,7 @@
       "h": 199.95
      },
      "frames": {
-      "from": 220,
+      "from": 183,
       "to": 271
      }
     },
@@ -7868,7 +7868,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 242.71,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
@@ -7909,7 +7909,7 @@
       "h": 227.95
      },
      "frames": {
-      "from": 216,
+      "from": 178,
       "to": 271
      },
      "basis": "element",
@@ -7928,7 +7928,7 @@
       "h": 199.95
      },
      "frames": {
-      "from": 220,
+      "from": 183,
       "to": 271
      },
      "basis": "element",
@@ -8695,7 +8695,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 290
+      "to": 388
      }
     },
     {
@@ -8710,7 +8710,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 293
+      "to": 391
      },
      "plate": false,
      "camera": {
@@ -8740,7 +8740,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 293
+      "to": 391
      }
     },
     {
@@ -8760,7 +8760,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 293
+      "to": 391
      }
     },
     {
@@ -8780,7 +8780,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 293
+      "to": 391
      }
     }
    ],
@@ -8799,7 +8799,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 290
+      "to": 388
      },
      "basis": "element",
      "plate": true
@@ -8818,7 +8818,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 293
+      "to": 391
      },
      "basis": "element"
     },
@@ -8836,7 +8836,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 293
+      "to": 391
      },
      "basis": "element",
      "plate": true
@@ -8855,7 +8855,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 293
+      "to": 391
      },
      "basis": "element",
      "plate": true
@@ -8874,7 +8874,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 293
+      "to": 391
      },
      "basis": "element",
      "plate": true
@@ -8890,7 +8890,7 @@
      "id": "E26_42:credit",
      "shot_id": "E26_42",
      "kind": "credit",
-     "text": "Department of State. Agency for International Development. 1961-10/1/1979",
+     "text": "U.S. Department of State / USAID",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -8906,12 +8906,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 1039.91,
+      "w": 494.71,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 402
+      "to": 392
      }
     },
     {
@@ -8926,7 +8926,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 405
+      "to": 395
      },
      "plate": false,
      "camera": {
@@ -8956,7 +8956,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 405
+      "to": 395
      }
     },
     {
@@ -8976,7 +8976,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 405
+      "to": 395
      }
     },
     {
@@ -8996,7 +8996,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 405
+      "to": 395
      }
     }
    ],
@@ -9010,12 +9010,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 1039.91,
+      "w": 494.71,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 402
+      "to": 392
      },
      "basis": "element",
      "plate": true
@@ -9034,7 +9034,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 405
+      "to": 395
      },
      "basis": "element"
     },
@@ -9052,7 +9052,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 405
+      "to": 395
      },
      "basis": "element",
      "plate": true
@@ -9071,7 +9071,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 405
+      "to": 395
      },
      "basis": "element",
      "plate": true
@@ -9090,7 +9090,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 405
+      "to": 395
      },
      "basis": "element",
      "plate": true
@@ -9106,7 +9106,7 @@
      "id": "E26_43:credit",
      "shot_id": "E26_43",
      "kind": "credit",
-     "text": "Library of Congress",
+     "text": "Ostarrichi",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -9122,12 +9122,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 178.86,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 205
+      "to": 208
      }
     },
     {
@@ -9142,7 +9142,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 208
+      "to": 211
      },
      "plate": false,
      "camera": {
@@ -9171,8 +9171,8 @@
       "h": 101.31
      },
      "frames": {
-      "from": 119,
-      "to": 208
+      "from": 125,
+      "to": 211
      }
     },
     {
@@ -9191,8 +9191,8 @@
       "h": 77.31
      },
      "frames": {
-      "from": 124,
-      "to": 208
+      "from": 130,
+      "to": 211
      },
      "lines": [
       "THE COUNTERPART ACCOUNT"
@@ -9203,15 +9203,15 @@
      "wordTimes": [
       {
        "text": "THE",
-       "at": 4.12
+       "at": 4.32
       },
       {
        "text": "COUNTERPART",
-       "at": 4.12
+       "at": 4.32
       },
       {
        "text": "ACCOUNT",
-       "at": 4.12
+       "at": 4.32
       }
      ]
     }
@@ -9226,12 +9226,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 301.74,
+      "w": 178.86,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 205
+      "to": 208
      },
      "basis": "element",
      "plate": true
@@ -9250,7 +9250,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 208
+      "to": 211
      },
      "basis": "element"
     },
@@ -9267,8 +9267,8 @@
       "h": 101.31
      },
      "frames": {
-      "from": 119,
-      "to": 208
+      "from": 125,
+      "to": 211
      },
      "basis": "element",
      "plate": true
@@ -9286,8 +9286,8 @@
       "h": 77.31
      },
      "frames": {
-      "from": 124,
-      "to": 208
+      "from": 130,
+      "to": 211
      },
      "basis": "element",
      "plate": true
@@ -9303,7 +9303,7 @@
      "id": "E26_44:credit",
      "shot_id": "E26_44",
      "kind": "credit",
-     "text": "Unknown Unknown",
+     "text": "Bundesarchiv",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -9319,12 +9319,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 316.29,
+      "w": 221.7,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 250
+      "to": 238
      }
     },
     {
@@ -9339,7 +9339,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 253
+      "to": 241
      },
      "plate": false,
      "camera": {
@@ -9364,7 +9364,7 @@
         "blur": 0
        },
        {
-        "at": 8.42,
+        "at": 8.02,
         "scale": 1.13,
         "x": 1,
         "y": 0,
@@ -9387,7 +9387,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 253
+      "to": 241
      }
     },
     {
@@ -9407,7 +9407,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 253
+      "to": 241
      }
     },
     {
@@ -9423,8 +9423,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 33,
-      "to": 253
+      "from": 24,
+      "to": 241
      }
     },
     {
@@ -9443,8 +9443,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 38,
-      "to": 253
+      "from": 29,
+      "to": 241
      }
     }
    ],
@@ -9458,12 +9458,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 316.29,
+      "w": 221.7,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 250
+      "to": 238
      },
      "basis": "element",
      "plate": true
@@ -9482,7 +9482,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 253
+      "to": 241
      },
      "basis": "element"
     },
@@ -9500,7 +9500,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 253
+      "to": 241
      },
      "basis": "element",
      "plate": true
@@ -9519,7 +9519,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 253
+      "to": 241
      },
      "basis": "element",
      "plate": true
@@ -9537,8 +9537,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 33,
-      "to": 253
+      "from": 24,
+      "to": 241
      },
      "basis": "element",
      "plate": true
@@ -9556,8 +9556,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 38,
-      "to": 253
+      "from": 29,
+      "to": 241
      },
      "basis": "element",
      "plate": true
@@ -9573,7 +9573,7 @@
      "id": "E26_45:credit",
      "shot_id": "E26_45",
      "kind": "credit",
-     "text": "Unknown Unknown",
+     "text": "Bundesarchiv",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -9589,12 +9589,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 316.29,
+      "w": 221.7,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 179
+      "to": 135
      }
     },
     {
@@ -9609,7 +9609,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 182
+      "to": 138
      },
      "plate": false,
      "camera": {
@@ -9639,7 +9639,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 182
+      "to": 138
      }
     },
     {
@@ -9659,7 +9659,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 182
+      "to": 138
      }
     },
     {
@@ -9679,7 +9679,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 182
+      "to": 138
      }
     }
    ],
@@ -9693,12 +9693,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 316.29,
+      "w": 221.7,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 179
+      "to": 135
      },
      "basis": "element",
      "plate": true
@@ -9717,7 +9717,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 182
+      "to": 138
      },
      "basis": "element"
     },
@@ -9735,7 +9735,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 182
+      "to": 138
      },
      "basis": "element",
      "plate": true
@@ -9754,7 +9754,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 182
+      "to": 138
      },
      "basis": "element",
      "plate": true
@@ -9773,7 +9773,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 182
+      "to": 138
      },
      "basis": "element",
      "plate": true
@@ -9810,7 +9810,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 251
+      "to": 221
      }
     },
     {
@@ -9825,7 +9825,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 254
+      "to": 224
      },
      "plate": false,
      "camera": {
@@ -9855,7 +9855,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 254
+      "to": 224
      }
     },
     {
@@ -9875,7 +9875,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 254
+      "to": 224
      },
      "lines": [
       "ONE DOLLAR. TWO LEVERS."
@@ -9918,7 +9918,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 251
+      "to": 221
      },
      "basis": "element",
      "plate": true
@@ -9937,7 +9937,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 254
+      "to": 224
      },
      "basis": "element"
     },
@@ -9955,7 +9955,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 254
+      "to": 224
      },
      "basis": "element",
      "plate": true
@@ -9974,7 +9974,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 254
+      "to": 224
      },
      "basis": "element",
      "plate": true
@@ -10011,7 +10011,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 75
+      "to": 66
      }
     },
     {
@@ -10026,7 +10026,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 78
+      "to": 69
      },
      "plate": false,
      "camera": {
@@ -10056,7 +10056,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 78
+      "to": 69
      }
     },
     {
@@ -10076,7 +10076,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 78
+      "to": 69
      },
      "lines": [
       "THAT WAS DEMANDING THE RECEIPTS"
@@ -10123,7 +10123,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 75
+      "to": 66
      },
      "basis": "element",
      "plate": true
@@ -10142,7 +10142,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 78
+      "to": 69
      },
      "basis": "element"
     },
@@ -10160,7 +10160,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 78
+      "to": 69
      },
      "basis": "element",
      "plate": true
@@ -10179,7 +10179,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 78
+      "to": 69
      },
      "basis": "element",
      "plate": true
@@ -10216,7 +10216,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 267
+      "to": 266
      }
     },
     {
@@ -10231,7 +10231,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 270
+      "to": 269
      },
      "plate": false,
      "camera": {
@@ -10261,7 +10261,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 270
+      "to": 269
      }
     },
     {
@@ -10281,7 +10281,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 270
+      "to": 269
      }
     },
     {
@@ -10301,7 +10301,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 270
+      "to": 269
      }
     }
    ],
@@ -10320,7 +10320,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 267
+      "to": 266
      },
      "basis": "element",
      "plate": true
@@ -10339,7 +10339,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 270
+      "to": 269
      },
      "basis": "element"
     },
@@ -10357,7 +10357,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 270
+      "to": 269
      },
      "basis": "element",
      "plate": true
@@ -10376,7 +10376,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 270
+      "to": 269
      },
      "basis": "element",
      "plate": true
@@ -10395,7 +10395,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 270
+      "to": 269
      },
      "basis": "element",
      "plate": true
@@ -10411,7 +10411,7 @@
      "id": "E26_49:credit",
      "shot_id": "E26_49",
      "kind": "credit",
-     "text": "Unknown author Unknown author",
+     "text": "Wikimedia Commons",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -10427,12 +10427,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 500.51,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 253
+      "to": 194
      }
     },
     {
@@ -10448,7 +10448,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 256
+      "to": 197
      },
      "focus": {
       "x0": 0.15,
@@ -10485,13 +10485,13 @@
      "frosted": true,
      "bbox": {
       "x": 506.79,
-      "y": 883.87,
+      "y": 951.02,
       "w": 906.43,
       "h": 64.98
      },
      "frames": {
       "from": 0,
-      "to": 256
+      "to": 197
      }
     },
     {
@@ -10499,19 +10499,19 @@
      "shot_id": "E26_49",
      "kind": "text",
      "role": "caption",
-     "text": "MARSHALL-PLAN-ZUG TIMETABLE · 1950",
+     "text": "MARSHALL-PLAN-ZUG TIMETABLE · 1951",
      "fontKey": "garamond700",
      "fontSize": 36,
      "plate": true,
      "bbox": {
       "x": 522.79,
-      "y": 892.87,
+      "y": 960.02,
       "w": 874.43,
       "h": 46.98
      },
      "frames": {
       "from": 3,
-      "to": 256
+      "to": 197
      }
     }
    ],
@@ -10525,12 +10525,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 500.51,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 253
+      "to": 194
      },
      "basis": "element",
      "plate": true
@@ -10549,7 +10549,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 256
+      "to": 197
      },
      "basis": "element"
     },
@@ -10561,13 +10561,13 @@
      "space": "frame",
      "bbox": {
       "x": 506.79,
-      "y": 883.87,
+      "y": 951.02,
       "w": 906.43,
       "h": 64.98
      },
      "frames": {
       "from": 0,
-      "to": 256
+      "to": 197
      },
      "basis": "element",
      "plate": true
@@ -10580,13 +10580,13 @@
      "space": "frame",
      "bbox": {
       "x": 522.79,
-      "y": 892.87,
+      "y": 960.02,
       "w": 874.43,
       "h": 46.98
      },
      "frames": {
       "from": 3,
-      "to": 256
+      "to": 197
      },
      "basis": "element",
      "plate": true
@@ -10623,7 +10623,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 308
+      "to": 277
      }
     },
     {
@@ -10638,7 +10638,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 311
+      "to": 280
      },
      "plate": false,
      "camera": {
@@ -10668,7 +10668,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 311
+      "to": 280
      }
     },
     {
@@ -10688,7 +10688,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 311
+      "to": 280
      }
     },
     {
@@ -10708,7 +10708,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 311
+      "to": 280
      }
     }
    ],
@@ -10727,7 +10727,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 308
+      "to": 277
      },
      "basis": "element",
      "plate": true
@@ -10746,7 +10746,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 311
+      "to": 280
      },
      "basis": "element"
     },
@@ -10764,7 +10764,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 311
+      "to": 280
      },
      "basis": "element",
      "plate": true
@@ -10783,7 +10783,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 311
+      "to": 280
      },
      "basis": "element",
      "plate": true
@@ -10802,7 +10802,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 311
+      "to": 280
      },
      "basis": "element",
      "plate": true
@@ -10839,7 +10839,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 187
+      "to": 152
      }
     },
     {
@@ -10854,7 +10854,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 190
+      "to": 155
      },
      "plate": false,
      "camera": {
@@ -10884,7 +10884,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 175
+      "to": 140
      }
     },
     {
@@ -10904,7 +10904,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 175
+      "to": 140
      }
     },
     {
@@ -10924,7 +10924,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 175
+      "to": 140
      }
     }
    ],
@@ -10943,7 +10943,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 187
+      "to": 152
      },
      "basis": "element",
      "plate": true
@@ -10962,7 +10962,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 190
+      "to": 155
      },
      "basis": "element"
     },
@@ -10980,7 +10980,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 175
+      "to": 140
      },
      "basis": "element",
      "plate": true
@@ -10999,7 +10999,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 175
+      "to": 140
      },
      "basis": "element",
      "plate": true
@@ -11018,7 +11018,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 175
+      "to": 140
      },
      "basis": "element",
      "plate": true
@@ -11055,7 +11055,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 199
+      "to": 173
      }
     },
     {
@@ -11070,7 +11070,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 202
+      "to": 176
      },
      "plate": false,
      "camera": {
@@ -11100,7 +11100,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 202
+      "to": 176
      }
     },
     {
@@ -11120,7 +11120,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 202
+      "to": 176
      }
     },
     {
@@ -11140,7 +11140,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 202
+      "to": 176
      }
     }
    ],
@@ -11159,7 +11159,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 199
+      "to": 173
      },
      "basis": "element",
      "plate": true
@@ -11178,7 +11178,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 202
+      "to": 176
      },
      "basis": "element"
     },
@@ -11196,7 +11196,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 202
+      "to": 176
      },
      "basis": "element",
      "plate": true
@@ -11215,7 +11215,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 202
+      "to": 176
      },
      "basis": "element",
      "plate": true
@@ -11234,7 +11234,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 202
+      "to": 176
      },
      "basis": "element",
      "plate": true
@@ -11271,7 +11271,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 521
+      "to": 431
      }
     },
     {
@@ -11286,7 +11286,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "plate": false,
      "camera": {
@@ -11311,7 +11311,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      }
     },
     {
@@ -11331,7 +11331,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 524
+      "to": 434
      }
     },
     {
@@ -11347,7 +11347,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "drawFrames": {
       "from": 3,
@@ -11536,7 +11536,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 521
+      "to": 431
      },
      "basis": "element",
      "plate": true
@@ -11555,7 +11555,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "element"
     },
@@ -11573,7 +11573,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "element",
      "plate": true
@@ -11592,7 +11592,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 524
+      "to": 434
      },
      "basis": "element",
      "plate": true
@@ -11611,7 +11611,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "element"
     },
@@ -11629,7 +11629,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11647,7 +11647,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11665,7 +11665,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11683,7 +11683,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11701,7 +11701,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11719,7 +11719,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11737,7 +11737,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11755,7 +11755,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11773,7 +11773,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11791,7 +11791,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11809,7 +11809,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11827,7 +11827,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11845,7 +11845,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11863,7 +11863,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11881,7 +11881,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "exact"
     },
@@ -11899,7 +11899,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 524
+      "to": 434
      },
      "basis": "padded-extent"
     }
@@ -11935,7 +11935,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 260
+      "to": 226
      }
     },
     {
@@ -11950,7 +11950,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 263
+      "to": 229
      },
      "plate": false,
      "camera": {
@@ -11975,7 +11975,7 @@
         "blur": 0
        },
        {
-        "at": 8.76,
+        "at": 7.64,
         "scale": 1.13,
         "x": 1,
         "y": 0,
@@ -11997,8 +11997,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 107,
-      "to": 263
+      "from": 95,
+      "to": 229
      }
     },
     {
@@ -12017,8 +12017,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 111,
-      "to": 263
+      "from": 99,
+      "to": 229
      }
     },
     {
@@ -12034,8 +12034,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 133,
-      "to": 263
+      "from": 117,
+      "to": 229
      }
     },
     {
@@ -12054,8 +12054,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 137,
-      "to": 263
+      "from": 122,
+      "to": 229
      }
     }
    ],
@@ -12074,7 +12074,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 260
+      "to": 226
      },
      "basis": "element",
      "plate": true
@@ -12093,7 +12093,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 263
+      "to": 229
      },
      "basis": "element"
     },
@@ -12110,8 +12110,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 107,
-      "to": 263
+      "from": 95,
+      "to": 229
      },
      "basis": "element",
      "plate": true
@@ -12129,8 +12129,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 111,
-      "to": 263
+      "from": 99,
+      "to": 229
      },
      "basis": "element",
      "plate": true
@@ -12148,8 +12148,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 133,
-      "to": 263
+      "from": 117,
+      "to": 229
      },
      "basis": "element",
      "plate": true
@@ -12167,8 +12167,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 137,
-      "to": 263
+      "from": 122,
+      "to": 229
      },
      "basis": "element",
      "plate": true
@@ -12205,7 +12205,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 368
+      "to": 336
      }
     },
     {
@@ -12220,7 +12220,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 371
+      "to": 339
      },
      "plate": false,
      "camera": {
@@ -12250,7 +12250,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 371
+      "to": 339
      }
     },
     {
@@ -12270,7 +12270,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 371
+      "to": 339
      },
      "lines": [
       "WHY THE NON-COMBATANTS?"
@@ -12309,7 +12309,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 368
+      "to": 336
      },
      "basis": "element",
      "plate": true
@@ -12328,7 +12328,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 371
+      "to": 339
      },
      "basis": "element"
     },
@@ -12346,7 +12346,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 371
+      "to": 339
      },
      "basis": "element",
      "plate": true
@@ -12365,7 +12365,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 371
+      "to": 339
      },
      "basis": "element",
      "plate": true
@@ -12402,7 +12402,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 112
+      "to": 96
      }
     },
     {
@@ -12417,7 +12417,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 115
+      "to": 99
      },
      "plate": false,
      "camera": {
@@ -12447,7 +12447,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 115
+      "to": 99
      }
     },
     {
@@ -12467,7 +12467,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 115
+      "to": 99
      }
     },
     {
@@ -12487,7 +12487,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 115
+      "to": 99
      }
     }
    ],
@@ -12506,7 +12506,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 112
+      "to": 96
      },
      "basis": "element",
      "plate": true
@@ -12525,7 +12525,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 115
+      "to": 99
      },
      "basis": "element"
     },
@@ -12543,7 +12543,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 115
+      "to": 99
      },
      "basis": "element",
      "plate": true
@@ -12562,7 +12562,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 115
+      "to": 99
      },
      "basis": "element",
      "plate": true
@@ -12581,7 +12581,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 115
+      "to": 99
      },
      "basis": "element",
      "plate": true
@@ -12597,7 +12597,7 @@
      "id": "E26_57:credit",
      "shot_id": "E26_57",
      "kind": "credit",
-     "text": "Unknown author Unknown author",
+     "text": "Wikimedia Commons",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -12613,12 +12613,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 500.51,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 98
+      "to": 87
      }
     },
     {
@@ -12633,7 +12633,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 101
+      "to": 90
      },
      "plate": false,
      "camera": {
@@ -12663,7 +12663,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 101
+      "to": 90
      }
     },
     {
@@ -12683,7 +12683,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 101
+      "to": 90
      }
     },
     {
@@ -12703,7 +12703,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 101
+      "to": 90
      }
     }
    ],
@@ -12717,12 +12717,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 500.51,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 98
+      "to": 87
      },
      "basis": "element",
      "plate": true
@@ -12741,7 +12741,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 101
+      "to": 90
      },
      "basis": "element"
     },
@@ -12759,7 +12759,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 101
+      "to": 90
      },
      "basis": "element",
      "plate": true
@@ -12778,7 +12778,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 101
+      "to": 90
      },
      "basis": "element",
      "plate": true
@@ -12797,7 +12797,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 101
+      "to": 90
      },
      "basis": "element",
      "plate": true
@@ -12834,7 +12834,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 85
+      "to": 81
      }
     },
     {
@@ -12849,7 +12849,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 88
+      "to": 84
      },
      "plate": false,
      "camera": {
@@ -12879,7 +12879,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 88
+      "to": 84
      }
     },
     {
@@ -12899,7 +12899,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 88
+      "to": 84
      }
     },
     {
@@ -12919,7 +12919,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 88
+      "to": 84
      }
     }
    ],
@@ -12938,7 +12938,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 85
+      "to": 81
      },
      "basis": "element",
      "plate": true
@@ -12957,7 +12957,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 88
+      "to": 84
      },
      "basis": "element"
     },
@@ -12975,7 +12975,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 88
+      "to": 84
      },
      "basis": "element",
      "plate": true
@@ -12994,7 +12994,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 88
+      "to": 84
      },
      "basis": "element",
      "plate": true
@@ -13013,7 +13013,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 88
+      "to": 84
      },
      "basis": "element",
      "plate": true
@@ -13029,7 +13029,7 @@
      "id": "E26_59:credit",
      "shot_id": "E26_59",
      "kind": "credit",
-     "text": "Unknown author Unknown author",
+     "text": "Wikimedia Commons",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -13045,12 +13045,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 500.51,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 186
+      "to": 165
      }
     },
     {
@@ -13065,7 +13065,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 189
+      "to": 168
      },
      "plate": false,
      "camera": {
@@ -13095,7 +13095,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 189
+      "to": 168
      }
     },
     {
@@ -13115,7 +13115,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 189
+      "to": 168
      }
     },
     {
@@ -13135,7 +13135,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 189
+      "to": 168
      }
     }
    ],
@@ -13149,12 +13149,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 500.51,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 186
+      "to": 165
      },
      "basis": "element",
      "plate": true
@@ -13173,7 +13173,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 189
+      "to": 168
      },
      "basis": "element"
     },
@@ -13191,7 +13191,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 189
+      "to": 168
      },
      "basis": "element",
      "plate": true
@@ -13210,7 +13210,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 189
+      "to": 168
      },
      "basis": "element",
      "plate": true
@@ -13229,7 +13229,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 189
+      "to": 168
      },
      "basis": "element",
      "plate": true
@@ -13245,7 +13245,7 @@
      "id": "E26_60:credit",
      "shot_id": "E26_60",
      "kind": "credit",
-     "text": "Unknown author Unknown author  or not provided",
+     "text": "NARA",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -13261,12 +13261,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 712.78,
+      "w": 143.89,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 175
+      "to": 166
      }
     },
     {
@@ -13281,7 +13281,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 178
+      "to": 169
      },
      "plate": false,
      "camera": {
@@ -13306,7 +13306,7 @@
         "blur": 0
        },
        {
-        "at": 5.92,
+        "at": 5.64,
         "scale": 1.13,
         "x": 1,
         "y": 0,
@@ -13328,8 +13328,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 100,
-      "to": 178
+      "from": 94,
+      "to": 169
      }
     },
     {
@@ -13348,8 +13348,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 104,
-      "to": 178
+      "from": 99,
+      "to": 169
      }
     },
     {
@@ -13366,7 +13366,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 178
+      "to": 169
      }
     },
     {
@@ -13386,7 +13386,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 178
+      "to": 169
      }
     }
    ],
@@ -13400,12 +13400,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 712.78,
+      "w": 143.89,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 175
+      "to": 166
      },
      "basis": "element",
      "plate": true
@@ -13424,7 +13424,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 178
+      "to": 169
      },
      "basis": "element"
     },
@@ -13441,8 +13441,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 100,
-      "to": 178
+      "from": 94,
+      "to": 169
      },
      "basis": "element",
      "plate": true
@@ -13460,8 +13460,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 104,
-      "to": 178
+      "from": 99,
+      "to": 169
      },
      "basis": "element",
      "plate": true
@@ -13480,7 +13480,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 178
+      "to": 169
      },
      "basis": "element",
      "plate": true
@@ -13499,7 +13499,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 178
+      "to": 169
      },
      "basis": "element",
      "plate": true
@@ -13536,7 +13536,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 307
+      "to": 303
      }
     },
     {
@@ -13551,7 +13551,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 310
+      "to": 306
      },
      "plate": false,
      "camera": {
@@ -13580,8 +13580,8 @@
       "h": 101.31
      },
      "frames": {
-      "from": 260,
-      "to": 310
+      "from": 2,
+      "to": 306
      }
     },
     {
@@ -13600,8 +13600,8 @@
       "h": 77.31
      },
      "frames": {
-      "from": 264,
-      "to": 310
+      "from": 6,
+      "to": 306
      },
      "lines": [
       "A TRADING SYSTEM, NOT A BENEFIT"
@@ -13612,27 +13612,27 @@
      "wordTimes": [
       {
        "text": "A",
-       "at": 8.8
+       "at": 0.2
       },
       {
        "text": "TRADING",
-       "at": 8.8
+       "at": 0.2
       },
       {
        "text": "SYSTEM,",
-       "at": 8.8
+       "at": 0.2
       },
       {
        "text": "NOT",
-       "at": 8.8
+       "at": 0.2
       },
       {
        "text": "A",
-       "at": 8.8
+       "at": 0.2
       },
       {
        "text": "BENEFIT",
-       "at": 8.8
+       "at": 0.2
       }
      ]
     }
@@ -13652,7 +13652,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 307
+      "to": 303
      },
      "basis": "element",
      "plate": true
@@ -13671,7 +13671,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 310
+      "to": 306
      },
      "basis": "element"
     },
@@ -13688,8 +13688,8 @@
       "h": 101.31
      },
      "frames": {
-      "from": 260,
-      "to": 310
+      "from": 2,
+      "to": 306
      },
      "basis": "element",
      "plate": true
@@ -13707,8 +13707,8 @@
       "h": 77.31
      },
      "frames": {
-      "from": 264,
-      "to": 310
+      "from": 6,
+      "to": 306
      },
      "basis": "element",
      "plate": true
@@ -13745,7 +13745,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 219
+      "to": 206
      }
     },
     {
@@ -13760,7 +13760,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 222
+      "to": 209
      },
      "plate": false,
      "camera": {
@@ -13785,7 +13785,7 @@
         "blur": 0
        },
        {
-        "at": 7.4,
+        "at": 6.98,
         "scale": 1.13,
         "x": 1,
         "y": 0,
@@ -13807,8 +13807,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 51,
-      "to": 222
+      "from": 34,
+      "to": 209
      }
     },
     {
@@ -13827,8 +13827,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 55,
-      "to": 222
+      "from": 38,
+      "to": 209
      }
     },
     {
@@ -13844,8 +13844,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 85,
-      "to": 222
+      "from": 63,
+      "to": 209
      }
     },
     {
@@ -13864,8 +13864,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 89,
-      "to": 222
+      "from": 67,
+      "to": 209
      }
     }
    ],
@@ -13884,7 +13884,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 219
+      "to": 206
      },
      "basis": "element",
      "plate": true
@@ -13903,7 +13903,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 222
+      "to": 209
      },
      "basis": "element"
     },
@@ -13920,8 +13920,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 51,
-      "to": 222
+      "from": 34,
+      "to": 209
      },
      "basis": "element",
      "plate": true
@@ -13939,8 +13939,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 55,
-      "to": 222
+      "from": 38,
+      "to": 209
      },
      "basis": "element",
      "plate": true
@@ -13958,8 +13958,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 85,
-      "to": 222
+      "from": 63,
+      "to": 209
      },
      "basis": "element",
      "plate": true
@@ -13977,8 +13977,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 89,
-      "to": 222
+      "from": 67,
+      "to": 209
      },
      "basis": "element",
      "plate": true
@@ -14015,7 +14015,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 284
+      "to": 223
      }
     },
     {
@@ -14030,7 +14030,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 287
+      "to": 226
      },
      "plate": false,
      "camera": {
@@ -14060,7 +14060,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 287
+      "to": 226
      }
     },
     {
@@ -14080,7 +14080,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 287
+      "to": 226
      }
     },
     {
@@ -14100,7 +14100,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 287
+      "to": 226
      }
     }
    ],
@@ -14119,7 +14119,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 284
+      "to": 223
      },
      "basis": "element",
      "plate": true
@@ -14138,7 +14138,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 287
+      "to": 226
      },
      "basis": "element"
     },
@@ -14156,7 +14156,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 287
+      "to": 226
      },
      "basis": "element",
      "plate": true
@@ -14175,7 +14175,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 287
+      "to": 226
      },
      "basis": "element",
      "plate": true
@@ -14194,7 +14194,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 287
+      "to": 226
      },
      "basis": "element",
      "plate": true
@@ -14231,7 +14231,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 334
+      "to": 338
      }
     },
     {
@@ -14246,7 +14246,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "plate": false,
      "camera": {
@@ -14271,7 +14271,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      }
     },
     {
@@ -14291,7 +14291,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 337
+      "to": 341
      }
     },
     {
@@ -14307,7 +14307,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "drawFrames": {
       "from": 3,
@@ -14434,7 +14434,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 334
+      "to": 338
      },
      "basis": "element",
      "plate": true
@@ -14453,7 +14453,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "basis": "element"
     },
@@ -14471,7 +14471,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "basis": "element",
      "plate": true
@@ -14490,7 +14490,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 337
+      "to": 341
      },
      "basis": "element",
      "plate": true
@@ -14509,7 +14509,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "basis": "element"
     },
@@ -14527,7 +14527,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "basis": "exact"
     },
@@ -14545,7 +14545,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "basis": "exact"
     },
@@ -14563,7 +14563,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "basis": "exact"
     },
@@ -14581,7 +14581,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "basis": "exact"
     },
@@ -14599,7 +14599,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "basis": "exact"
     },
@@ -14617,7 +14617,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "basis": "exact"
     },
@@ -14635,7 +14635,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "basis": "exact"
     },
@@ -14653,7 +14653,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "basis": "exact"
     },
@@ -14671,7 +14671,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "basis": "exact"
     },
@@ -14689,7 +14689,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 337
+      "to": 341
      },
      "basis": "padded-extent"
     }
@@ -14725,7 +14725,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 440
+      "to": 392
      }
     },
     {
@@ -14740,7 +14740,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 443
+      "to": 395
      },
      "plate": false,
      "camera": {
@@ -14765,7 +14765,7 @@
         "blur": 0
        },
        {
-        "at": 14.78,
+        "at": 13.18,
         "scale": 1.13,
         "x": 1,
         "y": 0,
@@ -14787,8 +14787,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 114,
-      "to": 443
+      "from": 107,
+      "to": 395
      }
     },
     {
@@ -14807,8 +14807,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 119,
-      "to": 443
+      "from": 112,
+      "to": 395
      }
     },
     {
@@ -14824,8 +14824,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 159,
-      "to": 443
+      "from": 143,
+      "to": 395
      }
     },
     {
@@ -14844,8 +14844,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 164,
-      "to": 443
+      "from": 148,
+      "to": 395
      }
     }
    ],
@@ -14864,7 +14864,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 440
+      "to": 392
      },
      "basis": "element",
      "plate": true
@@ -14883,7 +14883,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 443
+      "to": 395
      },
      "basis": "element"
     },
@@ -14900,8 +14900,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 114,
-      "to": 443
+      "from": 107,
+      "to": 395
      },
      "basis": "element",
      "plate": true
@@ -14919,8 +14919,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 119,
-      "to": 443
+      "from": 112,
+      "to": 395
      },
      "basis": "element",
      "plate": true
@@ -14938,8 +14938,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 159,
-      "to": 443
+      "from": 143,
+      "to": 395
      },
      "basis": "element",
      "plate": true
@@ -14957,8 +14957,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 164,
-      "to": 443
+      "from": 148,
+      "to": 395
      },
      "basis": "element",
      "plate": true
@@ -14995,7 +14995,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 92
+      "to": 74
      }
     },
     {
@@ -15010,7 +15010,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 95
+      "to": 77
      },
      "plate": false,
      "camera": {
@@ -15040,7 +15040,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 95
+      "to": 77
      }
     },
     {
@@ -15060,7 +15060,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 95
+      "to": 77
      },
      "lines": [
       "COUNTERPART PAID THE REST"
@@ -15103,7 +15103,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 92
+      "to": 74
      },
      "basis": "element",
      "plate": true
@@ -15122,7 +15122,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 95
+      "to": 77
      },
      "basis": "element"
     },
@@ -15140,7 +15140,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 95
+      "to": 77
      },
      "basis": "element",
      "plate": true
@@ -15159,7 +15159,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 95
+      "to": 77
      },
      "basis": "element",
      "plate": true
@@ -15175,7 +15175,7 @@
      "id": "E26_67:credit",
      "shot_id": "E26_67",
      "kind": "credit",
-     "text": "Unknown author Unknown author",
+     "text": "Wikimedia Commons",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -15191,12 +15191,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 500.51,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 387
+      "to": 356
      }
     },
     {
@@ -15211,7 +15211,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 390
+      "to": 359
      },
      "plate": false,
      "camera": {
@@ -15241,7 +15241,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 390
+      "to": 359
      }
     },
     {
@@ -15261,7 +15261,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 390
+      "to": 359
      }
     },
     {
@@ -15281,7 +15281,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 390
+      "to": 359
      }
     }
    ],
@@ -15295,12 +15295,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 500.51,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 387
+      "to": 356
      },
      "basis": "element",
      "plate": true
@@ -15319,7 +15319,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 390
+      "to": 359
      },
      "basis": "element"
     },
@@ -15337,7 +15337,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 390
+      "to": 359
      },
      "basis": "element",
      "plate": true
@@ -15356,7 +15356,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 390
+      "to": 359
      },
      "basis": "element",
      "plate": true
@@ -15375,7 +15375,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 390
+      "to": 359
      },
      "basis": "element",
      "plate": true
@@ -15412,7 +15412,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 309
+      "to": 272
      }
     },
     {
@@ -15427,7 +15427,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 312
+      "to": 275
      },
      "plate": false,
      "camera": {
@@ -15452,7 +15452,7 @@
         "blur": 0
        },
        {
-        "at": 10.4,
+        "at": 9.18,
         "scale": 1.13,
         "x": 1,
         "y": 0,
@@ -15474,8 +15474,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 222,
-      "to": 312
+      "from": 192,
+      "to": 275
      }
     },
     {
@@ -15494,8 +15494,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 227,
-      "to": 312
+      "from": 197,
+      "to": 275
      }
     },
     {
@@ -15511,8 +15511,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 180,
-      "to": 312
+      "from": 158,
+      "to": 275
      }
     },
     {
@@ -15531,8 +15531,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 185,
-      "to": 312
+      "from": 162,
+      "to": 275
      }
     }
    ],
@@ -15551,7 +15551,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 309
+      "to": 272
      },
      "basis": "element",
      "plate": true
@@ -15570,7 +15570,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 312
+      "to": 275
      },
      "basis": "element"
     },
@@ -15587,8 +15587,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 222,
-      "to": 312
+      "from": 192,
+      "to": 275
      },
      "basis": "element",
      "plate": true
@@ -15606,8 +15606,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 227,
-      "to": 312
+      "from": 197,
+      "to": 275
      },
      "basis": "element",
      "plate": true
@@ -15625,8 +15625,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 180,
-      "to": 312
+      "from": 158,
+      "to": 275
      },
      "basis": "element",
      "plate": true
@@ -15644,8 +15644,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 185,
-      "to": 312
+      "from": 162,
+      "to": 275
      },
      "basis": "element",
      "plate": true
@@ -15682,7 +15682,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 303
+      "to": 281
      }
     },
     {
@@ -15697,7 +15697,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 306
+      "to": 284
      },
      "plate": false,
      "camera": {
@@ -15727,7 +15727,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 306
+      "to": 284
      }
     },
     {
@@ -15747,7 +15747,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 306
+      "to": 284
      }
     },
     {
@@ -15767,7 +15767,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 306
+      "to": 284
      }
     }
    ],
@@ -15786,7 +15786,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 303
+      "to": 281
      },
      "basis": "element",
      "plate": true
@@ -15805,7 +15805,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 306
+      "to": 284
      },
      "basis": "element"
     },
@@ -15823,7 +15823,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 306
+      "to": 284
      },
      "basis": "element",
      "plate": true
@@ -15842,7 +15842,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 306
+      "to": 284
      },
      "basis": "element",
      "plate": true
@@ -15861,7 +15861,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 306
+      "to": 284
      },
      "basis": "element",
      "plate": true
@@ -15898,7 +15898,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 196
+      "to": 173
      }
     },
     {
@@ -15913,7 +15913,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 199
+      "to": 176
      },
      "plate": false,
      "camera": {
@@ -15943,7 +15943,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 199
+      "to": 176
      }
     },
     {
@@ -15963,7 +15963,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 199
+      "to": 176
      },
      "lines": [
       "CONTAINMENT BY LEDGER"
@@ -16002,7 +16002,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 196
+      "to": 173
      },
      "basis": "element",
      "plate": true
@@ -16021,7 +16021,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 199
+      "to": 176
      },
      "basis": "element"
     },
@@ -16039,7 +16039,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 199
+      "to": 176
      },
      "basis": "element",
      "plate": true
@@ -16058,7 +16058,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 199
+      "to": 176
      },
      "basis": "element",
      "plate": true
@@ -16095,7 +16095,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 221
+      "to": 210
      }
     },
     {
@@ -16110,7 +16110,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 224
+      "to": 213
      },
      "plate": false,
      "camera": {
@@ -16135,7 +16135,7 @@
         "blur": 0
        },
        {
-        "at": 7.46,
+        "at": 7.1,
         "scale": 1.13,
         "x": 1,
         "y": 0,
@@ -16157,8 +16157,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 37,
-      "to": 224
+      "from": 34,
+      "to": 213
      }
     },
     {
@@ -16177,8 +16177,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 41,
-      "to": 224
+      "from": 39,
+      "to": 213
      }
     },
     {
@@ -16194,8 +16194,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 12,
-      "to": 224
+      "from": 13,
+      "to": 213
      }
     },
     {
@@ -16214,8 +16214,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 16,
-      "to": 224
+      "from": 18,
+      "to": 213
      }
     }
    ],
@@ -16234,7 +16234,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 221
+      "to": 210
      },
      "basis": "element",
      "plate": true
@@ -16253,7 +16253,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 224
+      "to": 213
      },
      "basis": "element"
     },
@@ -16270,8 +16270,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 37,
-      "to": 224
+      "from": 34,
+      "to": 213
      },
      "basis": "element",
      "plate": true
@@ -16289,8 +16289,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 41,
-      "to": 224
+      "from": 39,
+      "to": 213
      },
      "basis": "element",
      "plate": true
@@ -16308,8 +16308,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 12,
-      "to": 224
+      "from": 13,
+      "to": 213
      },
      "basis": "element",
      "plate": true
@@ -16327,8 +16327,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 16,
-      "to": 224
+      "from": 18,
+      "to": 213
      },
      "basis": "element",
      "plate": true
@@ -16344,7 +16344,7 @@
      "id": "E26_72:credit",
      "shot_id": "E26_72",
      "kind": "credit",
-     "text": "Rc1959",
+     "text": "Hebenstreit",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -16360,12 +16360,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 149.91,
+      "w": 200.72,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 272
+      "to": 219
      }
     },
     {
@@ -16380,7 +16380,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 275
+      "to": 222
      },
      "plate": false,
      "camera": {
@@ -16405,7 +16405,7 @@
         "blur": 0
        },
        {
-        "at": 9.16,
+        "at": 7.4,
         "scale": 1.13,
         "x": 1,
         "y": 0,
@@ -16427,8 +16427,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 77,
-      "to": 275
+      "from": 69,
+      "to": 222
      }
     },
     {
@@ -16447,8 +16447,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 82,
-      "to": 275
+      "from": 74,
+      "to": 222
      }
     },
     {
@@ -16464,8 +16464,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 103,
-      "to": 275
+      "from": 95,
+      "to": 222
      }
     },
     {
@@ -16484,8 +16484,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 108,
-      "to": 275
+      "from": 99,
+      "to": 222
      }
     }
    ],
@@ -16499,12 +16499,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 149.91,
+      "w": 200.72,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 272
+      "to": 219
      },
      "basis": "element",
      "plate": true
@@ -16523,7 +16523,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 275
+      "to": 222
      },
      "basis": "element"
     },
@@ -16540,8 +16540,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 77,
-      "to": 275
+      "from": 69,
+      "to": 222
      },
      "basis": "element",
      "plate": true
@@ -16559,8 +16559,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 82,
-      "to": 275
+      "from": 74,
+      "to": 222
      },
      "basis": "element",
      "plate": true
@@ -16578,8 +16578,8 @@
       "h": 74.98
      },
      "frames": {
-      "from": 103,
-      "to": 275
+      "from": 95,
+      "to": 222
      },
      "basis": "element",
      "plate": true
@@ -16597,8 +16597,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 108,
-      "to": 275
+      "from": 99,
+      "to": 222
      },
      "basis": "element",
      "plate": true
@@ -16635,7 +16635,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 321
+      "to": 315
      }
     },
     {
@@ -16650,7 +16650,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 324
+      "to": 318
      },
      "plate": false,
      "camera": {
@@ -16675,7 +16675,7 @@
         "blur": 0
        },
        {
-        "at": 10.8,
+        "at": 10.61,
         "scale": 1.13,
         "x": 1,
         "y": 0,
@@ -16697,8 +16697,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 62,
-      "to": 324
+      "from": 61,
+      "to": 318
      }
     },
     {
@@ -16717,8 +16717,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 67,
-      "to": 324
+      "from": 66,
+      "to": 318
      }
     },
     {
@@ -16735,7 +16735,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 324
+      "to": 318
      }
     },
     {
@@ -16755,7 +16755,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 324
+      "to": 318
      }
     }
    ],
@@ -16774,7 +16774,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 321
+      "to": 315
      },
      "basis": "element",
      "plate": true
@@ -16793,7 +16793,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 324
+      "to": 318
      },
      "basis": "element"
     },
@@ -16810,8 +16810,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 62,
-      "to": 324
+      "from": 61,
+      "to": 318
      },
      "basis": "element",
      "plate": true
@@ -16829,8 +16829,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 67,
-      "to": 324
+      "from": 66,
+      "to": 318
      },
      "basis": "element",
      "plate": true
@@ -16849,7 +16849,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 324
+      "to": 318
      },
      "basis": "element",
      "plate": true
@@ -16868,7 +16868,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 324
+      "to": 318
      },
      "basis": "element",
      "plate": true
@@ -16905,7 +16905,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 151
+      "to": 136
      }
     },
     {
@@ -16920,7 +16920,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 154
+      "to": 139
      },
      "plate": false,
      "camera": {
@@ -16950,7 +16950,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 154
+      "to": 139
      }
     },
     {
@@ -16970,7 +16970,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 154
+      "to": 139
      }
     },
     {
@@ -16990,7 +16990,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 154
+      "to": 139
      }
     }
    ],
@@ -17009,7 +17009,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 151
+      "to": 136
      },
      "basis": "element",
      "plate": true
@@ -17028,7 +17028,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 154
+      "to": 139
      },
      "basis": "element"
     },
@@ -17046,7 +17046,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 154
+      "to": 139
      },
      "basis": "element",
      "plate": true
@@ -17065,7 +17065,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 154
+      "to": 139
      },
      "basis": "element",
      "plate": true
@@ -17084,7 +17084,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 154
+      "to": 139
      },
      "basis": "element",
      "plate": true
@@ -17121,7 +17121,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 277
+      "to": 257
      }
     },
     {
@@ -17136,7 +17136,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "plate": false,
      "camera": {
@@ -17161,7 +17161,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      }
     },
     {
@@ -17181,7 +17181,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 280
+      "to": 260
      }
     },
     {
@@ -17197,7 +17197,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "drawFrames": {
       "from": 3,
@@ -17229,10 +17229,10 @@
       ],
       "labels": [
        {
-        "text": "$8",
-        "x": 373.96,
+        "text": "$8B",
+        "x": 362.12,
         "y": 167.32,
-        "w": 37.42,
+        "w": 61.08,
         "fontKey": "garamond700",
         "size": 36,
         "color": "#f2ece1",
@@ -17253,10 +17253,10 @@
         "role": "axis-label"
        },
        {
-        "text": "$4.5",
-        "x": 926.62,
+        "text": "$4.5B",
+        "x": 914.79,
         "y": 461.13,
-        "w": 66.75,
+        "w": 90.42,
         "fontKey": "garamond700",
         "size": 36,
         "color": "#f2ece1",
@@ -17324,7 +17324,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 277
+      "to": 257
      },
      "basis": "element",
      "plate": true
@@ -17343,7 +17343,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "basis": "element"
     },
@@ -17361,7 +17361,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "basis": "element",
      "plate": true
@@ -17380,7 +17380,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 280
+      "to": 260
      },
      "basis": "element",
      "plate": true
@@ -17399,7 +17399,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "basis": "element"
     },
@@ -17410,14 +17410,14 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 373.96,
+      "x": 362.12,
       "y": 167.32,
-      "w": 37.42,
+      "w": 61.08,
       "h": 46.98
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "basis": "exact"
     },
@@ -17435,7 +17435,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "basis": "exact"
     },
@@ -17446,14 +17446,14 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 926.62,
+      "x": 914.79,
       "y": 461.13,
-      "w": 66.75,
+      "w": 90.42,
       "h": 46.98
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "basis": "exact"
     },
@@ -17471,7 +17471,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "basis": "exact"
     },
@@ -17489,7 +17489,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "basis": "exact"
     },
@@ -17507,7 +17507,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "basis": "exact"
     },
@@ -17525,7 +17525,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "basis": "exact"
     },
@@ -17543,7 +17543,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "basis": "exact"
     },
@@ -17561,7 +17561,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "basis": "exact"
     },
@@ -17579,7 +17579,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 280
+      "to": 260
      },
      "basis": "padded-extent"
     }
@@ -17615,7 +17615,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 175
+      "to": 134
      }
     },
     {
@@ -17630,7 +17630,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 178
+      "to": 137
      },
      "plate": false,
      "camera": {
@@ -17655,7 +17655,7 @@
         "blur": 0
        },
        {
-        "at": 5.92,
+        "at": 4.56,
         "scale": 1.13,
         "x": 1,
         "y": 0,
@@ -17677,8 +17677,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 40,
-      "to": 178
+      "from": 30,
+      "to": 137
      }
     },
     {
@@ -17697,8 +17697,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 44,
-      "to": 178
+      "from": 34,
+      "to": 137
      }
     },
     {
@@ -17715,7 +17715,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 178
+      "to": 137
      }
     },
     {
@@ -17735,7 +17735,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 178
+      "to": 137
      }
     }
    ],
@@ -17754,7 +17754,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 175
+      "to": 134
      },
      "basis": "element",
      "plate": true
@@ -17773,7 +17773,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 178
+      "to": 137
      },
      "basis": "element"
     },
@@ -17790,8 +17790,8 @@
       "h": 227.95
      },
      "frames": {
-      "from": 40,
-      "to": 178
+      "from": 30,
+      "to": 137
      },
      "basis": "element",
      "plate": true
@@ -17809,8 +17809,8 @@
       "h": 199.95
      },
      "frames": {
-      "from": 44,
-      "to": 178
+      "from": 34,
+      "to": 137
      },
      "basis": "element",
      "plate": true
@@ -17829,7 +17829,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 178
+      "to": 137
      },
      "basis": "element",
      "plate": true
@@ -17848,7 +17848,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 178
+      "to": 137
      },
      "basis": "element",
      "plate": true
@@ -17885,7 +17885,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 125
+      "to": 149
      }
     },
     {
@@ -17900,7 +17900,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 128
+      "to": 152
      },
      "plate": false,
      "camera": {
@@ -17930,7 +17930,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 128
+      "to": 152
      }
     },
     {
@@ -17950,7 +17950,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 128
+      "to": 152
      },
      "lines": [
       "DID IT WORK? MOSTLY, YES."
@@ -17997,7 +17997,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 125
+      "to": 149
      },
      "basis": "element",
      "plate": true
@@ -18016,7 +18016,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 128
+      "to": 152
      },
      "basis": "element"
     },
@@ -18034,7 +18034,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 128
+      "to": 152
      },
      "basis": "element",
      "plate": true
@@ -18053,7 +18053,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 128
+      "to": 152
      },
      "basis": "element",
      "plate": true
@@ -18090,7 +18090,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 306
+      "to": 318
      }
     },
     {
@@ -18105,7 +18105,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 309
+      "to": 321
      },
      "plate": false,
      "camera": {
@@ -18135,7 +18135,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 309
+      "to": 321
      }
     },
     {
@@ -18155,7 +18155,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 309
+      "to": 321
      },
      "lines": [
       "EUROPE DID MOST OF THE REBUILDING"
@@ -18206,7 +18206,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 306
+      "to": 318
      },
      "basis": "element",
      "plate": true
@@ -18225,7 +18225,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 309
+      "to": 321
      },
      "basis": "element"
     },
@@ -18243,7 +18243,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 309
+      "to": 321
      },
      "basis": "element",
      "plate": true
@@ -18262,7 +18262,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 309
+      "to": 321
      },
      "basis": "element",
      "plate": true
@@ -18278,7 +18278,7 @@
      "id": "E26_79:credit",
      "shot_id": "E26_79",
      "kind": "credit",
-     "text": "Bundesministerium für Europa, Integration und Äußeres",
+     "text": "Library of Congress",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -18294,12 +18294,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 772.29,
+      "w": 301.74,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 173
+      "to": 164
      }
     },
     {
@@ -18314,7 +18314,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 176
+      "to": 167
      },
      "plate": false,
      "camera": {
@@ -18344,7 +18344,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 176
+      "to": 167
      }
     },
     {
@@ -18364,7 +18364,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 176
+      "to": 167
      }
     },
     {
@@ -18384,7 +18384,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 176
+      "to": 167
      }
     }
    ],
@@ -18398,12 +18398,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 772.29,
+      "w": 301.74,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 173
+      "to": 164
      },
      "basis": "element",
      "plate": true
@@ -18422,7 +18422,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 176
+      "to": 167
      },
      "basis": "element"
     },
@@ -18440,7 +18440,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 176
+      "to": 167
      },
      "basis": "element",
      "plate": true
@@ -18459,7 +18459,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 176
+      "to": 167
      },
      "basis": "element",
      "plate": true
@@ -18478,7 +18478,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 176
+      "to": 167
      },
      "basis": "element",
      "plate": true
@@ -18494,7 +18494,7 @@
      "id": "E26_80:credit",
      "shot_id": "E26_80",
      "kind": "credit",
-     "text": "Department of State. Agency for International Development. 1961-10/1/1979",
+     "text": "U.S. Department of State / USAID",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -18510,12 +18510,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 1039.91,
+      "w": 494.71,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 232
+      "to": 239
      }
     },
     {
@@ -18530,7 +18530,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 235
+      "to": 242
      },
      "plate": false,
      "camera": {
@@ -18560,7 +18560,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 235
+      "to": 242
      }
     },
     {
@@ -18580,7 +18580,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 235
+      "to": 242
      },
      "lines": [
       "THE GAP BROKE. TRADE RESTARTED."
@@ -18622,12 +18622,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 1039.91,
+      "w": 494.71,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 232
+      "to": 239
      },
      "basis": "element",
      "plate": true
@@ -18646,7 +18646,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 235
+      "to": 242
      },
      "basis": "element"
     },
@@ -18664,7 +18664,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 235
+      "to": 242
      },
      "basis": "element",
      "plate": true
@@ -18683,7 +18683,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 235
+      "to": 242
      },
      "basis": "element",
      "plate": true
@@ -18720,7 +18720,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 272
+      "to": 323
      }
     },
     {
@@ -18735,7 +18735,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 275
+      "to": 326
      },
      "plate": false,
      "camera": {
@@ -18747,8 +18747,8 @@
       "tyTo": 0
      },
      "focal": {
-      "x": 0.208,
-      "y": 0.313
+      "x": 0.676,
+      "y": 0.2
      }
     },
     {
@@ -18764,8 +18764,8 @@
       "h": 156.63
      },
      "frames": {
-      "from": 0,
-      "to": 275
+      "from": 38,
+      "to": 326
      }
     },
     {
@@ -18784,8 +18784,8 @@
       "h": 62.65
      },
      "frames": {
-      "from": 3,
-      "to": 275
+      "from": 42,
+      "to": 326
      }
     },
     {
@@ -18804,8 +18804,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 3,
-      "to": 275
+      "from": 42,
+      "to": 326
      }
     }
    ],
@@ -18824,7 +18824,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 272
+      "to": 323
      },
      "basis": "element",
      "plate": true
@@ -18843,7 +18843,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 275
+      "to": 326
      },
      "basis": "element"
     },
@@ -18860,8 +18860,8 @@
       "h": 156.63
      },
      "frames": {
-      "from": 0,
-      "to": 275
+      "from": 38,
+      "to": 326
      },
      "basis": "element",
      "plate": true
@@ -18879,8 +18879,8 @@
       "h": 62.65
      },
      "frames": {
-      "from": 3,
-      "to": 275
+      "from": 42,
+      "to": 326
      },
      "basis": "element",
      "plate": true
@@ -18898,8 +18898,8 @@
       "h": 46.98
      },
      "frames": {
-      "from": 3,
-      "to": 275
+      "from": 42,
+      "to": 326
      },
      "basis": "element",
      "plate": true
@@ -18936,7 +18936,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 276
+      "to": 224
      }
     },
     {
@@ -18951,7 +18951,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 279
+      "to": 227
      },
      "plate": false,
      "camera": {
@@ -18981,7 +18981,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 279
+      "to": 227
      }
     },
     {
@@ -19001,7 +19001,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 279
+      "to": 227
      },
      "lines": [
       "A PARTNER, NOT A RUIN"
@@ -19048,7 +19048,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 276
+      "to": 224
      },
      "basis": "element",
      "plate": true
@@ -19067,7 +19067,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 279
+      "to": 227
      },
      "basis": "element"
     },
@@ -19085,7 +19085,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 279
+      "to": 227
      },
      "basis": "element",
      "plate": true
@@ -19104,7 +19104,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 279
+      "to": 227
      },
      "basis": "element",
      "plate": true
@@ -19141,7 +19141,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 238
+      "to": 214
      }
     },
     {
@@ -19156,7 +19156,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 241
+      "to": 217
      },
      "plate": false,
      "camera": {
@@ -19186,7 +19186,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 241
+      "to": 217
      }
     },
     {
@@ -19206,7 +19206,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 241
+      "to": 217
      },
      "lines": [
       "FOOD FIRST. THEN FACTORIES."
@@ -19249,7 +19249,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 238
+      "to": 214
      },
      "basis": "element",
      "plate": true
@@ -19268,7 +19268,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 241
+      "to": 217
      },
      "basis": "element"
     },
@@ -19286,7 +19286,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 241
+      "to": 217
      },
      "basis": "element",
      "plate": true
@@ -19305,7 +19305,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 241
+      "to": 217
      },
      "basis": "element",
      "plate": true
@@ -19342,7 +19342,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 216
+      "to": 220
      }
     },
     {
@@ -19357,7 +19357,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 219
+      "to": 223
      },
      "plate": false,
      "camera": {
@@ -19386,8 +19386,8 @@
       "h": 101.31
      },
      "frames": {
-      "from": 30,
-      "to": 219
+      "from": 20,
+      "to": 223
      }
     },
     {
@@ -19406,8 +19406,8 @@
       "h": 77.31
      },
      "frames": {
-      "from": 35,
-      "to": 219
+      "from": 25,
+      "to": 223
      },
      "lines": [
       "THE RECEIPTS WERE THE POINT"
@@ -19418,23 +19418,23 @@
      "wordTimes": [
       {
        "text": "THE",
-       "at": 1.16
+       "at": 0.82
       },
       {
        "text": "RECEIPTS",
-       "at": 1.16
+       "at": 0.82
       },
       {
        "text": "WERE",
-       "at": 1.16
+       "at": 0.82
       },
       {
        "text": "THE",
-       "at": 1.16
+       "at": 0.82
       },
       {
        "text": "POINT",
-       "at": 1.16
+       "at": 0.82
       }
      ]
     }
@@ -19454,7 +19454,7 @@
      },
      "frames": {
       "from": 5,
-      "to": 216
+      "to": 220
      },
      "basis": "element",
      "plate": true
@@ -19473,7 +19473,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 219
+      "to": 223
      },
      "basis": "element"
     },
@@ -19490,8 +19490,8 @@
       "h": 101.31
      },
      "frames": {
-      "from": 30,
-      "to": 219
+      "from": 20,
+      "to": 223
      },
      "basis": "element",
      "plate": true
@@ -19509,8 +19509,8 @@
       "h": 77.31
      },
      "frames": {
-      "from": 35,
-      "to": 219
+      "from": 25,
+      "to": 223
      },
      "basis": "element",
      "plate": true
