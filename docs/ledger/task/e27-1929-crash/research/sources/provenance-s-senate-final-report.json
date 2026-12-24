@@ -1,0 +1,15 @@
+{
+ "schema": "timeledger.source-provenance.v1",
+ "tool": "python urllib fetch (scripts/source_fetch.py absent on this branch; same record shape)",
+ "url": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+ "final_url": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+ "http_status": 200,
+ "response_sha256": "4ad897beedd3df0231dc791b10d82cd4c74286f98183ed9698dfbbe88ca21959",
+ "response_bytes": 43421768,
+ "snapshot_sha256": "2f1d74d201e5fd53421187ccde5dc9dc65ab0e1339a9d2c952aed5dbe75bd769",
+ "excerpt": true,
+ "excerpt_offset": null,
+ "fetched_at": "2026-12-24T17:10:07.516350+00:00",
+ "excerpt_note": "pdftotext excerpt of relevant report pages (pp.166,196-197,206-207,322-323); full 43MB PDF not committed, response hash in provenance",
+ "snapshot_bytes": 20035
+}

@@ -1,0 +1,38 @@
+claim_id,claim,source,status,claim_value
+C01,"Hook legend corrected: Mitchell did NOT walk away/sell before crash; stayed, encouraged buying Sep 1929, joined Oct 24 pool",https://www.federalreservehistory.org/essays/stock-market-crash-of-1929,verified,1929
+C02,"Mitchell from Chelsea Mass, Amherst 1899; took over National City Co 1916; president of bank 1921",https://en.wikipedia.org/wiki/Charles_E._Mitchell,verified,1899; 1916; 1921
+C03,National banks barred from securities dealing directly; affiliate owned by same shareholders,https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,
+C04,Sunshine Charlie nickname for relentless promotion of buying securities,https://en.wikipedia.org/wiki/Charles_E._Mitchell,verified,
+C05,Depositors steered to affiliate salesmen; Senate: violation of fiduciary duty,https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,
+C06,"1929 affiliate personnel 1900, 350 salesmen, offices in 58 cities, 11300 miles private wire (report p167)",https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,350; 58; 1900; 11300; 1929
+C07,Over 10 years National City Co sold avg $1.5B securities/yr to public (p166),https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,1.5; 10; $1.5B
+C08,"1927 departed policy, began selling common stocks to public (p166)",https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,1927
+C09,Salary $25000/yr; management fund 20% net earnings after 8% deduction (p206),https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,"25000; 20; 8; $25,000"
+C10,"Mitchell management funds 1927-29 $3,481,732 excl salary (p206)",https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,3481732; 1927; 1929; $3.48M
+C11,Senate: sharing earnings without losses necessarily warped judgment (p207),https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,
+C12,"Margin typically 10% down, borrow rest, shares as collateral",https://www.federalreservehistory.org/essays/stock-market-crash-of-1929,verified,10; 10%
+C13,Brokers borrowings about $8.5B autumn/Oct 1929,https://www.federalreservehistory.org/essays/stock-market-crash-of-1929,verified,8.5; $8.5B; 1929
+C14,Dow six-fold 63 Aug 1921 to 381 Sep 1929; peak close 381.17 Sep 3 1929,https://www.federalreservehistory.org/essays/stock-market-crash-of-1929,verified,63; 381; 381.17; 1921; 1929; 6
+C15,Mitchell director of Federal Reserve Bank of New York; encouraged equities Sep 1929,https://www.federalreservehistory.org/essays/stock-market-crash-of-1929,verified,1929
+C16,Fed Board Feb 1929 warning against speculative loans / direct pressure from Feb 7,https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt,verified,1929; 7
+C17,"26 Mar 1929 call rates 20%, Mitchell advanced $6M call loans that day",https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt,verified,20; 20%; 6; $6M; 26; 1929
+C18,Mitchell announced $25M for call market; paramount obligation quote verbatim,https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt,verified,25; $25M
+C19,"Carter Glass: Mitchell more responsible than any 50 men (accusation, labelled as such)",https://en.wikipedia.org/wiki/Charles_E._Mitchell,verified,50
+C20,"Oct 24 1929 bankers pool Lamont/Wiggin/Mitchell, Whitney bids blocks above market",https://www.federalreservehistory.org/essays/stock-market-crash-of-1929,verified,24; 1929
+C21,"Oct 28 Dow -nearly 13%, Oct 29 -nearly 12%, mid-Nov almost half lost",https://www.federalreservehistory.org/essays/stock-market-crash-of-1929,verified,13; 12; 28; 29; 13%; 12%
+C22,"Dow 41.22 summer 1932, 89% below peak; pre-crash height Nov 1954",https://www.federalreservehistory.org/essays/stock-market-crash-of-1929,verified,41.22; 89; 89%; 1932; 1954
+C23,"13 Nov 1929 board interest-free officer advances, raised to $2.4M, morale purpose (p196)",https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,13; 1929; 2.4; $2.4M
+C24,~100 officers interest-free loans; by 15 Dec 1930 not over 5% repaid (p196),https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,100; 5; 5%; 1930
+C25,Barrett borrowed $296000 repaid $11000; Olwell $345272 repaid none by hearing (p196),https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,"296000; 11000; 345272; $296,000"
+C26,Employees payroll stock plan $12M obligation not relieved (p197),https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,12; $12M
+C27,"Mitchell sold wife 18300 shares 1929 loss $2,872,305.50, repurchased, paid no income tax 1929 (p322-323)",https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,18300; 2872305.50; 1929; $2.87M; 0
+C28,"Mitchell 1929 income salary+bonuses $1,206,195.02",https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf,verified,1206195.02; 1929; $1.21M
+C29,"Pecora hired Jan 1933; Mitchell testified 21 Feb 1933; National City second largest, leadership in orgy of speculation",https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf,verified,1933; 21
+C30,Mitchell admitted sale frankly for tax purposes; sale of convenience exchange (p322-323),https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,
+C31,"Cuban sugar bad loans, $50M stock issue without investor knowledge",https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf,verified,50; $50M
+C32,"Peruvian bond issues $90M floated, in default; internal risk warnings (p207)",https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,90; $90M
+C33,Mitchell resigned 26 Feb 1933; indicted Mar 1933; acquitted 22 Jun 1933,https://www.fedbar.org/wp-content/uploads/2011/01/coverstory-pdf-1.pdf,verified,26; 1933; 22
+C34,"Civil deficiency $728,709.84 + 50% addition $364,354.92; Helvering 1938 acquittal no bar",https://www.oscn.net/applications/oscn/deliverdocument.asp?citeid=423181,verified,728709.84; 50; 50%; 364354.92; 1938
+C35,Eventually paid about $1.1M taxes and penalties,https://www.fedbar.org/wp-content/uploads/2011/01/coverstory-pdf-1.pdf,verified,1.1; $1.1M
+C36,Securities Act 1933 disclosure; Banking Act 1933 Glass-Steagall separation + deposit insurance; Exchange Act 1934 SEC; Fed margin power,https://www.sec.gov/news/testimony/testarchive/1997/tsty1097.txt,verified,1933; 1934
+C37,Next episode E28 one percent tax (catalogue queue),https://www.federalreservehistory.org/essays/stock-market-crash-of-1929,verified,1; 1%

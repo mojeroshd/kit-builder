@@ -1,0 +1,13 @@
+{
+ "schema": "timeledger.source-provenance.v1",
+ "tool": "python urllib fetch",
+ "url": "https://www.oscn.net/applications/oscn/deliverdocument.asp?citeid=423181",
+ "final_url": "https://www.oscn.net/applications/oscn/deliverdocument.asp?citeid=423181",
+ "http_status": 200,
+ "response_sha256": "a45bb3e16a354db19b48a70f9c6d913350587f927e51754e71024e7ae780a1e6",
+ "response_bytes": 42746,
+ "snapshot_sha256": "a45bb3e16a354db19b48a70f9c6d913350587f927e51754e71024e7ae780a1e6",
+ "excerpt": false,
+ "excerpt_offset": null,
+ "fetched_at": "2026-12-24T17:10:39.450207+00:00"
+}

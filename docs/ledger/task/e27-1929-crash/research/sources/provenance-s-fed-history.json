@@ -1,0 +1,13 @@
+{
+ "schema": "timeledger.source-provenance.v1",
+ "tool": "python urllib fetch (scripts/source_fetch.py absent on this branch; same record shape)",
+ "url": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+ "final_url": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+ "http_status": 200,
+ "response_sha256": "efb78de604bbe7cdc896201718ef63443046a317260ba2e4639fccd31ca5bb71",
+ "response_bytes": 44337,
+ "snapshot_sha256": "efb78de604bbe7cdc896201718ef63443046a317260ba2e4639fccd31ca5bb71",
+ "excerpt": false,
+ "excerpt_offset": null,
+ "fetched_at": "2026-12-24T17:10:01.062004+00:00"
+}

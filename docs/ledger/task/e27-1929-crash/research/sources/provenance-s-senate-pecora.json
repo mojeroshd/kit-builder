@@ -1,0 +1,13 @@
+{
+ "schema": "timeledger.source-provenance.v1",
+ "tool": "python urllib fetch (scripts/source_fetch.py absent on this branch; same record shape)",
+ "url": "https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf",
+ "final_url": "https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf",
+ "http_status": 200,
+ "response_sha256": "183e152850cd7afcf4dfeb264f44f671a8fb4ac5b717b0ec1f8d3243e6b0ab1f",
+ "response_bytes": 51740,
+ "snapshot_sha256": "183e152850cd7afcf4dfeb264f44f671a8fb4ac5b717b0ec1f8d3243e6b0ab1f",
+ "excerpt": false,
+ "excerpt_offset": null,
+ "fetched_at": "2026-12-24T17:10:02.217266+00:00"
+}

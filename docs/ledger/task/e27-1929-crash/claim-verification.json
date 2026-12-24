@@ -1,0 +1,279 @@
+{
+ "schema": "timeledger.claim-verification.v1",
+ "date": "2026-12-24",
+ "episode": 27,
+ "narration_sha256": "2b8d542e831ca09ce841ada235b69b30d4be092c669059da685b6ef7bffd28e0",
+ "claim_ledger": {
+  "artifact": "claim-ledger.csv",
+  "sha256": "aa995415cf4c1c077fe4a5b5ef2177327350b2ea9a3f752a96daf46f3462f03f"
+ },
+ "sources": [
+  {
+   "id": "S-FED-HISTORY",
+   "locator": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+   "snapshot": {
+    "artifact": "research/sources/s-fed-history-snapshot",
+    "sha256": "efb78de604bbe7cdc896201718ef63443046a317260ba2e4639fccd31ca5bb71"
+   },
+   "pinpoint": "Charles E. Mitchell, the president of the National City Bank",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-fed-history.json",
+    "sha256": "66e3e6647ef97fc24b265157e354a5906388505b633d27c94f0f1ad88aa806e5"
+   }
+  },
+  {
+   "id": "S-SENATE-PECORA",
+   "locator": "https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf",
+   "snapshot": {
+    "artifact": "research/sources/s-senate-pecora-snapshot",
+    "sha256": "183e152850cd7afcf4dfeb264f44f671a8fb4ac5b717b0ec1f8d3243e6b0ab1f"
+   },
+   "pinpoint": "second largest bank",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-senate-pecora.json",
+    "sha256": "f950f9f235c42bcd9fb5f742ef5a8bbcacca4e955222b509b44e89ab6e2dffb4"
+   }
+  },
+  {
+   "id": "S-SENATE-FINAL-REPORT",
+   "locator": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "snapshot": {
+    "artifact": "research/sources/s-senate-final-report-snapshot",
+    "sha256": "2f1d74d201e5fd53421187ccde5dc9dc65ab0e1339a9d2c952aed5dbe75bd769"
+   },
+   "pinpoint": "3,481,732",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-senate-final-report.json",
+    "sha256": "8cbc35e02f6b825c251e58ec239a7176f1253814e826556551572b6c62a3df54"
+   }
+  },
+  {
+   "id": "S-FRASER-HAMLIN",
+   "locator": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt",
+   "snapshot": {
+    "artifact": "research/sources/s-fraser-hamlin-snapshot",
+    "sha256": "dd7393f29bbff9ee2608e14d34261a310da8674dce6763b2e251eac5a869c3d4"
+   },
+   "pinpoint": "paramount to any",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-fraser-hamlin.json",
+    "sha256": "825f8f786f995d2391dbe68f8a4fa94f6f36adce2df203f1380fd3355ef21a1e"
+   }
+  },
+  {
+   "id": "S-HELVERING",
+   "locator": "https://www.oscn.net/applications/oscn/deliverdocument.asp?citeid=423181",
+   "snapshot": {
+    "artifact": "research/sources/s-helvering-snapshot",
+    "sha256": "a45bb3e16a354db19b48a70f9c6d913350587f927e51754e71024e7ae780a1e6"
+   },
+   "pinpoint": "728,709.84",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-helvering.json",
+    "sha256": "0bfe88d703549567af5102ee7e2eabbd1528e34af9547b9530872b1ac74031a9"
+   }
+  },
+  {
+   "id": "S-FRASER-HEARING-19330302",
+   "locator": "http://fraser.stlouisfed.org/docs/publications/sensep/sensep_19330302.pdf",
+   "snapshot": {
+    "artifact": "research/sources/s-fraser-hearing-19330302-snapshot",
+    "sha256": "b13aa2cabf1c8bb99f6374c3b75fdc773a5997ed124209cb4da25572536737ee"
+   },
+   "pinpoint": "FURTHER TESTIMONY OF CHARLES E. MITCHELL",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-fraser-hearing-19330302.json",
+    "sha256": "499d0884628cdd473ab556d9169498879ec26763427f398b666a011a1dcc7516"
+   }
+  }
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "verdict": "supported",
+   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+  },
+  {
+   "id": "C02",
+   "verdict": "supported",
+   "source_evidence": "https://en.wikipedia.org/wiki/Charles_E._Mitchell"
+  },
+  {
+   "id": "C03",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C04",
+   "verdict": "supported",
+   "source_evidence": "https://en.wikipedia.org/wiki/Charles_E._Mitchell"
+  },
+  {
+   "id": "C05",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C06",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C07",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C08",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C09",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C10",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C11",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C12",
+   "verdict": "supported",
+   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+  },
+  {
+   "id": "C13",
+   "verdict": "supported",
+   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+  },
+  {
+   "id": "C14",
+   "verdict": "supported",
+   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+  },
+  {
+   "id": "C15",
+   "verdict": "supported",
+   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+  },
+  {
+   "id": "C16",
+   "verdict": "supported",
+   "source_evidence": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt"
+  },
+  {
+   "id": "C17",
+   "verdict": "supported",
+   "source_evidence": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt"
+  },
+  {
+   "id": "C18",
+   "verdict": "supported",
+   "source_evidence": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt"
+  },
+  {
+   "id": "C19",
+   "verdict": "supported",
+   "source_evidence": "https://en.wikipedia.org/wiki/Charles_E._Mitchell"
+  },
+  {
+   "id": "C20",
+   "verdict": "supported",
+   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+  },
+  {
+   "id": "C21",
+   "verdict": "supported",
+   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+  },
+  {
+   "id": "C22",
+   "verdict": "supported",
+   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+  },
+  {
+   "id": "C23",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C24",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C25",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C26",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C27",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C28",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf"
+  },
+  {
+   "id": "C29",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf"
+  },
+  {
+   "id": "C30",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C31",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf"
+  },
+  {
+   "id": "C32",
+   "verdict": "supported",
+   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+  },
+  {
+   "id": "C33",
+   "verdict": "supported",
+   "source_evidence": "https://www.fedbar.org/wp-content/uploads/2011/01/coverstory-pdf-1.pdf"
+  },
+  {
+   "id": "C34",
+   "verdict": "supported",
+   "source_evidence": "https://www.oscn.net/applications/oscn/deliverdocument.asp?citeid=423181"
+  },
+  {
+   "id": "C35",
+   "verdict": "supported",
+   "source_evidence": "https://www.fedbar.org/wp-content/uploads/2011/01/coverstory-pdf-1.pdf"
+  },
+  {
+   "id": "C36",
+   "verdict": "supported",
+   "source_evidence": "https://www.sec.gov/news/testimony/testarchive/1997/tsty1097.txt"
+  },
+  {
+   "id": "C37",
+   "verdict": "supported",
+   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+  }
+ ],
+ "unresolved": [],
+ "hook_honesty": "Hook verbatim per locked packaging; immediately corrected in narration sentence 2-4. Mitchell did not walk away before crash: Fed History Sep 1929 encouragement + Oct 24 pool; wife sale after crash for tax (Senate report p322-323); resigned 26 Feb 1933."
+}
