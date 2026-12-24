@@ -1,13 +1,13 @@
 {
  "episode": "E27",
  "fps": 30,
- "timing_status": "from ASR cues",
+ "timing_status": "from narration-alignment.json master 586.39s (mp3 sha256 42c5f94d)",
  "shots": [
   {
    "shot_id": "E27_01",
    "start": 0.0,
-   "end": 8.22,
-   "duration_s": 8.22,
+   "end": 8.06,
+   "duration_s": 8.06,
    "narration": {
     "cue_id": "E27_001",
     "cue_ids": [
@@ -35,7 +35,7 @@
       0.1,
       0.8
      ],
-     "out": 8.22
+     "out": 8.06
     }
    },
    "asset_id": "e27-001-n101",
@@ -46,9 +46,9 @@
   },
   {
    "shot_id": "E27_02",
-   "start": 8.22,
-   "end": 14.94,
-   "duration_s": 6.72,
+   "start": 8.06,
+   "end": 14.98,
+   "duration_s": 6.92,
    "narration": {
     "cue_id": "E27_002",
     "cue_ids": [
@@ -77,7 +77,7 @@
       0.05,
       0.9
      ],
-     "out": 6.72,
+     "out": 6.92,
      "headline": true
     }
    },
@@ -89,9 +89,9 @@
   },
   {
    "shot_id": "E27_03",
-   "start": 14.94,
-   "end": 22.42,
-   "duration_s": 7.48,
+   "start": 14.98,
+   "end": 23.16,
+   "duration_s": 8.18,
    "narration": {
     "cue_id": "E27_004",
     "cue_ids": [
@@ -118,7 +118,7 @@
       0.4,
       0.9
      ],
-     "out": 7.48
+     "out": 8.18
     },
     "label": {
      "text": "THE HOOK",
@@ -126,7 +126,7 @@
       0.4,
       0.9
      ],
-     "out": 7.48
+     "out": 8.18
     }
    },
    "asset_id": "e27-003-c013",
@@ -137,9 +137,9 @@
   },
   {
    "shot_id": "E27_04",
-   "start": 22.42,
-   "end": 28.08,
-   "duration_s": 5.66,
+   "start": 23.16,
+   "end": 28.8,
+   "duration_s": 5.64,
    "narration": {
     "cue_id": "E27_005",
     "cue_ids": [
@@ -167,7 +167,7 @@
       0.05,
       0.9
      ],
-     "out": 5.66,
+     "out": 5.64,
      "headline": true
     }
    },
@@ -179,9 +179,9 @@
   },
   {
    "shot_id": "E27_05",
-   "start": 28.08,
-   "end": 34.76,
-   "duration_s": 6.68,
+   "start": 28.8,
+   "end": 36.28,
+   "duration_s": 7.48,
    "narration": {
     "cue_id": "E27_006",
     "cue_ids": [
@@ -210,7 +210,7 @@
       0.1,
       0.8
      ],
-     "out": 6.68
+     "out": 7.48
     }
    },
    "asset_id": "e27-005-n106",
@@ -221,9 +221,9 @@
   },
   {
    "shot_id": "E27_06",
-   "start": 34.76,
-   "end": 38.74,
-   "duration_s": 3.98,
+   "start": 36.28,
+   "end": 39.36,
+   "duration_s": 3.08,
    "narration": {
     "cue_id": "E27_008",
     "cue_ids": [
@@ -251,7 +251,7 @@
       0.1,
       0.8
      ],
-     "out": 3.98
+     "out": 3.08
     }
    },
    "asset_id": "e27-006-n103",
@@ -262,9 +262,9 @@
   },
   {
    "shot_id": "E27_07",
-   "start": 38.74,
-   "end": 48.22,
-   "duration_s": 9.48,
+   "start": 39.36,
+   "end": 48.12,
+   "duration_s": 8.76,
    "narration": {
     "cue_id": "E27_009",
     "cue_ids": [
@@ -292,7 +292,7 @@
       0.05,
       0.9
      ],
-     "out": 9.48,
+     "out": 8.76,
      "headline": true
     }
    },
@@ -304,9 +304,9 @@
   },
   {
    "shot_id": "E27_08",
-   "start": 48.22,
-   "end": 53.98,
-   "duration_s": 5.76,
+   "start": 48.12,
+   "end": 54.34,
+   "duration_s": 6.22,
    "narration": {
     "cue_id": "E27_010",
     "cue_ids": [
@@ -334,7 +334,7 @@
       0.1,
       0.8
      ],
-     "out": 5.76
+     "out": 6.22
     }
    },
    "asset_id": "e27-008-l015",
@@ -345,9 +345,9 @@
   },
   {
    "shot_id": "E27_09",
-   "start": 53.98,
-   "end": 61.96,
-   "duration_s": 7.98,
+   "start": 54.34,
+   "end": 60.76,
+   "duration_s": 6.42,
    "narration": {
     "cue_id": "E27_011",
     "cue_ids": [
@@ -374,7 +374,7 @@
       0.4,
       0.9
      ],
-     "out": 7.98
+     "out": 6.42
     },
     "label": {
      "text": "THE SALESMAN",
@@ -382,7 +382,7 @@
       0.4,
       0.9
      ],
-     "out": 7.98
+     "out": 6.42
     }
    },
    "asset_id": "e27-009-c178",
@@ -393,9 +393,9 @@
   },
   {
    "shot_id": "E27_10",
-   "start": 61.96,
-   "end": 70.931,
-   "duration_s": 8.971,
+   "start": 60.76,
+   "end": 68.32,
+   "duration_s": 7.56,
    "narration": {
     "cue_id": "E27_012",
     "cue_ids": [
@@ -424,7 +424,7 @@
       0.1,
       0.8
      ],
-     "out": 8.97
+     "out": 7.559
     }
    },
    "asset_id": "e27-010-n105",
@@ -435,9 +435,9 @@
   },
   {
    "shot_id": "E27_11",
-   "start": 70.931,
-   "end": 82.371,
-   "duration_s": 11.44,
+   "start": 68.32,
+   "end": 79.06,
+   "duration_s": 10.74,
    "narration": {
     "cue_id": "E27_014",
     "cue_ids": [
@@ -466,7 +466,7 @@
       0.1,
       0.8
      ],
-     "out": 11.44
+     "out": 10.74
     }
    },
    "asset_id": "e27-011-n108",
@@ -477,9 +477,9 @@
   },
   {
    "shot_id": "E27_12",
-   "start": 82.371,
-   "end": 94.091,
-   "duration_s": 11.72,
+   "start": 79.06,
+   "end": 90.02,
+   "duration_s": 10.96,
    "narration": {
     "cue_id": "E27_016",
     "cue_ids": [
@@ -507,7 +507,7 @@
       0.4,
       0.9
      ],
-     "out": 11.72
+     "out": 10.96
     },
     "label": {
      "text": "THE SALESMAN",
@@ -515,7 +515,7 @@
       0.4,
       0.9
      ],
-     "out": 11.72
+     "out": 10.96
     }
    },
    "asset_id": "e27-012-n107",
@@ -526,9 +526,9 @@
   },
   {
    "shot_id": "E27_13",
-   "start": 94.091,
-   "end": 100.611,
-   "duration_s": 6.52,
+   "start": 90.02,
+   "end": 96.2,
+   "duration_s": 6.18,
    "narration": {
     "cue_id": "E27_018",
     "cue_ids": [
@@ -556,7 +556,7 @@
       0.1,
       0.8
      ],
-     "out": 6.52
+     "out": 6.18
     }
    },
    "asset_id": "e27-013-c089",
@@ -567,9 +567,9 @@
   },
   {
    "shot_id": "E27_14",
-   "start": 100.611,
-   "end": 107.611,
-   "duration_s": 7.0,
+   "start": 96.2,
+   "end": 102.2,
+   "duration_s": 6.0,
    "narration": {
     "cue_id": "E27_019",
     "cue_ids": [
@@ -597,7 +597,7 @@
       0.05,
       0.9
      ],
-     "out": 7.0,
+     "out": 6.0,
      "headline": true
     }
    },
@@ -609,9 +609,9 @@
   },
   {
    "shot_id": "E27_15",
-   "start": 107.611,
-   "end": 112.931,
-   "duration_s": 5.32,
+   "start": 102.2,
+   "end": 108.1,
+   "duration_s": 5.9,
    "narration": {
     "cue_id": "E27_020",
     "cue_ids": [
@@ -639,7 +639,7 @@
       0.1,
       0.8
      ],
-     "out": 5.32
+     "out": 5.9
     }
    },
    "asset_id": "e27-015-c091",
@@ -650,9 +650,9 @@
   },
   {
    "shot_id": "E27_16",
-   "start": 112.931,
-   "end": 119.591,
-   "duration_s": 6.66,
+   "start": 108.1,
+   "end": 113.94,
+   "duration_s": 5.84,
    "narration": {
     "cue_id": "E27_021",
     "cue_ids": [
@@ -680,7 +680,7 @@
       0.1,
       0.8
      ],
-     "out": 6.66
+     "out": 5.84
     }
    },
    "asset_id": "e27-016-c015",
@@ -691,8 +691,8 @@
   },
   {
    "shot_id": "E27_17",
-   "start": 119.591,
-   "end": 128.011,
+   "start": 113.94,
+   "end": 122.36,
    "duration_s": 8.42,
    "narration": {
     "cue_id": "E27_022",
@@ -734,9 +734,9 @@
   },
   {
    "shot_id": "E27_18",
-   "start": 128.011,
-   "end": 134.311,
-   "duration_s": 6.3,
+   "start": 122.36,
+   "end": 129.04,
+   "duration_s": 6.68,
    "narration": {
     "cue_id": "E27_024",
     "cue_ids": [
@@ -763,7 +763,7 @@
       0.4,
       0.9
      ],
-     "out": 6.3
+     "out": 6.68
     },
     "label": {
      "text": "THE SALESMAN",
@@ -771,7 +771,7 @@
       0.4,
       0.9
      ],
-     "out": 6.3
+     "out": 6.68
     }
    },
    "asset_id": "e27-018-l153",
@@ -782,9 +782,9 @@
   },
   {
    "shot_id": "E27_19",
-   "start": 134.311,
-   "end": 140.571,
-   "duration_s": 6.26,
+   "start": 129.04,
+   "end": 134.1,
+   "duration_s": 5.06,
    "narration": {
     "cue_id": "E27_025",
     "cue_ids": [
@@ -813,7 +813,7 @@
       0.05,
       0.9
      ],
-     "out": 6.26,
+     "out": 5.06,
      "headline": true
     }
    },
@@ -825,9 +825,9 @@
   },
   {
    "shot_id": "E27_20",
-   "start": 140.571,
-   "end": 147.102,
-   "duration_s": 6.531,
+   "start": 134.1,
+   "end": 141.08,
+   "duration_s": 6.98,
    "narration": {
     "cue_id": "E27_027",
     "cue_ids": [
@@ -855,7 +855,7 @@
       0.1,
       0.8
      ],
-     "out": 6.53
+     "out": 6.979
     }
    },
    "asset_id": "e27-020-n102",
@@ -866,9 +866,9 @@
   },
   {
    "shot_id": "E27_21",
-   "start": 147.102,
-   "end": 158.262,
-   "duration_s": 11.16,
+   "start": 141.08,
+   "end": 152.626,
+   "duration_s": 11.546,
    "narration": {
     "cue_id": "E27_028",
     "cue_ids": [
@@ -895,7 +895,7 @@
       0.4,
       0.9
      ],
-     "out": 11.16
+     "out": 11.546
     },
     "label": {
      "text": "THE SALESMAN",
@@ -903,7 +903,7 @@
       0.4,
       0.9
      ],
-     "out": 11.16
+     "out": 11.546
     }
    },
    "asset_id": "e27-021-n111",
@@ -914,9 +914,9 @@
   },
   {
    "shot_id": "E27_22",
-   "start": 158.262,
-   "end": 164.282,
-   "duration_s": 6.02,
+   "start": 152.626,
+   "end": 159.246,
+   "duration_s": 6.62,
    "narration": {
     "cue_id": "E27_029",
     "cue_ids": [
@@ -945,7 +945,7 @@
       0.05,
       0.9
      ],
-     "out": 6.02,
+     "out": 6.62,
      "headline": true
     }
    },
@@ -957,9 +957,9 @@
   },
   {
    "shot_id": "E27_23",
-   "start": 164.282,
-   "end": 167.402,
-   "duration_s": 3.12,
+   "start": 159.246,
+   "end": 162.866,
+   "duration_s": 3.62,
    "narration": {
     "cue_id": "E27_031",
     "cue_ids": [
@@ -987,7 +987,7 @@
       0.1,
       0.8
      ],
-     "out": 3.12
+     "out": 3.62
     }
    },
    "asset_id": "e27-023-n112",
@@ -998,9 +998,9 @@
   },
   {
    "shot_id": "E27_24",
-   "start": 167.402,
-   "end": 175.022,
-   "duration_s": 7.62,
+   "start": 162.866,
+   "end": 171.346,
+   "duration_s": 8.48,
    "narration": {
     "cue_id": "E27_032",
     "cue_ids": [
@@ -1028,7 +1028,7 @@
       0.4,
       0.9
      ],
-     "out": 7.62
+     "out": 8.48
     },
     "label": {
      "text": "THE BORROWED-MONEY MACHINE",
@@ -1036,7 +1036,7 @@
       0.4,
       0.9
      ],
-     "out": 7.62
+     "out": 8.48
     }
    },
    "asset_id": "e27-024-l133",
@@ -1047,9 +1047,9 @@
   },
   {
    "shot_id": "E27_25",
-   "start": 175.022,
-   "end": 180.042,
-   "duration_s": 5.02,
+   "start": 171.346,
+   "end": 176.566,
+   "duration_s": 5.22,
    "narration": {
     "cue_id": "E27_034",
     "cue_ids": [
@@ -1077,7 +1077,7 @@
       0.1,
       0.8
      ],
-     "out": 5.02
+     "out": 5.22
     }
    },
    "asset_id": "e27-025-l129",
@@ -1088,9 +1088,9 @@
   },
   {
    "shot_id": "E27_26",
-   "start": 180.042,
-   "end": 189.602,
-   "duration_s": 9.56,
+   "start": 176.566,
+   "end": 185.806,
+   "duration_s": 9.24,
    "narration": {
     "cue_id": "E27_035",
     "cue_ids": [
@@ -1119,7 +1119,7 @@
       0.1,
       0.8
      ],
-     "out": 9.56
+     "out": 9.24
     }
    },
    "asset_id": "e27-026-n113",
@@ -1130,9 +1130,9 @@
   },
   {
    "shot_id": "E27_27",
-   "start": 189.602,
-   "end": 200.042,
-   "duration_s": 10.44,
+   "start": 185.806,
+   "end": 197.086,
+   "duration_s": 11.28,
    "narration": {
     "cue_id": "E27_037",
     "cue_ids": [
@@ -1160,7 +1160,7 @@
       0.4,
       0.9
      ],
-     "out": 10.44
+     "out": 11.28
     },
     "label": {
      "text": "THE BORROWED-MONEY MACHINE",
@@ -1168,7 +1168,7 @@
       0.4,
       0.9
      ],
-     "out": 10.44
+     "out": 11.28
     }
    },
    "asset_id": "e27-027-c011",
@@ -1179,9 +1179,9 @@
   },
   {
    "shot_id": "E27_28",
-   "start": 200.042,
-   "end": 209.942,
-   "duration_s": 9.9,
+   "start": 197.086,
+   "end": 207.286,
+   "duration_s": 10.2,
    "narration": {
     "cue_id": "E27_039",
     "cue_ids": [
@@ -1209,7 +1209,7 @@
       0.1,
       0.8
      ],
-     "out": 9.9
+     "out": 10.2
     }
    },
    "asset_id": "e27-028-l045",
@@ -1220,9 +1220,9 @@
   },
   {
    "shot_id": "E27_29",
-   "start": 209.942,
-   "end": 219.592,
-   "duration_s": 9.65,
+   "start": 207.286,
+   "end": 216.026,
+   "duration_s": 8.74,
    "narration": {
     "cue_id": "E27_040",
     "cue_ids": [
@@ -1252,7 +1252,7 @@
       0.05,
       0.9
      ],
-     "out": 9.65,
+     "out": 8.74,
      "headline": true
     }
    },
@@ -1264,9 +1264,9 @@
   },
   {
    "shot_id": "E27_30",
-   "start": 219.592,
-   "end": 226.592,
-   "duration_s": 7.0,
+   "start": 216.026,
+   "end": 223.226,
+   "duration_s": 7.2,
    "narration": {
     "cue_id": "E27_043",
     "cue_ids": [
@@ -1294,7 +1294,7 @@
       0.1,
       0.8
      ],
-     "out": 7.0
+     "out": 7.2
     }
    },
    "asset_id": "e27-030-n115",
@@ -1305,9 +1305,9 @@
   },
   {
    "shot_id": "E27_31",
-   "start": 226.592,
-   "end": 232.012,
-   "duration_s": 5.42,
+   "start": 223.226,
+   "end": 229.086,
+   "duration_s": 5.86,
    "narration": {
     "cue_id": "E27_044",
     "cue_ids": [
@@ -1335,7 +1335,7 @@
       0.1,
       0.8
      ],
-     "out": 5.42
+     "out": 5.86
     }
    },
    "asset_id": "e27-031-n116",
@@ -1346,9 +1346,9 @@
   },
   {
    "shot_id": "E27_32",
-   "start": 232.012,
-   "end": 240.652,
-   "duration_s": 8.64,
+   "start": 229.086,
+   "end": 237.866,
+   "duration_s": 8.78,
    "narration": {
     "cue_id": "E27_045",
     "cue_ids": [
@@ -1377,7 +1377,7 @@
       0.05,
       0.9
      ],
-     "out": 8.64,
+     "out": 8.78,
      "headline": true
     }
    },
@@ -1389,9 +1389,9 @@
   },
   {
    "shot_id": "E27_33",
-   "start": 240.652,
-   "end": 251.352,
-   "duration_s": 10.7,
+   "start": 237.866,
+   "end": 248.706,
+   "duration_s": 10.84,
    "narration": {
     "cue_id": "E27_047",
     "cue_ids": [
@@ -1418,7 +1418,7 @@
       0.4,
       0.9
      ],
-     "out": 10.7
+     "out": 10.84
     },
     "label": {
      "text": "THE BORROWED-MONEY MACHINE",
@@ -1426,7 +1426,7 @@
       0.4,
       0.9
      ],
-     "out": 10.7
+     "out": 10.84
     }
    },
    "asset_id": "e27-033-l033",
@@ -1437,9 +1437,9 @@
   },
   {
    "shot_id": "E27_34",
-   "start": 251.352,
-   "end": 256.392,
-   "duration_s": 5.04,
+   "start": 248.706,
+   "end": 253.306,
+   "duration_s": 4.6,
    "narration": {
     "cue_id": "E27_048",
     "cue_ids": [
@@ -1467,7 +1467,7 @@
       0.05,
       0.9
      ],
-     "out": 5.04,
+     "out": 4.6,
      "headline": true
     }
    },
@@ -1479,9 +1479,9 @@
   },
   {
    "shot_id": "E27_35",
-   "start": 256.392,
-   "end": 262.872,
-   "duration_s": 6.48,
+   "start": 253.306,
+   "end": 258.786,
+   "duration_s": 5.48,
    "narration": {
     "cue_id": "E27_049",
     "cue_ids": [
@@ -1509,7 +1509,7 @@
       0.1,
       0.8
      ],
-     "out": 6.48
+     "out": 5.48
     }
    },
    "asset_id": "e27-035-l058",
@@ -1520,9 +1520,9 @@
   },
   {
    "shot_id": "E27_36",
-   "start": 262.872,
-   "end": 267.012,
-   "duration_s": 4.14,
+   "start": 258.786,
+   "end": 263.006,
+   "duration_s": 4.22,
    "narration": {
     "cue_id": "E27_050",
     "cue_ids": [
@@ -1549,7 +1549,7 @@
       0.4,
       0.9
      ],
-     "out": 4.14
+     "out": 4.22
     },
     "label": {
      "text": "THE BORROWED-MONEY MACHINE",
@@ -1557,7 +1557,7 @@
       0.4,
       0.9
      ],
-     "out": 4.14
+     "out": 4.22
     }
    },
    "asset_id": "e27-036-l057",
@@ -1568,9 +1568,9 @@
   },
   {
    "shot_id": "E27_37",
-   "start": 267.012,
-   "end": 275.372,
-   "duration_s": 8.36,
+   "start": 263.006,
+   "end": 271.026,
+   "duration_s": 8.02,
    "narration": {
     "cue_id": "E27_051",
     "cue_ids": [
@@ -1598,7 +1598,7 @@
       0.05,
       0.9
      ],
-     "out": 8.36,
+     "out": 8.02,
      "headline": true
     }
    },
@@ -1610,9 +1610,9 @@
   },
   {
    "shot_id": "E27_38",
-   "start": 275.372,
-   "end": 283.232,
-   "duration_s": 7.86,
+   "start": 271.026,
+   "end": 278.966,
+   "duration_s": 7.94,
    "narration": {
     "cue_id": "E27_052",
     "cue_ids": [
@@ -1640,7 +1640,7 @@
       0.1,
       0.8
      ],
-     "out": 7.86
+     "out": 7.94
     }
    },
    "asset_id": "e27-038-c007",
@@ -1651,9 +1651,9 @@
   },
   {
    "shot_id": "E27_39",
-   "start": 283.232,
-   "end": 288.17,
-   "duration_s": 4.938,
+   "start": 278.966,
+   "end": 282.606,
+   "duration_s": 3.64,
    "narration": {
     "cue_id": "E27_053",
     "cue_ids": [
@@ -1680,7 +1680,7 @@
       0.4,
       0.9
      ],
-     "out": 4.94
+     "out": 3.641
     },
     "label": {
      "text": "THE BORROWED-MONEY MACHINE",
@@ -1688,7 +1688,7 @@
       0.4,
       0.9
      ],
-     "out": 4.94
+     "out": 3.641
     }
    },
    "asset_id": "e27-039-l160",
@@ -1699,9 +1699,9 @@
   },
   {
    "shot_id": "E27_40",
-   "start": 288.17,
-   "end": 294.69,
-   "duration_s": 6.52,
+   "start": 282.606,
+   "end": 290.506,
+   "duration_s": 7.9,
    "narration": {
     "cue_id": "E27_054",
     "cue_ids": [
@@ -1729,7 +1729,7 @@
       0.1,
       0.8
      ],
-     "out": 6.52
+     "out": 7.9
     }
    },
    "asset_id": "e27-040-c003",
@@ -1740,9 +1740,9 @@
   },
   {
    "shot_id": "E27_41",
-   "start": 294.69,
-   "end": 298.65,
-   "duration_s": 3.96,
+   "start": 290.506,
+   "end": 295.492,
+   "duration_s": 4.986,
    "narration": {
     "cue_id": "E27_055",
     "cue_ids": [
@@ -1770,7 +1770,7 @@
       0.1,
       0.8
      ],
-     "out": 3.96
+     "out": 4.986
     }
    },
    "asset_id": "e27-041-l044",
@@ -1781,9 +1781,9 @@
   },
   {
    "shot_id": "E27_42",
-   "start": 298.65,
-   "end": 304.27,
-   "duration_s": 5.62,
+   "start": 295.492,
+   "end": 301.752,
+   "duration_s": 6.26,
    "narration": {
     "cue_id": "E27_056",
     "cue_ids": [
@@ -1813,7 +1813,7 @@
       0.05,
       0.9
      ],
-     "out": 5.62,
+     "out": 6.26,
      "headline": true
     }
    },
@@ -1825,8 +1825,8 @@
   },
   {
    "shot_id": "E27_43",
-   "start": 304.27,
-   "end": 310.55,
+   "start": 301.752,
+   "end": 308.032,
    "duration_s": 6.28,
    "narration": {
     "cue_id": "E27_059",
@@ -1866,9 +1866,9 @@
   },
   {
    "shot_id": "E27_44",
-   "start": 310.55,
-   "end": 318.51,
-   "duration_s": 7.96,
+   "start": 308.032,
+   "end": 314.532,
+   "duration_s": 6.5,
    "narration": {
     "cue_id": "E27_060",
     "cue_ids": [
@@ -1897,7 +1897,7 @@
       0.05,
       0.9
      ],
-     "out": 7.96,
+     "out": 6.5,
      "headline": true
     }
    },
@@ -1909,9 +1909,9 @@
   },
   {
    "shot_id": "E27_45",
-   "start": 318.51,
-   "end": 323.09,
-   "duration_s": 4.58,
+   "start": 314.532,
+   "end": 320.992,
+   "duration_s": 6.46,
    "narration": {
     "cue_id": "E27_062",
     "cue_ids": [
@@ -1938,7 +1938,7 @@
       0.4,
       0.9
      ],
-     "out": 4.58
+     "out": 6.46
     },
     "label": {
      "text": "BLACK OCTOBER",
@@ -1946,7 +1946,7 @@
       0.4,
       0.9
      ],
-     "out": 4.58
+     "out": 6.46
     }
    },
    "asset_id": "e27-045-c006",
@@ -1957,9 +1957,9 @@
   },
   {
    "shot_id": "E27_46",
-   "start": 323.09,
-   "end": 326.69,
-   "duration_s": 3.6,
+   "start": 320.992,
+   "end": 325.032,
+   "duration_s": 4.04,
    "narration": {
     "cue_id": "E27_063",
     "cue_ids": [
@@ -1987,7 +1987,7 @@
       0.1,
       0.8
      ],
-     "out": 3.6
+     "out": 4.04
     }
    },
    "asset_id": "e27-046-l039",
@@ -1998,9 +1998,9 @@
   },
   {
    "shot_id": "E27_47",
-   "start": 326.69,
-   "end": 333.97,
-   "duration_s": 7.28,
+   "start": 325.032,
+   "end": 333.731,
+   "duration_s": 8.699,
    "narration": {
     "cue_id": "E27_064",
     "cue_ids": [
@@ -2028,21 +2028,21 @@
       0.05,
       0.9
      ],
-     "out": 7.28,
+     "out": 8.699,
      "headline": true
     }
    },
-   "asset_id": "e27-047-c005",
+   "asset_id": "e27-047-n120",
    "asset": {
-    "file": "e27-047-c005.jpg"
+    "file": "e27-047-n120.jpg"
    },
    "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_48",
-   "start": 333.97,
-   "end": 338.07,
-   "duration_s": 4.1,
+   "start": 333.731,
+   "end": 338.632,
+   "duration_s": 4.901,
    "narration": {
     "cue_id": "E27_065",
     "cue_ids": [
@@ -2070,20 +2070,20 @@
       0.1,
       0.8
      ],
-     "out": 4.1
+     "out": 4.901
     }
    },
-   "asset_id": "e27-048-c037",
+   "asset_id": "e27-048-l144",
    "asset": {
-    "file": "e27-048-c037.jpg"
+    "file": "e27-048-l144.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_49",
-   "start": 338.07,
-   "end": 342.23,
-   "duration_s": 4.16,
+   "start": 338.632,
+   "end": 342.731,
+   "duration_s": 4.099,
    "narration": {
     "cue_id": "E27_066",
     "cue_ids": [
@@ -2112,21 +2112,21 @@
       0.05,
       0.9
      ],
-     "out": 4.16,
+     "out": 4.099,
      "headline": true
     }
    },
-   "asset_id": "e27-049-l118",
+   "asset_id": "e27-049-n121",
    "asset": {
-    "file": "e27-049-l118.jpg"
+    "file": "e27-049-n121.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_50",
-   "start": 342.23,
-   "end": 347.41,
-   "duration_s": 5.18,
+   "start": 342.731,
+   "end": 347.532,
+   "duration_s": 4.801,
    "narration": {
     "cue_id": "E27_068",
     "cue_ids": [
@@ -2154,20 +2154,20 @@
       0.1,
       0.8
      ],
-     "out": 5.18
+     "out": 4.801
     }
    },
-   "asset_id": "e27-050-c135",
+   "asset_id": "e27-050-l088",
    "asset": {
-    "file": "e27-050-c135.jpg"
+    "file": "e27-050-l088.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_51",
-   "start": 347.41,
-   "end": 352.27,
-   "duration_s": 4.86,
+   "start": 347.532,
+   "end": 352.171,
+   "duration_s": 4.639,
    "narration": {
     "cue_id": "E27_069",
     "cue_ids": [
@@ -2194,7 +2194,7 @@
       0.4,
       0.9
      ],
-     "out": 4.86
+     "out": 4.639
     },
     "label": {
      "text": "BLACK OCTOBER",
@@ -2202,20 +2202,20 @@
       0.4,
       0.9
      ],
-     "out": 4.86
+     "out": 4.639
     }
    },
-   "asset_id": "e27-051-c136",
+   "asset_id": "e27-051-n122",
    "asset": {
-    "file": "e27-051-c136.jpg"
+    "file": "e27-051-n122.jpg"
    },
    "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_52",
-   "start": 352.27,
-   "end": 360.43,
-   "duration_s": 8.16,
+   "start": 352.171,
+   "end": 359.892,
+   "duration_s": 7.721,
    "narration": {
     "cue_id": "E27_070",
     "cue_ids": [
@@ -2243,21 +2243,21 @@
       0.05,
       0.9
      ],
-     "out": 8.16,
+     "out": 7.721,
      "headline": true
     }
    },
-   "asset_id": "e27-052-l097",
+   "asset_id": "e27-052-n123",
    "asset": {
-    "file": "e27-052-l097.jpg"
+    "file": "e27-052-n123.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_53",
-   "start": 360.43,
-   "end": 368.408,
-   "duration_s": 7.978,
+   "start": 359.892,
+   "end": 369.132,
+   "duration_s": 9.24,
    "narration": {
     "cue_id": "E27_071",
     "cue_ids": [
@@ -2286,20 +2286,20 @@
       0.1,
       0.8
      ],
-     "out": 7.98
+     "out": 9.242
     }
    },
-   "asset_id": "e27-053-l086",
+   "asset_id": "e27-053-n124",
    "asset": {
-    "file": "e27-053-l086.jpg"
+    "file": "e27-053-n124.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_54",
-   "start": 368.408,
-   "end": 374.108,
-   "duration_s": 5.7,
+   "start": 369.132,
+   "end": 374.532,
+   "duration_s": 5.4,
    "narration": {
     "cue_id": "E27_073",
     "cue_ids": [
@@ -2326,7 +2326,7 @@
       0.4,
       0.9
      ],
-     "out": 5.7
+     "out": 5.4
     },
     "label": {
      "text": "TWO KINDS OF RESCUE",
@@ -2334,20 +2334,20 @@
       0.4,
       0.9
      ],
-     "out": 5.7
+     "out": 5.4
     }
    },
-   "asset_id": "e27-054-c048",
+   "asset_id": "e27-054-c098",
    "asset": {
-    "file": "e27-054-c048.jpg"
+    "file": "e27-054-c098.jpg"
    },
    "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_55",
-   "start": 374.108,
-   "end": 379.248,
-   "duration_s": 5.14,
+   "start": 374.532,
+   "end": 379.332,
+   "duration_s": 4.8,
    "narration": {
     "cue_id": "E27_074",
     "cue_ids": [
@@ -2375,20 +2375,20 @@
       0.1,
       0.8
      ],
-     "out": 5.14
+     "out": 4.8
     }
    },
-   "asset_id": "e27-055-l122",
+   "asset_id": "e27-055-l145",
    "asset": {
-    "file": "e27-055-l122.jpg"
+    "file": "e27-055-l145.jpg"
    },
    "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_56",
-   "start": 379.248,
-   "end": 384.408,
-   "duration_s": 5.16,
+   "start": 379.332,
+   "end": 384.171,
+   "duration_s": 4.839,
    "narration": {
     "cue_id": "E27_075",
     "cue_ids": [
@@ -2416,20 +2416,20 @@
       0.1,
       0.8
      ],
-     "out": 5.16
+     "out": 4.839
     }
    },
-   "asset_id": "e27-056-l119",
+   "asset_id": "e27-056-n125",
    "asset": {
-    "file": "e27-056-l119.jpg"
+    "file": "e27-056-n125.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_57",
-   "start": 384.408,
-   "end": 389.888,
-   "duration_s": 5.48,
+   "start": 384.171,
+   "end": 389.731,
+   "duration_s": 5.56,
    "narration": {
     "cue_id": "E27_076",
     "cue_ids": [
@@ -2457,21 +2457,21 @@
       0.05,
       0.9
      ],
-     "out": 5.48,
+     "out": 5.56,
      "headline": true
     }
    },
-   "asset_id": "e27-057-l120",
+   "asset_id": "e27-057-c088",
    "asset": {
-    "file": "e27-057-l120.jpg"
+    "file": "e27-057-c088.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_58",
-   "start": 389.888,
-   "end": 398.488,
-   "duration_s": 8.6,
+   "start": 389.731,
+   "end": 397.952,
+   "duration_s": 8.221,
    "narration": {
     "cue_id": "E27_077",
     "cue_ids": [
@@ -2499,20 +2499,20 @@
       0.1,
       0.8
      ],
-     "out": 8.6
+     "out": 8.221
     }
    },
-   "asset_id": "e27-058-l123",
+   "asset_id": "e27-058-n126",
    "asset": {
-    "file": "e27-058-l123.jpg"
+    "file": "e27-058-n126.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_59",
-   "start": 398.488,
-   "end": 403.388,
-   "duration_s": 4.9,
+   "start": 397.952,
+   "end": 403.611,
+   "duration_s": 5.659,
    "narration": {
     "cue_id": "E27_078",
     "cue_ids": [
@@ -2542,21 +2542,21 @@
       0.05,
       0.9
      ],
-     "out": 4.9,
+     "out": 5.659,
      "headline": true
     }
    },
-   "asset_id": "e27-059-l124",
+   "asset_id": "e27-059-n127",
    "asset": {
-    "file": "e27-059-l124.jpg"
+    "file": "e27-059-n127.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_60",
-   "start": 403.388,
-   "end": 409.308,
-   "duration_s": 5.92,
+   "start": 403.611,
+   "end": 409.051,
+   "duration_s": 5.44,
    "narration": {
     "cue_id": "E27_081",
     "cue_ids": [
@@ -2584,20 +2584,20 @@
       0.1,
       0.8
      ],
-     "out": 5.92
+     "out": 5.44
     }
    },
-   "asset_id": "e27-060-l127",
+   "asset_id": "e27-060-c092",
    "asset": {
-    "file": "e27-060-l127.jpg"
+    "file": "e27-060-c092.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_61",
-   "start": 409.308,
-   "end": 414.548,
-   "duration_s": 5.24,
+   "start": 409.051,
+   "end": 414.671,
+   "duration_s": 5.62,
    "narration": {
     "cue_id": "E27_082",
     "cue_ids": [
@@ -2625,20 +2625,20 @@
       0.1,
       0.8
      ],
-     "out": 5.24
+     "out": 5.62
     }
    },
-   "asset_id": "e27-061-c093",
+   "asset_id": "e27-061-n128",
    "asset": {
-    "file": "e27-061-c093.jpg"
+    "file": "e27-061-n128.jpg"
    },
    "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_62",
-   "start": 414.548,
-   "end": 421.908,
-   "duration_s": 7.36,
+   "start": 414.671,
+   "end": 420.791,
+   "duration_s": 6.12,
    "narration": {
     "cue_id": "E27_083",
     "cue_ids": [
@@ -2667,21 +2667,21 @@
       0.05,
       0.9
      ],
-     "out": 7.36,
+     "out": 6.12,
      "headline": true
     }
    },
-   "asset_id": "e27-062-c095",
+   "asset_id": "e27-062-n129",
    "asset": {
-    "file": "e27-062-c095.jpg"
+    "file": "e27-062-n129.jpg"
    },
    "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_63",
-   "start": 421.908,
-   "end": 429.308,
-   "duration_s": 7.4,
+   "start": 420.791,
+   "end": 426.752,
+   "duration_s": 5.961,
    "narration": {
     "cue_id": "E27_085",
     "cue_ids": [
@@ -2708,7 +2708,7 @@
       0.4,
       0.9
      ],
-     "out": 7.4
+     "out": 5.961
     },
     "label": {
      "text": "TWO KINDS OF RESCUE",
@@ -2716,20 +2716,20 @@
       0.4,
       0.9
      ],
-     "out": 7.4
+     "out": 5.961
     }
    },
-   "asset_id": "e27-063-c106",
+   "asset_id": "e27-063-l038",
    "asset": {
-    "file": "e27-063-c106.jpg"
+    "file": "e27-063-l038.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_64",
-   "start": 429.308,
-   "end": 431.988,
-   "duration_s": 2.68,
+   "start": 426.752,
+   "end": 429.892,
+   "duration_s": 3.14,
    "narration": {
     "cue_id": "E27_086",
     "cue_ids": [
@@ -2757,21 +2757,21 @@
       0.05,
       0.9
      ],
-     "out": 2.68,
+     "out": 3.14,
      "headline": true
     }
    },
-   "asset_id": "e27-064-c110",
+   "asset_id": "e27-064-c001",
    "asset": {
-    "file": "e27-064-c110.jpg"
+    "file": "e27-064-c001.jpg"
    },
    "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_65",
-   "start": 431.988,
-   "end": 438.467,
-   "duration_s": 6.479,
+   "start": 429.892,
+   "end": 436.752,
+   "duration_s": 6.86,
    "narration": {
     "cue_id": "E27_087",
     "cue_ids": [
@@ -2800,20 +2800,20 @@
       0.1,
       0.8
      ],
-     "out": 6.48
+     "out": 6.861
     }
    },
-   "asset_id": "e27-065-c114",
+   "asset_id": "e27-065-n130",
    "asset": {
-    "file": "e27-065-c114.jpg"
+    "file": "e27-065-n130.jpg"
    },
    "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_66",
-   "start": 438.467,
-   "end": 444.707,
-   "duration_s": 6.24,
+   "start": 436.752,
+   "end": 443.517,
+   "duration_s": 6.765,
    "narration": {
     "cue_id": "E27_089",
     "cue_ids": [
@@ -2841,7 +2841,7 @@
       0.1,
       0.8
      ],
-     "out": 6.24
+     "out": 6.765
     }
    },
    "asset_id": "e27-066-c012",
@@ -2852,9 +2852,9 @@
   },
   {
    "shot_id": "E27_67",
-   "start": 444.707,
-   "end": 448.767,
-   "duration_s": 4.06,
+   "start": 443.517,
+   "end": 447.697,
+   "duration_s": 4.18,
    "narration": {
     "cue_id": "E27_090",
     "cue_ids": [
@@ -2882,7 +2882,7 @@
       0.05,
       0.9
      ],
-     "out": 4.06,
+     "out": 4.18,
      "headline": true
     }
    },
@@ -2894,9 +2894,9 @@
   },
   {
    "shot_id": "E27_68",
-   "start": 448.767,
-   "end": 456.727,
-   "duration_s": 7.96,
+   "start": 447.697,
+   "end": 455.417,
+   "duration_s": 7.72,
    "narration": {
     "cue_id": "E27_091",
     "cue_ids": [
@@ -2924,20 +2924,20 @@
       0.1,
       0.8
      ],
-     "out": 7.96
+     "out": 7.72
     }
    },
-   "asset_id": "e27-068-l046",
+   "asset_id": "e27-068-c010",
    "asset": {
-    "file": "e27-068-l046.jpg"
+    "file": "e27-068-c010.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_69",
-   "start": 456.727,
-   "end": 465.587,
-   "duration_s": 8.86,
+   "start": 455.417,
+   "end": 463.937,
+   "duration_s": 8.52,
    "narration": {
     "cue_id": "E27_092",
     "cue_ids": [
@@ -2965,7 +2965,7 @@
       0.4,
       0.9
      ],
-     "out": 8.86
+     "out": 8.52
     },
     "label": {
      "text": "THE RECEIPTS",
@@ -2973,20 +2973,20 @@
       0.4,
       0.9
      ],
-     "out": 8.86
+     "out": 8.52
     }
    },
-   "asset_id": "e27-069-c014",
+   "asset_id": "e27-069-l113",
    "asset": {
-    "file": "e27-069-c014.jpg"
+    "file": "e27-069-l113.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_70",
-   "start": 465.587,
-   "end": 472.147,
-   "duration_s": 6.56,
+   "start": 463.937,
+   "end": 470.377,
+   "duration_s": 6.44,
    "narration": {
     "cue_id": "E27_094",
     "cue_ids": [
@@ -3014,20 +3014,20 @@
       0.1,
       0.8
      ],
-     "out": 6.56
+     "out": 6.44
     }
    },
-   "asset_id": "e27-070-c016",
+   "asset_id": "e27-070-c019",
    "asset": {
-    "file": "e27-070-c016.jpg"
+    "file": "e27-070-c019.jpg"
    },
    "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_71",
-   "start": 472.147,
-   "end": 478.487,
-   "duration_s": 6.34,
+   "start": 470.377,
+   "end": 476.077,
+   "duration_s": 5.7,
    "narration": {
     "cue_id": "E27_095",
     "cue_ids": [
@@ -3055,20 +3055,20 @@
       0.1,
       0.8
      ],
-     "out": 6.34
+     "out": 5.7
     }
    },
-   "asset_id": "e27-071-c018",
+   "asset_id": "e27-071-n131",
    "asset": {
-    "file": "e27-071-c018.jpg"
+    "file": "e27-071-n131.jpg"
    },
    "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_72",
-   "start": 478.487,
-   "end": 484.127,
-   "duration_s": 5.64,
+   "start": 476.077,
+   "end": 480.037,
+   "duration_s": 3.96,
    "narration": {
     "cue_id": "E27_096",
     "cue_ids": [
@@ -3096,21 +3096,21 @@
       0.05,
       0.9
      ],
-     "out": 5.64,
+     "out": 3.96,
      "headline": true
     }
    },
-   "asset_id": "e27-072-c020",
+   "asset_id": "e27-072-c044",
    "asset": {
-    "file": "e27-072-c020.jpg"
+    "file": "e27-072-c044.jpg"
    },
    "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_73",
-   "start": 484.127,
-   "end": 491.507,
-   "duration_s": 7.38,
+   "start": 480.037,
+   "end": 488.157,
+   "duration_s": 8.12,
    "narration": {
     "cue_id": "E27_097",
     "cue_ids": [
@@ -3138,20 +3138,20 @@
       0.1,
       0.8
      ],
-     "out": 7.38
+     "out": 8.12
     }
    },
-   "asset_id": "e27-073-c022",
+   "asset_id": "e27-073-c036",
    "asset": {
-    "file": "e27-073-c022.jpg"
+    "file": "e27-073-c036.jpg"
    },
    "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_74",
-   "start": 491.507,
-   "end": 496.387,
-   "duration_s": 4.88,
+   "start": 488.157,
+   "end": 495.657,
+   "duration_s": 7.5,
    "narration": {
     "cue_id": "E27_098",
     "cue_ids": [
@@ -3179,21 +3179,21 @@
       0.05,
       0.9
      ],
-     "out": 4.88,
+     "out": 7.5,
      "headline": true
     }
    },
-   "asset_id": "e27-074-l053",
+   "asset_id": "e27-074-n132",
    "asset": {
-    "file": "e27-074-l053.jpg"
+    "file": "e27-074-n132.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_75",
-   "start": 496.387,
-   "end": 505.807,
-   "duration_s": 9.42,
+   "start": 495.657,
+   "end": 504.677,
+   "duration_s": 9.02,
    "narration": {
     "cue_id": "E27_099",
     "cue_ids": [
@@ -3222,7 +3222,7 @@
       0.4,
       0.9
      ],
-     "out": 9.42
+     "out": 9.02
     },
     "label": {
      "text": "THE RECEIPTS",
@@ -3230,19 +3230,19 @@
       0.4,
       0.9
      ],
-     "out": 9.42
+     "out": 9.02
     }
    },
-   "asset_id": "e27-075-l105",
+   "asset_id": "e27-075-c026",
    "asset": {
-    "file": "e27-075-l105.jpg"
+    "file": "e27-075-c026.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_76",
-   "start": 505.807,
-   "end": 513.267,
+   "start": 504.677,
+   "end": 512.137,
    "duration_s": 7.46,
    "narration": {
     "cue_id": "E27_102",
@@ -3274,17 +3274,17 @@
      "out": 7.46
     }
    },
-   "asset_id": "e27-076-l106",
+   "asset_id": "e27-076-n133",
    "asset": {
-    "file": "e27-076-l106.jpg"
+    "file": "e27-076-n133.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_77",
-   "start": 513.267,
-   "end": 518.165,
-   "duration_s": 4.898,
+   "start": 512.137,
+   "end": 517.017,
+   "duration_s": 4.88,
    "narration": {
     "cue_id": "E27_103",
     "cue_ids": [
@@ -3312,21 +3312,21 @@
       0.05,
       0.9
      ],
-     "out": 4.9,
+     "out": 4.882,
      "headline": true
     }
    },
-   "asset_id": "e27-077-l108",
+   "asset_id": "e27-077-n134",
    "asset": {
-    "file": "e27-077-l108.jpg"
+    "file": "e27-077-n134.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_78",
-   "start": 518.165,
-   "end": 526.525,
-   "duration_s": 8.36,
+   "start": 517.017,
+   "end": 525.677,
+   "duration_s": 8.66,
    "narration": {
     "cue_id": "E27_104",
     "cue_ids": [
@@ -3356,20 +3356,20 @@
       0.1,
       0.8
      ],
-     "out": 8.36
+     "out": 8.66
     }
    },
-   "asset_id": "e27-078-l111",
+   "asset_id": "e27-078-n135",
    "asset": {
-    "file": "e27-078-l111.jpg"
+    "file": "e27-078-n135.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_79",
-   "start": 526.525,
-   "end": 535.625,
-   "duration_s": 9.1,
+   "start": 525.677,
+   "end": 534.517,
+   "duration_s": 8.84,
    "narration": {
     "cue_id": "E27_107",
     "cue_ids": [
@@ -3398,7 +3398,7 @@
       0.05,
       0.9
      ],
-     "out": 9.1,
+     "out": 8.84,
      "headline": true
     }
    },
@@ -3410,9 +3410,9 @@
   },
   {
    "shot_id": "E27_80",
-   "start": 535.625,
-   "end": 543.605,
-   "duration_s": 7.98,
+   "start": 534.517,
+   "end": 541.997,
+   "duration_s": 7.48,
    "narration": {
     "cue_id": "E27_109",
     "cue_ids": [
@@ -3440,20 +3440,20 @@
       0.1,
       0.8
      ],
-     "out": 7.98
+     "out": 7.48
     }
    },
-   "asset_id": "e27-080-c157",
+   "asset_id": "e27-080-l060",
    "asset": {
-    "file": "e27-080-c157.jpg"
+    "file": "e27-080-l060.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_81",
-   "start": 543.605,
-   "end": 555.765,
-   "duration_s": 12.16,
+   "start": 541.997,
+   "end": 556.077,
+   "duration_s": 14.08,
    "narration": {
     "cue_id": "E27_110",
     "cue_ids": [
@@ -3481,7 +3481,7 @@
       0.4,
       0.9
      ],
-     "out": 12.16
+     "out": 14.08
     },
     "label": {
      "text": "WHAT CHANGED",
@@ -3489,20 +3489,20 @@
       0.4,
       0.9
      ],
-     "out": 12.16
+     "out": 14.08
     }
    },
-   "asset_id": "e27-081-c163",
+   "asset_id": "e27-081-l052",
    "asset": {
-    "file": "e27-081-c163.jpg"
+    "file": "e27-081-l052.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_82",
-   "start": 555.765,
-   "end": 565.565,
-   "duration_s": 9.8,
+   "start": 556.077,
+   "end": 564.817,
+   "duration_s": 8.74,
    "narration": {
     "cue_id": "E27_112",
     "cue_ids": [
@@ -3531,21 +3531,21 @@
       0.05,
       0.9
      ],
-     "out": 9.8,
+     "out": 8.74,
      "headline": true
     }
    },
-   "asset_id": "e27-082-l189",
+   "asset_id": "e27-082-c002",
    "asset": {
-    "file": "e27-082-l189.jpg"
+    "file": "e27-082-c002.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_83",
-   "start": 565.565,
-   "end": 575.565,
-   "duration_s": 10.0,
+   "start": 564.817,
+   "end": 574.317,
+   "duration_s": 9.5,
    "narration": {
     "cue_id": "E27_114",
     "cue_ids": [
@@ -3573,20 +3573,20 @@
       0.1,
       0.8
      ],
-     "out": 10.0
+     "out": 9.5
     }
    },
-   "asset_id": "e27-083-l198",
+   "asset_id": "e27-083-c172",
    "asset": {
-    "file": "e27-083-l198.jpg"
+    "file": "e27-083-c172.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_84",
-   "start": 575.565,
-   "end": 587.65,
-   "duration_s": 12.085,
+   "start": 574.317,
+   "end": 586.39,
+   "duration_s": 12.073,
    "narration": {
     "cue_id": "E27_115",
     "cue_ids": [
@@ -3615,7 +3615,7 @@
       0.4,
       0.9
      ],
-     "out": 12.08
+     "out": 12.068
     },
     "label": {
      "text": "WHAT CHANGED",
@@ -3623,19 +3623,19 @@
       0.4,
       0.9
      ],
-     "out": 12.08
+     "out": 12.068
     }
    },
-   "asset_id": "e27-084-l052",
+   "asset_id": "e27-084-n136",
    "asset": {
-    "file": "e27-084-l052.jpg"
+    "file": "e27-084-n136.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_85",
-   "start": 587.65,
-   "end": 592.65,
+   "start": 586.39,
+   "end": 591.39,
    "duration_s": 5.0,
    "narration": {
     "cue_id": "E27_117"
