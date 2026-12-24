@@ -3,11 +3,11 @@
  "date": "2026-12-24",
  "preflight": {
   "artifact": "build/preflight-record.json",
-  "sha256": "f3dc07845ee8e11f9ce0aa81bff05fe0f1eedd957caa71567b2c0aaa01ec532d"
+  "sha256": "ebd7a25db1143cb7782712537d9005056aacb0bbe1a4ef8a2c317651c00f487c"
  },
  "shotlist": {
   "artifact": "shotlist.json",
   "sha256": "0acb2c3de6f679d52ba1e51d76dda9b2c8048e4f9f86c702b731e73149a895ab"
  },
- "note": "85 scenes, preflight all 15 core layers PASS re-run 2026-12-24 on clean tree bf68b44f (receipt git.dirty=false) for scene_sample reseal; E26_44 item-9 adjudication carries gate-fixed redetection outcome not_found + viewed-crop receipt build/face-crop-E26_44.jpg."
+ "note": "85 scenes, preflight all 15 core layers PASS re-run 2026-12-24 on clean tree f653b006 (receipt git.dirty=false) after pool metadata honesty fix (15 unused flagged candidates pruned, 19 used assets true source dates + viewed identity); E26_44 item-9 adjudication carries gate-fixed redetection outcome not_found + viewed-crop receipt build/face-crop-E26_44.jpg."
 }
