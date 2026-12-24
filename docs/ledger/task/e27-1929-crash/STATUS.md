@@ -1,2 +1,3 @@
-# E27 STATUS — Stage A in progress
-Text lock: narration.md 1606 words, hook verbatim + legend corrected on record. Claims: 37 rows claim-ledger.csv. Next: image pool, shotlist, narration, contact sheet. No render (Stage A only).
+# E27 STATUS — Stage A complete, pre-render package ready (NO render)
+Script 1606 words / 117 sentences, hook verbatim + legend corrected on record. Claims 37. Pool 391 candidates viewed, 84 assigned unique. Shotlist 85 scenes (84 + EndCard NEXT THE 1% TAX). Narration Charon two-part 286.57s + 299.48s, master 587.65s sha256 0683e15d, ASR 117/117 zero prompt-leak, captions 117 cues.
+Pre-render package for 4 reviewers (Neon/Hydrogen/Helium/Qwen): narration.md + build/captions.srt + runtime/e27/voice/narration-master.mp3 + runtime/e27/sheets/assigned-sheet-0..2.jpg + claim-ledger.csv + shotlist.json. Next: parent dispatches pre-render review; render only after verdicts.
