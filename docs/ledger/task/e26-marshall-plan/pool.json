@@ -773,7 +773,7 @@
    "file": "mp-03.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Marshall Plan poster (cropped).JPG",
+   "identity_as_read": "Viewed image: Marshall Plan poster showing European flags arranged as windmill sails above the slogan Whatever the weather we only reach welfare together.",
    "credit": "Wikimedia Commons",
    "content_class": "photograph",
    "license": "Public domain",
@@ -2591,7 +2591,7 @@
    "file": "molotov-03.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Teheran, Iran. Dec. 1943. Standing outside the Russian Embassy, left to right: unidentified British officer, General George C. Marshall, Chief of staff of USA, shaking hands with Sir Archibald Clark Keer, British Ambassador to the USSR, Harry Hopkins, Marshal Stalin's interpreter, Marshal Josef Stalin, Foreign minister Molotov, General Voroshilov. Picture was taken during the Teheran conference",
+   "identity_as_read": "Viewed image: Stalin in military uniform standing outdoors in Tehran beside Molotov and other officials while Marshall shakes hands with a British officer, trees behind.",
    "credit": "Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
@@ -2600,12 +2600,12 @@
    "subject": "Teheran, Iran. Dec. 1943. Standing outside the Russian Embassy, left to right: unidentified British officer, General George C. Marshall, Chief of staff of USA, shaking hands with Sir Archibald Clark Keer, British Ambassador to the USSR, Harry Hopkins, Marshal Stalin's interpreter, Marshal Josef Stalin, Foreign minister Molotov, General Voroshilov. Picture was taken during the Teheran conference",
    "narration_line": "E26_32 \u2014 On the second of July, Soviet foreign minister Vyacheslav Molotov walked out.",
    "depicted_period": [
-    1945,
-    1951
+    1943,
+    1943
    ],
    "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_year": 1943,
+   "source_date_text": "1943-01-01",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -2637,7 +2637,7 @@
    "file": "mp-02.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Europe Plan Marshall. Poster 1947.JPG",
+   "identity_as_read": "Viewed image: Marshall Plan poster with many European national flags streaming like a ship sail above the word Europe and slogan All our colours to the mast.",
    "credit": "Wikimedia Commons",
    "content_class": "photograph",
    "license": "Public domain",
@@ -2699,7 +2699,7 @@
    "file": "r2-refugees-de.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Bundesarchiv Bild 183-R77448, Berlin, Fl\u00fcchtlinge aus dem Osten",
+   "identity_as_read": "Viewed image: German refugees from the east crowded with sacks bundles and suitcases beside a train wagon in Berlin, official standing in doorway.",
    "credit": "Bundesarchiv",
    "content_class": "photograph",
    "license": "CC BY-SA 3.0",
@@ -2709,12 +2709,12 @@
    "license_provenance_note": "Exact licence CC BY-SA 3.0 de on Commons file page",
    "narration_line": "E26_08 \u2014 The bombing survey put the number of homeless German civilians at about seven and a half million.",
    "depicted_period": [
-    1945,
-    1951
+    1944,
+    1946
    ],
    "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_year": 1946,
+   "source_date_text": "1944-1946",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -2726,7 +2726,7 @@
    "file": "r2-london-ruins.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Flying Bomb- V1 Bomb Damage in London, England, UK, 1944 D21224",
+   "identity_as_read": "Viewed image: rescue worker bending over a dog amid V1 flying bomb rubble in London while other workers search destroyed houses behind.",
    "credit": "Ministry of Information / IWM",
    "content_class": "photograph",
    "license": "Public domain",
@@ -2735,12 +2735,12 @@
    "subject": "Flying Bomb- V1 Bomb Damage in London, England, UK, 1944 D21224",
    "narration_line": "E26_09 \u2014 Britain, the victor, had about thirty percent of its homes destroyed or damaged.",
    "depicted_period": [
-    1945,
-    1951
+    1944,
+    1946
    ],
    "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_year": 1944,
+   "source_date_text": "London, England, UK, 1944; pool-full date 1944-1946",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -2752,7 +2752,7 @@
    "file": "r2-berlin-coal.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Bundesarchiv Bild 183-1985-0919-500, Berlin, Holz und Kohle f\u00fcr die Bev\u00f6lkerung, Jan 1946",
+   "identity_as_read": "Viewed image: Berliners gathered around piles of coal and firewood outside a Brennmaterialien fuel shop, women with prams collecting winter fuel.",
    "credit": "Bundesarchiv / Erich O. Krueger",
    "content_class": "photograph",
    "license": "CC BY-SA 3.0",
@@ -2762,12 +2762,12 @@
    "license_provenance_note": "Exact licence CC BY-SA 3.0 de on Commons file page",
    "narration_line": "E26_14 \u2014 Then came the winter of nineteen forty-six to forty-seven.",
    "depicted_period": [
-    1945,
-    1951
+    1944,
+    1946
    ],
    "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_year": 1946,
+   "source_date_text": "Jan 1946; pool-full date 1944-1946",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -2779,7 +2779,7 @@
    "file": "r2-berlin-train.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Bundesarchiv Bild 183-V00023-3, Bei Berlin, Hamstererzug, Sep 1946",
+   "identity_as_read": "Viewed image: crowds of Berlin passengers packed onto and atop a Hamstererzug train at a station, multiple railway tracks in foreground.",
    "credit": "Bundesarchiv / Tarakanow",
    "content_class": "photograph",
    "license": "CC BY-SA 3.0",
@@ -2789,12 +2789,12 @@
    "license_provenance_note": "Exact licence CC BY-SA 3.0 de on Commons file page",
    "narration_line": "E26_15 \u2014 Railroads could not move coal reliably.",
    "depicted_period": [
-    1945,
-    1951
+    1944,
+    1946
    ],
    "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_year": 1946,
+   "source_date_text": "Sep 1946; pool-full date 1944-1946",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -2806,7 +2806,7 @@
    "file": "r2-london-queue.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Britain Queues For Food- Rationing and Food Shortages in Wartime, London, 1945 D25030 (empty shop window)",
+   "identity_as_read": "Viewed image: London customers queueing inside a rationing shop before an empty glass display counter and bare shelves, notice posted on window.",
    "credit": "Ministry of Information / IWM",
    "content_class": "photograph",
    "license": "Public domain",
@@ -2815,12 +2815,12 @@
    "subject": "London rationing empty shop window 1945 D25030",
    "narration_line": "E26_16 \u2014 Londoners endured rationed bread and hours without heat.",
    "depicted_period": [
-    1945,
-    1951
+    1944,
+    1946
    ],
    "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_year": 1945,
+   "source_date_text": "London, 1945; pool-full date 1944-1946",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -2832,7 +2832,7 @@
    "file": "r2-paris-market.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Paris, Spring 1945- Everyday Life in Liberated Paris, France, 1945 D24174 (rationed potatoes)",
+   "identity_as_read": "Viewed image: Paris women buying rationed potatoes and vegetables from a market stall table, vendor weighing produce on scales outdoors.",
    "credit": "Ministry of Information / IWM",
    "content_class": "photograph",
    "license": "Public domain",
@@ -2841,12 +2841,12 @@
    "subject": "Paris, Spring 1945- Everyday Life in Liberated Paris, France, 1945 D24174 (rationed potatoes)",
    "narration_line": "E26_17 \u2014 Paris cut its daily bread ration in half, to two hundred grams.",
    "depicted_period": [
-    1945,
-    1951
+    1944,
+    1946
    ],
    "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_year": 1945,
+   "source_date_text": "Paris, Spring 1945; pool-full date 1944-1946",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -2854,37 +2854,11 @@
    },
    "sha256": "71fedb551603756357b055b6e826187973921a6bc412318f87fedeeb552709cb"
   },
-  "marshall-03": {
-   "file": "marshall-03.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Marshall Plan anniversary A bound report on operation of the Marshall Plan for European recovery on its second anniversary is presented to Gen. George C. Marshall (right), father of the plan, by Secretary of State Dean Acheson (left) and ECA Administrator Paul Hoffman in Washington, April 3.",
-   "credit": "Library of Congress",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://www.loc.gov/item/2013650285/",
-   "source_page_url": "https://www.loc.gov/item/2013650285/",
-   "subject": "Marshall Plan anniversary A bound report on operation of the Marshall Plan for European recovery on its second anniversary is presented to Gen. George C. Marshall (right), father of the plan, by Secretary of State Dean Acheson (left) and ECA Administrator Paul Hoffman in Washington, April 3.",
-   "narration_line": "E26_54 \u2014 Most of the aid was grants, not loans: about eleven point eight two billion dollars in grants against about one point five one billion in loans.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": "1950",
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "marshall-03"
-   },
-   "sha256": "3818e9443e2b0ff7ce6d27f86c82e2e3790e9473fe9e5de4e01e9ce2ab7583c1"
-  },
   "mp-de-05": {
    "file": "mp-de-05.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "ERP Wiederaufbau Recovery Program zu Wiederaufbau Europas Marshall Plan.jpg",
+   "identity_as_read": "Viewed image: enamel ERP sign with stars and red stripes reading Fuer den Wiederaufbau Europas, delivered by the United States of America, mounted on pale wall.",
    "credit": "Ostarrichi",
    "content_class": "photograph",
    "license": "CC BY-SA 4.0",
@@ -2893,12 +2867,12 @@
    "subject": "ERP Wiederaufbau Recovery Program zu Wiederaufbau Europas Marshall Plan.jpg",
    "narration_line": "E26_43 \u2014 A European importer or government then paid the local-currency equivalent into a special counterpart account at home.",
    "depicted_period": [
-    1945,
-    1951
+    2018,
+    2018
    ],
    "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_year": 2018,
+   "source_date_text": "2018-11-06",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -2910,7 +2884,7 @@
    "file": "ironcurtain-01.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "1960 08 Helmstedt Allied Checkpoint Alpha (Grenz\u00fcbergang).jpg",
+   "identity_as_read": "Viewed image: black-and-white snapshot of a family walking toward camera outside the Allied Checkpoint Alpha building at Helmstedt, flag flying above the roof.",
    "credit": "Wikimedia Commons",
    "content_class": "photograph",
    "license": "CC BY-SA 4.0",
@@ -2919,12 +2893,12 @@
    "subject": "1960 08 Helmstedt Allied Checkpoint Alpha (Grenz\u00fcbergang).jpg",
    "narration_line": "E26_35 \u2014 Prague withdrew, Poland stayed away, and the refusal drew the Cold War's economic line across Europe.",
    "depicted_period": [
-    1945,
-    1951
+    1960,
+    1960
    ],
    "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_year": 1960,
+   "source_date_text": "1960-08",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -2932,52 +2906,11 @@
    },
    "sha256": "5fc693ff62d6a0dd3d04772e9dbe66df1015f214719bab28227e390b1de2f8d7"
   },
-  "capitol-03": {
-   "file": "capitol-03.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "The United States Capitol, Washington, D.C., Busy Persons Correspondence Card",
-   "credit": "Library of Congress",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://www.loc.gov/item/2025664131/",
-   "source_page_url": "https://www.loc.gov/item/2025664131/",
-   "subject": "The United States Capitol, Washington, D.C., Busy Persons Correspondence Card",
-   "narration_line": "E26_54 \u2014 Most of the aid was grants, not loans: about eleven point eight two billion dollars in grants against about one point five one billion in loans.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "capitol-03"
-   },
-   "sha256": "c9cd72e5709b851024b2129a69e40e400b9135ae20eeeb921bc5d6dfb4c174c2",
-   "text_block": {
-    "lines": 0,
-    "line_boxes": [],
-    "text": "",
-    "numeric": false,
-    "source_sha256": "c9cd72e5709b851024b2129a69e40e400b9135ae20eeeb921bc5d6dfb4c174c2",
-    "region": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "tool": "measure_text_block/2.11",
-    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
-   }
-  },
   "erp-aid-01": {
    "file": "erp-aid-01.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Can he block it?",
+   "identity_as_read": "Viewed image: cartoon of a muscular Soviet player with hammer-and-sickle shorts reaching to block a basketball labelled Marshall Plan, caption reading Can he block it.",
    "credit": "Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
@@ -2986,12 +2919,12 @@
    "subject": "Can he block it?",
    "narration_line": "E26_79 \u2014 It did not save Eastern Europe or make currencies convertible; that waited until nineteen fifty-eight.",
    "depicted_period": [
-    1945,
-    1951
+    1947,
+    1947
    ],
    "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_year": 1947,
+   "source_date_text": "1947-01-01",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -2999,37 +2932,11 @@
    },
    "sha256": "2c6dcca65db2731283db95e7ae731c8c12a41777f82d9a9a07a98e3667cc4b5e"
   },
-  "molotov-01": {
-   "file": "molotov-01.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "[Russian foreign minister V.M. Molotov, left, with Reichsmarshall Hermann G\u00f6ring, full-length portrait, facing front]",
-   "credit": "Library of Congress",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://www.loc.gov/item/95513431/",
-   "source_page_url": "https://www.loc.gov/item/95513431/",
-   "subject": "[Russian foreign minister V.M. Molotov, left, with Reichsmarshall Hermann G\u00f6ring, full-length portrait, facing front]",
-   "narration_line": "E26_32 \u2014 On the second of July, Soviet foreign minister Vyacheslav Molotov walked out.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "molotov-01"
-   },
-   "sha256": "6d112c879bdc8025cde946ab1304d3460926c7b0c0afaf3512396184606d211e"
-  },
   "mp-de-04": {
    "file": "mp-de-04.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "DBPB 1950 71 Industrieausstellung.jpg",
+   "identity_as_read": "Viewed image: red Deutsche Post postage stamp showing a figure holding a globe marked ERP above the number twenty, Industrieausstellung issue on black background.",
    "credit": "Wikimedia Commons",
    "content_class": "photograph",
    "license": "Public domain",
@@ -3038,12 +2945,12 @@
    "subject": "DBPB 1950 71 Industrieausstellung.jpg",
    "narration_line": "E26_37 \u2014 They formed the Committee of European Economic Cooperation and priced their four-year foreign-exchange need at about twenty-two point four billion dollars.",
    "depicted_period": [
-    1945,
-    1951
+    2008,
+    2008
    ],
    "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_year": 2008,
+   "source_date_text": "2008-10",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -3070,7 +2977,7 @@
    "file": "bidault-02.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Charles de Gaulle - Gouvernement provisoire de la R\u00e9publique fran\u00e7aise.jpg",
+   "identity_as_read": "Viewed image: Charles de Gaulle seated at a long conference table with suited French government ministers, papers and microphones before them, ornate wall panel behind.",
    "credit": "Wikimedia Commons",
    "content_class": "photograph",
    "license": "Public domain",
@@ -3080,11 +2987,11 @@
    "narration_line": "E26_54 \u2014 Most of the aid was grants, not loans: about eleven point eight two billion dollars in grants against about one point five one billion in loans.",
    "depicted_period": [
     1945,
-    1951
+    1945
    ],
-   "line_year": "1948",
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "line_year": 1948,
+   "source_year": 1945,
+   "source_date_text": "1945-11-02",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -3097,142 +3004,6 @@
     "text": "",
     "numeric": false,
     "source_sha256": "289b8f509f1e416d1b773be35e6fdd8924f0318fc265447b96de2ec2a17cbf10",
-    "region": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "tool": "measure_text_block/2.11",
-    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
-   }
-  },
-  "steel-de-01": {
-   "file": "steel-de-01.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Bundesarchiv Bild 101I-635-3966-15, Panzerfabrik in Deutschland.jpg",
-   "credit": "Hebenstreit",
-   "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-635-3966-15,_Panzerfabrik_in_Deutschland.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-635-3966-15,_Panzerfabrik_in_Deutschland.jpg",
-   "subject": "Bundesarchiv Bild 101I-635-3966-15, Panzerfabrik in Deutschland.jpg",
-   "license_provenance_note": "Exact licence CC BY-SA 3.0 de on Commons file page",
-   "narration_line": "E26_72 \u2014 By the end of nineteen fifty-one, industrial production stood thirty-five percent above nineteen thirty-eight.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "steel-de-01"
-   },
-   "sha256": "7fca8b049c8de2715ca11132321ef96ca5047bf593f0859c5c6f2b5e6163dd84",
-   "text_block": {
-    "lines": 0,
-    "line_boxes": [],
-    "text": "",
-    "numeric": false,
-    "source_sha256": "7fca8b049c8de2715ca11132321ef96ca5047bf593f0859c5c6f2b5e6163dd84",
-    "region": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "tool": "measure_text_block/2.11",
-    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
-   }
-  },
-  "stalin-01": {
-   "file": "stalin-01.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Stalin attends Churchill dinner",
-   "credit": "Library of Congress",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://www.loc.gov/item/98506492/",
-   "source_page_url": "https://www.loc.gov/item/98506492/",
-   "subject": "Stalin attends Churchill dinner",
-   "narration_line": "E26_33 \u2014 Moscow rejected a joint program exposing its sphere to Western scrutiny.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "stalin-01"
-   },
-   "sha256": "2089d0884359e89f1bb1e5f14d39a27f367aff479a74bd537d4216df6980cfcb"
-  },
-  "bevin-05": {
-   "file": "bevin-05.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Bevin Attlee H 42138.jpg",
-   "credit": "British Government",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bevin_Attlee_H_42138.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bevin_Attlee_H_42138.jpg",
-   "subject": "Bevin Attlee H 42138.jpg",
-   "narration_line": "E26_54 \u2014 Most of the aid was grants, not loans: about eleven point eight two billion dollars in grants against about one point five one billion in loans.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": "1948",
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "bevin-05"
-   },
-   "sha256": "28e11824e9311fd89e1c1324a1118d24bc02f1a2bb160b9eacd17a2319705c5e"
-  },
-  "steel-de-02": {
-   "file": "steel-de-02.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Bundesarchiv Bild 101I-635-3966-16, Panzerfabrik in Deutschland.jpg",
-   "credit": "Hebenstreit",
-   "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-635-3966-16,_Panzerfabrik_in_Deutschland.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-635-3966-16,_Panzerfabrik_in_Deutschland.jpg",
-   "subject": "Bundesarchiv Bild 101I-635-3966-16, Panzerfabrik in Deutschland.jpg",
-   "license_provenance_note": "Exact licence CC BY-SA 3.0 de on Commons file page",
-   "narration_line": "E26_72 \u2014 By the end of nineteen fifty-one, industrial production stood thirty-five percent above nineteen thirty-eight.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "steel-de-01"
-   },
-   "sha256": "d713e31f63e1b5b9d4f9d20b85f456cbd6e6b1d68e2f49c3d9b6293a3145ead5",
-   "text_block": {
-    "lines": 0,
-    "line_boxes": [],
-    "text": "",
-    "numeric": false,
-    "source_sha256": "d713e31f63e1b5b9d4f9d20b85f456cbd6e6b1d68e2f49c3d9b6293a3145ead5",
     "region": [
      0.0,
      0.0,
@@ -3289,7 +3060,7 @@
    "file": "shipyard-04.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Helgen (Hamburg).jpg",
+   "identity_as_read": "Viewed image: Hamburg shipyard Helgen slipway with huge steel gantry framework over a ship hull under construction beside harbour water.",
    "credit": "Wikimedia Commons",
    "content_class": "photograph",
    "license": "Public domain",
@@ -3298,12 +3069,12 @@
    "subject": "Helgen (Hamburg).jpg",
    "narration_line": "E26_75 \u2014 The dollar deficit fell from more than eight billion dollars in nineteen forty-seven to four point five billion in nineteen forty-nine, and to about half that by nineteen fifty-two.",
    "depicted_period": [
-    1950,
-    1950
+    1910,
+    1910
    ],
    "line_year": 1950,
-   "source_year": 1950,
-   "source_date_text": "1950",
+   "source_year": 1910,
+   "source_date_text": "1910",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; poster flags, no face",
     "checked_on": "2026-12-23",
@@ -3330,7 +3101,7 @@
    "file": "mp-fr-05.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "French Rubber Industry - DPLA - bc5936e6114703990590b5515aad8ca8.jpg",
+   "identity_as_read": "Viewed image: French rubber industry worker in apron operating a large tyre curing press with gauges and open mould inside a factory.",
    "credit": "U.S. Department of State / USAID",
    "content_class": "photograph",
    "license": "Public domain",
@@ -3339,12 +3110,12 @@
    "subject": "French Rubber Industry - DPLA - bc5936e6114703990590b5515aad8ca8.jpg",
    "narration_line": "E26_72 \u2014 By the end of nineteen fifty-one, industrial production stood thirty-five percent above nineteen thirty-eight.",
    "depicted_period": [
-    1945,
-    1951
+    1948,
+    1967
    ],
-   "line_year": "1951",
+   "line_year": 1951,
    "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_date_text": "1948-01-01/1967-12-31",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -3367,37 +3138,11 @@
     "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
    }
   },
-  "marshall-01": {
-   "file": "marshall-01.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "[George Marshall greeting Asaf Ali]",
-   "credit": "Library of Congress",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://www.loc.gov/item/2014649252/",
-   "source_page_url": "https://www.loc.gov/item/2014649252/",
-   "subject": "[George Marshall greeting Asaf Ali]",
-   "narration_line": "E26_81 \u2014 The program formally ended on the thirty-first of December, nineteen fifty-one, six months early, as the Korean War shifted American aid toward rearmament under the Mutual Security Agency.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "marshall-03"
-   },
-   "sha256": "92969e4df820bee3c1149a97bcb8f8075afaf9f958f0570897dac6a450480064"
-  },
   "mp-fr-02": {
    "file": "mp-fr-02.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Corn Shipment) - (Corn Feed Imported Under the Marshall Plan - DPLA - 2256fac5e306cf09debe9667ce457298.jpg",
+   "identity_as_read": "Viewed image: workers unloading sacks of Marshall Plan corn shipment beside freight train cars and a warehouse dock, men handling cargo below.",
    "credit": "U.S. Department of State / USAID",
    "content_class": "photograph",
    "license": "Public domain",
@@ -3406,12 +3151,12 @@
    "subject": "Corn Shipment) - (Corn Feed Imported Under the Marshall Plan - DPLA - 2256fac5e306cf09debe9667ce457298.jpg",
    "narration_line": "E26_81 \u2014 The program formally ended on the thirty-first of December, nineteen fifty-one, six months early, as the Korean War shifted American aid toward rearmament under the Mutual Security Agency.",
    "depicted_period": [
-    1945,
-    1951
+    1948,
+    1967
    ],
    "line_year": 1948,
    "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_date_text": "1948-01-01/1967-12-31",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -3419,63 +3164,11 @@
    },
    "sha256": "226f88b165071a538735dd7108568d6a4e61cd5069eceaba8e1c15e8ac180750"
   },
-  "bevin-09": {
-   "file": "bevin-09.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "British Political Personalities 1936-1945 HU59484.jpg",
-   "credit": "Daily Herald / IWM",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:British_Political_Personalities_1936-1945_HU59484.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:British_Political_Personalities_1936-1945_HU59484.jpg",
-   "subject": "British Political Personalities 1936-1945 HU59484.jpg",
-   "narration_line": "E26_31 \u2014 Britain's Ernest Bevin and France's Georges Bidault invited the Soviet Union to Paris.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "bevin-05"
-   },
-   "sha256": "3ccd77d10e157e98aecd7f1d9746f8099c47f5e3b5cdb19e0e34d0efed981a94"
-  },
-  "bevin-02": {
-   "file": "bevin-02.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Peace between the Americans and the Russians?!! Silly! We cannot afford it!!",
-   "credit": "Library of Congress",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://www.loc.gov/item/2003689147/",
-   "source_page_url": "https://www.loc.gov/item/2003689147/",
-   "subject": "Peace between the Americans and the Russians?!! Silly! We cannot afford it!!",
-   "narration_line": "E26_31 \u2014 Britain's Ernest Bevin and France's Georges Bidault invited the Soviet Union to Paris.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "bevin-05"
-   },
-   "sha256": "5baab82cb570a0f11fe1405a52a0d2a1897c222d7e09210cc4ef541157ffe7e8"
-  },
   "refugees-03": {
    "file": "refugees-03.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Refugees leaving Paris in a panic, June 13, 1940",
+   "identity_as_read": "Viewed image: refugees leaving Paris with bicycles prams and bundles gathered on a broad avenue, Eiffel Tower visible in distant background.",
    "credit": "Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
@@ -3484,12 +3177,12 @@
    "subject": "Refugees leaving Paris in a panic, June 13, 1940",
    "narration_line": "E26_31 \u2014 Britain's Ernest Bevin and France's Georges Bidault invited the Soviet Union to Paris.",
    "depicted_period": [
-    1945,
-    1951
+    1940,
+    1940
    ],
    "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_year": 1940,
+   "source_date_text": "1940-01-01",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
@@ -3497,156 +3190,11 @@
    },
    "sha256": "7d63a04df90dbe843b0b8a99c57dbde78af11b1b83771710b3525f826862007b"
   },
-  "r2-molotov": {
-   "file": "r2-molotov.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "V.M. Molotov TASS Portrait",
-   "credit": "TASS / Wikimedia Commons",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:V.M._Molotov_TASS_Portrait_Trim.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:V.M._Molotov_TASS_Portrait_Trim.jpg",
-   "subject": "Vyacheslav Molotov portrait",
-   "narration_line": "E26_32 \u2014 On the second of July, Soviet foreign minister Vyacheslav Molotov walked out.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "molotov-01"
-   },
-   "sha256": "2e2ce0807f7b6e0ad2aa75bb74fd52f7dfbd6d94f4549860cf7cbc759f55370d"
-  },
-  "stalin-02": {
-   "file": "stalin-02.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "[Joseph Stalin, bust portrait, facing slightly left]",
-   "credit": "Library of Congress",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://www.loc.gov/item/96507314/",
-   "source_page_url": "https://www.loc.gov/item/96507314/",
-   "subject": "[Joseph Stalin, bust portrait, facing slightly left]",
-   "narration_line": "E26_33 \u2014 Moscow rejected a joint program exposing its sphere to Western scrutiny.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "stalin-01"
-   },
-   "sha256": "69206fc9159dd55cc8b6cb72cf21eafde7f250809e9a90c9cbed4e896c054bf5"
-  },
-  "stalin-05": {
-   "file": "stalin-05.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "\"Dawn Over the Motherland\" by Fyodor Shurpin, 1950 (B-W).jpg",
-   "credit": "Wikimedia Commons",
-   "content_class": "photograph",
-   "license": "CC0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:%22Dawn_Over_the_Motherland%22_by_Fyodor_Shurpin,_1950_(B-W).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:%22Dawn_Over_the_Motherland%22_by_Fyodor_Shurpin,_1950_(B-W).jpg",
-   "subject": "\"Dawn Over the Motherland\" by Fyodor Shurpin, 1950 (B-W).jpg",
-   "narration_line": "E26_33 \u2014 Moscow rejected a joint program exposing its sphere to Western scrutiny.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "stalin-01"
-   },
-   "sha256": "29688aff92803fe8a00fda78464b05068bbbd789d1437c2d3b4ee66164592877"
-  },
-  "molotov-09": {
-   "file": "molotov-09.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Foreign-Minister-Molotov-in-conversation-with-Foreign-Minister-Pinay-352131950501.jpg",
-   "credit": "Wikimedia Commons",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Foreign-Minister-Molotov-in-conversation-with-Foreign-Minister-Pinay-352131950501.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Foreign-Minister-Molotov-in-conversation-with-Foreign-Minister-Pinay-352131950501.jpg",
-   "subject": "Foreign-Minister-Molotov-in-conversation-with-Foreign-Minister-Pinay-352131950501.jpg",
-   "narration_line": "E26_32 \u2014 On the second of July, Soviet foreign minister Vyacheslav Molotov walked out.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "molotov-01"
-   },
-   "sha256": "cef5980b0a00d53148b8e6dcc29e23400dd42be327478cae886c47ac1c908fb2"
-  },
-  "hoffman-01": {
-   "file": "hoffman-01.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Motor magnate appears before Monopoly Committee. Washington, D.C., Dec. 6. H.S. Vance, left, Studebaker Corporation Board Chairman, told the Monopoly Committee today that the automobile industry, and american producers in general, do not wish to take advantage of the European war to raise prices. Shown with Vance is Paul G. Hoffman, President of the Studebaker Corporation who also testified",
-   "credit": "Library of Congress",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://www.loc.gov/item/2016876699/",
-   "source_page_url": "https://www.loc.gov/item/2016876699/",
-   "subject": "Motor magnate appears before Monopoly Committee. Washington, D.C., Dec. 6. H.S. Vance, left, Studebaker Corporation Board Chairman, told the Monopoly Committee today that the automobile industry, and american producers in general, do not wish to take advantage of the European war to raise prices. Shown with Vance is Paul G. Hoffman, President of the Studebaker Corporation who also testified",
-   "narration_line": "E26_37 \u2014 They formed the Committee of European Economic Cooperation and priced their four-year foreign-exchange need at about twenty-two point four billion dollars.",
-   "depicted_period": [
-    1945,
-    1951
-   ],
-   "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
-   "face_none": {
-    "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "bidault-02"
-   },
-   "sha256": "6e2d603f288e341f2b4283f65996cdb4a44aa65bd33dc68dcf644eb390f6eb75",
-   "text_block": {
-    "lines": 0,
-    "line_boxes": [],
-    "text": "",
-    "numeric": false,
-    "source_sha256": "ca5d1054e1674af82cd156b9d370037373f8855a30c1fba14885d4d57fdad296",
-    "region": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "tool": "measure_text_block/2.11",
-    "method": "hand measurement 2026-12-23: full-frame visual inspection of backing still; no printed numeric text under plate"
-   }
-  },
   "grain-05": {
    "file": "grain-05.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "0005439 elevator m\u00e1solata.jpg",
+   "identity_as_read": "Viewed image: aged architectural cross-section drawing of a tall grain elevator building with twin towers, internal machinery and silos rendered in ink on tan paper.",
    "credit": "Wikimedia Commons",
    "content_class": "photograph",
    "license": "Public domain",
@@ -3655,12 +3203,12 @@
    "subject": "0005439 elevator m\u00e1solata.jpg",
    "narration_line": "E26_33 \u2014 Moscow rejected a joint program exposing its sphere to Western scrutiny.",
    "depicted_period": [
-    1945,
-    1951
+    1880,
+    1880
    ],
    "line_year": 1948,
-   "source_year": 1948,
-   "source_date_text": "1945-1951",
+   "source_year": 1880,
+   "source_date_text": "1880",
    "face_none": {
     "checked_by": "r2 visual audit 2026-12-23; crowd/group/document backing, no single portrait subject",
     "checked_on": "2026-12-23",
