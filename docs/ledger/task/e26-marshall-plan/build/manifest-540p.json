@@ -2851,7 +2851,7 @@
      "frosted": true,
      "bbox": {
       "x": 695.57,
-      "y": 429.68,
+      "y": 32,
       "w": 232.43,
       "h": 78.32
      },
@@ -2871,7 +2871,7 @@
      "plate": true,
      "bbox": {
       "x": 702.57,
-      "y": 443.18,
+      "y": 45.5,
       "w": 192.02,
       "h": 31.33
      },
@@ -2891,7 +2891,7 @@
      "plate": true,
      "bbox": {
       "x": 702.57,
-      "y": 477.51,
+      "y": 79.83,
       "w": 218.43,
       "h": 23.49
      },
@@ -2947,7 +2947,7 @@
      "space": "frame",
      "bbox": {
       "x": 695.57,
-      "y": 429.68,
+      "y": 32,
       "w": 232.43,
       "h": 78.32
      },
@@ -2966,7 +2966,7 @@
      "space": "frame",
      "bbox": {
       "x": 702.57,
-      "y": 443.18,
+      "y": 45.5,
       "w": 192.02,
       "h": 31.33
      },
@@ -2985,7 +2985,7 @@
      "space": "frame",
      "bbox": {
       "x": 702.57,
-      "y": 477.51,
+      "y": 79.83,
       "w": 218.43,
       "h": 23.49
      },
@@ -3264,9 +3264,9 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1.13,
-      "txFrom": -1,
-      "txTo": 1,
+      "scaleTo": 1,
+      "txFrom": 0,
+      "txTo": 0,
       "tyFrom": 0,
       "tyTo": 0
      },
@@ -6460,13 +6460,13 @@
   },
   {
    "shot_id": "E26_31",
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "elements": [
     {
      "id": "E26_31:credit",
      "shot_id": "E26_31",
      "kind": "credit",
-     "text": "British Government",
+     "text": "Library of Congress",
      "fontKey": "garamond400",
      "fontSize": 15,
      "letterSpacing": 0.3,
@@ -6482,7 +6482,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 151.93,
+      "w": 150.87,
       "h": 28.58
      },
      "frames": {
@@ -6507,28 +6507,28 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
-      "x": 0.246,
-      "y": 0.45
+      "x": 0.5,
+      "y": 0.4
      }
     },
     {
-     "id": "E26_31:card-plate",
+     "id": "E26_31:caption-plate",
      "shot_id": "E26_31",
      "kind": "plate",
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 667.49,
-      "y": 429.68,
-      "w": 260.51,
-      "h": 78.32
+      "x": 231.67,
+      "y": 475.51,
+      "w": 496.66,
+      "h": 32.49
      },
      "frames": {
       "from": 0,
@@ -6536,38 +6536,18 @@
      }
     },
     {
-     "id": "E26_31:card-title",
+     "id": "E26_31:caption",
      "shot_id": "E26_31",
      "kind": "text",
-     "role": "card-title",
-     "text": "ERNEST BEVIN",
-     "fontKey": "playfair700",
-     "fontSize": 23.5,
-     "plate": true,
-     "bbox": {
-      "x": 674.49,
-      "y": 443.18,
-      "w": 178.62,
-      "h": 31.33
-     },
-     "frames": {
-      "from": 3,
-      "to": 158
-     }
-    },
-    {
-     "id": "E26_31:card-subline",
-     "shot_id": "E26_31",
-     "kind": "text",
-     "role": "card-subline",
-     "text": "INVITES MOSCOW TO PARIS",
-     "fontKey": "garamond400i",
+     "role": "caption",
+     "text": "ERNEST BEVIN · INVITES MOSCOW TO PARIS",
+     "fontKey": "garamond700",
      "fontSize": 18,
      "plate": true,
      "bbox": {
-      "x": 674.49,
-      "y": 477.51,
-      "w": 246.51,
+      "x": 239.67,
+      "y": 480.01,
+      "w": 480.66,
       "h": 23.49
      },
      "frames": {
@@ -6586,7 +6566,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 151.93,
+      "w": 150.87,
       "h": 28.58
      },
      "frames": {
@@ -6615,16 +6595,16 @@
      "basis": "element"
     },
     {
-     "id": "E26_31:card-plate",
+     "id": "E26_31:caption-plate",
      "shot_id": "E26_31",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 667.49,
-      "y": 429.68,
-      "w": 260.51,
-      "h": 78.32
+      "x": 231.67,
+      "y": 475.51,
+      "w": 496.66,
+      "h": 32.49
      },
      "frames": {
       "from": 0,
@@ -6634,34 +6614,15 @@
      "plate": true
     },
     {
-     "id": "E26_31:card-title",
+     "id": "E26_31:caption",
      "shot_id": "E26_31",
      "kind": "text",
-     "role": "card-title",
+     "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 674.49,
-      "y": 443.18,
-      "w": 178.62,
-      "h": 31.33
-     },
-     "frames": {
-      "from": 3,
-      "to": 158
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E26_31:card-subline",
-     "shot_id": "E26_31",
-     "kind": "text",
-     "role": "card-subline",
-     "space": "frame",
-     "bbox": {
-      "x": 674.49,
-      "y": 477.51,
-      "w": 246.51,
+      "x": 239.67,
+      "y": 480.01,
+      "w": 480.66,
       "h": 23.49
      },
      "frames": {
@@ -6722,16 +6683,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.13,
-      "scaleTo": 1,
-      "txFrom": 1,
-      "txTo": -1,
+      "scaleFrom": 1,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
-      "x": 0.3,
-      "y": 0.1
+      "x": 0.5,
+      "y": 0.4
      }
     },
     {
@@ -6892,13 +6853,13 @@
   },
   {
    "shot_id": "E26_33",
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "elements": [
     {
      "id": "E26_33:credit",
      "shot_id": "E26_33",
      "kind": "credit",
-     "text": "Library of Congress",
+     "text": "Wikimedia Commons",
      "fontKey": "garamond400",
      "fontSize": 15,
      "letterSpacing": 0.3,
@@ -6914,7 +6875,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 150.87,
+      "w": 164.42,
       "h": 28.58
      },
      "frames": {
@@ -6938,29 +6899,29 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.12,
-      "scaleTo": 1.12,
-      "txFrom": 6,
-      "txTo": -6,
+      "scaleFrom": 1,
+      "scaleTo": 1.25,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
       "x": 0.5,
-      "y": 0.11
+      "y": 0.4
      }
     },
     {
-     "id": "E26_33:statement-plate-0",
+     "id": "E26_33:caption-plate",
      "shot_id": "E26_33",
      "kind": "plate",
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 289.18,
-      "y": 352.67,
-      "w": 381.63,
-      "h": 50.66
+      "x": 339.69,
+      "y": 475.51,
+      "w": 280.62,
+      "h": 32.49
      },
      "frames": {
       "from": 0,
@@ -6968,44 +6929,24 @@
      }
     },
     {
-     "id": "E26_33:statement-0",
+     "id": "E26_33:caption",
      "shot_id": "E26_33",
      "kind": "text",
-     "role": "statement",
+     "role": "caption",
      "text": "NO WESTERN SCRUTINY",
-     "fontKey": "playfair700",
-     "fontSize": 29,
+     "fontKey": "garamond700",
+     "fontSize": 18,
      "plate": true,
      "bbox": {
-      "x": 298.18,
-      "y": 358.67,
-      "w": 363.63,
-      "h": 38.66
+      "x": 347.69,
+      "y": 480.01,
+      "w": 264.62,
+      "h": 23.49
      },
      "frames": {
-      "from": 2,
+      "from": 3,
       "to": 134
-     },
-     "lines": [
-      "NO WESTERN SCRUTINY"
-     ],
-     "align": "center",
-     "zone": "lower",
-     "lineIndex": 0,
-     "wordTimes": [
-      {
-       "text": "NO",
-       "at": 0.05
-      },
-      {
-       "text": "WESTERN",
-       "at": 0.05
-      },
-      {
-       "text": "SCRUTINY",
-       "at": 0.05
-      }
-     ]
+     }
     }
    ],
    "registration": [
@@ -7018,7 +6959,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 150.87,
+      "w": 164.42,
       "h": 28.58
      },
      "frames": {
@@ -7047,16 +6988,16 @@
      "basis": "element"
     },
     {
-     "id": "E26_33:statement-plate-0",
+     "id": "E26_33:caption-plate",
      "shot_id": "E26_33",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 289.18,
-      "y": 352.67,
-      "w": 381.63,
-      "h": 50.66
+      "x": 339.69,
+      "y": 475.51,
+      "w": 280.62,
+      "h": 32.49
      },
      "frames": {
       "from": 0,
@@ -7066,19 +7007,19 @@
      "plate": true
     },
     {
-     "id": "E26_33:statement-0",
+     "id": "E26_33:caption",
      "shot_id": "E26_33",
      "kind": "text",
-     "role": "statement",
+     "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 298.18,
-      "y": 358.67,
-      "w": 363.63,
-      "h": 38.66
+      "x": 347.69,
+      "y": 480.01,
+      "w": 264.62,
+      "h": 23.49
      },
      "frames": {
-      "from": 2,
+      "from": 3,
       "to": 134
      },
      "basis": "element",
@@ -7512,7 +7453,7 @@
      "id": "E26_36:credit",
      "shot_id": "E26_36",
      "kind": "credit",
-     "text": "Ies Spreekmeester",
+     "text": "Wikimedia Commons",
      "fontKey": "garamond400",
      "fontSize": 15,
      "letterSpacing": 0.3,
@@ -7528,7 +7469,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 136.68,
+      "w": 164.42,
       "h": 28.58
      },
      "frames": {
@@ -7636,7 +7577,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 136.68,
+      "w": 164.42,
       "h": 28.58
      },
      "frames": {
@@ -7796,7 +7737,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 178,
+      "from": 186,
       "to": 271
      }
     },
@@ -7816,7 +7757,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 183,
+      "from": 191,
       "to": 271
      }
     },
@@ -7909,7 +7850,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 178,
+      "from": 186,
       "to": 271
      },
      "basis": "element",
@@ -7928,7 +7869,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 183,
+      "from": 191,
       "to": 271
      },
      "basis": "element",
@@ -11034,7 +10975,7 @@
      "id": "E26_52:credit",
      "shot_id": "E26_52",
      "kind": "credit",
-     "text": "Reyn Dirksen",
+     "text": "Wikimedia Commons",
      "fontKey": "garamond400",
      "fontSize": 15,
      "letterSpacing": 0.3,
@@ -11050,7 +10991,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 112.63,
+      "w": 164.42,
       "h": 28.58
      },
      "frames": {
@@ -11154,7 +11095,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 112.63,
+      "w": 164.42,
       "h": 28.58
      },
      "frames": {
@@ -13328,7 +13269,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 94,
+      "from": 90,
       "to": 169
      }
     },
@@ -13348,7 +13289,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 99,
+      "from": 94,
       "to": 169
      }
     },
@@ -13441,7 +13382,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 94,
+      "from": 90,
       "to": 169
      },
      "basis": "element",
@@ -13460,7 +13401,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 99,
+      "from": 94,
       "to": 169
      },
      "basis": "element",
@@ -14787,7 +14728,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 107,
+      "from": 119,
       "to": 395
      }
     },
@@ -14807,7 +14748,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 112,
+      "from": 124,
       "to": 395
      }
     },
@@ -14900,7 +14841,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 107,
+      "from": 119,
       "to": 395
      },
      "basis": "element",
@@ -14919,7 +14860,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 112,
+      "from": 124,
       "to": 395
      },
      "basis": "element",
@@ -16344,7 +16285,7 @@
      "id": "E26_72:credit",
      "shot_id": "E26_72",
      "kind": "credit",
-     "text": "Hebenstreit",
+     "text": "Bundesarchiv",
      "fontKey": "garamond400",
      "fontSize": 15,
      "letterSpacing": 0.3,
@@ -16360,7 +16301,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 100.36,
+      "w": 110.85,
       "h": 28.58
      },
      "frames": {
@@ -16386,8 +16327,8 @@
      "camera": {
       "scaleFrom": 1,
       "scaleTo": 1.13,
-      "txFrom": -1,
-      "txTo": 1,
+      "txFrom": 5,
+      "txTo": 7,
       "tyFrom": 0,
       "tyTo": 0
      },
@@ -16499,7 +16440,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 100.36,
+      "w": 110.85,
       "h": 28.58
      },
      "frames": {
@@ -16697,7 +16638,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 61,
+      "from": 84,
       "to": 318
      }
     },
@@ -16717,7 +16658,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 66,
+      "from": 88,
       "to": 318
      }
     },
@@ -16810,7 +16751,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 61,
+      "from": 84,
       "to": 318
      },
      "basis": "element",
@@ -16829,7 +16770,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 66,
+      "from": 88,
       "to": 318
      },
      "basis": "element",
@@ -17169,14 +17110,14 @@
      "shot_id": "E26_75",
      "kind": "text",
      "role": "chart-title",
-     "text": "DOLLAR DEFICIT, $ BILLIONS",
+     "text": "DOLLAR DEFICIT, OVER $8B IN 1947",
      "fontKey": "playfair700",
      "fontSize": 20,
      "plate": true,
      "bbox": {
-      "x": 327.06,
+      "x": 298.1,
       "y": 46,
-      "w": 305.89,
+      "w": 363.8,
       "h": 26.66
      },
      "frames": {
@@ -17241,10 +17182,10 @@
         "role": "value-label"
        },
        {
-        "text": "1947",
-        "x": 178.19,
+        "text": "1947 · OVER",
+        "x": 146.89,
         "y": 448.94,
-        "w": 36.29,
+        "w": 98.88,
         "fontKey": "garamond400",
         "size": 18,
         "color": "#b8b0a0",
@@ -17373,9 +17314,9 @@
      "role": "chart-title",
      "space": "frame",
      "bbox": {
-      "x": 327.06,
+      "x": 298.1,
       "y": 46,
-      "w": 305.89,
+      "w": 363.8,
       "h": 26.66
      },
      "frames": {
@@ -17428,9 +17369,9 @@
      "role": "axis-label",
      "space": "frame",
      "bbox": {
-      "x": 178.19,
+      "x": 146.89,
       "y": 448.94,
-      "w": 36.29,
+      "w": 98.88,
       "h": 23.49
      },
      "frames": {
@@ -18699,7 +18640,7 @@
      "id": "E26_81:credit",
      "shot_id": "E26_81",
      "kind": "credit",
-     "text": "Library of Congress",
+     "text": "U.S. Department of State / USAID",
      "fontKey": "garamond400",
      "fontSize": 15,
      "letterSpacing": 0.3,
@@ -18715,7 +18656,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 150.87,
+      "w": 247.35,
       "h": 28.58
      },
      "frames": {
@@ -18740,15 +18681,15 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1.13,
-      "txFrom": -1,
-      "txTo": 1,
+      "scaleTo": 1,
+      "txFrom": 0,
+      "txTo": 0,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
-      "x": 0.676,
-      "y": 0.2
+      "x": 0.5,
+      "y": 0.4
      }
     },
     {
@@ -18819,7 +18760,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 150.87,
+      "w": 247.35,
       "h": 28.58
      },
      "frames": {

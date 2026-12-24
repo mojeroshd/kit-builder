@@ -554,6 +554,7 @@
       0.8
      ],
      "out": 3.52,
+     "anchor": "top",
      "claim": "C04",
      "valueText": "1946"
     },
@@ -639,9 +640,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
     }
    },
    "asset_id": "r2-london-queue",
@@ -1260,33 +1261,32 @@
    "narration": {
     "cue_id": "E26_033"
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
-    "card": {
-     "title": "ERNEST BEVIN",
-     "subline": "INVITES MOSCOW TO PARIS",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 5.253
-    },
     "focal": {
-     "x": 0.246,
-     "y": 0.45
+     "x": 0.5,
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "ERNEST BEVIN \u00b7 INVITES MOSCOW TO PARIS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.253
     }
    },
-   "asset_id": "bevin-05",
+   "asset_id": "refugees-03",
    "asset": {
-    "file": "bevin-05.jpg"
+    "file": "refugees-03.jpg"
    },
-   "credit": "British Government"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_32",
@@ -1310,19 +1310,19 @@
      "valueText": "2"
     },
     "focal": {
-     "x": 0.3,
-     "y": 0.1
+     "x": 0.5,
+     "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.13,
-     "scaleTo": 1.0,
-     "txFrom": 1.0,
-     "txTo": -1.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     }
    },
-   "asset_id": "molotov-01",
+   "asset_id": "molotov-03",
    "asset": {
-    "file": "molotov-01.jpg"
+    "file": "molotov-03.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -1334,40 +1334,32 @@
    "narration": {
     "cue_id": "E26_035"
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "NO WESTERN SCRUTINY",
-     "groups": [
-      {
-       "text": "NO WESTERN SCRUTINY",
-       "at": 0.05
-      }
-     ],
-     "zone": "lower",
-     "reveal": [
-      0.05,
-      0.9
-     ],
-     "out": 4.46,
-     "headline": true
-    },
     "focal": {
      "x": 0.5,
-     "y": 0.11
+     "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": 6.0,
-     "txTo": -6.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.25,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "NO WESTERN SCRUTINY",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.46
     }
    },
-   "asset_id": "stalin-01",
+   "asset_id": "grain-05",
    "asset": {
-    "file": "stalin-01.jpg"
+    "file": "grain-05.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E26_34",
@@ -1491,7 +1483,7 @@
    "asset": {
     "file": "mp-03.jpg"
    },
-   "credit": "Ies Spreekmeester"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E26_37",
@@ -1507,13 +1499,13 @@
      "text": "$22.4",
      "claim": "C10",
      "reveal": [
-      6.1,
-      6.55
+      6.35,
+      6.8
      ],
      "out": 9.02,
      "sync": {
       "cue": "E26_039",
-      "word": "twentytwo"
+      "word": "about"
      }
     },
     "label": {
@@ -1553,9 +1545,9 @@
      ]
     }
    },
-   "asset_id": "bidault-02",
+   "asset_id": "mp-de-04",
    "asset": {
-    "file": "bidault-02.jpg"
+    "file": "mp-de-04.jpg"
    },
    "credit": "Wikimedia Commons"
   },
@@ -2201,7 +2193,7 @@
    "asset": {
     "file": "mp-02.jpg"
    },
-   "credit": "Reyn Dirksen"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E26_53",
@@ -2552,13 +2544,13 @@
      "text": "$706.7M",
      "claim": "C17",
      "reveal": [
-      3.287,
-      3.737
+      3.14,
+      3.59
      ],
      "out": 5.64,
      "sync": {
       "cue": "E26_069",
-      "word": "hundred"
+      "word": "about"
      }
     },
     "label": {
@@ -2825,8 +2817,8 @@
      "text": "139",
      "claim": "C20",
      "reveal": [
-      3.732,
-      4.182
+      4.122,
+      4.572
      ],
      "out": 13.18,
      "sync": {
@@ -3221,8 +3213,8 @@
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0,
+     "txFrom": 5.0,
+     "txTo": 7.0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
@@ -3243,11 +3235,11 @@
      ]
     }
    },
-   "asset_id": "steel-de-01",
+   "asset_id": "r2-steel",
    "asset": {
-    "file": "steel-de-01.jpg"
+    "file": "r2-steel.jpg"
    },
-   "credit": "Hebenstreit"
+   "credit": "Bundesarchiv"
   },
   {
    "shot_id": "E26_73",
@@ -3263,8 +3255,8 @@
      "text": "11%",
      "claim": "C23",
      "reveal": [
-      2.194,
-      2.644
+      2.944,
+      3.394
      ],
      "out": 10.605,
      "sync": {
@@ -3366,7 +3358,7 @@
     "chart": {
      "bars": [
       {
-       "label": "1947",
+       "label": "1947 \u00b7 OVER",
        "value": 8,
        "valueText": "$8B",
        "claim": "C05"
@@ -3384,7 +3376,7 @@
        "claim": "C05"
       }
      ],
-     "highlight": "1947",
+     "highlight": "1947 \u00b7 OVER",
      "reveal": [
       0.1,
       3.0
@@ -3393,7 +3385,7 @@
     },
     "source": "CRS R45079 dollar deficit, $ billions",
     "title": {
-     "text": "DOLLAR DEFICIT, $ BILLIONS",
+     "text": "DOLLAR DEFICIT, OVER $8B IN 1947",
      "reveal": [
       0.1,
       0.4
@@ -3401,9 +3393,9 @@
      "out": 8.68
     }
    },
-   "asset_id": "mp-de-04",
+   "asset_id": "shipyard-04",
    "asset": {
-    "file": "mp-de-04.jpg"
+    "file": "shipyard-04.jpg"
    }
   },
   {
@@ -3664,21 +3656,21 @@
      "valueText": "31"
     },
     "focal": {
-     "x": 0.676,
-     "y": 0.2
+     "x": 0.5,
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
     }
    },
-   "asset_id": "marshall-03",
+   "asset_id": "mp-fr-02",
    "asset": {
-    "file": "marshall-03.jpg"
+    "file": "mp-fr-02.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "U.S. Department of State / USAID"
   },
   {
    "shot_id": "E26_82",

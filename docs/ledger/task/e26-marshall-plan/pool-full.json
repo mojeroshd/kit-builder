@@ -8438,14 +8438,14 @@
   },
   "r2-london-queue": {
    "file": "r2-london-queue.jpg",
-   "title": "Britain Queues For Food- Rationing and Food Shortages in Wartime, London, 1945 D24986",
+   "title": "Britain Queues For Food- Rationing and Food Shortages in Wartime, London, 1945 D25030 (empty shop window)",
    "subject": "r2",
    "date": "1944-1946",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Britain_Queues_For_Food-_Rationing_and_Food_Shortages_in_Wartime,_London,_England,_UK,_1945_D24986.jpg",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Britain_Queues_For_Food-_Rationing_and_Food_Shortages_in_Wartime,_London,_England,_UK,_1945_D24986.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Britain_Queues_For_Food-_Rationing_and_Food_Shortages_in_Wartime,_London,_England,_UK,_1945_D25030.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Britain_Queues_For_Food-_Rationing_and_Food_Shortages_in_Wartime,_London,_England,_UK,_1945_D25030.jpg",
    "license": "Public domain",
    "credit": "Ministry of Information / IWM",
-   "sha256": "e0ba6cacf699e9b0de472908b5c5145e298c26dd64e86b320a0645e571e41b48",
+   "sha256": "39351bdbd18a0083c57263e3d122fda661afa89248be9ac86e7fe618ed1023b9",
    "bytes": 61026,
    "px": [
     800,
@@ -8471,6 +8471,40 @@
    ],
    "verdict": "PASS",
    "note": "r2 replacement, viewed directly, licence bound to Commons file page"
+  },
+  "r2-steel": {
+   "file": "r2-steel.jpg",
+   "title": "Bundesarchiv Bild 183-S96066, Eisen- und Stahlwerk Gr\u00f6ditz, Schrottlager, 1950",
+   "subject": "steel",
+   "date": "1950",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-S96066,_Eisen-_und_Stahlwerk_Gr%C3%B6ditz,_Schrottlager.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-S96066,_Eisen-_und_Stahlwerk_Gr%C3%B6ditz,_Schrottlager.jpg",
+   "license": "CC BY-SA 3.0 de",
+   "credit": "Bundesarchiv",
+   "sha256": "db3b7656100c1b301d954e8766e358c11195299696261bff7c8abce6a766535a",
+   "px": [
+    542,
+    800
+   ],
+   "verdict": "PASS",
+   "note": "r2 replacement viewed directly, licence bound to Commons file page"
+  },
+  "r2-molotov": {
+   "file": "r2-molotov.jpg",
+   "title": "V.M. Molotov TASS Portrait",
+   "subject": "Molotov",
+   "date": "1940s",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:V.M._Molotov_TASS_Portrait_Trim.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:V.M._Molotov_TASS_Portrait_Trim.jpg",
+   "license": "Public domain",
+   "credit": "TASS / Wikimedia Commons",
+   "sha256": "2e2ce0807f7b6e0ad2aa75bb74fd52f7dfbd6d94f4549860cf7cbc759f55370d",
+   "px": [
+    1000,
+    1373
+   ],
+   "verdict": "PASS",
+   "note": "r2 replacement viewed directly, licence bound to Commons file page"
   }
  }
 }
