@@ -1,0 +1,3 @@
+# Pool report — E27
+pool-full.json: 391 candidates (186 Wikimedia Commons file pages + 204 Library of Congress item pages + Mitchell portrait), all contact-sheet viewed 2026-12-24 (runtime/e27/sheets pool-sheet-00..06 + loc-sheet-00..06). Licence/rights bound to original source page per asset (source_page_url = license_provenance). Arkivism not used (discovery LOC + Commons; licence never from discovery label).
+pool.json: 84 assigned unique assets, period-checked against narration section, no repeats, near-dupes removed after assigned-sheet review (committee/speaker/certificate/building dupes replaced), scan borders cropped in runtime/e27/assets. Modern colour building photos and wrong-geography category junk remain in pool-full only.

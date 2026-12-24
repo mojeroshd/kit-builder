@@ -1,0 +1,2274 @@
+{
+ "assets": {
+  "e27-001-c002": {
+   "file": "e27-001-c002.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Crowds gathering outside New York Stock Exchange.jpg; assigned beat The hook",
+   "narration_line": "E27_001 \u2014 In 1929, one banker told America to buy stocks on borrowed money \u2014 then quietly walked away before the crash.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ACrowds_gathering_outside_New_York_Stock_Exchange.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACrowds_gathering_outside_New_York_Stock_Exchange.jpg",
+   "subject": "File:Crowds gathering outside New York Stock Exchange.jpg",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "Taken on\u00a024 October 1929",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "06e23679c60ab3ae089df31c26dc0dbee14cd0ccb50b6c2671afb884684606f9",
+   "size_px": [
+    1280,
+    1008
+   ]
+  },
+  "e27-002-mitchell-portrait": {
+   "file": "e27-002-mitchell-portrait.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Charles Edwin Mitchell.png; assigned beat The hook",
+   "narration_line": "E27_002 \u2014 That is the legend, and the record says something stranger. Charles Mitchell did not slip away before the fall.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ACharles_Edwin_Mitchell.png",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACharles_Edwin_Mitchell.png",
+   "subject": "File:Charles Edwin Mitchell.png",
+   "depicted_period": [
+    1922,
+    1922
+   ],
+   "line_year": 1929,
+   "source_year": 1922,
+   "source_date_text": "1922-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "86cd0efb2801c6a1f13fc80d4c08230ae3e73945b6dea864d47f36fd3e9ef94f",
+   "size_px": [
+    357,
+    561
+   ]
+  },
+  "e27-003-c001": {
+   "file": "e27-003-c001.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Crowd outside nyse.jpg; assigned beat The hook",
+   "narration_line": "E27_004 \u2014 He stayed, he bought, he borrowed, and four years later a Senate lawyer made him read the receipts out loud.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ACrowd_outside_nyse.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACrowd_outside_nyse.jpg",
+   "subject": "File:Crowd outside nyse.jpg",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "Taken on\u00a029 October 1929",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "f910fe4e7f63f24cf7ac6a26e26d44704fd75a8f63f1a056a01cac6224a170ad",
+   "size_px": [
+    718,
+    1024
+   ]
+  },
+  "e27-004-l003": {
+   "file": "e27-004-l003.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: C.E. Mitchell; assigned beat The hook",
+   "narration_line": "E27_005 \u2014 This is the story of Sunshine Charlie, the salesman who turned a bank into a stock shop.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2014713377/",
+   "source_page_url": "https://www.loc.gov/item/2014713377/",
+   "subject": "C.E. Mitchell",
+   "depicted_period": [
+    1920,
+    1920
+   ],
+   "line_year": 1929,
+   "source_year": 1920,
+   "source_date_text": "1920-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "1123d114635ac5f321ba07652c8c79e746a390b86b4a1f737d477b8add7aa98c",
+   "size_px": [
+    665,
+    987
+   ]
+  },
+  "e27-005-c178": {
+   "file": "e27-005-c178.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:New York Times - 1918.11.11 - 17 - The National City Company.png; assigned beat The hook",
+   "narration_line": "E27_006 \u2014 And the question is not whether one man caused the crash. The question is what his machine did to everyone who trusted it.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ANew_York_Times_-_1918.11.11_-_17_-_The_National_City_Company.png",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ANew_York_Times_-_1918.11.11_-_17_-_The_National_City_Company.png",
+   "subject": "File:New York Times - 1918.11.11 - 17 - The National City Company.png",
+   "depicted_period": [
+    1918,
+    1918
+   ],
+   "line_year": 1929,
+   "source_year": 1918,
+   "source_date_text": "1918-11-11",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "9e5b02fd4cb10f67b118a03b44468aaf2efdf16e151a4505c595e31a0b85c60b",
+   "size_px": [
+    447,
+    367
+   ]
+  },
+  "e27-006-l019": {
+   "file": "e27-006-l019.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: [National City Bank, New York, N.Y.]; assigned beat The salesman",
+   "narration_line": "E27_008 \u2014 Charles Edwin Mitchell was not born on Wall Street.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016815982/",
+   "source_page_url": "https://www.loc.gov/item/2016815982/",
+   "subject": "[National City Bank, New York, N.Y.]",
+   "depicted_period": [
+    1900,
+    1900
+   ],
+   "line_year": 1929,
+   "source_year": 1900,
+   "source_date_text": "1900-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "53fc6d608c7a125c9bab8a4533bc836d6a074a2d467fc38ebd95af31d337cc89",
+   "size_px": [
+    1008,
+    813
+   ]
+  },
+  "e27-007-l150": {
+   "file": "e27-007-l150.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: New York Stock Exchange; assigned beat The salesman",
+   "narration_line": "E27_009 \u2014 He came from Chelsea, Massachusetts, graduated from Amherst College in eighteen ninety-nine, and learned business selling equipment, not guarding vaults.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016805340/",
+   "source_page_url": "https://www.loc.gov/item/2016805340/",
+   "subject": "New York Stock Exchange",
+   "depicted_period": [
+    1905,
+    1905
+   ],
+   "line_year": 1929,
+   "source_year": 1905,
+   "source_date_text": "1905-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "18ff31c4970f51ad30410005260a1dc8356d19d58528d76dd1f56893ab87d29a",
+   "size_px": [
+    793,
+    1018
+   ]
+  },
+  "e27-008-l015": {
+   "file": "e27-008-l015.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: National City Bank, Wall St.; assigned beat The salesman",
+   "narration_line": "E27_010 \u2014 In nineteen sixteen he took over the National City Company, the securities affiliate of the National City Bank.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/00650318/",
+   "source_page_url": "https://www.loc.gov/item/00650318/",
+   "subject": "National City Bank, Wall St.",
+   "depicted_period": [
+    1909,
+    1909
+   ],
+   "line_year": 1929,
+   "source_year": 1909,
+   "source_date_text": "1909",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "8e57f7f51c9b0bea4ff9c41e16058e15eacda408c536d8ece00f4725533e01bb",
+   "size_px": [
+    805,
+    1002
+   ]
+  },
+  "e27-009-c130": {
+   "file": "e27-009-c130.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Bell telephone magazine (1929) (14733377496).jpg; assigned beat The salesman",
+   "narration_line": "E27_011 \u2014 National banks could not deal in securities directly, so the affiliate did it for them, owned by the same shareholders.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "No restrictions",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ABell_telephone_magazine_%281929%29_%2814733377496%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ABell_telephone_magazine_%281929%29_%2814733377496%29.jpg",
+   "subject": "File:Bell telephone magazine (1929) (14733377496).jpg",
+   "depicted_period": [
+    1922,
+    1922
+   ],
+   "line_year": 1929,
+   "source_year": 1922,
+   "source_date_text": "1922",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "c8f81d05e2b8868e099e553e00de7bb784724d3ab3bfc39f6143f3c65ec7adbf",
+   "size_px": [
+    1280,
+    811
+   ]
+  },
+  "e27-010-l021": {
+   "file": "e27-010-l021.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Gotham National Bank, New York City; assigned beat The salesman",
+   "narration_line": "E27_012 \u2014 In nineteen twenty-one Mitchell became president of the bank itself. One man now ran the vault and the sales floor at the same time.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/89713373/",
+   "source_page_url": "https://www.loc.gov/item/89713373/",
+   "subject": "Gotham National Bank, New York City",
+   "depicted_period": [
+    1940,
+    1940
+   ],
+   "line_year": 1929,
+   "source_year": 1940,
+   "source_date_text": "1940-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "f0b13bf13ddbcb39ba254f2ebfcc083991a500e35973aeaaa42cbaef0a4d00c9",
+   "size_px": [
+    150,
+    106
+   ]
+  },
+  "e27-011-l029": {
+   "file": "e27-011-l029.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: President's room, 34th St. National Bank, New York City; assigned beat The salesman",
+   "narration_line": "E27_014 \u2014 The press called him Sunshine Charlie for his relentless optimism about buying securities. Depositors who walked in for a savings account could be steered to sa",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016795747/",
+   "source_page_url": "https://www.loc.gov/item/2016795747/",
+   "subject": "President's room, 34th St. National Bank, New York City",
+   "depicted_period": [
+    1900,
+    1900
+   ],
+   "line_year": 1929,
+   "source_year": 1900,
+   "source_date_text": "1900-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "4ff6b045f94d844f477831c4080b4a6240f33d7e5b279f00c9133ec24c57aa23",
+   "size_px": [
+    999,
+    794
+   ]
+  },
+  "e27-012-c088": {
+   "file": "e27-012-c088.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Aktie Chicago Burlington.jpg; assigned beat The salesman",
+   "narration_line": "E27_016 \u2014 The Senate later called that a violation of the bank's fiduciary duty to its own depositors. By nineteen twenty-nine the affiliate had about three hundred fifty",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAktie_Chicago_Burlington.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAktie_Chicago_Burlington.jpg",
+   "subject": "File:Aktie Chicago Burlington.jpg",
+   "depicted_period": [
+    1885,
+    1885
+   ],
+   "line_year": 1929,
+   "source_year": 1885,
+   "source_date_text": "1885-05-03",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "36189f4c54d7864510a353a39c75196b925080962dd23eff0f8b0b09bb866e61",
+   "size_px": [
+    1277,
+    897
+   ]
+  },
+  "e27-013-c089": {
+   "file": "e27-013-c089.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Baltimore and Ohio Railroad stock certificate.jpg; assigned beat The salesman",
+   "narration_line": "E27_018 \u2014 Over ten years it sold, on average, one and a half billion dollars of securities a year to the public.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ABaltimore_and_Ohio_Railroad_stock_certificate.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ABaltimore_and_Ohio_Railroad_stock_certificate.jpg",
+   "subject": "File:Baltimore and Ohio Railroad stock certificate.jpg",
+   "depicted_period": [
+    1904,
+    1904
+   ],
+   "line_year": 1929,
+   "source_year": 1904,
+   "source_date_text": "1904-03-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "1c514f2dbaa5a0828c2a8b34b352737198899bb855ac9537da370744949d891f",
+   "size_px": [
+    1280,
+    831
+   ]
+  },
+  "e27-014-c090": {
+   "file": "e27-014-c090.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Boston and Providence Railroad stock certificate.jpg; assigned beat The salesman",
+   "narration_line": "E27_019 \u2014 In nineteen twenty-seven it departed from its old policy and began selling common stocks, not just bonds.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ABoston_and_Providence_Railroad_stock_certificate.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ABoston_and_Providence_Railroad_stock_certificate.jpg",
+   "subject": "File:Boston and Providence Railroad stock certificate.jpg",
+   "depicted_period": [
+    1907,
+    1907
+   ],
+   "line_year": 1929,
+   "source_year": 1907,
+   "source_date_text": "1907-04-16",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "89be18b900703d168e29db0945c3dcb4ea527c8b9932b5c54a9f4379cfc06ef1",
+   "size_px": [
+    1279,
+    1018
+   ]
+  },
+  "e27-015-c091": {
+   "file": "e27-015-c091.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Cumberland Telephone & Telegraph Company Stock Certificate early 1900s.png; assigned beat The salesman",
+   "narration_line": "E27_020 \u2014 That same year the bank's own stock became one of the products its salesmen pushed hardest.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ACumberland_Telephone_%26_Telegraph_Company_Stock_Certificate_early_1900s.png",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACumberland_Telephone_%26_Telegraph_Company_Stock_Certificate_early_1900s.png",
+   "subject": "File:Cumberland Telephone & Telegraph Company Stock Certificate early 1900s.png",
+   "depicted_period": [
+    1902,
+    1902
+   ],
+   "line_year": 1929,
+   "source_year": 1902,
+   "source_date_text": "1902",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "7cf6e05279af1fcd9fb902a63f2b81b082b0d5f89cba650ea6d642a3f0e565e4",
+   "size_px": [
+    596,
+    373
+   ]
+  },
+  "e27-016-l145": {
+   "file": "e27-016-l145.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: New York Stock Exchange; assigned beat The salesman",
+   "narration_line": "E27_021 \u2014 The Senate later asked whether officers who shared earnings without bearing losses could judge securities honestly.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/00650324/",
+   "source_page_url": "https://www.loc.gov/item/00650324/",
+   "subject": "New York Stock Exchange",
+   "depicted_period": [
+    1930,
+    1930
+   ],
+   "line_year": 1929,
+   "source_year": 1930,
+   "source_date_text": "1930",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "be00564f1c7ad7a7302eac41e1851c87ae502b485e42e576180987d3019e8e2c",
+   "size_px": [
+    1008,
+    787
+   ]
+  },
+  "e27-017-c098": {
+   "file": "e27-017-c098.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Two 25c Documentary Certificate revenue stamps on stock certificate (NPM 0.299483.1.1), obverse.jpg; assigned beat The salesman",
+   "narration_line": "E27_022 \u2014 Its answer was blunt: the arrangement necessarily warped their judgment. Viewers often ask why nobody stopped this at the time.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ATwo_25c_Documentary_Certificate_revenue_stamps_on_stock_certificate_%28NPM_0.299483.1.1%29%2C_obverse.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ATwo_25c_Documentary_Certificate_revenue_stamps_on_stock_certificate_%28NPM_0.299483.1.1%29%2C_obverse.jpg",
+   "subject": "File:Two 25c Documentary Certificate revenue stamps on stock certificate (NPM 0.299483.1.1), obverse.jpg",
+   "depicted_period": [
+    1870,
+    1870
+   ],
+   "line_year": 1929,
+   "source_year": 1870,
+   "source_date_text": "13 April 1870",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "9701ea160a499be0d7d715a41faf9d084ae7468b60ddd4996006a8e9ae75fc4d",
+   "size_px": [
+    1258,
+    812
+   ]
+  },
+  "e27-018-l013": {
+   "file": "e27-018-l013.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Palmer Campaign Committee, 15; assigned beat The salesman",
+   "narration_line": "E27_024 \u2014 Part of the answer is that the sales machine looked like prosperity itself, and prosperity rarely gets audited.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016828022/",
+   "source_page_url": "https://www.loc.gov/item/2016828022/",
+   "subject": "Palmer Campaign Committee, 15",
+   "depicted_period": [
+    1920,
+    1920
+   ],
+   "line_year": 1929,
+   "source_year": 1920,
+   "source_date_text": "1920-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "ff5f981665119f8dcf0e176d49e6b3ba5941eac3d2a063c4bd0df88075bb3ad6",
+   "size_px": [
+    1004,
+    816
+   ]
+  },
+  "e27-019-l014": {
+   "file": "e27-019-l014.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Palmer Campaign Com.; assigned beat The salesman",
+   "narration_line": "E27_025 \u2014 Mitchell's pay told the same story as his sales pitch. His salary was twenty-five thousand dollars a year.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016828023/",
+   "source_page_url": "https://www.loc.gov/item/2016828023/",
+   "subject": "Palmer Campaign Com.",
+   "depicted_period": [
+    1920,
+    1920
+   ],
+   "line_year": 1929,
+   "source_year": 1920,
+   "source_date_text": "1920-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "f55351f03a291db730bcd0a25eea712565f54137309ff2baa94fcc2f844822a2",
+   "size_px": [
+    983,
+    796
+   ]
+  },
+  "e27-020-c172": {
+   "file": "e27-020-c172.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Forward into the wonderful future! The National City Company.jpg; assigned beat The salesman",
+   "narration_line": "E27_027 \u2014 But officers shared twenty percent of net earnings through a management fund, after an eight percent deduction for capital.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "No restrictions",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AForward_into_the_wonderful_future%21_The_National_City_Company.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AForward_into_the_wonderful_future%21_The_National_City_Company.jpg",
+   "subject": "File:Forward into the wonderful future! The National City Company.jpg",
+   "depicted_period": [
+    1918,
+    1918
+   ],
+   "line_year": 1929,
+   "source_year": 1918,
+   "source_date_text": "1918",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "2ead0df4760b75c9cbc42177eebea12d56085e750d5715d1ebb0c5426a921469",
+   "size_px": [
+    1280,
+    1140
+   ]
+  },
+  "e27-021-l030": {
+   "file": "e27-021-l030.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Forty Wall St. Tower; assigned beat The salesman",
+   "narration_line": "E27_028 \u2014 From nineteen twenty-seven to nineteen twenty-nine Mitchell received three million, four hundred eighty-one thousand, seven hundred thirty-two dollars from thos",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/99402744/",
+   "source_page_url": "https://www.loc.gov/item/99402744/",
+   "subject": "Forty Wall St. Tower",
+   "depicted_period": [
+    1930,
+    1930
+   ],
+   "line_year": 1929,
+   "source_year": 1930,
+   "source_date_text": "1930",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "3ea5660a3baef5ac228ec9efaca3f248d5ceaa98cb5dd3f84bc5c26dab37bc45",
+   "size_px": [
+    815,
+    1013
+   ]
+  },
+  "e27-022-l036": {
+   "file": "e27-022-l036.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: New York, New York. 1929(?). The New York Stock Exchange on Wall Street; assigned beat The salesman",
+   "narration_line": "E27_029 \u2014 He shared the profits of the boom. The losses, as we will see, were shared very differently.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2007678813/",
+   "source_page_url": "https://www.loc.gov/item/2007678813/",
+   "subject": "New York, New York. 1929(?). The New York Stock Exchange on Wall Street",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "1929",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "efdc0c5b37ad849affbb0507190c58d40a383f3f98394156bf034f9fd3b1e009",
+   "size_px": [
+    150,
+    127
+   ]
+  },
+  "e27-023-c036": {
+   "file": "e27-023-c036.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Stock ticker.jpg; assigned beat The borrowed-money machine",
+   "narration_line": "E27_031 \u2014 To understand the crash, you have to understand margin.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AStock_ticker.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AStock_ticker.jpg",
+   "subject": "File:Stock ticker.jpg",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "1929",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "f7d90fc865dc24614a68adb5b4b693faca74234cec718ebe6e61db2e0076559d",
+   "size_px": [
+    208,
+    271
+   ]
+  },
+  "e27-024-l133": {
+   "file": "e27-024-l133.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: New ticker instrument [manufactured by the Morkrum Kleinschmidt Corporation, Chicago, Ill.]; assigned beat The borrowed-money machine",
+   "narration_line": "E27_032 \u2014 An ordinary buyer could put down typically ten percent of a stock's price and borrow the rest. The shares themselves were the collateral for the loan.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/00650846/",
+   "source_page_url": "https://www.loc.gov/item/00650846/",
+   "subject": "New ticker instrument [manufactured by the Morkrum Kleinschmidt Corporation, Chicago, Ill.]",
+   "depicted_period": [
+    1926,
+    1926
+   ],
+   "line_year": 1929,
+   "source_year": 1926,
+   "source_date_text": "1926-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "d1c8f8f0c79a1d0ccaad87ac359f49ebbea9c36d52e2fc87e8de847ba3e06789",
+   "size_px": [
+    807,
+    1022
+   ]
+  },
+  "e27-025-l129": {
+   "file": "e27-025-l129.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: [Men looking at ticker tape in broker's office]; assigned beat The borrowed-money machine",
+   "narration_line": "E27_034 \u2014 If prices rose, the buyer kept all the gain on money that was mostly someone else's.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2010717972/",
+   "source_page_url": "https://www.loc.gov/item/2010717972/",
+   "subject": "[Men looking at ticker tape in broker's office]",
+   "depicted_period": [
+    1894,
+    1894
+   ],
+   "line_year": 1929,
+   "source_year": 1894,
+   "source_date_text": "1894",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "325e626ecdc9002d5b68fae1474e799863917eb6739c705784b3b60d569104a7",
+   "size_px": [
+    555,
+    640
+   ]
+  },
+  "e27-026-l135": {
+   "file": "e27-026-l135.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Watching the ticker; assigned beat The borrowed-money machine",
+   "narration_line": "E27_035 \u2014 If prices fell, the broker demanded more cash, a margin call. Fail to pay, and the broker sold your shares at whatever price the market gave that day.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2012631729/",
+   "source_page_url": "https://www.loc.gov/item/2012631729/",
+   "subject": "Watching the ticker",
+   "depicted_period": [
+    1946,
+    1946
+   ],
+   "line_year": 1929,
+   "source_year": 1946,
+   "source_date_text": "1946",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "c8922639187f829d2c62d116dd849774fde501b31e3dd12cd274ad3168e11a1e",
+   "size_px": [
+    112,
+    150
+   ]
+  },
+  "e27-027-c011": {
+   "file": "e27-027-c011.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Stockbrokers at the New York Stock Exchange.jpg; assigned beat The borrowed-money machine",
+   "narration_line": "E27_037 \u2014 Brokers, in turn, borrowed from banks and other lenders in the call-money market, repayable on demand. By the autumn of nineteen twenty-nine, brokers' borrowing",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AStockbrokers_at_the_New_York_Stock_Exchange.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AStockbrokers_at_the_New_York_Stock_Exchange.jpg",
+   "subject": "File:Stockbrokers at the New York Stock Exchange.jpg",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "Taken on\u00a025 October 1929",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "ddc02741d8a2561676f748046278ae192c12fe2f987aa8dd5b12f543903e93c6",
+   "size_px": [
+    1280,
+    1096
+   ]
+  },
+  "e27-028-l045": {
+   "file": "e27-028-l045.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: [The New York Curb Market--Master ticker and keyboard opertor, Robert Hall, disseminating quotations over tickers instal; assigned beat The borrowed-money machine",
+   "narration_line": "E27_039 \u2014 The Dow Jones Industrial Average had risen six-fold, from sixty-three in August nineteen twenty-one to three hundred eighty-one in September nineteen twenty-nin",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/91731024/",
+   "source_page_url": "https://www.loc.gov/item/91731024/",
+   "subject": "[The New York Curb Market--Master ticker and keyboard opertor, Robert Hall, disseminating quotations over tickers instal",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "1929-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "bbb6fa4dfdbb4b5b98c4cc4ea50857cfdd53f9fb67f2d90dd623d93897c0307e",
+   "size_px": [
+    1023,
+    660
+   ]
+  },
+  "e27-029-c007": {
+   "file": "e27-029-c007.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:1930-67B.png; assigned beat The borrowed-money machine",
+   "narration_line": "E27_040 \u2014 America was not just optimistic. America was leveraged. And the man cheering loudest sat on the board of the Federal Reserve Bank of New York.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3A1930-67B.png",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3A1930-67B.png",
+   "subject": "File:1930-67B.png",
+   "depicted_period": [
+    1930,
+    1930
+   ],
+   "line_year": 1929,
+   "source_year": 1930,
+   "source_date_text": "1930",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "b2b63d24eac8d3667c9d514f7035878f4d447e1e4ffc9ad66f2b4a6764c8c8b4",
+   "size_px": [
+    683,
+    540
+   ]
+  },
+  "e27-030-l139": {
+   "file": "e27-030-l139.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Automatic ticker apparatus, New York Stock Exchange. Central control station; assigned beat The borrowed-money machine",
+   "narration_line": "E27_043 \u2014 In February nineteen twenty-nine the Federal Reserve Board warned member banks against using reserve credit for speculative loans.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2013647237/",
+   "source_page_url": "https://www.loc.gov/item/2013647237/",
+   "subject": "Automatic ticker apparatus, New York Stock Exchange. Central control station",
+   "depicted_period": [
+    1922,
+    1922
+   ],
+   "line_year": 1929,
+   "source_year": 1922,
+   "source_date_text": "1922-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "ed342705ec0d98092cfa15737d2f1a187b4400a2f440674ce59aa04bde20fb85",
+   "size_px": [
+    1010,
+    799
+   ]
+  },
+  "e27-031-l142": {
+   "file": "e27-031-l142.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Automatic ticker apparatus, New York Stock Exchange. View of stations from floor; assigned beat The borrowed-money machine",
+   "narration_line": "E27_044 \u2014 On the twenty-sixth of March, call-loan rates reached twenty percent and the market nearly panicked.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2013647238/",
+   "source_page_url": "https://www.loc.gov/item/2013647238/",
+   "subject": "Automatic ticker apparatus, New York Stock Exchange. View of stations from floor",
+   "depicted_period": [
+    1922,
+    1922
+   ],
+   "line_year": 1929,
+   "source_year": 1922,
+   "source_date_text": "1922-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "f288eab17634edf8d2f26c97a1aa09be190ab65998e58957c3ba6f9d3ba6cef1",
+   "size_px": [
+    640,
+    499
+   ]
+  },
+  "e27-032-c010": {
+   "file": "e27-032-c010.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Lumitone Photoprint - Stock Exchange, New York City.jpg; assigned beat The borrowed-money machine",
+   "narration_line": "E27_045 \u2014 Mitchell stepped in and advanced six million dollars on call loans that day. He announced that National City would put twenty-five million dollars into the call",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ALumitone_Photoprint_-_Stock_Exchange%2C_New_York_City.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ALumitone_Photoprint_-_Stock_Exchange%2C_New_York_City.jpg",
+   "subject": "File:Lumitone Photoprint - Stock Exchange, New York City.jpg",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "circa 1929-1958",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "24b4712b8a42ca72e629660d635054c8519b7fdc1225dabb5b5df473d13d5dde",
+   "size_px": [
+    1238,
+    1992
+   ]
+  },
+  "e27-033-l033": {
+   "file": "e27-033-l033.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Wall & Broad Sts.; assigned beat The borrowed-money machine",
+   "narration_line": "E27_047 \u2014 His words deserve to be heard exactly: we feel that we have an obligation which is paramount to any Federal Reserve warning, or anything else, to avert any dang",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/00650146/",
+   "source_page_url": "https://www.loc.gov/item/00650146/",
+   "subject": "Wall & Broad Sts.",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "1929",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "0c8234f9aa0e7f4868cc43cbb74ec54acb27f5e481a1d5a4a4c3208f157a3181",
+   "size_px": [
+    1007,
+    810
+   ]
+  },
+  "e27-034-l034": {
+   "file": "e27-034-l034.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Bank of Manhattan Bldg., 40 Wall Street, New York City; assigned beat The borrowed-money machine",
+   "narration_line": "E27_048 \u2014 The rate broke, the selling stopped, and the boom resumed for five more months.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2002715654/",
+   "source_page_url": "https://www.loc.gov/item/2002715654/",
+   "subject": "Bank of Manhattan Bldg., 40 Wall Street, New York City",
+   "depicted_period": [
+    1930,
+    1930
+   ],
+   "line_year": 1929,
+   "source_year": 1930,
+   "source_date_text": "1930",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "cfff0c7c3e731f79fa687489e304cfec4dc7698c2c2f2431bceceb761b22be8a",
+   "size_px": [
+    851,
+    1023
+   ]
+  },
+  "e27-035-l037": {
+   "file": "e27-035-l037.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Bank of America, Wall & Wm. Sts.; assigned beat The borrowed-money machine",
+   "narration_line": "E27_049 \u2014 Senator Carter Glass later said Mitchell was more responsible than any fifty men for the stock crash.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/99402715/",
+   "source_page_url": "https://www.loc.gov/item/99402715/",
+   "subject": "Bank of America, Wall & Wm. Sts.",
+   "depicted_period": [
+    1927,
+    1927
+   ],
+   "line_year": 1929,
+   "source_year": 1927,
+   "source_date_text": "1927",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "00868403e59e8a872ace9dae7d9a2d7f237bd7fe5086a67e285cbbce255d3315",
+   "size_px": [
+    801,
+    999
+   ]
+  },
+  "e27-036-l057": {
+   "file": "e27-036-l057.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Carter Glass; assigned beat The borrowed-money machine",
+   "narration_line": "E27_050 \u2014 That is an accusation, not a measurement, and this film will treat it that way.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016820013/",
+   "source_page_url": "https://www.loc.gov/item/2016820013/",
+   "subject": "Carter Glass",
+   "depicted_period": [
+    1918,
+    1918
+   ],
+   "line_year": 1929,
+   "source_year": 1918,
+   "source_date_text": "1918-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "76fbba6aaf6dd44301a2c94b4cb959718dffee4d2678ea441731a88f64fccf3b",
+   "size_px": [
+    808,
+    1000
+   ]
+  },
+  "e27-037-l060": {
+   "file": "e27-037-l060.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: [Carter Glass]; assigned beat The borrowed-money machine",
+   "narration_line": "E27_051 \u2014 But notice what the rescue taught every borrower watching: one of the biggest banks in the country would defy the central bank to keep credit flowing.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016879497/",
+   "source_page_url": "https://www.loc.gov/item/2016879497/",
+   "subject": "[Carter Glass]",
+   "depicted_period": [
+    1932,
+    1932
+   ],
+   "line_year": 1929,
+   "source_year": 1932,
+   "source_date_text": "1932-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "369178c106c2ef313dd7407c53a1ab90b5c4e2c5666d59ba34b336bb47369b5c",
+   "size_px": [
+    774,
+    978
+   ]
+  },
+  "e27-038-l067": {
+   "file": "e27-038-l067.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: [Carter Glass, left]; assigned beat The borrowed-money machine",
+   "narration_line": "E27_052 \u2014 In September nineteen twenty-nine, with prices gyrating, Mitchell was still encouraging investors to purchase equities.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016882382/",
+   "source_page_url": "https://www.loc.gov/item/2016882382/",
+   "subject": "[Carter Glass, left]",
+   "depicted_period": [
+    1936,
+    1936
+   ],
+   "line_year": 1929,
+   "source_year": 1936,
+   "source_date_text": "1936-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "05f71e30acaf982fc2504d804020abb8d327d87cde84314954f9d6cc3438218e",
+   "size_px": [
+    975,
+    784
+   ]
+  },
+  "e27-039-l071": {
+   "file": "e27-039-l071.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Carter Glass of Va.; assigned beat The borrowed-money machine",
+   "narration_line": "E27_053 \u2014 The Federal Reserve's own history says so, in plain words.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016825975/",
+   "source_page_url": "https://www.loc.gov/item/2016825975/",
+   "subject": "Carter Glass of Va.",
+   "depicted_period": [
+    1916,
+    1916
+   ],
+   "line_year": 1929,
+   "source_year": 1916,
+   "source_date_text": "1916-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "c620a0aa87468179915d3ec3dedbe975d4e417770277d49b7fe6aaef6967ea56",
+   "size_px": [
+    980,
+    751
+   ]
+  },
+  "e27-040-c003": {
+   "file": "e27-040-c003.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Crowds gathering outside New York Stock Exchange (2).jpg; assigned beat Black October",
+   "narration_line": "E27_054 \u2014 On the third of September, nineteen twenty-nine, the Dow closed at three hundred eighty-one point one seven, its peak.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ACrowds_gathering_outside_New_York_Stock_Exchange_%282%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACrowds_gathering_outside_New_York_Stock_Exchange_%282%29.jpg",
+   "subject": "File:Crowds gathering outside New York Stock Exchange (2).jpg",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "Taken on\u00a024 October 1929",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "65233f1b6fe0bdcb2d0d6ba4d9476c506673e2ada295750a252af64ffff0d4eb",
+   "size_px": [
+    1280,
+    991
+   ]
+  },
+  "e27-041-c004": {
+   "file": "e27-041-c004.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Crowds gathering outside New York Stock Exchange (3).jpg; assigned beat Black October",
+   "narration_line": "E27_055 \u2014 On Thursday the twenty-fourth of October, panic selling hit the exchange.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ACrowds_gathering_outside_New_York_Stock_Exchange_%283%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACrowds_gathering_outside_New_York_Stock_Exchange_%283%29.jpg",
+   "subject": "File:Crowds gathering outside New York Stock Exchange (3).jpg",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "Taken on\u00a024 October 1929",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "724b04f0a8d6cc9592e917a41a6d1deb5fab6c09e5b1f457e643c37b26dedf0a",
+   "size_px": [
+    1280,
+    948
+   ]
+  },
+  "e27-042-l072": {
+   "file": "e27-042-l072.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: T.W. Lamont; assigned beat Black October",
+   "narration_line": "E27_056 \u2014 At noon Mitchell joined Thomas Lamont of J. P. Morgan and Albert Wiggin of Chase at Morgan headquarters.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2014708330/",
+   "source_page_url": "https://www.loc.gov/item/2014708330/",
+   "subject": "T.W. Lamont",
+   "depicted_period": [
+    1915,
+    1915
+   ],
+   "line_year": 1929,
+   "source_year": 1915,
+   "source_date_text": "1915-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "7f6e5a4baca0d90e1ec3568c88f0668f9650562e1e247583c3a7c1962073048c",
+   "size_px": [
+    720,
+    1002
+   ]
+  },
+  "e27-043-l088": {
+   "file": "e27-043-l088.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: A.H. Wiggin & J.P. Morgan; assigned beat Black October",
+   "narration_line": "E27_059 \u2014 The bankers pooled their money and sent Richard Whitney onto the floor to bid for large blocks of shares above the market.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2014719673/",
+   "source_page_url": "https://www.loc.gov/item/2014719673/",
+   "subject": "A.H. Wiggin & J.P. Morgan",
+   "depicted_period": [
+    1917,
+    1917
+   ],
+   "line_year": 1929,
+   "source_year": 1917,
+   "source_date_text": "1917-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "071fe2ef9d79b0c4b7ee036790593d4eadd89cc49a1350104d422295f07bc109",
+   "size_px": [
+    667,
+    989
+   ]
+  },
+  "e27-044-l075": {
+   "file": "e27-044-l075.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Thomas W. Lamont, R.R. hearing, Senate; assigned beat Black October",
+   "narration_line": "E27_060 \u2014 It worked for one day, and the market steadied. On Monday the twenty-eighth, the Dow fell nearly thirteen percent.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016871272/",
+   "source_page_url": "https://www.loc.gov/item/2016871272/",
+   "subject": "Thomas W. Lamont, R.R. hearing, Senate",
+   "depicted_period": [
+    1937,
+    1937
+   ],
+   "line_year": 1929,
+   "source_year": 1937,
+   "source_date_text": "1937-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "5d9ee9ca3f65c3d3125b2d5683389d8541155a320c405fd8a1a41b26e069c156",
+   "size_px": [
+    1004,
+    797
+   ]
+  },
+  "e27-045-c006": {
+   "file": "e27-045-c006.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:19291030 Crash of '29 - New York Times.jpg; assigned beat Black October",
+   "narration_line": "E27_062 \u2014 On Tuesday the twenty-ninth, Black Tuesday, it fell nearly twelve percent more.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3A19291030_Crash_of_%2729_-_New_York_Times.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3A19291030_Crash_of_%2729_-_New_York_Times.jpg",
+   "subject": "File:19291030 Crash of '29 - New York Times.jpg",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "1929-10-30",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "78617f1b27387d2717ad13c7df8b281cc714cd81ab1e92401dbe91b6928ddf03",
+   "size_px": [
+    1210,
+    997
+   ]
+  },
+  "e27-046-l039": {
+   "file": "e27-046-l039.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Oct. 29 dies irae; assigned beat Black October",
+   "narration_line": "E27_063 \u2014 By mid-November the Dow had lost almost half its value.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/96516489/",
+   "source_page_url": "https://www.loc.gov/item/96516489/",
+   "subject": "Oct. 29 dies irae",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "1929",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "c4564794c6f45ebb7ff16370e44f2cd44f9e8e88363391bd10e60a9cd9df9073",
+   "size_px": [
+    710,
+    1012
+   ]
+  },
+  "e27-047-c005": {
+   "file": "e27-047-c005.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Crowds gathering outside New York Stock Exchange (4).jpg; assigned beat Black October",
+   "narration_line": "E27_064 \u2014 The slide continued until the summer of nineteen thirty-two, when the Dow closed at forty-one point two two, eighty-nine percent below its peak.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ACrowds_gathering_outside_New_York_Stock_Exchange_%284%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACrowds_gathering_outside_New_York_Stock_Exchange_%284%29.jpg",
+   "subject": "File:Crowds gathering outside New York Stock Exchange (4).jpg",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "Taken in\u00a0October 1929",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "15078a3e10817161b8a87d5560e63b47b71475368c3ce5add96440f20ba0eeb8",
+   "size_px": [
+    1280,
+    942
+   ]
+  },
+  "e27-048-c037": {
+   "file": "e27-048-c037.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Bank Run in Michigan, USA, February 1933.jpg; assigned beat Black October",
+   "narration_line": "E27_065 \u2014 It did not return to its pre-crash height until November nineteen fifty-four.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ABank_Run_in_Michigan%2C_USA%2C_February_1933.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ABank_Run_in_Michigan%2C_USA%2C_February_1933.jpg",
+   "subject": "File:Bank Run in Michigan, USA, February 1933.jpg",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1929,
+   "source_year": 1933,
+   "source_date_text": "1933-02-28",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "3061159d1b6abd6d850a3643233c7e9ae73d512289fd676e4d1f497d75bbc226",
+   "size_px": [
+    587,
+    477
+   ]
+  },
+  "e27-049-l118": {
+   "file": "e27-049-l118.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Bread line - Dayton; assigned beat Black October",
+   "narration_line": "E27_066 \u2014 So where was Sunshine Charlie during the fall? Not walking away.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2014691615/",
+   "source_page_url": "https://www.loc.gov/item/2014691615/",
+   "subject": "Bread line - Dayton",
+   "depicted_period": [
+    1913,
+    1913
+   ],
+   "line_year": 1929,
+   "source_year": 1913,
+   "source_date_text": "1913-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "7a4ffa3920b0d7062a7c5594d24528f18aa1c6592b5e779b395b1d6fe4db6bae",
+   "size_px": [
+    997,
+    716
+   ]
+  },
+  "e27-050-c135": {
+   "file": "e27-050-c135.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Hooverville on Seattle waterfront, 1933 (51206921728).jpg; assigned beat Black October",
+   "narration_line": "E27_068 \u2014 He was in the room, buying with the other bankers, trying to hold the market up.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AHooverville_on_Seattle_waterfront%2C_1933_%2851206921728%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AHooverville_on_Seattle_waterfront%2C_1933_%2851206921728%29.jpg",
+   "subject": "File:Hooverville on Seattle waterfront, 1933 (51206921728).jpg",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1929,
+   "source_year": 1933,
+   "source_date_text": "Taken on\u00a07 February 1933",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "bde81c550875b06f66f4854ff4028abde4d69b1e6009d91f886a1fd7e295a2d1",
+   "size_px": [
+    1280,
+    1013
+   ]
+  },
+  "e27-051-c136": {
+   "file": "e27-051-c136.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Hooverville on the Seattle tideflats, 1933 (50495168952).jpg; assigned beat Black October",
+   "narration_line": "E27_069 \u2014 What happened next, inside his own bank, is the part the legend leaves out.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AHooverville_on_the_Seattle_tideflats%2C_1933_%2850495168952%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AHooverville_on_the_Seattle_tideflats%2C_1933_%2850495168952%29.jpg",
+   "subject": "File:Hooverville on the Seattle tideflats, 1933 (50495168952).jpg",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1929,
+   "source_year": 1933,
+   "source_date_text": "Taken on\u00a07 February 1933",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "c89bc3ede73aa37f1332811422cb00d685327b2ac52417e8f8eb452c4b5ba232",
+   "size_px": [
+    1280,
+    1006
+   ]
+  },
+  "e27-052-l097": {
+   "file": "e27-052-l097.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: New York's Liberty loan committee; assigned beat Two kinds of rescue",
+   "narration_line": "E27_070 \u2014 On the thirteenth of November, nineteen twenty-nine, National City's board authorized interest-free advances to trustees for its officers.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2014705642/",
+   "source_page_url": "https://www.loc.gov/item/2014705642/",
+   "subject": "New York's Liberty loan committee",
+   "depicted_period": [
+    1917,
+    1917
+   ],
+   "line_year": 1929,
+   "source_year": 1917,
+   "source_date_text": "1917-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "f0c7f0ca74691e0d4ad90aa311eb8348b906ee93a8f40b9c69a7ab8c4c80d8e0",
+   "size_px": [
+    988,
+    706
+   ]
+  },
+  "e27-053-l086": {
+   "file": "e27-053-l086.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Reparations Committee confer with Secretary of State Stimson. Members of the American Reparations Commission, who recent; assigned beat Two kinds of rescue",
+   "narration_line": "E27_071 \u2014 The amount was raised to two million four hundred thousand dollars. The stated purpose was sustaining the morale of the organizations.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016889335/",
+   "source_page_url": "https://www.loc.gov/item/2016889335/",
+   "subject": "Reparations Committee confer with Secretary of State Stimson. Members of the American Reparations Commission, who recent",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "1929-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "fac067531476871c5521c021f2fa4785393d1aa00bc600b53fe55f6c4e2a631e",
+   "size_px": [
+    982,
+    784
+   ]
+  },
+  "e27-054-c048": {
+   "file": "e27-054-c048.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:\u041e\u0431\u043b\u0438\u0433\u0430\u0446\u0438\u044f \u0414\u0432\u0438\u043d\u0441\u043a\u043e-\u0412\u0438\u0442\u0435\u0431\u0441\u043a\u043e\u0439 \u0436\u0435\u043b\u0435\u0437\u043d\u043e\u0439 \u0434\u043e\u0440\u043e\u0433\u0438 \u0432 20 \u0444\u0443\u043d\u0442\u043e\u0432 \u0441\u0442\u0435\u0440\u043b\u0438\u043d\u0433\u043e\u0432. \u041e\u0431\u043e\u0440\u043e\u0442\u043d\u0430\u044f \u0441\u0442\u043e\u0440\u043e\u043d\u0430--moneymuseum-by.png; assigned beat Two kinds of rescue",
+   "narration_line": "E27_073 \u2014 Loans without interest went to approximately one hundred officers, with and without collateral.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3A%D0%9E%D0%B1%D0%BB%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F_%D0%94%D0%B2%D0%B8%D0%BD%D1%81%D0%BA%D0%BE-%D0%92%D0%B8%D1%82%D0%B5%D0%B1%D1%81%D0%BA%D0%BE%D0%B9_%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B9_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B8_%D0%B2_20_%D1%84%D1%83%D0%BD%D1%82%D0%BE%D0%B2_%D1%81%D1%82%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B3%D0%BE%D0%B2._%D0%9E%D0%B1%D0%BE%D1%80%D0%BE%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B0--moneymuseum-by.png",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3A%D0%9E%D0%B1%D0%BB%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F_%D0%94%D0%B2%D0%B8%D0%BD%D1%81%D0%BA%D0%BE-%D0%92%D0%B8%D1%82%D0%B5%D0%B1%D1%81%D0%BA%D0%BE%D0%B9_%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B9_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B8_%D0%B2_20_%D1%84%D1%83%D0%BD%D1%82%D0%BE%D0%B2_%D1%81%D1%82%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B3%D0%BE%D0%B2._%D0%9E%D0%B1%D0%BE%D1%80%D0%BE%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B0--moneymuseum-by.png",
+   "subject": "File:\u041e\u0431\u043b\u0438\u0433\u0430\u0446\u0438\u044f \u0414\u0432\u0438\u043d\u0441\u043a\u043e-\u0412\u0438\u0442\u0435\u0431\u0441\u043a\u043e\u0439 \u0436\u0435\u043b\u0435\u0437\u043d\u043e\u0439 \u0434\u043e\u0440\u043e\u0433\u0438 \u0432 20 \u0444\u0443\u043d\u0442\u043e\u0432 \u0441\u0442\u0435\u0440\u043b\u0438\u043d\u0433\u043e\u0432. \u041e\u0431\u043e\u0440\u043e\u0442\u043d\u0430\u044f \u0441\u0442\u043e\u0440\u043e\u043d\u0430--moneymuseum-by.png",
+   "depicted_period": [
+    1894,
+    1894
+   ],
+   "line_year": 1929,
+   "source_year": 1894,
+   "source_date_text": "1894",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "92a36e7ea8079f24615fcbd24f300b51b17c69f7d2a78c1f950a87bdc05dcd7f",
+   "size_px": [
+    1280,
+    1736
+   ]
+  },
+  "e27-055-l122": {
+   "file": "e27-055-l122.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Bowery men waiting for bread in bread line, [New York City]; assigned beat Two kinds of rescue",
+   "narration_line": "E27_074 \u2014 By December nineteen thirty, not over five percent of those loans had been repaid.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2005689084/",
+   "source_page_url": "https://www.loc.gov/item/2005689084/",
+   "subject": "Bowery men waiting for bread in bread line, [New York City]",
+   "depicted_period": [
+    1910,
+    1910
+   ],
+   "line_year": 1929,
+   "source_year": 1910,
+   "source_date_text": "1910-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "403bdf69dae285992fdd2128ad93b5d9318c93ba3410b86e79f50af462d684f9",
+   "size_px": [
+    640,
+    443
+   ]
+  },
+  "e27-056-l119": {
+   "file": "e27-056-l119.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Bowery bread line; assigned beat Two kinds of rescue",
+   "narration_line": "E27_075 \u2014 One vice president borrowed two hundred ninety-six thousand dollars and repaid eleven thousand.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2014683026/",
+   "source_page_url": "https://www.loc.gov/item/2014683026/",
+   "subject": "Bowery bread line",
+   "depicted_period": [
+    1900,
+    1900
+   ],
+   "line_year": 1929,
+   "source_year": 1900,
+   "source_date_text": "1900-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "1faed9863997b8f1f735f6a115f17de692227e8270d23b51ddd81c60b54e1ae0",
+   "size_px": [
+    1008,
+    722
+   ]
+  },
+  "e27-057-l120": {
+   "file": "e27-057-l120.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Bread Line, 41st St.; assigned beat Two kinds of rescue",
+   "narration_line": "E27_076 \u2014 Another borrowed three hundred forty-five thousand dollars and repaid nothing by the time of the hearings.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2014698346/",
+   "source_page_url": "https://www.loc.gov/item/2014698346/",
+   "subject": "Bread Line, 41st St.",
+   "depicted_period": [
+    1915,
+    1915
+   ],
+   "line_year": 1929,
+   "source_year": 1915,
+   "source_date_text": "1915-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "124dbcf0f695c3ae332cd99fef7f4fb008fa1c08b72964dcc4015a89ef8d2fad",
+   "size_px": [
+    982,
+    703
+   ]
+  },
+  "e27-058-l123": {
+   "file": "e27-058-l123.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Coffee for 41st St. Bread line; assigned beat Two kinds of rescue",
+   "narration_line": "E27_077 \u2014 Meanwhile, ordinary employees who had subscribed to bank stock under the payroll purchase plan were relieved of none of their twelve million dollar obligation.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2014698343/",
+   "source_page_url": "https://www.loc.gov/item/2014698343/",
+   "subject": "Coffee for 41st St. Bread line",
+   "depicted_period": [
+    1910,
+    1910
+   ],
+   "line_year": 1929,
+   "source_year": 1910,
+   "source_date_text": "1910-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "07f8d92286e10275ca08bedc4819a42d8caff6e659869306b93a02f709a8cdd4",
+   "size_px": [
+    981,
+    703
+   ]
+  },
+  "e27-059-l124": {
+   "file": "e27-059-l124.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: [Women and children wait in a bread line in England]; assigned beat Two kinds of rescue",
+   "narration_line": "E27_078 \u2014 Officers got morale loans. Clerks kept paying. And Mitchell himself?",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/95502517/",
+   "source_page_url": "https://www.loc.gov/item/95502517/",
+   "subject": "[Women and children wait in a bread line in England]",
+   "depicted_period": [
+    1914,
+    1914
+   ],
+   "line_year": 1929,
+   "source_year": 1914,
+   "source_date_text": "1914-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "a91dd37916ad1b9a88e14740e29282d3d4375e2821f986cdafc6b44b77159e6f",
+   "size_px": [
+    1011,
+    803
+   ]
+  },
+  "e27-060-l127": {
+   "file": "e27-060-l127.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Bread line at Bowery Mission, midnight, N.Y.C.; assigned beat Two kinds of rescue",
+   "narration_line": "E27_081 \u2014 In nineteen twenty-nine he sold eighteen thousand three hundred shares of National City Bank stock to his wife.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016648968/",
+   "source_page_url": "https://www.loc.gov/item/2016648968/",
+   "subject": "Bread line at Bowery Mission, midnight, N.Y.C.",
+   "depicted_period": [
+    1908,
+    1908
+   ],
+   "line_year": 1929,
+   "source_year": 1908,
+   "source_date_text": "1908-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "1f6ed17369d6deace8a0a9b81ea55e5916fdc7ee66570a2dade8f18365933562",
+   "size_px": [
+    640,
+    482
+   ]
+  },
+  "e27-061-c093": {
+   "file": "e27-061-c093.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Ferrocarril de la Oroya y Mineral de Pasco Stock certificate 1878.jpg; assigned beat Two kinds of rescue",
+   "narration_line": "E27_082 \u2014 The sale booked a loss of two million, eight hundred seventy-two thousand, three hundred five dollars and fifty cents.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFerrocarril_de_la_Oroya_y_Mineral_de_Pasco_Stock_certificate_1878.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFerrocarril_de_la_Oroya_y_Mineral_de_Pasco_Stock_certificate_1878.jpg",
+   "subject": "File:Ferrocarril de la Oroya y Mineral de Pasco Stock certificate 1878.jpg",
+   "depicted_period": [
+    1878,
+    1878
+   ],
+   "line_year": 1929,
+   "source_year": 1878,
+   "source_date_text": "1878",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "4ae9e47e0693119d4ea66ef71c5eca76826bc3b3d0785a1590dfd7c1a5a9e6f9",
+   "size_px": [
+    629,
+    427
+   ]
+  },
+  "e27-062-c095": {
+   "file": "e27-062-c095.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Stock Certficate SKF 1913.jpg; assigned beat Two kinds of rescue",
+   "narration_line": "E27_083 \u2014 He later repurchased the stock from her. As a result, Mitchell paid no income tax in nineteen twenty-nine.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AStock_Certficate_SKF_1913.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AStock_Certficate_SKF_1913.jpg",
+   "subject": "File:Stock Certficate SKF 1913.jpg",
+   "depicted_period": [
+    1913,
+    1913
+   ],
+   "line_year": 1929,
+   "source_year": 1913,
+   "source_date_text": "1913-08-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "6e68f7f8c3456f835d22ff7761736f8591641ba4c7dbdc3bbf9d0f4a592d5547",
+   "size_px": [
+    1280,
+    980
+   ]
+  },
+  "e27-063-c106": {
+   "file": "e27-063-c106.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Casting floor of copper blast furnace.png; assigned beat Two kinds of rescue",
+   "narration_line": "E27_085 \u2014 His income that year, salary and bonuses together, had totaled one million, two hundred six thousand, one hundred ninety-five dollars.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ACasting_floor_of_copper_blast_furnace.png",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACasting_floor_of_copper_blast_furnace.png",
+   "subject": "File:Casting floor of copper blast furnace.png",
+   "depicted_period": [
+    1912,
+    1912
+   ],
+   "line_year": 1929,
+   "source_year": 1912,
+   "source_date_text": "1912",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "35670d5d1ebb3624cc9ca13bd63910c70d70ee1a45a16240add0077bb921ddf7",
+   "size_px": [
+    1022,
+    744
+   ]
+  },
+  "e27-064-c110": {
+   "file": "e27-064-c110.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Manh\u00e8s-David vertical converters at the Anaconda Copper.png; assigned beat Two kinds of rescue",
+   "narration_line": "E27_086 \u2014 He had not sold before the crash to save himself.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AManh%C3%A8s-David_vertical_converters_at_the_Anaconda_Copper.png",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AManh%C3%A8s-David_vertical_converters_at_the_Anaconda_Copper.png",
+   "subject": "File:Manh\u00e8s-David vertical converters at the Anaconda Copper.png",
+   "depicted_period": [
+    1897,
+    1897
+   ],
+   "line_year": 1929,
+   "source_year": 1897,
+   "source_date_text": "1897",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "ec22c1fb03731cdc08dd914993963046a10c8c642ec0111c055c097702e69a96",
+   "size_px": [
+    1263,
+    1468
+   ]
+  },
+  "e27-065-c114": {
+   "file": "e27-065-c114.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Top of copper blast furnace.png; assigned beat Two kinds of rescue",
+   "narration_line": "E27_087 \u2014 He sold after the crash, to his own wife, to erase his tax bill. That distinction is the whole story.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ATop_of_copper_blast_furnace.png",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ATop_of_copper_blast_furnace.png",
+   "subject": "File:Top of copper blast furnace.png",
+   "depicted_period": [
+    1912,
+    1912
+   ],
+   "line_year": 1929,
+   "source_year": 1912,
+   "source_date_text": "1912",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "88918f7428aaab5aa3c77a220ec6b13f8664127baf012bb79c51eb18f7aa595f",
+   "size_px": [
+    1019,
+    731
+   ]
+  },
+  "e27-066-c012": {
+   "file": "e27-066-c012.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Ferdinand Pecora, circa 1933.jpg; assigned beat The receipts",
+   "narration_line": "E27_089 \u2014 In January nineteen thirty-three the Senate Banking Committee hired Ferdinand Pecora as chief counsel.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFerdinand_Pecora%2C_circa_1933.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFerdinand_Pecora%2C_circa_1933.jpg",
+   "subject": "File:Ferdinand Pecora, circa 1933.jpg",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "1929",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "0edead1b07ab8ac4e60c7a26e32adca8ed77d245031790b78d34fbad831f2c86",
+   "size_px": [
+    400,
+    528
+   ]
+  },
+  "e27-067-l048": {
+   "file": "e27-067-l048.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Senators Couzens, Fletcher and Special Prosecutor Ferdinand Pecora of Senate Banking Committee probing the collapse of n; assigned beat The receipts",
+   "narration_line": "E27_090 \u2014 On the twenty-first of February, Mitchell became his first great witness.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2005684952/",
+   "source_page_url": "https://www.loc.gov/item/2005684952/",
+   "subject": "Senators Couzens, Fletcher and Special Prosecutor Ferdinand Pecora of Senate Banking Committee probing the collapse of n",
+   "depicted_period": [
+    1934,
+    1934
+   ],
+   "line_year": 1929,
+   "source_year": 1934,
+   "source_date_text": "1934-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "98fdb221595c4815a6319767e737761c9d8e0b9eaa4bcf6baa5f21cdbd551f8c",
+   "size_px": [
+    150,
+    122
+   ]
+  },
+  "e27-068-l046": {
+   "file": "e27-068-l046.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Judge Ferdinand Pecora & Thomas Corcoran; assigned beat The receipts",
+   "narration_line": "E27_091 \u2014 The committee had chosen National City, in its chairman's words, for its recognized leadership in the orgy of speculation.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016881411/",
+   "source_page_url": "https://www.loc.gov/item/2016881411/",
+   "subject": "Judge Ferdinand Pecora & Thomas Corcoran",
+   "depicted_period": [
+    1935,
+    1935
+   ],
+   "line_year": 1929,
+   "source_year": 1935,
+   "source_date_text": "1935-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "231d66ec16cfc4dc52da9abad49e98a62c493a2d3fd1be36b44b2c78d03c982e",
+   "size_px": [
+    784,
+    979
+   ]
+  },
+  "e27-069-c014": {
+   "file": "e27-069-c014.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Forceful speaker. Washington, D.C., March 1. A new informal photograph of Justice Ferdinand Pecora of the New York ; assigned beat The receipts",
+   "narration_line": "E27_092 \u2014 Pecora walked Mitchell through the management fund, the morale loans, and the sale to his wife. Mitchell admitted the sale was frankly for tax purposes.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AForceful_speaker._Washington%2C_D.C.%2C_March_1._A_new_informal_photograph_of_Justice_Ferdinand_Pecora_of_the_New_York_Supreme_Court%2C_who_was_recently_elected_President_of_the_National_Lawyers_LCCN2016873097.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AForceful_speaker._Washington%2C_D.C.%2C_March_1._A_new_informal_photograph_of_Justice_Ferdinand_Pecora_of_the_New_York_Supreme_Court%2C_who_was_recently_elected_President_of_the_National_Lawyers_LCCN2016873097.jpg",
+   "subject": "File:Forceful speaker. Washington, D.C., March 1. A new informal photograph of Justice Ferdinand Pecora of the New York ",
+   "depicted_period": [
+    1938,
+    1938
+   ],
+   "line_year": 1929,
+   "source_year": 1938,
+   "source_date_text": "1938",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "62b8722d7625a2a18f56b2e74610ee43e458ef21659d5aa5b988a4240658d7c2",
+   "size_px": [
+    1261,
+    1009
+   ]
+  },
+  "e27-070-c016": {
+   "file": "e27-070-c016.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Judiciary Committee hears N.Y. Supreme Justice on proposed Court reform plan. Washington, D.C., March 20. Ferdinand; assigned beat The receipts",
+   "narration_line": "E27_094 \u2014 Asked if it was a sale of convenience to reduce his income tax, he answered: you can call it that if you will.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AJudiciary_Committee_hears_N.Y._Supreme_Justice_on_proposed_Court_reform_plan._Washington%2C_D.C.%2C_March_20._Ferdinand_Pecora_%28left%29_New_York_Supreme_Court_Justice_and_former_member_of_the_LCCN2016871414.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AJudiciary_Committee_hears_N.Y._Supreme_Justice_on_proposed_Court_reform_plan._Washington%2C_D.C.%2C_March_20._Ferdinand_Pecora_%28left%29_New_York_Supreme_Court_Justice_and_former_member_of_the_LCCN2016871414.jpg",
+   "subject": "File:Judiciary Committee hears N.Y. Supreme Justice on proposed Court reform plan. Washington, D.C., March 20. Ferdinand",
+   "depicted_period": [
+    1937,
+    1937
+   ],
+   "line_year": 1929,
+   "source_year": 1937,
+   "source_date_text": "1937-03-20",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "b3d5d2730f6a69d340febe8c7318f2de343b119fa93937511f3cfa09f7e155d4",
+   "size_px": [
+    1255,
+    992
+   ]
+  },
+  "e27-071-c018": {
+   "file": "e27-071-c018.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Letter from Self-Described Widow to Ferdinand Pecora - DPLA - 2e0e84040b7cd0b1267aeb6247858e26 (page 1).jpg; assigned beat The receipts",
+   "narration_line": "E27_095 \u2014 Pecora also exposed the Cuban sugar loans, bad loans hidden behind a fifty million dollar stock issue.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ALetter_from_Self-Described_Widow_to_Ferdinand_Pecora_-_DPLA_-_2e0e84040b7cd0b1267aeb6247858e26_%28page_1%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ALetter_from_Self-Described_Widow_to_Ferdinand_Pecora_-_DPLA_-_2e0e84040b7cd0b1267aeb6247858e26_%28page_1%29.jpg",
+   "subject": "File:Letter from Self-Described Widow to Ferdinand Pecora - DPLA - 2e0e84040b7cd0b1267aeb6247858e26 (page 1).jpg",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1929,
+   "source_year": 1933,
+   "source_date_text": "1933",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "b25e66c77e59a9dc0cddbba0ef89c7bcb63b38ed6f8029168953e5eec986f34d",
+   "size_px": [
+    470,
+    586
+   ]
+  },
+  "e27-072-c020": {
+   "file": "e27-072-c020.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:N.Y. Supreme Court Justice elected President of National Lawyers Guild. Washington, D.C., Feb. 22. Ferdinand Pecora; assigned beat The receipts",
+   "narration_line": "E27_096 \u2014 He showed Peruvian bonds sold to the public while the bank's own files warned of the risk.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AN.Y._Supreme_Court_Justice_elected_President_of_National_Lawyers_Guild._Washington%2C_D.C.%2C_Feb._22._Ferdinand_Pecora%2C_New_York_Supreme_Court_Justice_and_former_Counsel_of_the_Senate_Banking_LCCN2016873072.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AN.Y._Supreme_Court_Justice_elected_President_of_National_Lawyers_Guild._Washington%2C_D.C.%2C_Feb._22._Ferdinand_Pecora%2C_New_York_Supreme_Court_Justice_and_former_Counsel_of_the_Senate_Banking_LCCN2016873072.jpg",
+   "subject": "File:N.Y. Supreme Court Justice elected President of National Lawyers Guild. Washington, D.C., Feb. 22. Ferdinand Pecora",
+   "depicted_period": [
+    1938,
+    1938
+   ],
+   "line_year": 1929,
+   "source_year": 1938,
+   "source_date_text": "1938",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "c741487bb33a0f5c1f3ac277e82fa3c40d82779df94f8dedb4b4e0f5310bc35e",
+   "size_px": [
+    1257,
+    1005
+   ]
+  },
+  "e27-073-c022": {
+   "file": "e27-073-c022.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:N.Y. Supreme Court Justice elected President of National Lawyers Guild. Washington, D.C., Feb. 22. Ferdinand Pecora; assigned beat The receipts",
+   "narration_line": "E27_097 \u2014 The pattern was always the same: the affiliate sold, the officers shared the profit, and the customer held the paper.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AN.Y._Supreme_Court_Justice_elected_President_of_National_Lawyers_Guild._Washington%2C_D.C.%2C_Feb._22._Ferdinand_Pecora%2C_New_York_Supreme_Court_Justice_and_former_Counsel_of_the_Senate_banking_LCCN2016873107.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AN.Y._Supreme_Court_Justice_elected_President_of_National_Lawyers_Guild._Washington%2C_D.C.%2C_Feb._22._Ferdinand_Pecora%2C_New_York_Supreme_Court_Justice_and_former_Counsel_of_the_Senate_banking_LCCN2016873107.jpg",
+   "subject": "File:N.Y. Supreme Court Justice elected President of National Lawyers Guild. Washington, D.C., Feb. 22. Ferdinand Pecora",
+   "depicted_period": [
+    1938,
+    1938
+   ],
+   "line_year": 1929,
+   "source_year": 1938,
+   "source_date_text": "Taken on\u00a022 February 1938",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "40c98063bc708bd32e244c719216d76b0c0eee23fa18b9265b4df2eecb8d5def",
+   "size_px": [
+    1257,
+    1003
+   ]
+  },
+  "e27-074-l053": {
+   "file": "e27-074-l053.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: N.Y. Supreme Court Justice elected President of National Lawyers Guild. Washington, D.C., Feb. 22. Ferdinand Pecora, New; assigned beat The receipts",
+   "narration_line": "E27_098 \u2014 On Sunday the twenty-sixth of February, nineteen thirty-three, Mitchell resigned as chairman.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016873072/",
+   "source_page_url": "https://www.loc.gov/item/2016873072/",
+   "subject": "N.Y. Supreme Court Justice elected President of National Lawyers Guild. Washington, D.C., Feb. 22. Ferdinand Pecora, New",
+   "depicted_period": [
+    1938,
+    1938
+   ],
+   "line_year": 1929,
+   "source_year": 1938,
+   "source_date_text": "1938-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "9a761dff953cf99680d51b94349664545ee90dd3da0ed518bcd526f3d304a51e",
+   "size_px": [
+    1005,
+    805
+   ]
+  },
+  "e27-075-l105": {
+   "file": "e27-075-l105.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Stock exchange leader swears to tell all before Senate probers; assigned beat The receipts",
+   "narration_line": "E27_099 \u2014 In March he was indicted for tax evasion. A Manhattan jury acquitted him on the twenty-second of June, nineteen thirty-three. But the civil case followed him fo",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/90711709/",
+   "source_page_url": "https://www.loc.gov/item/90711709/",
+   "subject": "Stock exchange leader swears to tell all before Senate probers",
+   "depicted_period": [
+    1932,
+    1932
+   ],
+   "line_year": 1929,
+   "source_year": 1932,
+   "source_date_text": "1932-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "13fa45206af7c75648d5c6b72ca1d97654fc594e5132d8bcd23cc41c3d5aa3d6",
+   "size_px": [
+    121,
+    150
+   ]
+  },
+  "e27-076-l106": {
+   "file": "e27-076-l106.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Whitney returns to testify. Washington, D.C. Jan. 15. Sen. Burton Wheeler (left) greets Richard Whitney as the former Pr; assigned beat The receipts",
+   "narration_line": "E27_102 \u2014 The government assessed a deficiency of seven hundred twenty-eight thousand, seven hundred nine dollars, plus a fifty percent fraud addition.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016871140/",
+   "source_page_url": "https://www.loc.gov/item/2016871140/",
+   "subject": "Whitney returns to testify. Washington, D.C. Jan. 15. Sen. Burton Wheeler (left) greets Richard Whitney as the former Pr",
+   "depicted_period": [
+    1937,
+    1937
+   ],
+   "line_year": 1929,
+   "source_year": 1937,
+   "source_date_text": "1937-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "cb5d84d51933745675d5cf472b0a8988e69ab035aa6c60d8fb2c7ceaf60778ae",
+   "size_px": [
+    1005,
+    807
+   ]
+  },
+  "e27-077-l108": {
+   "file": "e27-077-l108.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: S.E.C. investigates Whitney Co. collapse. Washington, D.C., April 12. H.G. Wellington, partner in the firm of Wellington; assigned beat The receipts",
+   "narration_line": "E27_103 \u2014 In nineteen thirty-eight the Supreme Court ruled that his acquittal did not bar the civil penalty.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016873391/",
+   "source_page_url": "https://www.loc.gov/item/2016873391/",
+   "subject": "S.E.C. investigates Whitney Co. collapse. Washington, D.C., April 12. H.G. Wellington, partner in the firm of Wellington",
+   "depicted_period": [
+    1938,
+    1938
+   ],
+   "line_year": 1929,
+   "source_year": 1938,
+   "source_date_text": "1938-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "43ed4f14c577ffc300059191832cc3a8f7596cb433a8008713511750ed3234e6",
+   "size_px": [
+    805,
+    1007
+   ]
+  },
+  "e27-078-l111": {
+   "file": "e27-078-l111.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Former head of New York Stock Exchange before Senate Committee. Washington D.C. Richard Whitney; former President of the; assigned beat The receipts",
+   "narration_line": "E27_104 \u2014 He eventually paid about one million one hundred thousand dollars in taxes and penalties. The criminal jury said not guilty. The ledger said pay.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016871192/",
+   "source_page_url": "https://www.loc.gov/item/2016871192/",
+   "subject": "Former head of New York Stock Exchange before Senate Committee. Washington D.C. Richard Whitney; former President of the",
+   "depicted_period": [
+    1937,
+    1937
+   ],
+   "line_year": 1929,
+   "source_year": 1937,
+   "source_date_text": "1937-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "d0180981f6d97fb851856677c8a5ff26a9d8c2ce746cdbb56c55c6528b705dd2",
+   "size_px": [
+    1007,
+    808
+   ]
+  },
+  "e27-079-c077": {
+   "file": "e27-079-c077.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Franklin D. Roosevelt.jpg; assigned beat What changed",
+   "narration_line": "E27_107 \u2014 The hearings helped produce the laws that still shape American finance. The Securities Act of nineteen thirty-three required truthful disclosure for new issues.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFranklin_D._Roosevelt.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFranklin_D._Roosevelt.jpg",
+   "subject": "File:Franklin D. Roosevelt.jpg",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1929,
+   "source_year": 1933,
+   "source_date_text": "27 December 1933",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "bed64ba3c2c75371b910d6583d9f4b6895f9fdea26909330645e8b79db19eb48",
+   "size_px": [
+    204,
+    241
+   ]
+  },
+  "e27-080-c157": {
+   "file": "e27-080-c157.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:FDR-First-Inaugural-1933.jpg; assigned beat What changed",
+   "narration_line": "E27_109 \u2014 The Banking Act of nineteen thirty-three, Glass-Steagall, separated commercial banking from investment banking and created deposit insurance.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFDR-First-Inaugural-1933.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFDR-First-Inaugural-1933.jpg",
+   "subject": "File:FDR-First-Inaugural-1933.jpg",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1929,
+   "source_year": 1933,
+   "source_date_text": "1933-03-04",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "be83d703b53153bd238b5359fcfb6bdb20c520ee055dec103195818d3be60078",
+   "size_px": [
+    1280,
+    1003
+   ]
+  },
+  "e27-081-c163": {
+   "file": "e27-081-c163.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Inaugural Program, Franklin Roosevelt and John Garner, 1933 (8391488483).jpg; assigned beat What changed",
+   "narration_line": "E27_110 \u2014 The Securities Exchange Act of nineteen thirty-four created the Securities and Exchange Commission. And the Federal Reserve gained the power to set margin requi",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AInaugural_Program%2C_Franklin_Roosevelt_and_John_Garner%2C_1933_%288391488483%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AInaugural_Program%2C_Franklin_Roosevelt_and_John_Garner%2C_1933_%288391488483%29.jpg",
+   "subject": "File:Inaugural Program, Franklin Roosevelt and John Garner, 1933 (8391488483).jpg",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1929,
+   "source_year": 1933,
+   "source_date_text": "1933-03-04",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "4027969dce8b6615a159f8df3a7d87053268f772deee1463590c1ddf623bfe60",
+   "size_px": [
+    1280,
+    1676
+   ]
+  },
+  "e27-082-l189": {
+   "file": "e27-082-l189.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: Inauguration of President Franklin Roosevelt; assigned beat What changed",
+   "narration_line": "E27_112 \u2014 So did Sunshine Charlie sell America the crash? No single man did, and anyone who tells you otherwise is selling something too.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/00650971/",
+   "source_page_url": "https://www.loc.gov/item/00650971/",
+   "subject": "Inauguration of President Franklin Roosevelt",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1929,
+   "source_year": 1933,
+   "source_date_text": "1933-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "e2715945197023780b2b8466fc750edaa6f0dc8e18814ecb5a8d1c8b46b628b6",
+   "size_px": [
+    150,
+    121
+   ]
+  },
+  "e27-083-l198": {
+   "file": "e27-083-l198.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: [Franklin Delano Roosevelt and Herbert Hoover in convertible automobile on way to U.S. Capitol for Roosevelt's inaugurat; assigned beat What changed",
+   "narration_line": "E27_114 \u2014 But Mitchell built the sales machine, defied the warning, kept cheering into September, and arranged rescues for insiders that customers and clerks never receiv",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/00650969/",
+   "source_page_url": "https://www.loc.gov/item/00650969/",
+   "subject": "[Franklin Delano Roosevelt and Herbert Hoover in convertible automobile on way to U.S. Capitol for Roosevelt's inaugurat",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1929,
+   "source_year": 1933,
+   "source_date_text": "1933-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "19a7a5a31f27438646ef82b08b6aca9d2969851d70c0013583f8e2d208ff1d74",
+   "size_px": [
+    814,
+    996
+   ]
+  },
+  "e27-084-l052": {
+   "file": "e27-084-l052.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: [Group: Joseph Kennedy, center]; assigned beat What changed",
+   "narration_line": "E27_115 \u2014 He did not walk away before the crash. He walked away in nineteen thirty-three, after the receipts were read aloud. Next time, the one percent tax, and the smal",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016880094/",
+   "source_page_url": "https://www.loc.gov/item/2016880094/",
+   "subject": "[Group: Joseph Kennedy, center]",
+   "depicted_period": [
+    1934,
+    1934
+   ],
+   "line_year": 1929,
+   "source_year": 1934,
+   "source_date_text": "1934-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; scan borders cropped in runtime asset",
+   "sha256": "8634bac5928e6f16749a5faed59c0d7997fb564663dcfbf8b628cff239382c31",
+   "size_px": [
+    976,
+    780
+   ]
+  }
+ },
+ "arkivism_searched": "N",
+ "arkivism_note": "Discovery via LOC + Commons original pages; licence bound to original source page per asset"
+}
