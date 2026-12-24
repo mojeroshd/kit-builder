@@ -769,35 +769,6 @@
     "identity_audit_ref": "stalin-03"
    }
   },
-  "ironcurtain-01": {
-   "file": "ironcurtain-01.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed contact sheet: 1960 08 Helmstedt Allied Checkpoint Alpha (Grenz\u00fcbergang).jpg; assigned beat: THE ECONOMIC LINE OF THE COLD WAR",
-   "narration_line": "E26_037 \u2014 Prague withdrew, Poland stayed away, and the refusal drew the Cold War's economic line across Europe.",
-   "credit": "Verfasser unbekannt, Zeitdokument von 1960.",
-   "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:1960_08_Helmstedt_Allied_Checkpoint_Alpha_(Grenz%C3%BCbergang).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:1960_08_Helmstedt_Allied_Checkpoint_Alpha_(Grenz%C3%BCbergang).jpg",
-   "subject": "1960 08 Helmstedt Allied Checkpoint Alpha (Grenz\u00fcbergang).jpg",
-   "depicted_period": [
-    1960,
-    1960
-   ],
-   "line_year": 1960,
-   "source_year": 1960,
-   "source_date_text": "1960-08",
-   "arkivism_searched": "N",
-   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
-   "sha256": "5fc693ff62d6a0dd3d04772e9dbe66df1015f214719bab28227e390b1de2f8d7",
-   "dhash": "474d787c69617505",
-   "face_none": {
-    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "ironcurtain-01"
-   }
-  },
   "mp-03": {
    "file": "mp-03.jpg",
    "verdict": "PASS",
@@ -1089,35 +1060,6 @@
     "identity_audit_ref": "marshall-plan-01"
    }
   },
-  "mp-de-05": {
-   "file": "mp-de-05.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed contact sheet: ERP Wiederaufbau Recovery Program zu Wiederaufbau Europas Marshall Plan.jpg; assigned beat: THAT WAS DEMANDING THE RECEIPTS",
-   "narration_line": "E26_050 \u2014 That was demanding the receipts.",
-   "credit": "Ostarrichi",
-   "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:ERP_Wiederaufbau_Recovery_Program_zu_Wiederaufbau_Europas_Marshall_Plan.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:ERP_Wiederaufbau_Recovery_Program_zu_Wiederaufbau_Europas_Marshall_Plan.jpg",
-   "subject": "ERP Wiederaufbau Recovery Program zu Wiederaufbau Europas Marshall Plan.jpg",
-   "depicted_period": [
-    2018,
-    2018
-   ],
-   "line_year": 2018,
-   "source_year": 2018,
-   "source_date_text": "2018-11-06",
-   "arkivism_searched": "N",
-   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
-   "sha256": "e6a4e13f248ecce7a77f1c426c69308436929b8d82d8c991e790ab48704ed3a7",
-   "dhash": "07e0ccd08ef09200",
-   "face_none": {
-    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "mp-de-05"
-   }
-  },
   "marshall-plan-03": {
    "file": "marshall-plan-03.jpg",
    "verdict": "PASS",
@@ -1203,35 +1145,6 @@
     "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
     "checked_on": "2026-12-23",
     "identity_audit_ref": "mp-05"
-   }
-  },
-  "mp-de-04": {
-   "file": "mp-de-04.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed contact sheet: DBPB 1950 71 Industrieausstellung.jpg; assigned beat: $13,325.8 MILLION",
-   "narration_line": "E26_056 \u2014 The exact country table totals thirteen thousand three hundred twenty-five point eight million dollars.",
-   "credit": "scanned by  NobbiP",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:DBPB_1950_71_Industrieausstellung.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:DBPB_1950_71_Industrieausstellung.jpg",
-   "subject": "DBPB 1950 71 Industrieausstellung.jpg",
-   "depicted_period": [
-    2008,
-    2008
-   ],
-   "line_year": 2008,
-   "source_year": 2008,
-   "source_date_text": "2008-10",
-   "arkivism_searched": "N",
-   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
-   "sha256": "dccf05b8c26021a8c239020036f16761e8fa09b674faa86e09a93b0e5ae0a5ab",
-   "dhash": "4d35613179717145",
-   "face_none": {
-    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "mp-de-04"
    }
   },
   "bank-02": {
@@ -2284,35 +2197,6 @@
     "method": "hand measurement 2026-12-23: full-frame visual inspection of backing; no printed numeric text in backing"
    }
   },
-  "steel-de-06": {
-   "file": "steel-de-06.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed directly 2026-12-23 (false-face replacement): Usine m\u00e9tallurgique (11).jpg",
-   "narration_line": "E26_054 \u2014 Even occupied West Germany was brought in: German coal, steel, and industry were treated as necessary to European recovery, under Western supervision.",
-   "credit": "Rc1959",
-   "content_class": "photograph",
-   "license": "CC0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Usine_m%C3%A9tallurgique_(11).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Usine_m%C3%A9tallurgique_(11).jpg",
-   "subject": "Usine m\u00e9tallurgique (11).jpg",
-   "depicted_period": [
-    2024,
-    2024
-   ],
-   "line_year": 2024,
-   "source_year": 2024,
-   "source_date_text": "2024-04-13",
-   "arkivism_searched": "N",
-   "arkivism_note": "Commons original source page licence; pool-full.json harvest; viewed 2026-12-23",
-   "sha256": "aa15e5949cf11428ccd876a920166d02a527a71e18066f910841ff2bf666d772",
-   "dhash": "4224130b9cb86424",
-   "face_none": {
-    "checked_by": "direct visual audit 2026-12-23",
-    "checked_on": "2026-12-23",
-    "identity_audit_ref": "steel-de-06"
-   }
-  },
   "harvard-03": {
    "file": "harvard-03.jpg",
    "verdict": "PASS",
@@ -2731,26 +2615,6 @@
    "line_year": 1948,
    "source_year": 1950,
    "source_date_text": "1950"
-  },
-  "steel-de-01": {
-   "file": "steel-de-01.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed directly 2026-12-23 (anachronism replacement): German factory machinery 1944; German coal, steel and industry inside Western system",
-   "narration_line": "E26_054 \u2014 Even occupied West Germany was brought in: German coal, steel, and industry were treated as necessary to European recovery, under Western supervision.",
-   "credit": "Hebenstreit",
-   "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-635-3966-15,_Panzerfabrik_in_Deutschland.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-635-3966-15,_Panzerfabrik_in_Deutschland.jpg",
-   "subject": "Bundesarchiv Bild 101I-635-3966-15, Panzerfabrik in Deutschland.jpg",
-   "depicted_period": [
-    1944,
-    1944
-   ],
-   "line_year": 1944,
-   "source_year": 1944,
-   "source_date_text": "1944 date QS:P571,+1944-00-00T00:00:00Z/9"
   },
   "mp-02": {
    "file": "mp-02.jpg",
