@@ -17,7 +17,7 @@ for line in narr.splitlines():
     if line.startswith("[SEAM"): continue
     if sec: buf.append(line)
 flush_sec()
-SUBS=[("In 1929, one banker","In nineteen twenty-nine, one banker"),("Ferdinand Pecora","FER-di-nand peh-KOR-ah"),("Glass-Steagall","Glass STEE-gall"),("Anaconda","an-uh-KON-duh")]
+SUBS=[("In 1929, one banker","In nineteen twenty-nine, one banker"),("Ferdinand Pecora","FER-di-nand peh-KOR-ah"),("Glass-Steagall","Glass STEE-gall"),("Anaconda","an-uh-KON-duh"),("encouraging investors to purchase","encouraging in-VEST-ers to purchase"),("disclosure for new issues","disclosure for new ISH-ooz"),("bid for large blocks of shares","bid for large blocks of shares")]
 out=[]
 for p in parts:
     text="\n\n".join(p["texts"]); delivery=text

@@ -1,467 +1,467 @@
 1
-00:00:00,000 --> 00:00:08,220
+00:00:00,000 --> 00:00:08,060
 In 1929, one banker told America to buy stocks on borrowed money — then quietly walked away before the crash.
 
 2
-00:00:08,220 --> 00:00:12,340
+00:00:08,060 --> 00:00:12,100
 That is the legend, and the record says something stranger.
 
 3
-00:00:12,340 --> 00:00:14,940
+00:00:12,100 --> 00:00:14,980
 Charles Mitchell did not slip away before the fall.
 
 4
-00:00:14,940 --> 00:00:22,420
+00:00:14,980 --> 00:00:23,160
 He stayed, he bought, he borrowed, and four years later a Senate lawyer made him read the receipts out loud.
 
 5
-00:00:22,420 --> 00:00:28,080
+00:00:23,160 --> 00:00:28,800
 This is the story of Sunshine Charlie, the salesman who turned a bank into a stock shop.
 
 6
-00:00:28,080 --> 00:00:31,220
+00:00:28,800 --> 00:00:32,100
 And the question is not whether one man caused the crash.
 
 7
-00:00:31,220 --> 00:00:34,760
+00:00:32,100 --> 00:00:36,280
 The question is what his machine did to everyone who trusted it.
 
 8
-00:00:34,760 --> 00:00:38,740
+00:00:36,280 --> 00:00:39,360
 Charles Edwin Mitchell was not born on Wall Street.
 
 9
-00:00:38,740 --> 00:00:48,220
+00:00:39,360 --> 00:00:48,120
 He came from Chelsea, Massachusetts, graduated from Amherst College in eighteen ninety-nine, and learned business selling equipment, not guarding vaults.
 
 10
-00:00:48,220 --> 00:00:53,980
+00:00:48,120 --> 00:00:54,340
 In nineteen sixteen he took over the National City Company, the securities affiliate of the National City Bank.
 
 11
-00:00:53,980 --> 00:01:01,960
+00:00:54,340 --> 00:01:00,760
 National banks could not deal in securities directly, so the affiliate did it for them, owned by the same shareholders.
 
 12
-00:01:01,960 --> 00:01:06,300
+00:01:00,760 --> 00:01:04,580
 In nineteen twenty-one Mitchell became president of the bank itself.
 
 13
-00:01:06,300 --> 00:01:10,931
+00:01:04,580 --> 00:01:08,320
 One man now ran the vault and the sales floor at the same time.
 
 14
-00:01:10,931 --> 00:01:16,511
+00:01:08,320 --> 00:01:13,760
 The press called him Sunshine Charlie for his relentless optimism about buying securities.
 
 15
-00:01:16,511 --> 00:01:22,371
+00:01:13,760 --> 00:01:19,060
 Depositors who walked in for a savings account could be steered to salesmen selling the affiliate's issues.
 
 16
-00:01:22,371 --> 00:01:28,111
+00:01:19,060 --> 00:01:24,580
 The Senate later called that a violation of the bank's fiduciary duty to its own depositors.
 
 17
-00:01:28,111 --> 00:01:34,091
+00:01:24,580 --> 00:01:30,020
 By nineteen twenty-nine the affiliate had about three hundred fifty salesmen in fifty-eight cities.
 
 18
-00:01:34,091 --> 00:01:40,611
+00:01:30,020 --> 00:01:36,200
 Over ten years it sold, on average, one and a half billion dollars of securities a year to the public.
 
 19
-00:01:40,611 --> 00:01:47,611
+00:01:36,200 --> 00:01:42,200
 In nineteen twenty-seven it departed from its old policy and began selling common stocks, not just bonds.
 
 20
-00:01:47,611 --> 00:01:52,931
+00:01:42,200 --> 00:01:48,100
 That same year the bank's own stock became one of the products its salesmen pushed hardest.
 
 21
-00:01:52,931 --> 00:01:59,591
+00:01:48,100 --> 00:01:53,940
 The Senate later asked whether officers who shared earnings without bearing losses could judge securities honestly.
 
 22
-00:01:59,591 --> 00:02:04,011
+00:01:53,940 --> 00:01:58,860
 Its answer was blunt: the arrangement necessarily warped their judgment.
 
 23
-00:02:04,011 --> 00:02:08,011
+00:01:58,860 --> 00:02:02,360
 Viewers often ask why nobody stopped this at the time.
 
 24
-00:02:08,011 --> 00:02:14,311
+00:02:02,360 --> 00:02:09,040
 Part of the answer is that the sales machine looked like prosperity itself, and prosperity rarely gets audited.
 
 25
-00:02:14,311 --> 00:02:17,811
+00:02:09,040 --> 00:02:12,000
 Mitchell's pay told the same story as his sales pitch.
 
 26
-00:02:17,811 --> 00:02:20,571
+00:02:12,000 --> 00:02:14,100
 His salary was twenty-five thousand dollars a year.
 
 27
-00:02:20,571 --> 00:02:27,102
+00:02:14,100 --> 00:02:21,080
 But officers shared twenty percent of net earnings through a management fund, after an eight percent deduction for capital.
 
 28
-00:02:27,102 --> 00:02:38,262
+00:02:21,080 --> 00:02:32,626
 From nineteen twenty-seven to nineteen twenty-nine Mitchell received three million, four hundred eighty-one thousand, seven hundred thirty-two dollars from those funds, beyond his salary.
 
 29
-00:02:38,262 --> 00:02:40,582
+00:02:32,626 --> 00:02:35,146
 He shared the profits of the boom.
 
 30
-00:02:40,582 --> 00:02:44,282
+00:02:35,146 --> 00:02:39,246
 The losses, as we will see, were shared very differently.
 
 31
-00:02:44,282 --> 00:02:47,402
+00:02:39,246 --> 00:02:42,866
 To understand the crash, you have to understand margin.
 
 32
-00:02:47,402 --> 00:02:52,102
+00:02:42,866 --> 00:02:48,426
 An ordinary buyer could put down typically ten percent of a stock's price and borrow the rest.
 
 33
-00:02:52,102 --> 00:02:55,022
+00:02:48,426 --> 00:02:51,346
 The shares themselves were the collateral for the loan.
 
 34
-00:02:55,022 --> 00:03:00,042
+00:02:51,346 --> 00:02:56,566
 If prices rose, the buyer kept all the gain on money that was mostly someone else's.
 
 35
-00:03:00,042 --> 00:03:04,722
+00:02:56,566 --> 00:03:00,926
 If prices fell, the broker demanded more cash, a margin call.
 
 36
-00:03:04,722 --> 00:03:09,602
+00:03:00,926 --> 00:03:05,806
 Fail to pay, and the broker sold your shares at whatever price the market gave that day.
 
 37
-00:03:09,602 --> 00:03:14,962
+00:03:05,806 --> 00:03:12,386
 Brokers, in turn, borrowed from banks and other lenders in the call-money market, repayable on demand.
 
 38
-00:03:14,962 --> 00:03:20,042
+00:03:12,386 --> 00:03:17,086
 By the autumn of nineteen twenty-nine, brokers' borrowings stood at about eight and a half billion dollars.
 
 39
-00:03:20,042 --> 00:03:29,942
+00:03:17,086 --> 00:03:27,286
 The Dow Jones Industrial Average had risen six-fold, from sixty-three in August nineteen twenty-one to three hundred eighty-one in September nineteen twenty-nine.
 
 40
-00:03:29,942 --> 00:03:32,542
+00:03:27,286 --> 00:03:28,646
 America was not just optimistic.
 
 41
-00:03:32,542 --> 00:03:34,582
+00:03:28,646 --> 00:03:31,226
 America was leveraged.
 
 42
-00:03:34,582 --> 00:03:39,592
+00:03:31,226 --> 00:03:36,026
 And the man cheering loudest sat on the board of the Federal Reserve Bank of New York.
 
 43
-00:03:39,592 --> 00:03:46,592
+00:03:36,026 --> 00:03:43,226
 In February nineteen twenty-nine the Federal Reserve Board warned member banks against using reserve credit for speculative loans.
 
 44
-00:03:46,592 --> 00:03:52,012
+00:03:43,226 --> 00:03:49,086
 On the twenty-sixth of March, call-loan rates reached twenty percent and the market nearly panicked.
 
 45
-00:03:52,012 --> 00:03:56,092
+00:03:49,086 --> 00:03:53,506
 Mitchell stepped in and advanced six million dollars on call loans that day.
 
 46
-00:03:56,092 --> 00:04:00,652
+00:03:53,506 --> 00:03:57,866
 He announced that National City would put twenty-five million dollars into the call market.
 
 47
-00:04:00,652 --> 00:04:11,352
+00:03:57,866 --> 00:04:08,706
 His words deserve to be heard exactly: we feel that we have an obligation which is paramount to any Federal Reserve warning, or anything else, to avert any dangerous crisis in the money market.
 
 48
-00:04:11,352 --> 00:04:16,392
+00:04:08,706 --> 00:04:13,306
 The rate broke, the selling stopped, and the boom resumed for five more months.
 
 49
-00:04:16,392 --> 00:04:22,872
+00:04:13,306 --> 00:04:18,786
 Senator Carter Glass later said Mitchell was more responsible than any fifty men for the stock crash.
 
 50
-00:04:22,872 --> 00:04:27,012
+00:04:18,786 --> 00:04:23,006
 That is an accusation, not a measurement, and this film will treat it that way.
 
 51
-00:04:27,012 --> 00:04:35,372
+00:04:23,006 --> 00:04:31,026
 But notice what the rescue taught every borrower watching: one of the biggest banks in the country would defy the central bank to keep credit flowing.
 
 52
-00:04:35,372 --> 00:04:43,232
+00:04:31,026 --> 00:04:38,966
 In September nineteen twenty-nine, with prices gyrating, Mitchell was still encouraging investors to purchase equities.
 
 53
-00:04:43,232 --> 00:04:48,170
+00:04:38,966 --> 00:04:42,606
 The Federal Reserve's own history says so, in plain words.
 
 54
-00:04:48,170 --> 00:04:54,690
+00:04:42,606 --> 00:04:50,506
 On the third of September, nineteen twenty-nine, the Dow closed at three hundred eighty-one point one seven, its peak.
 
 55
-00:04:54,690 --> 00:04:58,650
+00:04:50,506 --> 00:04:55,492
 On Thursday the twenty-fourth of October, panic selling hit the exchange.
 
 56
-00:04:58,650 --> 00:04:58,650
+00:04:55,492 --> 00:04:58,010
 At noon Mitchell joined Thomas Lamont of J.
 
 57
-00:04:58,650 --> 00:05:00,970
+00:04:58,010 --> 00:04:58,332
 P.
 
 58
-00:05:00,970 --> 00:05:04,270
+00:04:58,332 --> 00:05:01,752
 Morgan and Albert Wiggin of Chase at Morgan headquarters.
 
 59
-00:05:04,270 --> 00:05:10,550
+00:05:01,752 --> 00:05:08,032
 The bankers pooled their money and sent Richard Whitney onto the floor to bid for large blocks of shares above the market.
 
 60
-00:05:10,550 --> 00:05:14,730
+00:05:08,032 --> 00:05:10,952
 It worked for one day, and the market steadied.
 
 61
-00:05:14,730 --> 00:05:18,510
+00:05:10,952 --> 00:05:14,532
 On Monday the twenty-eighth, the Dow fell nearly thirteen percent.
 
 62
-00:05:18,510 --> 00:05:23,090
+00:05:14,532 --> 00:05:20,992
 On Tuesday the twenty-ninth, Black Tuesday, it fell nearly twelve percent more.
 
 63
-00:05:23,090 --> 00:05:26,690
+00:05:20,992 --> 00:05:25,032
 By mid-November the Dow had lost almost half its value.
 
 64
-00:05:26,690 --> 00:05:33,970
+00:05:25,032 --> 00:05:33,731
 The slide continued until the summer of nineteen thirty-two, when the Dow closed at forty-one point two two, eighty-nine percent below its peak.
 
 65
-00:05:33,970 --> 00:05:38,070
+00:05:33,731 --> 00:05:38,632
 It did not return to its pre-crash height until November nineteen fifty-four.
 
 66
-00:05:38,070 --> 00:05:40,530
+00:05:38,632 --> 00:05:41,432
 So where was Sunshine Charlie during the fall?
 
 67
-00:05:40,530 --> 00:05:42,230
+00:05:41,432 --> 00:05:42,731
 Not walking away.
 
 68
-00:05:42,230 --> 00:05:47,410
+00:05:42,731 --> 00:05:47,532
 He was in the room, buying with the other bankers, trying to hold the market up.
 
 69
-00:05:47,410 --> 00:05:52,270
+00:05:47,532 --> 00:05:52,171
 What happened next, inside his own bank, is the part the legend leaves out.
 
 70
-00:05:52,270 --> 00:06:00,430
+00:05:52,171 --> 00:05:59,892
 On the thirteenth of November, nineteen twenty-nine, National City's board authorized interest-free advances to trustees for its officers.
 
 71
-00:06:00,430 --> 00:06:03,868
+00:05:59,892 --> 00:06:02,752
 The amount was raised to two million four hundred thousand dollars.
 
 72
-00:06:03,868 --> 00:06:08,408
-The stated purpose was sustaining the morale of the organizations.
+00:06:02,752 --> 00:06:09,132
+The stated purpose was sustaining the morale of the organization.
 
 73
-00:06:08,408 --> 00:06:14,108
+00:06:09,132 --> 00:06:14,532
 Loans without interest went to approximately one hundred officers, with and without collateral.
 
 74
-00:06:14,108 --> 00:06:19,248
+00:06:14,532 --> 00:06:19,332
 By December nineteen thirty, not over five percent of those loans had been repaid.
 
 75
-00:06:19,248 --> 00:06:24,408
+00:06:19,332 --> 00:06:24,171
 One vice president borrowed two hundred ninety-six thousand dollars and repaid eleven thousand.
 
 76
-00:06:24,408 --> 00:06:29,888
+00:06:24,171 --> 00:06:29,731
 Another borrowed three hundred forty-five thousand dollars and repaid nothing by the time of the hearings.
 
 77
-00:06:29,888 --> 00:06:38,488
+00:06:29,731 --> 00:06:37,952
 Meanwhile, ordinary employees who had subscribed to bank stock under the payroll purchase plan were relieved of none of their twelve million dollar obligation.
 
 78
-00:06:38,488 --> 00:06:40,248
+00:06:37,952 --> 00:06:39,652
 Officers got morale loans.
 
 79
-00:06:40,248 --> 00:06:41,848
+00:06:39,652 --> 00:06:42,092
 Clerks kept paying.
 
 80
-00:06:41,848 --> 00:06:43,388
+00:06:42,092 --> 00:06:43,611
 And Mitchell himself?
 
 81
-00:06:43,388 --> 00:06:49,308
+00:06:43,611 --> 00:06:49,051
 In nineteen twenty-nine he sold eighteen thousand three hundred shares of National City Bank stock to his wife.
 
 82
-00:06:49,308 --> 00:06:54,548
+00:06:49,051 --> 00:06:54,671
 The sale booked a loss of two million, eight hundred seventy-two thousand, three hundred five dollars and fifty cents.
 
 83
-00:06:54,548 --> 00:06:57,848
+00:06:54,671 --> 00:06:57,072
 He later repurchased the stock from her.
 
 84
-00:06:57,848 --> 00:07:01,908
+00:06:57,072 --> 00:07:00,791
 As a result, Mitchell paid no income tax in nineteen twenty-nine.
 
 85
-00:07:01,908 --> 00:07:09,308
+00:07:00,791 --> 00:07:06,752
 His income that year, salary and bonuses together, had totaled one million, two hundred six thousand, one hundred ninety-five dollars.
 
 86
-00:07:09,308 --> 00:07:11,988
+00:07:06,752 --> 00:07:09,892
 He had not sold before the crash to save himself.
 
 87
-00:07:11,988 --> 00:07:16,048
+00:07:09,892 --> 00:07:13,832
 He sold after the crash, to his own wife, to erase his tax bill.
 
 88
-00:07:16,048 --> 00:07:18,467
+00:07:13,832 --> 00:07:16,752
 That distinction is the whole story.
 
 89
-00:07:18,467 --> 00:07:24,707
+00:07:16,752 --> 00:07:23,517
 In January nineteen thirty-three the Senate Banking Committee hired Ferdinand Pecora as chief counsel.
 
 90
-00:07:24,707 --> 00:07:28,767
+00:07:23,517 --> 00:07:27,697
 On the twenty-first of February, Mitchell became his first great witness.
 
 91
-00:07:28,767 --> 00:07:36,727
+00:07:27,697 --> 00:07:35,417
 The committee had chosen National City, in its chairman's words, for its recognized leadership in the orgy of speculation.
 
 92
-00:07:36,727 --> 00:07:41,747
+00:07:35,417 --> 00:07:40,417
 Pecora walked Mitchell through the management fund, the morale loans, and the sale to his wife.
 
 93
-00:07:41,747 --> 00:07:45,587
+00:07:40,417 --> 00:07:43,937
 Mitchell admitted the sale was frankly for tax purposes.
 
 94
-00:07:45,587 --> 00:07:52,147
+00:07:43,937 --> 00:07:50,377
 Asked if it was a sale of convenience to reduce his income tax, he answered: you can call it that if you will.
 
 95
-00:07:52,147 --> 00:07:58,487
+00:07:50,377 --> 00:07:56,077
 Pecora also exposed the Cuban sugar loans, bad loans hidden behind a fifty million dollar stock issue.
 
 96
-00:07:58,487 --> 00:08:04,127
+00:07:56,077 --> 00:08:00,037
 He showed Peruvian bonds sold to the public while the bank's own files warned of the risk.
 
 97
-00:08:04,127 --> 00:08:11,507
+00:08:00,037 --> 00:08:08,157
 The pattern was always the same: the affiliate sold, the officers shared the profit, and the customer held the paper.
 
 98
-00:08:11,507 --> 00:08:16,387
-On Sunday the twenty-sixth of February, nineteen thirty-three, Mitchell resigned as chairman.
+00:08:08,157 --> 00:08:15,657
+On Sunday the twenty-sixth of February, nineteen thirty-three, Mitchell submitted his resignation as chairman; the board accepted it the next day.
 
 99
-00:08:16,387 --> 00:08:19,067
+00:08:15,657 --> 00:08:18,357
 In March he was indicted for tax evasion.
 
 100
-00:08:19,067 --> 00:08:23,107
+00:08:18,357 --> 00:08:22,237
 A Manhattan jury acquitted him on the twenty-second of June, nineteen thirty-three.
 
 101
-00:08:23,107 --> 00:08:25,807
+00:08:22,237 --> 00:08:24,677
 But the civil case followed him for years.
 
 102
-00:08:25,807 --> 00:08:33,267
+00:08:24,677 --> 00:08:32,137
 The government assessed a deficiency of seven hundred twenty-eight thousand, seven hundred nine dollars, plus a fifty percent fraud addition.
 
 103
-00:08:33,267 --> 00:08:38,165
+00:08:32,137 --> 00:08:37,017
 In nineteen thirty-eight the Supreme Court ruled that his acquittal did not bar the civil penalty.
 
 104
-00:08:38,165 --> 00:08:42,805
+00:08:37,017 --> 00:08:41,457
 He eventually paid about one million one hundred thousand dollars in taxes and penalties.
 
 105
-00:08:42,805 --> 00:08:44,765
+00:08:41,457 --> 00:08:43,797
 The criminal jury said not guilty.
 
 106
-00:08:44,765 --> 00:08:46,525
+00:08:43,797 --> 00:08:45,677
 The ledger said pay.
 
 107
-00:08:46,525 --> 00:08:50,925
+00:08:45,677 --> 00:08:49,497
 The hearings helped produce the laws that still shape American finance.
 
 108
-00:08:50,925 --> 00:08:55,625
+00:08:49,497 --> 00:08:54,517
 The Securities Act of nineteen thirty-three required truthful disclosure for new issues.
 
 109
-00:08:55,625 --> 00:09:03,605
+00:08:54,517 --> 00:09:01,997
 The Banking Act of nineteen thirty-three, Glass-Steagall, separated commercial banking from investment banking and created deposit insurance.
 
 110
-00:09:03,605 --> 00:09:08,845
+00:09:01,997 --> 00:09:07,097
 The Securities Exchange Act of nineteen thirty-four created the Securities and Exchange Commission.
 
 111
-00:09:08,845 --> 00:09:15,765
+00:09:07,097 --> 00:09:16,077
 And the Federal Reserve gained the power to set margin requirements, the borrowed-money rules whose absence defined nineteen twenty-nine.
 
 112
-00:09:15,765 --> 00:09:20,465
+00:09:16,077 --> 00:09:19,937
 So did Sunshine Charlie sell America the crash?
 
 113
-00:09:20,465 --> 00:09:25,565
+00:09:19,937 --> 00:09:24,817
 No single man did, and anyone who tells you otherwise is selling something too.
 
 114
-00:09:25,565 --> 00:09:35,565
+00:09:24,817 --> 00:09:34,317
 But Mitchell built the sales machine, defied the warning, kept cheering into September, and arranged rescues for insiders that customers and clerks never received.
 
 115
-00:09:35,565 --> 00:09:37,845
+00:09:34,317 --> 00:09:36,577
 He did not walk away before the crash.
 
 116
-00:09:37,845 --> 00:09:42,345
+00:09:36,577 --> 00:09:41,217
 He walked away in nineteen thirty-three, after the receipts were read aloud.
 
 117
-00:09:42,345 --> 00:09:47,650
+00:09:41,217 --> 00:09:46,390
 Next time, the one percent tax, and the small number that changed what every American owed.

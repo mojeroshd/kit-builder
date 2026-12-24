@@ -1,8 +1,8 @@
 {
  "schema": "narration-alignment/1",
  "episode": 27,
- "master_sha256": "0683e15d16b2126141fd758ee32b5d3efa0fc2090cb9887d6f4f8920b1941ac7",
- "duration_s": 587.65,
+ "master_sha256": "b71db517cad9c2edf65d6d2da5c39e1782530102296bd52f444e88d870832162",
+ "duration_s": 586.39,
  "cues": [
   {
    "id": "E27_001",
@@ -10,939 +10,939 @@
    "beat": "The hook",
    "text": "In 1929, one banker told America to buy stocks on borrowed money \u2014 then quietly walked away before the crash.",
    "span_start": 0.0,
-   "span_end": 8.22
+   "span_end": 8.06
   },
   {
    "id": "E27_002",
    "para": "The hook",
    "beat": "The hook",
    "text": "That is the legend, and the record says something stranger.",
-   "span_start": 8.22,
-   "span_end": 12.34
+   "span_start": 8.06,
+   "span_end": 12.1
   },
   {
    "id": "E27_003",
    "para": "The hook",
    "beat": "The hook",
    "text": "Charles Mitchell did not slip away before the fall.",
-   "span_start": 12.34,
-   "span_end": 14.94
+   "span_start": 12.1,
+   "span_end": 14.98
   },
   {
    "id": "E27_004",
    "para": "The hook",
    "beat": "The hook",
    "text": "He stayed, he bought, he borrowed, and four years later a Senate lawyer made him read the receipts out loud.",
-   "span_start": 14.94,
-   "span_end": 22.42
+   "span_start": 14.98,
+   "span_end": 23.16
   },
   {
    "id": "E27_005",
    "para": "The hook",
    "beat": "The hook",
    "text": "This is the story of Sunshine Charlie, the salesman who turned a bank into a stock shop.",
-   "span_start": 22.42,
-   "span_end": 28.08
+   "span_start": 23.16,
+   "span_end": 28.8
   },
   {
    "id": "E27_006",
    "para": "The hook",
    "beat": "The hook",
    "text": "And the question is not whether one man caused the crash.",
-   "span_start": 28.08,
-   "span_end": 31.22
+   "span_start": 28.8,
+   "span_end": 32.1
   },
   {
    "id": "E27_007",
    "para": "The hook",
    "beat": "The hook",
    "text": "The question is what his machine did to everyone who trusted it.",
-   "span_start": 31.22,
-   "span_end": 34.76
+   "span_start": 32.1,
+   "span_end": 36.28
   },
   {
    "id": "E27_008",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "Charles Edwin Mitchell was not born on Wall Street.",
-   "span_start": 34.76,
-   "span_end": 38.74
+   "span_start": 36.28,
+   "span_end": 39.36
   },
   {
    "id": "E27_009",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "He came from Chelsea, Massachusetts, graduated from Amherst College in eighteen ninety-nine, and learned business selling equipment, not guarding vaults.",
-   "span_start": 38.74,
-   "span_end": 48.22
+   "span_start": 39.36,
+   "span_end": 48.12
   },
   {
    "id": "E27_010",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "In nineteen sixteen he took over the National City Company, the securities affiliate of the National City Bank.",
-   "span_start": 48.22,
-   "span_end": 53.98
+   "span_start": 48.12,
+   "span_end": 54.34
   },
   {
    "id": "E27_011",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "National banks could not deal in securities directly, so the affiliate did it for them, owned by the same shareholders.",
-   "span_start": 53.98,
-   "span_end": 61.96
+   "span_start": 54.34,
+   "span_end": 60.76
   },
   {
    "id": "E27_012",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "In nineteen twenty-one Mitchell became president of the bank itself.",
-   "span_start": 61.96,
-   "span_end": 66.3
+   "span_start": 60.76,
+   "span_end": 64.58
   },
   {
    "id": "E27_013",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "One man now ran the vault and the sales floor at the same time.",
-   "span_start": 66.3,
-   "span_end": 70.931
+   "span_start": 64.58,
+   "span_end": 68.32
   },
   {
    "id": "E27_014",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "The press called him Sunshine Charlie for his relentless optimism about buying securities.",
-   "span_start": 70.931,
-   "span_end": 76.511
+   "span_start": 68.32,
+   "span_end": 73.76
   },
   {
    "id": "E27_015",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "Depositors who walked in for a savings account could be steered to salesmen selling the affiliate's issues.",
-   "span_start": 76.511,
-   "span_end": 82.371
+   "span_start": 73.76,
+   "span_end": 79.06
   },
   {
    "id": "E27_016",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "The Senate later called that a violation of the bank's fiduciary duty to its own depositors.",
-   "span_start": 82.371,
-   "span_end": 88.111
+   "span_start": 79.06,
+   "span_end": 84.58
   },
   {
    "id": "E27_017",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "By nineteen twenty-nine the affiliate had about three hundred fifty salesmen in fifty-eight cities.",
-   "span_start": 88.111,
-   "span_end": 94.091
+   "span_start": 84.58,
+   "span_end": 90.02
   },
   {
    "id": "E27_018",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "Over ten years it sold, on average, one and a half billion dollars of securities a year to the public.",
-   "span_start": 94.091,
-   "span_end": 100.611
+   "span_start": 90.02,
+   "span_end": 96.2
   },
   {
    "id": "E27_019",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "In nineteen twenty-seven it departed from its old policy and began selling common stocks, not just bonds.",
-   "span_start": 100.611,
-   "span_end": 107.611
+   "span_start": 96.2,
+   "span_end": 102.2
   },
   {
    "id": "E27_020",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "That same year the bank's own stock became one of the products its salesmen pushed hardest.",
-   "span_start": 107.611,
-   "span_end": 112.931
+   "span_start": 102.2,
+   "span_end": 108.1
   },
   {
    "id": "E27_021",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "The Senate later asked whether officers who shared earnings without bearing losses could judge securities honestly.",
-   "span_start": 112.931,
-   "span_end": 119.591
+   "span_start": 108.1,
+   "span_end": 113.94
   },
   {
    "id": "E27_022",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "Its answer was blunt: the arrangement necessarily warped their judgment.",
-   "span_start": 119.591,
-   "span_end": 124.011
+   "span_start": 113.94,
+   "span_end": 118.86
   },
   {
    "id": "E27_023",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "Viewers often ask why nobody stopped this at the time.",
-   "span_start": 124.011,
-   "span_end": 128.011
+   "span_start": 118.86,
+   "span_end": 122.36
   },
   {
    "id": "E27_024",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "Part of the answer is that the sales machine looked like prosperity itself, and prosperity rarely gets audited.",
-   "span_start": 128.011,
-   "span_end": 134.311
+   "span_start": 122.36,
+   "span_end": 129.04
   },
   {
    "id": "E27_025",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "Mitchell's pay told the same story as his sales pitch.",
-   "span_start": 134.311,
-   "span_end": 137.811
+   "span_start": 129.04,
+   "span_end": 132
   },
   {
    "id": "E27_026",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "His salary was twenty-five thousand dollars a year.",
-   "span_start": 137.811,
-   "span_end": 140.571
+   "span_start": 132,
+   "span_end": 134.1
   },
   {
    "id": "E27_027",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "But officers shared twenty percent of net earnings through a management fund, after an eight percent deduction for capital.",
-   "span_start": 140.571,
-   "span_end": 147.102
+   "span_start": 134.1,
+   "span_end": 141.08
   },
   {
    "id": "E27_028",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "From nineteen twenty-seven to nineteen twenty-nine Mitchell received three million, four hundred eighty-one thousand, seven hundred thirty-two dollars from those funds, beyond his salary.",
-   "span_start": 147.102,
-   "span_end": 158.262
+   "span_start": 141.08,
+   "span_end": 152.626
   },
   {
    "id": "E27_029",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "He shared the profits of the boom.",
-   "span_start": 158.262,
-   "span_end": 160.582
+   "span_start": 152.626,
+   "span_end": 155.146
   },
   {
    "id": "E27_030",
    "para": "The salesman",
    "beat": "The salesman",
    "text": "The losses, as we will see, were shared very differently.",
-   "span_start": 160.582,
-   "span_end": 164.282
+   "span_start": 155.146,
+   "span_end": 159.246
   },
   {
    "id": "E27_031",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "To understand the crash, you have to understand margin.",
-   "span_start": 164.282,
-   "span_end": 167.402
+   "span_start": 159.246,
+   "span_end": 162.866
   },
   {
    "id": "E27_032",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "An ordinary buyer could put down typically ten percent of a stock's price and borrow the rest.",
-   "span_start": 167.402,
-   "span_end": 172.102
+   "span_start": 162.866,
+   "span_end": 168.426
   },
   {
    "id": "E27_033",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "The shares themselves were the collateral for the loan.",
-   "span_start": 172.102,
-   "span_end": 175.022
+   "span_start": 168.426,
+   "span_end": 171.346
   },
   {
    "id": "E27_034",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "If prices rose, the buyer kept all the gain on money that was mostly someone else's.",
-   "span_start": 175.022,
-   "span_end": 180.042
+   "span_start": 171.346,
+   "span_end": 176.566
   },
   {
    "id": "E27_035",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "If prices fell, the broker demanded more cash, a margin call.",
-   "span_start": 180.042,
-   "span_end": 184.722
+   "span_start": 176.566,
+   "span_end": 180.926
   },
   {
    "id": "E27_036",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "Fail to pay, and the broker sold your shares at whatever price the market gave that day.",
-   "span_start": 184.722,
-   "span_end": 189.602
+   "span_start": 180.926,
+   "span_end": 185.806
   },
   {
    "id": "E27_037",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "Brokers, in turn, borrowed from banks and other lenders in the call-money market, repayable on demand.",
-   "span_start": 189.602,
-   "span_end": 194.962
+   "span_start": 185.806,
+   "span_end": 192.386
   },
   {
    "id": "E27_038",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "By the autumn of nineteen twenty-nine, brokers' borrowings stood at about eight and a half billion dollars.",
-   "span_start": 194.962,
-   "span_end": 200.042
+   "span_start": 192.386,
+   "span_end": 197.086
   },
   {
    "id": "E27_039",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "The Dow Jones Industrial Average had risen six-fold, from sixty-three in August nineteen twenty-one to three hundred eighty-one in September nineteen twenty-nine.",
-   "span_start": 200.042,
-   "span_end": 209.942
+   "span_start": 197.086,
+   "span_end": 207.286
   },
   {
    "id": "E27_040",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "America was not just optimistic.",
-   "span_start": 209.942,
-   "span_end": 212.542
+   "span_start": 207.286,
+   "span_end": 208.646
   },
   {
    "id": "E27_041",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "America was leveraged.",
-   "span_start": 212.542,
-   "span_end": 214.582
+   "span_start": 208.646,
+   "span_end": 211.226
   },
   {
    "id": "E27_042",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "And the man cheering loudest sat on the board of the Federal Reserve Bank of New York.",
-   "span_start": 214.582,
-   "span_end": 219.592
+   "span_start": 211.226,
+   "span_end": 216.026
   },
   {
    "id": "E27_043",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "In February nineteen twenty-nine the Federal Reserve Board warned member banks against using reserve credit for speculative loans.",
-   "span_start": 219.592,
-   "span_end": 226.592
+   "span_start": 216.026,
+   "span_end": 223.226
   },
   {
    "id": "E27_044",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "On the twenty-sixth of March, call-loan rates reached twenty percent and the market nearly panicked.",
-   "span_start": 226.592,
-   "span_end": 232.012
+   "span_start": 223.226,
+   "span_end": 229.086
   },
   {
    "id": "E27_045",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "Mitchell stepped in and advanced six million dollars on call loans that day.",
-   "span_start": 232.012,
-   "span_end": 236.092
+   "span_start": 229.086,
+   "span_end": 233.506
   },
   {
    "id": "E27_046",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "He announced that National City would put twenty-five million dollars into the call market.",
-   "span_start": 236.092,
-   "span_end": 240.652
+   "span_start": 233.506,
+   "span_end": 237.866
   },
   {
    "id": "E27_047",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "His words deserve to be heard exactly: we feel that we have an obligation which is paramount to any Federal Reserve warning, or anything else, to avert any dangerous crisis in the money market.",
-   "span_start": 240.652,
-   "span_end": 251.352
+   "span_start": 237.866,
+   "span_end": 248.706
   },
   {
    "id": "E27_048",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "The rate broke, the selling stopped, and the boom resumed for five more months.",
-   "span_start": 251.352,
-   "span_end": 256.392
+   "span_start": 248.706,
+   "span_end": 253.306
   },
   {
    "id": "E27_049",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "Senator Carter Glass later said Mitchell was more responsible than any fifty men for the stock crash.",
-   "span_start": 256.392,
-   "span_end": 262.872
+   "span_start": 253.306,
+   "span_end": 258.786
   },
   {
    "id": "E27_050",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "That is an accusation, not a measurement, and this film will treat it that way.",
-   "span_start": 262.872,
-   "span_end": 267.012
+   "span_start": 258.786,
+   "span_end": 263.006
   },
   {
    "id": "E27_051",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "But notice what the rescue taught every borrower watching: one of the biggest banks in the country would defy the central bank to keep credit flowing.",
-   "span_start": 267.012,
-   "span_end": 275.372
+   "span_start": 263.006,
+   "span_end": 271.026
   },
   {
    "id": "E27_052",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "In September nineteen twenty-nine, with prices gyrating, Mitchell was still encouraging investors to purchase equities.",
-   "span_start": 275.372,
-   "span_end": 283.232
+   "span_start": 271.026,
+   "span_end": 278.966
   },
   {
    "id": "E27_053",
    "para": "The borrowed-money machine",
    "beat": "The borrowed-money machine",
    "text": "The Federal Reserve's own history says so, in plain words.",
-   "span_start": 283.232,
-   "span_end": 288.17
+   "span_start": 278.966,
+   "span_end": 282.606
   },
   {
    "id": "E27_054",
    "para": "Black October",
    "beat": "Black October",
    "text": "On the third of September, nineteen twenty-nine, the Dow closed at three hundred eighty-one point one seven, its peak.",
-   "span_start": 288.17,
-   "span_end": 294.69
+   "span_start": 282.606,
+   "span_end": 290.506
   },
   {
    "id": "E27_055",
    "para": "Black October",
    "beat": "Black October",
    "text": "On Thursday the twenty-fourth of October, panic selling hit the exchange.",
-   "span_start": 294.69,
-   "span_end": 298.65
+   "span_start": 290.506,
+   "span_end": 295.492
   },
   {
    "id": "E27_056",
    "para": "Black October",
    "beat": "Black October",
    "text": "At noon Mitchell joined Thomas Lamont of J.",
-   "span_start": 298.65,
-   "span_end": 298.65
+   "span_start": 295.492,
+   "span_end": 298.01
   },
   {
    "id": "E27_057",
    "para": "Black October",
    "beat": "Black October",
    "text": "P.",
-   "span_start": 298.65,
-   "span_end": 300.97
+   "span_start": 298.01,
+   "span_end": 298.332
   },
   {
    "id": "E27_058",
    "para": "Black October",
    "beat": "Black October",
    "text": "Morgan and Albert Wiggin of Chase at Morgan headquarters.",
-   "span_start": 300.97,
-   "span_end": 304.27
+   "span_start": 298.332,
+   "span_end": 301.752
   },
   {
    "id": "E27_059",
    "para": "Black October",
    "beat": "Black October",
    "text": "The bankers pooled their money and sent Richard Whitney onto the floor to bid for large blocks of shares above the market.",
-   "span_start": 304.27,
-   "span_end": 310.55
+   "span_start": 301.752,
+   "span_end": 308.032
   },
   {
    "id": "E27_060",
    "para": "Black October",
    "beat": "Black October",
    "text": "It worked for one day, and the market steadied.",
-   "span_start": 310.55,
-   "span_end": 314.73
+   "span_start": 308.032,
+   "span_end": 310.952
   },
   {
    "id": "E27_061",
    "para": "Black October",
    "beat": "Black October",
    "text": "On Monday the twenty-eighth, the Dow fell nearly thirteen percent.",
-   "span_start": 314.73,
-   "span_end": 318.51
+   "span_start": 310.952,
+   "span_end": 314.532
   },
   {
    "id": "E27_062",
    "para": "Black October",
    "beat": "Black October",
    "text": "On Tuesday the twenty-ninth, Black Tuesday, it fell nearly twelve percent more.",
-   "span_start": 318.51,
-   "span_end": 323.09
+   "span_start": 314.532,
+   "span_end": 320.992
   },
   {
    "id": "E27_063",
    "para": "Black October",
    "beat": "Black October",
    "text": "By mid-November the Dow had lost almost half its value.",
-   "span_start": 323.09,
-   "span_end": 326.69
+   "span_start": 320.992,
+   "span_end": 325.032
   },
   {
    "id": "E27_064",
    "para": "Black October",
    "beat": "Black October",
    "text": "The slide continued until the summer of nineteen thirty-two, when the Dow closed at forty-one point two two, eighty-nine percent below its peak.",
-   "span_start": 326.69,
-   "span_end": 333.97
+   "span_start": 325.032,
+   "span_end": 333.731
   },
   {
    "id": "E27_065",
    "para": "Black October",
    "beat": "Black October",
    "text": "It did not return to its pre-crash height until November nineteen fifty-four.",
-   "span_start": 333.97,
-   "span_end": 338.07
+   "span_start": 333.731,
+   "span_end": 338.632
   },
   {
    "id": "E27_066",
    "para": "Black October",
    "beat": "Black October",
    "text": "So where was Sunshine Charlie during the fall?",
-   "span_start": 338.07,
-   "span_end": 340.53
+   "span_start": 338.632,
+   "span_end": 341.432
   },
   {
    "id": "E27_067",
    "para": "Black October",
    "beat": "Black October",
    "text": "Not walking away.",
-   "span_start": 340.53,
-   "span_end": 342.23
+   "span_start": 341.432,
+   "span_end": 342.731
   },
   {
    "id": "E27_068",
    "para": "Black October",
    "beat": "Black October",
    "text": "He was in the room, buying with the other bankers, trying to hold the market up.",
-   "span_start": 342.23,
-   "span_end": 347.41
+   "span_start": 342.731,
+   "span_end": 347.532
   },
   {
    "id": "E27_069",
    "para": "Black October",
    "beat": "Black October",
    "text": "What happened next, inside his own bank, is the part the legend leaves out.",
-   "span_start": 347.41,
-   "span_end": 352.27
+   "span_start": 347.532,
+   "span_end": 352.171
   },
   {
    "id": "E27_070",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "On the thirteenth of November, nineteen twenty-nine, National City's board authorized interest-free advances to trustees for its officers.",
-   "span_start": 352.27,
-   "span_end": 360.43
+   "span_start": 352.171,
+   "span_end": 359.892
   },
   {
    "id": "E27_071",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "The amount was raised to two million four hundred thousand dollars.",
-   "span_start": 360.43,
-   "span_end": 363.868
+   "span_start": 359.892,
+   "span_end": 362.752
   },
   {
    "id": "E27_072",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
-   "text": "The stated purpose was sustaining the morale of the organizations.",
-   "span_start": 363.868,
-   "span_end": 368.408
+   "text": "The stated purpose was sustaining the morale of the organization.",
+   "span_start": 362.752,
+   "span_end": 369.132
   },
   {
    "id": "E27_073",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "Loans without interest went to approximately one hundred officers, with and without collateral.",
-   "span_start": 368.408,
-   "span_end": 374.108
+   "span_start": 369.132,
+   "span_end": 374.532
   },
   {
    "id": "E27_074",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "By December nineteen thirty, not over five percent of those loans had been repaid.",
-   "span_start": 374.108,
-   "span_end": 379.248
+   "span_start": 374.532,
+   "span_end": 379.332
   },
   {
    "id": "E27_075",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "One vice president borrowed two hundred ninety-six thousand dollars and repaid eleven thousand.",
-   "span_start": 379.248,
-   "span_end": 384.408
+   "span_start": 379.332,
+   "span_end": 384.171
   },
   {
    "id": "E27_076",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "Another borrowed three hundred forty-five thousand dollars and repaid nothing by the time of the hearings.",
-   "span_start": 384.408,
-   "span_end": 389.888
+   "span_start": 384.171,
+   "span_end": 389.731
   },
   {
    "id": "E27_077",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "Meanwhile, ordinary employees who had subscribed to bank stock under the payroll purchase plan were relieved of none of their twelve million dollar obligation.",
-   "span_start": 389.888,
-   "span_end": 398.488
+   "span_start": 389.731,
+   "span_end": 397.952
   },
   {
    "id": "E27_078",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "Officers got morale loans.",
-   "span_start": 398.488,
-   "span_end": 400.248
+   "span_start": 397.952,
+   "span_end": 399.652
   },
   {
    "id": "E27_079",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "Clerks kept paying.",
-   "span_start": 400.248,
-   "span_end": 401.848
+   "span_start": 399.652,
+   "span_end": 402.092
   },
   {
    "id": "E27_080",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "And Mitchell himself?",
-   "span_start": 401.848,
-   "span_end": 403.388
+   "span_start": 402.092,
+   "span_end": 403.611
   },
   {
    "id": "E27_081",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "In nineteen twenty-nine he sold eighteen thousand three hundred shares of National City Bank stock to his wife.",
-   "span_start": 403.388,
-   "span_end": 409.308
+   "span_start": 403.611,
+   "span_end": 409.051
   },
   {
    "id": "E27_082",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "The sale booked a loss of two million, eight hundred seventy-two thousand, three hundred five dollars and fifty cents.",
-   "span_start": 409.308,
-   "span_end": 414.548
+   "span_start": 409.051,
+   "span_end": 414.671
   },
   {
    "id": "E27_083",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "He later repurchased the stock from her.",
-   "span_start": 414.548,
-   "span_end": 417.848
+   "span_start": 414.671,
+   "span_end": 417.072
   },
   {
    "id": "E27_084",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "As a result, Mitchell paid no income tax in nineteen twenty-nine.",
-   "span_start": 417.848,
-   "span_end": 421.908
+   "span_start": 417.072,
+   "span_end": 420.791
   },
   {
    "id": "E27_085",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "His income that year, salary and bonuses together, had totaled one million, two hundred six thousand, one hundred ninety-five dollars.",
-   "span_start": 421.908,
-   "span_end": 429.308
+   "span_start": 420.791,
+   "span_end": 426.752
   },
   {
    "id": "E27_086",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "He had not sold before the crash to save himself.",
-   "span_start": 429.308,
-   "span_end": 431.988
+   "span_start": 426.752,
+   "span_end": 429.892
   },
   {
    "id": "E27_087",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "He sold after the crash, to his own wife, to erase his tax bill.",
-   "span_start": 431.988,
-   "span_end": 436.048
+   "span_start": 429.892,
+   "span_end": 433.832
   },
   {
    "id": "E27_088",
    "para": "Two kinds of rescue",
    "beat": "Two kinds of rescue",
    "text": "That distinction is the whole story.",
-   "span_start": 436.048,
-   "span_end": 438.467
+   "span_start": 433.832,
+   "span_end": 436.752
   },
   {
    "id": "E27_089",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "In January nineteen thirty-three the Senate Banking Committee hired Ferdinand Pecora as chief counsel.",
-   "span_start": 438.467,
-   "span_end": 444.707
+   "span_start": 436.752,
+   "span_end": 443.517
   },
   {
    "id": "E27_090",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "On the twenty-first of February, Mitchell became his first great witness.",
-   "span_start": 444.707,
-   "span_end": 448.767
+   "span_start": 443.517,
+   "span_end": 447.697
   },
   {
    "id": "E27_091",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "The committee had chosen National City, in its chairman's words, for its recognized leadership in the orgy of speculation.",
-   "span_start": 448.767,
-   "span_end": 456.727
+   "span_start": 447.697,
+   "span_end": 455.417
   },
   {
    "id": "E27_092",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "Pecora walked Mitchell through the management fund, the morale loans, and the sale to his wife.",
-   "span_start": 456.727,
-   "span_end": 461.747
+   "span_start": 455.417,
+   "span_end": 460.417
   },
   {
    "id": "E27_093",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "Mitchell admitted the sale was frankly for tax purposes.",
-   "span_start": 461.747,
-   "span_end": 465.587
+   "span_start": 460.417,
+   "span_end": 463.937
   },
   {
    "id": "E27_094",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "Asked if it was a sale of convenience to reduce his income tax, he answered: you can call it that if you will.",
-   "span_start": 465.587,
-   "span_end": 472.147
+   "span_start": 463.937,
+   "span_end": 470.377
   },
   {
    "id": "E27_095",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "Pecora also exposed the Cuban sugar loans, bad loans hidden behind a fifty million dollar stock issue.",
-   "span_start": 472.147,
-   "span_end": 478.487
+   "span_start": 470.377,
+   "span_end": 476.077
   },
   {
    "id": "E27_096",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "He showed Peruvian bonds sold to the public while the bank's own files warned of the risk.",
-   "span_start": 478.487,
-   "span_end": 484.127
+   "span_start": 476.077,
+   "span_end": 480.037
   },
   {
    "id": "E27_097",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "The pattern was always the same: the affiliate sold, the officers shared the profit, and the customer held the paper.",
-   "span_start": 484.127,
-   "span_end": 491.507
+   "span_start": 480.037,
+   "span_end": 488.157
   },
   {
    "id": "E27_098",
    "para": "The receipts",
    "beat": "The receipts",
-   "text": "On Sunday the twenty-sixth of February, nineteen thirty-three, Mitchell resigned as chairman.",
-   "span_start": 491.507,
-   "span_end": 496.387
+   "text": "On Sunday the twenty-sixth of February, nineteen thirty-three, Mitchell submitted his resignation as chairman; the board accepted it the next day.",
+   "span_start": 488.157,
+   "span_end": 495.657
   },
   {
    "id": "E27_099",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "In March he was indicted for tax evasion.",
-   "span_start": 496.387,
-   "span_end": 499.067
+   "span_start": 495.657,
+   "span_end": 498.357
   },
   {
    "id": "E27_100",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "A Manhattan jury acquitted him on the twenty-second of June, nineteen thirty-three.",
-   "span_start": 499.067,
-   "span_end": 503.107
+   "span_start": 498.357,
+   "span_end": 502.237
   },
   {
    "id": "E27_101",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "But the civil case followed him for years.",
-   "span_start": 503.107,
-   "span_end": 505.807
+   "span_start": 502.237,
+   "span_end": 504.677
   },
   {
    "id": "E27_102",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "The government assessed a deficiency of seven hundred twenty-eight thousand, seven hundred nine dollars, plus a fifty percent fraud addition.",
-   "span_start": 505.807,
-   "span_end": 513.267
+   "span_start": 504.677,
+   "span_end": 512.137
   },
   {
    "id": "E27_103",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "In nineteen thirty-eight the Supreme Court ruled that his acquittal did not bar the civil penalty.",
-   "span_start": 513.267,
-   "span_end": 518.165
+   "span_start": 512.137,
+   "span_end": 517.017
   },
   {
    "id": "E27_104",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "He eventually paid about one million one hundred thousand dollars in taxes and penalties.",
-   "span_start": 518.165,
-   "span_end": 522.805
+   "span_start": 517.017,
+   "span_end": 521.457
   },
   {
    "id": "E27_105",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "The criminal jury said not guilty.",
-   "span_start": 522.805,
-   "span_end": 524.765
+   "span_start": 521.457,
+   "span_end": 523.797
   },
   {
    "id": "E27_106",
    "para": "The receipts",
    "beat": "The receipts",
    "text": "The ledger said pay.",
-   "span_start": 524.765,
-   "span_end": 526.525
+   "span_start": 523.797,
+   "span_end": 525.677
   },
   {
    "id": "E27_107",
    "para": "What changed",
    "beat": "What changed",
    "text": "The hearings helped produce the laws that still shape American finance.",
-   "span_start": 526.525,
-   "span_end": 530.925
+   "span_start": 525.677,
+   "span_end": 529.497
   },
   {
    "id": "E27_108",
    "para": "What changed",
    "beat": "What changed",
    "text": "The Securities Act of nineteen thirty-three required truthful disclosure for new issues.",
-   "span_start": 530.925,
-   "span_end": 535.625
+   "span_start": 529.497,
+   "span_end": 534.517
   },
   {
    "id": "E27_109",
    "para": "What changed",
    "beat": "What changed",
    "text": "The Banking Act of nineteen thirty-three, Glass-Steagall, separated commercial banking from investment banking and created deposit insurance.",
-   "span_start": 535.625,
-   "span_end": 543.605
+   "span_start": 534.517,
+   "span_end": 541.997
   },
   {
    "id": "E27_110",
    "para": "What changed",
    "beat": "What changed",
    "text": "The Securities Exchange Act of nineteen thirty-four created the Securities and Exchange Commission.",
-   "span_start": 543.605,
-   "span_end": 548.845
+   "span_start": 541.997,
+   "span_end": 547.097
   },
   {
    "id": "E27_111",
    "para": "What changed",
    "beat": "What changed",
    "text": "And the Federal Reserve gained the power to set margin requirements, the borrowed-money rules whose absence defined nineteen twenty-nine.",
-   "span_start": 548.845,
-   "span_end": 555.765
+   "span_start": 547.097,
+   "span_end": 556.077
   },
   {
    "id": "E27_112",
    "para": "What changed",
    "beat": "What changed",
    "text": "So did Sunshine Charlie sell America the crash?",
-   "span_start": 555.765,
-   "span_end": 560.465
+   "span_start": 556.077,
+   "span_end": 559.937
   },
   {
    "id": "E27_113",
    "para": "What changed",
    "beat": "What changed",
    "text": "No single man did, and anyone who tells you otherwise is selling something too.",
-   "span_start": 560.465,
-   "span_end": 565.565
+   "span_start": 559.937,
+   "span_end": 564.817
   },
   {
    "id": "E27_114",
    "para": "What changed",
    "beat": "What changed",
    "text": "But Mitchell built the sales machine, defied the warning, kept cheering into September, and arranged rescues for insiders that customers and clerks never received.",
-   "span_start": 565.565,
-   "span_end": 575.565
+   "span_start": 564.817,
+   "span_end": 574.317
   },
   {
    "id": "E27_115",
    "para": "What changed",
    "beat": "What changed",
    "text": "He did not walk away before the crash.",
-   "span_start": 575.565,
-   "span_end": 577.845
+   "span_start": 574.317,
+   "span_end": 576.577
   },
   {
    "id": "E27_116",
    "para": "What changed",
    "beat": "What changed",
    "text": "He walked away in nineteen thirty-three, after the receipts were read aloud.",
-   "span_start": 577.845,
-   "span_end": 582.345
+   "span_start": 576.577,
+   "span_end": 581.217
   },
   {
    "id": "E27_117",
    "para": "What changed",
    "beat": "What changed",
    "text": "Next time, the one percent tax, and the small number that changed what every American owed.",
-   "span_start": 582.345,
-   "span_end": 587.65
+   "span_start": 581.217,
+   "span_end": 586.39
   }
  ],
- "asr_words": 1473,
+ "asr_words": 1476,
  "asr_engine": "groq whisper-large-v3",
- "prompt_leak_check": "zero style/prompt words in ASR (investigative/conversational/Charon absent)",
- "sentence_coverage": "117/117 cues anchored"
+ "prompt_leak_check": "zero style/prompt words in ASR (investigative/conversational absent)",
+ "sentence_coverage": "117/117 cues anchored (E27_057 J.P. split manually anchored at ASR 298.01s)"
 }
