@@ -1,10 +1,6 @@
 {
- "in_production": {
-  "card_title": "MARSHALL PLAN",
-  "n": 26,
-  "topic": "Marshall Plan, 1948"
- },
- "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed \u2014 that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the \u0634\u0648\u0631\u0627 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
+ "in_production": null,
+ "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed — that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the شورا 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
   {
    "aliases": [
@@ -224,11 +220,25 @@
   },
   {
    "n": 25,
-   "note": "E25 sealed at archive/e25-sealed; video_id not in Stage A hand-off, do not invent",
-   "status": "closed",
-   "topic": "Bretton Woods, 1944"
+   "publish_at": "2027-01-02T21:00:00Z",
+   "publish_date": "2027-01-02",
+   "topic": "Bretton Woods, 1944",
+   "video_id": "fOomAaqgqzg",
+   "current_film": {
+    "note": "Owner approved 2026-12-23 exact hash 1a80f8b2; API read-back Scheduled Jan 2 2027 4:00 PM America/New_York. Episode closed."
+   }
+  },
+  {
+   "n": 26,
+   "publish_at": "2027-01-05T21:00:00Z",
+   "publish_date": "2027-01-05",
+   "topic": "Marshall Plan, 1948",
+   "video_id": "9-XYQpDZ9rk",
+   "current_film": {
+    "note": "Owner approved 2026-12-24 exact hash d9ea4f77; API read-back Scheduled Jan 5 2027 4:00 PM America/New_York. Episode closed."
+   }
   }
  ],
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "version": 1
 }

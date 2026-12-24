@@ -16,7 +16,7 @@
  "render_complete": {
   "evidence": {
    "artifact": "build/full-render-record.json",
-   "sha256": "7502faf534a537ff3ff39bd7aa78b14d9c279aa4c18c9d0dabbd46b77cea1be3"
+   "sha256": "123908787913f1d6a017962d927fc9691aaed0c430a19c785fb2ec78273e9a7a"
   },
   "status": "done"
  }

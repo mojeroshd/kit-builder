@@ -6,23 +6,28 @@
  },
  "cold_review": {
   "artifact": "build/cold-review-triage-r3.json",
+  "file_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
   "note": "Qwen PUBLISH; Neon fix-first B-roll mismatches OPEN for owner viewing",
   "routes": [
    "gemini-neon-high",
    "qwen4-max",
    "agent-frame-viewing"
-  ]
+  ],
+  "triage_ref": "build/cold-review-triage-r3.json"
  },
  "date": "2026-12-24",
  "deliverable": {
   "bytes": 811709846,
   "duration_s": 629.739,
-  "file": "final.mp4",
+  "file": "runtime/e26/render/film-r3/final.mp4",
   "path": "runtime/e26/render/film-r3/final.mp4",
   "resolution": "1920x1080",
   "sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560"
  },
- "episode": "E26 — Marshall Plan",
+ "episode": "E26 \u2014 Marshall Plan",
+ "inputs": {
+  "preflight_record_sha256": "d8ce49961310ee65f4308ad58530e735d62066da2ee0684bc45fcecc322f950e"
+ },
  "render": {
   "route": "GitHub Actions r3 surgical run 51597097522 (owner approved 2026-12-24)"
  },

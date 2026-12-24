@@ -1,0 +1,23 @@
+{
+ "owner_viewing_approval": {
+  "status": "done",
+  "evidence": {
+   "artifact": "publication/owner-approval.json",
+   "sha256": "fa2cfac79676ee59420472fd3a6da062d226903c39ad5b38c54721325a2da415"
+  }
+ },
+ "publish_scheduled": {
+  "status": "done",
+  "evidence": {
+   "artifact": "publication/scheduled-record.json",
+   "sha256": "cf48651b812236433fcad5550f6012431d171e72fe241c46ba5237620da6b59a"
+  }
+ },
+ "studio_order": {
+  "status": "done",
+  "evidence": {
+   "artifact": "publication/studio-readback.json",
+   "sha256": "53dd82e33b970af4bafe623132279d3a51d14051ec50d086941a68fabb0c62d6"
+  }
+ }
+}

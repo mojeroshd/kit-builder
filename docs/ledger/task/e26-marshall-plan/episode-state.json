@@ -105,6 +105,47 @@
       "sealed_on": "2026-12-23T22:03:25+00:00",
       "sha256": "791bfc84953e1ab473317fca7aeb662f3dbd08d32c16f54c5f1f5809b015e93b"
     },
+    "final_package": {
+      "artifact": "publication/publication-package.md",
+      "cold_review": {
+        "file_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
+        "routes": [
+          "gemini-neon-high",
+          "qwen4-max",
+          "agent-frame-viewing"
+        ],
+        "triage_ref": "build/cold-review-triage-r3.json",
+        "triage_sha256": "ff3366ba9e61c83e25ddd27a36a3961861948f225048833923a20a631158ee05"
+      },
+      "date": "2026-12-24",
+      "line_checklist": {
+        "owner_viewing_approval": {
+          "evidence": {
+            "artifact": "publication/owner-approval.json",
+            "sha256": "fa2cfac79676ee59420472fd3a6da062d226903c39ad5b38c54721325a2da415"
+          },
+          "status": "done"
+        },
+        "publish_scheduled": {
+          "evidence": {
+            "artifact": "publication/scheduled-record.json",
+            "sha256": "cf48651b812236433fcad5550f6012431d171e72fe241c46ba5237620da6b59a"
+          },
+          "status": "done"
+        },
+        "studio_order": {
+          "evidence": {
+            "artifact": "publication/studio-readback.json",
+            "sha256": "53dd82e33b970af4bafe623132279d3a51d14051ec50d086941a68fabb0c62d6"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "551607d87e46a5ab403ea1a4035bd2dfee1f04a1dd9b86bec75a9433ffa72000",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-24T17:21:32+00:00",
+      "sha256": "848fef8e481df32be85c983fb8f1147e24e96a1f9706e0fd10742bb2b71d8478"
+    },
     "full_render": {
       "artifact": "build/full-render-record.json",
       "cold_review": {
@@ -136,7 +177,7 @@
         "render_complete": {
           "evidence": {
             "artifact": "build/full-render-record.json",
-            "sha256": "7502faf534a537ff3ff39bd7aa78b14d9c279aa4c18c9d0dabbd46b77cea1be3"
+            "sha256": "123908787913f1d6a017962d927fc9691aaed0c430a19c785fb2ec78273e9a7a"
           },
           "status": "done"
         }
@@ -144,7 +185,7 @@
       "prev_digest": "f32b46ecd818f392945a0d0f58650a00c95cbc6d1916a282c0b8d592c26aba9f",
       "recorded_by": "agent",
       "sealed_on": "2026-12-24T16:44:25+00:00",
-      "sha256": "7502faf534a537ff3ff39bd7aa78b14d9c279aa4c18c9d0dabbd46b77cea1be3"
+      "sha256": "123908787913f1d6a017962d927fc9691aaed0c430a19c785fb2ec78273e9a7a"
     },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
@@ -355,5 +396,5 @@
       "sha256": "27c443f50ecbcdb5c8580236311ad49bc6dd07d8e19b48ffc76e36f526705d96"
     }
   },
-  "state_sha256": "1e283fc0f98145ad1ee2dc3a822f466a424619c933fbb7a6db066076051216aa"
+  "state_sha256": "46093187e513c62aca2e5491734de13c1e2e8e7821b974a32a514a266d5b4afe"
 }
