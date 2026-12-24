@@ -2274,63 +2274,35 @@
    "narration": {
     "cue_id": "E26_062"
    },
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "props": {
-    "value": {
-     "text": "$11.82B",
-     "claim": "C16",
+    "card": {
+     "title": "$11.82B",
+     "subline": "GRANTS \u00b7 $1.51B LOANS",
      "reveal": [
-      3.709,
-      4.159
+      3.039,
+      3.739
      ],
      "out": 8.78,
-     "sync": {
-      "cue": "E26_062",
-      "word": "eleven"
-     }
-    },
-    "label": {
-     "text": "GRANTS \u00b7 $1.51B LOANS",
-     "reveal": [
-      4.76,
-      5.21
-     ],
-     "out": 8.78
+     "claim": "C16",
+     "valueText": "$11.82B"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.45,
+     "y": 0.42
     },
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.13,
      "txFrom": -1.0,
-     "txTo": 1.0,
-     "tyFrom": 0.0,
-     "tyTo": 0.0
-    },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0,
-       "scale": 1.0,
-       "x": 0,
-       "y": 0
-      },
-      {
-       "at": 8.78,
-       "scale": 1.13,
-       "x": 1,
-       "y": 0
-      }
-     ]
+     "txTo": 1.0
     }
    },
-   "asset_id": "marshall-03",
+   "asset_id": "bidault-02",
    "asset": {
-    "file": "marshall-03.jpg"
+    "file": "bidault-02.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E26_55",
@@ -3183,56 +3155,28 @@
      "E26_088"
     ]
    },
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "props": {
-    "value": {
-     "text": "35%",
-     "claim": "C23",
+    "card": {
+     "title": "35%",
+     "subline": "INDUSTRY ABOVE 1938 \u00b7 END OF 1951",
      "reveal": [
-      2.591,
-      3.041
+      3.381,
+      4.081
      ],
      "out": 9.28,
-     "sync": {
-      "cue": "E26_087",
-      "word": "thirty-five"
-     }
-    },
-    "label": {
-     "text": "INDUSTRY ABOVE 1938 \u00b7 END OF 1951",
-     "reveal": [
-      3.457,
-      3.907
-     ],
-     "out": 9.28
+     "claim": "C23",
+     "valueText": "35%"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.78,
+     "y": 0.18
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": 5.0,
-     "txTo": 7.0,
-     "tyFrom": 0.0,
-     "tyTo": 0.0
-    },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0,
-       "scale": 1.0,
-       "x": 0,
-       "y": 0
-      },
-      {
-       "at": 9.28,
-       "scale": 1.13,
-       "x": 1,
-       "y": 0
-      }
-     ]
+     "scaleFrom": 1.25,
+     "scaleTo": 1.4,
+     "txFrom": 0.0,
+     "txTo": 0.0
     }
    },
    "asset_id": "mp-fr-05",
@@ -3255,8 +3199,8 @@
      "text": "11%",
      "claim": "C23",
      "reveal": [
-      2.886,
-      3.336
+      1.956,
+      2.406
      ],
      "out": 10.323,
      "sync": {
