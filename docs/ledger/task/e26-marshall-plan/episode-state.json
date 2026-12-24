@@ -105,6 +105,93 @@
       "sealed_on": "2026-12-23T22:03:25+00:00",
       "sha256": "791bfc84953e1ab473317fca7aeb662f3dbd08d32c16f54c5f1f5809b015e93b"
     },
+    "scene_sample": {
+      "artifact": "build/scene-sample-record.json",
+      "date": "2026-12-24",
+      "factual_review": {
+        "file_sha256": "e390113b33434055c7ff88de57ce120bbce717d1c9bc8d1bac658f06c3f3c565",
+        "routes": [
+          "fresh-eyes-agent"
+        ],
+        "triage_ref": "gate4-factual-pass.md"
+      },
+      "line_checklist": {
+        "director_pass": {
+          "evidence": {
+            "artifact": "build/direction.json",
+            "sha256": "2c6db15b0ebffab391c89623596e83b90232821ac2659530a921b8d47a45cbf2"
+          },
+          "status": "done"
+        },
+        "factual_pass": {
+          "evidence": {
+            "artifact": "gate4-factual-pass.md",
+            "sha256": "9e794858f6b7e145673b5601af23edc6a063934ce7e18ede430f9987c9aef6f8"
+          },
+          "status": "done"
+        },
+        "images_licences": {
+          "evidence": {
+            "artifact": "pool.json",
+            "sha256": "96d3a6384ad4bfac60307ddac719dd64a566cf3291f4b40d73890fc2df2566b1"
+          },
+          "status": "done"
+        },
+        "motion_checklist": {
+          "evidence": {
+            "artifact": "shotlist.json",
+            "sha256": "33b49294e957a47f364a9a65e5b515fc6bc6bc4a3bf011574a164f3e36038287"
+          },
+          "status": "done"
+        },
+        "sample_built": {
+          "evidence": {
+            "artifact": "build/samples-manifest.json",
+            "sha256": "34d47fab7a73c9da930c8b9e9f8403640de13c027b9d11ad91df6fe623065315"
+          },
+          "status": "done"
+        },
+        "scenes_built": {
+          "evidence": {
+            "artifact": "build/preflight-record.json",
+            "sha256": "e390113b33434055c7ff88de57ce120bbce717d1c9bc8d1bac658f06c3f3c565"
+          },
+          "status": "done"
+        }
+      },
+      "overrides_sha256": null,
+      "preflight": {
+        "artifact": "build/preflight-record.json",
+        "sha256": "e390113b33434055c7ff88de57ce120bbce717d1c9bc8d1bac658f06c3f3c565"
+      },
+      "prev_digest": "57548d2ea6ae874c455420f7846d2a1b5cea4d3e959ce0ef6db40ea83209fcae",
+      "recorded_by": "agent",
+      "seal_diff": {
+        "asset_overrides": [],
+        "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
+        "exceptions_register": {
+          "path": "/home/hatch/workspace/studio-work/kit-wt-e26/docs/exceptions-register.json",
+          "sha256": "a70826ac6356227e6574d0a1521dda37af4f47f7c925dfd35b2321515b008808"
+        },
+        "face_status": "PASS",
+        "gates_verified": [
+          "text_hold",
+          "plate_lead",
+          "first_reveal",
+          "count_window",
+          "band_draw"
+        ],
+        "incomplete": [],
+        "na_rules": [],
+        "overrides_applied": [],
+        "receipt": "verified",
+        "rederived": [
+          "window_gates"
+        ]
+      },
+      "sealed_on": "2026-12-24T00:12:29+00:00",
+      "sha256": "fbeec7e06dbcef06aa417a4b3d2e661118f48865214b5da1361fc65ab29ce3fd"
+    },
     "text_lock": {
       "artifact": "narration.md",
       "claim_verification": {
@@ -233,5 +320,5 @@
       "sha256": "27c443f50ecbcdb5c8580236311ad49bc6dd07d8e19b48ffc76e36f526705d96"
     }
   },
-  "state_sha256": "ddca150d88acd81d419654a422bdf29edeb6d13f20981aaece6782098e3b79de"
+  "state_sha256": "710c81997f586bec48b53ca8bf4d46c17cc97e2cec1f37944a00b61614a7ed0a"
 }
