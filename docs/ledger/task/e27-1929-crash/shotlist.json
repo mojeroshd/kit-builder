@@ -1,13 +1,13 @@
 {
  "episode": "E27",
  "fps": 30,
- "timing_status": "from narration-alignment.json master 586.39s (mp3 sha256 42c5f94d)",
+ "timing_status": "from narration-alignment.json master 591.12s (mp3 sha256 b3ce52bd)",
  "shots": [
   {
    "shot_id": "E27_01",
    "start": 0.0,
-   "end": 8.78,
-   "duration_s": 8.78,
+   "end": 8.38,
+   "duration_s": 8.38,
    "narration": {
     "cue_id": "E27_001",
     "cue_ids": [
@@ -30,12 +30,12 @@
     },
     "card": {
      "title": "THE HOOK",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 8.78
+     "out": 8.38
     }
    },
    "asset_id": "e27-001-n101",
@@ -46,9 +46,9 @@
   },
   {
    "shot_id": "E27_02",
-   "start": 8.78,
-   "end": 17.52,
-   "duration_s": 8.74,
+   "start": 8.38,
+   "end": 15.74,
+   "duration_s": 7.36,
    "narration": {
     "cue_id": "E27_002",
     "cue_ids": [
@@ -89,9 +89,9 @@
   },
   {
    "shot_id": "E27_03",
-   "start": 17.52,
-   "end": 25.98,
-   "duration_s": 8.46,
+   "start": 15.74,
+   "end": 24.32,
+   "duration_s": 8.58,
    "narration": {
     "cue_id": "E27_004",
     "cue_ids": [
@@ -137,9 +137,9 @@
   },
   {
    "shot_id": "E27_04",
-   "start": 25.98,
-   "end": 32.2,
-   "duration_s": 6.22,
+   "start": 24.32,
+   "end": 30,
+   "duration_s": 5.68,
    "narration": {
     "cue_id": "E27_005",
     "cue_ids": [
@@ -179,9 +179,9 @@
   },
   {
    "shot_id": "E27_05",
-   "start": 32.2,
-   "end": 39.8,
-   "duration_s": 7.6,
+   "start": 30,
+   "end": 36.72,
+   "duration_s": 6.72,
    "narration": {
     "cue_id": "E27_006",
     "cue_ids": [
@@ -205,12 +205,12 @@
     },
     "card": {
      "title": "THE HOOK",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 7.6
+     "out": 6.72
     }
    },
    "asset_id": "e27-005-n106",
@@ -221,9 +221,9 @@
   },
   {
    "shot_id": "E27_06",
-   "start": 39.8,
-   "end": 41.72,
-   "duration_s": 1.92,
+   "start": 36.72,
+   "end": 39.7,
+   "duration_s": 2.98,
    "narration": {
     "cue_id": "E27_008",
     "cue_ids": [
@@ -246,12 +246,12 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 1.92
+     "out": 2.98
     }
    },
    "asset_id": "e27-006-n103",
@@ -262,9 +262,9 @@
   },
   {
    "shot_id": "E27_07",
-   "start": 41.72,
-   "end": 51.16,
-   "duration_s": 9.44,
+   "start": 39.7,
+   "end": 48.78,
+   "duration_s": 9.08,
    "narration": {
     "cue_id": "E27_009",
     "cue_ids": [
@@ -304,9 +304,9 @@
   },
   {
    "shot_id": "E27_08",
-   "start": 51.16,
-   "end": 57.32,
-   "duration_s": 6.16,
+   "start": 48.78,
+   "end": 55.38,
+   "duration_s": 6.6,
    "narration": {
     "cue_id": "E27_010",
     "cue_ids": [
@@ -329,12 +329,12 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 6.16
+     "out": 6.6
     }
    },
    "asset_id": "e27-008-l015",
@@ -345,9 +345,9 @@
   },
   {
    "shot_id": "E27_09",
-   "start": 57.32,
-   "end": 63.6,
-   "duration_s": 6.28,
+   "start": 55.38,
+   "end": 62.2,
+   "duration_s": 6.82,
    "narration": {
     "cue_id": "E27_011",
     "cue_ids": [
@@ -393,9 +393,9 @@
   },
   {
    "shot_id": "E27_10",
-   "start": 63.6,
-   "end": 72.24,
-   "duration_s": 8.64,
+   "start": 62.2,
+   "end": 69.9,
+   "duration_s": 7.7,
    "narration": {
     "cue_id": "E27_012",
     "cue_ids": [
@@ -419,12 +419,12 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 8.64
+     "out": 7.7
     }
    },
    "asset_id": "e27-010-n105",
@@ -435,9 +435,9 @@
   },
   {
    "shot_id": "E27_11",
-   "start": 72.24,
-   "end": 82.82,
-   "duration_s": 10.58,
+   "start": 69.9,
+   "end": 81.16,
+   "duration_s": 11.26,
    "narration": {
     "cue_id": "E27_014",
     "cue_ids": [
@@ -461,12 +461,12 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 10.58
+     "out": 11.26
     }
    },
    "asset_id": "e27-011-n108",
@@ -477,9 +477,9 @@
   },
   {
    "shot_id": "E27_12",
-   "start": 82.82,
-   "end": 92.98,
-   "duration_s": 10.16,
+   "start": 81.16,
+   "end": 91.8,
+   "duration_s": 10.64,
    "narration": {
     "cue_id": "E27_016",
     "cue_ids": [
@@ -526,9 +526,9 @@
   },
   {
    "shot_id": "E27_13",
-   "start": 92.98,
-   "end": 99.14,
-   "duration_s": 6.16,
+   "start": 91.8,
+   "end": 97.8,
+   "duration_s": 6.0,
    "narration": {
     "cue_id": "E27_018",
     "cue_ids": [
@@ -551,12 +551,12 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 6.16
+     "out": 6.0
     }
    },
    "asset_id": "e27-013-c089",
@@ -567,9 +567,9 @@
   },
   {
    "shot_id": "E27_14",
-   "start": 99.14,
-   "end": 105.18,
-   "duration_s": 6.04,
+   "start": 97.8,
+   "end": 103.42,
+   "duration_s": 5.62,
    "narration": {
     "cue_id": "E27_019",
     "cue_ids": [
@@ -609,9 +609,9 @@
   },
   {
    "shot_id": "E27_15",
-   "start": 105.18,
-   "end": 110.36,
-   "duration_s": 5.18,
+   "start": 103.42,
+   "end": 108.46,
+   "duration_s": 5.04,
    "narration": {
     "cue_id": "E27_020",
     "cue_ids": [
@@ -634,12 +634,12 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 5.18
+     "out": 5.04
     }
    },
    "asset_id": "e27-015-c091",
@@ -650,9 +650,9 @@
   },
   {
    "shot_id": "E27_16",
-   "start": 110.36,
-   "end": 116.06,
-   "duration_s": 5.7,
+   "start": 108.46,
+   "end": 114.96,
+   "duration_s": 6.5,
    "narration": {
     "cue_id": "E27_021",
     "cue_ids": [
@@ -675,12 +675,12 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 5.7
+     "out": 6.5
     }
    },
    "asset_id": "e27-016-l059",
@@ -691,9 +691,9 @@
   },
   {
    "shot_id": "E27_17",
-   "start": 116.06,
-   "end": 123.62,
-   "duration_s": 7.56,
+   "start": 114.96,
+   "end": 122.98,
+   "duration_s": 8.02,
    "narration": {
     "cue_id": "E27_022",
     "cue_ids": [
@@ -734,9 +734,9 @@
   },
   {
    "shot_id": "E27_18",
-   "start": 123.62,
-   "end": 130.06,
-   "duration_s": 6.44,
+   "start": 122.98,
+   "end": 129.52,
+   "duration_s": 6.54,
    "narration": {
     "cue_id": "E27_024",
     "cue_ids": [
@@ -782,9 +782,9 @@
   },
   {
    "shot_id": "E27_19",
-   "start": 130.06,
-   "end": 134.78,
-   "duration_s": 4.72,
+   "start": 129.52,
+   "end": 134.2,
+   "duration_s": 4.68,
    "narration": {
     "cue_id": "E27_025",
     "cue_ids": [
@@ -825,9 +825,9 @@
   },
   {
    "shot_id": "E27_20",
-   "start": 134.78,
-   "end": 141.5,
-   "duration_s": 6.72,
+   "start": 134.2,
+   "end": 140.58,
+   "duration_s": 6.38,
    "narration": {
     "cue_id": "E27_027",
     "cue_ids": [
@@ -850,12 +850,12 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 6.72
+     "out": 6.38
     }
    },
    "asset_id": "e27-020-d201",
@@ -866,9 +866,9 @@
   },
   {
    "shot_id": "E27_21",
-   "start": 141.5,
-   "end": 153.13,
-   "duration_s": 11.63,
+   "start": 140.58,
+   "end": 152.628,
+   "duration_s": 12.048,
    "narration": {
     "cue_id": "E27_028",
     "cue_ids": [
@@ -914,9 +914,9 @@
   },
   {
    "shot_id": "E27_22",
-   "start": 153.13,
-   "end": 159.21,
-   "duration_s": 6.08,
+   "start": 152.628,
+   "end": 159.348,
+   "duration_s": 6.72,
    "narration": {
     "cue_id": "E27_029",
     "cue_ids": [
@@ -957,9 +957,9 @@
   },
   {
    "shot_id": "E27_23",
-   "start": 159.21,
-   "end": 163.69,
-   "duration_s": 4.48,
+   "start": 159.348,
+   "end": 163.388,
+   "duration_s": 4.04,
    "narration": {
     "cue_id": "E27_031",
     "cue_ids": [
@@ -982,12 +982,12 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 4.48
+     "out": 4.04
     }
    },
    "asset_id": "e27-023-n112",
@@ -998,8 +998,8 @@
   },
   {
    "shot_id": "E27_24",
-   "start": 163.69,
-   "end": 172.19,
+   "start": 163.388,
+   "end": 171.888,
    "duration_s": 8.5,
    "narration": {
     "cue_id": "E27_032",
@@ -1047,9 +1047,9 @@
   },
   {
    "shot_id": "E27_25",
-   "start": 172.19,
-   "end": 177.41,
-   "duration_s": 5.22,
+   "start": 171.888,
+   "end": 177.528,
+   "duration_s": 5.64,
    "narration": {
     "cue_id": "E27_034",
     "cue_ids": [
@@ -1072,12 +1072,12 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 5.22
+     "out": 5.64
     }
    },
    "asset_id": "e27-025-l129",
@@ -1088,9 +1088,9 @@
   },
   {
    "shot_id": "E27_26",
-   "start": 177.41,
-   "end": 187.27,
-   "duration_s": 9.86,
+   "start": 177.528,
+   "end": 186.968,
+   "duration_s": 9.44,
    "narration": {
     "cue_id": "E27_035",
     "cue_ids": [
@@ -1114,12 +1114,12 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 9.86
+     "out": 9.44
     }
    },
    "asset_id": "e27-026-n113",
@@ -1130,9 +1130,9 @@
   },
   {
    "shot_id": "E27_27",
-   "start": 187.27,
-   "end": 198.09,
-   "duration_s": 10.82,
+   "start": 186.968,
+   "end": 199.348,
+   "duration_s": 12.38,
    "narration": {
     "cue_id": "E27_037",
     "cue_ids": [
@@ -1179,9 +1179,9 @@
   },
   {
    "shot_id": "E27_28",
-   "start": 198.09,
-   "end": 208.57,
-   "duration_s": 10.48,
+   "start": 199.348,
+   "end": 208.648,
+   "duration_s": 9.3,
    "narration": {
     "cue_id": "E27_039",
     "cue_ids": [
@@ -1204,12 +1204,12 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 10.48
+     "out": 9.3
     }
    },
    "asset_id": "e27-028-l045",
@@ -1220,9 +1220,9 @@
   },
   {
    "shot_id": "E27_29",
-   "start": 208.57,
-   "end": 217.55,
-   "duration_s": 8.98,
+   "start": 208.648,
+   "end": 217.728,
+   "duration_s": 9.08,
    "narration": {
     "cue_id": "E27_040",
     "cue_ids": [
@@ -1264,9 +1264,9 @@
   },
   {
    "shot_id": "E27_30",
-   "start": 217.55,
-   "end": 225.45,
-   "duration_s": 7.9,
+   "start": 217.728,
+   "end": 225.288,
+   "duration_s": 7.56,
    "narration": {
     "cue_id": "E27_043",
     "cue_ids": [
@@ -1289,12 +1289,12 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 7.9
+     "out": 7.56
     }
    },
    "asset_id": "e27-030-n115",
@@ -1305,9 +1305,9 @@
   },
   {
    "shot_id": "E27_31",
-   "start": 225.45,
-   "end": 230.85,
-   "duration_s": 5.4,
+   "start": 225.288,
+   "end": 231.308,
+   "duration_s": 6.02,
    "narration": {
     "cue_id": "E27_044",
     "cue_ids": [
@@ -1330,12 +1330,12 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 5.4
+     "out": 6.02
     }
    },
    "asset_id": "e27-031-n116",
@@ -1346,9 +1346,9 @@
   },
   {
    "shot_id": "E27_32",
-   "start": 230.85,
-   "end": 238.99,
-   "duration_s": 8.14,
+   "start": 231.308,
+   "end": 240.188,
+   "duration_s": 8.88,
    "narration": {
     "cue_id": "E27_045",
     "cue_ids": [
@@ -1389,9 +1389,9 @@
   },
   {
    "shot_id": "E27_33",
-   "start": 238.99,
-   "end": 250.95,
-   "duration_s": 11.96,
+   "start": 240.188,
+   "end": 251.828,
+   "duration_s": 11.64,
    "narration": {
     "cue_id": "E27_047",
     "cue_ids": [
@@ -1437,9 +1437,9 @@
   },
   {
    "shot_id": "E27_34",
-   "start": 250.95,
-   "end": 256.35,
-   "duration_s": 5.4,
+   "start": 251.828,
+   "end": 257.348,
+   "duration_s": 5.52,
    "narration": {
     "cue_id": "E27_048",
     "cue_ids": [
@@ -1479,9 +1479,9 @@
   },
   {
    "shot_id": "E27_35",
-   "start": 256.35,
-   "end": 261.97,
-   "duration_s": 5.62,
+   "start": 257.348,
+   "end": 263.208,
+   "duration_s": 5.86,
    "narration": {
     "cue_id": "E27_049",
     "cue_ids": [
@@ -1504,12 +1504,12 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 5.62
+     "out": 5.86
     }
    },
    "asset_id": "e27-035-l058",
@@ -1520,9 +1520,9 @@
   },
   {
    "shot_id": "E27_36",
-   "start": 261.97,
-   "end": 266.27,
-   "duration_s": 4.3,
+   "start": 263.208,
+   "end": 266.808,
+   "duration_s": 3.6,
    "narration": {
     "cue_id": "E27_050",
     "cue_ids": [
@@ -1568,9 +1568,9 @@
   },
   {
    "shot_id": "E27_37",
-   "start": 266.27,
-   "end": 274.71,
-   "duration_s": 8.44,
+   "start": 266.808,
+   "end": 275.708,
+   "duration_s": 8.9,
    "narration": {
     "cue_id": "E27_051",
     "cue_ids": [
@@ -1610,9 +1610,9 @@
   },
   {
    "shot_id": "E27_38",
-   "start": 274.71,
-   "end": 282.35,
-   "duration_s": 7.64,
+   "start": 275.708,
+   "end": 283.328,
+   "duration_s": 7.62,
    "narration": {
     "cue_id": "E27_052",
     "cue_ids": [
@@ -1635,12 +1635,12 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 7.64
+     "out": 7.62
     }
    },
    "asset_id": "e27-038-c007",
@@ -1651,9 +1651,9 @@
   },
   {
    "shot_id": "E27_39",
-   "start": 282.35,
-   "end": 287.67,
-   "duration_s": 5.32,
+   "start": 283.328,
+   "end": 288.468,
+   "duration_s": 5.14,
    "narration": {
     "cue_id": "E27_053",
     "cue_ids": [
@@ -1699,9 +1699,9 @@
   },
   {
    "shot_id": "E27_40",
-   "start": 287.67,
-   "end": 294.41,
-   "duration_s": 6.74,
+   "start": 288.468,
+   "end": 295.008,
+   "duration_s": 6.54,
    "narration": {
     "cue_id": "E27_054",
     "cue_ids": [
@@ -1724,12 +1724,12 @@
     },
     "card": {
      "title": "BLACK OCTOBER",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 6.74
+     "out": 6.54
     }
    },
    "asset_id": "e27-040-c003",
@@ -1740,9 +1740,9 @@
   },
   {
    "shot_id": "E27_41",
-   "start": 294.41,
-   "end": 299.8,
-   "duration_s": 5.39,
+   "start": 295.008,
+   "end": 299.0,
+   "duration_s": 3.992,
    "narration": {
     "cue_id": "E27_055",
     "cue_ids": [
@@ -1765,12 +1765,12 @@
     },
     "card": {
      "title": "BLACK OCTOBER",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 5.39
+     "out": 3.992
     }
    },
    "asset_id": "e27-041-l044",
@@ -1781,9 +1781,9 @@
   },
   {
    "shot_id": "E27_42",
-   "start": 299.8,
-   "end": 305.78,
-   "duration_s": 5.98,
+   "start": 299.0,
+   "end": 304.757,
+   "duration_s": 5.757,
    "narration": {
     "cue_id": "E27_056",
     "cue_ids": [
@@ -1825,9 +1825,9 @@
   },
   {
    "shot_id": "E27_43",
-   "start": 305.78,
-   "end": 311.62,
-   "duration_s": 5.84,
+   "start": 304.757,
+   "end": 310.877,
+   "duration_s": 6.12,
    "narration": {
     "cue_id": "E27_059",
     "cue_ids": [
@@ -1850,12 +1850,12 @@
     },
     "card": {
      "title": "BLACK OCTOBER",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 5.84
+     "out": 6.12
     }
    },
    "asset_id": "e27-043-n119",
@@ -1866,9 +1866,9 @@
   },
   {
    "shot_id": "E27_44",
-   "start": 311.62,
-   "end": 318.54,
-   "duration_s": 6.92,
+   "start": 310.877,
+   "end": 317.817,
+   "duration_s": 6.94,
    "narration": {
     "cue_id": "E27_060",
     "cue_ids": [
@@ -1909,9 +1909,9 @@
   },
   {
    "shot_id": "E27_45",
-   "start": 318.54,
-   "end": 323.88,
-   "duration_s": 5.34,
+   "start": 317.817,
+   "end": 323.417,
+   "duration_s": 5.6,
    "narration": {
     "cue_id": "E27_062",
     "cue_ids": [
@@ -1957,9 +1957,9 @@
   },
   {
    "shot_id": "E27_46",
-   "start": 323.88,
-   "end": 327.68,
-   "duration_s": 3.8,
+   "start": 323.417,
+   "end": 327.137,
+   "duration_s": 3.72,
    "narration": {
     "cue_id": "E27_063",
     "cue_ids": [
@@ -1982,12 +1982,12 @@
     },
     "card": {
      "title": "BLACK OCTOBER",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 3.8
+     "out": 3.72
     }
    },
    "asset_id": "e27-046-l039",
@@ -1998,9 +1998,9 @@
   },
   {
    "shot_id": "E27_47",
-   "start": 327.68,
-   "end": 335.68,
-   "duration_s": 8.0,
+   "start": 327.137,
+   "end": 335.337,
+   "duration_s": 8.2,
    "narration": {
     "cue_id": "E27_064",
     "cue_ids": [
@@ -2040,9 +2040,9 @@
   },
   {
    "shot_id": "E27_48",
-   "start": 335.68,
-   "end": 340.28,
-   "duration_s": 4.6,
+   "start": 335.337,
+   "end": 340.497,
+   "duration_s": 5.16,
    "narration": {
     "cue_id": "E27_065",
     "cue_ids": [
@@ -2065,12 +2065,12 @@
     },
     "card": {
      "title": "BLACK OCTOBER",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 4.6
+     "out": 5.16
     }
    },
    "asset_id": "e27-048-l144",
@@ -2081,9 +2081,9 @@
   },
   {
    "shot_id": "E27_49",
-   "start": 340.28,
-   "end": 344.34,
-   "duration_s": 4.06,
+   "start": 340.497,
+   "end": 345.057,
+   "duration_s": 4.56,
    "narration": {
     "cue_id": "E27_066",
     "cue_ids": [
@@ -2124,9 +2124,9 @@
   },
   {
    "shot_id": "E27_50",
-   "start": 344.34,
-   "end": 348.92,
-   "duration_s": 4.58,
+   "start": 345.057,
+   "end": 349.957,
+   "duration_s": 4.9,
    "narration": {
     "cue_id": "E27_068",
     "cue_ids": [
@@ -2149,12 +2149,12 @@
     },
     "card": {
      "title": "BLACK OCTOBER",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 4.58
+     "out": 4.9
     }
    },
    "asset_id": "e27-050-l088",
@@ -2165,9 +2165,9 @@
   },
   {
    "shot_id": "E27_51",
-   "start": 348.92,
-   "end": 353.28,
-   "duration_s": 4.36,
+   "start": 349.957,
+   "end": 354.857,
+   "duration_s": 4.9,
    "narration": {
     "cue_id": "E27_069",
     "cue_ids": [
@@ -2213,9 +2213,9 @@
   },
   {
    "shot_id": "E27_52",
-   "start": 353.28,
-   "end": 361.98,
-   "duration_s": 8.7,
+   "start": 354.857,
+   "end": 363.817,
+   "duration_s": 8.96,
    "narration": {
     "cue_id": "E27_070",
     "cue_ids": [
@@ -2255,9 +2255,9 @@
   },
   {
    "shot_id": "E27_53",
-   "start": 361.98,
-   "end": 370.14,
-   "duration_s": 8.16,
+   "start": 363.817,
+   "end": 372.317,
+   "duration_s": 8.5,
    "narration": {
     "cue_id": "E27_071",
     "cue_ids": [
@@ -2281,12 +2281,12 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 8.16
+     "out": 8.5
     }
    },
    "asset_id": "e27-053-n124",
@@ -2297,9 +2297,9 @@
   },
   {
    "shot_id": "E27_54",
-   "start": 370.14,
-   "end": 375.5,
-   "duration_s": 5.36,
+   "start": 372.317,
+   "end": 378.237,
+   "duration_s": 5.92,
    "narration": {
     "cue_id": "E27_073",
     "cue_ids": [
@@ -2345,9 +2345,9 @@
   },
   {
    "shot_id": "E27_55",
-   "start": 375.5,
-   "end": 380.26,
-   "duration_s": 4.76,
+   "start": 378.237,
+   "end": 383.697,
+   "duration_s": 5.46,
    "narration": {
     "cue_id": "E27_074",
     "cue_ids": [
@@ -2370,12 +2370,12 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 4.76
+     "out": 5.46
     }
    },
    "asset_id": "e27-055-l145",
@@ -2386,9 +2386,9 @@
   },
   {
    "shot_id": "E27_56",
-   "start": 380.26,
-   "end": 385.62,
-   "duration_s": 5.36,
+   "start": 383.697,
+   "end": 389.697,
+   "duration_s": 6.0,
    "narration": {
     "cue_id": "E27_075",
     "cue_ids": [
@@ -2411,12 +2411,12 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 5.36
+     "out": 6.0
     }
    },
    "asset_id": "e27-056-d306",
@@ -2427,9 +2427,9 @@
   },
   {
    "shot_id": "E27_57",
-   "start": 385.62,
-   "end": 391.2,
-   "duration_s": 5.58,
+   "start": 389.697,
+   "end": 395.497,
+   "duration_s": 5.8,
    "narration": {
     "cue_id": "E27_076",
     "cue_ids": [
@@ -2469,9 +2469,9 @@
   },
   {
    "shot_id": "E27_58",
-   "start": 391.2,
-   "end": 399.88,
-   "duration_s": 8.68,
+   "start": 395.497,
+   "end": 403.797,
+   "duration_s": 8.3,
    "narration": {
     "cue_id": "E27_077",
     "cue_ids": [
@@ -2494,12 +2494,12 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 8.68
+     "out": 8.3
     }
    },
    "asset_id": "e27-058-n128",
@@ -2510,9 +2510,9 @@
   },
   {
    "shot_id": "E27_59",
-   "start": 399.88,
-   "end": 405.12,
-   "duration_s": 5.24,
+   "start": 403.797,
+   "end": 409.857,
+   "duration_s": 6.06,
    "narration": {
     "cue_id": "E27_078",
     "cue_ids": [
@@ -2554,9 +2554,9 @@
   },
   {
    "shot_id": "E27_60",
-   "start": 405.12,
-   "end": 411.44,
-   "duration_s": 6.32,
+   "start": 409.857,
+   "end": 415.737,
+   "duration_s": 5.88,
    "narration": {
     "cue_id": "E27_081",
     "cue_ids": [
@@ -2579,12 +2579,12 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 6.32
+     "out": 5.88
     }
    },
    "asset_id": "e27-060-n110",
@@ -2595,9 +2595,9 @@
   },
   {
    "shot_id": "E27_61",
-   "start": 411.44,
-   "end": 417.94,
-   "duration_s": 6.5,
+   "start": 415.737,
+   "end": 421.637,
+   "duration_s": 5.9,
    "narration": {
     "cue_id": "E27_082",
     "cue_ids": [
@@ -2620,12 +2620,12 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 6.5
+     "out": 5.9
     }
    },
    "asset_id": "e27-061-d207",
@@ -2636,9 +2636,9 @@
   },
   {
    "shot_id": "E27_62",
-   "start": 417.94,
-   "end": 424.6,
-   "duration_s": 6.66,
+   "start": 421.637,
+   "end": 428.117,
+   "duration_s": 6.48,
    "narration": {
     "cue_id": "E27_083",
     "cue_ids": [
@@ -2679,9 +2679,9 @@
   },
   {
    "shot_id": "E27_63",
-   "start": 424.6,
-   "end": 432.04,
-   "duration_s": 7.44,
+   "start": 428.117,
+   "end": 436.037,
+   "duration_s": 7.92,
    "narration": {
     "cue_id": "E27_085",
     "cue_ids": [
@@ -2727,9 +2727,9 @@
   },
   {
    "shot_id": "E27_64",
-   "start": 432.04,
-   "end": 435.08,
-   "duration_s": 3.04,
+   "start": 436.037,
+   "end": 438.817,
+   "duration_s": 2.78,
    "narration": {
     "cue_id": "E27_086",
     "cue_ids": [
@@ -2769,9 +2769,9 @@
   },
   {
    "shot_id": "E27_65",
-   "start": 435.08,
-   "end": 441.64,
-   "duration_s": 6.56,
+   "start": 438.817,
+   "end": 446.445,
+   "duration_s": 7.628,
    "narration": {
     "cue_id": "E27_087",
     "cue_ids": [
@@ -2795,12 +2795,12 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 6.56
+     "out": 7.628
     }
    },
    "asset_id": "e27-065-n130",
@@ -2811,9 +2811,9 @@
   },
   {
    "shot_id": "E27_66",
-   "start": 441.64,
-   "end": 448.91,
-   "duration_s": 7.27,
+   "start": 446.445,
+   "end": 451.985,
+   "duration_s": 5.54,
    "narration": {
     "cue_id": "E27_089",
     "cue_ids": [
@@ -2836,12 +2836,12 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 7.27
+     "out": 5.54
     }
    },
    "asset_id": "e27-066-n138",
@@ -2852,9 +2852,9 @@
   },
   {
    "shot_id": "E27_67",
-   "start": 448.91,
-   "end": 453.75,
-   "duration_s": 4.84,
+   "start": 451.985,
+   "end": 456.305,
+   "duration_s": 4.32,
    "narration": {
     "cue_id": "E27_090",
     "cue_ids": [
@@ -2894,9 +2894,9 @@
   },
   {
    "shot_id": "E27_68",
-   "start": 453.75,
-   "end": 461.75,
-   "duration_s": 8.0,
+   "start": 456.305,
+   "end": 463.605,
+   "duration_s": 7.3,
    "narration": {
     "cue_id": "E27_091",
     "cue_ids": [
@@ -2919,12 +2919,12 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 8.0
+     "out": 7.3
     }
    },
    "asset_id": "e27-068-l028",
@@ -2935,9 +2935,9 @@
   },
   {
    "shot_id": "E27_69",
-   "start": 461.75,
-   "end": 469.69,
-   "duration_s": 7.94,
+   "start": 463.605,
+   "end": 472.225,
+   "duration_s": 8.62,
    "narration": {
     "cue_id": "E27_092",
     "cue_ids": [
@@ -2984,9 +2984,9 @@
   },
   {
    "shot_id": "E27_70",
-   "start": 469.69,
-   "end": 477.29,
-   "duration_s": 7.6,
+   "start": 472.225,
+   "end": 478.545,
+   "duration_s": 6.32,
    "narration": {
     "cue_id": "E27_094",
     "cue_ids": [
@@ -3009,12 +3009,12 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 7.6
+     "out": 6.32
     }
    },
    "asset_id": "e27-070-d210",
@@ -3025,9 +3025,9 @@
   },
   {
    "shot_id": "E27_71",
-   "start": 477.29,
-   "end": 483.51,
-   "duration_s": 6.22,
+   "start": 478.545,
+   "end": 484.425,
+   "duration_s": 5.88,
    "narration": {
     "cue_id": "E27_095",
     "cue_ids": [
@@ -3050,12 +3050,12 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 6.22
+     "out": 5.88
     }
    },
    "asset_id": "e27-071-n131",
@@ -3066,9 +3066,9 @@
   },
   {
    "shot_id": "E27_72",
-   "start": 483.51,
-   "end": 488.93,
-   "duration_s": 5.42,
+   "start": 484.425,
+   "end": 489.565,
+   "duration_s": 5.14,
    "narration": {
     "cue_id": "E27_096",
     "cue_ids": [
@@ -3108,9 +3108,9 @@
   },
   {
    "shot_id": "E27_73",
-   "start": 488.93,
-   "end": 495.95,
-   "duration_s": 7.02,
+   "start": 489.565,
+   "end": 496.805,
+   "duration_s": 7.24,
    "narration": {
     "cue_id": "E27_097",
     "cue_ids": [
@@ -3133,12 +3133,12 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 7.02
+     "out": 7.24
     }
    },
    "asset_id": "e27-073-c036",
@@ -3149,9 +3149,9 @@
   },
   {
    "shot_id": "E27_74",
-   "start": 495.95,
-   "end": 504.31,
-   "duration_s": 8.36,
+   "start": 496.805,
+   "end": 504.325,
+   "duration_s": 7.52,
    "narration": {
     "cue_id": "E27_098",
     "cue_ids": [
@@ -3191,9 +3191,9 @@
   },
   {
    "shot_id": "E27_75",
-   "start": 504.31,
-   "end": 514.03,
-   "duration_s": 9.72,
+   "start": 504.325,
+   "end": 513.465,
+   "duration_s": 9.14,
    "narration": {
     "cue_id": "E27_099",
     "cue_ids": [
@@ -3241,9 +3241,9 @@
   },
   {
    "shot_id": "E27_76",
-   "start": 514.03,
-   "end": 521.55,
-   "duration_s": 7.52,
+   "start": 513.465,
+   "end": 520.505,
+   "duration_s": 7.04,
    "narration": {
     "cue_id": "E27_102",
     "cue_ids": [
@@ -3266,12 +3266,12 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 7.52
+     "out": 7.04
     }
    },
    "asset_id": "e27-076-n133",
@@ -3282,9 +3282,9 @@
   },
   {
    "shot_id": "E27_77",
-   "start": 521.55,
-   "end": 526.65,
-   "duration_s": 5.1,
+   "start": 520.505,
+   "end": 525.405,
+   "duration_s": 4.9,
    "narration": {
     "cue_id": "E27_103",
     "cue_ids": [
@@ -3324,9 +3324,9 @@
   },
   {
    "shot_id": "E27_78",
-   "start": 526.65,
-   "end": 535.75,
-   "duration_s": 9.1,
+   "start": 525.405,
+   "end": 534.025,
+   "duration_s": 8.62,
    "narration": {
     "cue_id": "E27_104",
     "cue_ids": [
@@ -3351,12 +3351,12 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 9.1
+     "out": 8.62
     }
    },
    "asset_id": "e27-078-n135",
@@ -3367,9 +3367,9 @@
   },
   {
    "shot_id": "E27_79",
-   "start": 535.75,
-   "end": 545.51,
-   "duration_s": 9.76,
+   "start": 534.025,
+   "end": 542.945,
+   "duration_s": 8.92,
    "narration": {
     "cue_id": "E27_107",
     "cue_ids": [
@@ -3410,9 +3410,9 @@
   },
   {
    "shot_id": "E27_80",
-   "start": 545.51,
-   "end": 553.67,
-   "duration_s": 8.16,
+   "start": 542.945,
+   "end": 550.945,
+   "duration_s": 8.0,
    "narration": {
     "cue_id": "E27_109",
     "cue_ids": [
@@ -3435,12 +3435,12 @@
     },
     "card": {
      "title": "WHAT CHANGED",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 8.16
+     "out": 8.0
     }
    },
    "asset_id": "e27-080-d310",
@@ -3451,9 +3451,9 @@
   },
   {
    "shot_id": "E27_81",
-   "start": 553.67,
-   "end": 566.81,
-   "duration_s": 13.14,
+   "start": 550.945,
+   "end": 562.945,
+   "duration_s": 12.0,
    "narration": {
     "cue_id": "E27_110",
     "cue_ids": [
@@ -3500,9 +3500,9 @@
   },
   {
    "shot_id": "E27_82",
-   "start": 566.81,
-   "end": 575.27,
-   "duration_s": 8.46,
+   "start": 562.945,
+   "end": 570.545,
+   "duration_s": 7.6,
    "narration": {
     "cue_id": "E27_112",
     "cue_ids": [
@@ -3543,9 +3543,9 @@
   },
   {
    "shot_id": "E27_83",
-   "start": 575.27,
-   "end": 584.99,
-   "duration_s": 9.72,
+   "start": 570.545,
+   "end": 579.025,
+   "duration_s": 8.48,
    "narration": {
     "cue_id": "E27_114",
     "cue_ids": [
@@ -3568,12 +3568,12 @@
     },
     "card": {
      "title": "WHAT CHANGED",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 9.72
+     "out": 8.48
     }
    },
    "asset_id": "e27-083-n201",
@@ -3584,9 +3584,9 @@
   },
   {
    "shot_id": "E27_84",
-   "start": 584.99,
-   "end": 596.89,
-   "duration_s": 11.9,
+   "start": 579.025,
+   "end": 591.12,
+   "duration_s": 12.095,
    "narration": {
     "cue_id": "E27_115",
     "cue_ids": [
@@ -3634,8 +3634,8 @@
   },
   {
    "shot_id": "E27_85",
-   "start": 596.89,
-   "end": 601.89,
+   "start": 591.12,
+   "end": 596.12,
    "duration_s": 5.0,
    "narration": {
     "cue_id": "E27_117"

@@ -1,6 +1,11 @@
 # E27 voice record
 Narration gemini-3.8-flash-tts, voice Charon, style "Investigative, conversational" (speech_metadata only, never spoken — ASR leak check zero).
 
+## audio fix round3 (2026-12-24, owner-supplied new Gemini token — quota OK, token file deleted after use, value never logged/committed)
+Quota test: ONE P1-fix3a attempt succeeded (279.73s) — new token has quota. Takes: P1 fix3a/b/c; P2 fix3a/b/c/d/f/g (fix3e HTTP 503 high demand, not quota). Rejected: P2-fix3b + P2-fix3d (ASR "issuers"), P1-fix3c ("through" misread). Per-sentence F0: P1-fix3b median 107.4Hz chunk-step 1.92st centroid 1238; P2-fix3g median 105.3Hz chunk-step 2.21st centroid 1163 (ΔF0 2.1Hz, Δcentroid 75Hz — closest clean pair).
+Two parts: 286.84s + 302.68s, seam 1.6s, master 591.12s sha256 31bc7168cf9476c5cf3946dc19e58590eb16b93ea0a0806cd9a828c92b851278 (wav), mp3 b3ce52bd5a26d143643ece762f224a9b2d578fb2594e042d4730825f4726e06f. Part loudness -19.14 vs -20.04 LUFS; part 2 matched +0.9 dB (limiter 0.89).
+ASR Groq whisper-large-v3 final master: 1478 words, 117/117 cues, zero prompt/style leak; through a management fund, Senate later x2 (not leader), gain (not game), investors, new issues (not issuers), Glass-Steagall, 63-to-381 all verified. Captions/alignment rebuilt (cue56/57 J.P. split retimed from ASR word times); shotlist retimed, EndCard 591.12-596.12s.
+
 ## audio fix round2 (2026-12-24, reviewer fix-first: within-part voice switches + "gain" heard as "game")
 Delivery respelling added: gayn (in-VEST-ers, new ISH-ooz, Glass STEE-gall kept; captions keep correct spelling). New takes generated: P1-fix2a, P2-fix2a, P2-fix2b; further takes blocked by HTTP 429 daily TTS limit (10/day free tier, retry ~13h) — dispatch stopped, no retries.
 Per-sentence pitch measured on every candidate (autocorrelation F0 sentence medians via ASR word spans; chunk-step = max sustained shift, 6-sentence rolling median vs previous 6, semitones): P1-fix2a chunk-step 1.36 st (r2 P1 takes 2.81–3.48), F0 median 113.5 Hz, centroid 1043 Hz, thirds 113.1/112.4/117.4. P2-fix2a rejected (ASR "issuers"); P2-fix2b rejected (chunk-step 4.46 st). Chosen P2-r2b, best remaining P2: chunk-step 2.30 st, F0 median 112.3 Hz, centroid 996 Hz (ΔF0 1.2 Hz, Δcentroid 47 Hz vs P1-fix2a).
