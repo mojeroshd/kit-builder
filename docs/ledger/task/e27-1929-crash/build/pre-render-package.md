@@ -7,3 +7,4 @@
 - Contact sheets: runtime/e27/sheets/assigned-sheet-0.jpg, assigned-sheet-1.jpg, assigned-sheet-2.jpg (labelled, 84 assigned in order + EndCard, rebuilt 2026-12-24)
 - Assets (cropped): runtime/e27/assets/e27-001..084-*.jpg
 Reviewers: check typos, wrong dates/numbers, TTS glitches, off-topic/wrong-person/wrong-geography visuals, hook honesty correction.
+- Fix round2 (2026-12-24): audio P1-fix2a+P2-r2b master 596.89s mp3 sha256 811237d9, ASR 117/117 zero leak, gain/investors/new issues/Glass-Steagall verified; TTS 429 daily limit after 3 new takes. Images 26/84 changed, dHash min Hamming 10 all pairs, pool 444, charts 44/47 clean diagrams. Shotlist retimed EndCard 596.89-601.89s.

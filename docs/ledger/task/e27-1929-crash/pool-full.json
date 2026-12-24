@@ -4259,7 +4259,187 @@
    "date": "1941",
    "origin": "Commons",
    "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "n137.jpg",
+   "title": "File:C.E. Mitchell & wife LCCN2014717537.jpg",
+   "query": "E27 images fix round2: Mitchell and wife (sale to wife)",
+   "license": "Public domain",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:C.E._Mitchell_%26_wife_LCCN2014717537.jpg",
+   "date": "no date recorded",
+   "origin": "Commons",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "n138.jpg",
+   "title": "File:NORBECK, P. SENATOR LCCN2016860878.jpg",
+   "query": "E27 images fix round2: Sen. Peter Norbeck, Banking Committee chairman who hired Pecora Jan 1933",
+   "license": "Public domain",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:NORBECK,_P._SENATOR_LCCN2016860878.jpg",
+   "date": "no date recorded",
+   "origin": "Commons",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "n139.jpg",
+   "title": "File:Lima, Panorama. (1920s).jpg",
+   "query": "E27 images fix round2: Lima, Peru panorama 1920s (Peruvian bonds)",
+   "license": "Public domain",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Lima,_Panorama._(1920s).jpg",
+   "date": "1920s",
+   "origin": "Commons",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d201.jpg",
+   "title": "Management fund diagram: 20% of net earnings to officers after 8% deduction for capital",
+   "query": "E27 images fix round2 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d202.jpg",
+   "title": "Diagram: Mitchell received $3,481,732 from management funds 1927-1929 beyond salary",
+   "query": "E27 images fix round2 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d203.jpg",
+   "title": "Diagram: September 1929 Mitchell still encouraging investors to purchase equities (Federal Reserve History)",
+   "query": "E27 images fix round2 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d204.jpg",
+   "title": "Chart: Dow Jones Industrial Average index Fri 25 Oct 1929 = 100, Mon 28 Oct approx -13%",
+   "query": "E27 images fix round2 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d205.jpg",
+   "title": "Chart: Dow Jones Industrial Average 381.17 on 3 Sep 1929 to 41.22 summer 1932, -89%",
+   "query": "E27 images fix round2 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d206.jpg",
+   "title": "Diagram: interest-free loans to approximately 100 officers, with and without collateral",
+   "query": "E27 images fix round2 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d207.jpg",
+   "title": "Diagram: sale to wife booked loss of $2,872,305.50 on 18,300 National City Bank shares, 1929",
+   "query": "E27 images fix round2 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d208.jpg",
+   "title": "Diagram: Mitchell 1929 income $1,206,195 salary and bonuses; income tax paid $0",
+   "query": "E27 images fix round2 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d209.jpg",
+   "title": "Diagram: Pecora walked Mitchell through management fund, morale loans, sale to wife; frankly for tax purposes",
+   "query": "E27 images fix round2 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d210.jpg",
+   "title": "Quote diagram: You can call it that if you will - Mitchell, February 1933",
+   "query": "E27 images fix round2 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d211.jpg",
+   "title": "Diagram: Mitchell resignation submitted 26 Feb 1933, board accepted 27 Feb 1933",
+   "query": "E27 images fix round2 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d212.jpg",
+   "title": "Timeline diagram: indicted Mar 1933, acquitted 22 Jun 1933, civil case followed",
+   "query": "E27 images fix round2 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d213.jpg",
+   "title": "Closing diagram: did not walk away before crash; walked away in 1933 after receipts read aloud",
+   "query": "E27 images fix round2 generated diagram, exact narration values",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "n105crop.jpg",
+   "title": "Chas. E. Mitchell",
+   "query": "E27 images fix round2: head/shoulders crop of n105 for shot 83 (distinct from shot 10 full-length)",
+   "license": "Public domain",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Chas._E._Mitchell_LCCN2014718669.jpg",
+   "date": "no date recorded",
+   "origin": "Commons",
+   "viewed_contact_sheet": "2026-12-24"
+  },
+  {
+   "file": "d214.jpg",
+   "title": "Diagram: 21 February 1933 Charles E. Mitchell becomes Pecora first great witness, Senate Banking Committee",
+   "query": "E27 images fix round2 generated diagram, exact narration values; replaces 150px l048 thumbnail",
+   "license": "Own work (Time And Ledger)",
+   "source_page_url": "generated in runtime/e27/assets from narration.md / claim-ledger.csv values",
+   "date": "2026-12-24",
+   "origin": "Generated diagram",
+   "viewed_contact_sheet": "2026-12-24"
   }
  ],
- "count": 426
+ "count": 444
 }
