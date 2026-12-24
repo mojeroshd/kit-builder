@@ -1029,7 +1029,7 @@
    0.32
   ],
   "by": "Muse (E26 r3 preflight, 2026-12-24)",
-  "note": "Viewed composited still directly 2026-12-24: detector box is tree foliage at right edge of Clay-Allee sign photo; no human face there or anywhere in backing mp-de-01.",
+  "note": "Viewed composited still and event crop (build/face-crop-E26_44.jpg, crop of E26_44__start.jpg at event [1633,419,231,339]) directly 2026-12-24: detector box is sky and tree foliage at right edge of Clay-Allee sign photo; no human face there or anywhere in backing mp-de-01.",
   "expires": "2027-01-31",
   "event": [
    1633,
@@ -1038,8 +1038,10 @@
    339
   ],
   "redetection": {
-   "params_id": "gate-fixed/1"
-  }
+   "params_id": "gate-fixed/1",
+   "outcome": "not_found"
+  },
+  "viewed_crop_sha256": "82916f6063ab4778a54e8050a627c6c9baf048d1082619b40f612563a994ee26"
  },
  {
   "shot_id": "E26_54",
