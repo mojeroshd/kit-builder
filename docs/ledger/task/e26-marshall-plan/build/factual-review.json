@@ -1,7 +1,8 @@
 {
- "file_sha256": "ebd7a25db1143cb7782712537d9005056aacb0bbe1a4ef8a2c317651c00f487c",
+ "file_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
  "routes": [
   "fresh-eyes-agent"
  ],
- "triage_ref": "gate4-factual-pass.md"
+ "triage_ref": "build/factual-triage-r3.json",
+ "triage_sha256": "c35f5e2dac73c9f0f50f3101045e67e82fb8c25bb09354330e9ffe2618331bcb"
 }

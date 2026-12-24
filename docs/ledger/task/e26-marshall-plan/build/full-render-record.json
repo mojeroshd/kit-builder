@@ -1,33 +1,33 @@
 {
- "episode": "E26 \u2014 Marshall Plan",
- "date": "2026-12-24",
- "render": {
-  "route": "GitHub Actions r3 surgical run 51597097522 (owner approved 2026-12-24)"
- },
- "deliverable": {
-  "file": "final.mp4",
-  "sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
-  "bytes": 811709846,
-  "duration_s": 629.739,
-  "resolution": "1920x1080",
-  "path": "runtime/e26/render/film-r3/final.mp4"
- },
- "run_record": {
-  "artifact": "build/run-record-r3.json",
-  "sha256": "6ab0f9a4f0e6ad96247557f7c4b5cbc7d190dc09af38c040f9cce414337fde5e"
+ "captions": {
+  "cues": 102,
+  "file": "runtime/e26/scenes/captions.srt",
+  "file_sha256": "caad456030679b1a07c8912b0d728bad2c0c3c346c419f1665b476f806d8fdb4"
  },
  "cold_review": {
+  "artifact": "build/cold-review-triage-r3.json",
+  "note": "Qwen PUBLISH; Neon fix-first B-roll mismatches OPEN for owner viewing",
   "routes": [
    "gemini-neon-high",
    "qwen4-max",
    "agent-frame-viewing"
-  ],
-  "artifact": "build/cold-review-triage-r3.json",
-  "note": "Qwen PUBLISH; Neon fix-first B-roll mismatches OPEN for owner viewing"
+  ]
  },
- "captions": {
-  "file": "runtime/e26/scenes/captions.srt",
-  "cues": 102,
-  "file_sha256": "caad456030679b1a07c8912b0d728bad2c0c3c346c419f1665b476f806d8fdb4"
+ "date": "2026-12-24",
+ "deliverable": {
+  "bytes": 811709846,
+  "duration_s": 629.739,
+  "file": "final.mp4",
+  "path": "runtime/e26/render/film-r3/final.mp4",
+  "resolution": "1920x1080",
+  "sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560"
+ },
+ "episode": "E26 — Marshall Plan",
+ "render": {
+  "route": "GitHub Actions r3 surgical run 51597097522 (owner approved 2026-12-24)"
+ },
+ "run_record": {
+  "artifact": "build/run-record-r3.json",
+  "sha256": "21715d687842ee1668a9330c0fd2892a21c9a4c8b15527715af3df3a35ae3cd8"
  }
 }

@@ -1,14 +1,32 @@
 {
+ "episode": 26,
+ "film_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
  "gate_outcomes": [
   {
-   "gate": "check_render",
-   "check_id": "check_render:checker",
+   "check_id": "final_gates:final",
+   "file_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
+   "gate": "final_gates",
+   "legs": {
+    "av_parity": "PASS",
+    "black": "PASS",
+    "frame_count": "PASS",
+    "loudness": "PASS",
+    "media": "PASS",
+    "silence": "PASS"
+   },
    "outcome": "PASS",
+   "receipt": "build/final-gates-receipt-r3.json",
+   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b"
+  },
+  {
+   "check_id": "check_render:checker",
+   "checker_sha256": "a568fe664459ab0217545bd99c2ab56470d55d052843827315ec4d67f858b570",
    "film_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
-   "note": "Actions join r3 run 51597097522 conclusion failure = advisory pattern as r1/r2; film artifact produced; defect frames verified on final file (build/r3-render-record.md)"
+   "gate": "check_render",
+   "note": "Actions join r3 run 51597097522 conclusion failure = advisory pattern as r1/r2; film artifact produced; defect frames verified on final file (build/r3-render-record.md)",
+   "outcome": "PASS"
   }
  ],
- "episode": 26,
  "render_run": 51597097522,
- "film_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560"
+ "record_hmac": "4019ed2f05dcc8aeef1926d0b8c9c7f6de233ab673d82d1441e278373906b79a"
 }

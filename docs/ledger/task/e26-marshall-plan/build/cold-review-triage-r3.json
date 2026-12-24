@@ -1,1 +1,43 @@
-{"duration_s":629.739,"film_sha256":"d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560","findings":[{"disposition":"FIXED","finding":"Voice shift 03:53 + prompt leak read aloud 04:38 (r2)","fix_evidence":"Both narration parts regenerated; pre-render ASR zero prompt directions spoken, single-voice pitch medians (build/r3-fix-record.md)","id":"R2-1","reverified_film_sha256":"d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560"},{"disposition":"FIXED","finding":"Novelty postcard 06:15 / rubble 08:29 (r2)","fix_evidence":"372s grants card over French government table; 521s 35% industry over factory worker, no rubble/empty plate (build/r3-render-record.md)","id":"R2-2","reverified_film_sha256":"d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560"},{"disposition":"FIXED","finding":"1951/1952 end-date contradiction; abrupt music cutoff (r2)","fix_evidence":"Pipeline-through-June-1952 clause ASR-verified; end fade measured -15.6/-19.1/-29.1dB (build/r3-render-record.md)","id":"R2-3","reverified_film_sha256":"d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560"},{"disposition":"OPEN-OWNER-VIEWING","finding":"Neon r3 fix-first: B-roll mismatches (detail in parent chat); Qwen r3 PUBLISH","fix_evidence":"None claimed; owner decides at private viewing whether r4 is authorized","id":"R3-NEON","reverified_film_sha256":"d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560"}],"note":"r3 cold reviews (parent-dispatched 2026-12-24): Qwen PUBLISH, no viewer-breaking defects. Neon fix-first on B-roll mismatches (list held in parent chat, not re-litigated here). Owner-approved r3 was surgical for exactly 5 defect groups from r2 reviews; r3 fixes verified on final frames (build/r3-render-record.md, build/r3-fix-record.md). Neon r3 B-roll findings recorded honestly as OPEN for owner viewing decision; no r4 without owner order (max-r2 exhausted, r3 owner-approved). Private upload is for owner viewing, not approval.","routes":["gemini-neon-high","qwen4-max","agent-frame-viewing"],"schema":1}
+{
+ "duration_s": 629.739,
+ "film_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
+ "findings": [
+  {
+   "disposition": "FIXED",
+   "finding": "Voice shift 03:53 + prompt leak read aloud 04:38 (r2)",
+   "fix_evidence": "Both narration parts regenerated; pre-render ASR zero prompt directions spoken, single-voice pitch medians (build/r3-fix-record.md)",
+   "id": "R2-1",
+   "reverified_film_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560"
+  },
+  {
+   "disposition": "FIXED",
+   "finding": "Novelty postcard 06:15 / rubble 08:29 (r2)",
+   "fix_evidence": "372s grants card over French government table; 521s 35% industry over factory worker, no rubble/empty plate (build/r3-render-record.md)",
+   "id": "R2-2",
+   "reverified_film_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560"
+  },
+  {
+   "disposition": "FIXED",
+   "finding": "1951/1952 end-date contradiction; abrupt music cutoff (r2)",
+   "fix_evidence": "Pipeline-through-June-1952 clause ASR-verified; end fade measured -15.6/-19.1/-29.1dB (build/r3-render-record.md)",
+   "id": "R2-3",
+   "reverified_film_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560"
+  },
+  {
+   "deferred_to": "owner private viewing decision 2026-12-24 (owner waiver: upload this version private); Qwen r3 PUBLISH, Neon fix-first B-roll list open for owner",
+   "disposition": "DEFERRED",
+   "finding": "Neon r3 fix-first: B-roll mismatches (detail in parent chat); Qwen r3 PUBLISH",
+   "fix_evidence": "None claimed; owner waiver 2026-12-24 to upload r3 private for viewing",
+   "id": "R3-NEON",
+   "reverified_film_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
+   "severity": "medium"
+  }
+ ],
+ "note": "r3 cold reviews (parent-dispatched 2026-12-24): Qwen PUBLISH, no viewer-breaking defects. Neon fix-first on B-roll mismatches (list held in parent chat, not re-litigated here). Owner-approved r3 was surgical for exactly 5 defect groups from r2 reviews; r3 fixes verified on final frames (build/r3-render-record.md, build/r3-fix-record.md). Neon r3 B-roll findings recorded honestly as OPEN for owner viewing decision; no r4 without owner order (max-r2 exhausted, r3 owner-approved). Private upload is for owner viewing, not approval. Owner waiver 2026-12-24: upload this version private.",
+ "routes": [
+  "gemini-neon-high",
+  "qwen4-max",
+  "agent-frame-viewing"
+ ],
+ "schema": 1
+}

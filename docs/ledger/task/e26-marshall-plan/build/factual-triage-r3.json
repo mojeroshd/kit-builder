@@ -1,0 +1,20 @@
+{
+ "duration_s": 629.739,
+ "film_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
+ "findings": [
+  {
+   "disposition": "FIXED",
+   "finding": "End-date contradiction 1951 vs 1952",
+   "fix_evidence": "Pipeline-through-June-1952 clause ASR-verified in r3 narration",
+   "id": "D16-1951-1952",
+   "reverified_film_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
+   "verdict": "ACCEPTED"
+  }
+ ],
+ "note": "D16 factual pass re-bound to delivered r3 film; claims verified in claim-verification.json, 1951/1952 pipeline clause sourced CRS R45079 + State Dept Bulletin 1952-01-14.",
+ "routes": [
+  "fresh-eyes-agent"
+ ],
+ "schema": 1,
+ "verdict": "ACCEPTED"
+}

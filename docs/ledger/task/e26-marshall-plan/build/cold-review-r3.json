@@ -5,5 +5,6 @@
   "qwen4-max",
   "agent-frame-viewing"
  ],
- "triage_ref": "build/cold-review-triage-r3.json"
+ "triage_ref": "build/cold-review-triage-r3.json",
+ "triage_sha256": "ff3366ba9e61c83e25ddd27a36a3961861948f225048833923a20a631158ee05"
 }

@@ -105,15 +105,57 @@
       "sealed_on": "2026-12-23T22:03:25+00:00",
       "sha256": "791bfc84953e1ab473317fca7aeb662f3dbd08d32c16f54c5f1f5809b015e93b"
     },
+    "full_render": {
+      "artifact": "build/full-render-record.json",
+      "cold_review": {
+        "file_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
+        "routes": [
+          "gemini-neon-high",
+          "qwen4-max",
+          "agent-frame-viewing"
+        ],
+        "triage_ref": "build/cold-review-triage-r3.json",
+        "triage_sha256": "ff3366ba9e61c83e25ddd27a36a3961861948f225048833923a20a631158ee05"
+      },
+      "date": "2026-12-24",
+      "line_checklist": {
+        "cold_review": {
+          "evidence": {
+            "artifact": "build/cold-review-triage-r3.json",
+            "sha256": "ff3366ba9e61c83e25ddd27a36a3961861948f225048833923a20a631158ee05"
+          },
+          "status": "done"
+        },
+        "final_checks": {
+          "evidence": {
+            "artifact": "build/run-record-r3.json",
+            "sha256": "21715d687842ee1668a9330c0fd2892a21c9a4c8b15527715af3df3a35ae3cd8"
+          },
+          "status": "done"
+        },
+        "render_complete": {
+          "evidence": {
+            "artifact": "build/full-render-record.json",
+            "sha256": "7502faf534a537ff3ff39bd7aa78b14d9c279aa4c18c9d0dabbd46b77cea1be3"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "f32b46ecd818f392945a0d0f58650a00c95cbc6d1916a282c0b8d592c26aba9f",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-24T16:44:25+00:00",
+      "sha256": "7502faf534a537ff3ff39bd7aa78b14d9c279aa4c18c9d0dabbd46b77cea1be3"
+    },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
       "date": "2026-12-24",
       "factual_review": {
-        "file_sha256": "e390113b33434055c7ff88de57ce120bbce717d1c9bc8d1bac658f06c3f3c565",
+        "file_sha256": "d9ea4f77a89c4473f35fec65ba74ef9fca9ac61496f8e7c0cc7ae84d56a6d560",
         "routes": [
           "fresh-eyes-agent"
         ],
-        "triage_ref": "gate4-factual-pass.md"
+        "triage_ref": "build/factual-triage-r3.json",
+        "triage_sha256": "c35f5e2dac73c9f0f50f3101045e67e82fb8c25bb09354330e9ffe2618331bcb"
       },
       "line_checklist": {
         "director_pass": {
@@ -125,22 +167,19 @@
         },
         "factual_pass": {
           "evidence": {
-            "artifact": "gate4-factual-pass.md",
-            "sha256": "9e794858f6b7e145673b5601af23edc6a063934ce7e18ede430f9987c9aef6f8"
+            "artifact": "build/factual-triage-r3.json",
+            "sha256": "c35f5e2dac73c9f0f50f3101045e67e82fb8c25bb09354330e9ffe2618331bcb"
           },
           "status": "done"
         },
         "images_licences": {
-          "evidence": {
-            "artifact": "pool.json",
-            "sha256": "96d3a6384ad4bfac60307ddac719dd64a566cf3291f4b40d73890fc2df2566b1"
-          },
-          "status": "done"
+          "register": "E26-OWNER-WAIVER-2026-12-24",
+          "status": "waived"
         },
         "motion_checklist": {
           "evidence": {
             "artifact": "shotlist.json",
-            "sha256": "33b49294e957a47f364a9a65e5b515fc6bc6bc4a3bf011574a164f3e36038287"
+            "sha256": "0acb2c3de6f679d52ba1e51d76dda9b2c8048e4f9f86c702b731e73149a895ab"
           },
           "status": "done"
         },
@@ -154,7 +193,7 @@
         "scenes_built": {
           "evidence": {
             "artifact": "build/preflight-record.json",
-            "sha256": "e390113b33434055c7ff88de57ce120bbce717d1c9bc8d1bac658f06c3f3c565"
+            "sha256": "ebd7a25db1143cb7782712537d9005056aacb0bbe1a4ef8a2c317651c00f487c"
           },
           "status": "done"
         }
@@ -162,18 +201,18 @@
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "e390113b33434055c7ff88de57ce120bbce717d1c9bc8d1bac658f06c3f3c565"
+        "sha256": "ebd7a25db1143cb7782712537d9005056aacb0bbe1a4ef8a2c317651c00f487c"
       },
-      "prev_digest": "57548d2ea6ae874c455420f7846d2a1b5cea4d3e959ce0ef6db40ea83209fcae",
+      "prev_digest": "0f01d1169270a8fcadc755b17dce00c07d9fef2075d14c195857672719bc6bfc",
       "recorded_by": "agent",
       "seal_diff": {
         "asset_overrides": [],
         "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
         "exceptions_register": {
           "path": "/home/hatch/workspace/studio-work/kit-wt-e26/docs/exceptions-register.json",
-          "sha256": "a70826ac6356227e6574d0a1521dda37af4f47f7c925dfd35b2321515b008808"
+          "sha256": "4d06749a02b60afc6320ba5d748928616cf5b5841a9bab6f2447ec6728e13e4d"
         },
-        "face_status": "PASS",
+        "face_status": "ADJUDICATED",
         "gates_verified": [
           "text_hold",
           "plate_lead",
@@ -190,7 +229,7 @@
         ]
       },
       "sealed_on": "2026-12-24T00:12:29+00:00",
-      "sha256": "fbeec7e06dbcef06aa417a4b3d2e661118f48865214b5da1361fc65ab29ce3fd"
+      "sha256": "ddde8062683cf90dceb7f633a0d3816eef83bf98e738a3ae0f8621789f59ad9a"
     },
     "text_lock": {
       "artifact": "narration.md",
@@ -316,5 +355,5 @@
       "sha256": "27c443f50ecbcdb5c8580236311ad49bc6dd07d8e19b48ffc76e36f526705d96"
     }
   },
-  "state_sha256": "47f490208a12fc75bcc1f6552edd97aaa787dbf353a0323ad9c6a7b0e40d4e36"
+  "state_sha256": "1e283fc0f98145ad1ee2dc3a822f466a424619c933fbb7a6db066076051216aa"
 }
