@@ -1,10 +1,10 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-24T00:05:17.655171+00:00",
+ "created": "2026-12-24T00:09:42.121395+00:00",
  "episode": 26,
  "shotlist_sha256": "33b49294e957a47f364a9a65e5b515fc6bc6bc4a3bf011574a164f3e36038287",
  "data_sha256": "27afa3120f1abc9136b0a9c807796e57b08e44f4f34cc3bd0212d06daf274944",
- "pool_sha256": "89f33c6560f18e74cc701d2ecb5d8de77f66bef0c196d6fe03aaa227c4448bf4",
+ "pool_sha256": "96d3a6384ad4bfac60307ddac719dd64a566cf3291f4b40d73890fc2df2566b1",
  "cues_sha256": "25f5e99e1b200abb453e58a79de6f5e8300365c61e2f06ecad88da72c1eeeb4f",
  "manifest_sha256": "e4e495b600093d54f9857641ee45c730c10d76fd5aeb33f057df871d27360f2a",
  "manifest_540p_sha256": "35e8b719dcd7f7e116f0c99dabf418567c913895a0a223591580901f78ece769",
@@ -44249,7 +44249,7 @@
   ]
  },
  "receipt": {
-  "run_id": "5c053e60f9c4cd27",
+  "run_id": "696147f866d30732",
   "tools": {
    "still_preflight.py": "41fca7080caac5b1087232d4653adeaebbcba621d5e204d6be834469ed168b84",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -44273,7 +44273,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "d8d5833ad87fcb58ba1347feb2eb660d12a38aa0",
+   "commit": "5ea5124646bd7e14a303b0f3d0baf105f7a3930f",
    "dirty": false
   },
   "exit_status": "complete"
@@ -44282,8 +44282,8 @@
  "banned_sha256": "055c9e9cbd1f2c1061cf2a62e5549cedf3d3436a411c4c40c929282bc51dd87d",
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "6335a3afee48b6a0b89e95976d71166deec28061d347b306cbf286961419fae0",
- "tool_commit": "d8d5833ad87fcb58ba1347feb2eb660d12a38aa0",
+ "inputs_sha256": "a5b69d588f8ab4b4122fa41b4871c713c206b95feecb4aa0e3ae5cf1b5ca8663",
+ "tool_commit": "5ea5124646bd7e14a303b0f3d0baf105f7a3930f",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -44350,5 +44350,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "a509bd0a5e96e7ecb57752d29c61f628b0159d440d0d5e60fb3c8b96ec6f7a37"
+ "record_sha256": "fcef72ec945c02f6da4243644a98035b156f959a730492cfcd87573e1e1e1beb"
 }
