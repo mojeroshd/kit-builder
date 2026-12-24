@@ -18,7 +18,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.32
     },
     "camera": {
      "scaleFrom": 1.13,
@@ -38,9 +38,9 @@
      "out": 8.22
     }
    },
-   "asset_id": "e27-001-c002",
+   "asset_id": "e27-001-n101",
    "asset": {
-    "file": "e27-001-c002.jpg"
+    "file": "e27-001-n101.jpg"
    },
    "credit": "Wikimedia Commons"
   },
@@ -102,7 +102,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -129,9 +129,9 @@
      "out": 7.48
     }
    },
-   "asset_id": "e27-003-c001",
+   "asset_id": "e27-003-c013",
    "asset": {
-    "file": "e27-003-c001.jpg"
+    "file": "e27-003-c013.jpg"
    },
    "credit": "Wikimedia Commons"
   },
@@ -192,8 +192,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.55,
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -213,11 +213,11 @@
      "out": 6.68
     }
    },
-   "asset_id": "e27-005-c178",
+   "asset_id": "e27-005-n106",
    "asset": {
-    "file": "e27-005-c178.jpg"
+    "file": "e27-005-n106.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_06",
@@ -234,7 +234,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.13,
@@ -254,9 +254,9 @@
      "out": 3.98
     }
    },
-   "asset_id": "e27-006-l019",
+   "asset_id": "e27-006-n103",
    "asset": {
-    "file": "e27-006-l019.jpg"
+    "file": "e27-006-n103.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -275,7 +275,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -296,9 +296,9 @@
      "headline": true
     }
    },
-   "asset_id": "e27-007-l150",
+   "asset_id": "e27-007-n104",
    "asset": {
-    "file": "e27-007-l150.jpg"
+    "file": "e27-007-n104.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -358,7 +358,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.1,
@@ -385,9 +385,9 @@
      "out": 7.98
     }
    },
-   "asset_id": "e27-009-c130",
+   "asset_id": "e27-009-c178",
    "asset": {
-    "file": "e27-009-c130.jpg"
+    "file": "e27-009-c178.jpg"
    },
    "credit": "Wikimedia Commons"
   },
@@ -407,7 +407,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.3
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -427,11 +427,11 @@
      "out": 8.97
     }
    },
-   "asset_id": "e27-010-l021",
+   "asset_id": "e27-010-n105",
    "asset": {
-    "file": "e27-010-l021.jpg"
+    "file": "e27-010-n105.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_11",
@@ -449,7 +449,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.13,
@@ -469,9 +469,9 @@
      "out": 11.44
     }
    },
-   "asset_id": "e27-011-l029",
+   "asset_id": "e27-011-n108",
    "asset": {
-    "file": "e27-011-l029.jpg"
+    "file": "e27-011-n108.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -491,7 +491,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -518,11 +518,11 @@
      "out": 11.72
     }
    },
-   "asset_id": "e27-012-c088",
+   "asset_id": "e27-012-n107",
    "asset": {
-    "file": "e27-012-c088.jpg"
+    "file": "e27-012-n107.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_13",
@@ -663,7 +663,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.13,
@@ -683,11 +683,11 @@
      "out": 6.66
     }
    },
-   "asset_id": "e27-016-l145",
+   "asset_id": "e27-016-c015",
    "asset": {
-    "file": "e27-016-l145.jpg"
+    "file": "e27-016-c015.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_17",
@@ -704,8 +704,8 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.4,
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -726,11 +726,11 @@
      "headline": true
     }
    },
-   "asset_id": "e27-017-c098",
+   "asset_id": "e27-017-l061",
    "asset": {
-    "file": "e27-017-c098.jpg"
+    "file": "e27-017-l061.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_18",
@@ -747,7 +747,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -774,9 +774,9 @@
      "out": 6.3
     }
    },
-   "asset_id": "e27-018-l013",
+   "asset_id": "e27-018-l153",
    "asset": {
-    "file": "e27-018-l013.jpg"
+    "file": "e27-018-l153.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -795,8 +795,8 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.55,
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.1,
@@ -817,11 +817,11 @@
      "headline": true
     }
    },
-   "asset_id": "e27-019-l014",
+   "asset_id": "e27-019-n110",
    "asset": {
-    "file": "e27-019-l014.jpg"
+    "file": "e27-019-n110.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_20",
@@ -838,7 +838,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -858,11 +858,11 @@
      "out": 6.53
     }
    },
-   "asset_id": "e27-020-c172",
+   "asset_id": "e27-020-n102",
    "asset": {
-    "file": "e27-020-c172.jpg"
+    "file": "e27-020-n102.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_21",
@@ -878,7 +878,7 @@
    "template": "NumberCard2",
    "props": {
     "focal": {
-     "x": 0.5,
+     "x": 0.58,
      "y": 0.4
     },
     "camera": {
@@ -906,9 +906,9 @@
      "out": 11.16
     }
    },
-   "asset_id": "e27-021-l030",
+   "asset_id": "e27-021-n111",
    "asset": {
-    "file": "e27-021-l030.jpg"
+    "file": "e27-021-n111.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -928,7 +928,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -949,9 +949,9 @@
      "headline": true
     }
    },
-   "asset_id": "e27-022-l036",
+   "asset_id": "e27-022-l156",
    "asset": {
-    "file": "e27-022-l036.jpg"
+    "file": "e27-022-l156.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -970,7 +970,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -990,11 +990,11 @@
      "out": 3.12
     }
    },
-   "asset_id": "e27-023-c036",
+   "asset_id": "e27-023-n112",
    "asset": {
-    "file": "e27-023-c036.jpg"
+    "file": "e27-023-n112.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_24",
@@ -1101,7 +1101,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
+     "x": 0.55,
      "y": 0.4
     },
     "camera": {
@@ -1122,9 +1122,9 @@
      "out": 9.56
     }
    },
-   "asset_id": "e27-026-l135",
+   "asset_id": "e27-026-n113",
    "asset": {
-    "file": "e27-026-l135.jpg"
+    "file": "e27-026-n113.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -1234,8 +1234,8 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.45,
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.1,
@@ -1256,9 +1256,9 @@
      "headline": true
     }
    },
-   "asset_id": "e27-029-c007",
+   "asset_id": "e27-029-n114",
    "asset": {
-    "file": "e27-029-c007.jpg"
+    "file": "e27-029-n114.jpg"
    },
    "credit": "Wikimedia Commons"
   },
@@ -1277,7 +1277,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1297,11 +1297,11 @@
      "out": 7.0
     }
    },
-   "asset_id": "e27-030-l139",
+   "asset_id": "e27-030-n115",
    "asset": {
-    "file": "e27-030-l139.jpg"
+    "file": "e27-030-n115.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_31",
@@ -1318,7 +1318,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.13,
@@ -1338,9 +1338,9 @@
      "out": 5.42
     }
    },
-   "asset_id": "e27-031-l142",
+   "asset_id": "e27-031-n116",
    "asset": {
-    "file": "e27-031-l142.jpg"
+    "file": "e27-031-n116.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -1360,7 +1360,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -1381,11 +1381,11 @@
      "headline": true
     }
    },
-   "asset_id": "e27-032-c010",
+   "asset_id": "e27-032-n117",
    "asset": {
-    "file": "e27-032-c010.jpg"
+    "file": "e27-032-n117.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_33",
@@ -1450,7 +1450,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.1,
@@ -1471,9 +1471,9 @@
      "headline": true
     }
    },
-   "asset_id": "e27-034-l034",
+   "asset_id": "e27-034-l042",
    "asset": {
-    "file": "e27-034-l034.jpg"
+    "file": "e27-034-l042.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -1492,7 +1492,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1512,9 +1512,9 @@
      "out": 6.48
     }
    },
-   "asset_id": "e27-035-l037",
+   "asset_id": "e27-035-l058",
    "asset": {
-    "file": "e27-035-l037.jpg"
+    "file": "e27-035-l058.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -1580,8 +1580,8 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.62,
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -1602,11 +1602,11 @@
      "headline": true
     }
    },
-   "asset_id": "e27-037-l060",
+   "asset_id": "e27-037-n118",
    "asset": {
-    "file": "e27-037-l060.jpg"
+    "file": "e27-037-n118.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_38",
@@ -1623,7 +1623,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1643,11 +1643,11 @@
      "out": 7.86
     }
    },
-   "asset_id": "e27-038-l067",
+   "asset_id": "e27-038-c007",
    "asset": {
-    "file": "e27-038-l067.jpg"
+    "file": "e27-038-c007.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_39",
@@ -1664,7 +1664,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.1,
@@ -1691,9 +1691,9 @@
      "out": 4.94
     }
    },
-   "asset_id": "e27-039-l071",
+   "asset_id": "e27-039-l160",
    "asset": {
-    "file": "e27-039-l071.jpg"
+    "file": "e27-039-l160.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -1753,7 +1753,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.55
     },
     "camera": {
      "scaleFrom": 1.13,
@@ -1773,11 +1773,11 @@
      "out": 3.96
     }
    },
-   "asset_id": "e27-041-c004",
+   "asset_id": "e27-041-l044",
    "asset": {
-    "file": "e27-041-c004.jpg"
+    "file": "e27-041-l044.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E27_42",
@@ -1838,7 +1838,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1858,9 +1858,9 @@
      "out": 6.28
     }
    },
-   "asset_id": "e27-043-l088",
+   "asset_id": "e27-043-n119",
    "asset": {
-    "file": "e27-043-l088.jpg"
+    "file": "e27-043-n119.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -1879,8 +1879,8 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.25,
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.1,
@@ -1901,11 +1901,11 @@
      "headline": true
     }
    },
-   "asset_id": "e27-044-l075",
+   "asset_id": "e27-044-c009",
    "asset": {
-    "file": "e27-044-l075.jpg"
+    "file": "e27-044-c009.jpg"
    },
-   "credit": "Library of Congress"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E27_45",
