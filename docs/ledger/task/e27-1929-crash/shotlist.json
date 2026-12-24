@@ -17,11 +17,11 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.32
+     "x": 0.499,
+     "y": 0.369
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
@@ -30,7 +30,7 @@
     },
     "card": {
      "title": "THE HOOK",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -59,25 +59,31 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.498,
+     "y": 0.113
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
+     "scaleFrom": 1.057,
+     "scaleTo": 1.057,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "statement": {
-     "text": "THAT IS THE LEGEND, AND THE",
+     "text": "THE LEGEND IS WRONG",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 6.92,
+     "groups": [
+      {
+       "text": "THE LEGEND IS WRONG",
+       "at": 0.38
+      }
+     ],
      "headline": true
     }
    },
@@ -98,35 +104,35 @@
      "E27_004"
     ]
    },
-   "template": "NumberCard2",
+   "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.504,
+     "y": 0.099
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "value": {
-     "text": ", ",
+    "statement": {
+     "text": "HE STAYED AND BOUGHT",
+     "zone": "lower",
      "reveal": [
-      0.4,
+      0.05,
       0.9
      ],
-     "out": 8.18
-    },
-    "label": {
-     "text": "THE HOOK",
-     "reveal": [
-      0.4,
-      0.9
+     "out": 8.54,
+     "groups": [
+      {
+       "text": "HE STAYED AND BOUGHT",
+       "at": 0.06
+      }
      ],
-     "out": 8.18
+     "headline": true
     }
    },
    "asset_id": "e27-003-c012",
@@ -149,11 +155,11 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.489,
+     "y": 0.248
     },
     "camera": {
-     "scaleFrom": 1.1,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
@@ -161,13 +167,19 @@
      "tyTo": 0.0
     },
     "statement": {
-     "text": "THIS IS THE STORY OF SUNSHINE",
+     "text": "SUNSHINE CHARLIE, SALESMAN-BANKER",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 5.64,
+     "groups": [
+      {
+       "text": "SUNSHINE CHARLIE, SALESMAN-BANKER",
+       "at": 1.0
+      }
+     ],
      "headline": true
     }
    },
@@ -197,7 +209,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
+     "scaleTo": 1.06,
      "txFrom": -1,
      "txTo": 1,
      "tyFrom": 0.0,
@@ -205,7 +217,7 @@
     },
     "card": {
      "title": "THE HOOK",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -237,7 +249,7 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
@@ -246,7 +258,7 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -278,21 +290,27 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
+     "scaleFrom": 1.06,
+     "scaleTo": 1.06,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "statement": {
-     "text": "HE CAME FROM CHELSEA, MASSACHUSETTS, GRADUATED",
+     "text": "FROM CHELSEA TO WALL STREET",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 8.76,
+     "groups": [
+      {
+       "text": "FROM CHELSEA TO WALL STREET",
+       "at": 0.5
+      }
+     ],
      "headline": true
     }
    },
@@ -321,7 +339,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -329,7 +347,7 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -354,35 +372,35 @@
      "E27_011"
     ]
    },
-   "template": "NumberCard2",
+   "template": "KineticStatement",
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.1,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "value": {
-     "text": ", ",
+    "statement": {
+     "text": "THE AFFILIATE DID IT",
+     "zone": "lower",
      "reveal": [
-      0.4,
+      0.05,
       0.9
      ],
-     "out": 6.42
-    },
-    "label": {
-     "text": "THE SALESMAN",
-     "reveal": [
-      0.4,
-      0.9
+     "out": 6.78,
+     "groups": [
+      {
+       "text": "THE AFFILIATE DID IT",
+       "at": 2.64
+      }
      ],
-     "out": 6.42
+     "headline": true
     }
    },
    "asset_id": "e27-009-c178",
@@ -406,12 +424,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.3
+     "x": 0.48,
+     "y": 0.213
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
+     "scaleTo": 1.06,
      "txFrom": -1,
      "txTo": 1,
      "tyFrom": 0.0,
@@ -419,7 +437,7 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -452,7 +470,7 @@
      "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
@@ -461,7 +479,7 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -491,36 +509,41 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.06,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "value": {
-     "text": "three hundred fifty",
+     "text": "350",
      "reveal": [
-      0.4,
-      0.9
+      8.08,
+      8.53
      ],
-     "out": 10.96
+     "out": 10.6,
+     "claim": "C06",
+     "sync": {
+      "cue": "E27_017",
+      "word": "salesmen"
+     }
     },
     "label": {
-     "text": "THE SALESMAN",
+     "text": "SALESMEN IN 58 CITIES",
      "reveal": [
-      0.4,
-      0.9
+      8.08,
+      8.53
      ],
-     "out": 10.96
+     "out": 10.6
     }
    },
-   "asset_id": "e27-012-n107",
+   "asset_id": "e27-012-l139",
    "asset": {
-    "file": "e27-012-n107.jpg"
+    "file": "e27-012-l139.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -538,12 +561,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.153,
+     "y": 0.111
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -551,7 +574,7 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -583,7 +606,7 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.1,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
@@ -591,13 +614,19 @@
      "tyTo": 0.0
     },
     "statement": {
-     "text": "IN NINETEEN TWENTY-SEVEN IT DEPARTED FROM",
+     "text": "COMMON STOCKS, NOT JUST BONDS",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
-     "out": 6.0,
+     "out": 5.58,
+     "groups": [
+      {
+       "text": "COMMON STOCKS, NOT JUST BONDS",
+       "at": 3.13
+      }
+     ],
      "headline": true
     }
    },
@@ -621,12 +650,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.497,
+     "y": 0.103
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
+     "scaleTo": 1.06,
      "txFrom": -1,
      "txTo": 1,
      "tyFrom": 0.0,
@@ -634,7 +663,7 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -662,11 +691,11 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.576,
+     "y": 0.283
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
@@ -675,7 +704,7 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -701,7 +730,7 @@
      "E27_023"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.4,
@@ -709,21 +738,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "statement": {
-     "text": "ITS ANSWER WAS BLUNT: THE ARRANGEMENT",
-     "zone": "lower",
+    "caption": {
+     "text": "THE SALESMAN \u00b7 1929",
      "reveal": [
-      0.05,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 8.42,
-     "headline": true
+     "out": 8.02
     }
    },
    "asset_id": "e27-017-d301",
@@ -743,7 +770,7 @@
      "E27_024"
     ]
    },
-   "template": "NumberCard2",
+   "template": "KineticStatement",
    "props": {
     "focal": {
      "x": 0.5,
@@ -751,27 +778,27 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "value": {
-     "text": ", ",
+    "statement": {
+     "text": "PROSPERITY RARELY GETS AUDITED",
+     "zone": "lower",
      "reveal": [
-      0.4,
+      0.05,
       0.9
      ],
-     "out": 6.68
-    },
-    "label": {
-     "text": "THE SALESMAN",
-     "reveal": [
-      0.4,
-      0.9
+     "out": 6.5,
+     "groups": [
+      {
+       "text": "PROSPERITY RARELY GETS AUDITED",
+       "at": 2.14
+      }
      ],
-     "out": 6.68
+     "headline": true
     }
    },
    "asset_id": "e27-018-l153",
@@ -796,10 +823,10 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.35
     },
     "camera": {
-     "scaleFrom": 1.1,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
@@ -807,19 +834,25 @@
      "tyTo": 0.0
     },
     "statement": {
-     "text": "MITCHELL'S PAY TOLD THE SAME STORY",
+     "text": "PAY LIKE A SALESMAN",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
-     "out": 5.06,
+     "out": 4.64,
+     "groups": [
+      {
+       "text": "PAY LIKE A SALESMAN",
+       "at": 0.34
+      }
+     ],
      "headline": true
     }
    },
-   "asset_id": "e27-019-n111",
+   "asset_id": "e27-019-l034",
    "asset": {
-    "file": "e27-019-n111.jpg"
+    "file": "e27-019-l034.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -842,7 +875,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -850,7 +883,7 @@
     },
     "card": {
      "title": "THE SALESMAN",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -875,7 +908,7 @@
      "E27_028"
     ]
    },
-   "template": "NumberCard2",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
@@ -883,27 +916,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "value": {
-     "text": ", ",
+    "caption": {
+     "text": "THE SALESMAN \u00b7 1929",
      "reveal": [
-      0.4,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 11.546
-    },
-    "label": {
-     "text": "THE SALESMAN",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 11.546
+     "out": 12.048
     }
    },
    "asset_id": "e27-021-d202",
@@ -927,25 +952,31 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.249,
+     "y": 0.504
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
+     "scaleFrom": 1.06,
+     "scaleTo": 1.06,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "statement": {
-     "text": "HE SHARED THE PROFITS OF THE",
+     "text": "PROFITS HIS, LOSSES SHARED",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 6.62,
+     "groups": [
+      {
+       "text": "PROFITS HIS, LOSSES SHARED",
+       "at": 0.7
+      }
+     ],
      "headline": true
     }
    },
@@ -969,12 +1000,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.551,
+     "y": 0.175
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -982,7 +1013,7 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -1015,7 +1046,7 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.1,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
@@ -1023,18 +1054,23 @@
      "tyTo": 0.0
     },
     "value": {
-     "text": "ten percent",
+     "text": "10%",
      "reveal": [
-      0.4,
-      0.9
+      1.46,
+      1.91
      ],
-     "out": 8.48
+     "out": 8.48,
+     "claim": "C12",
+     "sync": {
+      "cue": "E27_032",
+      "word": "typically"
+     }
     },
     "label": {
-     "text": "THE BORROWED-MONEY MACHINE",
+     "text": "TYPICALLY TEN PERCENT",
      "reveal": [
-      0.4,
-      0.9
+      1.46,
+      1.91
      ],
      "out": 8.48
     }
@@ -1059,12 +1095,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.512,
+     "y": 0.236
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
+     "scaleTo": 1.06,
      "txFrom": -1,
      "txTo": 1,
      "tyFrom": 0.0,
@@ -1072,7 +1108,7 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -1101,11 +1137,11 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.55,
-     "y": 0.4
+     "x": 0.521,
+     "y": 0.321
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
@@ -1114,7 +1150,7 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -1143,32 +1179,37 @@
    "template": "NumberCard2",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.29,
+     "y": 0.2
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
-     "tyFrom": 0.0,
-     "tyTo": 0.0
+     "scaleFrom": 1.06,
+     "scaleTo": 1.06,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": -10.0,
+     "tyTo": -10.0
     },
     "value": {
-     "text": ", ",
+     "text": "$8.5B",
      "reveal": [
-      0.4,
-      0.9
+      9.38,
+      9.83
      ],
-     "out": 11.28
+     "out": 12.38,
+     "claim": "C13",
+     "sync": {
+      "cue": "E27_038",
+      "word": "about"
+     }
     },
     "label": {
-     "text": "THE BORROWED-MONEY MACHINE",
+     "text": "BROKERS' BORROWINGS \u00b7 AUTUMN 1929",
      "reveal": [
-      0.4,
-      0.9
+      8.22,
+      8.67
      ],
-     "out": 11.28
+     "out": 12.38
     }
    },
    "asset_id": "e27-027-c011",
@@ -1196,7 +1237,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -1204,7 +1245,7 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -1212,9 +1253,9 @@
      "out": 9.3
     }
    },
-   "asset_id": "e27-028-l045",
+   "asset_id": "e27-028-l037",
    "asset": {
-    "file": "e27-028-l045.jpg"
+    "file": "e27-028-l037.jpg"
    },
    "credit": "Library of Congress"
   },
@@ -1238,7 +1279,7 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.1,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
@@ -1246,13 +1287,19 @@
      "tyTo": 0.0
     },
     "statement": {
-     "text": "AMERICA WAS NOT JUST OPTIMISTIC. AMERICA",
+     "text": "AMERICA WAS LEVERAGED",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 8.74,
+     "groups": [
+      {
+       "text": "AMERICA WAS LEVERAGED",
+       "at": 0.06
+      }
+     ],
      "headline": true
     }
    },
@@ -1281,7 +1328,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
+     "scaleTo": 1.06,
      "txFrom": -1,
      "txTo": 1,
      "tyFrom": 0.0,
@@ -1289,7 +1336,7 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -1317,11 +1364,11 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.35
+     "x": 0.626,
+     "y": 0.309
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
@@ -1330,7 +1377,7 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -1363,21 +1410,27 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
+     "scaleFrom": 1.06,
+     "scaleTo": 1.06,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "statement": {
-     "text": "MITCHELL STEPPED IN AND ADVANCED SIX",
+     "text": "SIX MILLION ON CALL",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 8.78,
+     "groups": [
+      {
+       "text": "SIX MILLION ON CALL",
+       "at": 1.92
+      }
+     ],
      "headline": true
     }
    },
@@ -1398,35 +1451,35 @@
      "E27_047"
     ]
    },
-   "template": "NumberCard2",
+   "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.517,
+     "y": 0.739
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "value": {
-     "text": ", ",
+    "statement": {
+     "text": "PARAMOUNT TO ANY WARNING",
+     "zone": "lower",
      "reveal": [
-      0.4,
+      0.05,
       0.9
      ],
-     "out": 10.84
-    },
-    "label": {
-     "text": "THE BORROWED-MONEY MACHINE",
-     "reveal": [
-      0.4,
-      0.9
+     "out": 11.6,
+     "groups": [
+      {
+       "text": "PARAMOUNT TO ANY WARNING",
+       "at": 4.76
+      }
      ],
-     "out": 10.84
+     "headline": true
     }
    },
    "asset_id": "e27-033-l033",
@@ -1449,11 +1502,11 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.5
+     "x": 0.33,
+     "y": 0.884
     },
     "camera": {
-     "scaleFrom": 1.1,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
@@ -1461,13 +1514,19 @@
      "tyTo": 0.0
     },
     "statement": {
-     "text": "THE RATE BROKE, THE SELLING STOPPED,",
+     "text": "THE BOOM RESUMED",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 4.6,
+     "groups": [
+      {
+       "text": "THE BOOM RESUMED",
+       "at": 0.06
+      }
+     ],
      "headline": true
     }
    },
@@ -1491,12 +1550,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.35
+     "x": 0.505,
+     "y": 0.239
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
+     "scaleTo": 1.06,
      "txFrom": -1,
      "txTo": 1,
      "tyFrom": 0.0,
@@ -1504,7 +1563,7 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -1529,35 +1588,35 @@
      "E27_050"
     ]
    },
-   "template": "NumberCard2",
+   "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.497,
+     "y": 0.462
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "value": {
-     "text": ", ",
+    "statement": {
+     "text": "ACCUSATION, NOT MEASUREMENT",
+     "zone": "lower",
      "reveal": [
-      0.4,
+      0.05,
       0.9
      ],
-     "out": 4.22
-    },
-    "label": {
-     "text": "THE BORROWED-MONEY MACHINE",
-     "reveal": [
-      0.4,
-      0.9
+     "out": 3.56,
+     "groups": [
+      {
+       "text": "ACCUSATION, NOT MEASUREMENT",
+       "at": 0.54
+      }
      ],
-     "out": 4.22
+     "headline": true
     }
    },
    "asset_id": "e27-036-l057",
@@ -1584,21 +1643,27 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
+     "scaleFrom": 1.06,
+     "scaleTo": 1.06,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "statement": {
-     "text": "BUT NOTICE WHAT THE RESCUE TAUGHT",
+     "text": "DEFIANCE TAUGHT BORROWERS",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 8.02,
+     "groups": [
+      {
+       "text": "DEFIANCE TAUGHT BORROWERS",
+       "at": 1.7
+      }
+     ],
      "headline": true
     }
    },
@@ -1627,7 +1692,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -1635,7 +1700,7 @@
     },
     "card": {
      "title": "THE BORROWED-MONEY MACHINE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -1660,7 +1725,7 @@
      "E27_053"
     ]
    },
-   "template": "NumberCard2",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
@@ -1668,27 +1733,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "value": {
-     "text": ", ",
+    "caption": {
+     "text": "THE BORROWED-MONEY MACHINE \u00b7 1929",
      "reveal": [
-      0.4,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 3.641
-    },
-    "label": {
-     "text": "THE BORROWED-MONEY MACHINE",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 3.641
+     "out": 5.14
     }
    },
    "asset_id": "e27-039-d203",
@@ -1711,12 +1768,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.455,
+     "y": 0.829
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
+     "scaleTo": 1.06,
      "txFrom": -1,
      "txTo": 1,
      "tyFrom": 0.0,
@@ -1724,7 +1781,7 @@
     },
     "card": {
      "title": "BLACK OCTOBER",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -1752,11 +1809,11 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.55
+     "x": 0.59,
+     "y": 0.814
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
@@ -1765,7 +1822,7 @@
     },
     "card": {
      "title": "BLACK OCTOBER",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -1795,25 +1852,31 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.511,
+     "y": 0.09
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
+     "scaleFrom": 1.059,
+     "scaleTo": 1.059,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "statement": {
-     "text": "AT NOON MITCHELL JOINED THOMAS LAMONT",
+     "text": "THE BANKERS' POOL",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
-     "out": 6.26,
+     "out": 5.717,
+     "groups": [
+      {
+       "text": "THE BANKERS' POOL",
+       "at": 3.267
+      }
+     ],
      "headline": true
     }
    },
@@ -1837,12 +1900,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.35
+     "x": 0.526,
+     "y": 0.297
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -1850,7 +1913,7 @@
     },
     "card": {
      "title": "BLACK OCTOBER",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -1876,7 +1939,7 @@
      "E27_061"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
@@ -1884,21 +1947,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "statement": {
-     "text": "IT WORKED FOR ONE DAY, AND",
-     "zone": "lower",
+    "caption": {
+     "text": "BLACK OCTOBER \u00b7 1929",
      "reveal": [
-      0.05,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 6.5,
-     "headline": true
+     "out": 6.94
     }
    },
    "asset_id": "e27-044-d304",
@@ -1926,32 +1987,37 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
+     "scaleTo": 1.06,
      "txFrom": -1,
      "txTo": 1,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "value": {
-     "text": ", ",
+     "text": "12%",
      "reveal": [
-      0.4,
-      0.9
+      3.34,
+      3.79
      ],
-     "out": 6.46
+     "out": 5.56,
+     "claim": "C21",
+     "sync": {
+      "cue": "E27_062",
+      "word": "nearly"
+     }
     },
     "label": {
-     "text": "BLACK OCTOBER",
+     "text": "NEARLY TWELVE PERCENT",
      "reveal": [
-      0.4,
-      0.9
+      3.34,
+      3.79
      ],
-     "out": 6.46
+     "out": 5.56
     }
    },
-   "asset_id": "e27-045-c006",
+   "asset_id": "e27-045-l036",
    "asset": {
-    "file": "e27-045-c006.jpg"
+    "file": "e27-045-l036.jpg"
    },
    "credit": "Wikimedia Commons"
   },
@@ -1969,11 +2035,11 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.461,
+     "y": 0.191
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
@@ -1982,7 +2048,7 @@
     },
     "card": {
      "title": "BLACK OCTOBER",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -2007,7 +2073,7 @@
      "E27_064"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
@@ -2015,21 +2081,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "statement": {
-     "text": "THE SLIDE CONTINUED UNTIL THE SUMMER",
-     "zone": "lower",
+    "caption": {
+     "text": "BLACK OCTOBER \u00b7 1929",
      "reveal": [
-      0.05,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 8.699,
-     "headline": true
+     "out": 8.2
     }
    },
    "asset_id": "e27-047-d205",
@@ -2057,7 +2121,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -2065,7 +2129,7 @@
     },
     "card": {
      "title": "BLACK OCTOBER",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -2094,11 +2158,11 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.504,
+     "y": 0.345
     },
     "camera": {
-     "scaleFrom": 1.1,
+     "scaleFrom": 1.0,
      "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
@@ -2106,13 +2170,19 @@
      "tyTo": 0.0
     },
     "statement": {
-     "text": "SO WHERE WAS SUNSHINE CHARLIE DURING",
+     "text": "NOT WALKING AWAY",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 4.099,
+     "groups": [
+      {
+       "text": "NOT WALKING AWAY",
+       "at": 1.649
+      }
+     ],
      "headline": true
     }
    },
@@ -2136,12 +2206,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.518,
+     "y": 0.197
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
+     "scaleTo": 1.06,
      "txFrom": -1,
      "txTo": 1,
      "tyFrom": 0.0,
@@ -2149,7 +2219,7 @@
     },
     "card": {
      "title": "BLACK OCTOBER",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -2174,35 +2244,35 @@
      "E27_069"
     ]
    },
-   "template": "NumberCard2",
+   "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.493,
+     "y": 0.24
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "value": {
-     "text": ", ",
+    "statement": {
+     "text": "INSIDE HIS OWN BANK",
+     "zone": "lower",
      "reveal": [
-      0.4,
+      0.05,
       0.9
      ],
-     "out": 4.639
-    },
-    "label": {
-     "text": "BLACK OCTOBER",
-     "reveal": [
-      0.4,
-      0.9
+     "out": 4.86,
+     "groups": [
+      {
+       "text": "INSIDE HIS OWN BANK",
+       "at": 0.8
+      }
      ],
-     "out": 4.639
+     "headline": true
     }
    },
    "asset_id": "e27-051-n122",
@@ -2229,21 +2299,27 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
+     "scaleFrom": 1.06,
+     "scaleTo": 1.06,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "statement": {
-     "text": "ON THE THIRTEENTH OF NOVEMBER, NINETEEN",
+     "text": "MORALE LOANS AUTHORIZED",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 7.721,
+     "groups": [
+      {
+       "text": "MORALE LOANS AUTHORIZED",
+       "at": 4.4
+      }
+     ],
      "headline": true
     }
    },
@@ -2273,7 +2349,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -2281,7 +2357,7 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -2306,7 +2382,7 @@
      "E27_073"
     ]
    },
-   "template": "NumberCard2",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
@@ -2314,27 +2390,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "value": {
-     "text": ", ",
+    "caption": {
+     "text": "TWO KINDS OF RESCUE \u00b7 1929",
      "reveal": [
-      0.4,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 5.4
-    },
-    "label": {
-     "text": "TWO KINDS OF RESCUE",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 5.4
+     "out": 5.92
     }
    },
    "asset_id": "e27-054-d206",
@@ -2362,7 +2430,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
+     "scaleTo": 1.06,
      "txFrom": -1,
      "txTo": 1,
      "tyFrom": 0.0,
@@ -2370,7 +2438,7 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -2403,7 +2471,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -2411,7 +2479,7 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -2443,21 +2511,27 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
+     "scaleFrom": 1.06,
+     "scaleTo": 1.06,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "statement": {
-     "text": "ANOTHER BORROWED THREE HUNDRED FORTY-FIVE THOUSAND",
+     "text": "REPAID NOTHING",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 5.56,
+     "groups": [
+      {
+       "text": "REPAID NOTHING",
+       "at": 2.86
+      }
+     ],
      "headline": true
     }
    },
@@ -2481,12 +2555,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.615,
+     "y": 0.385
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -2494,7 +2568,7 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -2521,7 +2595,7 @@
      "E27_080"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
@@ -2529,21 +2603,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "statement": {
-     "text": "OFFICERS GOT MORALE LOANS. CLERKS KEPT",
-     "zone": "lower",
+    "caption": {
+     "text": "TWO KINDS OF RESCUE \u00b7 1929",
      "reveal": [
-      0.05,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 5.659,
-     "headline": true
+     "out": 6.06
     }
    },
    "asset_id": "e27-059-d309",
@@ -2566,12 +2638,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.542,
+     "y": 0.197
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
+     "scaleTo": 1.06,
      "txFrom": -1,
      "txTo": 1,
      "tyFrom": 0.0,
@@ -2579,7 +2651,7 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -2612,7 +2684,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -2620,7 +2692,7 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -2649,25 +2721,31 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.395,
+     "y": 0.407
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "statement": {
-     "text": "HE LATER REPURCHASED THE STOCK FROM",
+     "text": "NO INCOME TAX, 1929",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 6.12,
+     "groups": [
+      {
+       "text": "NO INCOME TAX, 1929",
+       "at": 3.67
+      }
+     ],
      "headline": true
     }
    },
@@ -2688,7 +2766,7 @@
      "E27_085"
     ]
    },
-   "template": "NumberCard2",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
@@ -2696,27 +2774,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "value": {
-     "text": ", ",
+    "caption": {
+     "text": "TWO KINDS OF RESCUE \u00b7 1929",
      "reveal": [
-      0.4,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 5.961
-    },
-    "label": {
-     "text": "TWO KINDS OF RESCUE",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 5.961
+     "out": 7.92
     }
    },
    "asset_id": "e27-063-d208",
@@ -2736,29 +2806,28 @@
      "E27_086"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.668,
+     "y": 0.666
     },
     "camera": {
-     "scaleFrom": 1.1,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "statement": {
-     "text": "HE HAD NOT SOLD BEFORE THE",
-     "zone": "lower",
+    "card": {
+     "title": "TWO KINDS OF RESCUE",
+     "subline": "NOT SOLD BEFORE THE CRASH",
      "reveal": [
       0.05,
-      0.9
+      0.6
      ],
-     "out": 3.14,
-     "headline": true
+     "out": 2.78
     }
    },
    "asset_id": "e27-064-c001",
@@ -2782,12 +2851,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.471,
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
+     "scaleTo": 1.06,
      "txFrom": -1,
      "txTo": 1,
      "tyFrom": 0.0,
@@ -2795,7 +2864,7 @@
     },
     "card": {
      "title": "TWO KINDS OF RESCUE",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -2823,11 +2892,11 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.522,
+     "y": 0.106
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
@@ -2836,7 +2905,7 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -2861,7 +2930,7 @@
      "E27_090"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
@@ -2869,21 +2938,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "statement": {
-     "text": "ON THE TWENTY-FIRST OF FEBRUARY, MITCHELL",
-     "zone": "lower",
+    "caption": {
+     "text": "THE RECEIPTS \u00b7 1929",
      "reveal": [
-      0.05,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 4.18,
-     "headline": true
+     "out": 4.32
     }
    },
    "asset_id": "e27-067-d214",
@@ -2911,7 +2978,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -2919,7 +2986,7 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -2945,7 +3012,7 @@
      "E27_093"
     ]
    },
-   "template": "NumberCard2",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
@@ -2953,27 +3020,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "value": {
-     "text": ", ",
+    "caption": {
+     "text": "THE RECEIPTS \u00b7 1929",
      "reveal": [
-      0.4,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 8.52
-    },
-    "label": {
-     "text": "THE RECEIPTS",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 8.52
+     "out": 8.62
     }
    },
    "asset_id": "e27-069-d209",
@@ -3001,7 +3060,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -3009,7 +3068,7 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -3037,11 +3096,11 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.253,
+     "y": 0.554
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
@@ -3050,7 +3109,7 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -3082,21 +3141,27 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
+     "scaleFrom": 1.06,
+     "scaleTo": 1.06,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "statement": {
-     "text": "HE SHOWED PERUVIAN BONDS SOLD TO",
+     "text": "PERUVIAN BONDS, HIDDEN RISK",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 3.96,
+     "groups": [
+      {
+       "text": "PERUVIAN BONDS, HIDDEN RISK",
+       "at": 0.36
+      }
+     ],
      "headline": true
     }
    },
@@ -3120,12 +3185,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.65,
+     "y": 0.184
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -3133,7 +3198,7 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -3158,7 +3223,7 @@
      "E27_098"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
@@ -3166,21 +3231,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "statement": {
-     "text": "ON SUNDAY THE TWENTY-SIXTH OF FEBRUARY,",
-     "zone": "lower",
+    "caption": {
+     "text": "THE RECEIPTS \u00b7 1929",
      "reveal": [
-      0.05,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 7.5,
-     "headline": true
+     "out": 7.52
     }
    },
    "asset_id": "e27-074-d211",
@@ -3202,7 +3265,7 @@
      "E27_101"
     ]
    },
-   "template": "NumberCard2",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
@@ -3210,27 +3273,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "value": {
-     "text": ", ",
+    "caption": {
+     "text": "THE RECEIPTS \u00b7 1929",
      "reveal": [
-      0.4,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 9.02
-    },
-    "label": {
-     "text": "THE RECEIPTS",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 9.02
+     "out": 9.14
     }
    },
    "asset_id": "e27-075-d212",
@@ -3253,11 +3308,11 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.246,
+     "y": 0.626
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
@@ -3266,7 +3321,7 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -3294,25 +3349,31 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.482,
+     "y": 0.248
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
+     "scaleFrom": 1.06,
+     "scaleTo": 1.06,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "statement": {
-     "text": "IN NINETEEN THIRTY-EIGHT THE SUPREME COURT",
+     "text": "ACQUITTAL WAS NO BAR",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 4.882,
+     "groups": [
+      {
+       "text": "ACQUITTAL WAS NO BAR",
+       "at": 2.4
+      }
+     ],
      "headline": true
     }
    },
@@ -3338,12 +3399,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.231,
+     "y": 0.556
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -3351,7 +3412,7 @@
     },
     "card": {
      "title": "THE RECEIPTS",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -3380,11 +3441,11 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.49,
+     "y": 0.321
     },
     "camera": {
-     "scaleFrom": 1.1,
+     "scaleFrom": 1.0,
      "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
@@ -3392,13 +3453,19 @@
      "tyTo": 0.0
     },
     "statement": {
-     "text": "THE HEARINGS HELPED PRODUCE THE LAWS",
+     "text": "LAWS FROM THE HEARINGS",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
      "out": 8.84,
+     "groups": [
+      {
+       "text": "LAWS FROM THE HEARINGS",
+       "at": 1.36
+      }
+     ],
      "headline": true
     }
    },
@@ -3427,7 +3494,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -3435,7 +3502,7 @@
     },
     "card": {
      "title": "WHAT CHANGED",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -3461,35 +3528,35 @@
      "E27_111"
     ]
    },
-   "template": "NumberCard2",
+   "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.377,
+     "y": 0.566
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.06,
      "scaleTo": 1.0,
      "txFrom": 1,
      "txTo": -1,
-     "tyFrom": 0.0,
-     "tyTo": 0.0
+     "tyFrom": -10.0,
+     "tyTo": -10.0
     },
-    "value": {
-     "text": ", ",
+    "statement": {
+     "text": "MARGIN RULES AT LAST",
+     "zone": "lower",
      "reveal": [
-      0.4,
+      0.05,
       0.9
      ],
-     "out": 14.08
-    },
-    "label": {
-     "text": "WHAT CHANGED",
-     "reveal": [
-      0.4,
-      0.9
+     "out": 11.96,
+     "groups": [
+      {
+       "text": "MARGIN RULES AT LAST",
+       "at": 7.1
+      }
      ],
-     "out": 14.08
+     "headline": true
     }
    },
    "asset_id": "e27-081-l052",
@@ -3513,25 +3580,31 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.307,
+     "y": 0.763
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6,
-     "txTo": 6,
+     "scaleFrom": 1.06,
+     "scaleTo": 1.06,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
     "statement": {
-     "text": "SO DID SUNSHINE CHARLIE SELL AMERICA",
+     "text": "NO SINGLE MAN DID",
      "zone": "lower",
      "reveal": [
       0.05,
       0.9
      ],
-     "out": 8.74,
+     "out": 7.56,
+     "groups": [
+      {
+       "text": "NO SINGLE MAN DID",
+       "at": 3.2
+      }
+     ],
      "headline": true
     }
    },
@@ -3560,7 +3633,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
@@ -3568,7 +3641,7 @@
     },
     "card": {
      "title": "WHAT CHANGED",
-     "subline": "SUNSHINE CHARLIE · 1929",
+     "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
       0.8
@@ -3595,7 +3668,7 @@
      "E27_117"
     ]
    },
-   "template": "NumberCard2",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
@@ -3603,27 +3676,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 0.0
     },
-    "value": {
-     "text": ", ",
+    "caption": {
+     "text": "WHAT CHANGED \u00b7 1929",
      "reveal": [
-      0.4,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 12.068
-    },
-    "label": {
-     "text": "WHAT CHANGED",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 12.068
+     "out": 11.55
     }
    },
    "asset_id": "e27-084-d213",
@@ -3638,16 +3703,22 @@
    "end": 596.12,
    "duration_s": 5.0,
    "narration": {
-    "cue_id": "E27_117"
+    "cue_ids": []
    },
    "template": "EndCard",
    "props": {
-    "kicker": "NEXT",
-    "title": "THE 1% TAX",
-    "subline": "The small number that changed what every American owed"
+    "card": {
+     "kicker": "NEXT",
+     "title": "THE 1% TAX",
+     "subline": "The small number that changed what every American owed",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.0
+    }
    },
-   "asset_id": null,
-   "credit": ""
+   "asset_id": null
   }
  ]
 }

@@ -1,1 +1,26 @@
-{"banned": ["walked away before the crash as fact", "Mitchell sold his shares before the crash", "one man caused the crash", "Mitchell was convicted", "largest bank in America unqualified", "Mitchell paid no tax ever"]}
+{
+ "notes": "E27 banned list from packaging.md Avoid line: Mitchell sold/walked away before crash as fact (hook legend is refuted in narration), one man caused crash, convicted, largest bank unqualified, paid no tax ever. Literal forms scanned; judgement items stay with fresh-eyes pass. B2 one-man-caused is judgement-only: the narration itself refutes it verbatim. B2 one-man-caused is judgement-only: the narration itself refutes it verbatim.",
+ "patterns": [
+  {
+   "id": "B1",
+   "match": "sold his shares before the crash",
+   "negated_by": []
+  },
+  {
+   "id": "B3",
+   "match": "mitchell was convicted",
+   "negated_by": []
+  },
+  {
+   "id": "B4",
+   "match": "largest bank in america",
+   "negated_by": []
+  },
+  {
+   "id": "B5",
+   "match": "paid no tax ever",
+   "negated_by": []
+  }
+ ],
+ "refutations": []
+}

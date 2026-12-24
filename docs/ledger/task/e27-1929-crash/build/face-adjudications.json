@@ -1,0 +1,4542 @@
+[
+ {
+  "shot_id": "E27_01",
+  "kind": "false_face",
+  "face": [
+   0.308,
+   0.098,
+   0.05,
+   0.116
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_04",
+  "kind": "false_face",
+  "face": [
+   0.511,
+   0.096,
+   0.024,
+   0.044
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_05",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-005-n106.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_06",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-006-n103.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_07",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-007-n104.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_08",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-008-l015.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_09",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-009-c178.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_11",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-011-n108.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_14",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-014-c090.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_18",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-018-l153.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_19",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-019-l034.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.306,
+   0.509,
+   0.026,
+   0.039
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.398,
+   0.541,
+   0.024,
+   0.041
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.408,
+   0.526,
+   0.025,
+   0.038
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.156,
+   0.504,
+   0.022,
+   0.036
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.089,
+   0.533,
+   0.022,
+   0.036
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.225,
+   0.495,
+   0.021,
+   0.035
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.348,
+   0.521,
+   0.021,
+   0.035
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.933,
+   0.589,
+   0.02,
+   0.036
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.321,
+   0.525,
+   0.02,
+   0.036
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.577,
+   0.523,
+   0.02,
+   0.035
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.806,
+   0.579,
+   0.018,
+   0.037
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.456,
+   0.542,
+   0.019,
+   0.033
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.866,
+   0.576,
+   0.022,
+   0.028
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.681,
+   0.535,
+   0.018,
+   0.029
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.768,
+   0.575,
+   0.015,
+   0.026
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.797,
+   0.544,
+   0.016,
+   0.023
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.906,
+   0.593,
+   0.013,
+   0.023
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_22",
+  "kind": "false_face",
+  "face": [
+   0.987,
+   0.573,
+   0.011,
+   0.022
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_24",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-024-l133.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_26",
+  "kind": "false_face",
+  "face": [
+   0.613,
+   0.223,
+   0.031,
+   0.061
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   0.706,
+   0.163,
+   0.067,
+   0.156
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   0.458,
+   0.167,
+   0.06,
+   0.145
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   0.323,
+   0.161,
+   0.06,
+   0.14
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   0.549,
+   0.234,
+   0.05,
+   0.117
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_29",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-029-n114.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_30",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-030-n115.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_31",
+  "kind": "false_face",
+  "face": [
+   0.386,
+   0.232,
+   0.056,
+   0.123
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_31",
+  "kind": "false_face",
+  "face": [
+   0.338,
+   0.338,
+   0.025,
+   0.073
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_32",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-032-n117.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_34",
+  "kind": "false_face",
+  "face": [
+   0.31,
+   0.881,
+   0.007,
+   0.015
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_34",
+  "kind": "false_face",
+  "face": [
+   0.309,
+   0.813,
+   0.004,
+   0.009
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_34",
+  "kind": "false_face",
+  "face": [
+   0.28,
+   0.838,
+   0.004,
+   0.009
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_36",
+  "kind": "false_face",
+  "face": [
+   0.299,
+   0.324,
+   0.061,
+   0.134
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_36",
+  "kind": "false_face",
+  "face": [
+   0.54,
+   0.42,
+   0.053,
+   0.109
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_36",
+  "kind": "false_face",
+  "face": [
+   0.619,
+   0.485,
+   0.04,
+   0.084
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_37",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-037-l019.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_38",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-038-c007.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_40",
+  "kind": "false_face",
+  "face": [
+   0.738,
+   0.791,
+   0.011,
+   0.022
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_40",
+  "kind": "false_face",
+  "face": [
+   0.793,
+   0.752,
+   0.01,
+   0.023
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_40",
+  "kind": "false_face",
+  "face": [
+   0.83,
+   0.761,
+   0.009,
+   0.023
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_40",
+  "kind": "false_face",
+  "face": [
+   0.623,
+   0.776,
+   0.009,
+   0.021
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_40",
+  "kind": "false_face",
+  "face": [
+   0.814,
+   0.74,
+   0.009,
+   0.02
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_40",
+  "kind": "false_face",
+  "face": [
+   0.525,
+   0.791,
+   0.008,
+   0.02
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_40",
+  "kind": "false_face",
+  "face": [
+   0.664,
+   0.759,
+   0.008,
+   0.019
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_40",
+  "kind": "false_face",
+  "face": [
+   0.577,
+   0.753,
+   0.008,
+   0.017
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_40",
+  "kind": "false_face",
+  "face": [
+   0.531,
+   0.753,
+   0.007,
+   0.015
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_40",
+  "kind": "false_face",
+  "face": [
+   0.677,
+   0.742,
+   0.007,
+   0.015
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_40",
+  "kind": "false_face",
+  "face": [
+   0.511,
+   0.519,
+   0.006,
+   0.014
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.401,
+   0.821,
+   0.015,
+   0.033
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.754,
+   0.811,
+   0.015,
+   0.034
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.593,
+   0.736,
+   0.017,
+   0.029
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.451,
+   0.828,
+   0.016,
+   0.031
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.712,
+   0.722,
+   0.013,
+   0.034
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.514,
+   0.825,
+   0.014,
+   0.03
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.359,
+   0.801,
+   0.012,
+   0.035
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.735,
+   0.766,
+   0.014,
+   0.03
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.43,
+   0.809,
+   0.013,
+   0.031
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.47,
+   0.807,
+   0.014,
+   0.029
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.566,
+   0.795,
+   0.013,
+   0.029
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.465,
+   0.763,
+   0.011,
+   0.032
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.631,
+   0.779,
+   0.011,
+   0.03
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.452,
+   0.753,
+   0.011,
+   0.028
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.692,
+   0.746,
+   0.013,
+   0.025
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.666,
+   0.718,
+   0.012,
+   0.026
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.529,
+   0.759,
+   0.012,
+   0.026
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.335,
+   0.742,
+   0.013,
+   0.022
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.655,
+   0.767,
+   0.012,
+   0.025
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.605,
+   0.764,
+   0.011,
+   0.025
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.793,
+   0.723,
+   0.011,
+   0.025
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.506,
+   0.713,
+   0.011,
+   0.024
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.496,
+   0.738,
+   0.011,
+   0.024
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.557,
+   0.747,
+   0.011,
+   0.024
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.572,
+   0.739,
+   0.011,
+   0.023
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.514,
+   0.791,
+   0.01,
+   0.023
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.58,
+   0.663,
+   0.01,
+   0.023
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.425,
+   0.754,
+   0.01,
+   0.023
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.73,
+   0.711,
+   0.01,
+   0.023
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.569,
+   0.702,
+   0.01,
+   0.023
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.528,
+   0.693,
+   0.01,
+   0.022
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.436,
+   0.739,
+   0.009,
+   0.021
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.482,
+   0.69,
+   0.009,
+   0.021
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.458,
+   0.707,
+   0.009,
+   0.021
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.536,
+   0.71,
+   0.009,
+   0.02
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.766,
+   0.709,
+   0.009,
+   0.021
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.796,
+   0.694,
+   0.009,
+   0.021
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.476,
+   0.709,
+   0.009,
+   0.02
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.723,
+   0.684,
+   0.009,
+   0.019
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.629,
+   0.699,
+   0.008,
+   0.019
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.628,
+   0.686,
+   0.009,
+   0.019
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.601,
+   0.672,
+   0.008,
+   0.019
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.187,
+   0.642,
+   0.008,
+   0.019
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.689,
+   0.672,
+   0.008,
+   0.019
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.552,
+   0.707,
+   0.008,
+   0.018
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.758,
+   0.668,
+   0.008,
+   0.018
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.754,
+   0.692,
+   0.007,
+   0.018
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.54,
+   0.684,
+   0.008,
+   0.017
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.648,
+   0.662,
+   0.007,
+   0.017
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.705,
+   0.644,
+   0.008,
+   0.016
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.608,
+   0.644,
+   0.007,
+   0.016
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.715,
+   0.603,
+   0.007,
+   0.016
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.579,
+   0.629,
+   0.007,
+   0.015
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.207,
+   0.662,
+   0.006,
+   0.014
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.634,
+   0.61,
+   0.006,
+   0.013
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.271,
+   0.653,
+   0.006,
+   0.013
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_41",
+  "kind": "false_face",
+  "face": [
+   0.227,
+   0.619,
+   0.005,
+   0.012
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_46",
+  "kind": "false_face",
+  "face": [
+   0.565,
+   0.759,
+   0.006,
+   0.013
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_48",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-048-l144.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_50",
+  "kind": "false_face",
+  "face": [
+   0.608,
+   0.216,
+   0.041,
+   0.09
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_50",
+  "kind": "false_face",
+  "face": [
+   0.38,
+   0.199,
+   0.039,
+   0.088
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_50",
+  "kind": "false_face",
+  "face": [
+   0.368,
+   0.247,
+   0.021,
+   0.046
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_50",
+  "kind": "false_face",
+  "face": [
+   0.456,
+   0.27,
+   0.01,
+   0.02
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_52",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-052-n123.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_53",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-053-n124.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_55",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-055-l145.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_57",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-057-c088.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_60",
+  "kind": "false_face",
+  "face": [
+   0.409,
+   0.203,
+   0.04,
+   0.084
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.704,
+   0.391,
+   0.035,
+   0.07
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.225,
+   0.363,
+   0.039,
+   0.061
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.822,
+   0.396,
+   0.035,
+   0.054
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.155,
+   0.303,
+   0.031,
+   0.058
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.671,
+   0.395,
+   0.029,
+   0.058
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.891,
+   0.366,
+   0.031,
+   0.054
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.685,
+   0.311,
+   0.028,
+   0.051
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.578,
+   0.371,
+   0.028,
+   0.048
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.616,
+   0.377,
+   0.029,
+   0.045
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.602,
+   0.298,
+   0.025,
+   0.045
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.556,
+   0.328,
+   0.024,
+   0.039
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.534,
+   0.292,
+   0.022,
+   0.037
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.163,
+   0.241,
+   0.02,
+   0.034
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.213,
+   0.283,
+   0.019,
+   0.033
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.204,
+   0.267,
+   0.018,
+   0.032
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.189,
+   0.225,
+   0.017,
+   0.029
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.483,
+   0.262,
+   0.017,
+   0.03
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.279,
+   0.226,
+   0.014,
+   0.032
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.453,
+   0.257,
+   0.015,
+   0.026
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.259,
+   0.241,
+   0.014,
+   0.026
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.376,
+   0.23,
+   0.015,
+   0.018
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.414,
+   0.247,
+   0.011,
+   0.019
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.395,
+   0.244,
+   0.01,
+   0.019
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.311,
+   0.239,
+   0.01,
+   0.017
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.423,
+   0.233,
+   0.009,
+   0.016
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.337,
+   0.236,
+   0.01,
+   0.016
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_64",
+  "kind": "false_face",
+  "face": [
+   0.647,
+   0.615,
+   0.005,
+   0.011
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_64",
+  "kind": "false_face",
+  "face": [
+   0.482,
+   0.704,
+   0.004,
+   0.01
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_64",
+  "kind": "false_face",
+  "face": [
+   0.653,
+   0.659,
+   0.004,
+   0.01
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_64",
+  "kind": "false_face",
+  "face": [
+   0.606,
+   0.823,
+   0.003,
+   0.006
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_64",
+  "kind": "false_face",
+  "face": [
+   0.657,
+   0.539,
+   0.002,
+   0.005
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_65",
+  "kind": "false_face",
+  "face": [
+   0.497,
+   0.213,
+   0.039,
+   0.086
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_68",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-068-l028.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_72",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-072-n139.jpg on labelled contact sheet 2026-12-24: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "false_face",
+  "face": [
+   0.427,
+   0.187,
+   0.05,
+   0.113
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "false_face",
+  "face": [
+   0.343,
+   0.159,
+   0.046,
+   0.101
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_76",
+  "kind": "false_face",
+  "face": [
+   0.497,
+   0.555,
+   0.012,
+   0.023
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_76",
+  "kind": "false_face",
+  "face": [
+   0.555,
+   0.555,
+   0.009,
+   0.019
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_77",
+  "kind": "false_face",
+  "face": [
+   0.394,
+   0.342,
+   0.021,
+   0.047
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.264,
+   0.569,
+   0.014,
+   0.031
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.337,
+   0.504,
+   0.012,
+   0.03
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.361,
+   0.531,
+   0.013,
+   0.026
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.295,
+   0.556,
+   0.012,
+   0.027
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.337,
+   0.549,
+   0.011,
+   0.023
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.484,
+   0.502,
+   0.012,
+   0.021
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.389,
+   0.528,
+   0.011,
+   0.02
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.367,
+   0.502,
+   0.009,
+   0.022
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.536,
+   0.489,
+   0.009,
+   0.021
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.432,
+   0.497,
+   0.01,
+   0.019
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.445,
+   0.515,
+   0.009,
+   0.02
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.511,
+   0.483,
+   0.008,
+   0.017
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.47,
+   0.5,
+   0.007,
+   0.016
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.458,
+   0.493,
+   0.007,
+   0.016
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.499,
+   0.496,
+   0.007,
+   0.016
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.595,
+   0.464,
+   0.007,
+   0.016
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.555,
+   0.486,
+   0.007,
+   0.015
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.568,
+   0.487,
+   0.006,
+   0.014
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.577,
+   0.481,
+   0.006,
+   0.013
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_78",
+  "kind": "false_face",
+  "face": [
+   0.573,
+   0.487,
+   0.006,
+   0.013
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   0.666,
+   0.557,
+   0.041,
+   0.096
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   0.502,
+   0.524,
+   0.042,
+   0.093
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   0.58,
+   0.317,
+   0.038,
+   0.095
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   0.417,
+   0.341,
+   0.038,
+   0.087
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.692,
+   0.726,
+   0.017,
+   0.04
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.386,
+   0.863,
+   0.017,
+   0.038
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.33,
+   0.849,
+   0.017,
+   0.038
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.378,
+   0.817,
+   0.016,
+   0.035
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.443,
+   0.776,
+   0.014,
+   0.03
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.545,
+   0.684,
+   0.012,
+   0.03
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.361,
+   0.734,
+   0.012,
+   0.028
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.398,
+   0.763,
+   0.012,
+   0.026
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.488,
+   0.674,
+   0.012,
+   0.025
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.397,
+   0.731,
+   0.011,
+   0.025
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.415,
+   0.712,
+   0.011,
+   0.024
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.541,
+   0.646,
+   0.011,
+   0.024
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.576,
+   0.682,
+   0.01,
+   0.021
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.476,
+   0.596,
+   0.009,
+   0.02
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.505,
+   0.58,
+   0.008,
+   0.018
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.483,
+   0.58,
+   0.008,
+   0.017
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.648,
+   0.543,
+   0.007,
+   0.017
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.358,
+   0.604,
+   0.007,
+   0.017
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.668,
+   0.564,
+   0.007,
+   0.016
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.335,
+   0.622,
+   0.007,
+   0.017
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.518,
+   0.565,
+   0.007,
+   0.016
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.534,
+   0.568,
+   0.007,
+   0.015
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.522,
+   0.565,
+   0.006,
+   0.015
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.655,
+   0.516,
+   0.006,
+   0.013
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_82",
+  "kind": "false_face",
+  "face": [
+   0.336,
+   0.542,
+   0.004,
+   0.009
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background or crowd figure, not the shot subject or zoom target; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   0.254,
+   0.13,
+   0.07,
+   0.177
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing directly 2026-12-24: crowd/group scene, no single subject face or zoom target; plate sits over crowd, not a named subject's eyes/mouth.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   0.354,
+   0.524,
+   0.043,
+   0.107
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing directly 2026-12-24: crowd/group scene, no single subject face or zoom target; plate sits over crowd, not a named subject's eyes/mouth.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_01",
+  "kind": "false_face",
+  "face": [
+   0.464,
+   0.308,
+   0.069,
+   0.152
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_01",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-001-n101.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_10",
+  "kind": "false_face",
+  "face": [
+   0.447,
+   0.161,
+   0.066,
+   0.15
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_10",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-010-n105.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_12",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-012-l139.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_17",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-017-d301.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_20",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-020-d201.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_21",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-021-d202.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_25",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-025-l129.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_26",
+  "kind": "false_face",
+  "face": [
+   0.612,
+   0.22,
+   0.031,
+   0.069
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_26",
+  "kind": "false_face",
+  "face": [
+   0.497,
+   0.276,
+   0.051,
+   0.125
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_26",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-026-n113.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   0.707,
+   0.169,
+   0.062,
+   0.147
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   0.454,
+   0.168,
+   0.066,
+   0.144
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   0.545,
+   0.238,
+   0.055,
+   0.12
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   0.254,
+   0.13,
+   0.07,
+   0.177
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   0.328,
+   0.169,
+   0.055,
+   0.135
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-027-c011.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_28",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-028-l037.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_31",
+  "kind": "false_face",
+  "face": [
+   0.599,
+   0.261,
+   0.056,
+   0.131
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_31",
+  "kind": "false_face",
+  "face": [
+   0.387,
+   0.236,
+   0.053,
+   0.12
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_31",
+  "kind": "false_face",
+  "face": [
+   0.334,
+   0.337,
+   0.03,
+   0.072
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_31",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-031-n116.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_36",
+  "kind": "false_face",
+  "face": [
+   0.299,
+   0.321,
+   0.058,
+   0.131
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_36",
+  "kind": "false_face",
+  "face": [
+   0.461,
+   0.397,
+   0.077,
+   0.174
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_36",
+  "kind": "false_face",
+  "face": [
+   0.542,
+   0.416,
+   0.054,
+   0.113
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_36",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-036-l057.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_39",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-039-d203.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_43",
+  "kind": "false_face",
+  "face": [
+   0.497,
+   0.244,
+   0.059,
+   0.14
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_43",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-043-n119.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_44",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-044-d304.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_45",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-045-l036.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_46",
+  "kind": "false_face",
+  "face": [
+   0.441,
+   0.146,
+   0.044,
+   0.106
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_46",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-046-l039.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_47",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-047-d205.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_50",
+  "kind": "false_face",
+  "face": [
+   0.608,
+   0.219,
+   0.041,
+   0.087
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_50",
+  "kind": "false_face",
+  "face": [
+   0.496,
+   0.159,
+   0.042,
+   0.095
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_50",
+  "kind": "false_face",
+  "face": [
+   0.383,
+   0.2,
+   0.037,
+   0.083
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_50",
+  "kind": "false_face",
+  "face": [
+   0.367,
+   0.251,
+   0.021,
+   0.045
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_50",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-050-l088.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_54",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-054-d206.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_56",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-056-d306.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_59",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-059-d309.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_60",
+  "kind": "false_face",
+  "face": [
+   0.409,
+   0.204,
+   0.037,
+   0.082
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_60",
+  "kind": "false_face",
+  "face": [
+   0.522,
+   0.163,
+   0.04,
+   0.097
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_60",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-060-n110.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_61",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-061-d207.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.155,
+   0.303,
+   0.031,
+   0.058
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.163,
+   0.241,
+   0.02,
+   0.034
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.891,
+   0.366,
+   0.031,
+   0.054
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.685,
+   0.311,
+   0.028,
+   0.051
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.602,
+   0.298,
+   0.025,
+   0.045
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.534,
+   0.292,
+   0.022,
+   0.037
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.483,
+   0.262,
+   0.017,
+   0.03
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.189,
+   0.225,
+   0.017,
+   0.029
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.822,
+   0.396,
+   0.035,
+   0.054
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.453,
+   0.257,
+   0.015,
+   0.026
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.395,
+   0.244,
+   0.01,
+   0.019
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.671,
+   0.395,
+   0.029,
+   0.058
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.204,
+   0.267,
+   0.018,
+   0.032
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.414,
+   0.247,
+   0.011,
+   0.019
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.225,
+   0.363,
+   0.039,
+   0.061
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.578,
+   0.371,
+   0.028,
+   0.048
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.704,
+   0.391,
+   0.035,
+   0.07
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.279,
+   0.226,
+   0.014,
+   0.032
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.376,
+   0.23,
+   0.015,
+   0.018
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.423,
+   0.233,
+   0.009,
+   0.016
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.376,
+   0.38,
+   0.037,
+   0.071
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.259,
+   0.241,
+   0.014,
+   0.026
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.556,
+   0.328,
+   0.024,
+   0.039
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.311,
+   0.239,
+   0.01,
+   0.017
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.616,
+   0.377,
+   0.029,
+   0.045
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.337,
+   0.236,
+   0.01,
+   0.016
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   0.213,
+   0.283,
+   0.019,
+   0.033
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-062-n129.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_63",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-063-d208.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_67",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-067-d214.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_69",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-069-d209.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_70",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-070-d210.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "false_face",
+  "face": [
+   0.429,
+   0.2,
+   0.043,
+   0.096
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "false_face",
+  "face": [
+   0.627,
+   0.142,
+   0.052,
+   0.111
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "false_face",
+  "face": [
+   0.338,
+   0.153,
+   0.07,
+   0.121
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "false_face",
+  "face": [
+   0.505,
+   0.229,
+   0.03,
+   0.067
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-073-c036.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_74",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-074-d211.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_75",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-075-d212.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_80",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-080-d310.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   0.354,
+   0.524,
+   0.043,
+   0.107
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   0.419,
+   0.34,
+   0.038,
+   0.086
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   0.665,
+   0.559,
+   0.041,
+   0.09
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   0.58,
+   0.321,
+   0.038,
+   0.092
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   0.5,
+   0.525,
+   0.043,
+   0.098
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; no engaged subject face on this carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-081-l052.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_83",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-083-d215.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_84",
+  "kind": "no_face",
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing e27-084-d213.jpg on labelled contact sheet 2026-12-24: no human face as subject/zoom target on this carrier (detector faces, if any, are small background figures adjudicated false_face).",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_01",
+  "kind": "false_face",
+  "face": [
+   891.8,
+   332.5,
+   132.4,
+   163.8
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_10",
+  "kind": "false_face",
+  "face": [
+   858.4,
+   173.7,
+   126.0,
+   162.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_26",
+  "kind": "false_face",
+  "face": [
+   1174.4,
+   237.8,
+   59.4,
+   74.7
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_26",
+  "kind": "false_face",
+  "face": [
+   953.5,
+   298.4,
+   97.4,
+   134.5
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   1357.8,
+   182.8,
+   119.2,
+   159.0
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   872.6,
+   182.0,
+   127.3,
+   155.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   1046.9,
+   257.1,
+   105.1,
+   129.9
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   487.7,
+   140.0,
+   133.5,
+   191.4
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_27",
+  "kind": "false_face",
+  "face": [
+   630.0,
+   182.5,
+   105.7,
+   145.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_31",
+  "kind": "false_face",
+  "face": [
+   1149.3,
+   281.4,
+   108.2,
+   142.0
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_31",
+  "kind": "false_face",
+  "face": [
+   742.8,
+   254.6,
+   102.1,
+   130.0
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_31",
+  "kind": "false_face",
+  "face": [
+   641.7,
+   363.7,
+   56.9,
+   77.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_36",
+  "kind": "false_face",
+  "face": [
+   575.0,
+   347.0,
+   110.6,
+   141.7
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_36",
+  "kind": "false_face",
+  "face": [
+   884.3,
+   429.3,
+   147.0,
+   187.4
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_36",
+  "kind": "false_face",
+  "face": [
+   1039.7,
+   449.6,
+   103.0,
+   122.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_43",
+  "kind": "false_face",
+  "face": [
+   955.0,
+   263.6,
+   112.8,
+   151.7
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_46",
+  "kind": "false_face",
+  "face": [
+   846.2,
+   158.0,
+   84.4,
+   114.2
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_50",
+  "kind": "false_face",
+  "face": [
+   1166.5,
+   236.0,
+   78.3,
+   94.1
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_50",
+  "kind": "false_face",
+  "face": [
+   951.7,
+   171.9,
+   80.2,
+   102.5
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_50",
+  "kind": "false_face",
+  "face": [
+   734.6,
+   215.8,
+   71.7,
+   89.9
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_50",
+  "kind": "false_face",
+  "face": [
+   704.7,
+   271.3,
+   39.4,
+   48.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_60",
+  "kind": "false_face",
+  "face": [
+   785.8,
+   220.0,
+   71.6,
+   88.8
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_60",
+  "kind": "false_face",
+  "face": [
+   1002.7,
+   175.6,
+   76.6,
+   104.9
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   297.8,
+   327.6,
+   60.1,
+   63.1
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   312.9,
+   260.8,
+   38.7,
+   36.9
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   1710.9,
+   395.1,
+   58.6,
+   58.5
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   1315.5,
+   336.1,
+   52.9,
+   54.9
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   1156.0,
+   322.3,
+   47.8,
+   48.4
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   1025.3,
+   314.9,
+   42.6,
+   39.6
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   926.6,
+   283.4,
+   32.2,
+   32.0
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   363.3,
+   242.9,
+   33.1,
+   31.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   1578.9,
+   428.0,
+   67.9,
+   58.4
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   869.2,
+   277.1,
+   28.7,
+   28.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   757.5,
+   263.6,
+   19.9,
+   20.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   1287.5,
+   426.8,
+   56.3,
+   62.2
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   392.1,
+   288.2,
+   34.0,
+   34.5
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   794.8,
+   266.8,
+   20.7,
+   20.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   431.7,
+   391.6,
+   75.6,
+   66.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   1109.5,
+   400.7,
+   54.5,
+   51.5
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   1350.9,
+   422.0,
+   67.6,
+   75.9
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   535.0,
+   243.6,
+   27.3,
+   34.8
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   721.7,
+   248.6,
+   29.4,
+   19.1
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   813.0,
+   251.6,
+   18.0,
+   17.8
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   722.2,
+   410.4,
+   71.0,
+   76.2
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   496.9,
+   260.2,
+   27.7,
+   28.6
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   1067.6,
+   353.8,
+   45.1,
+   42.1
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   597.3,
+   257.9,
+   20.0,
+   18.2
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   1182.2,
+   406.7,
+   55.6,
+   48.8
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   647.3,
+   254.5,
+   18.3,
+   17.2
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_62",
+  "kind": "false_face",
+  "face": [
+   408.8,
+   305.1,
+   36.8,
+   35.8
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "false_face",
+  "face": [
+   823.7,
+   215.8,
+   83.2,
+   103.5
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "false_face",
+  "face": [
+   1203.7,
+   153.6,
+   100.8,
+   119.5
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "false_face",
+  "face": [
+   649.5,
+   165.7,
+   134.6,
+   131.2
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "false_face",
+  "face": [
+   969.8,
+   247.8,
+   56.7,
+   72.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   680.3,
+   565.5,
+   83.1,
+   115.7
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   803.6,
+   367.6,
+   72.5,
+   93.2
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   1277.2,
+   603.9,
+   79.7,
+   97.6
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   1113.2,
+   347.2,
+   73.0,
+   99.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_81",
+  "kind": "false_face",
+  "face": [
+   960.1,
+   566.6,
+   82.5,
+   106.3
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing on labelled contact sheet 2026-12-24: small/background figure, not the shot subject or zoom target; px-coordinate row for zoom layer matching.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "false_face",
+  "face": [
+   0.395,
+   0.07,
+   0.05,
+   0.11
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed still E27_73__start directly 2026-12-24: fifth man partly hidden top-centre behind the group, background figure not the shot subject; detector found him on the composited still but not the backing enumeration.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "false_face",
+  "face": [
+   758.0,
+   76.0,
+   96.0,
+   119.0
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Same fifth background man as normalized row; px-coordinate row for zoom layer matching. Viewed still directly 2026-12-24.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "false_face",
+  "face": [
+   0.505,
+   0.262,
+   0.04,
+   0.087
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Still-measured box (enumerate_backing on E27_73__start.jpg 2026-12-24): centre man looking down at ticker tape, viewed directly; same face as backing box [0.505,0.229,0.03,0.067] shifted by compositing, background group figure not zoom target.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "manual_face",
+  "face": [
+   772.0,
+   106.0,
+   69.0,
+   89.0
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing and stills directly 2026-12-24: fifth man partly hidden top-centre behind group (px box on 1920x1080 backing, still-measured [0.402,0.098,0.036,0.082]); registering him so the cross-check matches a derived face. Background figure, no plate over him.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E27_73",
+  "kind": "manual_face",
+  "face": [
+   970.0,
+   283.0,
+   77.0,
+   94.0
+  ],
+  "by": "Muse (E27 preflight, 2026-12-24)",
+  "note": "Viewed backing/stills directly 2026-12-24: centre man looking down at ticker tape; still-measured box [0.505,0.262,0.04,0.087] on 1920x1080, detector backing box sits higher ([0.505,0.229,0.03,0.067]) so cross-check centre distance fails; registering the viewed face. No plate over him.",
+  "expires": "2027-01-31"
+ }
+]

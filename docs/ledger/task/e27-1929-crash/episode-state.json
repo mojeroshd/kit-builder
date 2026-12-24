@@ -1,0 +1,24 @@
+{
+  "episode": "e27-1929-crash",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "content-gap.md",
+      "date": "2026-12-24",
+      "prev_digest": "8baa47b1ed5be0872ab8a9d76531493928684fd7bb0f29cffc7332653e063b71",
+      "recorded_by": "Muse",
+      "sealed_on": "2026-12-24T22:07:39+00:00",
+      "sha256": "df08105faab136dd085da39e76d172cc71cae11b74bacce76a94654d380bf836"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "date": "2026-12-24",
+      "prev_digest": null,
+      "recorded_by": "Muse",
+      "sealed_on": "2026-12-24T22:05:14+00:00",
+      "sha256": "5b3b459e766024d1abb556bd81abc4f90484b3da0ff945f35910762480a19405"
+    }
+  },
+  "state_sha256": "26b9e3751c2b85f30604cf27d572e03ea0dda9bf5cb744e5737a11999d238856"
+}
