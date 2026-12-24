@@ -27,6 +27,7 @@ SUBS=[
  ("Czechoslovakia","Check-oh-sloh-VAH-kee-ah"),
  ("Studebaker","STOO-deh-bay-ker"),
  ("Averell Harriman","AV-er-ell HAIR-uh-man"),
+ ("southeastern flank","southeastern flangk"),
 ]
 out=[]
 for p in parts:

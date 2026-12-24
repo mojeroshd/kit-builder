@@ -6,8 +6,8 @@
   {
    "shot_id": "E26_01",
    "start": 0.0,
-   "end": 8.64,
-   "duration_s": 8.64,
+   "end": 8.9,
+   "duration_s": 8.9,
    "narration": {
     "cue_id": "E26_001"
    },
@@ -17,10 +17,10 @@
      "text": "$13",
      "claim": "C01",
      "reveal": [
-      2.56,
-      3.01
+      2.58,
+      3.03
      ],
-     "out": 8.64,
+     "out": 8.9,
      "sync": {
       "cue": "E26_001",
       "word": "billion"
@@ -29,10 +29,10 @@
     "label": {
      "text": "BILLION DOLLARS \u00b7 1948",
      "reveal": [
-      2.56,
-      3.01
+      2.58,
+      3.03
      ],
-     "out": 8.64
+     "out": 8.9
     },
     "focal": {
      "x": 0.5,
@@ -55,7 +55,7 @@
        "y": 0
       },
       {
-       "at": 8.64,
+       "at": 8.9,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -71,9 +71,9 @@
   },
   {
    "shot_id": "E26_02",
-   "start": 8.64,
-   "end": 16.08,
-   "duration_s": 7.44,
+   "start": 8.9,
+   "end": 15.96,
+   "duration_s": 7.06,
    "narration": {
     "cue_id": "E26_002"
    },
@@ -86,7 +86,7 @@
       0.1,
       0.8
      ],
-     "out": 7.44
+     "out": 7.06
     },
     "focal": {
      "x": 0.5,
@@ -107,9 +107,9 @@
   },
   {
    "shot_id": "E26_03",
-   "start": 16.08,
-   "end": 23.5,
-   "duration_s": 7.42,
+   "start": 15.96,
+   "end": 23.94,
+   "duration_s": 7.98,
    "narration": {
     "cue_id": "E26_003"
    },
@@ -120,7 +120,7 @@
      "groups": [
       {
        "text": "APPROVED GOODS. MATCHING CURRENCY.",
-       "at": 2.38
+       "at": 2.34
       }
      ],
      "zone": "lower",
@@ -128,7 +128,7 @@
       0.05,
       0.9
      ],
-     "out": 6.82,
+     "out": 7.38,
      "headline": true
     },
     "focal": {
@@ -150,9 +150,9 @@
   },
   {
    "shot_id": "E26_04",
-   "start": 23.5,
-   "end": 32.54,
-   "duration_s": 9.04,
+   "start": 23.94,
+   "end": 30.9,
+   "duration_s": 6.96,
    "narration": {
     "cue_id": "E26_004"
    },
@@ -171,7 +171,7 @@
       0.05,
       0.9
      ],
-     "out": 9.04,
+     "out": 6.96,
      "headline": true
     },
     "focal": {
@@ -193,9 +193,9 @@
   },
   {
    "shot_id": "E26_05",
-   "start": 32.54,
-   "end": 36.54,
-   "duration_s": 4.0,
+   "start": 30.9,
+   "end": 34.6,
+   "duration_s": 3.7,
    "narration": {
     "cue_id": "E26_005"
    },
@@ -208,7 +208,7 @@
       0.1,
       0.8
      ],
-     "out": 4.0,
+     "out": 3.7,
      "claim": "C02",
      "valueText": "485,000"
     },
@@ -231,9 +231,9 @@
   },
   {
    "shot_id": "E26_06",
-   "start": 36.54,
-   "end": 44.76,
-   "duration_s": 8.22,
+   "start": 34.6,
+   "end": 42.38,
+   "duration_s": 7.78,
    "narration": {
     "cue_id": "E26_006"
    },
@@ -246,7 +246,7 @@
       0.1,
       0.8
      ],
-     "out": 8.22,
+     "out": 7.78,
      "claim": "C02",
      "valueText": "485,000"
     },
@@ -269,9 +269,9 @@
   },
   {
    "shot_id": "E26_07",
-   "start": 44.76,
-   "end": 54.86,
-   "duration_s": 10.1,
+   "start": 42.38,
+   "end": 51.78,
+   "duration_s": 9.4,
    "narration": {
     "cue_ids": [
      "E26_007",
@@ -287,7 +287,7 @@
       0.1,
       0.8
      ],
-     "out": 10.1,
+     "out": 9.4,
      "claim": "C02",
      "valueText": "20%"
     },
@@ -310,9 +310,9 @@
   },
   {
    "shot_id": "E26_08",
-   "start": 54.86,
-   "end": 60.6,
-   "duration_s": 5.74,
+   "start": 51.78,
+   "end": 57.06,
+   "duration_s": 5.28,
    "narration": {
     "cue_id": "E26_009"
    },
@@ -325,7 +325,7 @@
       0.1,
       0.8
      ],
-     "out": 5.74,
+     "out": 5.28,
      "claim": "C02",
      "valueText": "7.5"
     },
@@ -348,9 +348,9 @@
   },
   {
    "shot_id": "E26_09",
-   "start": 60.6,
-   "end": 65.34,
-   "duration_s": 4.74,
+   "start": 57.06,
+   "end": 61.72,
+   "duration_s": 4.66,
    "narration": {
     "cue_id": "E26_010"
    },
@@ -363,7 +363,7 @@
       0.1,
       0.8
      ],
-     "out": 4.74,
+     "out": 4.66,
      "claim": "C03",
      "valueText": "30%"
     },
@@ -386,9 +386,9 @@
   },
   {
    "shot_id": "E26_10",
-   "start": 65.34,
-   "end": 69.52,
-   "duration_s": 4.18,
+   "start": 61.72,
+   "end": 65.666,
+   "duration_s": 3.946,
    "narration": {
     "cue_id": "E26_011"
    },
@@ -401,7 +401,7 @@
       0.1,
       0.8
      ],
-     "out": 4.18,
+     "out": 3.946,
      "claim": "C03",
      "valueText": "20%"
     },
@@ -424,9 +424,9 @@
   },
   {
    "shot_id": "E26_11",
-   "start": 69.52,
-   "end": 75.453,
-   "duration_s": 5.933,
+   "start": 65.666,
+   "end": 71.486,
+   "duration_s": 5.82,
    "narration": {
     "cue_id": "E26_012"
    },
@@ -448,7 +448,7 @@
       0.1,
       0.5
      ],
-     "out": 5.933
+     "out": 5.82
     }
    },
    "asset_id": "vienna-01",
@@ -459,9 +459,9 @@
   },
   {
    "shot_id": "E26_12",
-   "start": 75.453,
-   "end": 87.473,
-   "duration_s": 12.02,
+   "start": 71.486,
+   "end": 82.186,
+   "duration_s": 10.7,
    "narration": {
     "cue_id": "E26_013"
    },
@@ -480,7 +480,7 @@
       0.05,
       0.9
      ],
-     "out": 12.02,
+     "out": 10.7,
      "headline": true
     },
     "focal": {
@@ -502,9 +502,9 @@
   },
   {
    "shot_id": "E26_13",
-   "start": 87.473,
-   "end": 96.293,
-   "duration_s": 8.82,
+   "start": 82.186,
+   "end": 90.786,
+   "duration_s": 8.6,
    "narration": {
     "cue_id": "E26_014"
    },
@@ -517,7 +517,7 @@
       0.1,
       0.8
      ],
-     "out": 8.82
+     "out": 8.6
     },
     "focal": {
      "x": 0.5,
@@ -538,9 +538,9 @@
   },
   {
    "shot_id": "E26_14",
-   "start": 96.293,
-   "end": 99.813,
-   "duration_s": 3.52,
+   "start": 90.786,
+   "end": 93.826,
+   "duration_s": 3.04,
    "narration": {
     "cue_id": "E26_015"
    },
@@ -553,7 +553,7 @@
       0.1,
       0.8
      ],
-     "out": 3.52,
+     "out": 3.04,
      "anchor": "top",
      "claim": "C04",
      "valueText": "1946"
@@ -577,9 +577,9 @@
   },
   {
    "shot_id": "E26_15",
-   "start": 99.813,
-   "end": 102.493,
-   "duration_s": 2.68,
+   "start": 93.826,
+   "end": 96.266,
+   "duration_s": 2.44,
    "narration": {
     "cue_id": "E26_016"
    },
@@ -592,7 +592,7 @@
       0.1,
       0.8
      ],
-     "out": 2.68,
+     "out": 2.44,
      "claim": "C04",
      "valueText": "1947"
     },
@@ -615,9 +615,9 @@
   },
   {
    "shot_id": "E26_16",
-   "start": 102.493,
-   "end": 106.533,
-   "duration_s": 4.04,
+   "start": 96.266,
+   "end": 99.566,
+   "duration_s": 3.3,
    "narration": {
     "cue_id": "E26_017"
    },
@@ -630,7 +630,7 @@
       0.1,
       0.8
      ],
-     "out": 4.04,
+     "out": 3.3,
      "claim": "C04",
      "valueText": "1947"
     },
@@ -653,9 +653,9 @@
   },
   {
    "shot_id": "E26_17",
-   "start": 106.533,
-   "end": 111.053,
-   "duration_s": 4.52,
+   "start": 99.566,
+   "end": 103.706,
+   "duration_s": 4.14,
    "narration": {
     "cue_id": "E26_018"
    },
@@ -668,7 +668,7 @@
       0.1,
       0.8
      ],
-     "out": 4.52,
+     "out": 4.14,
      "claim": "C04",
      "valueText": "200"
     },
@@ -691,9 +691,9 @@
   },
   {
    "shot_id": "E26_18",
-   "start": 111.053,
-   "end": 116.993,
-   "duration_s": 5.94,
+   "start": 103.706,
+   "end": 108.886,
+   "duration_s": 5.18,
    "narration": {
     "cue_id": "E26_019"
    },
@@ -706,7 +706,7 @@
       0.1,
       0.8
      ],
-     "out": 5.94,
+     "out": 5.18,
      "claim": "C04",
      "valueText": "-20%"
     },
@@ -729,9 +729,9 @@
   },
   {
    "shot_id": "E26_19",
-   "start": 116.993,
-   "end": 123.393,
-   "duration_s": 6.4,
+   "start": 108.886,
+   "end": 114.746,
+   "duration_s": 5.86,
    "narration": {
     "cue_id": "E26_020"
    },
@@ -750,7 +750,7 @@
       0.05,
       0.9
      ],
-     "out": 6.4,
+     "out": 5.86,
      "headline": true
     },
     "focal": {
@@ -772,9 +772,9 @@
   },
   {
    "shot_id": "E26_20",
-   "start": 123.393,
-   "end": 126.133,
-   "duration_s": 2.74,
+   "start": 114.746,
+   "end": 117.166,
+   "duration_s": 2.42,
    "narration": {
     "cue_id": "E26_021"
    },
@@ -793,7 +793,7 @@
       0.05,
       0.9
      ],
-     "out": 1.84,
+     "out": 1.52,
      "headline": true
     },
     "focal": {
@@ -815,9 +815,9 @@
   },
   {
    "shot_id": "E26_21",
-   "start": 126.133,
-   "end": 132.313,
-   "duration_s": 6.18,
+   "start": 117.166,
+   "end": 123.706,
+   "duration_s": 6.54,
    "narration": {
     "cue_id": "E26_022"
    },
@@ -830,7 +830,7 @@
       0.1,
       0.8
      ],
-     "out": 6.18,
+     "out": 6.54,
      "claim": "C05",
      "valueText": "$8"
     },
@@ -853,9 +853,9 @@
   },
   {
    "shot_id": "E26_22",
-   "start": 132.313,
-   "end": 141.627,
-   "duration_s": 9.314,
+   "start": 123.706,
+   "end": 132.772,
+   "duration_s": 9.066,
    "narration": {
     "cue_id": "E26_023"
    },
@@ -874,7 +874,7 @@
       0.05,
       0.9
      ],
-     "out": 9.314,
+     "out": 9.066,
      "headline": true
     },
     "focal": {
@@ -896,9 +896,9 @@
   },
   {
    "shot_id": "E26_23",
-   "start": 141.627,
-   "end": 150.587,
-   "duration_s": 8.96,
+   "start": 132.772,
+   "end": 140.952,
+   "duration_s": 8.18,
    "narration": {
     "cue_id": "E26_024"
    },
@@ -909,7 +909,7 @@
      "groups": [
       {
        "text": "NO IMPORTS. NO PRODUCTION. NO EXPORTS.",
-       "at": 5.34
+       "at": 4.86
       }
      ],
      "zone": "lower",
@@ -917,7 +917,7 @@
       0.05,
       0.9
      ],
-     "out": 8.96,
+     "out": 8.18,
      "headline": true
     },
     "focal": {
@@ -939,9 +939,9 @@
   },
   {
    "shot_id": "E26_24",
-   "start": 150.587,
-   "end": 154.607,
-   "duration_s": 4.02,
+   "start": 140.952,
+   "end": 145.192,
+   "duration_s": 4.24,
    "narration": {
     "cue_id": "E26_025"
    },
@@ -954,7 +954,7 @@
       0.1,
       0.8
      ],
-     "out": 4.02
+     "out": 4.24
     },
     "focal": {
      "x": 0.5,
@@ -975,9 +975,9 @@
   },
   {
    "shot_id": "E26_25",
-   "start": 154.607,
-   "end": 162.107,
-   "duration_s": 7.5,
+   "start": 145.192,
+   "end": 152.212,
+   "duration_s": 7.02,
    "narration": {
     "cue_id": "E26_026"
    },
@@ -990,7 +990,7 @@
       0.1,
       0.8
      ],
-     "out": 7.5,
+     "out": 7.02,
      "claim": "C06",
      "valueText": "$400"
     },
@@ -1013,9 +1013,9 @@
   },
   {
    "shot_id": "E26_26",
-   "start": 162.107,
-   "end": 168.667,
-   "duration_s": 6.56,
+   "start": 152.212,
+   "end": 158.152,
+   "duration_s": 5.94,
    "narration": {
     "cue_id": "E26_027"
    },
@@ -1034,7 +1034,7 @@
       0.05,
       0.9
      ],
-     "out": 6.56,
+     "out": 5.94,
      "headline": true
     },
     "focal": {
@@ -1056,9 +1056,9 @@
   },
   {
    "shot_id": "E26_27",
-   "start": 168.667,
-   "end": 173.947,
-   "duration_s": 5.28,
+   "start": 158.152,
+   "end": 163.712,
+   "duration_s": 5.56,
    "narration": {
     "cue_id": "E26_028"
    },
@@ -1068,10 +1068,10 @@
      "text": "5",
      "claim": "C07",
      "reveal": [
-      0.24,
-      0.69
+      0.275,
+      0.725
      ],
-     "out": 5.28,
+     "out": 5.56,
      "sync": {
       "cue": "E26_028",
       "word": "fifth"
@@ -1080,10 +1080,10 @@
     "label": {
      "text": "JUNE 1947 \u00b7 MARSHALL AT HARVARD",
      "reveal": [
-      0.52,
-      0.97
+      0.66,
+      1.11
      ],
-     "out": 5.28
+     "out": 5.56
     },
     "focal": {
      "x": 0.5,
@@ -1106,7 +1106,7 @@
        "y": 0
       },
       {
-       "at": 5.28,
+       "at": 5.56,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1122,9 +1122,9 @@
   },
   {
    "shot_id": "E26_28",
-   "start": 173.947,
-   "end": 185.567,
-   "duration_s": 11.62,
+   "start": 163.712,
+   "end": 175.292,
+   "duration_s": 11.58,
    "narration": {
     "cue_ids": [
      "E26_029",
@@ -1147,18 +1147,18 @@
      "text": "deterioration of a very grave character",
      "zone": "lower",
      "reveal": [
-      5.38,
-      5.78
+      4.78,
+      5.18
      ],
-     "out": 10.92
+     "out": 10.88
     },
     "attribution": {
      "text": "GEORGE MARSHALL \u00b7 1947",
      "reveal": [
-      5.38,
-      5.78
+      4.78,
+      5.18
      ],
-     "out": 10.92
+     "out": 10.88
     }
    },
    "asset_id": "harvard-01",
@@ -1169,9 +1169,9 @@
   },
   {
    "shot_id": "E26_29",
-   "start": 185.567,
-   "end": 195.787,
-   "duration_s": 10.22,
+   "start": 175.292,
+   "end": 184.372,
+   "duration_s": 9.08,
    "narration": {
     "cue_id": "E26_031"
    },
@@ -1190,7 +1190,7 @@
       0.05,
       0.9
      ],
-     "out": 10.22,
+     "out": 9.08,
      "headline": true
     },
     "focal": {
@@ -1212,9 +1212,9 @@
   },
   {
    "shot_id": "E26_30",
-   "start": 195.787,
-   "end": 203.007,
-   "duration_s": 7.22,
+   "start": 184.372,
+   "end": 190.992,
+   "duration_s": 6.62,
    "narration": {
     "cue_id": "E26_032"
    },
@@ -1233,7 +1233,7 @@
       0.05,
       0.9
      ],
-     "out": 7.22,
+     "out": 6.62,
      "headline": true
     },
     "focal": {
@@ -1255,9 +1255,9 @@
   },
   {
    "shot_id": "E26_31",
-   "start": 203.007,
-   "end": 208.26,
-   "duration_s": 5.253,
+   "start": 190.992,
+   "end": 195.152,
+   "duration_s": 4.16,
    "narration": {
     "cue_id": "E26_033"
    },
@@ -1279,7 +1279,7 @@
       0.1,
       0.5
      ],
-     "out": 5.253
+     "out": 4.16
     }
    },
    "asset_id": "refugees-03",
@@ -1290,9 +1290,9 @@
   },
   {
    "shot_id": "E26_32",
-   "start": 208.26,
-   "end": 213.26,
-   "duration_s": 5.0,
+   "start": 195.152,
+   "end": 200.377,
+   "duration_s": 5.225,
    "narration": {
     "cue_id": "E26_034"
    },
@@ -1305,7 +1305,7 @@
       0.1,
       0.8
      ],
-     "out": 5.0,
+     "out": 5.225,
      "claim": "C08",
      "valueText": "2"
     },
@@ -1328,9 +1328,9 @@
   },
   {
    "shot_id": "E26_33",
-   "start": 213.26,
-   "end": 217.72,
-   "duration_s": 4.46,
+   "start": 200.377,
+   "end": 204.777,
+   "duration_s": 4.4,
    "narration": {
     "cue_id": "E26_035"
    },
@@ -1352,7 +1352,7 @@
       0.1,
       0.5
      ],
-     "out": 4.46
+     "out": 4.4
     }
    },
    "asset_id": "grain-05",
@@ -1363,9 +1363,9 @@
   },
   {
    "shot_id": "E26_34",
-   "start": 217.72,
-   "end": 226.92,
-   "duration_s": 9.2,
+   "start": 204.777,
+   "end": 213.577,
+   "duration_s": 8.8,
    "narration": {
     "cue_id": "E26_036"
    },
@@ -1378,7 +1378,7 @@
       0.1,
       0.8
      ],
-     "out": 9.2,
+     "out": 8.8,
      "claim": "C09",
      "valueText": "1947"
     },
@@ -1401,9 +1401,9 @@
   },
   {
    "shot_id": "E26_35",
-   "start": 226.92,
-   "end": 233.52,
-   "duration_s": 6.6,
+   "start": 213.577,
+   "end": 219.637,
+   "duration_s": 6.06,
    "narration": {
     "cue_id": "E26_037"
    },
@@ -1422,7 +1422,7 @@
       0.05,
       0.9
      ],
-     "out": 6.6,
+     "out": 6.06,
      "headline": true
     },
     "focal": {
@@ -1444,9 +1444,9 @@
   },
   {
    "shot_id": "E26_36",
-   "start": 233.52,
-   "end": 240.32,
-   "duration_s": 6.8,
+   "start": 219.637,
+   "end": 226.717,
+   "duration_s": 7.08,
    "narration": {
     "cue_id": "E26_038"
    },
@@ -1465,7 +1465,7 @@
       0.05,
       0.9
      ],
-     "out": 6.8,
+     "out": 7.08,
      "headline": true
     },
     "focal": {
@@ -1487,9 +1487,9 @@
   },
   {
    "shot_id": "E26_37",
-   "start": 240.32,
-   "end": 249.34,
-   "duration_s": 9.02,
+   "start": 226.717,
+   "end": 235.577,
+   "duration_s": 8.86,
    "narration": {
     "cue_id": "E26_039"
    },
@@ -1499,10 +1499,10 @@
      "text": "$22.4",
      "claim": "C10",
      "reveal": [
-      6.35,
-      6.8
+      6.17,
+      6.62
      ],
-     "out": 9.02,
+     "out": 8.86,
      "sync": {
       "cue": "E26_039",
       "word": "about"
@@ -1511,10 +1511,10 @@
     "label": {
      "text": "BILLION DOLLARS \u00b7 FOUR-YEAR NEED",
      "reveal": [
-      5.32,
-      5.77
+      5.46,
+      5.91
      ],
-     "out": 9.02
+     "out": 8.86
     },
     "focal": {
      "x": 0.5,
@@ -1537,7 +1537,7 @@
        "y": 0
       },
       {
-       "at": 9.02,
+       "at": 8.86,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1553,9 +1553,9 @@
   },
   {
    "shot_id": "E26_38",
-   "start": 249.34,
-   "end": 259.34,
-   "duration_s": 10.0,
+   "start": 235.577,
+   "end": 246.017,
+   "duration_s": 10.44,
    "narration": {
     "cue_id": "E26_040"
    },
@@ -1565,10 +1565,10 @@
      "text": "$17",
      "claim": "C11",
      "reveal": [
-      1.923,
-      2.373
+      2.008,
+      2.458
      ],
-     "out": 10.0,
+     "out": 10.44,
      "sync": {
       "cue": "E26_040",
       "word": "seventeen"
@@ -1577,10 +1577,10 @@
     "label": {
      "text": "BILLION DOLLARS \u00b7 TRUMAN REQUEST",
      "reveal": [
-      1.78,
-      2.23
+      1.92,
+      2.37
      ],
-     "out": 10.0
+     "out": 10.44
     },
     "focal": {
      "x": 0.5,
@@ -1603,7 +1603,7 @@
        "y": 0
       },
       {
-       "at": 10.0,
+       "at": 10.44,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1619,9 +1619,9 @@
   },
   {
    "shot_id": "E26_39",
-   "start": 259.34,
-   "end": 264.1,
-   "duration_s": 4.76,
+   "start": 246.017,
+   "end": 250.977,
+   "duration_s": 4.96,
    "narration": {
     "cue_id": "E26_041"
    },
@@ -1634,7 +1634,7 @@
       0.1,
       0.8
      ],
-     "out": 4.76,
+     "out": 4.96,
      "claim": "C11",
      "valueText": "3"
     },
@@ -1657,9 +1657,9 @@
   },
   {
    "shot_id": "E26_40",
-   "start": 264.1,
-   "end": 269.06,
-   "duration_s": 4.96,
+   "start": 250.977,
+   "end": 255.477,
+   "duration_s": 4.5,
    "narration": {
     "cue_id": "E26_042"
    },
@@ -1670,7 +1670,7 @@
      "groups": [
       {
        "text": "THE MARSHALL PLAN BECAME LAW",
-       "at": 2.06
+       "at": 1.7
       }
      ],
      "zone": "center",
@@ -1678,7 +1678,7 @@
       0.05,
       0.9
      ],
-     "out": 4.96,
+     "out": 4.5,
      "headline": true
     },
     "focal": {
@@ -1700,9 +1700,9 @@
   },
   {
    "shot_id": "E26_41",
-   "start": 269.06,
-   "end": 282.08,
-   "duration_s": 13.02,
+   "start": 255.477,
+   "end": 264.71,
+   "duration_s": 9.233,
    "narration": {
     "cue_id": "E26_043"
    },
@@ -1715,7 +1715,7 @@
       0.1,
       0.8
      ],
-     "out": 13.02,
+     "out": 9.233,
      "claim": "C12",
      "valueText": "1948"
     },
@@ -1738,9 +1738,9 @@
   },
   {
    "shot_id": "E26_42",
-   "start": 282.08,
-   "end": 295.24,
-   "duration_s": 13.16,
+   "start": 264.71,
+   "end": 279.27,
+   "duration_s": 14.56,
    "narration": {
     "cue_ids": [
      "E26_044",
@@ -1756,7 +1756,7 @@
       0.1,
       0.8
      ],
-     "out": 13.16
+     "out": 14.56
     },
     "focal": {
      "x": 0.5,
@@ -1777,9 +1777,9 @@
   },
   {
    "shot_id": "E26_43",
-   "start": 295.24,
-   "end": 302.26,
-   "duration_s": 7.02,
+   "start": 279.27,
+   "end": 286.19,
+   "duration_s": 6.92,
    "narration": {
     "cue_id": "E26_046"
    },
@@ -1790,7 +1790,7 @@
      "groups": [
       {
        "text": "THE COUNTERPART ACCOUNT",
-       "at": 4.32
+       "at": 4.2
       }
      ],
      "zone": "lower",
@@ -1798,7 +1798,7 @@
       0.05,
       0.9
      ],
-     "out": 7.02,
+     "out": 6.92,
      "headline": true
     },
     "focal": {
@@ -1820,9 +1820,9 @@
   },
   {
    "shot_id": "E26_44",
-   "start": 302.26,
-   "end": 310.28,
-   "duration_s": 8.02,
+   "start": 286.19,
+   "end": 295.19,
+   "duration_s": 9.0,
    "narration": {
     "cue_id": "E26_047"
    },
@@ -1835,7 +1835,7 @@
       0.0,
       0.45
      ],
-     "out": 8.02,
+     "out": 9.0,
      "sync": {
       "cue": "E26_047",
       "word": "Ninety-five"
@@ -1844,10 +1844,10 @@
     "label": {
      "text": "COUNTERPART \u00b7 AMERICAN AGREEMENT",
      "reveal": [
-      0.96,
-      1.41
+      1.08,
+      1.53
      ],
-     "out": 8.02
+     "out": 9.0
     },
     "focal": {
      "x": 0.5,
@@ -1870,7 +1870,7 @@
        "y": 0
       },
       {
-       "at": 8.02,
+       "at": 9.0,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1886,9 +1886,9 @@
   },
   {
    "shot_id": "E26_45",
-   "start": 310.28,
-   "end": 314.88,
-   "duration_s": 4.6,
+   "start": 295.19,
+   "end": 300.47,
+   "duration_s": 5.28,
    "narration": {
     "cue_id": "E26_048"
    },
@@ -1901,7 +1901,7 @@
       0.1,
       0.8
      ],
-     "out": 4.6,
+     "out": 5.28,
      "claim": "C13",
      "valueText": "5%"
     },
@@ -1924,9 +1924,9 @@
   },
   {
    "shot_id": "E26_46",
-   "start": 314.88,
-   "end": 322.34,
-   "duration_s": 7.46,
+   "start": 300.47,
+   "end": 308.99,
+   "duration_s": 8.52,
    "narration": {
     "cue_id": "E26_049"
    },
@@ -1945,7 +1945,7 @@
       0.05,
       0.9
      ],
-     "out": 7.46,
+     "out": 8.52,
      "headline": true
     },
     "focal": {
@@ -1967,9 +1967,9 @@
   },
   {
    "shot_id": "E26_47",
-   "start": 322.34,
-   "end": 324.64,
-   "duration_s": 2.3,
+   "start": 308.99,
+   "end": 311.51,
+   "duration_s": 2.52,
    "narration": {
     "cue_id": "E26_050"
    },
@@ -1988,7 +1988,7 @@
       0.05,
       0.9
      ],
-     "out": 2.3,
+     "out": 2.52,
      "headline": true
     },
     "focal": {
@@ -2010,9 +2010,9 @@
   },
   {
    "shot_id": "E26_48",
-   "start": 324.64,
-   "end": 333.62,
-   "duration_s": 8.98,
+   "start": 311.51,
+   "end": 320.99,
+   "duration_s": 9.48,
    "narration": {
     "cue_ids": [
      "E26_051",
@@ -2028,7 +2028,7 @@
       0.1,
       0.8
      ],
-     "out": 8.98,
+     "out": 9.48,
      "claim": "C14",
      "valueText": "16"
     },
@@ -2051,9 +2051,9 @@
   },
   {
    "shot_id": "E26_49",
-   "start": 333.62,
-   "end": 340.18,
-   "duration_s": 6.56,
+   "start": 320.99,
+   "end": 328.31,
+   "duration_s": 7.32,
    "narration": {
     "cue_id": "E26_053"
    },
@@ -2065,7 +2065,7 @@
       0.1,
       0.5
      ],
-     "out": 6.56
+     "out": 7.32
     },
     "camera_move": "push-in",
     "focus": {
@@ -2085,9 +2085,9 @@
   },
   {
    "shot_id": "E26_50",
-   "start": 340.18,
-   "end": 349.52,
-   "duration_s": 9.34,
+   "start": 328.31,
+   "end": 337.89,
+   "duration_s": 9.58,
    "narration": {
     "cue_id": "E26_054"
    },
@@ -2100,7 +2100,7 @@
       0.1,
       0.8
      ],
-     "out": 9.34
+     "out": 9.58
     },
     "focal": {
      "x": 0.68,
@@ -2121,9 +2121,9 @@
   },
   {
    "shot_id": "E26_51",
-   "start": 349.52,
-   "end": 354.68,
-   "duration_s": 5.16,
+   "start": 337.89,
+   "end": 343.89,
+   "duration_s": 6.0,
    "narration": {
     "cue_id": "E26_055"
    },
@@ -2136,7 +2136,7 @@
       0.1,
       0.8
      ],
-     "out": 4.66,
+     "out": 5.5,
      "claim": "C01",
      "valueText": "$13.3"
     },
@@ -2159,9 +2159,9 @@
   },
   {
    "shot_id": "E26_52",
-   "start": 354.68,
-   "end": 360.54,
-   "duration_s": 5.86,
+   "start": 343.89,
+   "end": 350.63,
+   "duration_s": 6.74,
    "narration": {
     "cue_id": "E26_056"
    },
@@ -2174,7 +2174,7 @@
       0.1,
       0.8
      ],
-     "out": 5.86,
+     "out": 6.74,
      "claim": "C01",
      "valueText": "$13,325.8"
     },
@@ -2197,9 +2197,9 @@
   },
   {
    "shot_id": "E26_53",
-   "start": 360.54,
-   "end": 375.006,
-   "duration_s": 14.466,
+   "start": 350.63,
+   "end": 367.813,
+   "duration_s": 17.183,
    "narration": {
     "cue_ids": [
      "E26_057",
@@ -2249,7 +2249,7 @@
       0.1,
       3.0
      ],
-     "out": 14.466
+     "out": 17.183
     },
     "source": "CRS R45079 / USAID country table, $ billions",
     "title": {
@@ -2258,7 +2258,7 @@
       0.1,
       0.4
      ],
-     "out": 14.466
+     "out": 17.183
     }
    },
    "asset_id": "grain-01",
@@ -2268,9 +2268,9 @@
   },
   {
    "shot_id": "E26_54",
-   "start": 375.006,
-   "end": 382.646,
-   "duration_s": 7.64,
+   "start": 367.813,
+   "end": 376.593,
+   "duration_s": 8.78,
    "narration": {
     "cue_id": "E26_062"
    },
@@ -2280,10 +2280,10 @@
      "text": "$11.82B",
      "claim": "C16",
      "reveal": [
-      3.315,
-      3.765
+      3.709,
+      4.159
      ],
-     "out": 7.64,
+     "out": 8.78,
      "sync": {
       "cue": "E26_062",
       "word": "eleven"
@@ -2292,10 +2292,10 @@
     "label": {
      "text": "GRANTS \u00b7 $1.51B LOANS",
      "reveal": [
-      4.06,
-      4.51
+      4.76,
+      5.21
      ],
-     "out": 7.64
+     "out": 8.78
     },
     "focal": {
      "x": 0.5,
@@ -2318,7 +2318,7 @@
        "y": 0
       },
       {
-       "at": 7.64,
+       "at": 8.78,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2326,17 +2326,17 @@
      ]
     }
    },
-   "asset_id": "capitol-03",
+   "asset_id": "marshall-03",
    "asset": {
-    "file": "capitol-03.jpg"
+    "file": "marshall-03.jpg"
    },
    "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_55",
-   "start": 382.646,
-   "end": 393.946,
-   "duration_s": 11.3,
+   "start": 376.593,
+   "end": 388.813,
+   "duration_s": 12.22,
    "narration": {
     "cue_ids": [
      "E26_063",
@@ -2358,7 +2358,7 @@
       0.05,
       0.9
      ],
-     "out": 11.3,
+     "out": 12.22,
      "headline": true
     },
     "focal": {
@@ -2380,9 +2380,9 @@
   },
   {
    "shot_id": "E26_56",
-   "start": 393.946,
-   "end": 397.246,
-   "duration_s": 3.3,
+   "start": 388.813,
+   "end": 392.813,
+   "duration_s": 4.0,
    "narration": {
     "cue_id": "E26_065"
    },
@@ -2395,7 +2395,7 @@
       0.1,
       0.8
      ],
-     "out": 3.3,
+     "out": 4.0,
      "claim": "C17",
      "valueText": "$147.5M"
     },
@@ -2418,9 +2418,9 @@
   },
   {
    "shot_id": "E26_57",
-   "start": 397.246,
-   "end": 400.246,
-   "duration_s": 3.0,
+   "start": 392.813,
+   "end": 396.353,
+   "duration_s": 3.54,
    "narration": {
     "cue_id": "E26_066"
    },
@@ -2433,7 +2433,7 @@
       0.1,
       0.8
      ],
-     "out": 3.0,
+     "out": 3.54,
      "claim": "C17",
      "valueText": "$107.3M"
     },
@@ -2456,9 +2456,9 @@
   },
   {
    "shot_id": "E26_58",
-   "start": 400.246,
-   "end": 403.046,
-   "duration_s": 2.8,
+   "start": 396.353,
+   "end": 399.493,
+   "duration_s": 3.14,
    "narration": {
     "cue_id": "E26_067"
    },
@@ -2471,7 +2471,7 @@
       0.1,
       0.8
      ],
-     "out": 2.8,
+     "out": 3.14,
      "claim": "C17",
      "valueText": "$29.3M"
     },
@@ -2494,9 +2494,9 @@
   },
   {
    "shot_id": "E26_59",
-   "start": 403.046,
-   "end": 408.646,
-   "duration_s": 5.6,
+   "start": 399.493,
+   "end": 406.113,
+   "duration_s": 6.62,
    "narration": {
     "cue_id": "E26_068"
    },
@@ -2509,7 +2509,7 @@
       0.1,
       0.8
      ],
-     "out": 5.6,
+     "out": 6.62,
      "claim": "C17",
      "valueText": "$225.1M"
     },
@@ -2532,9 +2532,9 @@
   },
   {
    "shot_id": "E26_60",
-   "start": 408.646,
-   "end": 414.286,
-   "duration_s": 5.64,
+   "start": 406.113,
+   "end": 412.613,
+   "duration_s": 6.5,
    "narration": {
     "cue_id": "E26_069"
    },
@@ -2544,10 +2544,10 @@
      "text": "$706.7M",
      "claim": "C17",
      "reveal": [
-      3.14,
-      3.59
+      3.44,
+      3.89
      ],
-     "out": 5.64,
+     "out": 6.5,
      "sync": {
       "cue": "E26_069",
       "word": "about"
@@ -2559,7 +2559,7 @@
       0.0,
       0.45
      ],
-     "out": 5.64
+     "out": 6.5
     },
     "focal": {
      "x": 0.5,
@@ -2582,7 +2582,7 @@
        "y": 0
       },
       {
-       "at": 5.64,
+       "at": 6.5,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2598,9 +2598,9 @@
   },
   {
    "shot_id": "E26_61",
-   "start": 414.286,
-   "end": 424.486,
-   "duration_s": 10.2,
+   "start": 412.613,
+   "end": 424.473,
+   "duration_s": 11.86,
    "narration": {
     "cue_id": "E26_070"
    },
@@ -2611,7 +2611,7 @@
      "groups": [
       {
        "text": "A TRADING SYSTEM, NOT A BENEFIT",
-       "at": 0.2
+       "at": 0.4
       }
      ],
      "zone": "lower",
@@ -2619,7 +2619,7 @@
       0.05,
       0.9
      ],
-     "out": 10.2,
+     "out": 11.86,
      "headline": true
     },
     "focal": {
@@ -2641,9 +2641,9 @@
   },
   {
    "shot_id": "E26_62",
-   "start": 424.486,
-   "end": 431.466,
-   "duration_s": 6.98,
+   "start": 424.473,
+   "end": 431.513,
+   "duration_s": 7.04,
    "narration": {
     "cue_id": "E26_071"
    },
@@ -2653,10 +2653,10 @@
      "text": "50%",
      "claim": "C18",
      "reveal": [
-      1.28,
-      1.73
+      1.12,
+      1.57
      ],
-     "out": 6.98,
+     "out": 7.04,
      "sync": {
       "cue": "E26_071",
       "word": "half"
@@ -2665,10 +2665,10 @@
     "label": {
      "text": "FOOD \u00b7 FEED \u00b7 FERTILIZER \u00b7 FUEL",
      "reveal": [
-      2.24,
-      2.69
+      2.22,
+      2.67
      ],
-     "out": 6.98
+     "out": 7.04
     },
     "focal": {
      "x": 0.5,
@@ -2691,7 +2691,7 @@
        "y": 0
       },
       {
-       "at": 6.98,
+       "at": 7.04,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2707,9 +2707,9 @@
   },
   {
    "shot_id": "E26_63",
-   "start": 431.466,
-   "end": 439.006,
-   "duration_s": 7.54,
+   "start": 431.513,
+   "end": 441.293,
+   "duration_s": 9.78,
    "narration": {
     "cue_id": "E26_072"
    },
@@ -2722,7 +2722,7 @@
       0.1,
       0.8
      ],
-     "out": 7.54,
+     "out": 9.78,
      "claim": "C18",
      "valueText": "50%"
     },
@@ -2745,9 +2745,9 @@
   },
   {
    "shot_id": "E26_64",
-   "start": 439.006,
-   "end": 450.372,
-   "duration_s": 11.366,
+   "start": 441.293,
+   "end": 451.937,
+   "duration_s": 10.644,
    "narration": {
     "cue_ids": [
      "E26_073",
@@ -2783,7 +2783,7 @@
       0.1,
       3.0
      ],
-     "out": 11.366
+     "out": 10.644
     },
     "source": "DeLong 1991 composition, percent of aid",
     "title": {
@@ -2792,7 +2792,7 @@
       0.1,
       0.4
      ],
-     "out": 11.366
+     "out": 10.644
     }
    },
    "asset_id": "grain-03",
@@ -2802,9 +2802,9 @@
   },
   {
    "shot_id": "E26_65",
-   "start": 450.372,
-   "end": 463.552,
-   "duration_s": 13.18,
+   "start": 451.937,
+   "end": 467.137,
+   "duration_s": 15.2,
    "narration": {
     "cue_ids": [
      "E26_076",
@@ -2817,10 +2817,10 @@
      "text": "139",
      "claim": "C20",
      "reveal": [
-      4.122,
-      4.572
+      4.766,
+      5.216
      ],
-     "out": 13.18,
+     "out": 15.2,
      "sync": {
       "cue": "E26_077",
       "word": "thirty-nine"
@@ -2829,10 +2829,10 @@
     "label": {
      "text": "APPROVED PROJECTS \u00b7 $2.25 BILLION COST",
      "reveal": [
-      4.92,
-      5.37
+      5.8,
+      6.25
      ],
-     "out": 13.18
+     "out": 15.2
     },
     "focal": {
      "x": 0.5,
@@ -2855,7 +2855,7 @@
        "y": 0
       },
       {
-       "at": 13.18,
+       "at": 15.2,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2871,9 +2871,9 @@
   },
   {
    "shot_id": "E26_66",
-   "start": 463.552,
-   "end": 466.112,
-   "duration_s": 2.56,
+   "start": 467.137,
+   "end": 470.097,
+   "duration_s": 2.96,
    "narration": {
     "cue_id": "E26_078"
    },
@@ -2892,7 +2892,7 @@
       0.05,
       0.9
      ],
-     "out": 2.56,
+     "out": 2.96,
      "headline": true
     },
     "focal": {
@@ -2914,9 +2914,9 @@
   },
   {
    "shot_id": "E26_67",
-   "start": 466.112,
-   "end": 478.072,
-   "duration_s": 11.96,
+   "start": 470.097,
+   "end": 482.377,
+   "duration_s": 12.28,
    "narration": {
     "cue_ids": [
      "E26_079",
@@ -2932,7 +2932,7 @@
       0.1,
       0.8
      ],
-     "out": 11.96,
+     "out": 12.28,
      "claim": "C21",
      "valueText": "$350M"
     },
@@ -2955,9 +2955,9 @@
   },
   {
    "shot_id": "E26_68",
-   "start": 478.072,
-   "end": 487.252,
-   "duration_s": 9.18,
+   "start": 482.377,
+   "end": 492.317,
+   "duration_s": 9.94,
    "narration": {
     "cue_ids": [
      "E26_081",
@@ -2970,10 +2970,10 @@
      "text": "50%",
      "claim": "C22",
      "reveal": [
-      6.565,
-      7.015
+      7.314,
+      7.764
      ],
-     "out": 9.18,
+     "out": 9.94,
      "sync": {
       "cue": "E26_082",
       "word": "fifty"
@@ -2982,10 +2982,10 @@
     "label": {
      "text": "OF QUOTAS GONE \u00b7 END OF 1949",
      "reveal": [
-      5.4,
-      5.85
+      6.14,
+      6.59
      ],
-     "out": 9.18
+     "out": 9.94
     },
     "focal": {
      "x": 0.5,
@@ -3008,7 +3008,7 @@
        "y": 0
       },
       {
-       "at": 9.18,
+       "at": 9.94,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3024,9 +3024,9 @@
   },
   {
    "shot_id": "E26_69",
-   "start": 487.252,
-   "end": 496.732,
-   "duration_s": 9.48,
+   "start": 492.317,
+   "end": 502.177,
+   "duration_s": 9.86,
    "narration": {
     "cue_ids": [
      "E26_083",
@@ -3042,7 +3042,7 @@
       0.1,
       0.8
      ],
-     "out": 9.48,
+     "out": 9.86,
      "claim": "C22",
      "valueText": "75%"
     },
@@ -3065,9 +3065,9 @@
   },
   {
    "shot_id": "E26_70",
-   "start": 496.732,
-   "end": 502.592,
-   "duration_s": 5.86,
+   "start": 502.177,
+   "end": 508.617,
+   "duration_s": 6.44,
    "narration": {
     "cue_id": "E26_085"
    },
@@ -3086,7 +3086,7 @@
       0.05,
       0.9
      ],
-     "out": 5.86,
+     "out": 6.44,
      "headline": true
     },
     "focal": {
@@ -3108,9 +3108,9 @@
   },
   {
    "shot_id": "E26_71",
-   "start": 502.592,
-   "end": 509.692,
-   "duration_s": 7.1,
+   "start": 508.617,
+   "end": 516.397,
+   "duration_s": 7.78,
    "narration": {
     "cue_id": "E26_086"
    },
@@ -3120,10 +3120,10 @@
      "text": "30%",
      "claim": "C23",
      "reveal": [
-      1.29,
-      1.74
+      1.452,
+      1.902
      ],
-     "out": 7.1,
+     "out": 7.78,
      "sync": {
       "cue": "E26_086",
       "word": "thirty"
@@ -3135,7 +3135,7 @@
       0.6,
       1.05
      ],
-     "out": 7.1
+     "out": 7.78
     },
     "focal": {
      "x": 0.5,
@@ -3158,7 +3158,7 @@
        "y": 0
       },
       {
-       "at": 7.1,
+       "at": 7.78,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3174,9 +3174,9 @@
   },
   {
    "shot_id": "E26_72",
-   "start": 509.692,
-   "end": 517.092,
-   "duration_s": 7.4,
+   "start": 516.397,
+   "end": 525.677,
+   "duration_s": 9.28,
    "narration": {
     "cue_ids": [
      "E26_087",
@@ -3189,10 +3189,10 @@
      "text": "35%",
      "claim": "C23",
      "reveal": [
-      2.45,
-      2.9
+      2.591,
+      3.041
      ],
-     "out": 7.4,
+     "out": 9.28,
      "sync": {
       "cue": "E26_087",
       "word": "thirty-five"
@@ -3201,10 +3201,10 @@
     "label": {
      "text": "INDUSTRY ABOVE 1938 \u00b7 END OF 1951",
      "reveal": [
-      3.3,
-      3.75
+      3.457,
+      3.907
      ],
-     "out": 7.4
+     "out": 9.28
     },
     "focal": {
      "x": 0.5,
@@ -3227,7 +3227,7 @@
        "y": 0
       },
       {
-       "at": 7.4,
+       "at": 9.28,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3235,17 +3235,17 @@
      ]
     }
    },
-   "asset_id": "r2-steel",
+   "asset_id": "mp-fr-05",
    "asset": {
-    "file": "r2-steel.jpg"
+    "file": "mp-fr-05.jpg"
    },
-   "credit": "Bundesarchiv"
+   "credit": "U.S. Department of State / USAID"
   },
   {
    "shot_id": "E26_73",
-   "start": 517.092,
-   "end": 527.697,
-   "duration_s": 10.605,
+   "start": 525.677,
+   "end": 536.0,
+   "duration_s": 10.323,
    "narration": {
     "cue_id": "E26_089"
    },
@@ -3255,10 +3255,10 @@
      "text": "11%",
      "claim": "C23",
      "reveal": [
-      2.944,
-      3.394
+      2.886,
+      3.336
      ],
-     "out": 10.605,
+     "out": 10.323,
      "sync": {
       "cue": "E26_089",
       "word": "eleven"
@@ -3270,7 +3270,7 @@
       0.0,
       0.45
      ],
-     "out": 10.605
+     "out": 10.323
     },
     "focal": {
      "x": 0.5,
@@ -3293,7 +3293,7 @@
        "y": 0
       },
       {
-       "at": 10.605,
+       "at": 10.323,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3309,9 +3309,9 @@
   },
   {
    "shot_id": "E26_74",
-   "start": 527.697,
-   "end": 532.317,
-   "duration_s": 4.62,
+   "start": 536.0,
+   "end": 541.4,
+   "duration_s": 5.4,
    "narration": {
     "cue_id": "E26_090"
    },
@@ -3324,7 +3324,7 @@
       0.1,
       0.8
      ],
-     "out": 4.62,
+     "out": 5.4,
      "claim": "C24",
      "valueText": "+33%"
     },
@@ -3347,9 +3347,9 @@
   },
   {
    "shot_id": "E26_75",
-   "start": 532.317,
-   "end": 540.997,
-   "duration_s": 8.68,
+   "start": 541.4,
+   "end": 550.82,
+   "duration_s": 9.42,
    "narration": {
     "cue_id": "E26_091"
    },
@@ -3381,7 +3381,7 @@
       0.1,
       3.0
      ],
-     "out": 8.68
+     "out": 9.42
     },
     "source": "CRS R45079 dollar deficit, $ billions",
     "title": {
@@ -3390,7 +3390,7 @@
       0.1,
       0.4
      ],
-     "out": 8.68
+     "out": 9.42
     }
    },
    "asset_id": "shipyard-04",
@@ -3400,9 +3400,9 @@
   },
   {
    "shot_id": "E26_76",
-   "start": 540.997,
-   "end": 545.557,
-   "duration_s": 4.56,
+   "start": 550.82,
+   "end": 555.62,
+   "duration_s": 4.8,
    "narration": {
     "cue_id": "E26_092"
    },
@@ -3412,10 +3412,10 @@
      "text": "20%",
      "claim": "C24",
      "reveal": [
-      1.14,
-      1.59
+      1.2,
+      1.65
      ],
-     "out": 4.56,
+     "out": 4.8,
      "sync": {
       "cue": "E26_092",
       "word": "twenty"
@@ -3427,7 +3427,7 @@
       0.0,
       0.45
      ],
-     "out": 4.56
+     "out": 4.8
     },
     "focal": {
      "x": 0.5,
@@ -3450,7 +3450,7 @@
        "y": 0
       },
       {
-       "at": 4.56,
+       "at": 4.8,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3466,9 +3466,9 @@
   },
   {
    "shot_id": "E26_77",
-   "start": 545.557,
-   "end": 550.617,
-   "duration_s": 5.06,
+   "start": 555.62,
+   "end": 560.78,
+   "duration_s": 5.16,
    "narration": {
     "cue_ids": [
      "E26_093",
@@ -3490,7 +3490,7 @@
       0.05,
       0.9
      ],
-     "out": 5.06,
+     "out": 5.16,
      "headline": true
     },
     "focal": {
@@ -3512,9 +3512,9 @@
   },
   {
    "shot_id": "E26_78",
-   "start": 550.617,
-   "end": 561.317,
-   "duration_s": 10.7,
+   "start": 560.78,
+   "end": 571.86,
+   "duration_s": 11.08,
    "narration": {
     "cue_id": "E26_095"
    },
@@ -3533,7 +3533,7 @@
       0.05,
       0.9
      ],
-     "out": 10.7,
+     "out": 11.08,
      "headline": true
     },
     "focal": {
@@ -3555,9 +3555,9 @@
   },
   {
    "shot_id": "E26_79",
-   "start": 561.317,
-   "end": 566.897,
-   "duration_s": 5.58,
+   "start": 571.86,
+   "end": 577.28,
+   "duration_s": 5.42,
    "narration": {
     "cue_id": "E26_096"
    },
@@ -3570,7 +3570,7 @@
       0.1,
       0.8
      ],
-     "out": 5.58,
+     "out": 5.42,
      "claim": "C27",
      "valueText": "1958"
     },
@@ -3593,9 +3593,9 @@
   },
   {
    "shot_id": "E26_80",
-   "start": 566.897,
-   "end": 574.977,
-   "duration_s": 8.08,
+   "start": 577.28,
+   "end": 585.4,
+   "duration_s": 8.12,
    "narration": {
     "cue_id": "E26_097"
    },
@@ -3614,7 +3614,7 @@
       0.05,
       0.9
      ],
-     "out": 8.08,
+     "out": 8.12,
      "headline": true
     },
     "focal": {
@@ -3636,9 +3636,9 @@
   },
   {
    "shot_id": "E26_81",
-   "start": 574.977,
-   "end": 585.857,
-   "duration_s": 10.88,
+   "start": 585.4,
+   "end": 600.32,
+   "duration_s": 14.92,
    "narration": {
     "cue_id": "E26_098"
    },
@@ -3648,10 +3648,10 @@
      "title": "31 DECEMBER 1951",
      "subline": "ENDED SIX MONTHS EARLY",
      "reveal": [
-      1.4,
-      2.1
+      0.1,
+      0.8
      ],
-     "out": 10.88,
+     "out": 14.92,
      "claim": "C25",
      "valueText": "31"
     },
@@ -3674,9 +3674,9 @@
   },
   {
    "shot_id": "E26_82",
-   "start": 585.857,
-   "end": 593.437,
-   "duration_s": 7.58,
+   "start": 600.32,
+   "end": 608.44,
+   "duration_s": 8.12,
    "narration": {
     "cue_id": "E26_099"
    },
@@ -3695,7 +3695,7 @@
       0.05,
       0.9
      ],
-     "out": 7.58,
+     "out": 8.12,
      "headline": true
     },
     "focal": {
@@ -3717,9 +3717,9 @@
   },
   {
    "shot_id": "E26_83",
-   "start": 593.437,
-   "end": 600.657,
-   "duration_s": 7.22,
+   "start": 608.44,
+   "end": 616.32,
+   "duration_s": 7.88,
    "narration": {
     "cue_id": "E26_100"
    },
@@ -3738,7 +3738,7 @@
       0.05,
       0.9
      ],
-     "out": 7.22,
+     "out": 7.88,
      "headline": true
     },
     "focal": {
@@ -3760,9 +3760,9 @@
   },
   {
    "shot_id": "E26_84",
-   "start": 600.657,
-   "end": 608.09,
-   "duration_s": 7.433,
+   "start": 616.32,
+   "end": 623.25,
+   "duration_s": 6.93,
    "narration": {
     "cue_ids": [
      "E26_101",
@@ -3776,7 +3776,7 @@
      "groups": [
       {
        "text": "THE RECEIPTS WERE THE POINT",
-       "at": 0.82
+       "at": 0.78
       }
      ],
      "zone": "lower",
@@ -3784,7 +3784,7 @@
       0.05,
       0.9
      ],
-     "out": 7.433,
+     "out": 6.93,
      "headline": true
     },
     "focal": {
@@ -3806,8 +3806,8 @@
   },
   {
    "shot_id": "E26_85",
-   "start": 608.09,
-   "end": 614.59,
+   "start": 623.25,
+   "end": 629.75,
    "duration_s": 6.5,
    "narration": {
     "cue_ids": []

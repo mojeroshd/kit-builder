@@ -129,7 +129,7 @@ def loudnorm_two_pass_wav(src, dst):
 
 def main():
     digest = hashlib.sha256(NARRATION.read_bytes()).hexdigest()
-    if digest != ("52356d24583f5e1b89a1f2fe631cda3e3575c518e9bd34910b1d1b5929221d45"):
+    if digest != ("62506d608312c7e02ccdd2945d15c2b6f4ae670c7ab439c65f54f37a0eb19b8a"):
         raise SystemExit(f"narration master sha mismatch: {digest}")
     tracks = music_bed.verified_tracks(Path(MUSIC_PICK["path"]).parent)
     idx = [t["file"] for t in tracks].index(MUSIC_PICK["track_file"])
@@ -200,10 +200,13 @@ def main():
     # (300.73-302.33 s), ducks back under part 2 by 304.0 s.
     _t = np.arange(len(bed_full)) / SR
     _env = np.ones(len(bed_full))
-    _up = np.clip((_t - 276.4) / 0.8, 0, 1)
-    _down = np.clip((281.5 - _t) / 1.6, 0, 1)
+    _up = np.clip((_t - 262.3) / 0.8, 0, 1)
+    _down = np.clip((267.5 - _t) / 1.6, 0, 1)
     _env = 1.0 + (10 ** (6.0 / 20.0) - 1.0) * np.minimum(_up, _down)
     bed_full = bed_full * _env
+    # End fade-out (r3 fix): bed fades to silence over final 4s
+    _fade = np.clip((EPISODE_S - _t) / 4.0, 0, 1) ** 1.5
+    bed_full = bed_full * _fade
     narr_cat = narr_full
     bed_cat = bed_full
     for _f in (BED_WAV, narr_full_w, bed_full_w):
