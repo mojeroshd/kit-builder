@@ -7,7 +7,7 @@
   "status": "done",
   "evidence": {
    "artifact": "build/preflight-record.json",
-   "sha256": "07812899384729ccfdee86117d2617ee7665cb6fa58cc1d390039d2c8ecc7f37"
+   "sha256": "91ef3d6e575a95f8c4dc580b201d853f58f11a244177c251a55e9636ac5403d3"
   }
  },
  "motion_checklist": {
@@ -28,7 +28,7 @@
   "status": "done",
   "evidence": {
    "artifact": "build/samples-manifest.json",
-   "sha256": "bb5b3503a804a95cbce93293afb61f385b3caca039bb550494b3d0a116c3fb69"
+   "sha256": "c2ff63f8466d18eb495de2dcb9092170678e2e4d58e5135bb6021af49bcb163e"
   }
  },
  "factual_pass": {
