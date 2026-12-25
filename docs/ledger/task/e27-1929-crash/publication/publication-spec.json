@@ -1,0 +1,56 @@
+{
+ "title": "The Banker Who Sold America the 1929 Crash",
+ "description": "In 1929, one banker told America to buy stocks on borrowed money — then quietly walked away before the crash. That is the legend. The record says something stranger.\n\nCharles Mitchell, president of National City Bank, did not slip away before the fall. He stayed, he bought, he borrowed — and four years later, Senate counsel Ferdinand Pecora made him read the receipts out loud: the sales machine that steered depositors into securities, the $3,481,732 in management-fund profits, the interest-free morale loans for officers while clerks kept paying, and the 18,300 shares sold to his own wife to erase his 1929 tax bill.\n\nTime And Ledger is a documentary series on the history of American money, told from the documents, not the legends.",
+ "chapters": [
+  {
+   "time": "0:00",
+   "title": "The hook"
+  },
+  {
+   "time": "0:36",
+   "title": "The salesman"
+  },
+  {
+   "time": "2:39",
+   "title": "The borrowed-money machine"
+  },
+  {
+   "time": "4:48",
+   "title": "Black October"
+  },
+  {
+   "time": "5:54",
+   "title": "Two kinds of rescue"
+  },
+  {
+   "time": "7:26",
+   "title": "The receipts"
+  },
+  {
+   "time": "8:54",
+   "title": "What changed"
+  }
+ ],
+ "sources": [
+  "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+  "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+  "https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf",
+  "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt",
+  "https://www.oscn.net/applications/oscn/deliverdocument.asp?citeid=423181",
+  "https://www.federalreservehistory.org/-/media/Project/FedHistory/FedHistory/Documents/essaysPDFs/Banking-Act-of-1933-GlassSteagall--Federal-Reserve-History.pdf"
+ ],
+ "tags": [
+  "1929 crash",
+  "charles mitchell",
+  "sunshine charlie",
+  "stock market crash 1929",
+  "pecora hearings",
+  "national city bank",
+  "wall street history",
+  "great depression",
+  "margin buying",
+  "economic history",
+  "documentary"
+ ],
+ "pinned_comment": "Mitchell didn't walk away before the crash — he stayed, bought in the October 24 bankers' pool, then sold shares to his wife after the crash to erase his tax bill. Which part of the record surprised you most?"
+}

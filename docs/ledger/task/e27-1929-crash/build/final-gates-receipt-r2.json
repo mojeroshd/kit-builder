@@ -1,0 +1,32 @@
+{
+ "argv": [
+  "TOOLCHAIN/FROZEN_FORMAT_V1/tools/final_gates.py",
+  "--plan-frames",
+  "17883",
+  "--receipt-out",
+  "docs/ledger/task/e27-1929-crash/build/final-gates-receipt-r2.json",
+  "runtime/e27/render/film-r2/final.mp4"
+ ],
+ "checker_sha256": {
+  "counter_film_check": "f1e1853e39226b0c6cdd644570e54ec7134330e0f8d7892cd573687b8288938e",
+  "final_gates": "f8150a593f01f38d2afa3bdb9723f0ccb46542dc856323e5b56755c24b6152a3",
+  "unexpected_text_scan": "6bfbd6e100df0ce35a936777c045e5588e46e00234469e9c7f988360605fd628"
+ },
+ "exit_code": 0,
+ "fails": [],
+ "film_sha256": "a57584ee9a576f4239c59765dcc0f860d0ca245667248950648c5169778feb11",
+ "plan_frames": 17883,
+ "receipt_version": 1,
+ "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
+ "tool": "final_gates",
+ "verdicts": {
+  "av_parity": "PASS",
+  "black": "PASS",
+  "frame_count": "PASS",
+  "loudness": "PASS",
+  "media": "PASS",
+  "silence": "PASS",
+  "small_speaker_check": "NOT_RUN",
+  "unexpected_text_scan": "NOT_RUN"
+ }
+}
