@@ -545,7 +545,7 @@
       {
        "from": "1895",
        "to": "1896",
-       "label": "5\u20134 DECISION",
+       "label": "5-4 DECISION",
        "cue": "E28_012",
        "anchor": "five votes to four",
        "anchor_onset_s": 1.16,
@@ -1353,7 +1353,7 @@
      "out": 3.14
     },
     "value": {
-     "text": "318\u201314",
+     "text": "318-14",
      "claim": "C03",
      "reveal": [
       0.976,
@@ -3260,7 +3260,7 @@
     },
     "source": "Revenue Act 1918",
     "title": {
-     "text": "RETURNS: 357,598 \u2192 4.4M",
+     "text": "RETURNS: 357,598 TO 4.4M",
      "reveal": [
       0.1,
       0.4
@@ -3349,7 +3349,7 @@
     },
     "source": "IRS historical highlights",
     "title": {
-     "text": "REVENUE: $28M \u2192 $1.128B \u00b7 40\u00d7",
+     "text": "REVENUE: $28M TO $1.128B (40X)",
      "reveal": [
       0.1,
       0.4
@@ -3909,7 +3909,7 @@
     },
     "source": "IRS historical highlights",
     "title": {
-     "text": "TAXPAYERS: 7M \u2192 42M",
+     "text": "TAXPAYERS: 7M TO 42M",
      "reveal": [
       0.1,
       0.4
