@@ -1718,8 +1718,8 @@
      "scaleTo": 1.14,
      "txFrom": -6,
      "txTo": 6,
-     "tyFrom": 16,
-     "tyTo": 16
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "card": {
      "title": "CERTIFIED \u00b7 25 FEB 1913",
@@ -1843,8 +1843,8 @@
      "scaleTo": 1.14,
      "txFrom": -6,
      "txTo": 6,
-     "tyFrom": 16,
-     "tyTo": 16
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "card": {
      "title": "CORDELL HULL",
@@ -3434,8 +3434,8 @@
      "scaleTo": 1.14,
      "txFrom": -4,
      "txTo": 4,
-     "tyFrom": 16,
-     "tyTo": 16
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "card": {
      "title": "ANDREW MELLON",
