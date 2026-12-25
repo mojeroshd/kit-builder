@@ -18,7 +18,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -62,11 +62,11 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -103,13 +103,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.2,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -145,13 +145,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.2,
-     "scaleTo": 1.05,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -228,15 +228,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.2,
-     "scaleTo": 1.05,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 3,
-     "tyTo": -3
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "CIVIL WAR TAX",
@@ -270,15 +270,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": -3,
-     "tyTo": 3
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "1894",
@@ -313,15 +313,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.0,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 3,
-     "tyTo": -3
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "5 TO 4",
@@ -357,7 +357,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -440,13 +440,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.2,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -567,15 +567,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.2,
-     "scaleTo": 1.05,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 3,
-     "tyTo": -3
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "AT THE COUNTER",
@@ -609,15 +609,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": -3,
-     "tyTo": 3
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "WEALTH ESCAPES",
@@ -733,11 +733,11 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -860,15 +860,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.2,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": -3,
-     "tyTo": 3
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "THE VOTES",
@@ -943,15 +943,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": -3,
-     "tyTo": 3
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "NO RATE, NO FLOOR",
@@ -985,15 +985,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.0,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 3,
-     "tyTo": -3
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "NO EXEMPTION",
@@ -1027,7 +1027,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1237,15 +1237,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.2,
-     "scaleTo": 1.05,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 3,
-     "tyTo": -3
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "1913 RATES",
@@ -1324,15 +1324,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.0,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 3,
-     "tyTo": -3
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "THE GATE",
@@ -1407,11 +1407,11 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -1536,15 +1536,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.2,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": -3,
-     "tyTo": 3
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "357,598 RETURNS",
@@ -1580,15 +1580,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.2,
-     "scaleTo": 1.05,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 3,
-     "tyTo": -3
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "ITS JUST SHARE",
@@ -1621,15 +1621,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": -3,
-     "tyTo": 3
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "LARGE INCOMES",
@@ -1663,15 +1663,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.0,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 3,
-     "tyTo": -3
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "FORM 1040",
@@ -1748,11 +1748,11 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -1831,13 +1831,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.2,
-     "scaleTo": 1.05,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1916,15 +1916,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.2,
-     "scaleTo": 1.05,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 3,
-     "tyTo": -3
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "NOT LOCKED IN",
@@ -2041,7 +2041,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2085,11 +2085,11 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -2126,13 +2126,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.2,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2168,13 +2168,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.2,
-     "scaleTo": 1.05,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2210,15 +2210,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.2,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": -3,
-     "tyTo": 3
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "REVENUE RISES",
@@ -2335,15 +2335,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.0,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 3,
-     "tyTo": -3
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "1925: 25%",
@@ -2378,7 +2378,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2713,7 +2713,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2755,11 +2755,11 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -2796,13 +2796,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.2,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2838,13 +2838,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.2,
-     "scaleTo": 1.05,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2925,15 +2925,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.2,
-     "scaleTo": 1.05,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 3,
-     "tyTo": -3
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "INTO THE PAYCHECK",
@@ -2967,15 +2967,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": -3,
-     "tyTo": 3
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "94% TOP RATE",
@@ -3093,11 +3093,11 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -3135,13 +3135,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.2,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3218,15 +3218,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.2,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": -3,
-     "tyTo": 3
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "THE 1% WAS REAL",
@@ -3305,15 +3305,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": -3,
-     "tyTo": 3
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "NO CEILING",
@@ -3347,15 +3347,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.0,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 3,
-     "tyTo": -3
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "LATER CONGRESSES",
@@ -3389,7 +3389,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -3472,13 +3472,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.2,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3514,13 +3514,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.2,
-     "scaleTo": 1.05,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
