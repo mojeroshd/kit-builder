@@ -44,15 +44,15 @@
         "render_complete": {
           "evidence": {
             "artifact": "build/full-render-record.json",
-            "sha256": "303bc87f69f539d06b8da8d86cc7143c8d4c89d6250e1413c5e83dfbf2884657"
+            "sha256": "8183c4b0209f6d3d69e7df88c9a1faa3f0b258c188396c01e66a974b41fd6a49"
           },
           "status": "done"
         }
       },
-      "prev_digest": "a40b12014f57e80d479f10ccce1cfca5ad7ac39310556fc41e953b7a2cb738cd",
+      "prev_digest": "5c4766aa979d3d19edd83c9e72ea683182158bbc7f7013d88767f0690ef01b3c",
       "recorded_by": "agent",
       "sealed_on": "2026-12-25T04:54:34+00:00",
-      "sha256": "303bc87f69f539d06b8da8d86cc7143c8d4c89d6250e1413c5e83dfbf2884657"
+      "sha256": "8183c4b0209f6d3d69e7df88c9a1faa3f0b258c188396c01e66a974b41fd6a49"
     },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
@@ -98,14 +98,14 @@
         "sample_built": {
           "evidence": {
             "artifact": "build/samples-manifest.json",
-            "sha256": "bb5b3503a804a95cbce93293afb61f385b3caca039bb550494b3d0a116c3fb69"
+            "sha256": "c2ff63f8466d18eb495de2dcb9092170678e2e4d58e5135bb6021af49bcb163e"
           },
           "status": "done"
         },
         "scenes_built": {
           "evidence": {
             "artifact": "build/preflight-record.json",
-            "sha256": "07812899384729ccfdee86117d2617ee7665cb6fa58cc1d390039d2c8ecc7f37"
+            "sha256": "91ef3d6e575a95f8c4dc580b201d853f58f11a244177c251a55e9636ac5403d3"
           },
           "status": "done"
         }
@@ -113,9 +113,9 @@
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "07812899384729ccfdee86117d2617ee7665cb6fa58cc1d390039d2c8ecc7f37"
+        "sha256": "91ef3d6e575a95f8c4dc580b201d853f58f11a244177c251a55e9636ac5403d3"
       },
-      "prev_digest": "d9b50d7ab30a0e8e3419d5a6aa2464e3875fa2e67846afedd4e67e2f16f0afa5",
+      "prev_digest": "b91a0f36a08bc2a0c5338bf4d499bb78680324009551f8694f79b311ddfbd03b",
       "recorded_by": "agent",
       "seal_diff": {
         "asset_overrides": [],
@@ -141,7 +141,7 @@
         ]
       },
       "sealed_on": "2026-12-25T04:31:05+00:00",
-      "sha256": "26128568ed15eb57e3c3b9c166483149aef2695e53dfb31091a63eef6b59692c"
+      "sha256": "06888bad11e8c07152819d803fd72eb7c4c55a86275c9cc65ef03c0ad5d5d2f3"
     },
     "text_lock": {
       "artifact": "narration.md",
@@ -233,5 +233,5 @@
       "sha256": "3737698ead36bf2c5e832b8dd4303b1010751f4713b61f6d02effbf21f4a1c28"
     }
   },
-  "state_sha256": "ec1bc6be569e19f7346c1934db214007b57a6f76b84196a7d2690a102a936949"
+  "state_sha256": "386df67ba4fdf0b123da5e995ac1c57f008f37c5e97fd34466da2e9b045db7ef"
 }
