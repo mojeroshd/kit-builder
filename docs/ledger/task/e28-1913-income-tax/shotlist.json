@@ -4355,7 +4355,7 @@
      "scaleTo": 1.1,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": -3,
+     "tyFrom": 3,
      "tyTo": 3
     },
     "card": {
