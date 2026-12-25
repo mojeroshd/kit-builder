@@ -12,7 +12,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "HOOK",
-   "sha256": "570bf531dd0377bcd0a2f6d66308c819cffb01559df167480647f88572780e88"
+   "sha256": "f0d1f7291af8f9b914d7d50df2f6be71330131afddc35d5e106d3b915d90f20e"
   },
   "e28-002-p061": {
    "file": "p061.jpg",
@@ -40,7 +40,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "LEGEND",
-   "sha256": "80858a5f0c13480046085ace72ccc2aff36e595cf52f31bcf9314f00f5924d10"
+   "sha256": "0e4950fea2fdce71d250225fc94262a230f24a170f6a918ee2c5092f6bf8e9c4"
   },
   "e28-004-d03-gate": {
    "file": "d03-gate.jpg",
@@ -54,7 +54,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "GATE",
-   "sha256": "7ce43a8cf257acb911c5bf4acdb92699e236296ec56971237c31014bcc0fffd6"
+   "sha256": "a239f2d0846c502fac0c08bbe0c943ed24f968acfba336249dccd0edbd2f7cc6"
   },
   "e28-005-p106": {
    "file": "p106.jpg",
@@ -82,7 +82,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "PAYCHECK",
-   "sha256": "a7193216dc0422714a8700fb4c9620f258aa85e0134374660df83a3e53d175e8"
+   "sha256": "0b4b8e165fcb455cfcf540bd1624cc15e5157b52715b87f78453ae9509dcce94"
   },
   "e28-007-d25-civilwar": {
    "file": "d25-civilwar.jpg",
@@ -96,7 +96,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "CIVILWAR",
-   "sha256": "69454b53f9777688722928684aa52e5e9f1b8c6e1d88b4d44de48d1208c43edd"
+   "sha256": "e912eb8fe709997d1f1a032c4656b1a4544e65fddbbcb30ce8f3f9868bd3ba3a"
   },
   "e28-008-p083": {
    "file": "p083.jpg",
@@ -124,7 +124,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "1894",
-   "sha256": "b34626d08419edeca55906ee2cbdf3f4ac267a57e6fa2986b7c173440ff86697"
+   "sha256": "cfc04ac4d56694f75ba9c884ce74a5ee5d9b8e84d475f690f1caff5f5c187534"
   },
   "e28-010-p004": {
    "file": "p004.jpg",
@@ -152,7 +152,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "POLLOCK",
-   "sha256": "f09c7491e0559cdd200d4ad917390f8a4c1c47d960aaa2d02577e68b8b030e5d"
+   "sha256": "1445b1fe4841e2bb0ca86e3640f6de8587363b515c659570eddc8aafb6010bd5"
   },
   "e28-012-p002": {
    "file": "p002.jpg",
@@ -180,7 +180,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "DIRECT",
-   "sha256": "233b4fd7c20fddc573b1b02d9f41544c2983901f7e66fbd21c65085f0d2c4d0d"
+   "sha256": "b6dbec7a2778c56f11fbf92a034a75ad0312bf43f7ead62104faf9190cced084"
   },
   "e28-014-p102": {
    "file": "p102.jpg",
@@ -250,7 +250,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "TARIFF",
-   "sha256": "1dc90e9402cc95a6a3d8595eaeea597bcc9dbd9ce4376264d6ffa908971afa72"
+   "sha256": "861ee7ebf1449845de54150563b9e2274ae1fd4312a855e48e9729dfbd5375d8"
   },
   "e28-019-p013": {
    "file": "p013.jpg",
@@ -278,7 +278,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "WEALTH",
-   "sha256": "286ce5c60b889cb8b58be7ea4c0504e74f9e51b3a60702e31a380d42359b37fe"
+   "sha256": "b2245434ed86d8079b055f8420379f92dfc4e4431cc50b7ed7cab5168fe23b66"
   },
   "e28-021-p015": {
    "file": "p015.jpg",
@@ -306,7 +306,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "18YEARS",
-   "sha256": "8e5724f0267491cf2838a4f7eb389f2e80d5ff9d6584a742c81e39ddfa910f4b"
+   "sha256": "a4022304131f42a42dd11afc99583c5a1790c33ad6e770e125755ebe1d6fba6b"
   },
   "e28-023-p065": {
    "file": "p065.jpg",
@@ -348,7 +348,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "1909",
-   "sha256": "188442c854f23c637872f7ae7ba9e170eb12a221e974d34d60271d3e71b12381"
+   "sha256": "595b1bc829c0217e60083ecb1b4e7b488d637623ab913dc45c4b14474e73fb63"
   },
   "e28-026-p093": {
    "file": "p093.jpg",
@@ -404,7 +404,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "VOTES",
-   "sha256": "72d15f4c0de6293635da1720f3e73bacc61365b5037667be21278d1ee1728f54"
+   "sha256": "ef11f12e0fa28caf8df1f599caac312e51dd16645a25603cb44def292cb8e704"
   },
   "e28-030-p089": {
    "file": "p089.jpg",
@@ -432,7 +432,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "AMENDMENT",
-   "sha256": "bb5b5c686f6c73628198e9110d0ea7803d6bca7d488ffc336839983d5af7814f"
+   "sha256": "df0abda969f6b13156dee7027cfc733c7cdd3c4fe9b7a61d6c15fc1febbca330"
   },
   "e28-032-p090": {
    "file": "p090.jpg",
@@ -488,7 +488,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "RATIFY",
-   "sha256": "c3118f73fe130346f96bd267bd34893e4bf6396ae354d5feb8a918791f8def45"
+   "sha256": "e0aa91af3750190dbb39a750b8b989186a306887e92673f6b5e3a3aedde6f2db"
   },
   "e28-036-p060": {
    "file": "p060.jpg",
@@ -558,7 +558,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "RATES1913",
-   "sha256": "8a682038882d7e13a69501f7964e1a53ddde3d9c6f105e39842d9c2a733ae5c0"
+   "sha256": "92953b327e719777a1b045b57d576ecfecfd66062789ebfdfa1360e97c9e1443"
   },
   "e28-041-d11-exempt": {
    "file": "d11-exempt.jpg",
@@ -572,7 +572,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "EXEMPT",
-   "sha256": "51addba95f85f915a534b0c32556bdc146243964193e33b2b86bc94bc71661b6"
+   "sha256": "0db1e4f45536744279c844757367139018717f1b4878be214ee5e8a0ab9b293d"
   },
   "e28-042-p107": {
    "file": "p107.jpg",
@@ -614,7 +614,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "RETURNS1913",
-   "sha256": "e1fd74aab3d52f0c5f6e9e7ccf67fc6b0265d74f7905e7b4a3841f1c58126ed5"
+   "sha256": "c6c201aa955c48c9db6ce893760f3ccc700761568b287e051a9b44966bc163fc"
   },
   "e28-045-p036": {
    "file": "p036.jpg",
@@ -642,7 +642,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "FORM",
-   "sha256": "b4888c6faf305efe2462b3b9a16333ef292ced2ae28c0b578aa2c0bb1f700136"
+   "sha256": "75d34d1ec067b5c208e04030ea932401619d334d9dcfb769f69994675f3f34bb"
   },
   "e28-047-d14-penalty": {
    "file": "d14-penalty.jpg",
@@ -656,7 +656,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "PENALTY",
-   "sha256": "71d5558ffd0c7409e39a77e9da909585f7e01451b7f848a6677fed7c902d3042"
+   "sha256": "748131dc2b76d71304b90a7f759e7b880011ed58575339e8d980cdbd98c0b875"
   },
   "e28-048-p044": {
    "file": "p044.jpg",
@@ -684,7 +684,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "HULL",
-   "sha256": "c9ae5c9cb14d3682d495de4f9d8e524e97ccdd60b11c177abf1cdacc137cf2b8"
+   "sha256": "d9fe1d6cd84c6771df6c0f503b1c5f0bc7275711644b831c606ca43106b63a0d"
   },
   "e28-050-p064": {
    "file": "p064.jpg",
@@ -712,7 +712,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "BRUSHABER",
-   "sha256": "71170491e5ed378f18d645b1403c7ca82955c5b4a4e614e54b8d7dc2e57dea0d"
+   "sha256": "317c0ea6a98bacfc27b33886c78ebfd2e47480dd4494dbf6788e1559ff39be50"
   },
   "e28-052-d32-ww1": {
    "file": "d32-ww1.jpg",
@@ -726,7 +726,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "WW1",
-   "sha256": "f927290251662b218a3ccffa27ea83bea7252940cd5c788ce966247c1f21a504"
+   "sha256": "84ce8057b89ed2fd018fdf7974542225e2e887a4ba60fb7f6570b378e249de12"
   },
   "e28-053-p022": {
    "file": "p022.jpg",
@@ -796,7 +796,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "TOPRATES",
-   "sha256": "8482bc0a79a52c0d5b93b29bf9cbf8d049c7362e4bdae249b6369b4d6527f875"
+   "sha256": "f9cb67fe4ca76bc9a4a62164445c4d20f6b64cf8f8209b1ebe9a77f9d1798d7b"
   },
   "e28-058-d16-exempt1917": {
    "file": "d16-exempt1917.jpg",
@@ -810,7 +810,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "EXEMPT1917",
-   "sha256": "1b12324646eebad6e871594fb682b2a2416248e7924715ed956ae017c9919873"
+   "sha256": "e929564109ed185ecca4ed5a1806d16e425c5b9fbc9151c350c87122ca1c4de6"
   },
   "e28-059-d17-returns": {
    "file": "d17-returns.jpg",
@@ -824,7 +824,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "RETURNS",
-   "sha256": "f1a17d4ab102b0d2c3769f6ba8b9c832258cb7e10e33e8ab3d7ef2ed90bcfdff"
+   "sha256": "0a3b25d0a9ce8b5fb58b770840855624108d7ad36161566f76b01817695b311d"
   },
   "e28-060-d18-revenue": {
    "file": "d18-revenue.jpg",
@@ -838,7 +838,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "REVENUE",
-   "sha256": "1928f160cc6ec64429f2dbf2685d50128cb8d7d60c6abd8c10ed263e15a29ec2"
+   "sha256": "a3637941a73f4dd62d9fcfe9c9ec81e19f4286772a661f714c92406cfdb97d03"
   },
   "e28-061-d33-pattern": {
    "file": "d33-pattern.jpg",
@@ -852,7 +852,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "PATTERN",
-   "sha256": "95df8f359419cbb192d6efbcd69694f8898f09f0d8ed9e470a24db7ecd556999"
+   "sha256": "c03f81f216d034eb9e4df3f22e85e11f7e924070f13f32666cbb28c88926a48c"
   },
   "e28-062-p037": {
    "file": "p037.jpg",
@@ -880,7 +880,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "MELLON",
-   "sha256": "98264fa73d6ae6b8445b3140e1c2646d42c183fa1f37888019da535b120c2fde"
+   "sha256": "5cd5c628cd3920a306f64622d2e50289647c1af8548ce69c423d77d04efce8e7"
   },
   "e28-064-p057": {
    "file": "p057.jpg",
@@ -908,7 +908,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "TAXPAYERS",
-   "sha256": "491bc866b1fd5a2a7941ee158d84b0cc3a53848f1fb950f95acc8a156443c252"
+   "sha256": "a963ada9bf49eb000e90a05b5909519ddf765f7ad70455188b2f0ef7291a1aa7"
   },
   "e28-066-d34-lumpsum": {
    "file": "d34-lumpsum.jpg",
@@ -922,7 +922,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "LUMPSUM",
-   "sha256": "a973bd42eb3e3b05d5b6f2000e4df25b84d5b9e4cc38cfc00bc72f015c2327a6"
+   "sha256": "4e0ef41bbddc23e695cb8ebb48256c7f5346518ae496491252d79ed449a675ba"
   },
   "e28-067-d35-ruml": {
    "file": "d35-ruml.jpg",
@@ -936,7 +936,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "RUML",
-   "sha256": "fdea5b8f393a6e0a2e64e7dee5f84f1416da75a06aa94d3f6e29a5d30bbd882a"
+   "sha256": "931d6589a89f2ac64bc2631b46178e62a5554888e217a63b51160fe25a06e998"
   },
   "e28-068-p030": {
    "file": "p030.jpg",
@@ -978,7 +978,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "WITHHOLD",
-   "sha256": "62ca239264e18f09d2ce46c9cdc8115dea0d9797d7b8f9dfddc41673409aa90a"
+   "sha256": "02885544cea67ba616422f6795c77b9008e8fa11282deb92252de15daf02af8d"
   },
   "e28-071-p034": {
    "file": "p034.jpg",
@@ -1006,7 +1006,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "94",
-   "sha256": "f6d59c2d30f28f6dce9c5c821a3123f9fea4f025f123c23725a2dba14cb7e26a"
+   "sha256": "b8d5272e2257ccbfd641388944b951e9f2603d65375cd06dd9446f34788334e2"
   },
   "e28-073-d38-stayed": {
    "file": "d38-stayed.jpg",
@@ -1020,7 +1020,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "STAYED",
-   "sha256": "6e2a5017405adaa85d3a51a0f9fed40bab8631afbb1b6afe37aef640b368fe94"
+   "sha256": "7e99e533b9cfbc9e69594fd5d8709207417ed8351a54a195beaff583531db21f"
   },
   "e28-074-d36-mass": {
    "file": "d36-mass.jpg",
@@ -1034,7 +1034,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "MASS",
-   "sha256": "d8fa9602404c072f7337d30753d4b9dbddc5b547bb56ea01e9a7c93a388ba0f0"
+   "sha256": "0c15d266de0b2b6f397e5f43f5a1f8c7413daca2a8d50a264fc2e339c135844d"
   },
   "e28-075-d39-door": {
    "file": "d39-door.jpg",
@@ -1048,7 +1048,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "DOOR",
-   "sha256": "68237f5b7dc02f34bc017a287ae558f4291e2c4bea12786d4d17b7e855d02d05"
+   "sha256": "fbae3facd8f6545b76d67fa021fab2477e73ba443097ac95a9d93e3c1b8c0262"
   },
   "e28-076-d40-revenue-share": {
    "file": "d40-revenue-share.jpg",
@@ -1062,7 +1062,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "REVENUE SHARE",
-   "sha256": "8b212b016b66880144f23dee96f715f27ce04b9a1767451e2623045b11df1109"
+   "sha256": "9a153c175cb1148ab8fbdc12bf7a5838b5f270ec96d037b60ccc748079d8130f"
   },
   "e28-077-d23-close": {
    "file": "d23-close.jpg",
@@ -1076,7 +1076,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "CLOSE",
-   "sha256": "8114e560aff8cc029aa39f84b0c7299fe6ed98045c02697c32202a7f2e899b38"
+   "sha256": "63b37a432778d50426d56dd0c31757054c35e328660eb27a260eb24251a0581c"
   },
   "e28-078-p078": {
    "file": "p078.jpg",
@@ -1174,7 +1174,7 @@
    "license_provenance": "own work",
    "source_page_url": "",
    "subject": "BONUS",
-   "sha256": "88ce3deec11aa56de71ac6ce5d6579db27681b51b5b13b6f52d4b3eb30f143af"
+   "sha256": "1d2bd2518a2371e1454260591a0e8ea136f02ba8d01041771f4cc98ed2c227c3"
   }
  },
  "arkivism_searched": "N",
