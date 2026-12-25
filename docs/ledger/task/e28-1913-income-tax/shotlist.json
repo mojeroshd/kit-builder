@@ -1,13 +1,13 @@
 {
  "episode": "E28",
  "fps": 30,
- "timing_status": "from narration-alignment.json master 568.81s (mp3 sha256 2abc3a2a) fix1 P1-fix1c+P2-fix1a",
+ "timing_status": "from narration-alignment.json master 569.29s (mp3 sha256 2a8ecd60) fix2 P1-fix2+P2-fix2",
  "shots": [
   {
    "shot_id": "E28_01",
-   "start": 0,
-   "end": 10.34,
-   "duration_s": 10.34,
+   "start": 0.0,
+   "end": 10.46,
+   "duration_s": 10.46,
    "narration": {
     "cue_id": "E28_001",
     "cue_ids": [
@@ -35,7 +35,7 @@
       0.1,
       0.8
      ],
-     "out": 10.34
+     "out": 10.46
     }
    },
    "asset_id": "e28-001-d01-hook",
@@ -46,9 +46,9 @@
   },
   {
    "shot_id": "E28_02",
-   "start": 10.34,
-   "end": 16.8,
-   "duration_s": 6.46,
+   "start": 10.46,
+   "end": 16.52,
+   "duration_s": 6.06,
    "narration": {
     "cue_id": "E28_002",
     "cue_ids": [
@@ -77,7 +77,7 @@
       0.1,
       0.8
      ],
-     "out": 6.46
+     "out": 6.06
     }
    },
    "asset_id": "e28-002-d02-legend",
@@ -88,9 +88,9 @@
   },
   {
    "shot_id": "E28_03",
-   "start": 16.8,
-   "end": 23.58,
-   "duration_s": 6.78,
+   "start": 16.52,
+   "end": 22.24,
+   "duration_s": 5.72,
    "narration": {
     "cue_id": "E28_004",
     "cue_ids": [
@@ -118,7 +118,7 @@
       0.1,
       0.8
      ],
-     "out": 6.78
+     "out": 5.72
     }
    },
    "asset_id": "e28-003-d03-gate",
@@ -129,9 +129,9 @@
   },
   {
    "shot_id": "E28_04",
-   "start": 23.58,
-   "end": 33.34,
-   "duration_s": 9.76,
+   "start": 22.24,
+   "end": 30.9,
+   "duration_s": 8.66,
    "narration": {
     "cue_id": "E28_005",
     "cue_ids": [
@@ -160,7 +160,7 @@
       0.1,
       0.8
      ],
-     "out": 9.76
+     "out": 8.66
     }
    },
    "asset_id": "e28-004-p028",
@@ -171,9 +171,9 @@
   },
   {
    "shot_id": "E28_05",
-   "start": 33.34,
-   "end": 42.32,
-   "duration_s": 8.98,
+   "start": 30.9,
+   "end": 38.78,
+   "duration_s": 7.88,
    "narration": {
     "cue_id": "E28_007",
     "cue_ids": [
@@ -202,7 +202,7 @@
       0.1,
       0.8
      ],
-     "out": 8.98
+     "out": 7.88
     }
    },
    "asset_id": "e28-005-p106",
@@ -213,9 +213,9 @@
   },
   {
    "shot_id": "E28_06",
-   "start": 42.32,
-   "end": 49.28,
-   "duration_s": 6.96,
+   "start": 38.78,
+   "end": 45.08,
+   "duration_s": 6.3,
    "narration": {
     "cue_id": "E28_009",
     "cue_ids": [
@@ -243,7 +243,7 @@
       0.1,
       0.8
      ],
-     "out": 6.96
+     "out": 6.3
     }
    },
    "asset_id": "e28-006-d25-civilwar",
@@ -254,9 +254,9 @@
   },
   {
    "shot_id": "E28_07",
-   "start": 49.28,
-   "end": 59.7,
-   "duration_s": 10.42,
+   "start": 45.08,
+   "end": 54.06,
+   "duration_s": 8.98,
    "narration": {
     "cue_id": "E28_010",
     "cue_ids": [
@@ -285,7 +285,7 @@
       0.1,
       0.8
      ],
-     "out": 10.42
+     "out": 8.98
     }
    },
    "asset_id": "e28-007-d26-1894",
@@ -296,9 +296,9 @@
   },
   {
    "shot_id": "E28_08",
-   "start": 59.7,
-   "end": 65.2,
-   "duration_s": 5.5,
+   "start": 54.06,
+   "end": 58.34,
+   "duration_s": 4.28,
    "narration": {
     "cue_id": "E28_012",
     "cue_ids": [
@@ -326,7 +326,7 @@
       0.1,
       0.8
      ],
-     "out": 5.5
+     "out": 4.28
     }
    },
    "asset_id": "e28-008-d04-pollock",
@@ -337,9 +337,9 @@
   },
   {
    "shot_id": "E28_09",
-   "start": 65.2,
-   "end": 74.54,
-   "duration_s": 9.34,
+   "start": 58.34,
+   "end": 67.32,
+   "duration_s": 8.98,
    "narration": {
     "cue_id": "E28_013",
     "cue_ids": [
@@ -368,7 +368,7 @@
       0.1,
       0.8
      ],
-     "out": 9.34
+     "out": 8.98
     }
    },
    "asset_id": "e28-009-d05-direct",
@@ -379,9 +379,9 @@
   },
   {
    "shot_id": "E28_10",
-   "start": 74.54,
-   "end": 87.05,
-   "duration_s": 12.51,
+   "start": 67.32,
+   "end": 77.67,
+   "duration_s": 10.35,
    "narration": {
     "cue_id": "E28_015",
     "cue_ids": [
@@ -410,7 +410,7 @@
       0.1,
       0.8
      ],
-     "out": 12.51
+     "out": 10.35
     }
    },
    "asset_id": "e28-010-p083",
@@ -421,9 +421,9 @@
   },
   {
    "shot_id": "E28_11",
-   "start": 87.05,
-   "end": 91.47,
-   "duration_s": 4.42,
+   "start": 77.67,
+   "end": 81.37,
+   "duration_s": 3.7,
    "narration": {
     "cue_id": "E28_017",
     "cue_ids": [
@@ -451,7 +451,7 @@
       0.1,
       0.8
      ],
-     "out": 4.42
+     "out": 3.7
     }
    },
    "asset_id": "e28-011-d27-18years",
@@ -462,9 +462,9 @@
   },
   {
    "shot_id": "E28_12",
-   "start": 91.47,
-   "end": 98.77,
-   "duration_s": 7.3,
+   "start": 81.37,
+   "end": 87.57,
+   "duration_s": 6.2,
    "narration": {
     "cue_id": "E28_018",
     "cue_ids": [
@@ -493,7 +493,7 @@
       0.1,
       0.8
      ],
-     "out": 7.3
+     "out": 6.2
     }
    },
    "asset_id": "e28-012-p014",
@@ -504,9 +504,9 @@
   },
   {
    "shot_id": "E28_13",
-   "start": 98.77,
-   "end": 103.97,
-   "duration_s": 5.2,
+   "start": 87.57,
+   "end": 91.57,
+   "duration_s": 4.0,
    "narration": {
     "cue_id": "E28_020",
     "cue_ids": [
@@ -534,7 +534,7 @@
       0.1,
       0.8
      ],
-     "out": 5.2
+     "out": 4.0
     }
    },
    "asset_id": "e28-013-p102",
@@ -545,9 +545,9 @@
   },
   {
    "shot_id": "E28_14",
-   "start": 103.97,
-   "end": 114.13,
-   "duration_s": 10.16,
+   "start": 91.57,
+   "end": 101.67,
+   "duration_s": 10.1,
    "narration": {
     "cue_id": "E28_021",
     "cue_ids": [
@@ -576,7 +576,7 @@
       0.1,
       0.8
      ],
-     "out": 10.16
+     "out": 10.1
     }
    },
    "asset_id": "e28-014-d06-tariff",
@@ -587,9 +587,9 @@
   },
   {
    "shot_id": "E28_15",
-   "start": 114.13,
-   "end": 123.93,
-   "duration_s": 9.8,
+   "start": 101.67,
+   "end": 110.39,
+   "duration_s": 8.72,
    "narration": {
     "cue_id": "E28_023",
     "cue_ids": [
@@ -618,7 +618,7 @@
       0.1,
       0.8
      ],
-     "out": 9.8
+     "out": 8.72
     }
    },
    "asset_id": "e28-015-d28-wealth",
@@ -629,9 +629,9 @@
   },
   {
    "shot_id": "E28_16",
-   "start": 123.93,
-   "end": 127.79,
-   "duration_s": 3.86,
+   "start": 110.39,
+   "end": 113.87,
+   "duration_s": 3.48,
    "narration": {
     "cue_id": "E28_025",
     "cue_ids": [
@@ -659,7 +659,7 @@
       0.1,
       0.8
      ],
-     "out": 3.86
+     "out": 3.48
     }
    },
    "asset_id": "e28-016-p109",
@@ -670,9 +670,9 @@
   },
   {
    "shot_id": "E28_17",
-   "start": 127.79,
-   "end": 133.15,
-   "duration_s": 5.36,
+   "start": 113.87,
+   "end": 119.41,
+   "duration_s": 5.54,
    "narration": {
     "cue_id": "E28_026",
     "cue_ids": [
@@ -701,7 +701,7 @@
       0.1,
       0.8
      ],
-     "out": 5.36
+     "out": 5.54
     }
    },
    "asset_id": "e28-017-p090",
@@ -712,9 +712,9 @@
   },
   {
    "shot_id": "E28_18",
-   "start": 133.15,
-   "end": 138.69,
-   "duration_s": 5.54,
+   "start": 119.41,
+   "end": 125.71,
+   "duration_s": 6.3,
    "narration": {
     "cue_id": "E28_028",
     "cue_ids": [
@@ -742,7 +742,7 @@
       0.1,
       0.8
      ],
-     "out": 5.54
+     "out": 6.3
     }
    },
    "asset_id": "e28-018-d29-1909",
@@ -753,9 +753,9 @@
   },
   {
    "shot_id": "E28_19",
-   "start": 138.69,
-   "end": 147.71,
-   "duration_s": 9.02,
+   "start": 125.71,
+   "end": 135.85,
+   "duration_s": 10.14,
    "narration": {
     "cue_id": "E28_029",
     "cue_ids": [
@@ -784,7 +784,7 @@
       0.1,
       0.8
      ],
-     "out": 9.02
+     "out": 10.14
     }
    },
    "asset_id": "e28-019-p065",
@@ -795,9 +795,9 @@
   },
   {
    "shot_id": "E28_20",
-   "start": 147.71,
-   "end": 155.78,
-   "duration_s": 8.07,
+   "start": 135.85,
+   "end": 144.33,
+   "duration_s": 8.48,
    "narration": {
     "cue_id": "E28_031",
     "cue_ids": [
@@ -826,7 +826,7 @@
       0.1,
       0.8
      ],
-     "out": 8.07
+     "out": 8.48
     }
    },
    "asset_id": "e28-020-p093",
@@ -837,9 +837,9 @@
   },
   {
    "shot_id": "E28_21",
-   "start": 155.78,
-   "end": 158.76,
-   "duration_s": 2.98,
+   "start": 144.33,
+   "end": 147.47,
+   "duration_s": 3.14,
    "narration": {
     "cue_id": "E28_033",
     "cue_ids": [
@@ -867,7 +867,7 @@
       0.1,
       0.8
      ],
-     "out": 2.98
+     "out": 3.14
     }
    },
    "asset_id": "e28-021-d08-votes",
@@ -878,14 +878,13 @@
   },
   {
    "shot_id": "E28_22",
-   "start": 158.76,
-   "end": 171.7,
-   "duration_s": 12.94,
+   "start": 147.47,
+   "end": 158.33,
+   "duration_s": 10.86,
    "narration": {
     "cue_id": "E28_034",
     "cue_ids": [
-     "E28_034",
-     "E28_035"
+     "E28_034"
     ]
    },
    "template": "PhotoCard",
@@ -909,7 +908,7 @@
       0.1,
       0.8
      ],
-     "out": 12.94
+     "out": 10.86
     }
    },
    "asset_id": "e28-022-p089",
@@ -920,12 +919,13 @@
   },
   {
    "shot_id": "E28_23",
-   "start": 171.7,
-   "end": 172.98,
-   "duration_s": 1.28,
+   "start": 158.33,
+   "end": 162.41,
+   "duration_s": 4.08,
    "narration": {
-    "cue_id": "E28_036",
+    "cue_id": "E28_035",
     "cue_ids": [
+     "E28_035",
      "E28_036"
     ]
    },
@@ -950,7 +950,7 @@
       0.1,
       0.8
      ],
-     "out": 1.28
+     "out": 4.08
     }
    },
    "asset_id": "e28-023-d07-amendment",
@@ -961,9 +961,9 @@
   },
   {
    "shot_id": "E28_24",
-   "start": 172.98,
-   "end": 177.04,
-   "duration_s": 4.06,
+   "start": 162.41,
+   "end": 167.41,
+   "duration_s": 5.0,
    "narration": {
     "cue_id": "E28_037",
     "cue_ids": [
@@ -992,7 +992,7 @@
       0.1,
       0.8
      ],
-     "out": 4.06
+     "out": 5.0
     }
    },
    "asset_id": "e28-024-p091",
@@ -1003,9 +1003,9 @@
   },
   {
    "shot_id": "E28_25",
-   "start": 177.04,
-   "end": 188.02,
-   "duration_s": 10.98,
+   "start": 167.41,
+   "end": 179.57,
+   "duration_s": 12.16,
    "narration": {
     "cue_id": "E28_039",
     "cue_ids": [
@@ -1034,7 +1034,7 @@
       0.1,
       0.8
      ],
-     "out": 10.98
+     "out": 12.16
     }
    },
    "asset_id": "e28-025-d09-ratify",
@@ -1045,9 +1045,9 @@
   },
   {
    "shot_id": "E28_26",
-   "start": 188.02,
-   "end": 193.2,
-   "duration_s": 5.18,
+   "start": 179.57,
+   "end": 185.05,
+   "duration_s": 5.48,
    "narration": {
     "cue_id": "E28_041",
     "cue_ids": [
@@ -1075,7 +1075,7 @@
       0.1,
       0.8
      ],
-     "out": 5.18
+     "out": 5.48
     }
    },
    "asset_id": "e28-026-p082",
@@ -1086,9 +1086,9 @@
   },
   {
    "shot_id": "E28_27",
-   "start": 193.2,
-   "end": 198.38,
-   "duration_s": 5.18,
+   "start": 185.05,
+   "end": 190.83,
+   "duration_s": 5.78,
    "narration": {
     "cue_id": "E28_042",
     "cue_ids": [
@@ -1117,7 +1117,7 @@
       0.1,
       0.8
      ],
-     "out": 5.18
+     "out": 5.78
     }
    },
    "asset_id": "e28-027-p097",
@@ -1128,9 +1128,9 @@
   },
   {
    "shot_id": "E28_28",
-   "start": 198.38,
-   "end": 207.06,
-   "duration_s": 8.68,
+   "start": 190.83,
+   "end": 200.69,
+   "duration_s": 9.86,
    "narration": {
     "cue_id": "E28_044",
     "cue_ids": [
@@ -1159,7 +1159,7 @@
       0.1,
       0.8
      ],
-     "out": 8.68
+     "out": 9.86
     }
    },
    "asset_id": "e28-028-p060",
@@ -1170,9 +1170,9 @@
   },
   {
    "shot_id": "E28_29",
-   "start": 207.06,
-   "end": 210.54,
-   "duration_s": 3.48,
+   "start": 200.69,
+   "end": 204.35,
+   "duration_s": 3.66,
    "narration": {
     "cue_id": "E28_046",
     "cue_ids": [
@@ -1200,7 +1200,7 @@
       0.1,
       0.8
      ],
-     "out": 3.48
+     "out": 3.66
     }
    },
    "asset_id": "e28-029-p072",
@@ -1211,9 +1211,9 @@
   },
   {
    "shot_id": "E28_30",
-   "start": 210.54,
-   "end": 216.54,
-   "duration_s": 6.0,
+   "start": 204.35,
+   "end": 210.47,
+   "duration_s": 6.12,
    "narration": {
     "cue_id": "E28_047",
     "cue_ids": [
@@ -1242,7 +1242,7 @@
       0.1,
       0.8
      ],
-     "out": 6.0
+     "out": 6.12
     }
    },
    "asset_id": "e28-030-d10-rates1913",
@@ -1253,9 +1253,9 @@
   },
   {
    "shot_id": "E28_31",
-   "start": 216.54,
-   "end": 219.48,
-   "duration_s": 2.94,
+   "start": 210.47,
+   "end": 213.97,
+   "duration_s": 3.5,
    "narration": {
     "cue_id": "E28_049",
     "cue_ids": [
@@ -1283,7 +1283,7 @@
       0.1,
       0.8
      ],
-     "out": 2.94
+     "out": 3.5
     }
    },
    "asset_id": "e28-031-p107",
@@ -1294,9 +1294,9 @@
   },
   {
    "shot_id": "E28_32",
-   "start": 219.48,
-   "end": 226.1,
-   "duration_s": 6.62,
+   "start": 213.97,
+   "end": 221.41,
+   "duration_s": 7.44,
    "narration": {
     "cue_id": "E28_050",
     "cue_ids": [
@@ -1325,7 +1325,7 @@
       0.1,
       0.8
      ],
-     "out": 6.62
+     "out": 7.44
     }
    },
    "asset_id": "e28-032-d11-exempt",
@@ -1336,9 +1336,9 @@
   },
   {
    "shot_id": "E28_33",
-   "start": 226.1,
-   "end": 234.17,
-   "duration_s": 8.07,
+   "start": 221.41,
+   "end": 227.69,
+   "duration_s": 6.28,
    "narration": {
     "cue_id": "E28_052",
     "cue_ids": [
@@ -1367,7 +1367,7 @@
       0.1,
       0.8
      ],
-     "out": 8.07
+     "out": 6.28
     }
    },
    "asset_id": "e28-033-p042",
@@ -1378,9 +1378,9 @@
   },
   {
    "shot_id": "E28_34",
-   "start": 234.17,
-   "end": 235.43,
-   "duration_s": 1.26,
+   "start": 227.69,
+   "end": 232.48,
+   "duration_s": 4.79,
    "narration": {
     "cue_id": "E28_054",
     "cue_ids": [
@@ -1408,20 +1408,20 @@
       0.1,
       0.8
      ],
-     "out": 1.26
+     "out": 4.79
     }
    },
-   "asset_id": "e28-034-p013",
+   "asset_id": "e28-034-d41-surtax",
    "asset": {
-    "file": "p013.jpg"
+    "file": "d41-surtax.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_35",
-   "start": 235.43,
-   "end": 244.93,
-   "duration_s": 9.5,
+   "start": 232.48,
+   "end": 241.82,
+   "duration_s": 9.34,
    "narration": {
     "cue_id": "E28_055",
     "cue_ids": [
@@ -1450,7 +1450,7 @@
       0.1,
       0.8
      ],
-     "out": 9.5
+     "out": 9.34
     }
    },
    "asset_id": "e28-035-p036",
@@ -1461,9 +1461,9 @@
   },
   {
    "shot_id": "E28_36",
-   "start": 244.93,
-   "end": 248.05,
-   "duration_s": 3.12,
+   "start": 241.82,
+   "end": 244.86,
+   "duration_s": 3.04,
    "narration": {
     "cue_id": "E28_057",
     "cue_ids": [
@@ -1491,7 +1491,7 @@
       0.1,
       0.8
      ],
-     "out": 3.12
+     "out": 3.04
     }
    },
    "asset_id": "e28-036-p047",
@@ -1502,9 +1502,9 @@
   },
   {
    "shot_id": "E28_37",
-   "start": 248.05,
-   "end": 253.75,
-   "duration_s": 5.7,
+   "start": 244.86,
+   "end": 250.86,
+   "duration_s": 6.0,
    "narration": {
     "cue_id": "E28_058",
     "cue_ids": [
@@ -1533,7 +1533,7 @@
       0.1,
       0.8
      ],
-     "out": 5.7
+     "out": 6.0
     }
    },
    "asset_id": "e28-037-d12-returns1913",
@@ -1544,9 +1544,9 @@
   },
   {
    "shot_id": "E28_38",
-   "start": 253.75,
-   "end": 262.17,
-   "duration_s": 8.42,
+   "start": 250.86,
+   "end": 259.16,
+   "duration_s": 8.3,
    "narration": {
     "cue_id": "E28_060",
     "cue_ids": [
@@ -1575,7 +1575,7 @@
       0.1,
       0.8
      ],
-     "out": 8.42
+     "out": 8.3
     }
    },
    "asset_id": "e28-038-d30-hull",
@@ -1586,9 +1586,9 @@
   },
   {
    "shot_id": "E28_39",
-   "start": 262.17,
-   "end": 267.25,
-   "duration_s": 5.08,
+   "start": 259.16,
+   "end": 265.16,
+   "duration_s": 6.0,
    "narration": {
     "cue_id": "E28_062",
     "cue_ids": [
@@ -1610,26 +1610,26 @@
      "tyTo": 3
     },
     "card": {
-     "title": "HULL",
+     "title": "LARGE INCOMES",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 5.08
+     "out": 6.0
     }
    },
-   "asset_id": "e28-039-p076",
+   "asset_id": "e28-039-d42-hull-large",
    "asset": {
-    "file": "p076.jpg"
+    "file": "d42-hull-large.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_40",
-   "start": 267.25,
-   "end": 270.73,
-   "duration_s": 3.48,
+   "start": 265.16,
+   "end": 268.68,
+   "duration_s": 3.52,
    "narration": {
     "cue_id": "E28_063",
     "cue_ids": [
@@ -1658,7 +1658,7 @@
       0.1,
       0.8
      ],
-     "out": 3.48
+     "out": 3.52
     }
    },
    "asset_id": "e28-040-d13-form",
@@ -1669,9 +1669,9 @@
   },
   {
    "shot_id": "E28_41",
-   "start": 270.73,
-   "end": 275.23,
-   "duration_s": 4.5,
+   "start": 268.68,
+   "end": 273.82,
+   "duration_s": 5.14,
    "narration": {
     "cue_id": "E28_065",
     "cue_ids": [
@@ -1699,7 +1699,7 @@
       0.1,
       0.8
      ],
-     "out": 4.5
+     "out": 5.14
     }
    },
    "asset_id": "e28-041-p044",
@@ -1710,9 +1710,9 @@
   },
   {
    "shot_id": "E28_42",
-   "start": 275.23,
-   "end": 281.67,
-   "duration_s": 6.44,
+   "start": 273.82,
+   "end": 281.72,
+   "duration_s": 7.9,
    "narration": {
     "cue_id": "E28_066",
     "cue_ids": [
@@ -1741,7 +1741,7 @@
       0.1,
       0.8
      ],
-     "out": 6.44
+     "out": 7.9
     }
    },
    "asset_id": "e28-042-d14-penalty",
@@ -1752,9 +1752,9 @@
   },
   {
    "shot_id": "E28_43",
-   "start": 281.67,
-   "end": 289.95,
-   "duration_s": 8.28,
+   "start": 281.72,
+   "end": 288.6,
+   "duration_s": 6.88,
    "narration": {
     "cue_id": "E28_068",
     "cue_ids": [
@@ -1783,20 +1783,20 @@
       0.1,
       0.8
      ],
-     "out": 8.28
+     "out": 6.88
     }
    },
-   "asset_id": "e28-043-p110",
+   "asset_id": "e28-043-p110-cropped",
    "asset": {
-    "file": "p110.jpg"
+    "file": "p110-cropped.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_44",
-   "start": 289.95,
-   "end": 296.17,
-   "duration_s": 6.22,
+   "start": 288.6,
+   "end": 294.16,
+   "duration_s": 5.56,
    "narration": {
     "cue_id": "E28_070",
     "cue_ids": [
@@ -1824,7 +1824,7 @@
       0.1,
       0.8
      ],
-     "out": 6.22
+     "out": 5.56
     }
    },
    "asset_id": "e28-044-d31-brushaber",
@@ -1835,9 +1835,9 @@
   },
   {
    "shot_id": "E28_45",
-   "start": 296.17,
-   "end": 303.55,
-   "duration_s": 7.38,
+   "start": 294.16,
+   "end": 301.52,
+   "duration_s": 7.36,
    "narration": {
     "cue_id": "E28_071",
     "cue_ids": [
@@ -1866,7 +1866,7 @@
       0.1,
       0.8
      ],
-     "out": 7.38
+     "out": 7.36
     }
    },
    "asset_id": "e28-045-p062",
@@ -1877,9 +1877,9 @@
   },
   {
    "shot_id": "E28_46",
-   "start": 303.55,
-   "end": 307.43,
-   "duration_s": 3.88,
+   "start": 301.52,
+   "end": 305.32,
+   "duration_s": 3.8,
    "narration": {
     "cue_id": "E28_073",
     "cue_ids": [
@@ -1907,20 +1907,20 @@
       0.1,
       0.8
      ],
-     "out": 3.88
+     "out": 3.8
     }
    },
-   "asset_id": "e28-046-p098",
+   "asset_id": "e28-046-d43-not-locked",
    "asset": {
-    "file": "p098.jpg"
+    "file": "d43-not-locked.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_47",
-   "start": 307.43,
-   "end": 314.78,
-   "duration_s": 7.35,
+   "start": 305.32,
+   "end": 312.41,
+   "duration_s": 7.09,
    "narration": {
     "cue_id": "E28_074",
     "cue_ids": [
@@ -1949,7 +1949,7 @@
       0.1,
       0.8
      ],
-     "out": 7.35
+     "out": 7.09
     }
    },
    "asset_id": "e28-047-p016",
@@ -1960,9 +1960,9 @@
   },
   {
    "shot_id": "E28_48",
-   "start": 314.78,
-   "end": 323.28,
-   "duration_s": 8.5,
+   "start": 312.41,
+   "end": 320.59,
+   "duration_s": 8.18,
    "narration": {
     "cue_id": "E28_076",
     "cue_ids": [
@@ -1991,7 +1991,7 @@
       0.1,
       0.8
      ],
-     "out": 8.5
+     "out": 8.18
     }
    },
    "asset_id": "e28-048-p022",
@@ -2002,9 +2002,9 @@
   },
   {
    "shot_id": "E28_49",
-   "start": 323.28,
-   "end": 328.22,
-   "duration_s": 4.94,
+   "start": 320.59,
+   "end": 324.83,
+   "duration_s": 4.24,
    "narration": {
     "cue_id": "E28_078",
     "cue_ids": [
@@ -2032,7 +2032,7 @@
       0.1,
       0.8
      ],
-     "out": 4.94
+     "out": 4.24
     }
    },
    "asset_id": "e28-049-d32-ww1",
@@ -2043,9 +2043,9 @@
   },
   {
    "shot_id": "E28_50",
-   "start": 328.22,
-   "end": 336.46,
-   "duration_s": 8.24,
+   "start": 324.83,
+   "end": 332.83,
+   "duration_s": 8.0,
    "narration": {
     "cue_id": "E28_079",
     "cue_ids": [
@@ -2074,7 +2074,7 @@
       0.1,
       0.8
      ],
-     "out": 8.24
+     "out": 8.0
     }
    },
    "asset_id": "e28-050-d16-exempt1917",
@@ -2085,9 +2085,9 @@
   },
   {
    "shot_id": "E28_51",
-   "start": 336.46,
-   "end": 340.34,
-   "duration_s": 3.88,
+   "start": 332.83,
+   "end": 335.01,
+   "duration_s": 2.18,
    "narration": {
     "cue_id": "E28_081",
     "cue_ids": [
@@ -2112,10 +2112,10 @@
      "title": "TOP RATES",
      "subline": "1913 INCOME TAX",
      "reveal": [
-      0.1,
-      0.8
+      0.05,
+      0.35
      ],
-     "out": 3.88
+     "out": 2.18
     }
    },
    "asset_id": "e28-051-d15-toprates",
@@ -2126,9 +2126,9 @@
   },
   {
    "shot_id": "E28_52",
-   "start": 340.34,
-   "end": 351.92,
-   "duration_s": 11.58,
+   "start": 335.01,
+   "end": 346.67,
+   "duration_s": 11.66,
    "narration": {
     "cue_id": "E28_082",
     "cue_ids": [
@@ -2157,7 +2157,7 @@
       0.1,
       0.8
      ],
-     "out": 11.58
+     "out": 11.66
     }
    },
    "asset_id": "e28-052-d17-returns",
@@ -2168,9 +2168,9 @@
   },
   {
    "shot_id": "E28_53",
-   "start": 351.92,
-   "end": 363.94,
-   "duration_s": 12.02,
+   "start": 346.67,
+   "end": 357.01,
+   "duration_s": 10.34,
    "narration": {
     "cue_id": "E28_084",
     "cue_ids": [
@@ -2199,7 +2199,7 @@
       0.1,
       0.8
      ],
-     "out": 12.02
+     "out": 10.34
     }
    },
    "asset_id": "e28-053-d18-revenue",
@@ -2210,9 +2210,9 @@
   },
   {
    "shot_id": "E28_54",
-   "start": 363.94,
-   "end": 366.76,
-   "duration_s": 2.82,
+   "start": 357.01,
+   "end": 360.15,
+   "duration_s": 3.14,
    "narration": {
     "cue_id": "E28_086",
     "cue_ids": [
@@ -2240,7 +2240,7 @@
       0.1,
       0.8
      ],
-     "out": 2.82
+     "out": 3.14
     }
    },
    "asset_id": "e28-054-p021",
@@ -2251,9 +2251,9 @@
   },
   {
    "shot_id": "E28_55",
-   "start": 366.76,
-   "end": 375.6,
-   "duration_s": 8.84,
+   "start": 360.15,
+   "end": 368.59,
+   "duration_s": 8.44,
    "narration": {
     "cue_id": "E28_087",
     "cue_ids": [
@@ -2282,7 +2282,7 @@
       0.1,
       0.8
      ],
-     "out": 8.84
+     "out": 8.44
     }
    },
    "asset_id": "e28-055-p111-mellon",
@@ -2293,9 +2293,9 @@
   },
   {
    "shot_id": "E28_56",
-   "start": 375.6,
-   "end": 385.49,
-   "duration_s": 9.89,
+   "start": 368.59,
+   "end": 379.0,
+   "duration_s": 10.41,
    "narration": {
     "cue_id": "E28_089",
     "cue_ids": [
@@ -2324,7 +2324,7 @@
       0.1,
       0.8
      ],
-     "out": 9.89
+     "out": 10.41
     }
    },
    "asset_id": "e28-056-d19-mellon",
@@ -2335,9 +2335,9 @@
   },
   {
    "shot_id": "E28_57",
-   "start": 385.49,
-   "end": 388.39,
-   "duration_s": 2.9,
+   "start": 379.0,
+   "end": 381.3,
+   "duration_s": 2.3,
    "narration": {
     "cue_id": "E28_091",
     "cue_ids": [
@@ -2362,10 +2362,10 @@
      "title": "THE PATTERN",
      "subline": "1913 INCOME TAX",
      "reveal": [
-      0.1,
-      0.8
+      0.05,
+      0.35
      ],
-     "out": 2.9
+     "out": 2.3
     }
    },
    "asset_id": "e28-057-d33-pattern",
@@ -2376,9 +2376,9 @@
   },
   {
    "shot_id": "E28_58",
-   "start": 388.39,
-   "end": 394.67,
-   "duration_s": 6.28,
+   "start": 381.3,
+   "end": 387.5,
+   "duration_s": 6.2,
    "narration": {
     "cue_id": "E28_092",
     "cue_ids": [
@@ -2407,7 +2407,7 @@
       0.1,
       0.8
      ],
-     "out": 6.28
+     "out": 6.2
     }
    },
    "asset_id": "e28-058-p017",
@@ -2418,9 +2418,9 @@
   },
   {
    "shot_id": "E28_59",
-   "start": 394.67,
-   "end": 398.27,
-   "duration_s": 3.6,
+   "start": 387.5,
+   "end": 390.88,
+   "duration_s": 3.38,
    "narration": {
     "cue_id": "E28_094",
     "cue_ids": [
@@ -2448,7 +2448,7 @@
       0.1,
       0.8
      ],
-     "out": 3.6
+     "out": 3.38
     }
    },
    "asset_id": "e28-059-p026",
@@ -2459,9 +2459,9 @@
   },
   {
    "shot_id": "E28_60",
-   "start": 398.27,
-   "end": 405.89,
-   "duration_s": 7.62,
+   "start": 390.88,
+   "end": 397.78,
+   "duration_s": 6.9,
    "narration": {
     "cue_id": "E28_095",
     "cue_ids": [
@@ -2490,7 +2490,7 @@
       0.1,
       0.8
      ],
-     "out": 7.62
+     "out": 6.9
     }
    },
    "asset_id": "e28-060-p094",
@@ -2501,9 +2501,9 @@
   },
   {
    "shot_id": "E28_61",
-   "start": 405.89,
-   "end": 411.35,
-   "duration_s": 5.46,
+   "start": 397.78,
+   "end": 402.82,
+   "duration_s": 5.04,
    "narration": {
     "cue_id": "E28_097",
     "cue_ids": [
@@ -2532,7 +2532,7 @@
       0.1,
       0.8
      ],
-     "out": 5.46
+     "out": 5.04
     }
    },
    "asset_id": "e28-061-p064",
@@ -2543,9 +2543,9 @@
   },
   {
    "shot_id": "E28_62",
-   "start": 411.35,
-   "end": 413.61,
-   "duration_s": 2.26,
+   "start": 402.82,
+   "end": 405.32,
+   "duration_s": 2.5,
    "narration": {
     "cue_id": "E28_099",
     "cue_ids": [
@@ -2570,10 +2570,10 @@
      "title": "DEPRESSION",
      "subline": "1913 INCOME TAX",
      "reveal": [
-      0.1,
-      0.8
+      0.05,
+      0.35
      ],
-     "out": 2.26
+     "out": 2.5
     }
    },
    "asset_id": "e28-062-p113-breadline",
@@ -2584,9 +2584,9 @@
   },
   {
    "shot_id": "E28_63",
-   "start": 413.61,
-   "end": 424.49,
-   "duration_s": 10.88,
+   "start": 405.32,
+   "end": 414.32,
+   "duration_s": 9.0,
    "narration": {
     "cue_id": "E28_100",
     "cue_ids": [
@@ -2615,7 +2615,7 @@
       0.1,
       0.8
      ],
-     "out": 10.88
+     "out": 9.0
     }
    },
    "asset_id": "e28-063-p119-hoover",
@@ -2626,9 +2626,9 @@
   },
   {
    "shot_id": "E28_64",
-   "start": 424.49,
-   "end": 427.43,
-   "duration_s": 2.94,
+   "start": 414.32,
+   "end": 416.46,
+   "duration_s": 2.14,
    "narration": {
     "cue_id": "E28_102",
     "cue_ids": [
@@ -2653,10 +2653,10 @@
      "title": "WHO PAID",
      "subline": "1913 INCOME TAX",
      "reveal": [
-      0.1,
-      0.8
+      0.05,
+      0.35
      ],
-     "out": 2.94
+     "out": 2.14
     }
    },
    "asset_id": "e28-064-p030",
@@ -2667,9 +2667,9 @@
   },
   {
    "shot_id": "E28_65",
-   "start": 427.43,
-   "end": 440.91,
-   "duration_s": 13.48,
+   "start": 416.46,
+   "end": 428.7,
+   "duration_s": 12.24,
    "narration": {
     "cue_id": "E28_103",
     "cue_ids": [
@@ -2698,7 +2698,7 @@
       0.1,
       0.8
      ],
-     "out": 13.48
+     "out": 12.24
     }
    },
    "asset_id": "e28-065-d20-taxpayers",
@@ -2709,9 +2709,9 @@
   },
   {
    "shot_id": "E28_66",
-   "start": 440.91,
-   "end": 448.15,
-   "duration_s": 7.24,
+   "start": 428.7,
+   "end": 436.24,
+   "duration_s": 7.54,
    "narration": {
     "cue_id": "E28_105",
     "cue_ids": [
@@ -2740,7 +2740,7 @@
       0.1,
       0.8
      ],
-     "out": 7.24
+     "out": 7.54
     }
    },
    "asset_id": "e28-066-d34-lumpsum",
@@ -2751,9 +2751,9 @@
   },
   {
    "shot_id": "E28_67",
-   "start": 448.15,
-   "end": 454.55,
-   "duration_s": 6.4,
+   "start": 436.24,
+   "end": 441.97,
+   "duration_s": 5.73,
    "narration": {
     "cue_id": "E28_107",
     "cue_ids": [
@@ -2781,7 +2781,7 @@
       0.1,
       0.8
      ],
-     "out": 6.4
+     "out": 5.73
     }
    },
    "asset_id": "e28-067-d35-ruml",
@@ -2792,9 +2792,9 @@
   },
   {
    "shot_id": "E28_68",
-   "start": 454.55,
-   "end": 463.55,
-   "duration_s": 9.0,
+   "start": 441.97,
+   "end": 452.95,
+   "duration_s": 10.98,
    "narration": {
     "cue_id": "E28_108",
     "cue_ids": [
@@ -2823,7 +2823,7 @@
       0.1,
       0.8
      ],
-     "out": 9.0
+     "out": 10.98
     }
    },
    "asset_id": "e28-068-d21-withhold",
@@ -2834,9 +2834,9 @@
   },
   {
    "shot_id": "E28_69",
-   "start": 463.55,
-   "end": 467.93,
-   "duration_s": 4.38,
+   "start": 452.95,
+   "end": 457.55,
+   "duration_s": 4.6,
    "narration": {
     "cue_id": "E28_110",
     "cue_ids": [
@@ -2864,7 +2864,7 @@
       0.1,
       0.8
      ],
-     "out": 4.38
+     "out": 4.6
     }
    },
    "asset_id": "e28-069-p117-payroll",
@@ -2875,9 +2875,9 @@
   },
   {
    "shot_id": "E28_70",
-   "start": 467.93,
-   "end": 471.91,
-   "duration_s": 3.98,
+   "start": 457.55,
+   "end": 462.41,
+   "duration_s": 4.86,
    "narration": {
     "cue_id": "E28_111",
     "cue_ids": [
@@ -2906,7 +2906,7 @@
       0.1,
       0.8
      ],
-     "out": 3.98
+     "out": 4.86
     }
    },
    "asset_id": "e28-070-d37-paycheck",
@@ -2917,9 +2917,9 @@
   },
   {
    "shot_id": "E28_71",
-   "start": 471.91,
-   "end": 482.61,
-   "duration_s": 10.7,
+   "start": 462.41,
+   "end": 473.59,
+   "duration_s": 11.18,
    "narration": {
     "cue_id": "E28_113",
     "cue_ids": [
@@ -2948,7 +2948,7 @@
       0.1,
       0.8
      ],
-     "out": 10.7
+     "out": 11.18
     }
    },
    "asset_id": "e28-071-d22-94",
@@ -2959,9 +2959,9 @@
   },
   {
    "shot_id": "E28_72",
-   "start": 482.61,
-   "end": 485.49,
-   "duration_s": 2.88,
+   "start": 473.59,
+   "end": 477.31,
+   "duration_s": 3.72,
    "narration": {
     "cue_id": "E28_115",
     "cue_ids": [
@@ -2989,7 +2989,7 @@
       0.1,
       0.8
      ],
-     "out": 2.88
+     "out": 3.72
     }
    },
    "asset_id": "e28-072-p015",
@@ -3000,9 +3000,9 @@
   },
   {
    "shot_id": "E28_73",
-   "start": 485.49,
-   "end": 493.49,
-   "duration_s": 8.0,
+   "start": 477.31,
+   "end": 485.89,
+   "duration_s": 8.58,
    "narration": {
     "cue_id": "E28_116",
     "cue_ids": [
@@ -3031,7 +3031,7 @@
       0.1,
       0.8
      ],
-     "out": 8.0
+     "out": 8.58
     }
    },
    "asset_id": "e28-073-p032",
@@ -3042,9 +3042,9 @@
   },
   {
    "shot_id": "E28_74",
-   "start": 493.49,
-   "end": 498.29,
-   "duration_s": 4.8,
+   "start": 485.89,
+   "end": 491.19,
+   "duration_s": 5.3,
    "narration": {
     "cue_id": "E28_118",
     "cue_ids": [
@@ -3072,7 +3072,7 @@
       0.1,
       0.8
      ],
-     "out": 4.8
+     "out": 5.3
     }
    },
    "asset_id": "e28-074-d36-mass",
@@ -3083,9 +3083,9 @@
   },
   {
    "shot_id": "E28_75",
-   "start": 498.29,
-   "end": 505.99,
-   "duration_s": 7.7,
+   "start": 491.19,
+   "end": 499.33,
+   "duration_s": 8.14,
    "narration": {
     "cue_id": "E28_119",
     "cue_ids": [
@@ -3114,7 +3114,7 @@
       0.1,
       0.8
      ],
-     "out": 7.7
+     "out": 8.14
     }
    },
    "asset_id": "e28-075-d38-stayed",
@@ -3125,9 +3125,9 @@
   },
   {
    "shot_id": "E28_76",
-   "start": 505.99,
-   "end": 511.69,
-   "duration_s": 5.7,
+   "start": 499.33,
+   "end": 506.23,
+   "duration_s": 6.9,
    "narration": {
     "cue_id": "E28_121",
     "cue_ids": [
@@ -3156,7 +3156,7 @@
       0.1,
       0.8
      ],
-     "out": 5.7
+     "out": 6.9
     }
    },
    "asset_id": "e28-076-p034",
@@ -3167,9 +3167,9 @@
   },
   {
    "shot_id": "E28_77",
-   "start": 511.69,
-   "end": 516.09,
-   "duration_s": 4.4,
+   "start": 506.23,
+   "end": 511.17,
+   "duration_s": 4.94,
    "narration": {
     "cue_id": "E28_123",
     "cue_ids": [
@@ -3197,7 +3197,7 @@
       0.1,
       0.8
      ],
-     "out": 4.4
+     "out": 4.94
     }
    },
    "asset_id": "e28-077-d23-close",
@@ -3208,9 +3208,9 @@
   },
   {
    "shot_id": "E28_78",
-   "start": 516.09,
-   "end": 524.83,
-   "duration_s": 8.74,
+   "start": 511.17,
+   "end": 520.67,
+   "duration_s": 9.5,
    "narration": {
     "cue_id": "E28_124",
     "cue_ids": [
@@ -3239,7 +3239,7 @@
       0.1,
       0.8
      ],
-     "out": 8.74
+     "out": 9.5
     }
    },
    "asset_id": "e28-078-p061",
@@ -3250,9 +3250,9 @@
   },
   {
    "shot_id": "E28_79",
-   "start": 524.83,
-   "end": 528.99,
-   "duration_s": 4.16,
+   "start": 520.67,
+   "end": 525.81,
+   "duration_s": 5.14,
    "narration": {
     "cue_id": "E28_126",
     "cue_ids": [
@@ -3280,7 +3280,7 @@
       0.1,
       0.8
      ],
-     "out": 4.16
+     "out": 5.14
     }
    },
    "asset_id": "e28-079-p118-capitolhall",
@@ -3291,9 +3291,9 @@
   },
   {
    "shot_id": "E28_80",
-   "start": 528.99,
-   "end": 541.21,
-   "duration_s": 12.22,
+   "start": 525.81,
+   "end": 538.89,
+   "duration_s": 13.08,
    "narration": {
     "cue_id": "E28_127",
     "cue_ids": [
@@ -3322,20 +3322,20 @@
       0.1,
       0.8
      ],
-     "out": 12.22
+     "out": 13.08
     }
    },
-   "asset_id": "e28-080-p112-bonus",
+   "asset_id": "e28-080-d44-central-revenue",
    "asset": {
-    "file": "p112-bonus.jpg"
+    "file": "d44-central-revenue.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_81",
-   "start": 541.21,
-   "end": 547.97,
-   "duration_s": 6.76,
+   "start": 538.89,
+   "end": 546.15,
+   "duration_s": 7.26,
    "narration": {
     "cue_id": "E28_129",
     "cue_ids": [
@@ -3364,7 +3364,7 @@
       0.1,
       0.8
      ],
-     "out": 6.76
+     "out": 7.26
     }
    },
    "asset_id": "e28-081-d40-revenue-share",
@@ -3375,9 +3375,9 @@
   },
   {
    "shot_id": "E28_82",
-   "start": 547.97,
-   "end": 552.85,
-   "duration_s": 4.88,
+   "start": 546.15,
+   "end": 551.63,
+   "duration_s": 5.48,
    "narration": {
     "cue_id": "E28_131",
     "cue_ids": [
@@ -3405,7 +3405,7 @@
       0.1,
       0.8
      ],
-     "out": 4.88
+     "out": 5.48
     }
    },
    "asset_id": "e28-082-p116-fdr",
@@ -3416,9 +3416,9 @@
   },
   {
    "shot_id": "E28_83",
-   "start": 552.85,
-   "end": 559.81,
-   "duration_s": 6.96,
+   "start": 551.63,
+   "end": 560.23,
+   "duration_s": 8.6,
    "narration": {
     "cue_id": "E28_132",
     "cue_ids": [
@@ -3447,7 +3447,7 @@
       0.1,
       0.8
      ],
-     "out": 6.96
+     "out": 8.6
     }
    },
    "asset_id": "e28-083-d39-door",
@@ -3458,9 +3458,9 @@
   },
   {
    "shot_id": "E28_84",
-   "start": 559.81,
-   "end": 568.81,
-   "duration_s": 9.0,
+   "start": 560.23,
+   "end": 569.29,
+   "duration_s": 9.06,
    "narration": {
     "cue_id": "E28_134",
     "cue_ids": [
@@ -3489,7 +3489,7 @@
       0.1,
       0.8
      ],
-     "out": 9.0
+     "out": 9.06
     }
    },
    "asset_id": "e28-084-p114-bonuscapitol",
@@ -3500,8 +3500,8 @@
   },
   {
    "shot_id": "E28_85",
-   "start": 568.81,
-   "end": 573.81,
+   "start": 569.29,
+   "end": 574.29,
    "duration_s": 5.0,
    "narration": {
     "cue_ids": []
