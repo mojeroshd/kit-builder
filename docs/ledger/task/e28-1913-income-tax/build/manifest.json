@@ -13,7 +13,7 @@
      "id": "E28_01:credit",
      "shot_id": "E28_01",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -29,7 +29,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -53,8 +53,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -133,7 +133,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -229,7 +229,7 @@
      "id": "E28_02:credit",
      "shot_id": "E28_02",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -245,7 +245,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -269,8 +269,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.08,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -349,7 +349,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -445,7 +445,7 @@
      "id": "E28_03:credit",
      "shot_id": "E28_03",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -461,7 +461,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -486,7 +486,7 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": -4,
       "txTo": 4,
       "tyFrom": 0,
@@ -565,7 +565,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -661,7 +661,7 @@
      "id": "E28_04:credit",
      "shot_id": "E28_04",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -677,7 +677,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -701,7 +701,7 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 4,
       "txTo": -4,
@@ -781,7 +781,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -877,7 +877,7 @@
      "id": "E28_05:credit",
      "shot_id": "E28_05",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -893,7 +893,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -918,11 +918,11 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": -3
+      "tyFrom": -3,
+      "tyTo": 3
      },
      "focal": {
       "x": 0.5,
@@ -997,7 +997,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -1093,7 +1093,7 @@
      "id": "E28_06:credit",
      "shot_id": "E28_06",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -1109,7 +1109,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -1133,12 +1133,12 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": 3
+      "tyFrom": 3,
+      "tyTo": -3
      },
      "focal": {
       "x": 0.5,
@@ -1213,7 +1213,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -1309,7 +1309,7 @@
      "id": "E28_07:credit",
      "shot_id": "E28_07",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -1325,7 +1325,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -1349,10 +1349,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1.02,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
+      "txFrom": -4,
+      "txTo": 4,
       "tyFrom": -3,
       "tyTo": 3
      },
@@ -1429,7 +1429,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -1525,7 +1525,7 @@
      "id": "E28_08:credit",
      "shot_id": "E28_08",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -1541,7 +1541,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -1565,10 +1565,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.02,
-      "scaleTo": 1.08,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
+      "txFrom": 4,
+      "txTo": -4,
       "tyFrom": 3,
       "tyTo": -3
      },
@@ -1645,7 +1645,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -1741,7 +1741,7 @@
      "id": "E28_09:credit",
      "shot_id": "E28_09",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -1757,7 +1757,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -1781,8 +1781,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -1861,7 +1861,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -1957,7 +1957,7 @@
      "id": "E28_10:credit",
      "shot_id": "E28_10",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -1973,7 +1973,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -1997,8 +1997,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.08,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -2077,7 +2077,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -2173,7 +2173,7 @@
      "id": "E28_11:credit",
      "shot_id": "E28_11",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -2189,7 +2189,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -2214,7 +2214,7 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": -4,
       "txTo": 4,
       "tyFrom": 0,
@@ -2293,7 +2293,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -2389,7 +2389,7 @@
      "id": "E28_12:credit",
      "shot_id": "E28_12",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -2405,7 +2405,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -2429,16 +2429,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleFrom": 1.13,
+      "scaleTo": 1.02,
       "txFrom": 4,
       "txTo": -4,
-      "tyFrom": 0,
-      "tyTo": 0
+      "tyFrom": 10,
+      "tyTo": 10
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.49,
+      "y": 0.422
      }
     },
     {
@@ -2455,7 +2455,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 186
+      "to": 173
      }
     },
     {
@@ -2475,7 +2475,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 186
+      "to": 173
      }
     },
     {
@@ -2495,7 +2495,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 186
+      "to": 173
      }
     }
    ],
@@ -2509,7 +2509,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -2551,7 +2551,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 186
+      "to": 173
      },
      "basis": "element",
      "plate": true
@@ -2570,7 +2570,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 186
+      "to": 173
      },
      "basis": "element",
      "plate": true
@@ -2589,7 +2589,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 186
+      "to": 173
      },
      "basis": "element",
      "plate": true
@@ -2605,7 +2605,7 @@
      "id": "E28_13:credit",
      "shot_id": "E28_13",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -2621,7 +2621,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -2646,11 +2646,11 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": -3
+      "tyFrom": -3,
+      "tyTo": 3
      },
      "focal": {
       "x": 0.5,
@@ -2725,7 +2725,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -2821,7 +2821,7 @@
      "id": "E28_14:credit",
      "shot_id": "E28_14",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -2837,7 +2837,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -2861,12 +2861,12 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": 3
+      "tyFrom": 3,
+      "tyTo": -3
      },
      "focal": {
       "x": 0.5,
@@ -2941,7 +2941,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -3037,7 +3037,7 @@
      "id": "E28_15:credit",
      "shot_id": "E28_15",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -3053,7 +3053,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -3077,10 +3077,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1.02,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
+      "txFrom": -4,
+      "txTo": 4,
       "tyFrom": -3,
       "tyTo": 3
      },
@@ -3157,7 +3157,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -3253,7 +3253,7 @@
      "id": "E28_16:credit",
      "shot_id": "E28_16",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -3269,7 +3269,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -3293,10 +3293,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.02,
-      "scaleTo": 1.08,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
+      "txFrom": 4,
+      "txTo": -4,
       "tyFrom": 3,
       "tyTo": -3
      },
@@ -3373,7 +3373,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -3469,7 +3469,7 @@
      "id": "E28_17:credit",
      "shot_id": "E28_17",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -3485,7 +3485,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -3509,8 +3509,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -3589,7 +3589,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -3685,7 +3685,7 @@
      "id": "E28_18:credit",
      "shot_id": "E28_18",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -3701,7 +3701,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -3725,8 +3725,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.08,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -3805,7 +3805,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -3901,7 +3901,7 @@
      "id": "E28_19:credit",
      "shot_id": "E28_19",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -3917,7 +3917,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -3941,16 +3941,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleFrom": 1.02,
+      "scaleTo": 1.13,
       "txFrom": -4,
       "txTo": 4,
-      "tyFrom": 0,
-      "tyTo": 0
+      "tyFrom": 10,
+      "tyTo": 10
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.52,
+      "y": 0.434
      }
     },
     {
@@ -4021,7 +4021,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -4117,7 +4117,7 @@
      "id": "E28_20:credit",
      "shot_id": "E28_20",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -4133,7 +4133,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -4157,16 +4157,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleFrom": 1.13,
+      "scaleTo": 1.02,
       "txFrom": 4,
       "txTo": -4,
-      "tyFrom": 0,
-      "tyTo": 0
+      "tyFrom": 10,
+      "tyTo": 10
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.512,
+      "y": 0.443
      }
     },
     {
@@ -4237,7 +4237,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -4333,7 +4333,7 @@
      "id": "E28_21:credit",
      "shot_id": "E28_21",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -4349,7 +4349,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -4374,11 +4374,11 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": -3
+      "tyFrom": -3,
+      "tyTo": 3
      },
      "focal": {
       "x": 0.5,
@@ -4453,7 +4453,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -4549,7 +4549,7 @@
      "id": "E28_22:credit",
      "shot_id": "E28_22",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -4565,7 +4565,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -4589,12 +4589,12 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": 3
+      "tyFrom": 3,
+      "tyTo": -3
      },
      "focal": {
       "x": 0.5,
@@ -4669,7 +4669,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -4765,7 +4765,7 @@
      "id": "E28_23:credit",
      "shot_id": "E28_23",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -4781,7 +4781,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -4805,10 +4805,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1.02,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
+      "txFrom": -4,
+      "txTo": 4,
       "tyFrom": -3,
       "tyTo": 3
      },
@@ -4885,7 +4885,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -4981,7 +4981,7 @@
      "id": "E28_24:credit",
      "shot_id": "E28_24",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -4997,7 +4997,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -5021,10 +5021,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.02,
-      "scaleTo": 1.08,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
+      "txFrom": 4,
+      "txTo": -4,
       "tyFrom": 3,
       "tyTo": -3
      },
@@ -5101,7 +5101,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -5197,7 +5197,7 @@
      "id": "E28_25:credit",
      "shot_id": "E28_25",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -5213,7 +5213,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -5237,8 +5237,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -5317,7 +5317,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -5413,7 +5413,7 @@
      "id": "E28_26:credit",
      "shot_id": "E28_26",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -5429,7 +5429,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -5453,16 +5453,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.08,
-      "txFrom": 0,
-      "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": 0
+      "scaleFrom": 1.13,
+      "scaleTo": 1.02,
+      "txFrom": -6,
+      "txTo": 6,
+      "tyFrom": 6,
+      "tyTo": 6
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.464,
+      "y": 0.361
      }
     },
     {
@@ -5533,7 +5533,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -5629,7 +5629,7 @@
      "id": "E28_27:credit",
      "shot_id": "E28_27",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -5645,7 +5645,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -5670,15 +5670,15 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": -4,
       "txTo": 4,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.544,
+      "y": 0.611
      }
     },
     {
@@ -5749,7 +5749,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -5845,7 +5845,7 @@
      "id": "E28_28:credit",
      "shot_id": "E28_28",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -5861,7 +5861,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -5885,16 +5885,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
-      "scaleTo": 1.05,
-      "txFrom": 4,
-      "txTo": -4,
-      "tyFrom": 0,
-      "tyTo": 0
+      "scaleFrom": 1.25,
+      "scaleTo": 1.4,
+      "txFrom": 0,
+      "txTo": 0,
+      "tyFrom": 10,
+      "tyTo": 10
      },
      "focal": {
       "x": 0.5,
-      "y": 0.4
+      "y": 0.393
      }
     },
     {
@@ -5965,7 +5965,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -6061,7 +6061,7 @@
      "id": "E28_29:credit",
      "shot_id": "E28_29",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -6077,7 +6077,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -6101,16 +6101,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
-      "scaleTo": 1.05,
-      "txFrom": 0,
-      "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": -3
+      "scaleFrom": 1.02,
+      "scaleTo": 1.13,
+      "txFrom": -6,
+      "txTo": 6,
+      "tyFrom": 10,
+      "tyTo": 10
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.495,
+      "y": 0.41
      }
     },
     {
@@ -6181,7 +6181,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -6277,7 +6277,7 @@
      "id": "E28_30:credit",
      "shot_id": "E28_30",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -6293,7 +6293,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -6317,12 +6317,12 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": 3
+      "tyFrom": 3,
+      "tyTo": -3
      },
      "focal": {
       "x": 0.5,
@@ -6397,7 +6397,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -6493,7 +6493,7 @@
      "id": "E28_31:credit",
      "shot_id": "E28_31",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -6509,7 +6509,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -6533,16 +6533,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1.02,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
+      "txFrom": -4,
+      "txTo": 4,
       "tyFrom": -3,
       "tyTo": 3
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.621,
+      "y": 0.348
      }
     },
     {
@@ -6613,7 +6613,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -6709,7 +6709,7 @@
      "id": "E28_32:credit",
      "shot_id": "E28_32",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -6725,7 +6725,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -6749,10 +6749,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.02,
-      "scaleTo": 1.08,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
+      "txFrom": 4,
+      "txTo": -4,
       "tyFrom": 3,
       "tyTo": -3
      },
@@ -6829,7 +6829,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -6925,7 +6925,7 @@
      "id": "E28_33:credit",
      "shot_id": "E28_33",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -6941,7 +6941,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -6965,16 +6965,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.401,
+      "y": 0.6
      }
     },
     {
@@ -6991,7 +6991,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 188
+      "to": 175
      }
     },
     {
@@ -7011,7 +7011,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 188
+      "to": 175
      }
     },
     {
@@ -7031,7 +7031,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 188
+      "to": 175
      }
     }
    ],
@@ -7045,7 +7045,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -7087,7 +7087,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 188
+      "to": 175
      },
      "basis": "element",
      "plate": true
@@ -7106,7 +7106,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 188
+      "to": 175
      },
      "basis": "element",
      "plate": true
@@ -7125,7 +7125,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 188
+      "to": 175
      },
      "basis": "element",
      "plate": true
@@ -7141,7 +7141,7 @@
      "id": "E28_34:credit",
      "shot_id": "E28_34",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -7157,7 +7157,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -7181,8 +7181,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.08,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -7261,7 +7261,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -7357,7 +7357,7 @@
      "id": "E28_35:credit",
      "shot_id": "E28_35",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -7373,7 +7373,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -7398,15 +7398,15 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": -4,
       "txTo": 4,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.666,
+      "y": 0.775
      }
     },
     {
@@ -7477,7 +7477,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -7573,7 +7573,7 @@
      "id": "E28_36:credit",
      "shot_id": "E28_36",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -7589,7 +7589,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -7613,7 +7613,7 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 4,
       "txTo": -4,
@@ -7693,7 +7693,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -7789,7 +7789,7 @@
      "id": "E28_37:credit",
      "shot_id": "E28_37",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -7805,7 +7805,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -7830,11 +7830,11 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": -3
+      "tyFrom": -3,
+      "tyTo": 3
      },
      "focal": {
       "x": 0.5,
@@ -7848,9 +7848,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 1402.21,
+      "x": 1425.3,
       "y": 859.37,
-      "w": 453.79,
+      "w": 430.7,
       "h": 156.63
      },
      "frames": {
@@ -7863,14 +7863,14 @@
      "shot_id": "E28_37",
      "kind": "text",
      "role": "card-title",
-     "text": "358,000 RETURNS",
+     "text": "357,598 RETURNS",
      "fontKey": "playfair700",
      "fontSize": 47,
      "plate": true,
      "bbox": {
-      "x": 1416.21,
+      "x": 1439.3,
       "y": 886.37,
-      "w": 425.79,
+      "w": 402.7,
       "h": 62.65
      },
      "frames": {
@@ -7888,7 +7888,7 @@
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 1416.21,
+      "x": 1439.3,
       "y": 955.02,
       "w": 312.15,
       "h": 46.98
@@ -7909,7 +7909,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -7944,9 +7944,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 1402.21,
+      "x": 1425.3,
       "y": 859.37,
-      "w": 453.79,
+      "w": 430.7,
       "h": 156.63
      },
      "frames": {
@@ -7963,9 +7963,9 @@
      "role": "card-title",
      "space": "frame",
      "bbox": {
-      "x": 1416.21,
+      "x": 1439.3,
       "y": 886.37,
-      "w": 425.79,
+      "w": 402.7,
       "h": 62.65
      },
      "frames": {
@@ -7982,7 +7982,7 @@
      "role": "card-subline",
      "space": "frame",
      "bbox": {
-      "x": 1416.21,
+      "x": 1439.3,
       "y": 955.02,
       "w": 312.15,
       "h": 46.98
@@ -8005,7 +8005,7 @@
      "id": "E28_38:credit",
      "shot_id": "E28_38",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -8021,7 +8021,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -8045,12 +8045,12 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": 3
+      "tyFrom": 3,
+      "tyTo": -3
      },
      "focal": {
       "x": 0.5,
@@ -8125,7 +8125,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -8221,7 +8221,7 @@
      "id": "E28_39:credit",
      "shot_id": "E28_39",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -8237,7 +8237,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -8261,10 +8261,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1.02,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
+      "txFrom": -4,
+      "txTo": 4,
       "tyFrom": -3,
       "tyTo": 3
      },
@@ -8341,7 +8341,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -8437,7 +8437,7 @@
      "id": "E28_40:credit",
      "shot_id": "E28_40",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -8453,7 +8453,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -8477,10 +8477,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.02,
-      "scaleTo": 1.08,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
+      "txFrom": 4,
+      "txTo": -4,
       "tyFrom": 3,
       "tyTo": -3
      },
@@ -8557,7 +8557,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -8653,7 +8653,7 @@
      "id": "E28_41:credit",
      "shot_id": "E28_41",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -8669,7 +8669,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -8693,8 +8693,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -8773,7 +8773,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -8869,7 +8869,7 @@
      "id": "E28_42:credit",
      "shot_id": "E28_42",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -8885,7 +8885,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -8909,8 +8909,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.08,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -8989,7 +8989,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -9085,7 +9085,7 @@
      "id": "E28_43:credit",
      "shot_id": "E28_43",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -9101,7 +9101,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -9125,8 +9125,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleFrom": 1.02,
+      "scaleTo": 1.17,
       "txFrom": -4,
       "txTo": 4,
       "tyFrom": 0,
@@ -9205,7 +9205,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -9301,7 +9301,7 @@
      "id": "E28_44:credit",
      "shot_id": "E28_44",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -9317,7 +9317,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -9341,7 +9341,7 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 4,
       "txTo": -4,
@@ -9421,7 +9421,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -9517,7 +9517,7 @@
      "id": "E28_45:credit",
      "shot_id": "E28_45",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -9533,7 +9533,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -9558,15 +9558,15 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": -3
+      "tyFrom": -3,
+      "tyTo": 3
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.508,
+      "y": 0.43
      }
     },
     {
@@ -9637,7 +9637,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -9733,7 +9733,7 @@
      "id": "E28_46:credit",
      "shot_id": "E28_46",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -9749,7 +9749,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -9773,12 +9773,12 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": 3
+      "tyFrom": 3,
+      "tyTo": -3
      },
      "focal": {
       "x": 0.5,
@@ -9853,7 +9853,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -9949,7 +9949,7 @@
      "id": "E28_47:credit",
      "shot_id": "E28_47",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -9965,7 +9965,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -9989,10 +9989,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1.02,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
+      "txFrom": -4,
+      "txTo": 4,
       "tyFrom": -3,
       "tyTo": 3
      },
@@ -10069,7 +10069,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -10165,7 +10165,7 @@
      "id": "E28_48:credit",
      "shot_id": "E28_48",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -10181,7 +10181,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -10205,16 +10205,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.02,
-      "scaleTo": 1.08,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
+      "txFrom": 4,
+      "txTo": -4,
       "tyFrom": 3,
       "tyTo": -3
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.481,
+      "y": 0.571
      }
     },
     {
@@ -10285,7 +10285,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -10381,7 +10381,7 @@
      "id": "E28_49:credit",
      "shot_id": "E28_49",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -10397,7 +10397,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -10421,8 +10421,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -10501,7 +10501,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -10597,7 +10597,7 @@
      "id": "E28_50:credit",
      "shot_id": "E28_50",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -10613,7 +10613,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -10637,8 +10637,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.08,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -10717,7 +10717,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -10813,7 +10813,7 @@
      "id": "E28_51:credit",
      "shot_id": "E28_51",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -10829,7 +10829,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -10854,7 +10854,7 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": -4,
       "txTo": 4,
       "tyFrom": 0,
@@ -10933,7 +10933,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -11029,7 +11029,7 @@
      "id": "E28_52:credit",
      "shot_id": "E28_52",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -11045,7 +11045,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -11069,7 +11069,7 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 4,
       "txTo": -4,
@@ -11149,7 +11149,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -11245,7 +11245,7 @@
      "id": "E28_53:credit",
      "shot_id": "E28_53",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -11261,7 +11261,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -11286,11 +11286,11 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": -3
+      "tyFrom": -3,
+      "tyTo": 3
      },
      "focal": {
       "x": 0.5,
@@ -11365,7 +11365,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -11461,7 +11461,7 @@
      "id": "E28_54:credit",
      "shot_id": "E28_54",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -11477,7 +11477,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -11501,16 +11501,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": 3
+      "tyFrom": 3,
+      "tyTo": -3
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.365,
+      "y": 0.524
      }
     },
     {
@@ -11581,7 +11581,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -11677,7 +11677,7 @@
      "id": "E28_55:credit",
      "shot_id": "E28_55",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -11693,7 +11693,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -11717,16 +11717,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1.02,
-      "txFrom": 0,
-      "txTo": 0,
-      "tyFrom": -3,
-      "tyTo": 3
+      "scaleFrom": 1.02,
+      "scaleTo": 1.13,
+      "txFrom": -4,
+      "txTo": 4,
+      "tyFrom": 10,
+      "tyTo": 10
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.469,
+      "y": 0.397
      }
     },
     {
@@ -11797,7 +11797,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -11893,7 +11893,7 @@
      "id": "E28_56:credit",
      "shot_id": "E28_56",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -11909,7 +11909,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -11933,10 +11933,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.02,
-      "scaleTo": 1.08,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
+      "txFrom": 4,
+      "txTo": -4,
       "tyFrom": 3,
       "tyTo": -3
      },
@@ -12013,7 +12013,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -12109,7 +12109,7 @@
      "id": "E28_57:credit",
      "shot_id": "E28_57",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -12125,7 +12125,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -12149,8 +12149,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -12229,7 +12229,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -12325,7 +12325,7 @@
      "id": "E28_58:credit",
      "shot_id": "E28_58",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -12341,7 +12341,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -12365,16 +12365,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.08,
+      "scaleFrom": 1.25,
+      "scaleTo": 1.4,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": 0
+      "tyFrom": 6,
+      "tyTo": 6
      },
      "focal": {
       "x": 0.5,
-      "y": 0.4
+      "y": 0.5
      }
     },
     {
@@ -12445,7 +12445,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -12541,7 +12541,7 @@
      "id": "E28_59:credit",
      "shot_id": "E28_59",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -12557,7 +12557,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -12582,7 +12582,7 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": -4,
       "txTo": 4,
       "tyFrom": 0,
@@ -12661,7 +12661,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -12757,7 +12757,7 @@
      "id": "E28_60:credit",
      "shot_id": "E28_60",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -12773,7 +12773,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -12797,7 +12797,7 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 4,
       "txTo": -4,
@@ -12877,7 +12877,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -12973,7 +12973,7 @@
      "id": "E28_61:credit",
      "shot_id": "E28_61",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -12989,7 +12989,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -13014,15 +13014,15 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": -3
+      "tyFrom": -3,
+      "tyTo": 3
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.522,
+      "y": 0.426
      }
     },
     {
@@ -13093,7 +13093,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -13189,7 +13189,7 @@
      "id": "E28_62:credit",
      "shot_id": "E28_62",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -13205,7 +13205,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -13229,12 +13229,12 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": 3
+      "tyFrom": 3,
+      "tyTo": -3
      },
      "focal": {
       "x": 0.5,
@@ -13309,7 +13309,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -13405,7 +13405,7 @@
      "id": "E28_63:credit",
      "shot_id": "E28_63",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -13421,7 +13421,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -13445,16 +13445,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1.02,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
+      "txFrom": -4,
+      "txTo": 4,
       "tyFrom": -3,
       "tyTo": 3
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.471,
+      "y": 0.216
      }
     },
     {
@@ -13525,7 +13525,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -13621,7 +13621,7 @@
      "id": "E28_64:credit",
      "shot_id": "E28_64",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -13637,12 +13637,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 61
+      "to": 212
      }
     },
     {
@@ -13657,14 +13657,14 @@
      },
      "frames": {
       "from": 0,
-      "to": 64
+      "to": 215
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.02,
-      "scaleTo": 1.08,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
+      "txFrom": 4,
+      "txTo": -4,
       "tyFrom": 3,
       "tyTo": -3
      },
@@ -13687,7 +13687,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 64
+      "to": 215
      }
     },
     {
@@ -13707,7 +13707,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 64
+      "to": 215
      }
     },
     {
@@ -13727,7 +13727,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 64
+      "to": 215
      }
     }
    ],
@@ -13741,12 +13741,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 61
+      "to": 212
      },
      "basis": "element",
      "plate": true
@@ -13765,7 +13765,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 64
+      "to": 215
      },
      "basis": "element"
     },
@@ -13783,7 +13783,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 64
+      "to": 215
      },
      "basis": "element",
      "plate": true
@@ -13802,7 +13802,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 64
+      "to": 215
      },
      "basis": "element",
      "plate": true
@@ -13821,7 +13821,7 @@
      },
      "frames": {
       "from": 2,
-      "to": 64
+      "to": 215
      },
      "basis": "element",
      "plate": true
@@ -13837,7 +13837,7 @@
      "id": "E28_65:credit",
      "shot_id": "E28_65",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -13853,12 +13853,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 364
+      "to": 214
      }
     },
     {
@@ -13873,12 +13873,12 @@
      },
      "frames": {
       "from": 0,
-      "to": 367
+      "to": 217
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -13903,7 +13903,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 367
+      "to": 217
      }
     },
     {
@@ -13923,7 +13923,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 367
+      "to": 217
      }
     },
     {
@@ -13943,7 +13943,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 367
+      "to": 217
      }
     }
    ],
@@ -13957,12 +13957,12 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
       "from": 5,
-      "to": 364
+      "to": 214
      },
      "basis": "element",
      "plate": true
@@ -13981,7 +13981,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 367
+      "to": 217
      },
      "basis": "element"
     },
@@ -13999,7 +13999,7 @@
      },
      "frames": {
       "from": 0,
-      "to": 367
+      "to": 217
      },
      "basis": "element",
      "plate": true
@@ -14018,7 +14018,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 367
+      "to": 217
      },
      "basis": "element",
      "plate": true
@@ -14037,7 +14037,7 @@
      },
      "frames": {
       "from": 3,
-      "to": 367
+      "to": 217
      },
      "basis": "element",
      "plate": true
@@ -14053,7 +14053,7 @@
      "id": "E28_66:credit",
      "shot_id": "E28_66",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -14069,7 +14069,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -14093,8 +14093,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.08,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -14173,7 +14173,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -14269,7 +14269,7 @@
      "id": "E28_67:credit",
      "shot_id": "E28_67",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -14285,7 +14285,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -14310,7 +14310,7 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": -4,
       "txTo": 4,
       "tyFrom": 0,
@@ -14389,7 +14389,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -14485,7 +14485,7 @@
      "id": "E28_68:credit",
      "shot_id": "E28_68",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -14501,7 +14501,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -14525,7 +14525,7 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 4,
       "txTo": -4,
@@ -14605,7 +14605,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -14701,7 +14701,7 @@
      "id": "E28_69:credit",
      "shot_id": "E28_69",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -14717,7 +14717,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -14742,15 +14742,15 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": -3
+      "tyFrom": -3,
+      "tyTo": 3
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.479,
+      "y": 0.096
      }
     },
     {
@@ -14821,7 +14821,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -14917,7 +14917,7 @@
      "id": "E28_70:credit",
      "shot_id": "E28_70",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -14933,7 +14933,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -14957,12 +14957,12 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": 3
+      "tyFrom": 3,
+      "tyTo": -3
      },
      "focal": {
       "x": 0.5,
@@ -15037,7 +15037,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -15133,7 +15133,7 @@
      "id": "E28_71:credit",
      "shot_id": "E28_71",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -15149,7 +15149,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -15173,10 +15173,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1.02,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
+      "txFrom": -4,
+      "txTo": 4,
       "tyFrom": -3,
       "tyTo": 3
      },
@@ -15253,7 +15253,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -15349,7 +15349,7 @@
      "id": "E28_72:credit",
      "shot_id": "E28_72",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -15365,7 +15365,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -15389,10 +15389,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.02,
-      "scaleTo": 1.08,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
+      "txFrom": 4,
+      "txTo": -4,
       "tyFrom": 3,
       "tyTo": -3
      },
@@ -15469,7 +15469,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -15565,7 +15565,7 @@
      "id": "E28_73:credit",
      "shot_id": "E28_73",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -15581,7 +15581,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -15605,16 +15605,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.152,
+      "y": 0.677
      }
     },
     {
@@ -15685,7 +15685,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -15781,7 +15781,7 @@
      "id": "E28_74:credit",
      "shot_id": "E28_74",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -15797,7 +15797,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -15821,8 +15821,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.08,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -15901,7 +15901,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -15997,7 +15997,7 @@
      "id": "E28_75:credit",
      "shot_id": "E28_75",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -16013,7 +16013,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -16038,7 +16038,7 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": -4,
       "txTo": 4,
       "tyFrom": 0,
@@ -16117,7 +16117,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -16213,7 +16213,7 @@
      "id": "E28_76:credit",
      "shot_id": "E28_76",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -16229,7 +16229,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -16253,7 +16253,7 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 4,
       "txTo": -4,
@@ -16333,7 +16333,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -16429,7 +16429,7 @@
      "id": "E28_77:credit",
      "shot_id": "E28_77",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -16445,7 +16445,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -16470,11 +16470,11 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": 0,
       "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": -3
+      "tyFrom": -3,
+      "tyTo": 3
      },
      "focal": {
       "x": 0.5,
@@ -16549,7 +16549,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -16645,7 +16645,7 @@
      "id": "E28_78:credit",
      "shot_id": "E28_78",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -16661,7 +16661,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -16685,16 +16685,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
-      "scaleTo": 1.05,
-      "txFrom": 0,
-      "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": 3
+      "scaleFrom": 1.13,
+      "scaleTo": 1.02,
+      "txFrom": -6,
+      "txTo": 6,
+      "tyFrom": 10,
+      "tyTo": 10
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.473,
+      "y": 0.438
      }
     },
     {
@@ -16765,7 +16765,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -16861,7 +16861,7 @@
      "id": "E28_79:credit",
      "shot_id": "E28_79",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -16877,7 +16877,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -16901,10 +16901,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1.02,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
+      "txFrom": -4,
+      "txTo": 4,
       "tyFrom": -3,
       "tyTo": 3
      },
@@ -16981,7 +16981,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -17077,7 +17077,7 @@
      "id": "E28_80:credit",
      "shot_id": "E28_80",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -17093,7 +17093,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -17117,10 +17117,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.02,
-      "scaleTo": 1.08,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleFrom": 1.15,
+      "scaleTo": 1,
+      "txFrom": 4,
+      "txTo": -4,
       "tyFrom": 3,
       "tyTo": -3
      },
@@ -17197,7 +17197,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -17293,7 +17293,7 @@
      "id": "E28_81:credit",
      "shot_id": "E28_81",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -17309,7 +17309,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -17333,8 +17333,8 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.08,
-      "scaleTo": 1,
+      "scaleFrom": 1,
+      "scaleTo": 1.15,
       "txFrom": 0,
       "txTo": 0,
       "tyFrom": 0,
@@ -17413,7 +17413,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -17509,7 +17509,7 @@
      "id": "E28_82:credit",
      "shot_id": "E28_82",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -17525,7 +17525,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -17549,16 +17549,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.08,
-      "txFrom": 0,
-      "txTo": 0,
-      "tyFrom": 0,
-      "tyTo": 0
+      "scaleFrom": 1.13,
+      "scaleTo": 1.02,
+      "txFrom": -6,
+      "txTo": 6,
+      "tyFrom": 6,
+      "tyTo": 6
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.476,
+      "y": 0.315
      }
     },
     {
@@ -17629,7 +17629,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 236.13,
       "h": 57.15
      },
      "frames": {
@@ -17725,7 +17725,7 @@
      "id": "E28_83:credit",
      "shot_id": "E28_83",
      "kind": "credit",
-     "text": "Own work (Time And Ledger)",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -17741,7 +17741,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -17766,7 +17766,7 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1.05,
-      "scaleTo": 1.05,
+      "scaleTo": 1.2,
       "txFrom": -4,
       "txTo": 4,
       "tyFrom": 0,
@@ -17845,7 +17845,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 439.62,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -17941,7 +17941,7 @@
      "id": "E28_84:credit",
      "shot_id": "E28_84",
      "kind": "credit",
-     "text": "Wikimedia Commons / Library of Congress",
+     "text": "Own work",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -17957,7 +17957,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {
@@ -17981,7 +17981,7 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.05,
+      "scaleFrom": 1.2,
       "scaleTo": 1.05,
       "txFrom": 4,
       "txTo": -4,
@@ -18061,7 +18061,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 607.26,
+      "w": 186.42,
       "h": 57.15
      },
      "frames": {

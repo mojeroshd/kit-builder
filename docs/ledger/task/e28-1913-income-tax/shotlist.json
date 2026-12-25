@@ -21,8 +21,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -35,14 +35,16 @@
       0.1,
       0.8
      ],
-     "out": 10.46
+     "out": 10.46,
+     "claim": "C06",
+     "valueText": "1%"
     }
    },
    "asset_id": "e28-001-d01-hook",
    "asset": {
     "file": "d01-hook.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_02",
@@ -63,8 +65,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -84,7 +86,7 @@
    "asset": {
     "file": "d02-legend.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_03",
@@ -105,7 +107,7 @@
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
@@ -125,7 +127,7 @@
    "asset": {
     "file": "d03-gate.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_04",
@@ -146,7 +148,7 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 4,
      "txTo": -4,
@@ -163,11 +165,11 @@
      "out": 8.66
     }
    },
-   "asset_id": "e28-004-p028",
+   "asset_id": "e28-004-d45-paycheck-machine",
    "asset": {
-    "file": "p028.jpg"
+    "file": "d45-paycheck-machine.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_05",
@@ -189,11 +191,11 @@
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": -3
+     "tyFrom": -3,
+     "tyTo": 3
     },
     "card": {
      "title": "EVERY WAGE",
@@ -209,7 +211,7 @@
    "asset": {
     "file": "p106.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_06",
@@ -229,12 +231,12 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 3
+     "tyFrom": 3,
+     "tyTo": -3
     },
     "card": {
      "title": "CIVIL WAR TAX",
@@ -250,7 +252,7 @@
    "asset": {
     "file": "d25-civilwar.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_07",
@@ -271,10 +273,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.02,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": -3,
      "tyTo": 3
     },
@@ -285,14 +287,16 @@
       0.1,
       0.8
      ],
-     "out": 8.98
+     "out": 8.98,
+     "claim": "C01",
+     "valueText": "1894"
     }
    },
    "asset_id": "e28-007-d26-1894",
    "asset": {
     "file": "d26-1894.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_08",
@@ -312,10 +316,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.02,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 3,
      "tyTo": -3
     },
@@ -326,14 +330,16 @@
       0.1,
       0.8
      ],
-     "out": 4.28
+     "out": 4.28,
+     "claim": "C02",
+     "valueText": "5"
     }
    },
    "asset_id": "e28-008-d04-pollock",
    "asset": {
     "file": "d04-pollock.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_09",
@@ -354,8 +360,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -375,7 +381,7 @@
    "asset": {
     "file": "d05-direct.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_10",
@@ -396,8 +402,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -417,7 +423,7 @@
    "asset": {
     "file": "p083.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_11",
@@ -438,7 +444,7 @@
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
@@ -451,14 +457,16 @@
       0.1,
       0.8
      ],
-     "out": 3.7
+     "out": 3.7,
+     "claim": "C18",
+     "valueText": "18"
     }
    },
    "asset_id": "e28-011-d27-18years",
    "asset": {
     "file": "d27-18years.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_12",
@@ -475,16 +483,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.49,
+     "y": 0.422
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleFrom": 1.13,
+     "scaleTo": 1.02,
      "txFrom": 4,
      "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 0
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "card": {
      "title": "GREAT WEALTH",
@@ -493,14 +501,14 @@
       0.1,
       0.8
      ],
-     "out": 6.2
+     "out": 5.75
     }
    },
    "asset_id": "e28-012-p014",
    "asset": {
     "file": "p014.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_13",
@@ -521,11 +529,11 @@
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": -3
+     "tyFrom": -3,
+     "tyTo": 3
     },
     "card": {
      "title": "AT THE PORT",
@@ -541,7 +549,7 @@
    "asset": {
     "file": "p102.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_14",
@@ -562,12 +570,12 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 3
+     "tyFrom": 3,
+     "tyTo": -3
     },
     "card": {
      "title": "AT THE COUNTER",
@@ -583,7 +591,7 @@
    "asset": {
     "file": "d06-tariff.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_15",
@@ -604,10 +612,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.02,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": -3,
      "tyTo": 3
     },
@@ -625,7 +633,7 @@
    "asset": {
     "file": "d28-wealth.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_16",
@@ -645,10 +653,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.02,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 3,
      "tyTo": -3
     },
@@ -666,7 +674,7 @@
    "asset": {
     "file": "p109.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_17",
@@ -687,8 +695,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -708,7 +716,7 @@
    "asset": {
     "file": "p090.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_18",
@@ -728,8 +736,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -742,14 +750,16 @@
       0.1,
       0.8
      ],
-     "out": 6.3
+     "out": 6.3,
+     "claim": "C03",
+     "valueText": "1909"
     }
    },
    "asset_id": "e28-018-d29-1909",
    "asset": {
     "file": "d29-1909.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_19",
@@ -766,16 +776,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.52,
+     "y": 0.434
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleFrom": 1.02,
+     "scaleTo": 1.13,
      "txFrom": -4,
      "txTo": 4,
-     "tyFrom": 0,
-     "tyTo": 0
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "card": {
      "title": "ALDRICH",
@@ -791,7 +801,7 @@
    "asset": {
     "file": "p065.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_20",
@@ -808,16 +818,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.512,
+     "y": 0.443
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleFrom": 1.13,
+     "scaleTo": 1.02,
      "txFrom": 4,
      "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 0
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "card": {
      "title": "TAFT",
@@ -833,7 +843,7 @@
    "asset": {
     "file": "p093.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_21",
@@ -854,11 +864,11 @@
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": -3
+     "tyFrom": -3,
+     "tyTo": 3
     },
     "card": {
      "title": "THE VOTES",
@@ -874,7 +884,7 @@
    "asset": {
     "file": "d08-votes.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_22",
@@ -894,12 +904,12 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 3
+     "tyFrom": 3,
+     "tyTo": -3
     },
     "card": {
      "title": "THE WORDS",
@@ -915,7 +925,7 @@
    "asset": {
     "file": "p089.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_23",
@@ -936,10 +946,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.02,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": -3,
      "tyTo": 3
     },
@@ -957,7 +967,7 @@
    "asset": {
     "file": "d07-amendment.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_24",
@@ -978,10 +988,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.02,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 3,
      "tyTo": -3
     },
@@ -995,11 +1005,11 @@
      "out": 5.0
     }
    },
-   "asset_id": "e28-024-p091",
+   "asset_id": "e28-024-d46-no-exemption",
    "asset": {
-    "file": "p091.jpg"
+    "file": "d46-no-exemption.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_25",
@@ -1020,8 +1030,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -1034,14 +1044,16 @@
       0.1,
       0.8
      ],
-     "out": 12.16
+     "out": 12.16,
+     "claim": "C05",
+     "valueText": "36"
     }
    },
    "asset_id": "e28-025-d09-ratify",
    "asset": {
     "file": "d09-ratify.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_26",
@@ -1057,16 +1069,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.464,
+     "y": 0.361
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.13,
+     "scaleTo": 1.02,
+     "txFrom": -6,
+     "txTo": 6,
+     "tyFrom": 6,
+     "tyTo": 6
     },
     "card": {
      "title": "CERTIFIED",
@@ -1082,7 +1094,7 @@
    "asset": {
     "file": "p082.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_27",
@@ -1099,12 +1111,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.544,
+     "y": 0.611
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
@@ -1124,7 +1136,7 @@
    "asset": {
     "file": "p097.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_28",
@@ -1142,15 +1154,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.393
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.05,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.25,
+     "scaleTo": 1.4,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "card": {
      "title": "WILSON SIGNS",
@@ -1166,7 +1178,7 @@
    "asset": {
     "file": "p060.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_29",
@@ -1182,16 +1194,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.495,
+     "y": 0.41
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.05,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": -3
+     "scaleFrom": 1.02,
+     "scaleTo": 1.13,
+     "txFrom": -6,
+     "txTo": 6,
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "card": {
      "title": "CORDELL HULL",
@@ -1207,7 +1219,7 @@
    "asset": {
     "file": "p072.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_30",
@@ -1228,12 +1240,12 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 3
+     "tyFrom": 3,
+     "tyTo": -3
     },
     "card": {
      "title": "1913 RATES",
@@ -1242,14 +1254,16 @@
       0.1,
       0.8
      ],
-     "out": 6.12
+     "out": 6.12,
+     "claim": "C06",
+     "valueText": "1913"
     }
    },
    "asset_id": "e28-030-d10-rates1913",
    "asset": {
     "file": "d10-rates1913.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_31",
@@ -1265,14 +1279,14 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.621,
+     "y": 0.348
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.02,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": -3,
      "tyTo": 3
     },
@@ -1283,14 +1297,16 @@
       0.1,
       0.8
      ],
-     "out": 3.5
+     "out": 3.5,
+     "claim": "C06",
+     "valueText": "$4,000"
     }
    },
    "asset_id": "e28-031-p107",
    "asset": {
     "file": "p107.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_32",
@@ -1311,10 +1327,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.02,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 3,
      "tyTo": -3
     },
@@ -1332,7 +1348,7 @@
    "asset": {
     "file": "d11-exempt.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_33",
@@ -1349,12 +1365,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.401,
+     "y": 0.6
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -1367,14 +1383,14 @@
       0.1,
       0.8
      ],
-     "out": 6.28
+     "out": 5.83
     }
    },
    "asset_id": "e28-033-p042",
    "asset": {
     "file": "p042.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_34",
@@ -1394,8 +1410,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -1408,14 +1424,16 @@
       0.1,
       0.8
      ],
-     "out": 4.79
+     "out": 4.79,
+     "claim": "C07",
+     "valueText": "6%"
     }
    },
    "asset_id": "e28-034-d41-surtax",
    "asset": {
     "file": "d41-surtax.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_35",
@@ -1432,12 +1450,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.666,
+     "y": 0.775
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
@@ -1450,14 +1468,16 @@
       0.1,
       0.8
      ],
-     "out": 9.34
+     "out": 9.34,
+     "claim": "C07",
+     "valueText": "7%"
     }
    },
    "asset_id": "e28-035-p036",
    "asset": {
     "file": "p036.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_36",
@@ -1477,7 +1497,7 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 4,
      "txTo": -4,
@@ -1498,7 +1518,7 @@
    "asset": {
     "file": "p047.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_37",
@@ -1520,27 +1540,29 @@
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": -3
+     "tyFrom": -3,
+     "tyTo": 3
     },
     "card": {
-     "title": "358,000 RETURNS",
+     "title": "357,598 RETURNS",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 6.0
+     "out": 6.0,
+     "claim": "C08",
+     "valueText": "357,598"
     }
    },
    "asset_id": "e28-037-d12-returns1913",
    "asset": {
     "file": "d12-returns1913.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_38",
@@ -1561,12 +1583,12 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 3
+     "tyFrom": 3,
+     "tyTo": -3
     },
     "card": {
      "title": "ITS JUST SHARE",
@@ -1582,7 +1604,7 @@
    "asset": {
     "file": "d30-hull.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_39",
@@ -1602,10 +1624,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.02,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": -3,
      "tyTo": 3
     },
@@ -1623,7 +1645,7 @@
    "asset": {
     "file": "d42-hull-large.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_40",
@@ -1644,10 +1666,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.02,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 3,
      "tyTo": -3
     },
@@ -1658,14 +1680,16 @@
       0.1,
       0.8
      ],
-     "out": 3.52
+     "out": 3.52,
+     "claim": "C19",
+     "valueText": "1040"
     }
    },
    "asset_id": "e28-040-d13-form",
    "asset": {
     "file": "d13-form.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_41",
@@ -1685,8 +1709,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -1706,7 +1730,7 @@
    "asset": {
     "file": "p044.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_42",
@@ -1727,8 +1751,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -1748,7 +1772,7 @@
    "asset": {
     "file": "d14-penalty.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_43",
@@ -1769,8 +1793,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleFrom": 1.02,
+     "scaleTo": 1.17,
      "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
@@ -1790,7 +1814,7 @@
    "asset": {
     "file": "p110-cropped.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_44",
@@ -1810,7 +1834,7 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 4,
      "txTo": -4,
@@ -1824,14 +1848,16 @@
       0.1,
       0.8
      ],
-     "out": 5.56
+     "out": 5.56,
+     "claim": "C09",
+     "valueText": "1916"
     }
    },
    "asset_id": "e28-044-d31-brushaber",
    "asset": {
     "file": "d31-brushaber.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_45",
@@ -1848,16 +1874,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.508,
+     "y": 0.43
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": -3
+     "tyFrom": -3,
+     "tyTo": 3
     },
     "card": {
      "title": "MEANT FOR THE FEW",
@@ -1873,7 +1899,7 @@
    "asset": {
     "file": "p062.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_46",
@@ -1893,12 +1919,12 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 3
+     "tyFrom": 3,
+     "tyTo": -3
     },
     "card": {
      "title": "NOT LOCKED IN",
@@ -1914,7 +1940,7 @@
    "asset": {
     "file": "d43-not-locked.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_47",
@@ -1935,10 +1961,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.02,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": -3,
      "tyTo": 3
     },
@@ -1956,7 +1982,7 @@
    "asset": {
     "file": "p016.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_48",
@@ -1973,14 +1999,14 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.481,
+     "y": 0.571
     },
     "camera": {
-     "scaleFrom": 1.02,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 3,
      "tyTo": -3
     },
@@ -1998,7 +2024,7 @@
    "asset": {
     "file": "p022.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_49",
@@ -2018,8 +2044,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -2032,14 +2058,16 @@
       0.1,
       0.8
      ],
-     "out": 4.24
+     "out": 4.24,
+     "claim": "C10",
+     "valueText": "1917"
     }
    },
    "asset_id": "e28-049-d32-ww1",
    "asset": {
     "file": "d32-ww1.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_50",
@@ -2060,8 +2088,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -2081,7 +2109,7 @@
    "asset": {
     "file": "d16-exempt1917.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_51",
@@ -2102,7 +2130,7 @@
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
@@ -2122,7 +2150,7 @@
    "asset": {
     "file": "d15-toprates.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_52",
@@ -2143,7 +2171,7 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 4,
      "txTo": -4,
@@ -2164,7 +2192,7 @@
    "asset": {
     "file": "d17-returns.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_53",
@@ -2186,11 +2214,11 @@
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": -3
+     "tyFrom": -3,
+     "tyTo": 3
     },
     "card": {
      "title": "REVENUE RISES",
@@ -2206,7 +2234,7 @@
    "asset": {
     "file": "d18-revenue.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_54",
@@ -2222,16 +2250,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.365,
+     "y": 0.524
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 3
+     "tyFrom": 3,
+     "tyTo": -3
     },
     "card": {
      "title": "UNCHANGED",
@@ -2247,7 +2275,7 @@
    "asset": {
     "file": "p021.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_55",
@@ -2264,16 +2292,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.469,
+     "y": 0.397
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.02,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": -3,
-     "tyTo": 3
+     "scaleFrom": 1.02,
+     "scaleTo": 1.13,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "card": {
      "title": "MELLON",
@@ -2289,7 +2317,7 @@
    "asset": {
     "file": "p111-mellon.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_56",
@@ -2310,10 +2338,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.02,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 3,
      "tyTo": -3
     },
@@ -2324,14 +2352,16 @@
       0.1,
       0.8
      ],
-     "out": 10.41
+     "out": 10.41,
+     "claim": "C12",
+     "valueText": "1925"
     }
    },
    "asset_id": "e28-056-d19-mellon",
    "asset": {
     "file": "d19-mellon.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_57",
@@ -2351,8 +2381,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -2372,7 +2402,7 @@
    "asset": {
     "file": "d33-pattern.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_58",
@@ -2390,15 +2420,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleFrom": 1.25,
+     "scaleTo": 1.4,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
+     "tyFrom": 6,
+     "tyTo": 6
     },
     "card": {
      "title": "WAR UP, PEACE DOWN",
@@ -2414,7 +2444,7 @@
    "asset": {
     "file": "p017.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_59",
@@ -2435,7 +2465,7 @@
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
@@ -2455,7 +2485,7 @@
    "asset": {
     "file": "p026.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_60",
@@ -2476,7 +2506,7 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 4,
      "txTo": -4,
@@ -2497,7 +2527,7 @@
    "asset": {
     "file": "p094.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_61",
@@ -2514,16 +2544,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.522,
+     "y": 0.426
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": -3
+     "tyFrom": -3,
+     "tyTo": 3
     },
     "card": {
      "title": "THE MACHINE",
@@ -2539,7 +2569,7 @@
    "asset": {
     "file": "p064.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_62",
@@ -2559,12 +2589,12 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 3
+     "tyFrom": 3,
+     "tyTo": -3
     },
     "card": {
      "title": "DEPRESSION",
@@ -2580,7 +2610,7 @@
    "asset": {
     "file": "p113-breadline.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_63",
@@ -2597,14 +2627,14 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.471,
+     "y": 0.216
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.02,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": -3,
      "tyTo": 3
     },
@@ -2615,24 +2645,27 @@
       0.1,
       0.8
      ],
-     "out": 9.0
+     "out": 9.0,
+     "claim": "C13",
+     "valueText": "1932"
     }
    },
    "asset_id": "e28-063-p119-hoover",
    "asset": {
     "file": "p119-hoover.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_64",
    "start": 414.32,
-   "end": 416.46,
-   "duration_s": 2.14,
+   "end": 421.48,
+   "duration_s": 7.16,
    "narration": {
     "cue_id": "E28_102",
     "cue_ids": [
-     "E28_102"
+     "E28_102",
+     "E28_103"
     ]
    },
    "template": "PhotoCard",
@@ -2642,10 +2675,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.02,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 3,
      "tyTo": -3
     },
@@ -2656,24 +2689,23 @@
       0.05,
       0.35
      ],
-     "out": 2.14
+     "out": 7.16
     }
    },
    "asset_id": "e28-064-p030",
    "asset": {
     "file": "p030.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_65",
-   "start": 416.46,
+   "start": 421.48,
    "end": 428.7,
-   "duration_s": 12.24,
+   "duration_s": 7.22,
    "narration": {
-    "cue_id": "E28_103",
+    "cue_id": "E28_104",
     "cue_ids": [
-     "E28_103",
      "E28_104"
     ]
    },
@@ -2684,8 +2716,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -2698,14 +2730,14 @@
       0.1,
       0.8
      ],
-     "out": 12.24
+     "out": 7.22
     }
    },
    "asset_id": "e28-065-d20-taxpayers",
    "asset": {
     "file": "d20-taxpayers.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_66",
@@ -2726,8 +2758,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -2747,7 +2779,7 @@
    "asset": {
     "file": "d34-lumpsum.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_67",
@@ -2768,7 +2800,7 @@
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
@@ -2788,7 +2820,7 @@
    "asset": {
     "file": "d35-ruml.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_68",
@@ -2809,7 +2841,7 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 4,
      "txTo": -4,
@@ -2823,14 +2855,16 @@
       0.1,
       0.8
      ],
-     "out": 10.98
+     "out": 10.98,
+     "claim": "C15",
+     "valueText": "9"
     }
    },
    "asset_id": "e28-068-d21-withhold",
    "asset": {
     "file": "d21-withhold.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_69",
@@ -2846,16 +2880,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.479,
+     "y": 0.096
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": -3
+     "tyFrom": -3,
+     "tyTo": 3
     },
     "card": {
      "title": "20% WITHHELD",
@@ -2864,14 +2898,16 @@
       0.1,
       0.8
      ],
-     "out": 4.6
+     "out": 4.6,
+     "claim": "C15",
+     "valueText": "20%"
     }
    },
    "asset_id": "e28-069-p117-payroll",
    "asset": {
     "file": "p117-payroll.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_70",
@@ -2892,12 +2928,12 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 3
+     "tyFrom": 3,
+     "tyTo": -3
     },
     "card": {
      "title": "INTO THE PAYCHECK",
@@ -2913,7 +2949,7 @@
    "asset": {
     "file": "d37-paycheck.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_71",
@@ -2934,10 +2970,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.02,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": -3,
      "tyTo": 3
     },
@@ -2948,14 +2984,16 @@
       0.1,
       0.8
      ],
-     "out": 11.18
+     "out": 11.18,
+     "claim": "C16",
+     "valueText": "94%"
     }
    },
    "asset_id": "e28-071-d22-94",
    "asset": {
     "file": "d22-94.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_72",
@@ -2975,10 +3013,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.02,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 3,
      "tyTo": -3
     },
@@ -2996,7 +3034,7 @@
    "asset": {
     "file": "p015.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_73",
@@ -3013,12 +3051,12 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.152,
+     "y": 0.677
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -3038,7 +3076,7 @@
    "asset": {
     "file": "p032.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_74",
@@ -3058,8 +3096,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -3079,7 +3117,7 @@
    "asset": {
     "file": "d36-mass.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_75",
@@ -3101,7 +3139,7 @@
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
@@ -3121,7 +3159,7 @@
    "asset": {
     "file": "d38-stayed.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_76",
@@ -3142,7 +3180,7 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 4,
      "txTo": -4,
@@ -3163,7 +3201,7 @@
    "asset": {
     "file": "p034.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_77",
@@ -3184,11 +3222,11 @@
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": -3
+     "tyFrom": -3,
+     "tyTo": 3
     },
     "card": {
      "title": "THE 1% WAS REAL",
@@ -3197,14 +3235,16 @@
       0.1,
       0.8
      ],
-     "out": 4.94
+     "out": 4.94,
+     "claim": "C06",
+     "valueText": "1%"
     }
    },
    "asset_id": "e28-077-d23-close",
    "asset": {
     "file": "d23-close.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_78",
@@ -3221,16 +3261,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.473,
+     "y": 0.438
     },
     "camera": {
-     "scaleFrom": 1.05,
-     "scaleTo": 1.05,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 3
+     "scaleFrom": 1.13,
+     "scaleTo": 1.02,
+     "txFrom": -6,
+     "txTo": 6,
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "card": {
      "title": "1913",
@@ -3239,14 +3279,16 @@
       0.1,
       0.8
      ],
-     "out": 9.5
+     "out": 9.5,
+     "claim": "C06",
+     "valueText": "1913"
     }
    },
    "asset_id": "e28-078-p061",
    "asset": {
     "file": "p061.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_79",
@@ -3266,10 +3308,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.02,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": -3,
      "tyTo": 3
     },
@@ -3283,11 +3325,11 @@
      "out": 5.14
     }
    },
-   "asset_id": "e28-079-p118-capitolhall",
+   "asset_id": "e28-079-d47-no-ceiling",
    "asset": {
-    "file": "p118-capitolhall.jpg"
+    "file": "d47-no-ceiling.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_80",
@@ -3308,10 +3350,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.02,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 3,
      "tyTo": -3
     },
@@ -3329,7 +3371,7 @@
    "asset": {
     "file": "d44-central-revenue.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_81",
@@ -3350,8 +3392,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
@@ -3371,7 +3413,7 @@
    "asset": {
     "file": "d40-revenue-share.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_82",
@@ -3387,16 +3429,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.476,
+     "y": 0.315
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.13,
+     "scaleTo": 1.02,
+     "txFrom": -6,
+     "txTo": 6,
+     "tyFrom": 6,
+     "tyTo": 6
     },
     "card": {
      "title": "CHOSEN, STEP BY STEP",
@@ -3412,7 +3454,7 @@
    "asset": {
     "file": "p116-fdr.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_83",
@@ -3434,7 +3476,7 @@
     },
     "camera": {
      "scaleFrom": 1.05,
-     "scaleTo": 1.05,
+     "scaleTo": 1.2,
      "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
@@ -3454,7 +3496,7 @@
    "asset": {
     "file": "d39-door.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_84",
@@ -3475,7 +3517,7 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.05,
+     "scaleFrom": 1.2,
      "scaleTo": 1.05,
      "txFrom": 4,
      "txTo": -4,
@@ -3492,11 +3534,11 @@
      "out": 9.06
     }
    },
-   "asset_id": "e28-084-p114-bonuscapitol",
+   "asset_id": "e28-084-d48-bonus-army",
    "asset": {
-    "file": "p114-bonuscapitol.jpg"
+    "file": "d48-bonus-army.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work"
   },
   {
    "shot_id": "E28_85",

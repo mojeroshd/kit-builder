@@ -1,18 +1,20 @@
-id,claim,source,url
-C01,"Civil War income tax expired 1872; 1894 act 2% above $4000","Pollock 158 U.S. 601; IRS history","https://www.irs.gov/newsroom/historical-highlights-of-the-irs"
-C02,"Pollock 5-4 struck down 1894 tax as unapportioned direct tax (1895)","Pollock v Farmers Loan 158 U.S. 601","https://supreme.justia.com/cases/federal/us/158/601/"
-C03,"Aldrich proposed amendment 1909; Taft supported; Senate 77-0 House 318-14","Senate Finance tax reform history","https://www.finance.senate.gov/download/comprehensive-tax-reform-for-2015&download=1"
-C04,"Amendment text: no rate/exemption limit","U.S. Const. amend XVI","https://www.archives.gov/founding-docs/amendments-11-27"
-C05,"Delaware 36th ratify 1913-02-03; Knox certified 1913-02-25","Senate Finance history","https://www.finance.senate.gov/download/comprehensive-tax-reform-for-2015&download=1"
-C06,"Revenue Act signed Wilson 1913-10-03; 1% normal; exemption $3000/$4000","Revenue Act 1913 38 Stat 114; 1913 Form 1040","https://www.irs.gov/pub/irs-soi/13-82inintrd70yrs.pdf"
-C07,"Surtax 1% over $20000 to 6% over $500000; top combined 7%","1913 Form 1040 schedule","https://www.irs.gov/pub/irs-soi/13-82inintrd70yrs.pdf"
-C08,"1913: 357598 returns; about $28M individual income tax","IRS SOI 70th year 1913-1982","https://www.irs.gov/pub/irs-soi/13-82inintrd70yrs.pdf"
-C09,"Brushaber upheld tax 1916","Brushaber v Union Pacific 240 U.S. 1","https://supreme.justia.com/cases/federal/us/240/1/"
-C10,"1916 normal 2% top 15%; War Revenue Act 1917 exemption $1000/$2000 top 67%","War Revenue Act 40 Stat 300; IRS SOI rates","https://www.irs.gov/pub/irs-soi/02inpetr.pdf"
-C11,"1918 top 77%; returns about 4.4M; revenue $1.128B (40x 1913)","IRS SOI; Intertax history","https://www.irs.gov/pub/irs-soi/13-82inintrd70yrs.pdf"
-C12,"Mellon cuts: top 25% by 1925; single exemption $1500 in 1925, never restored to $3000 in real terms after the war (nominal per-person $3000 only in 2002)","IRS SOI historical rates","https://www.irs.gov/pub/irs-soi/02inpetr.pdf"
-C13,"1932 top 25% to 63%","IRS SOI historical rates","https://www.irs.gov/pub/irs-soi/02inpetr.pdf"
-C14,"Taxpayers about 7M 1940 to over 42M 1945","IRS SOI 1913-1982","https://www.irs.gov/pub/irs-soi/13-82inintrd70yrs.pdf"
-C15,"Current Tax Payment Act signed into law by President Franklin Roosevelt 1943-06-09 (57 Stat 126, approved June 9 1943); employer withholding 20% above family exemption","57 Stat 126","https://www.govinfo.gov/content/pkg/STATUTE-57/pdf/STATUTE-57-Pg126.pdf"
-C16,"1944 top rate 94%","IRS SOI historical rates","https://www.irs.gov/pub/irs-soi/02inpetr.pdf"
-C17,"Hook honesty: no promise in law; paycheck withholding 1943 WWII not loophole","Amendment text; 57 Stat 126","https://www.govinfo.gov/content/pkg/STATUTE-57/pdf/STATUTE-57-Pg126.pdf"
+claim_id,claim,source,status,claim_value
+C01,Civil War income tax expired 1872; 1894 act 2% above $4000,https://www.irs.gov/newsroom/historical-highlights-of-the-irs,verified,1872; 1894; 2%; $4000
+C02,Pollock 5-4 struck down 1894 tax as unapportioned direct tax (1895),https://supreme.justia.com/cases/federal/us/158/601/,verified,5; 4; 1894; 1895
+C03,Aldrich proposed amendment 1909; Taft supported; Senate 77-0 House 318-14,https://www.finance.senate.gov/download/comprehensive-tax-reform-for-2015&download=1,verified,1909; 77; 0; 318; 14
+C04,Amendment text: no rate/exemption limit,https://www.archives.gov/founding-docs/amendments-11-27,verified,
+C05,Delaware 36th ratify 1913-02-03; Knox certified 1913-02-25,https://www.finance.senate.gov/download/comprehensive-tax-reform-for-2015&download=1,verified,36; 1913; 02; 03; 1913; 02; 25
+C06,Revenue Act signed Wilson 1913-10-03; 1% normal; exemption $3000/$4000,https://www.irs.gov/pub/irs-soi/13-82inintrd70yrs.pdf,verified,1913; 10; 03; 1%; $3000; $4000
+C07,Surtax 1% over $20000 to 6% over $500000; top combined 7%,https://www.irs.gov/pub/irs-soi/13-82inintrd70yrs.pdf,verified,1%; $20000; 6%; $500000; 7%
+C08,1913: 357598 returns; about $28M individual income tax,https://www.irs.gov/pub/irs-soi/13-82inintrd70yrs.pdf,verified,1913; 357598; $28
+C09,Brushaber upheld tax 1916,https://supreme.justia.com/cases/federal/us/240/1/,verified,1916
+C10,1916 normal 2% top 15%; War Revenue Act 1917 exemption $1000/$2000 top 67%,https://www.irs.gov/pub/irs-soi/02inpetr.pdf,verified,1916; 2%; 15%; 1917; $1000; $2000; 67%
+C11,1918 top 77%; returns about 4.4M; revenue $1.128B (40x 1913),https://www.irs.gov/pub/irs-soi/13-82inintrd70yrs.pdf,verified,1918; 77%; 4.4; $1.128; 40; 1913
+C12,"Mellon cuts: top 25% by 1925; single exemption $1500 in 1925, never restored to $3000 in real terms after the war (nominal per-person $3000 only in 2002)",https://www.irs.gov/pub/irs-soi/02inpetr.pdf,verified,"25%; 1925; $1500; 1925,; $3000; $3000; 2002"
+C13,1932 top 25% to 63%,https://www.irs.gov/pub/irs-soi/02inpetr.pdf,verified,1932; 25%; 63%
+C14,Taxpayers about 7M 1940 to over 42M 1945,https://www.irs.gov/pub/irs-soi/13-82inintrd70yrs.pdf,verified,7; 1940; 42; 1945
+C15,"Current Tax Payment Act signed into law by President Franklin Roosevelt 1943-06-09 (57 Stat 126, approved June 9 1943); employer withholding 20% above family exemption",https://www.govinfo.gov/content/pkg/STATUTE-57/pdf/STATUTE-57-Pg126.pdf,verified,"1943; 06; 09; 57; 126,; 9; 1943; 20%"
+C16,1944 top rate 94%,https://www.irs.gov/pub/irs-soi/02inpetr.pdf,verified,1944; 94%
+C17,Hook honesty: no promise in law; paycheck withholding 1943 WWII not loophole,https://www.govinfo.gov/content/pkg/STATUTE-57/pdf/STATUTE-57-Pg126.pdf,verified,1943
+C18,18 years from Pollock 1895 to Sixteenth Amendment 1913,https://www.archives.gov/founding-docs/amendments-11-27,verified,18; 1895; 1913
+C19,Form 1040 introduced for 1913 tax year,https://www.irs.gov/newsroom/historical-highlights-of-the-irs,verified,1040; 1913

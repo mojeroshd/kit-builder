@@ -23,7 +23,7 @@ def run(job):
     seg_id, frame, dst = job
     r = subprocess.run(
         [str(REMOTION), "still", seg_id, "--frame", str(frame),
-         "--output", str(dst), "--log", "error"],
+         "--output", str(dst), "--log", "error", "--bundle-cache"],
         cwd=PILOT, capture_output=True, text=True)
     if r.returncode != 0 or not dst.exists():
         return f"FAIL {dst.name}: {r.stderr[-400:]}"
