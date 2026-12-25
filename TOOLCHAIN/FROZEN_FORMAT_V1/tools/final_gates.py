@@ -1763,6 +1763,7 @@ def eye_framing_check(film, shotlist_path, pool_path,
             return [f"eye_framing: face detector unavailable ({e})"], ""
     import tempfile
     fails, judged, notes = [], 0, []
+    _film_wh = None  # (width, height), probed once on first use
     with tempfile.TemporaryDirectory(prefix="eye-framing-") as td:
         for shot in shotlist.get("shots", []):
             # Judge faces in EVERY template (PhotoCollage and
@@ -1813,15 +1814,21 @@ def eye_framing_check(film, shotlist_path, pool_path,
                                      "no face detected on declared portrait "
                                      "(face_none advisory, owner ruling 2026-12-20)")
                     continue
-                # frame height from the largest face's image: probe
-                pr = run(["ffprobe", "-v", "error", "-select_streams",
-                          "v:0", "-show_entries",
-                          "stream=width,height",
-                          "-of", "csv=p=0", str(film)])
-                _wh = [x for x in pr.stdout.strip().split(",")
-                       if x]
-                width = float(_wh[0]) if len(_wh) > 1 else 1920
-                height = float(_wh[1]) if len(_wh) > 1 else 1080
+                # frame size: probed ONCE per film (perf
+                # 2026-12-25 — the probe used to run per
+                # sampled frame; the film cannot change
+                # mid-check), same fallback as before.
+                if _film_wh is None:
+                    pr = run(["ffprobe", "-v", "error", "-select_streams",
+                              "v:0", "-show_entries",
+                              "stream=width,height",
+                              "-of", "csv=p=0", str(film)])
+                    _wh = [x for x in pr.stdout.strip().split(",")
+                           if x]
+                    _film_wh = (
+                        float(_wh[0]) if len(_wh) > 1 else 1920,
+                        float(_wh[1]) if len(_wh) > 1 else 1080)
+                width, height = _film_wh
                 # Occluders visible at this sampled frame
                 # (manifest frames are shot-relative at env fps).
                 occluders = []
@@ -2127,10 +2134,38 @@ def main() -> int:
     phase("probe")
 
     ss = spec["silence"]
-    sil = run(["ffmpeg", "-v", "info", "-i", f, "-af",
-               f"silencedetect=noise={ss['noise_db']}dB"
-               f":d={ss['detect_min_s']}",
-               "-f", "null", "-"])
+    bs = spec["black"]
+    # Perf (2026-12-25): silencedetect and loudnorm read the
+    # SAME decoded audio, so they run as one -vn filter
+    # chain (silencedetect passes the samples through
+    # unmodified; loudnorm measures its input), and the
+    # read-only legs — that audio pass, blackdetect (-an),
+    # the media/box-walk leg and the sync-offset leg — run
+    # concurrently. Each verdict is then judged below in
+    # the original order with the original fail-closed
+    # messages; only the wall time changes.
+    from concurrent.futures import ThreadPoolExecutor as _TPE
+    _audio_cmd = ["ffmpeg", "-v", "info", "-i", f, "-vn", "-af",
+                  f"silencedetect=noise={ss['noise_db']}dB"
+                  f":d={ss['detect_min_s']},"
+                  "loudnorm=print_format=json",
+                  "-f", "null", "-"]
+    _black_cmd = ["ffmpeg", "-v", "info", "-i", f, "-vf",
+                  f"blackdetect=d={bs['detect_min_s']}"
+                  f":pix_th={bs['pix_th']}",
+                  "-an", "-f", "null", "-"]
+    with _TPE(max_workers=4) as _legs:
+        _fut_audio = _legs.submit(run, _audio_cmd)
+        _fut_black = _legs.submit(run, _black_cmd)
+        _fut_media = _legs.submit(media_check, f, spec["media"],
+                                  parity_max)
+        _fut_sync = (_legs.submit(sync_offset_check, f,
+                                  args.audio_master, parity_max)
+                     if args.audio_master else None)
+        sil = _fut_audio.result()
+        blk_res = _fut_black.result()
+        _media_res = _fut_media.result()
+        _sync_res = _fut_sync.result() if _fut_sync else None
     if sil.returncode != 0:
         checks["silence"].append(
             f"silencedetect: ffmpeg exited "
@@ -2148,11 +2183,7 @@ def main() -> int:
             f"{bad_sil}")
     phase("silence")
 
-    bs = spec["black"]
-    blk = run(["ffmpeg", "-v", "info", "-i", f, "-vf",
-               f"blackdetect=d={bs['detect_min_s']}"
-               f":pix_th={bs['pix_th']}",
-               "-an", "-f", "null", "-"])
+    blk = blk_res
     if blk.returncode != 0:
         checks["black"].append(
             f"blackdetect: ffmpeg exited {blk.returncode}; "
@@ -2166,9 +2197,7 @@ def main() -> int:
         blk_events, bs["fail_event_s"]))
     phase("black")
 
-    loud = run(["ffmpeg", "-v", "info", "-i", f, "-af",
-                "loudnorm=print_format=json",
-                "-f", "null", "-"])
+    loud = sil  # the same combined audio pass
     m = None
     if loud.returncode != 0:
         # Unmeasured loudness is catastrophic-shape:
@@ -2223,14 +2252,12 @@ def main() -> int:
                     f"true peak {tp} dBTP above {tp_max}")
     phase("loudnorm")
 
-    mfails, mmeas = media_check(
-        f, spec["media"], parity_max)
+    mfails, mmeas = _media_res
     checks["media"].extend(mfails)
     phase("media")
 
     if args.audio_master:
-        sfails, sdetail = sync_offset_check(
-            f, args.audio_master, parity_max)
+        sfails, sdetail = _sync_res
         checks["sync_offset"].extend(sfails)
         if sdetail:
             print(sdetail)

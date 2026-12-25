@@ -117,6 +117,14 @@ are the known options, not a required set.
 - Sign-in goes through the Secure Vault, never chat or files. Web sessions expire
   within ~a day; an expired session is a route failure to report (see Triage
   rules), not a reason to skip silently.
+- **Fallback when the Gemini web route is down (owner ruling, 2026-11-25):**
+  run the same Gemini review through **Google AI Studio**
+  (aistudio.google.com, signed in with the same Google account as the Gemini
+  web route): attach the file, pick the strongest Gemini model that accepts
+  video, and use the same cold prompt verbatim. Record the route as
+  `gemini-aistudio` in the stage record. AI Studio can also inspect only a
+  time slice of an uploaded file (`start_offset`/`end_offset`) — use it for
+  focused re-reviews of the changed windows of a fixed film.
 
 ### 2. ChatGPT web — visual second opinion only
 
@@ -126,30 +134,7 @@ are the known options, not a required set.
 - Sign-in goes through the Secure Vault, never chat or files. Web sessions expire
   within ~a day.
 
-### 3. Gemini API defect pass — fixed-prompt defect hunter
-
-- Route: the kit's `scripts/gemini_qc.py`.
-- A fixed-prompt defect hunter, not an impression reviewer: it hunts the defects
-  its prompt names (for example text clipping/overflow and alignment defects).
-- **Budget-capped per episode: 4 requests, hard cap 5, enforced by the tool.**
-  The cap is not this skill's to raise; an exhausted budget is a route failure
-  to report.
-- **Fallback when the API route is down (owner ruling, 2026-11-25):** if the
-  API route fails on the provider's side, run the same Gemini review through
-  **Google AI Studio** (aistudio.google.com, signed in with the same Google
-  account as the Gemini web route): attach the sample, pick the strongest
-  Gemini model that accepts video, and use the same cold prompt verbatim.
-  Record the route as `gemini-aistudio` in the stage record, distinct from
-  `gemini-api`.
-- **File slicing (Google, announced 2026-11-23; verified from Google's own
-  blog):** the Gemini API and AI Studio can inspect only a slice of an
-  uploaded file — for video/audio a time range (`start_offset`/`end_offset`),
-  plus fps, resolution, and content layers (transcript / frames / audio).
-  Use it for focused re-reviews: send only the changed windows of a fixed
-  film instead of the whole file. Wiring it into `gemini_qc.py` is pending
-  work, to land with the tool's next update.
-
-### 4. Qwen web — sound + vision, short clips only
+### 3. Qwen web — sound + vision, short clips only
 
 - Route: chat.qwen.ai (sign in using the owner's private credentials store; never store account emails or logins in this repo). Model: **Qwen3.5-Omni-Plus** (Qwen3.8-Omni-Flash is
   the fallback).

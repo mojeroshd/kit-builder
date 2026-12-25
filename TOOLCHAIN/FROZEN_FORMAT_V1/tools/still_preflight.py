@@ -3252,6 +3252,46 @@ def _main_run(holder) -> int:
         recorder.verdict("chart_plate_margin", "PASS",
                          judged=cpm_checked)
 
+    # --- photo-motion layer (2026-12-25): check_render
+    # Section E's photo motion floor (render_checks
+    # photo_min_camera_path / photo_min_scale_travel),
+    # judged on the manifest BEFORE the render over every
+    # PhotoFull / PhotoCard shot, so a frozen camera can no
+    # longer burn a full render (E25 / E27). Section E
+    # stays post-render as the safety net. Collect-all:
+    # deferred like the other independent layers.
+    recorder.begin("photo_motion")
+    import photo_motion as _pm
+    _pm_rc = (_spec_ws or {}).get("render_checks") or {}
+    try:
+        pm_errors, pm_checked = _pm.check(
+            shotlist_doc, manifest_doc,
+            _pm_rc.get("photo_min_camera_path"),
+            _pm_rc.get("photo_min_scale_travel"))
+    except ValueError as _pm_exc:
+        print(f"PREFLIGHT INCOMPLETE at photo-motion: {_pm_exc}")
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
+    if pm_errors:
+        print(f"PREFLIGHT FAIL at photo-motion: "
+              f"{len(pm_errors)} photo shot(s) below the "
+              f"motion floor:")
+        for _e in pm_errors[:20]:
+            print(f"  - {_e}")
+        print("no preflight record written — the full render "
+              "must not start")
+        _rc = _defer("photo_motion", 1, "FAIL")
+        if _rc is not None:
+            return _rc
+    else:
+        print(f"preflight: photo-motion PASS ({pm_checked} photo "
+              f"shot(s), floor path >= "
+              f"{_pm_rc.get('photo_min_camera_path')} / scale "
+              f"travel >= {_pm_rc.get('photo_min_scale_travel')})")
+        recorder.verdict("photo_motion", "PASS",
+                         judged=pm_checked)
+
     # --- spec-parity layer (programme item (h)): every
     # display field the shot data carries must appear in
     # the manifest the layout just built, and every text

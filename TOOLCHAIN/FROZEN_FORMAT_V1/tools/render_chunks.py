@@ -26,7 +26,9 @@ What this driver does instead:
     CPU and renders run --concurrency=1, because the pinned
     VBV encode is bit-repeatable only at one encoder thread
     and Remotion offers no encoder-thread option — the
-    affinity mask is the lever, proven end-to-end;
+    affinity mask is the lever, proven end-to-end; under the
+    pin the jobs default is one worker per CPU in the mask
+    (2026-12-25), since each worker is a single-CPU tab;
   * joins each segment's chunks by ffmpeg stream-copy and proves
     the copy (v2.11, W1 — Batch 11): every chunk job verifies
     ITSELF (freshness, decoded frame count, dimensions, media
@@ -1076,12 +1078,46 @@ def audio_streamhash(dest):
     return r.stdout.strip().split("MD5=")[-1].strip()
 
 
+_SHA256_MEMO = {}
+_SHA256_MEMO_LOCK = threading.Lock()
+
+
 def sha256_file(path):
+    """sha256 of a file's bytes, memoized per file state
+    (perf 2026-12-25: a chunk was re-hashed at evidence
+    write, evidence check, the join and the record). The
+    key is the file's identity AND every stat field a
+    write moves — device, inode, size, mtime_ns and
+    ctime_ns (ctime cannot be set back by utime, so a
+    rewrite that restores mtime still misses) — so any
+    change to the file re-hashes. A file changed within
+    the last 2 s is never memoized: filesystem timestamps
+    are coarse (a same-size in-place rewrite inside one
+    clock tick keeps every stat field), so only settled
+    files are cached."""
+    try:
+        st = os.stat(path)
+        settled = max(st.st_mtime_ns, st.st_ctime_ns) \
+            < time.time_ns() - 2_000_000_000
+        key = (os.path.realpath(path), st.st_dev, st.st_ino,
+               st.st_size, st.st_mtime_ns, st.st_ctime_ns) \
+            if settled else None
+    except OSError:
+        key = None
+    if key is not None:
+        with _SHA256_MEMO_LOCK:
+            hit = _SHA256_MEMO.get(key)
+        if hit is not None:
+            return hit
     h = hashlib.sha256()
     with open(path, "rb") as fh:
         for block in iter(lambda: fh.read(1 << 20), b""):
             h.update(block)
-    return h.hexdigest()
+    digest = h.hexdigest()
+    if key is not None:
+        with _SHA256_MEMO_LOCK:
+            _SHA256_MEMO[key] = digest
+    return digest
 
 
 # --- encode floor (v2.12 item 6 remainder) -------------------
@@ -1212,6 +1248,28 @@ def filler_reencode_command(src, dest, target_kbps, fps,
             "-r", str(fps), str(dest)]
 
 
+def _floor_workers(n):
+    """Worker count for the floor pass's independent per-
+    chunk legs (bitrate probes, -threads 1 re-encodes):
+    one per available CPU, never more than the legs."""
+    cpus = len(_RENDER_CPUS) if _RENDER_CPUS \
+        else (os.cpu_count() or 1)
+    return max(1, min(n, cpus))
+
+
+def _pmap(fn, seq):
+    """Map fn over seq on a thread pool, results in input
+    order; the first failing item (in input order) raises
+    exactly as the serial loop would have."""
+    seq = list(seq)
+    if len(seq) <= 1:
+        return [fn(x) for x in seq]
+    with ThreadPoolExecutor(
+            max_workers=_floor_workers(len(seq))) as ex:
+        futs = [ex.submit(fn, x) for x in seq]
+        return [f.result() for f in futs]
+
+
 def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
                          seg_dims, spec=None):
     """The floor guarantee, applied per segment over the
@@ -1228,10 +1286,16 @@ def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
     for item in plan:
         by_segment.setdefault(item["segment"], []).append(item)
     for seg_id, items in sorted(by_segment.items()):
+        # Perf (2026-12-25): the per-chunk bitrate probes
+        # and the -threads 1 re-encodes below are
+        # independent per chunk and run on a pool; every
+        # verdict and failure is identical to the serial
+        # loop (results consumed in plan order).
         measured = {}
-        for item in items:
+        _avgs = _pmap(lambda it: measure_avg_video_bitrate_kbps(
+            Path(dest_for(it))), items)
+        for item, avg in zip(items, _avgs):
             dest = Path(dest_for(item))
-            avg = measure_avg_video_bitrate_kbps(dest)
             if avg is None:
                 raise SystemExit(
                     f"encode floor: chunk {dest.name} cannot "
@@ -1259,18 +1323,25 @@ def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
             bufsize = int(target * max(2.0 / fps,
                                        min(2.0,
                                            shortest_sub_s)))
-            for item in items:
+            def _reencode(item, target=target,
+                          bufsize=bufsize):
                 dest = Path(dest_for(item))
                 tmp = dest.with_name(dest.name + ".floor.mp4")
                 r = run(filler_reencode_command(
                     dest, tmp, target, fps, bufsize))
+                got = dims = None
+                if r.returncode == 0 and tmp.is_file():
+                    got = probe_frames(tmp)
+                    dims = probe_dims(tmp)
+                return dest, tmp, r, got, dims
+            _done = _pmap(_reencode, items)
+            for item, (dest, tmp, r, got, dims) in zip(
+                    items, _done):
                 if r.returncode != 0 or not tmp.is_file():
                     raise SystemExit(
                         f"encode floor: filler re-encode of "
                         f"{dest.name} at {target} kbps failed "
                         f"— failing closed: {r.stderr[-400:]}")
-                got = probe_frames(tmp)
-                dims = probe_dims(tmp)
                 if got != item["frames"] or dims != tuple(
                         seg_dims[seg_id]):
                     tmp.unlink(missing_ok=True)
@@ -1281,10 +1352,10 @@ def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
                         f"{item['frames']} frames at "
                         f"{seg_dims[seg_id]} — failing closed")
                 tmp.replace(dest)
-            after = {item["start"]:
-                     measure_avg_video_bitrate_kbps(
-                         Path(dest_for(item)))
-                     for item in items}
+            _after = _pmap(lambda it: measure_avg_video_bitrate_kbps(
+                Path(dest_for(it))), items)
+            after = {item["start"]: a
+                     for item, a in zip(items, _after)}
             if all(a is not None and a >= floor_kbps
                    for a in after.values()):
                 landed = (target, bufsize, min(after.values()))
@@ -3662,8 +3733,12 @@ def _produce_band_off_references_inner(project, out,
     variant.mkdir(parents=True)
     shutil.copytree(project / "src", variant / "src")
     if (project / "public").is_dir():
-        shutil.copytree(project / "public",
-                        variant / "public")
+        # Perf (2026-12-25): the variant patches only
+        # src/templates.tsx, so public/ (the episode's
+        # image bank, hundreds of MB) is linked, not copied.
+        (variant / "public").symlink_to(
+            (project / "public").resolve(),
+            target_is_directory=True)
     for name in ("package.json", "package-lock.json"):
         src = project / name
         if src.is_file():
@@ -3700,13 +3775,37 @@ def _produce_band_off_references_inner(project, out,
     bo_dir = out / "band-off"
     bo_dir.mkdir(parents=True, exist_ok=True)
     segments = []
-    for item in plan:
+
+    # Perf (2026-12-25): the single-frame reference renders
+    # are independent; they run on a pool, each worker
+    # pinned to its OWN single CPU (pin_render_thread — the
+    # same one-CPU, --concurrency=1 encode pin every chunk
+    # render carries), results consumed in plan order.
+    def _render_ref(item):
+        pin_render_thread()
         dest = bo_dir / f"{item['shot_id']}.mp4"
         r = run(render_command(
             remotion, str(bundle_dir),
             {"segment": item["segment"],
              "start": item["frame"], "end": item["frame"]},
             dest, 1), cwd=variant, env=renderer_env())
+        return dest, r
+
+    _workers = max(1, min(len(plan), len(_RENDER_CPUS) or 1))
+    if _workers > 1:
+        with ThreadPoolExecutor(max_workers=_workers) as ex:
+            _refs = list(ex.map(_render_ref, plan))
+    else:
+        _refs = []
+        for it in plan:
+            dest = bo_dir / f"{it['shot_id']}.mp4"
+            r = run(render_command(
+                remotion, str(bundle_dir),
+                {"segment": it["segment"],
+                 "start": it["frame"], "end": it["frame"]},
+                dest, 1), cwd=variant, env=renderer_env())
+            _refs.append((dest, r))
+    for item, (dest, r) in zip(plan, _refs):
         if r.returncode != 0 or not dest.is_file():
             raise SystemExit(
                 f"band-off variant: reference render for "
@@ -3731,7 +3830,7 @@ def main() -> int:
     ap.add_argument("--out", required=True, help="output dir (chunks/, joined segments)")
     ap.add_argument("--segments", help="comma-separated segment ids (default: all in data.json)")
     ap.add_argument("--chunk-frames", type=int, default=900)
-    ap.add_argument("--jobs", type=int, help="parallel render processes (default: cores//2)")
+    ap.add_argument("--jobs", type=int, help="parallel render processes (default: one per pinned CPU; cores//2 without affinity)")
     ap.add_argument("--concurrency", type=int, help="Remotion concurrency per process")
     ap.add_argument("--record", help="run-record JSON (shared with bake_grade.py --record)")
     ap.add_argument("--shotlist", help="for check_render (with --manifest)")
@@ -4149,6 +4248,12 @@ def main() -> int:
                   "a render under a one-CPU mask validates "
                   "against one CPU")
         concurrency = 1
+        # Perf (2026-12-25): with every worker pinned to ONE
+        # CPU at --concurrency=1, the cores//2 default left
+        # half the mask idle. The default is now one worker
+        # per CPU in the mask; an explicit --jobs still wins.
+        if not args.jobs:
+            jobs = max(1, len(_RENDER_CPUS))
     remotion = project / "node_modules" / ".bin" / "remotion"
     if not remotion.exists():
         raise SystemExit(f"remotion CLI not found at {remotion} "
@@ -4434,7 +4539,15 @@ def main() -> int:
     # never re-derived by decoding the joined file.
     joined = {}
     proof_entries = []
-    for seg in segments:
+
+    # Perf (2026-12-25): the segments join independently
+    # (evidence consumption, stream-copy concat, global
+    # proof set), so they run on a pool — one worker per
+    # segment, typically 3. The record phases, prints and
+    # refusals are then applied in segment order, exactly
+    # as the serial loop did; the first failing segment in
+    # that order refuses the join.
+    def _join_one(seg):
         seg_wall_t0 = time.perf_counter()
         parts = [c for c in plan if c["segment"] == seg["id"]]
         files = [chunks_dir / chunk_name(c["segment"], c["start"], c["end"])
@@ -4463,34 +4576,53 @@ def main() -> int:
         proof_t0 = time.perf_counter()
         entries = verify_joined_segment(seg, parts, files, evidence,
                                         dest, fps)
+        t_end = time.perf_counter()
+        return {"dest": dest, "entries": entries,
+                "secs": round(t_end - t0, 3),
+                "proof_secs": round(t_end - proof_t0, 3),
+                "span": round(t_end - seg_wall_t0, 3)}
+
+    _join_wall_t0 = time.perf_counter()
+    if len(segments) > 1:
+        with ThreadPoolExecutor(
+                max_workers=min(len(segments), 4)) as _jpool:
+            _jfuts = [_jpool.submit(_join_one, seg)
+                      for seg in segments]
+            _jres = [f.result() for f in _jfuts]
+    else:
+        _jres = [_join_one(seg) for seg in segments]
+    for seg, res in zip(segments, _jres):
+        dest, entries, secs = res["dest"], res["entries"], res["secs"]
         proof_entries.extend(entries)
         for e in entries:
             if e["outcome"] == "FAIL":
                 print(f"join proof FAIL {e['check_id']}: {e['detail']}")
-        secs = round(time.perf_counter() - t0, 3)
         now_phase(record_path, {"name": f"join:{seg['id']}",
                                 "seconds": secs,
                                 "frames": seg["frames"]})
         now_phase(record_path, {
             "name": f"join-proof:{seg['id']}",
-            "seconds": round(time.perf_counter() - proof_t0, 3),
+            "seconds": res["proof_secs"],
             "checks": len(entries)})
         joined[seg["id"]] = dest
         print(f"join {seg['id']}: {seg['frames']} frames, proofs "
               f"recorded, {secs}s -> {dest}")
         # The attribution sum counts phase SECONDS; the join
-        # phases above nest (join:X contains join-proof:X) and
-        # now_phase() itself costs real time on a long record
-        # (it re-reads and re-writes the whole record per
-        # phase), so the record also carries this segment's
-        # OUTER span — measured once, never nested, and free
-        # of the record writes (the span ends before its own
-        # write). The attribution uses outer spans only
-        # (PM-B11-4).
-        seg_span = round(time.perf_counter() - seg_wall_t0, 3)
+        # phases above nest (join:X contains join-proof:X), so
+        # the record also carries this segment's span. Under
+        # the parallel join the per-segment spans overlap in
+        # wall time, so the OUTER span (PM-B11-4) is the one
+        # join-segments wall below; a single-segment join
+        # keeps its own span as the outer one, as before.
         now_phase(record_path, {"name": f"join-span:{seg['id']}",
-                                "seconds": seg_span,
-                                "outer": True})
+                                "seconds": res["span"],
+                                "outer": len(segments) == 1})
+    if len(segments) > 1:
+        now_phase(record_path, {
+            "name": "join-segments",
+            "seconds": round(time.perf_counter()
+                             - _join_wall_t0, 3),
+            "outer": True, "parallel": len(segments)})
 
     segfile = out / "segments.json"
     seg_entries = []
@@ -4504,6 +4636,30 @@ def main() -> int:
     segfile.write_bytes(
         (json.dumps(seg_entries, indent=1) + "\n").encode("utf-8"))
     print(f"segments file -> {segfile}")
+
+    # Perf (2026-12-25): the determinism spot-check reads
+    # only segments.json + the joined segments + the
+    # preflight record, so it starts NOW in the background
+    # and overlaps the join proofs and the audio assembly.
+    # Its verdict is consumed below, at the same point and
+    # with the same rules as the old foreground run; when
+    # the record turns out not to qualify, the speculative
+    # result is discarded unread.
+    _det_bg = None
+    if args.preflight_record:
+        _det_cmd_bg = [sys.executable,
+                       str(TOOLS / "determinism_check.py"),
+                       "--segments", str(segfile),
+                       "--preflight-record",
+                       str(Path(args.preflight_record)
+                           .expanduser())]
+        if args.stills_dir:
+            _det_cmd_bg += ["--stills-dir",
+                            str(Path(args.stills_dir)
+                                .expanduser())]
+        _det_pool = ThreadPoolExecutor(max_workers=1)
+        _det_bg = (_det_cmd_bg, _det_pool.submit(run, _det_cmd_bg))
+        _det_pool.shutdown(wait=False)
 
     # The joined segments and segments.json are already written
     # at this point, on purpose: the gates below REPORT on them,
@@ -4611,7 +4767,10 @@ def main() -> int:
                             str(Path(args.stills_dir)
                                 .expanduser())]
             try:
-                r = run(det_cmd)
+                if _det_bg is not None and _det_bg[0] == det_cmd:
+                    r = _det_bg[1].result()
+                else:
+                    r = run(det_cmd)
                 det_rc = r.returncode
                 print(r.stdout[-1500:])
                 if r.stderr:

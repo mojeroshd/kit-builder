@@ -214,12 +214,14 @@ def declared_faces(fo, shot, elements, W, H, fps, pool, assets):
     if aspect is None:
         if not assets:
             return []
-        from PIL import Image
+        from PIL import Image, ImageOps
         path = Path(assets) / shot["asset"]["file"]
         if not path.is_file():
             raise FileNotFoundError(str(path))
         with Image.open(path) as im:
-            aspect = im.width / im.height
+            # EXIF auto-orientation: the displayed geometry.
+            _w, _h = ImageOps.exif_transpose(im).size
+            aspect = _w / _h
     iw, ih = 1000.0 * aspect, 1000.0
     chain = photo_chain_for(fo, shot, photo, iw, ih, W, H)
     nfr = max(1, round(shot["duration_s"] * fps))
@@ -241,9 +243,9 @@ def detected_faces(fo, shot, elements, W, H, fps, assets):
     if not photo or not assets:
         return None
     path = Path(assets) / shot["asset"]["file"]
-    from PIL import Image
+    from PIL import Image, ImageOps
     with Image.open(path) as im:
-        iw, ih = im.size
+        iw, ih = ImageOps.exif_transpose(im).size
     chain = photo_chain_for(fo, shot, photo, iw, ih, W, H)
     nfr = max(1, round(shot["duration_s"] * fps))
     occ = [{"id": e["id"], "bbox": e["bbox"], "frames": e["frames"], "space": "frame"}

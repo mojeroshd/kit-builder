@@ -18,7 +18,7 @@ import { frontAt } from './animated-line-chart.mjs';
 // rendered string = measured string by construction (post-E8
 // fix build, shora synthesis decision 4).
 import { formatCountValue, formatDeclaredCount } from './format.mjs';
-import { lerp, springAt, springProgress, springTable } from './camera.mjs';
+import { defaultDrift, driftTable, lerp, springAt, springProgress, springTable } from './camera.mjs';
 // Scene-as-event helpers (motion prototype): used only when a shot
 // carries an event prop; absent, none of these paths runs.
 import { ICONS, cameraPathAt, parallaxLayer, transitionStyles } from './events.mjs';
@@ -260,7 +260,10 @@ const PlateEl: React.FC<{ el: El; radius?: number }> = ({ el, radius = 3 }) => {
 function useBackdropCamera(shot: ShotData, kind: string) {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
-  const table = useMemo(() => springTable(shot.duration_s), [shot.duration_s]);
+  // Drift curve (2026-12-25): 0.5 * spring + 0.5 * linear, so the
+  // backdrop keeps moving through its final seconds; DocPage zooms
+  // keep the pure SPRING_OMEGA = 6 springTable.
+  const table = useMemo(() => driftTable(shot.duration_s), [shot.duration_s]);
   const p = springAt(table, frame / fps, shot.duration_s);
   const cam = useMemo(() => {
     try {
@@ -272,12 +275,10 @@ function useBackdropCamera(shot: ShotData, kind: string) {
   if (cam) {
     return { scale: lerp(cam.scaleFrom, cam.scaleTo, p), tx: lerp(cam.txFrom, cam.txTo, p), ty: lerp(cam.tyFrom ?? 0, cam.tyTo ?? 0, p) };
   }
-  const seed = [...shot.shot_id].reduce((a, c) => a + c.charCodeAt(0), 0);
-  return {
-    scale: seed % 2 === 0 ? lerp(1.05, 1.12, p) : lerp(1.12, 1.05, p),
-    tx: (seed % 2 === 0 ? 1 : -1) * (p - 0.5) * 2.2,
-    ty: 0,
-  };
+  // Layout unavailable: the same 8-direction default the layout
+  // engine records (camera.mjs defaultDrift).
+  const d = defaultDrift(shot.shot_id);
+  return { scale: lerp(d.scaleFrom, d.scaleTo, p), tx: lerp(d.txFrom, d.txTo, p), ty: lerp(d.tyFrom, d.tyTo, p) };
 }
 
 const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) => {

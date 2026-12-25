@@ -184,8 +184,15 @@ def main():
     # made jobs in one run disagree (fail-closed, cadence
     # cost) and ubuntu-latest let different images' chunks
     # join silently.
-    check("render.yml pins Node exactly in all three jobs",
-          wf_a.count('node-version: "24.11.1"') == 3,
+    # Perf (2026-12-25): the plan job runs no node (it only
+    # reads data.json), so it sets none up; every job that
+    # DOES set Node up — render and join — pins it exactly,
+    # and no job sets up an unpinned Node.
+    check("render.yml pins Node exactly in every job that sets "
+          "it up (render, join; plan needs none)",
+          wf_a.count('node-version: "24.11.1"') == 2
+          and wf_a.count('node-version: ') == 2
+          and wf_a.count("actions/setup-node@v4") == 2,
           f"count={wf_a.count('node-version: ')}")
     check("render.yml runs on the pinned ubuntu-24.04 image "
           "in all four jobs (plan/render/join/cleanup), "

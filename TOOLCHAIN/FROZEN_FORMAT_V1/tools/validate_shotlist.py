@@ -376,6 +376,29 @@ def _face_geometry_required(tpl, props, entry,
     return not synthetic
 
 
+
+# camera.mjs DRIFT_DIRECTIONS / defaultDrift mirror (2026-12-25):
+# the 8-direction default backdrop drift a shot with no
+# props.camera rides (layout cameraFor).
+_DRIFT_DIRECTIONS = [
+    (1, 0), (0.7071, -0.7071), (0, -1), (-0.7071, -0.7071),
+    (-1, 0), (-0.7071, 0.7071), (0, 1), (0.7071, 0.7071)]
+_DRIFT_PAN = 1.2
+
+
+def _default_drift(shot_id):
+    seed = sum(ord(c) for c in shot_id)
+    dx, dy = _DRIFT_DIRECTIONS[(seed // 2) % 8]
+    r4 = lambda x: round(x * 10000) / 10000 + 0.0  # noqa: E731
+    tx, ty = r4(dx * _DRIFT_PAN), r4(dy * _DRIFT_PAN)
+    if seed % 2 == 0:
+        return {"scaleFrom": 1.04, "scaleTo": 1.20,
+                "txFrom": -tx + 0.0, "txTo": tx,
+                "tyFrom": -ty + 0.0, "tyTo": ty}
+    return {"scaleFrom": 1.20, "scaleTo": 1.04,
+            "txFrom": tx, "txTo": -tx + 0.0,
+            "tyFrom": ty, "tyTo": -ty + 0.0}
+
 def check_focal_face(v, shot_id: str, tpl: str, props: dict,
                      entry: dict, assets_dir,
                      synthetic=False):
@@ -454,8 +477,12 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
         return
     try:
         from PIL import Image
+        from PIL import ImageOps
+        # EXIF auto-orientation (2026-12-25): measure the
+        # DISPLAYED geometry, the one bake_grade bakes and
+        # the renderer shows (rotated archival scans).
         with Image.open(Path(assets_dir) / entry.get("file", "")) as im:
-            iw, ih = im.size
+            iw, ih = ImageOps.exif_transpose(im).size
     except Exception as exc:  # unreadable image: fail closed
         v.add(f"{shot_id}: cannot read the asset image for the face "
               f"geometry check: {exc}", check_id='focal_face.face_in_frame')
@@ -485,10 +512,9 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
                 (cam.get("scaleTo", 1.0), cam.get("txTo", 0),
                  cam.get("tyTo", 0))]
     else:
-        seed = sum(ord(c) for c in shot_id)
-        path = [(1.04, -1.2, 0), (1.20, 1.2, 0)] \
-            if seed % 2 == 0 else \
-            [(1.20, 1.2, 0), (1.04, -1.2, 0)]
+        d = _default_drift(shot_id)
+        path = [(d["scaleFrom"], d["txFrom"], d["tyFrom"]),
+                (d["scaleTo"], d["txTo"], d["tyTo"])]
     fcx = (face["x0"] + face["x1"]) / 2
     fcy = (face["y0"] + face["y1"]) / 2
     for scale, tx, ty in path:
@@ -829,9 +855,11 @@ def check_contract_aspect(v, sid: str, tpl: str, props: dict,
             elif assets_dir:
                 try:
                     from PIL import Image
+                    from PIL import ImageOps
                     with Image.open(Path(assets_dir)
                                     / entry.get("file", "")) as im:
-                        real = im.size[0] / im.size[1]
+                        _sz = ImageOps.exif_transpose(im).size
+                        real = _sz[0] / _sz[1]
                 except Exception:
                     real = None
                     # v2.11 (Class M1, F-35): the declared-vs-
@@ -856,9 +884,11 @@ def check_contract_aspect(v, sid: str, tpl: str, props: dict,
     elif assets_dir:
         try:
             from PIL import Image
+            from PIL import ImageOps
             with Image.open(Path(assets_dir)
                             / entry.get("file", "")) as im:
-                aspect = im.size[0] / im.size[1]
+                _sz = ImageOps.exif_transpose(im).size
+                aspect = _sz[0] / _sz[1]
             source = "the asset file"
         except Exception:
             aspect = None  # unmeasurable here — nothing recorded

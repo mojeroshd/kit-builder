@@ -34,7 +34,7 @@ def main(argv=None):
                     help="comma-separated asset filename prefixes to measure")
     a = ap.parse_args(argv)
 
-    from PIL import Image
+    from PIL import Image, ImageOps
 
     tools = a.kit / "TOOLCHAIN/FROZEN_FORMAT_V1/tools"
     sys.path.insert(0, str(tools))
@@ -51,7 +51,10 @@ def main(argv=None):
     out = {}
     for name in names:
         src = assets / name
-        im = Image.open(src)
+        # EXIF auto-orientation (2026-12-25): a rotated-stored
+        # Wikimedia/archival scan is measured upright, the way
+        # bake_grade bakes it and the renderer shows it.
+        im = ImageOps.exif_transpose(Image.open(src))
         w, h = im.size
         scale = min(1.0, a.max_edge / max(w, h))
         probe = tmp / name
