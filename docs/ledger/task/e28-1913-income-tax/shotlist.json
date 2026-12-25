@@ -122,7 +122,7 @@
       },
       {
        "cue": "E28_002",
-       "word": "made",
+       "word": "congress",
        "onset_s": 3.74
       }
      ],
@@ -286,7 +286,7 @@
       },
       {
        "cue": "E28_005",
-       "word": "War",
+       "word": "war",
        "onset_s": 2.9
       },
       {
@@ -481,7 +481,7 @@
       },
       {
        "text": "POLLOCK SUED",
-       "sub": "TO STOP THE TAX",
+       "sub": "STOP IT",
        "icon": "gavel"
       }
      ],
@@ -498,7 +498,7 @@
       },
       {
        "cue": "E28_010",
-       "word": "incomes",
+       "word": "shareholder",
        "onset_s": 6.16
       },
       {
@@ -662,7 +662,7 @@
      "step_anchors": [
       {
        "cue": "E28_013",
-       "word": "said",
+       "word": "property",
        "onset_s": 2.26
       },
       {
@@ -672,7 +672,7 @@
       },
       {
        "cue": "E28_013",
-       "word": "states",
+       "word": "the",
        "onset_s": 7.0
       }
      ],
@@ -801,12 +801,12 @@
      "step_anchors": [
       {
        "cue": "E28_017",
-       "word": "taxed",
+       "word": "tariffs",
        "onset_s": 0.05
       },
       {
        "cue": "E28_017",
-       "word": "bought",
+       "word": "people",
        "onset_s": 0.956
       },
       {
@@ -982,7 +982,7 @@
      "step_anchors": [
       {
        "cue": "E28_021",
-       "word": "buying",
+       "word": "laborer",
        "onset_s": 1.036
       },
       {
@@ -992,7 +992,7 @@
       },
       {
        "cue": "E28_021",
-       "word": "counter",
+       "word": "millionaire",
        "onset_s": 5.816
       }
      ],
@@ -1080,7 +1080,7 @@
      "step_anchors": [
       {
        "cue": "E28_023",
-       "word": "consumption",
+       "word": "followed",
        "onset_s": 0.296
       },
       {
@@ -1496,17 +1496,17 @@
      "step_anchors": [
       {
        "cue": "E28_035",
-       "word": "Notice",
+       "word": "notice",
        "onset_s": 0.05
       },
       {
        "cue": "E28_035",
-       "word": "words",
+       "word": "those",
        "onset_s": 0.5
       },
       {
        "cue": "E28_035",
-       "word": "say",
+       "word": "do",
        "onset_s": 0.982
       }
      ],
@@ -1594,17 +1594,17 @@
      "step_anchors": [
       {
        "cue": "E28_037",
-       "word": "exemption",
+       "word": "no",
        "onset_s": 0.302
       },
       {
        "cue": "E28_037",
-       "word": "income",
+       "word": "no",
        "onset_s": 2.002
       },
       {
        "cue": "E28_037",
-       "word": "small",
+       "word": "too",
        "onset_s": 2.822
       }
      ],
@@ -1711,15 +1711,15 @@
    "props": {
     "focal": {
      "x": 0.465,
-     "y": 0.27
+     "y": 0.361
     },
     "camera": {
      "scaleFrom": 1.02,
      "scaleTo": 1.14,
      "txFrom": -6,
      "txTo": 6,
-     "tyFrom": 0,
-     "tyTo": 0
+     "tyFrom": 16,
+     "tyTo": 16
     },
     "card": {
      "title": "CERTIFIED \u00b7 25 FEB 1913",
@@ -1800,8 +1800,8 @@
     "camera": {
      "scaleFrom": 1.02,
      "scaleTo": 1.14,
-     "txFrom": 0,
-     "txTo": 0,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1836,15 +1836,15 @@
    "props": {
     "focal": {
      "x": 0.495,
-     "y": 0.31
+     "y": 0.408
     },
     "camera": {
      "scaleFrom": 1.02,
      "scaleTo": 1.14,
      "txFrom": -6,
      "txTo": 6,
-     "tyFrom": 0,
-     "tyTo": 0
+     "tyFrom": 16,
+     "tyTo": 16
     },
     "card": {
      "title": "CORDELL HULL",
@@ -2028,17 +2028,17 @@
      "step_anchors": [
       {
        "cue": "E28_050",
-       "word": "wage",
+       "word": "typical",
        "onset_s": 0.122
       },
       {
        "cue": "E28_050",
-       "word": "dollars",
+       "word": "few",
        "onset_s": 1.962
       },
       {
        "cue": "E28_050",
-       "word": "stood",
+       "word": "the",
        "onset_s": 4.282
       }
      ],
@@ -2443,17 +2443,17 @@
      "step_anchors": [
       {
        "cue": "E28_062",
-       "word": "oppress",
+       "word": "not",
        "onset_s": 0.997
       },
       {
        "cue": "E28_062",
-       "word": "anyone",
+       "word": "began",
        "onset_s": 2.757
       },
       {
        "cue": "E28_062",
-       "word": "only",
+       "word": "large",
        "onset_s": 3.697
       }
      ],
@@ -2626,7 +2626,7 @@
      "step_anchors": [
       {
        "cue": "E28_066",
-       "word": "computed",
+       "word": "line",
        "onset_s": 0.337
       },
       {
@@ -3108,12 +3108,12 @@
      "step_anchors": [
       {
        "cue": "E28_079",
-       "word": "Act",
+       "word": "act",
        "onset_s": 1.54
       },
       {
        "cue": "E28_079",
-       "word": "single",
+       "word": "exemption",
        "onset_s": 2.68
       },
       {
@@ -3427,15 +3427,15 @@
    "props": {
     "focal": {
      "x": 0.47,
-     "y": 0.33
+     "y": 0.397
     },
     "camera": {
      "scaleFrom": 1.02,
      "scaleTo": 1.14,
      "txFrom": -4,
      "txTo": 4,
-     "tyFrom": 0,
-     "tyTo": 0
+     "tyFrom": 16,
+     "tyTo": 16
     },
     "card": {
      "title": "ANDREW MELLON",
@@ -4003,12 +4003,12 @@
       },
       {
        "cue": "E28_105",
-       "word": "tax",
+       "word": "sum",
        "onset_s": 3.398
       },
       {
        "cue": "E28_105",
-       "word": "sum",
+       "word": "never",
        "onset_s": 5.018
       }
      ],
@@ -4100,12 +4100,12 @@
       },
       {
        "cue": "E28_107",
-       "word": "paying",
+       "word": "for",
        "onset_s": 2.438
       },
       {
        "cue": "E28_107",
-       "word": "tax",
+       "word": "was",
        "onset_s": 3.947
       }
      ],
@@ -4394,17 +4394,17 @@
      "step_anchors": [
       {
        "cue": "E28_113",
-       "word": "system",
+       "word": "collection",
        "onset_s": 0.057
       },
       {
        "cue": "E28_113",
-       "word": "tax",
+       "word": "mass",
        "onset_s": 2.477
       },
       {
        "cue": "E28_113",
-       "word": "percent",
+       "word": "top",
        "onset_s": 7.177
       }
      ],
@@ -4533,17 +4533,17 @@
      "step_anchors": [
       {
        "cue": "E28_116",
-       "word": "became",
+       "word": "employers",
        "onset_s": 0.05
       },
       {
        "cue": "E28_116",
-       "word": "held",
+       "word": "never",
        "onset_s": 4.957
       },
       {
        "cue": "E28_116",
-       "word": "save",
+       "word": "never",
        "onset_s": 6.777
       }
      ],
@@ -4644,7 +4644,7 @@
       },
       {
        "cue": "E28_118",
-       "word": "practical",
+       "word": "first",
        "onset_s": 3.577
       }
      ],
@@ -4737,12 +4737,12 @@
       },
       {
        "cue": "E28_119",
-       "word": "wages",
+       "word": "worked",
        "onset_s": 1.617
       },
       {
        "cue": "E28_119",
-       "word": "ended",
+       "word": "war",
        "onset_s": 3.697
       }
      ],
@@ -5168,7 +5168,7 @@
       },
       {
        "cue": "E28_129",
-       "word": "revenue",
+       "word": "not",
        "onset_s": 5.165
       }
      ],
