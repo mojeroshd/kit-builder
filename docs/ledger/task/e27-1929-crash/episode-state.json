@@ -11,6 +11,95 @@
       "sealed_on": "2026-12-24T22:07:39+00:00",
       "sha256": "df08105faab136dd085da39e76d172cc71cae11b74bacce76a94654d380bf836"
     },
+    "scene_sample": {
+      "artifact": "build/scene-sample-record.json",
+      "date": "2026-12-24",
+      "factual_review": {
+        "file_sha256": "a57584ee9a576f4239c59765dcc0f860d0ca245667248950648c5169778feb11",
+        "routes": [
+          "fresh-eyes-agent",
+          "gemini-neon-high",
+          "gemini-hydrogen",
+          "gemini-helium",
+          "qwen4-max"
+        ],
+        "triage_ref": "build/factual-triage-r2.json",
+        "triage_sha256": "489ea7cf4bb13ef79f02e28a3a7b2333722dc859073383ae21c92406fa862214"
+      },
+      "line_checklist": {
+        "director_pass": {
+          "evidence": {
+            "artifact": "build/direction.json",
+            "sha256": "303ed25686d9b585ecb4b11c2d75e92f4ede1bb891a7953c0c91cb91ac828f72"
+          },
+          "status": "done"
+        },
+        "factual_pass": {
+          "evidence": {
+            "artifact": "build/factual-triage-r2.json",
+            "sha256": "489ea7cf4bb13ef79f02e28a3a7b2333722dc859073383ae21c92406fa862214"
+          },
+          "status": "done"
+        },
+        "images_licences": {
+          "register": "E27-OWNER-WAIVER-2026-12-24",
+          "status": "waived"
+        },
+        "motion_checklist": {
+          "evidence": {
+            "artifact": "shotlist.json",
+            "sha256": "829fb5a4d6cdfd6490ebe9b6d2403254f9b9879f89f44afcfb108d2dc22f7e48"
+          },
+          "status": "done"
+        },
+        "sample_built": {
+          "evidence": {
+            "artifact": "build/samples-manifest.json",
+            "sha256": "bb5b3503a804a95cbce93293afb61f385b3caca039bb550494b3d0a116c3fb69"
+          },
+          "status": "done"
+        },
+        "scenes_built": {
+          "evidence": {
+            "artifact": "build/preflight-record.json",
+            "sha256": "07812899384729ccfdee86117d2617ee7665cb6fa58cc1d390039d2c8ecc7f37"
+          },
+          "status": "done"
+        }
+      },
+      "overrides_sha256": null,
+      "preflight": {
+        "artifact": "build/preflight-record.json",
+        "sha256": "07812899384729ccfdee86117d2617ee7665cb6fa58cc1d390039d2c8ecc7f37"
+      },
+      "prev_digest": "d9b50d7ab30a0e8e3419d5a6aa2464e3875fa2e67846afedd4e67e2f16f0afa5",
+      "recorded_by": "agent",
+      "seal_diff": {
+        "asset_overrides": [],
+        "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
+        "exceptions_register": {
+          "path": "/home/hatch/workspace/studio-work/kit-wt-e27/docs/exceptions-register.json",
+          "sha256": "2900099821f946e169ed7c3581fa3ad89fee0174b5ac78228bd85d6690eda927"
+        },
+        "face_status": "PASS",
+        "gates_verified": [
+          "text_hold",
+          "plate_lead",
+          "first_reveal",
+          "count_window",
+          "band_draw"
+        ],
+        "incomplete": [],
+        "na_rules": [],
+        "overrides_applied": [],
+        "receipt": "verified",
+        "rederived": [
+          "window_gates"
+        ]
+      },
+      "sealed_on": "2026-12-25T04:31:05+00:00",
+      "sha256": "26128568ed15eb57e3c3b9c166483149aef2695e53dfb31091a63eef6b59692c"
+    },
     "text_lock": {
       "artifact": "narration.md",
       "claim_verification": {
@@ -101,5 +190,5 @@
       "sha256": "3737698ead36bf2c5e832b8dd4303b1010751f4713b61f6d02effbf21f4a1c28"
     }
   },
-  "state_sha256": "92d25b019837fdcd8dfe0334bcdea1279e96bf918ce91945e453546f63845422"
+  "state_sha256": "62c9bf0812fc468633c2fc549d9a19d5950cdb2c638491602a137e5b07c7855d"
 }
