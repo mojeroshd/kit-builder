@@ -2148,7 +2148,8 @@
      ],
      "out": 5.83,
      "claim": "C07",
-     "valueText": "OVER $20,000"
+     "valueText": "OVER $20,000",
+     "label": "OVER $20,000"
     }
    },
    "asset_id": "e28-033-p042",
