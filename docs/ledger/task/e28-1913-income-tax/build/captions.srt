@@ -1,0 +1,539 @@
+1
+00:00:00,000 --> 00:00:09,840
+In 1913, Congress promised 99% of Americans would never pay a dime in income tax — until a wartime loophole captured every paycheck.
+
+2
+00:00:09,840 --> 00:00:14,400
+That is the legend, and the record is more precise.
+
+3
+00:00:14,400 --> 00:00:17,500
+Congress made no such promise in the law.
+
+4
+00:00:17,500 --> 00:00:22,520
+It wrote a small tax with a very high gate, and then war after war lowered that gate.
+
+5
+00:00:22,520 --> 00:00:28,180
+The paycheck part came thirty years later, in a second world war, and it was no loophole.
+
+6
+00:00:28,180 --> 00:00:31,420
+It was a deliberate machine, built to collect from millions.
+
+7
+00:00:31,420 --> 00:00:37,160
+This is how a tax on a few hundred thousand people became a tax taken from almost every wage.
+
+8
+00:00:37,160 --> 00:00:40,320
+America had tried an income tax before.
+
+9
+00:00:40,320 --> 00:00:46,300
+During the Civil War, Congress taxed incomes to pay for the war, then let the tax expire in eighteen seventy-two.
+
+10
+00:00:46,300 --> 00:00:53,200
+In eighteen ninety-four Congress tried again, with a two percent tax on incomes above four thousand dollars.
+
+11
+00:00:53,200 --> 00:00:58,100
+A shareholder named Charles Pollock sued to stop it.
+
+12
+00:00:58,100 --> 00:01:02,840
+In eighteen ninety-five, by five votes to four, the Supreme Court struck the tax down.
+
+13
+00:01:02,840 --> 00:01:07,020
+The Court said a tax on income from property was a direct tax.
+
+14
+00:01:07,020 --> 00:01:12,500
+And the Constitution required direct taxes to be divided among the states by population.
+
+15
+00:01:12,500 --> 00:01:19,120
+An income tax divided that way would charge poor states and rich states alike, which made it nearly unusable.
+
+16
+00:01:19,120 --> 00:01:23,730
+For eighteen years, the federal government lived mainly on tariffs and excise taxes.
+
+17
+00:01:23,730 --> 00:01:27,530
+Tariffs taxed what people bought, including people with very little.
+
+18
+00:01:27,530 --> 00:01:32,070
+Reformers argued that great wealth was escaping its share entirely.
+
+19
+00:01:32,070 --> 00:01:35,410
+Consider what the tariff system meant in practice.
+
+20
+00:01:35,410 --> 00:01:40,190
+A tariff is collected at the port, but its cost is built into the price of goods.
+
+21
+00:01:40,190 --> 00:01:45,350
+A laborer buying shoes, sugar, or a wool coat paid that cost at the counter.
+
+22
+00:01:45,350 --> 00:01:49,670
+A millionaire buying the same coat paid the same tariff hidden in the same price.
+
+23
+00:01:49,670 --> 00:01:51,430
+The tax followed consumption, not ability to pay.
+
+24
+00:01:51,430 --> 00:01:58,890
+Meanwhile, income from bonds, rents, and dividends sat beyond the federal tax collector's reach.
+
+25
+00:01:58,890 --> 00:02:01,510
+That contrast powered the reform movement for a generation.
+
+26
+00:02:01,510 --> 00:02:04,570
+Their answer was not a new law.
+
+27
+00:02:04,570 --> 00:02:08,010
+It was a new line in the Constitution itself.
+
+28
+00:02:08,010 --> 00:02:12,670
+In nineteen oh nine, during a tariff fight, Senator Nelson Aldrich proposed that line.
+
+29
+00:02:12,670 --> 00:02:18,790
+Aldrich led the Senate Finance Committee and opposed an income tax in the tariff bill.
+
+30
+00:02:18,790 --> 00:02:23,150
+Historians still debate whether he expected the amendment to die in the states.
+
+31
+00:02:23,150 --> 00:02:27,870
+President William Howard Taft supported sending it to the states, alongside a tax on corporations.
+
+32
+00:02:27,870 --> 00:02:30,990
+The Senate passed the amendment seventy-seven to nothing.
+
+33
+00:02:30,990 --> 00:02:34,490
+The House passed it three hundred eighteen to fourteen.
+
+34
+00:02:34,490 --> 00:02:45,230
+Its words were short: Congress shall have power to lay and collect taxes on incomes, from whatever source derived, without apportionment among the several states.
+
+35
+00:02:45,230 --> 00:02:47,650
+Notice what those words do not say.
+
+36
+00:02:47,650 --> 00:02:49,830
+They set no rate.
+
+37
+00:02:49,830 --> 00:02:51,810
+They set no exemption.
+
+38
+00:02:51,810 --> 00:02:54,110
+They named no income too small to tax.
+
+39
+00:02:54,110 --> 00:03:01,270
+Every limit that made the first tax tiny would live in ordinary law, where a later Congress could change it.
+
+40
+00:03:01,270 --> 00:03:05,550
+On the third of February, nineteen thirteen, Delaware became the thirty-sixth state to ratify.
+
+41
+00:03:05,550 --> 00:03:11,010
+On the twenty-fifth of February, Secretary of State Philander Knox certified the Sixteenth Amendment.
+
+42
+00:03:11,010 --> 00:03:13,310
+The gate was now open.
+
+43
+00:03:13,310 --> 00:03:15,910
+What walked through it first was very small.
+
+44
+00:03:15,910 --> 00:03:21,510
+On the third of October, nineteen thirteen, President Woodrow Wilson signed the Revenue Act of nineteen thirteen.
+
+45
+00:03:21,510 --> 00:03:26,670
+It lowered tariffs and replaced the money with an income tax.
+
+46
+00:03:26,670 --> 00:03:30,250
+Representative Cordell Hull of Tennessee had drafted much of it.
+
+47
+00:03:30,250 --> 00:03:31,550
+The normal tax was one percent.
+
+48
+00:03:31,550 --> 00:03:37,130
+It applied only above an exemption of three thousand dollars for a single person.
+
+49
+00:03:37,130 --> 00:03:40,910
+For a married couple, the exemption was four thousand dollars.
+
+50
+00:03:40,910 --> 00:03:47,090
+A typical manufacturing wage was only a few hundred dollars a year.
+
+51
+00:03:47,090 --> 00:03:49,290
+So the gate stood far above an ordinary paycheck.
+
+52
+00:03:49,290 --> 00:03:50,910
+Rich incomes paid more.
+
+53
+00:03:50,910 --> 00:03:54,890
+Over twenty thousand dollars, an extra tax, the surtax, started at one percent.
+
+54
+00:03:54,890 --> 00:04:02,770
+Over five hundred thousand dollars, that extra tax reached six percent.
+
+55
+00:04:02,770 --> 00:04:06,280
+The highest combined rate in America was seven percent.
+
+56
+00:04:06,280 --> 00:04:12,140
+The first Form 1040 covered income from March to December of nineteen thirteen.
+
+57
+00:04:12,140 --> 00:04:15,920
+Returns were due on the first of March, nineteen fourteen.
+
+58
+00:04:15,920 --> 00:04:21,600
+About three hundred fifty-eight thousand returns were filed.
+
+59
+00:04:21,600 --> 00:04:25,300
+The tax raised about twenty-eight million dollars.
+
+60
+00:04:25,300 --> 00:04:28,960
+Fewer than one in a hundred Americans filed at all.
+
+61
+00:04:28,960 --> 00:04:33,480
+Hull said the wealth of the country should bear its just share of the burden of taxation.
+
+62
+00:04:33,480 --> 00:04:39,060
+He argued the tax would not oppress anyone, because it began only where large incomes began.
+
+63
+00:04:39,060 --> 00:04:41,620
+The form itself tells the story.
+
+64
+00:04:41,620 --> 00:04:42,500
+Four pages.
+
+65
+00:04:42,500 --> 00:04:47,620
+Income, deductions, exemption, then one percent on the balance.
+
+66
+00:04:47,620 --> 00:04:50,800
+A separate line computed the surtax on the largest incomes.
+
+67
+00:04:50,800 --> 00:04:57,900
+Penalties for a late return ran from twenty dollars to one thousand dollars.
+
+68
+00:04:57,900 --> 00:05:01,040
+For almost every American household, none of this applied.
+
+69
+00:05:01,040 --> 00:05:05,240
+Their income never reached the first line of the calculation.
+
+70
+00:05:05,240 --> 00:05:11,020
+In nineteen sixteen, the Supreme Court upheld the tax in Brushaber versus Union Pacific Railroad.
+
+71
+00:05:11,020 --> 00:05:13,880
+The constitutional question was settled for good.
+
+72
+00:05:13,880 --> 00:05:19,260
+That is the honest core of the legend: the tax really was meant for the few.
+
+73
+00:05:19,260 --> 00:05:22,380
+But its limits were never locked into the Constitution.
+
+74
+00:05:22,380 --> 00:05:25,460
+They were numbers in a statute, waiting for an emergency.
+
+75
+00:05:27,060 --> 00:05:28,420
+The emergency arrived in Europe.
+
+76
+00:05:28,420 --> 00:05:33,920
+In nineteen sixteen, with war spreading, Congress doubled the normal rate to two percent.
+
+77
+00:05:33,920 --> 00:05:38,380
+The top rate rose to fifteen percent.
+
+78
+00:05:38,380 --> 00:05:43,180
+In April nineteen seventeen, America entered the First World War.
+
+79
+00:05:43,180 --> 00:05:48,880
+That October, the War Revenue Act cut the single exemption to one thousand dollars.
+
+80
+00:05:48,880 --> 00:05:52,120
+The married exemption fell to two thousand dollars.
+
+81
+00:05:52,120 --> 00:05:58,660
+The top rate jumped to sixty-seven percent.
+
+82
+00:05:58,660 --> 00:06:01,580
+In nineteen eighteen, it reached seventy-seven percent.
+
+83
+00:06:01,580 --> 00:06:13,460
+Returns rose from about three hundred fifty-eight thousand in nineteen thirteen to about four point four million in nineteen eighteen.
+
+84
+00:06:13,460 --> 00:06:19,400
+Individual income tax revenue rose from twenty-eight million dollars to more than one point one billion dollars.
+
+85
+00:06:19,400 --> 00:06:23,900
+That is more than forty times as much, in five years.
+
+86
+00:06:23,900 --> 00:06:27,720
+The amendment had not changed by one word.
+
+87
+00:06:27,720 --> 00:06:31,540
+Only the statute had changed, exactly as its text allowed.
+
+88
+00:06:31,540 --> 00:06:36,580
+After the war, Treasury Secretary Andrew Mellon pushed rates back down.
+
+89
+00:06:36,580 --> 00:06:39,960
+By nineteen twenty-five, the top rate was twenty-five percent.
+
+90
+00:06:39,960 --> 00:06:45,820
+But the exemption never returned to three thousand dollars, and the tax never went away.
+
+91
+00:06:45,820 --> 00:06:48,880
+Notice the pattern, because it repeats.
+
+92
+00:06:48,880 --> 00:06:50,620
+War raised the rates and lowered the gate.
+
+93
+00:06:50,620 --> 00:06:52,820
+Peace lowered the rates, but only partway.
+
+94
+00:06:52,820 --> 00:06:57,100
+Each emergency left the tax larger than it had found it.
+
+95
+00:06:57,100 --> 00:07:01,580
+And each time, the legal authority needed no new amendment.
+
+96
+00:07:01,580 --> 00:07:05,760
+The words of nineteen thirteen were already broad enough.
+
+97
+00:07:05,760 --> 00:07:07,800
+The wartime machine had been built.
+
+98
+00:07:07,800 --> 00:07:09,900
+Peacetime only turned its dial down.
+
+99
+00:07:09,900 --> 00:07:14,200
+The Depression turned the dial back up.
+
+100
+00:07:14,200 --> 00:07:17,780
+In nineteen thirty-two, the top rate rose from twenty-five percent to sixty-three percent.
+
+101
+00:07:17,780 --> 00:07:23,760
+Then came the Second World War, and the decisive change was not the rate.
+
+102
+00:07:23,760 --> 00:07:26,040
+It was who paid, and how.
+
+103
+00:07:26,040 --> 00:07:30,800
+The Revenue Act of nineteen forty-two sharply lowered exemptions and widened the tax.
+
+104
+00:07:30,800 --> 00:07:39,270
+The number of individual taxpayers rose from about seven million in nineteen forty to more than forty-two million in nineteen forty-five.
+
+105
+00:07:39,270 --> 00:07:43,470
+Millions of new taxpayers owed a full year of tax in one lump sum.
+
+106
+00:07:43,470 --> 00:07:46,190
+Many had never saved for a bill like that.
+
+107
+00:07:46,190 --> 00:07:51,150
+Beardsley Ruml, a department-store treasurer, argued for paying tax as income was earned.
+
+108
+00:07:51,150 --> 00:07:55,210
+On the ninth of June, nineteen forty-three, Congress passed the Current Tax Payment Act.
+
+109
+00:07:55,210 --> 00:07:59,590
+Employers now had to deduct tax from wages and send it to the government.
+
+110
+00:07:59,590 --> 00:08:04,350
+The withholding rate began at twenty percent of wages above the family exemption.
+
+111
+00:08:04,350 --> 00:08:07,550
+That is the moment the income tax entered the paycheck.
+
+112
+00:08:07,550 --> 00:08:08,370
+Not a loophole.
+
+113
+00:08:08,370 --> 00:08:13,690
+A collection system, designed so a mass tax could actually be collected.
+
+114
+00:08:13,690 --> 00:08:19,030
+By nineteen forty-four, the top rate reached ninety-four percent on the highest slice of income.
+
+115
+00:08:19,030 --> 00:08:22,710
+But the ninety-four percent touched very few people.
+
+116
+00:08:22,710 --> 00:08:24,630
+Employers became the government's collectors, unpaid and under penalty.
+
+117
+00:08:24,630 --> 00:08:28,790
+The worker never held the money, so the worker never had to save it.
+
+118
+00:08:28,790 --> 00:08:33,450
+That single design choice made a mass income tax practical for the first time.
+
+119
+00:08:33,450 --> 00:08:36,310
+Withholding touched almost everyone who worked for wages.
+
+120
+00:08:36,310 --> 00:08:40,410
+When the war ended, the emergency rates came down, but withholding stayed.
+
+121
+00:08:40,410 --> 00:08:43,010
+So did the mass tax it made possible.
+
+122
+00:08:43,010 --> 00:08:46,510
+The small gate of nineteen thirteen never came back.
+
+123
+00:08:46,510 --> 00:08:51,170
+So was the one percent tax a lie? The record says no.
+
+124
+00:08:51,170 --> 00:08:56,850
+In nineteen thirteen, the exemption really did spare almost everyone, and the top rate really was seven percent.
+
+125
+00:08:56,850 --> 00:08:59,730
+The mistake is calling that a promise.
+
+126
+00:08:59,730 --> 00:09:03,470
+The Constitution granted the power without a ceiling, a floor, or an exemption.
+
+127
+00:09:03,470 --> 00:09:10,290
+Congress set the first numbers low, and later Congresses, facing two world wars, set them very differently.
+
+128
+00:09:10,290 --> 00:09:15,850
+A tax designed for a few hundred thousand returns became the central way America pays for its government.
+
+129
+00:09:15,850 --> 00:09:19,570
+Today the federal income tax is the largest single source of federal revenue.
+
+130
+00:09:19,570 --> 00:09:22,150
+That outcome was not written in nineteen thirteen.
+
+131
+00:09:22,150 --> 00:09:27,530
+It was chosen, step by step, by later Congresses facing wars and depression.
+
+132
+00:09:27,530 --> 00:09:33,110
+But the door they walked through was built in nineteen thirteen, with no lock on how far it could open.
+
+133
+00:09:33,110 --> 00:09:34,750
+The one percent was real.
+
+134
+00:09:34,750 --> 00:09:36,810
+It just was never guaranteed.
+
+135
+00:09:36,810 --> 00:09:43,600
+Next time, the veterans who marched on Washington for a bonus they were owed, and the army sent to clear their camp.

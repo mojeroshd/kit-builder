@@ -1,0 +1,952 @@
+{
+ "episode": "E28",
+ "master_duration_s": 583.62,
+ "master_sha256": "e0c6ecefd7468205b0719b00619077fe98de1b4dd3824c04a424ada9f5d16815",
+ "cues": [
+  {
+   "cue_id": "E28_001",
+   "start": 0,
+   "end": 9.84,
+   "text": "In 1913, Congress promised 99% of Americans would never pay a dime in income tax \u2014 until a wartime loophole captured every paycheck.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_002",
+   "start": 9.84,
+   "end": 14.4,
+   "text": "That is the legend, and the record is more precise.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_003",
+   "start": 14.4,
+   "end": 17.5,
+   "text": "Congress made no such promise in the law.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_004",
+   "start": 17.5,
+   "end": 22.52,
+   "text": "It wrote a small tax with a very high gate, and then war after war lowered that gate.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_005",
+   "start": 22.52,
+   "end": 28.18,
+   "text": "The paycheck part came thirty years later, in a second world war, and it was no loophole.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_006",
+   "start": 28.18,
+   "end": 31.42,
+   "text": "It was a deliberate machine, built to collect from millions.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_007",
+   "start": 31.42,
+   "end": 37.16,
+   "text": "This is how a tax on a few hundred thousand people became a tax taken from almost every wage.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_008",
+   "start": 37.16,
+   "end": 40.32,
+   "text": "America had tried an income tax before.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_009",
+   "start": 40.32,
+   "end": 46.3,
+   "text": "During the Civil War, Congress taxed incomes to pay for the war, then let the tax expire in eighteen seventy-two.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_010",
+   "start": 46.3,
+   "end": 53.2,
+   "text": "In eighteen ninety-four Congress tried again, with a two percent tax on incomes above four thousand dollars.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_011",
+   "start": 53.2,
+   "end": 58.1,
+   "text": "A shareholder named Charles Pollock sued to stop it.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_012",
+   "start": 58.1,
+   "end": 62.84,
+   "text": "In eighteen ninety-five, by five votes to four, the Supreme Court struck the tax down.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_013",
+   "start": 62.84,
+   "end": 67.02,
+   "text": "The Court said a tax on income from property was a direct tax.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_014",
+   "start": 67.02,
+   "end": 72.5,
+   "text": "And the Constitution required direct taxes to be divided among the states by population.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_015",
+   "start": 72.5,
+   "end": 79.12,
+   "text": "An income tax divided that way would charge poor states and rich states alike, which made it nearly unusable.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_016",
+   "start": 79.12,
+   "end": 83.73,
+   "text": "For eighteen years, the federal government lived mainly on tariffs and excise taxes.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_017",
+   "start": 83.73,
+   "end": 87.53,
+   "text": "Tariffs taxed what people bought, including people with very little.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_018",
+   "start": 87.53,
+   "end": 92.07,
+   "text": "Reformers argued that great wealth was escaping its share entirely.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_019",
+   "start": 92.07,
+   "end": 95.41,
+   "text": "Consider what the tariff system meant in practice.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_020",
+   "start": 95.41,
+   "end": 100.19,
+   "text": "A tariff is collected at the port, but its cost is built into the price of goods.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_021",
+   "start": 100.19,
+   "end": 105.35,
+   "text": "A laborer buying shoes, sugar, or a wool coat paid that cost at the counter.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_022",
+   "start": 105.35,
+   "end": 109.67,
+   "text": "A millionaire buying the same coat paid the same tariff hidden in the same price.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_023",
+   "start": 109.67,
+   "end": 111.43,
+   "text": "The tax followed consumption, not ability to pay.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_024",
+   "start": 111.43,
+   "end": 118.89,
+   "text": "Meanwhile, income from bonds, rents, and dividends sat beyond the federal tax collector's reach.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_025",
+   "start": 118.89,
+   "end": 121.51,
+   "text": "That contrast powered the reform movement for a generation.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_026",
+   "start": 121.51,
+   "end": 124.57,
+   "text": "Their answer was not a new law.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_027",
+   "start": 124.57,
+   "end": 128.01,
+   "text": "It was a new line in the Constitution itself.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_028",
+   "start": 128.01,
+   "end": 132.67,
+   "text": "In nineteen oh nine, during a tariff fight, Senator Nelson Aldrich proposed that line.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_029",
+   "start": 132.67,
+   "end": 138.79,
+   "text": "Aldrich led the Senate Finance Committee and opposed an income tax in the tariff bill.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_030",
+   "start": 138.79,
+   "end": 143.15,
+   "text": "Historians still debate whether he expected the amendment to die in the states.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_031",
+   "start": 143.15,
+   "end": 147.87,
+   "text": "President William Howard Taft supported sending it to the states, alongside a tax on corporations.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_032",
+   "start": 147.87,
+   "end": 150.99,
+   "text": "The Senate passed the amendment seventy-seven to nothing.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_033",
+   "start": 150.99,
+   "end": 154.49,
+   "text": "The House passed it three hundred eighteen to fourteen.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_034",
+   "start": 154.49,
+   "end": 165.23,
+   "text": "Its words were short: Congress shall have power to lay and collect taxes on incomes, from whatever source derived, without apportionment among the several states.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_035",
+   "start": 165.23,
+   "end": 167.65,
+   "text": "Notice what those words do not say.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_036",
+   "start": 167.65,
+   "end": 169.83,
+   "text": "They set no rate.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_037",
+   "start": 169.83,
+   "end": 171.81,
+   "text": "They set no exemption.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_038",
+   "start": 171.81,
+   "end": 174.11,
+   "text": "They named no income too small to tax.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_039",
+   "start": 174.11,
+   "end": 181.27,
+   "text": "Every limit that made the first tax tiny would live in ordinary law, where a later Congress could change it.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_040",
+   "start": 181.27,
+   "end": 185.55,
+   "text": "On the third of February, nineteen thirteen, Delaware became the thirty-sixth state to ratify.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_041",
+   "start": 185.55,
+   "end": 191.01,
+   "text": "On the twenty-fifth of February, Secretary of State Philander Knox certified the Sixteenth Amendment.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_042",
+   "start": 191.01,
+   "end": 193.31,
+   "text": "The gate was now open.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_043",
+   "start": 193.31,
+   "end": 195.91,
+   "text": "What walked through it first was very small.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_044",
+   "start": 195.91,
+   "end": 201.51,
+   "text": "On the third of October, nineteen thirteen, President Woodrow Wilson signed the Revenue Act of nineteen thirteen.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_045",
+   "start": 201.51,
+   "end": 206.67,
+   "text": "It lowered tariffs and replaced the money with an income tax.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_046",
+   "start": 206.67,
+   "end": 210.25,
+   "text": "Representative Cordell Hull of Tennessee had drafted much of it.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_047",
+   "start": 210.25,
+   "end": 211.55,
+   "text": "The normal tax was one percent.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_048",
+   "start": 211.55,
+   "end": 217.13,
+   "text": "It applied only above an exemption of three thousand dollars for a single person.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_049",
+   "start": 217.13,
+   "end": 220.91,
+   "text": "For a married couple, the exemption was four thousand dollars.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_050",
+   "start": 220.91,
+   "end": 227.09,
+   "text": "A typical manufacturing wage was only a few hundred dollars a year.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_051",
+   "start": 227.09,
+   "end": 229.29,
+   "text": "So the gate stood far above an ordinary paycheck.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_052",
+   "start": 229.29,
+   "end": 230.91,
+   "text": "Rich incomes paid more.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_053",
+   "start": 230.91,
+   "end": 234.89,
+   "text": "Over twenty thousand dollars, an extra tax, the surtax, started at one percent.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_054",
+   "start": 234.89,
+   "end": 242.77,
+   "text": "Over five hundred thousand dollars, that extra tax reached six percent.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_055",
+   "start": 242.77,
+   "end": 246.28,
+   "text": "The highest combined rate in America was seven percent.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_056",
+   "start": 246.28,
+   "end": 252.14,
+   "text": "The first Form 1040 covered income from March to December of nineteen thirteen.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_057",
+   "start": 252.14,
+   "end": 255.92,
+   "text": "Returns were due on the first of March, nineteen fourteen.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_058",
+   "start": 255.92,
+   "end": 261.6,
+   "text": "About three hundred fifty-eight thousand returns were filed.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_059",
+   "start": 261.6,
+   "end": 265.3,
+   "text": "The tax raised about twenty-eight million dollars.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_060",
+   "start": 265.3,
+   "end": 268.96,
+   "text": "Fewer than one in a hundred Americans filed at all.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_061",
+   "start": 268.96,
+   "end": 273.48,
+   "text": "Hull said the wealth of the country should bear its just share of the burden of taxation.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_062",
+   "start": 273.48,
+   "end": 279.06,
+   "text": "He argued the tax would not oppress anyone, because it began only where large incomes began.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_063",
+   "start": 279.06,
+   "end": 281.62,
+   "text": "The form itself tells the story.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_064",
+   "start": 281.62,
+   "end": 282.5,
+   "text": "Four pages.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_065",
+   "start": 282.5,
+   "end": 287.62,
+   "text": "Income, deductions, exemption, then one percent on the balance.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_066",
+   "start": 287.62,
+   "end": 290.8,
+   "text": "A separate line computed the surtax on the largest incomes.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_067",
+   "start": 290.8,
+   "end": 297.9,
+   "text": "Penalties for a late return ran from twenty dollars to one thousand dollars.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_068",
+   "start": 297.9,
+   "end": 301.04,
+   "text": "For almost every American household, none of this applied.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_069",
+   "start": 301.04,
+   "end": 305.24,
+   "text": "Their income never reached the first line of the calculation.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_070",
+   "start": 305.24,
+   "end": 311.02,
+   "text": "In nineteen sixteen, the Supreme Court upheld the tax in Brushaber versus Union Pacific Railroad.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_071",
+   "start": 311.02,
+   "end": 313.88,
+   "text": "The constitutional question was settled for good.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_072",
+   "start": 313.88,
+   "end": 319.26,
+   "text": "That is the honest core of the legend: the tax really was meant for the few.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_073",
+   "start": 319.26,
+   "end": 322.38,
+   "text": "But its limits were never locked into the Constitution.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_074",
+   "start": 322.38,
+   "end": 325.46,
+   "text": "They were numbers in a statute, waiting for an emergency.",
+   "part": 1
+  },
+  {
+   "cue_id": "E28_075",
+   "start": 327.06,
+   "end": 328.42,
+   "text": "The emergency arrived in Europe.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_076",
+   "start": 328.42,
+   "end": 333.92,
+   "text": "In nineteen sixteen, with war spreading, Congress doubled the normal rate to two percent.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_077",
+   "start": 333.92,
+   "end": 338.38,
+   "text": "The top rate rose to fifteen percent.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_078",
+   "start": 338.38,
+   "end": 343.18,
+   "text": "In April nineteen seventeen, America entered the First World War.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_079",
+   "start": 343.18,
+   "end": 348.88,
+   "text": "That October, the War Revenue Act cut the single exemption to one thousand dollars.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_080",
+   "start": 348.88,
+   "end": 352.12,
+   "text": "The married exemption fell to two thousand dollars.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_081",
+   "start": 352.12,
+   "end": 358.66,
+   "text": "The top rate jumped to sixty-seven percent.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_082",
+   "start": 358.66,
+   "end": 361.58,
+   "text": "In nineteen eighteen, it reached seventy-seven percent.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_083",
+   "start": 361.58,
+   "end": 373.46,
+   "text": "Returns rose from about three hundred fifty-eight thousand in nineteen thirteen to about four point four million in nineteen eighteen.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_084",
+   "start": 373.46,
+   "end": 379.4,
+   "text": "Individual income tax revenue rose from twenty-eight million dollars to more than one point one billion dollars.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_085",
+   "start": 379.4,
+   "end": 383.9,
+   "text": "That is more than forty times as much, in five years.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_086",
+   "start": 383.9,
+   "end": 387.72,
+   "text": "The amendment had not changed by one word.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_087",
+   "start": 387.72,
+   "end": 391.54,
+   "text": "Only the statute had changed, exactly as its text allowed.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_088",
+   "start": 391.54,
+   "end": 396.58,
+   "text": "After the war, Treasury Secretary Andrew Mellon pushed rates back down.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_089",
+   "start": 396.58,
+   "end": 399.96,
+   "text": "By nineteen twenty-five, the top rate was twenty-five percent.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_090",
+   "start": 399.96,
+   "end": 405.82,
+   "text": "But the exemption never returned to three thousand dollars, and the tax never went away.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_091",
+   "start": 405.82,
+   "end": 408.88,
+   "text": "Notice the pattern, because it repeats.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_092",
+   "start": 408.88,
+   "end": 410.62,
+   "text": "War raised the rates and lowered the gate.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_093",
+   "start": 410.62,
+   "end": 412.82,
+   "text": "Peace lowered the rates, but only partway.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_094",
+   "start": 412.82,
+   "end": 417.1,
+   "text": "Each emergency left the tax larger than it had found it.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_095",
+   "start": 417.1,
+   "end": 421.58,
+   "text": "And each time, the legal authority needed no new amendment.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_096",
+   "start": 421.58,
+   "end": 425.76,
+   "text": "The words of nineteen thirteen were already broad enough.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_097",
+   "start": 425.76,
+   "end": 427.8,
+   "text": "The wartime machine had been built.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_098",
+   "start": 427.8,
+   "end": 429.9,
+   "text": "Peacetime only turned its dial down.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_099",
+   "start": 429.9,
+   "end": 434.2,
+   "text": "The Depression turned the dial back up.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_100",
+   "start": 434.2,
+   "end": 437.78,
+   "text": "In nineteen thirty-two, the top rate rose from twenty-five percent to sixty-three percent.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_101",
+   "start": 437.78,
+   "end": 443.76,
+   "text": "Then came the Second World War, and the decisive change was not the rate.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_102",
+   "start": 443.76,
+   "end": 446.04,
+   "text": "It was who paid, and how.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_103",
+   "start": 446.04,
+   "end": 450.8,
+   "text": "The Revenue Act of nineteen forty-two sharply lowered exemptions and widened the tax.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_104",
+   "start": 450.8,
+   "end": 459.27,
+   "text": "The number of individual taxpayers rose from about seven million in nineteen forty to more than forty-two million in nineteen forty-five.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_105",
+   "start": 459.27,
+   "end": 463.47,
+   "text": "Millions of new taxpayers owed a full year of tax in one lump sum.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_106",
+   "start": 463.47,
+   "end": 466.19,
+   "text": "Many had never saved for a bill like that.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_107",
+   "start": 466.19,
+   "end": 471.15,
+   "text": "Beardsley Ruml, a department-store treasurer, argued for paying tax as income was earned.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_108",
+   "start": 471.15,
+   "end": 475.21,
+   "text": "On the ninth of June, nineteen forty-three, Congress passed the Current Tax Payment Act.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_109",
+   "start": 475.21,
+   "end": 479.59,
+   "text": "Employers now had to deduct tax from wages and send it to the government.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_110",
+   "start": 479.59,
+   "end": 484.35,
+   "text": "The withholding rate began at twenty percent of wages above the family exemption.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_111",
+   "start": 484.35,
+   "end": 487.55,
+   "text": "That is the moment the income tax entered the paycheck.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_112",
+   "start": 487.55,
+   "end": 488.37,
+   "text": "Not a loophole.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_113",
+   "start": 488.37,
+   "end": 493.69,
+   "text": "A collection system, designed so a mass tax could actually be collected.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_114",
+   "start": 493.69,
+   "end": 499.03,
+   "text": "By nineteen forty-four, the top rate reached ninety-four percent on the highest slice of income.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_115",
+   "start": 499.03,
+   "end": 502.71,
+   "text": "But the ninety-four percent touched very few people.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_116",
+   "start": 502.71,
+   "end": 504.63,
+   "text": "Employers became the government's collectors, unpaid and under penalty.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_117",
+   "start": 504.63,
+   "end": 508.79,
+   "text": "The worker never held the money, so the worker never had to save it.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_118",
+   "start": 508.79,
+   "end": 513.45,
+   "text": "That single design choice made a mass income tax practical for the first time.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_119",
+   "start": 513.45,
+   "end": 516.31,
+   "text": "Withholding touched almost everyone who worked for wages.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_120",
+   "start": 516.31,
+   "end": 520.41,
+   "text": "When the war ended, the emergency rates came down, but withholding stayed.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_121",
+   "start": 520.41,
+   "end": 523.01,
+   "text": "So did the mass tax it made possible.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_122",
+   "start": 523.01,
+   "end": 526.51,
+   "text": "The small gate of nineteen thirteen never came back.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_123",
+   "start": 526.51,
+   "end": 531.17,
+   "text": "So was the one percent tax a lie? The record says no.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_124",
+   "start": 531.17,
+   "end": 536.85,
+   "text": "In nineteen thirteen, the exemption really did spare almost everyone, and the top rate really was seven percent.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_125",
+   "start": 536.85,
+   "end": 539.73,
+   "text": "The mistake is calling that a promise.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_126",
+   "start": 539.73,
+   "end": 543.47,
+   "text": "The Constitution granted the power without a ceiling, a floor, or an exemption.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_127",
+   "start": 543.47,
+   "end": 550.29,
+   "text": "Congress set the first numbers low, and later Congresses, facing two world wars, set them very differently.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_128",
+   "start": 550.29,
+   "end": 555.85,
+   "text": "A tax designed for a few hundred thousand returns became the central way America pays for its government.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_129",
+   "start": 555.85,
+   "end": 559.57,
+   "text": "Today the federal income tax is the largest single source of federal revenue.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_130",
+   "start": 559.57,
+   "end": 562.15,
+   "text": "That outcome was not written in nineteen thirteen.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_131",
+   "start": 562.15,
+   "end": 567.53,
+   "text": "It was chosen, step by step, by later Congresses facing wars and depression.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_132",
+   "start": 567.53,
+   "end": 573.11,
+   "text": "But the door they walked through was built in nineteen thirteen, with no lock on how far it could open.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_133",
+   "start": 573.11,
+   "end": 574.75,
+   "text": "The one percent was real.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_134",
+   "start": 574.75,
+   "end": 576.81,
+   "text": "It just was never guaranteed.",
+   "part": 2
+  },
+  {
+   "cue_id": "E28_135",
+   "start": 576.81,
+   "end": 583.6,
+   "text": "Next time, the veterans who marched on Washington for a bonus they were owed, and the army sent to clear their camp.",
+   "part": 2
+  }
+ ]
+}
