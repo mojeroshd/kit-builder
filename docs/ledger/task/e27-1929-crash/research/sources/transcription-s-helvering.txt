@@ -138,7 +138,12 @@ var dbCode='FDCSUS&year=1938';
 <FONT SIZE=1>Cite as: 1938 US, 303 U.S. 391, __  __</FONT><HR>
 
 				</div>
-<META content="303 U.S. 391" name=USCite><META content="HELVERING v. MITCHELL" name=USStyle><META content="BRANDEIS" name = USJudge><META content="Argued Jan. 14, 1938" name = USDate><META content="324" name = USNum><META content="303 &#13;u.s. 391 (1938)" name=title>
+<META content="303 U.S. 391" name=USCite>
+<META content="HELVERING v. MITCHELL" name=USStyle>
+<META content="BRANDEIS" name = USJudge>
+<META content="Argued Jan. 14, 1938" name = USDate>
+<META content="324" name = USNum>
+<META content="303 &#13;u.s. 391 (1938)" name=title>
 <CENTER>
 <H2>U.S. Supreme Court </H2>
 <H3>HELVERING v. MITCHELL, 303 U.S. 391 (1938) </H3><B>

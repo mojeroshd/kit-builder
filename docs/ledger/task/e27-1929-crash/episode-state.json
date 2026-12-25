@@ -15,7 +15,7 @@
       "artifact": "narration.md",
       "claim_verification": {
         "artifact": "claim-verification.json",
-        "sha256": "5154577a7e002b178b9a30ec47a4b5febba48bc37ecbfa371bb70e8a47dd25d4"
+        "sha256": "0a5dc1a3c76b7b0ff8576d794a85d5617efda477d53cba134064d015b9aee904"
       },
       "date": "2026-12-24",
       "evidence": {
@@ -35,7 +35,7 @@
         "claims_verified": {
           "evidence": {
             "artifact": "claim-verification.json",
-            "sha256": "5154577a7e002b178b9a30ec47a4b5febba48bc37ecbfa371bb70e8a47dd25d4"
+            "sha256": "0a5dc1a3c76b7b0ff8576d794a85d5617efda477d53cba134064d015b9aee904"
           },
           "status": "done"
         },
@@ -95,11 +95,11 @@
           "status": "done"
         }
       },
-      "prev_digest": "1182f2c89731fa909abbbcca7928c62bbe09530d0f561edf901298ba242cd734",
+      "prev_digest": "2085ac44cec65b8d7978018d61cd22371d8909829f5052ea69b6327102996f53",
       "recorded_by": "agent",
       "sealed_on": "2026-12-25T04:16:42+00:00",
       "sha256": "3737698ead36bf2c5e832b8dd4303b1010751f4713b61f6d02effbf21f4a1c28"
     }
   },
-  "state_sha256": "928e2322e745486c2741e35e59f1c4f0a44ef9653d4b0eeefae175206e972bfd"
+  "state_sha256": "92d25b019837fdcd8dfe0334bcdea1279e96bf918ce91945e453546f63845422"
 }
