@@ -99,15 +99,15 @@
        "icon": "bank"
       },
       {
-       "text": "NO PROMISE",
-       "sub": "IN THE LAW",
+       "text": "CONGRESS",
+       "sub": "MADE NO PROMISE",
        "icon": "dollar"
       }
      ],
      "steps": [
       0.76,
       1.76,
-      3.96
+      3.74
      ],
      "step_anchors": [
       {
@@ -123,7 +123,7 @@
       {
        "cue": "E28_002",
        "word": "made",
-       "onset_s": 3.96
+       "onset_s": 3.74
       }
      ],
      "edges": [
@@ -135,7 +135,7 @@
       {
        "from": 1,
        "to": 2,
-       "at": 3.96
+       "at": 3.74
       }
      ],
      "out": 6.06
@@ -487,7 +487,7 @@
      ],
      "steps": [
       1.46,
-      3.66,
+      6.16,
       7.38
      ],
      "step_anchors": [
@@ -499,7 +499,7 @@
       {
        "cue": "E28_010",
        "word": "incomes",
-       "onset_s": 3.66
+       "onset_s": 6.16
       },
       {
        "cue": "E28_010",
@@ -511,7 +511,7 @@
       {
        "from": 0,
        "to": 1,
-       "at": 3.66
+       "at": 6.16
       },
       {
        "from": 1,
@@ -649,21 +649,21 @@
        "icon": "bank"
       },
       {
-       "text": "POOR AND RICH",
-       "sub": "CHARGED ALIKE",
+       "text": "BY POPULATION",
+       "sub": "STATES DIVIDED",
        "icon": "dollar"
       }
      ],
      "steps": [
-      1.0,
+      2.26,
       3.06,
-      7.2
+      7.58
      ],
      "step_anchors": [
       {
        "cue": "E28_013",
        "word": "said",
-       "onset_s": 1.0
+       "onset_s": 2.26
       },
       {
        "cue": "E28_013",
@@ -673,7 +673,7 @@
       {
        "cue": "E28_013",
        "word": "states",
-       "onset_s": 7.2
+       "onset_s": 7.58
       }
      ],
      "edges": [
@@ -685,7 +685,7 @@
       {
        "from": 1,
        "to": 2,
-       "at": 7.2
+       "at": 7.58
       }
      ],
      "out": 8.98
@@ -783,31 +783,31 @@
        "icon": "factory"
       },
       {
-       "text": "EVERYDAY GOODS",
-       "sub": "TAXED TOO",
+       "text": "WHAT THEY BOUGHT",
+       "sub": "EVERYDAY GOODS",
        "icon": "dollar"
       },
       {
-       "text": "VERY LITTLE",
-       "sub": "STILL PAID",
+       "text": "INCLUDING",
+       "sub": "VERY LITTLE",
        "icon": "bank"
       }
      ],
      "steps": [
-      0.356,
-      1.216,
+      0.05,
+      0.956,
       1.656
      ],
      "step_anchors": [
       {
        "cue": "E28_017",
        "word": "taxed",
-       "onset_s": 0.356
+       "onset_s": 0.05
       },
       {
        "cue": "E28_017",
        "word": "bought",
-       "onset_s": 1.216
+       "onset_s": 0.956
       },
       {
        "cue": "E28_017",
@@ -819,7 +819,7 @@
       {
        "from": 0,
        "to": 1,
-       "at": 1.216
+       "at": 0.956
       },
       {
        "from": 1,
@@ -975,15 +975,15 @@
       }
      ],
      "steps": [
-      1.416,
+      1.036,
       3.136,
-      4.676
+      5.816
      ],
      "step_anchors": [
       {
        "cue": "E28_021",
        "word": "buying",
-       "onset_s": 1.416
+       "onset_s": 1.036
       },
       {
        "cue": "E28_021",
@@ -993,7 +993,7 @@
       {
        "cue": "E28_021",
        "word": "counter",
-       "onset_s": 4.676
+       "onset_s": 5.816
       }
      ],
      "edges": [
@@ -1005,7 +1005,7 @@
       {
        "from": 1,
        "to": 2,
-       "at": 4.676
+       "at": 5.816
       }
      ],
      "out": 10.1
@@ -1073,7 +1073,7 @@
       }
      ],
      "steps": [
-      0.556,
+      0.296,
       2.096,
       4.836
      ],
@@ -1081,7 +1081,7 @@
       {
        "cue": "E28_023",
        "word": "consumption",
-       "onset_s": 0.556
+       "onset_s": 0.296
       },
       {
        "cue": "E28_023",
@@ -1230,8 +1230,8 @@
     "label": {
      "text": "ALDRICH PROPOSES IT",
      "reveal": [
-      1.956,
-      2.156
+      3.656,
+      3.856
      ],
      "out": 6.3
     },
@@ -1368,8 +1368,8 @@
     "label": {
      "text": "HOUSE VOTE \u00b7 318 TO 14",
      "reveal": [
-      0.85,
-      1.05
+      0.336,
+      0.536
      ],
      "out": 3.14
     },
@@ -1473,25 +1473,25 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "THE WORDS",
-       "sub": "OMIT IT",
+       "text": "NOTICE",
+       "sub": "THE WORDS",
        "icon": "gavel"
       },
       {
-       "text": "NO RATE",
-       "sub": "IN TEXT",
+       "text": "THOSE WORDS",
+       "sub": "DO NOT SAY",
        "icon": "bank"
       },
       {
-       "text": "ORDINARY LAW",
-       "sub": "SETS IT",
+       "text": "DO NOT SAY",
+       "sub": "NO RATE",
        "icon": "dollar"
       }
      ],
      "steps": [
       0.05,
-      0.642,
-      1.582
+      0.442,
+      0.982
      ],
      "step_anchors": [
       {
@@ -1502,24 +1502,24 @@
       {
        "cue": "E28_035",
        "word": "words",
-       "onset_s": 0.642
+       "onset_s": 0.442
       },
       {
        "cue": "E28_035",
        "word": "say",
-       "onset_s": 1.582
+       "onset_s": 0.982
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 0.642
+       "at": 0.442
       },
       {
        "from": 1,
        "to": 2,
-       "at": 1.582
+       "at": 0.982
       }
      ],
      "out": 4.08
@@ -1572,52 +1572,52 @@
      "nodes": [
       {
        "text": "NO EXEMPTION",
-       "sub": "IN TEXT",
+       "sub": "SET IN TEXT",
        "icon": "gavel"
       },
       {
        "text": "NO INCOME",
-       "sub": "TOO SMALL",
+       "sub": "NAMED TOO SMALL",
        "icon": "dollar"
       },
       {
-       "text": "ORDINARY LAW",
-       "sub": "SETS LIMIT",
+       "text": "TOO SMALL",
+       "sub": "TO TAX",
        "icon": "bank"
       }
      ],
      "steps": [
-      0.462,
-      2.362,
-      3.042
+      0.302,
+      2.002,
+      2.822
      ],
      "step_anchors": [
       {
        "cue": "E28_037",
        "word": "exemption",
-       "onset_s": 0.462
+       "onset_s": 0.302
       },
       {
        "cue": "E28_037",
        "word": "income",
-       "onset_s": 2.362
+       "onset_s": 2.002
       },
       {
        "cue": "E28_037",
        "word": "small",
-       "onset_s": 3.042
+       "onset_s": 2.822
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 2.362
+       "at": 2.002
       },
       {
        "from": 1,
        "to": 2,
-       "at": 3.042
+       "at": 2.822
       }
      ],
      "out": 5.0
@@ -1647,7 +1647,19 @@
       {
        "from": "1909",
        "to": "1913-02",
-       "label": "STATES VOTE"
+       "label": "FIRST TAX WAS TINY",
+       "cue": "E28_039",
+       "anchor": "first tax tiny",
+       "anchor_onset_s": 1.022,
+       "sync": {
+        "cue": "E28_039",
+        "word": "first",
+        "onset_s": 1.022
+       },
+       "reveal": [
+        1.022,
+        1.722
+       ]
       },
       {
        "from": "1913-02",
@@ -1699,15 +1711,15 @@
    "props": {
     "focal": {
      "x": 0.465,
-     "y": 0.361
+     "y": 0.27
     },
     "camera": {
-     "scaleFrom": 1.13,
-     "scaleTo": 1.02,
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
      "txFrom": -6,
      "txTo": 6,
-     "tyFrom": 6,
-     "tyTo": 6
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "CERTIFIED \u00b7 25 FEB 1913",
@@ -1783,15 +1795,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.393
+     "y": 0.33
     },
     "camera": {
-     "scaleFrom": 1.25,
-     "scaleTo": 1.4,
+     "scaleFrom": 1.02,
+     "scaleTo": 1.14,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 10,
-     "tyTo": 10
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "PRESIDENT WILSON",
@@ -1824,15 +1836,15 @@
    "props": {
     "focal": {
      "x": 0.495,
-     "y": 0.408
+     "y": 0.31
     },
     "camera": {
      "scaleFrom": 1.02,
-     "scaleTo": 1.13,
+     "scaleTo": 1.14,
      "txFrom": -6,
      "txTo": 6,
-     "tyFrom": 10,
-     "tyTo": 10
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "CORDELL HULL",
@@ -1888,8 +1900,8 @@
     "label": {
      "text": "NORMAL TAX \u00b7 1913",
      "reveal": [
-      0.762,
-      0.962
+      0.102,
+      0.302
      ],
      "out": 6.12
     },
@@ -1998,8 +2010,8 @@
        "icon": "factory"
       },
       {
-       "text": "SINGLE EXEMPTION",
-       "sub": "$3,000",
+       "text": "FEW HUNDRED",
+       "sub": "DOLLARS A YEAR",
        "icon": "dollar"
       },
       {
@@ -2009,37 +2021,37 @@
       }
      ],
      "steps": [
-      1.102,
-      2.462,
-      4.542
+      0.122,
+      1.962,
+      4.282
      ],
      "step_anchors": [
       {
        "cue": "E28_050",
        "word": "wage",
-       "onset_s": 1.102
+       "onset_s": 0.122
       },
       {
        "cue": "E28_050",
        "word": "dollars",
-       "onset_s": 2.462
+       "onset_s": 1.962
       },
       {
        "cue": "E28_050",
        "word": "stood",
-       "onset_s": 4.542
+       "onset_s": 4.282
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 2.462
+       "at": 1.962
       },
       {
        "from": 1,
        "to": 2,
-       "at": 4.542
+       "at": 4.282
       }
      ],
      "out": 7.44
@@ -2408,53 +2420,53 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "NO ONE OPPRESSED",
-       "sub": "HULL ARGUED",
+       "text": "NOT OPPRESS",
+       "sub": "ANYONE",
        "icon": "dollar"
-      },
-      {
-       "text": "EVERYONE ELSE",
-       "sub": "LEFT ALONE",
-       "icon": "bank"
       },
       {
        "text": "BEGAN ONLY",
        "sub": "LARGE INCOMES",
+       "icon": "bank"
+      },
+      {
+       "text": "LARGE INCOMES",
+       "sub": "BEGAN THERE",
        "icon": "gavel"
       }
      ],
      "steps": [
-      1.157,
-      1.567,
-      3.097
+      0.997,
+      2.757,
+      3.697
      ],
      "step_anchors": [
       {
        "cue": "E28_062",
        "word": "oppress",
-       "onset_s": 1.157
+       "onset_s": 0.997
       },
       {
        "cue": "E28_062",
        "word": "anyone",
-       "onset_s": 1.567
+       "onset_s": 2.757
       },
       {
        "cue": "E28_062",
        "word": "only",
-       "onset_s": 3.097
+       "onset_s": 3.697
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 1.567
+       "at": 2.757
       },
       {
        "from": 1,
        "to": 2,
-       "at": 3.097
+       "at": 3.697
       }
      ],
      "out": 6.0
@@ -2607,7 +2619,7 @@
       }
      ],
      "steps": [
-      0.577,
+      0.337,
       1.957,
       3.837
      ],
@@ -2615,7 +2627,7 @@
       {
        "cue": "E28_066",
        "word": "computed",
-       "onset_s": 0.577
+       "onset_s": 0.337
       },
       {
        "cue": "E28_066",
@@ -3090,7 +3102,7 @@
      ],
      "steps": [
       1.54,
-      2.32,
+      2.68,
       6.06
      ],
      "step_anchors": [
@@ -3102,7 +3114,7 @@
       {
        "cue": "E28_079",
        "word": "single",
-       "onset_s": 2.32
+       "onset_s": 2.68
       },
       {
        "cue": "E28_079",
@@ -3114,7 +3126,7 @@
       {
        "from": 0,
        "to": 1,
-       "at": 2.32
+       "at": 2.68
       },
       {
        "from": 1,
@@ -3415,15 +3427,15 @@
    "props": {
     "focal": {
      "x": 0.47,
-     "y": 0.397
+     "y": 0.33
     },
     "camera": {
      "scaleFrom": 1.02,
-     "scaleTo": 1.13,
+     "scaleTo": 1.14,
      "txFrom": -4,
      "txTo": 4,
-     "tyFrom": 10,
-     "tyTo": 10
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "ANDREW MELLON",
@@ -3479,8 +3491,8 @@
     "label": {
      "text": "TOP RATE \u00b7 1925",
      "reveal": [
-      1.9,
-      2.1
+      1.26,
+      1.46
      ],
      "out": 10.41
     },
@@ -3968,20 +3980,20 @@
        "icon": "factory"
       },
       {
-       "text": "NEVER SAVED",
-       "sub": "FOR THAT BILL",
+       "text": "ONE LUMP SUM",
+       "sub": "ALL AT ONCE",
        "icon": "dollar"
       },
       {
-       "text": "ONE LUMP SUM",
-       "sub": "ALL AT ONCE",
+       "text": "NEVER SAVED",
+       "sub": "FOR THAT BILL",
        "icon": "bank"
       }
      ],
      "steps": [
       1.138,
-      2.338,
-      3.398
+      3.398,
+      5.018
      ],
      "step_anchors": [
       {
@@ -3992,24 +4004,24 @@
       {
        "cue": "E28_105",
        "word": "tax",
-       "onset_s": 2.338
+       "onset_s": 3.398
       },
       {
        "cue": "E28_105",
        "word": "sum",
-       "onset_s": 3.398
+       "onset_s": 5.018
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 2.338
+       "at": 3.398
       },
       {
        "from": 1,
        "to": 2,
-       "at": 3.398
+       "at": 5.018
       }
      ],
      "out": 7.54
@@ -4065,20 +4077,20 @@
        "icon": "bank"
       },
       {
-       "text": "PAY AS YOU EARN",
-       "sub": "AS INCOME ARRIVES",
+       "text": "ARGUED FOR",
+       "sub": "PAYING TAX",
        "icon": "dollar"
       },
       {
-       "text": "EVERY PAYDAY",
-       "sub": "LITTLE BY LITTLE",
+       "text": "AS EARNED",
+       "sub": "INCOME EARNED",
        "icon": "factory"
       }
      ],
      "steps": [
       1.658,
-      3.007,
-      3.417
+      2.438,
+      3.947
      ],
      "step_anchors": [
       {
@@ -4089,24 +4101,24 @@
       {
        "cue": "E28_107",
        "word": "paying",
-       "onset_s": 3.007
+       "onset_s": 2.438
       },
       {
        "cue": "E28_107",
        "word": "tax",
-       "onset_s": 3.417
+       "onset_s": 3.947
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 3.007
+       "at": 2.438
       },
       {
        "from": 1,
        "to": 2,
-       "at": 3.417
+       "at": 3.947
       }
      ],
      "out": 5.73
@@ -4285,7 +4297,19 @@
       {
        "from": "1943",
        "to": "1944",
-       "label": "NOT A LOOPHOLE"
+       "label": "NOT A LOOPHOLE",
+       "cue": "E28_111",
+       "anchor": "Not a loophole",
+       "anchor_onset_s": 3.737,
+       "sync": {
+        "cue": "E28_111",
+        "word": "Not",
+        "onset_s": 3.737
+       },
+       "reveal": [
+        3.737,
+        4.437
+       ]
       }
      ],
      "reveal": [
@@ -4365,7 +4389,7 @@
      "steps": [
       0.057,
       2.477,
-      2.887
+      7.177
      ],
      "step_anchors": [
       {
@@ -4381,7 +4405,7 @@
       {
        "cue": "E28_113",
        "word": "percent",
-       "onset_s": 2.887
+       "onset_s": 7.177
       }
      ],
      "edges": [
@@ -4393,7 +4417,7 @@
       {
        "from": 1,
        "to": 2,
-       "at": 2.887
+       "at": 7.177
       }
      ],
      "out": 11.18
@@ -4496,15 +4520,15 @@
        "icon": "dollar"
       },
       {
-       "text": "NO SAVING NEEDED",
-       "sub": "FOR THE BILL",
+       "text": "TO SAVE IT",
+       "sub": "NEVER HAD TO",
        "icon": "factory"
       }
      ],
      "steps": [
       0.05,
-      4.697,
-      6.777
+      4.957,
+      7.197
      ],
      "step_anchors": [
       {
@@ -4515,24 +4539,24 @@
       {
        "cue": "E28_116",
        "word": "held",
-       "onset_s": 4.697
+       "onset_s": 4.957
       },
       {
        "cue": "E28_116",
        "word": "save",
-       "onset_s": 6.777
+       "onset_s": 7.197
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 4.697
+       "at": 4.957
       },
       {
        "from": 1,
        "to": 2,
-       "at": 6.777
+       "at": 7.197
       }
      ],
      "out": 8.58
@@ -4605,7 +4629,7 @@
      "steps": [
       0.937,
       2.417,
-      2.827
+      3.577
      ],
      "step_anchors": [
       {
@@ -4621,7 +4645,7 @@
       {
        "cue": "E28_118",
        "word": "practical",
-       "onset_s": 2.827
+       "onset_s": 3.577
       }
      ],
      "edges": [
@@ -4633,7 +4657,7 @@
       {
        "from": 1,
        "to": 2,
-       "at": 2.827
+       "at": 3.577
       }
      ],
      "out": 5.3
@@ -4685,8 +4709,8 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "EVERY WAGE WORKER",
-       "sub": "TAX WITHHELD",
+       "text": "WITHHOLDING",
+       "sub": "TOUCHED EVERYONE",
        "icon": "factory"
       },
       {
@@ -4702,8 +4726,8 @@
      ],
      "steps": [
       0.637,
-      2.057,
-      3.857
+      1.617,
+      3.697
      ],
      "step_anchors": [
       {
@@ -4714,24 +4738,24 @@
       {
        "cue": "E28_119",
        "word": "wages",
-       "onset_s": 2.057
+       "onset_s": 1.617
       },
       {
        "cue": "E28_119",
        "word": "ended",
-       "onset_s": 3.857
+       "onset_s": 3.697
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 2.057
+       "at": 1.617
       },
       {
        "from": 1,
        "to": 2,
-       "at": 3.857
+       "at": 3.697
       }
      ],
      "out": 8.14
@@ -5000,7 +5024,19 @@
       {
        "from": "1913",
        "to": "1917",
-       "label": "1913: NUMBERS LOW"
+       "label": "1913: NUMBERS LOW",
+       "cue": "E28_127",
+       "anchor": "set the first numbers low",
+       "anchor_onset_s": 0.125,
+       "sync": {
+        "cue": "E28_127",
+        "word": "set",
+        "onset_s": 0.125
+       },
+       "reveal": [
+        0.125,
+        0.825
+       ]
       },
       {
        "from": "1917",
@@ -5109,15 +5145,15 @@
        "icon": "bank"
       },
       {
-       "text": "NOT IN 1913 TEXT",
-       "sub": "CHOSEN LATER",
+       "text": "NOT WRITTEN",
+       "sub": "IN 1913",
        "icon": "gavel"
       }
      ],
      "steps": [
       1.765,
       2.505,
-      3.185
+      5.165
      ],
      "step_anchors": [
       {
@@ -5133,7 +5169,7 @@
       {
        "cue": "E28_129",
        "word": "revenue",
-       "onset_s": 3.185
+       "onset_s": 5.165
       }
      ],
      "edges": [
@@ -5145,7 +5181,7 @@
       {
        "from": 1,
        "to": 2,
-       "at": 3.185
+       "at": 5.165
       }
      ],
      "out": 7.26
