@@ -1717,7 +1717,7 @@
       {
        "from": "1913-02",
        "to": "1913-03",
-       "label": "DELAWARE: 36TH STATE",
+       "label": "DELAWARE RATIFIES",
        "cue": "E28_040",
        "anchor": "Delaware became the thirty-sixth state",
        "anchor_onset_s": 9.042,
@@ -1729,10 +1729,7 @@
        "reveal": [
         9.042,
         9.742
-       ],
-       "claim": "C05",
-       "value": 36,
-       "valueText": "36"
+       ]
       }
      ],
      "reveal": [
