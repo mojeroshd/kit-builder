@@ -469,8 +469,8 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "1894: TRIED AGAIN",
-       "sub": "ABOVE $4,000",
+       "text": "1894 TAX",
+       "sub": "TRIED AGAIN",
        "icon": "bank",
        "value": 2,
        "valueText": "2%",
