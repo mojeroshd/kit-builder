@@ -227,8 +227,35 @@
    "note": "E25 sealed at archive/e25-sealed; video_id not in Stage A hand-off, do not invent",
    "status": "closed",
    "topic": "Bretton Woods, 1944"
+  },
+  {
+   "n": 26,
+   "owner_approved": true,
+   "publish_at": "2027-01-05T21:00:00Z",
+   "publish_date": "2027-01-05",
+   "scheduled": true,
+   "topic": "Marshall Plan, 1948",
+   "video_id": "9-XYQpDZ9rk"
+  },
+  {
+   "current_film": {
+    "note": "Owner approved 2026-12-25; scheduled Thu Jan 7 2027 16:00 America/New_York, API read-back verified. Episode closed.",
+    "owner_approved": true,
+    "publish_at": "2027-01-07T21:00:00Z",
+    "scheduled": true,
+    "sha256": "a57584ee9a576f4239c59765dcc0f860d0ca245667248950648c5169778feb11",
+    "video_id": "f7QDDKmEiUs",
+    "visibility": "scheduled"
+   },
+   "n": 27,
+   "owner_approved": true,
+   "publish_at": "2027-01-07T21:00:00Z",
+   "publish_date": "2027-01-07",
+   "scheduled": true,
+   "topic": "1929 Crash, Charles Mitchell",
+   "video_id": "f7QDDKmEiUs"
   }
  ],
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "version": 1
 }

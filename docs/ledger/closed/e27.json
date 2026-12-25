@@ -1,0 +1,16 @@
+{
+ "episode": 27,
+ "topic": "1929 Crash, Charles Mitchell",
+ "status": "CLOSED (owner-approved + scheduled)",
+ "video_id": "f7QDDKmEiUs",
+ "title": "The Banker Who Sold America the 1929 Crash",
+ "film_sha256": "a57584ee9a576f4239c59765dcc0f860d0ca245667248950648c5169778feb11",
+ "duration_s": 596.117,
+ "publish_at": "2027-01-07T21:00:00Z",
+ "publish_at_local": "Thu 2027-01-07 16:00 America/New_York",
+ "captions_sha256": "29f157fc481c74fbe8f8365cbb0cb5b91183dcc3d8c6060ca4f7644d761624e9",
+ "captions_cues": 116,
+ "thumbnail_sha256": "9aae4351fcd526ec38e978a335de516f629122f6775c15576596d49d3e544fdd",
+ "archive_tag": "archive/e27-sealed",
+ "owner_order": "E27 approved for publication; schedule and close, do not start E28 (2026-12-25)"
+}
