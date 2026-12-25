@@ -5,7 +5,7 @@
  "narration_sha256": "d6a3728fa4cb233d01cb512f2818b70f39bf60daf60d1cde5f5217be54af34a9",
  "claim_ledger": {
   "artifact": "claim-ledger.csv",
-  "sha256": "482f053c103d4e057bb39375deba692af21c5ab77c6d59507af31569190f451d"
+  "sha256": "ae4cc4097c9a1c86d6d0266e23b374d1d1374c3c901410d753181c639a4f58e2"
  },
  "sources": [
   {
@@ -112,7 +112,7 @@
    },
    "transcription": {
     "artifact": "research/sources/transcription-s-helvering.txt",
-    "sha256": "0bd8c04e212660f071e97767429fca8484db275b2d815e9c2eecb5421854566b"
+    "sha256": "7dc755529119f068ee7cc183a0ad0dd4d27e13ebbd21027948a9a1f77643f306"
    }
   },
   {

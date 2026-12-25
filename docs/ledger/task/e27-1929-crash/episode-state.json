@@ -15,14 +15,14 @@
       "artifact": "narration.md",
       "claim_verification": {
         "artifact": "claim-verification.json",
-        "sha256": "7be2c4c549e064bd4d8da0cfc1abea98e2ce55518dc252912625898f959dda38"
+        "sha256": "5154577a7e002b178b9a30ec47a4b5febba48bc37ecbfa371bb70e8a47dd25d4"
       },
       "date": "2026-12-24",
       "evidence": {
         "files": {
           "claim_ledger": {
             "artifact": "claim-ledger.csv",
-            "sha256": "482f053c103d4e057bb39375deba692af21c5ab77c6d59507af31569190f451d"
+            "sha256": "ae4cc4097c9a1c86d6d0266e23b374d1d1374c3c901410d753181c639a4f58e2"
           },
           "quotes_plan": {
             "artifact": "quotes-plan.json",
@@ -35,7 +35,7 @@
         "claims_verified": {
           "evidence": {
             "artifact": "claim-verification.json",
-            "sha256": "7be2c4c549e064bd4d8da0cfc1abea98e2ce55518dc252912625898f959dda38"
+            "sha256": "5154577a7e002b178b9a30ec47a4b5febba48bc37ecbfa371bb70e8a47dd25d4"
           },
           "status": "done"
         },
@@ -95,11 +95,11 @@
           "status": "done"
         }
       },
-      "prev_digest": "153d9ab20f1decf6afac9348a442ed16c1bb06ed4d8220f266b731dad94873dc",
+      "prev_digest": "1182f2c89731fa909abbbcca7928c62bbe09530d0f561edf901298ba242cd734",
       "recorded_by": "agent",
       "sealed_on": "2026-12-25T04:16:42+00:00",
       "sha256": "3737698ead36bf2c5e832b8dd4303b1010751f4713b61f6d02effbf21f4a1c28"
     }
   },
-  "state_sha256": "87eddfc9c0564c75e174e068d5ff5d7a279771541d6d401b223ce5df31a0e68d"
+  "state_sha256": "928e2322e745486c2741e35e59f1c4f0a44ef9653d4b0eeefae175206e972bfd"
 }
