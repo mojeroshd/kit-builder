@@ -1,0 +1,13 @@
+{
+ "episode": 27,
+ "date": "2026-12-24",
+ "preflight": {
+  "artifact": "build/preflight-record.json",
+  "sha256": "bb20d76da76348f5cd238326e5f9c41f4824132d08eee6290aea6906c324d062"
+ },
+ "shotlist": {
+  "artifact": "shotlist.json",
+  "sha256": "829fb5a4d6cdfd6490ebe9b6d2403254f9b9879f89f44afcfb108d2dc22f7e48"
+ },
+ "note": "85 scenes (84 + EndCard), preflight core PASS record e1a6e7ef (advisories: endcard INCOMPLETE layer, motion checklist), pre-render 4-reviewer rounds before render, r2 film a57584ee 596.117s."
+}

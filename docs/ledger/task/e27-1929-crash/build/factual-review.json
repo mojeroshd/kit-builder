@@ -1,0 +1,12 @@
+{
+ "file_sha256": "a57584ee9a576f4239c59765dcc0f860d0ca245667248950648c5169778feb11",
+ "routes": [
+  "fresh-eyes-agent",
+  "gemini-neon-high",
+  "gemini-hydrogen",
+  "gemini-helium",
+  "qwen4-max"
+ ],
+ "triage_ref": "build/factual-triage-r2.json",
+ "triage_sha256": "489ea7cf4bb13ef79f02e28a3a7b2333722dc859073383ae21c92406fa862214"
+}

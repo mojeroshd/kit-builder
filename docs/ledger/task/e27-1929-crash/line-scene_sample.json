@@ -1,0 +1,44 @@
+{
+ "images_licences": {
+  "status": "done",
+  "evidence": {
+   "artifact": "pool.json",
+   "sha256": "a61950f697c86e72f6be0d07c5c0f03f9d1b150235599282deb7f79a2fd31a46"
+  }
+ },
+ "scenes_built": {
+  "status": "done",
+  "evidence": {
+   "artifact": "build/preflight-record.json",
+   "sha256": "bb20d76da76348f5cd238326e5f9c41f4824132d08eee6290aea6906c324d062"
+  }
+ },
+ "motion_checklist": {
+  "status": "done",
+  "evidence": {
+   "artifact": "shotlist.json",
+   "sha256": "829fb5a4d6cdfd6490ebe9b6d2403254f9b9879f89f44afcfb108d2dc22f7e48"
+  }
+ },
+ "director_pass": {
+  "status": "done",
+  "evidence": {
+   "artifact": "build/direction.json",
+   "sha256": "303ed25686d9b585ecb4b11c2d75e92f4ede1bb891a7953c0c91cb91ac828f72"
+  }
+ },
+ "sample_built": {
+  "status": "done",
+  "evidence": {
+   "artifact": "build/samples-manifest.json",
+   "sha256": "c630d45cbd17aa3202f27e4d95bfa100752f1b2ab644c2a9f9b7973b6f035ded"
+  }
+ },
+ "factual_pass": {
+  "status": "done",
+  "evidence": {
+   "artifact": "build/factual-triage-r2.json",
+   "sha256": "489ea7cf4bb13ef79f02e28a3a7b2333722dc859073383ae21c92406fa862214"
+  }
+ }
+}

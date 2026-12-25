@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.federalreservehistory.org/-/media/Project/FedHistory/FedHistory/Documents/essaysPDFs/Banking-Act-of-1933-GlassSteagall--Federal-Reserve-History.pdf",
+  "final_url": "https://www.federalreservehistory.org/-/media/Project/FedHistory/FedHistory/Documents/essaysPDFs/Banking-Act-of-1933-GlassSteagall--Federal-Reserve-History.pdf",
+  "http_status": 200,
+  "response_sha256": "0c3a565a60d3955aa18b39f45a1d4844be27a7e533df14535c243dc9222c5a99",
+  "response_bytes": 317865,
+  "snapshot_sha256": "0c3a565a60d3955aa18b39f45a1d4844be27a7e533df14535c243dc9222c5a99",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-25T04:10:46.439820+00:00"
+}

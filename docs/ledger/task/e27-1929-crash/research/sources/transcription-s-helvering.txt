@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html lang="en-US" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html lang="en-US" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html lang="en-US" class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html lang="en-US" class="no-js"> <!--<![endif]-->
+    <head>
+
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta charset="ISO-8859-1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="stylesheet" href="/assets/css/normalize.min.css">
+        <link rel="stylesheet" href="/assets/css/main.css">
+        <link rel="stylesheet" href="/assets/css/bootstrap-2.3.2.min.css">
+        <link rel="stylesheet" href="/assets/css/oscn-navigation.css?v=1.0.1">
+        <link rel="stylesheet" href="/assets/css/oscn-footer.css">
+		<link rel="stylesheet" href="/wp-content/themes/oscn-theme/navigation-style.css">
+		<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.15.4/css/all.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flexboxgrid/6.3.1/flexboxgrid.min.css">
+        <!-- <script src="/assets/js/modernizr-2.6.2.min.js"></script> -->
+		
+		<!--[if lt IE 9]>	
+		<script src="/assets/js/respond.min.js"></script>
+		<script>
+		window.onload = function() {
+			setTimeout(function(){				
+				var height = $(".footer").outerHeight(true);
+				$("#oscn-content").css("padding-bottom", function(){
+					return height;
+				});}, 2000);
+		}
+		</script>
+		<![endif]-->
+        <script src="/assets/js/cookies.js"></script>
+<style>.row { margin-left: auto; } </style>		
+		<title>HELVERING v. MITCHELL
+</title>
+<link rel="stylesheet" href="/assets/css/opinions.css">
+<style type="text/css">
+blockquote { border: 0 solid black; }
+hr { margin: 4px 0;}
+#oscn-content a{ text-decoration: underline;}
+pre { background: none; border: none;}
+@media print {
+	#statutes-navigation {
+		display: none;
+	}
+}
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+    .main-aside-on {
+        width: auto!important;
+        padding-right: 150px;
+    }
+}
+@media screen and (min-width: 922px) and (max-width: 1280px){
+	.main-aside-on {
+		width: 992px!important;
+	}
+}
+
+@media screen and (min-width: 1280px) { 
+	.main-aside-on { width: 1280px!important; padding-right: 150px;}
+} 
+</style>
+
+		<script src="/datafiles/ext/javascript-navigation/?v=1.0.0" type="text/javascript"></script>
+	</head>
+    <body>
+	<div class="wrapper">
+		<header id="masthead" class="site-header" data-elastic-exclude style="">
+		<div class="nav_container">
+				<a class="oscn-brand" href="https://www.oscn.net/">
+					<div class="oscn-brand-container">
+						<div class="oscn-logo"><img src="https://www.oscn.net/static/supreme-court-seal-updated-color.svg"></div>
+						<div class="oscn-full-name"><span>OKLAHOMA <br>STATE <br>COURTS <br>NETWORK </span></div>
+						<div class="oscn-abbreviation"><span>OSCN</span></div>
+					</div>
+				</a>
+		</div>
+	</header><!-- #masthead -->	
+	<div id="oscn-content">
+		<div class="container-fluid sized"><img style='position: absolute;' src='/applications/oscn/images/_CASE.gif?dbcode=FDCSUS&citeid=423181'/><title>OSCN Found Document:HELVERING v. MITCHELL
+</title>
+				<SCRIPT>
+var listorder='0';
+var CiteID='423181';
+var dbCode='FDCSUS&year=1938';
+
+				function GetPrevious()		{	window.location.href='deliverdocument.asp?lookup=Previous&listorder='+listorder+'&dbCode='+dbCode;}
+				function GetNext()			{	window.location.href='deliverdocument.asp?lookup=Next&listorder='+listorder+'&dbCode='+dbCode;	}
+				function GetIndex()			{	window.location.href='index.asp?level=1&ftdb='+dbCode;	}
+				function GetHereInIndex()	{	window.location.href='index.asp?level=1&ftdb='+dbCode+'#CiteID'+CiteID;	}
+				function GetCitationize()	{	window.location.href='citationize.asp?citeid='+CiteID;	}
+				function PrintOnly() 		{	window.location.href='deliverdocument.asp?citeid='+CiteID+'&PrintOnly=true';	}
+				</SCRIPT>	
+
+				<!--Responding Server:OSCNL1WEB2504 -->
+  
+
+
+
+				<div id="opinions-navigation" style="clear: both; background-color: #0073cf; font-family: Arial; font-size: 10pt; min-width: 588px; width: 100%; font-weight: bold; ">
+					<div class="container-fluid sized">
+					<ol style="list-style: none; padding: 0px; margin: 0px; background-color: #0073cf; float: left;">
+						<li style="display: inline; float: left;">
+						<a style="text-decoration: none; color: white; display: block; border-left: solid 1px white; border-right: solid 1px white; padding: 2px 8px;"
+							 href="javascript:GetPrevious();">Previous Case</a></li>
+
+						<li style="display: inline; float: left;">
+						<a style="text-decoration: none; color: white; display: block; padding: 5px; border-right: solid 1px white; padding: 2px 8px;"
+							 href="javascript:GetIndex();">Top Of Index</a></li>
+
+						<li style="display: inline; float: left;">
+						<a style="text-decoration: none; color: white; display: block; padding: 5px; border-right: solid 1px white; padding: 2px 8px;"
+							 href="javascript:GetHereInIndex();">This Point in Index</a></li>
+
+						<li style="display: inline; float: left;">
+						<a style="text-decoration: none; color: white; display: block; padding: 5px; border-right: solid 1px white; padding: 2px 8px;"
+							 href="javascript:GetCitationize();">Citationize</a></li>
+
+						<li style="display: inline; float: left;">
+						<a style="text-decoration: none; color: white; display: block; padding: 5px; border-right: solid 1px white; padding: 2px 8px;"
+							 href="javascript:GetNext();">Next Case</a></li>
+
+						<li class="tmp-hide-print" style="display: none; float: left;">
+						<a style="text-decoration: none; color: white; display: block; padding: 5px; border-right: solid 1px white; padding: 2px 8px;"
+							 href="javascript:PrintOnly();">Print Only</a></li>
+					</ol>
+					</div>
+				</div>
+<script>
+	var a = document.getElementById("opinions-navigation");
+	var b = document.querySelectorAll("#oscn-content");
+	b[0].parentNode.insertBefore(a,b[0]);
+</script>
+				<div id='tmp-style'>
+				<P ALIGN=CENTER><STRONG><FONT FACE=ARIAL SIZE=4>HELVERING v. MITCHELL</FONT><FONT FACE=ARIAL SIZE=2><BR>303 U.S. 391</FONT><BR>Case Number: 324<BR>Case Number: 324<BR>Decided: 01/14/1938<BR>United States Supreme Court<BR></STRONG><HR>
+<FONT SIZE=1>Cite as: 1938 US, 303 U.S. 391, __  __</FONT><HR>
+
+				</div>
+<META content="303 U.S. 391" name=USCite><META content="HELVERING v. MITCHELL" name=USStyle><META content="BRANDEIS" name = USJudge><META content="Argued Jan. 14, 1938" name = USDate><META content="324" name = USNum><META content="303 &#13;u.s. 391 (1938)" name=title>
+<CENTER>
+<H2>U.S. Supreme Court </H2>
+<H3>HELVERING v. MITCHELL, 303 U.S. 391 (1938) </H3><B>
+<P>303 U.S. 391 
+<P>HELVERING, Commissioner of Internal Revenue, <BR>v. <BR>MITCHELL. <BR>No. 324. <BR><BR>Argued Jan. 14, 1938. <BR>Decided March 7, 1938. <BR></B></CENTER>
+<P>
+<P><FONT color=#0000FF size=-1><A name=392>[303 U.S. 391, 392] </A>&nbsp; </FONT>Messrs. Homer S. Cummings, Atty. Gen., and Edward S. Greenbaum, of New York City, for petitioner. 
+<P>Mr. William Wallace, of New York City, for respondent. 
+<P>
+<P><FONT color=#0000FF size=-1><A name=395>[303 U.S. 391, 395] </A>&nbsp; </FONT>
+<P>Mr. Justice BRANDEIS delivered the opinion of the Court. 
+<P>Revenue Act of 1928, c. 852, 293, 45 Stat. 791, 858, 26 U.S.C.A. 293 and note provides, in dealing with assessment of deficiencies in income tax returns: '(b) Fraud. If any part of any deficiency is due to fraud with intent to evade tax, then 50 per centum of the total amount of the deficiency (in addition to such deficiency) shall be so assessed, collected, and paid.' 
+<P>The question for decision is whether assessment of the addition is barred by the acquittal of the defendant on an indictment under section 146(b) of the same act 26 U.S.C.A. 145(b) and note, for a willful attempt to evade and defeat the tax. 
+<P>The Commissioner of Internal Revenue found that Charles E. Mitchell of New York had, in his income tax return for the year 1929, fraudulently deducted from admitted gross income an alleged loss of $2,872,305.50 from a purported sale of 18,300 shares of National City Bank stock to his wife; that he had fraudulently failed to return the sum of $666,666.67 received by him as a distribution from the management fund of the National City Company, of which he was chairman; and that these fraudulent acts were done with intent to evade the tax. On December 8, 1933, the Commissioner notified Mitchell that there was a deficiency in his tax return of $728, 709.84 and, on account of the fraud, a 50 per cent. addition thereto in the sum of $364,354.92. 
+<P>Mitchell appealed to the Board of Tax Appeals, which sustained the Commissioner's determination. Mitchell v. Com'r, 32 B.T.A. 1093. Upon a petition for review, the Circuit Court of Appeals concluded that there was ample evidence to support the Board's findings that Mitchell had fraudulently made deduction of the loss and that he had fraudulently failed to return the amount received from the management fund; and that, despite the facts hereafter stated, <FONT color=#0000FF size=-1><A name=396>[303 U.S. 391, 396] </A>&nbsp; </FONT>the Board was free to find the facts according to the evidence. It accordingly affirmed the assessment of the deficiency of $728,709.84; but it reversed the Board's approval of the additional assessment of $364,354. 92, because of the following facts: 
+<P>Before the deficiency assessment was made Mitchell had been indicted in the federal court for Southern New York under section 146(b) of the Revenue Act of 1928, 26 U.S.C.A. 145(b), which provides: 'Any person ... who willfully attempts in any manner to evade or defeat any tax imposed by this title or the payment thereof, shall, in addition to other penalties provided by law, be guilty of a felony and, upon conviction thereof, be fined not more than $10,000, or imprisoned for not more than five years, or both, together with the costs of prosecution.' 
+<P>The first count charged that Mitchell 'unlawfully, willfully, knowingly, feloniously, and fraudulently did attempt to defeat and evade an income tax of, to wit, $728,709.84, upon his net income for 1929.' He was tried on the indictment and acquitted on all the counts. The item of $ 728,709.84 set out in the first count is the same item as that involved in the deficiency assessed; and both arose from the same transactions of Mitchell. But the addition of $364,354.92 by reason of fraud was not involved in the indictment. 
+<P>The Circuit Court of Appeals held that the prior judgment of acquittal was not a bar under the doctrine of res judicata; and hence it affirmed the assessment of the $728,709.84. But it held that our decisions in Coffey v. United States, <A href="deliverdocument.asp?cite=116+U.S.+436">116 U.S. 436 </A>, 6 S.Ct. 437, and United States v. La Franca, <A href="deliverdocument.asp?cite=282+U.S.+568">282 U.S. 568 </A>, 51 S.Ct. 278, required it 'to treat the imposition of the penalty of 50 percent. as barred by the prior acquittal of Mitchell in the criminal action.' Mitchell v. Com'r, 2 Cir., 89 F.2d 873, 878. Mitchell's petition for certiorari to review so much of the judgment as upheld the assessment of the de- <FONT color=#0000FF size=-1><A name=397>[303 U.S. 391, 397] </A>&nbsp; </FONT>ficiency of $728,709.84 was denied. <A href="deliverdocument.asp?cite=302+U.S.+723">302 U.S. 723 </A>, 58 S.Ct. 43, 82 L.Ed. --. The Commissioner's petition to review so much of the judgment as denied the 50 per centum in addition was granted, because of the importance in the administration of the revenue laws of the questions presented and alleged conflict in decisions. <A href="deliverdocument.asp?cite=302+U.S.+670">302 U.S. 670 </A>, 58 S.Ct. 46, 82 L.Ed. --. 
+<P>First. Mitchell contends that the claim for the 50 per cent. is barred by the doctrine of res judicata. He asserts that all the facts and intents requisite to the imposition of the 50 per centum addition to the deficiency were put in issue and determined against the Government in the criminal trial, and that hence, under the doctrine of res judicata, the judgment of acquittal bars it from obtaining a second judgment based upon the same facts and intents. Since this proceeding to determine whether the amount claimed is payable as a tax is a proceeding different in its nature from the indictment for the crime of willfully attempting to evade the tax, the contention that the doctrine of estoppel by judgment applies rests wholly on the assertion that the issues here presented were litigated and determined in the criminal proceeding. Compare Tait v. Western Maryland Ry. Co., <A href="deliverdocument.asp?cite=289+U.S.+620#623">289 U.S. 620, 623 </A>, 53 S.Ct. 706, 707. But this is not true. 
+<P>The difference in degree of the burden of proof in criminal and civil cases precludes application of the doctrine of res judicata. The acquittal was 'merely ... an adjudication that the proof was not sufficient to overcome all reasonable doubt of the guilt of the accused.' Lewis v. Frick, <A href="deliverdocument.asp?cite=233+U.S.+291#302">233 U.S. 291, 302 </A>, 34 S.Ct. 488, 492. It did not determine that Mitchell had not willfully attempted to evade the tax. That acquittal on a criminal charge is not a bar to a civil action by the Government, remedial in its nature, arising out of the same facts on which the criminal proceeding was based has long been settled. Stone v. United States, <A href="deliverdocument.asp?cite=167+U.S.+178#188">167 U.S. 178, 188 </A>, 17 S.Ct. 778; Murphy v. United States, <A href="deliverdocument.asp?cite=272+U.S.+630#631">272 U.S. 630, 631 </A>, 632 S., 47 S.Ct. 218. Compare Chantangco v. Abaroa, 218 U.S. <FONT color=#0000FF size=-1><A name=398>[303 U.S. 391, 398] </A>&nbsp; </FONT>476, 481, 482, 31 S.Ct. 34.1 Where the objective of the subsequent action likewise is punishment, the acquittal is a bar, because to entertain the second proceeding for punishment would subject the defendant to double jeopardy; and double jeopardy is precluded by the Fifth Amendment whether the verdict was an acquittal or a conviction. Murphy v. United States, <A href="deliverdocument.asp?cite=272+U.S.+630#632">272 U.S. 630, 632 </A>, 47 S.Ct. 218. 
+<P>The Government urges that application of the doctrine of res judicata is precluded also by the difference in the issues presented in the two cases; that although the indictment and this proceeding arise out of the same transactions and facts, the issues in them are not the same; that on the indictment the issue was whether Mitchell had 'willfully' attempted to 'evade or defeat' the tax; that whether he had done so 'fraudulently' was not there an issue, United States v. Scharton, <A href="deliverdocument.asp?cite=285+U.S.+518">285 U.S. 518 </A>, 52 S.Ct. 416; compare United States v. Murdock, <A href="deliverdocument.asp?cite=290+U.S.+389#397">290 U.S. 389, 397 </A>, 54 S.Ct. 223, 226; and that in this proceeding the issue is specifically whether the deficiency was 'due to fraud.' Compare Burton v. United States, <A href="deliverdocument.asp?cite=202+U.S.+344#380">202 U.S. 344, 380 </A>, 26 S.Ct. 688, 6 Ann.Cas. 362. Since there was not even an adjudication that Mitchell did not willfully attempt to evade or defeat the tax, it is not necessary to decide whether such an adjudication would be decisive also of this issue of fraud. Compare Hanby v. Commissioner, 4 Cir., 67 F.2d 125, 129. 
+<P>Second. Mitchell contends that this proceeding is barred under the doctrine of double jeopardy because the 50 per centum addition of $364,354. 92 is not a tax, but a criminal penalty intended as punishment for allegedly fraudulent acts. Unless this sanction was intended as punishment, so that the proceeding is essentially criminal, <FONT color=#0000FF size=-1><A name=399>[303 U.S. 391, 399] </A>&nbsp; </FONT>the double jeopardy clause provided for the defendant in criminal prosecutions is not applicable. <B>
+<P>1. </B>In assessing income taxes the Government relies primarily upon the disclosure by the taxpayer of the relevant facts. This disclosure it requires him to make in his annual return. To ensure full and honest disclosure, to discourage fraudulent attempts to evade the tax, Congress imposes sanctions. Such sanctions may confessedly be either criminal or civil. As stated in Oceanic Steam Navigation Co. v. Stranahan, <A href="deliverdocument.asp?cite=214+U.S.+320#339">214 U.S. 320, 339 </A>, 29 S.Ct. 671, 676: 'In accord with this settled judicial construction the legislation of Congress from the beginning, not only as to tariff, but as to internal revenue, taxation, and other subjects, has proceeded on the conception that it was within the competency of Congress, when legislating as to matters exclusively within its control, to impose appropriate obligations, and sanction their enforcement by reasonable money penalties, giving to executive officers the power to enforce such penalties without the necessity of invoking the judicial power.' 
+<P>Congress may impose both a criminal and a civil sanction in respect to the same act or omission; for the double jeopardy clause prohibits merely punishing twice, or attempting a second time to punish criminally, for the same offense. The question for decision is thus whether section 293(b) imposes a criminal sanction. That question is one of statutory construction. Compare Murphy v. United States, <A href="deliverdocument.asp?cite=272+U.S.+630#632">272 U.S. 630, 632 </A>, 47 S.Ct. 218. 
+<P>Remedial sanctions may be of varying types. One which is characteristically free of the punitive criminal element is revocation of a privilege voluntarily granted. <Sup><a href="#f2" name=t2>2 </A></Sup> <FONT color=#0000FF size=-1><A name=400>[303 U.S. 391, 400] </A>&nbsp; </FONT>Forfeiture of goods or their value and the payment of fixed or variable sums of money are other sanctions which have been recognized as enforceable by civil proceedings since the original revenue law of 1789. Act of July 31, 1789, c. 5, 36, 1 Stat. 29, 47. In spite of their comparative severity, such sanctions have been upheld against the contention that they are essentially criminal and subject to the procedural rules governing criminal prosecutions. Passavant v. United States, <A href="deliverdocument.asp?cite=148+U.S.+214">148 U.S. 214 </A>, 13 S.Ct. 572; United States v. Zucker, <A href="deliverdocument.asp?cite=161+U.S.+475">161 U.S. 475 </A>, 16 S.Ct. 641; Hepner v. United States, <A href="deliverdocument.asp?cite=213+U.S.+103">213 U.S. 103 </A>, 29 S.Ct. 474, 27 L.R.A.,N.S., 739, 16 Ann.Cas. 960; Oceanic Steam Navigation Co. v. Stranahan, <A href="deliverdocument.asp?cite=214+U.S.+320">214 U.S. 320 </A>, 29 S.Ct. 671; Chicago, B. &amp; Q. Ry. Co. v. United States, <A href="deliverdocument.asp?cite=220+U.S.+559#578">220 U.S. 559, 578 </A>, 31 S.Ct. 612; United States v. Regan, <A href="deliverdocument.asp?cite=232+U.S.+37">232 U.S. 37 </A>, 34 S.Ct. 213; Grant Bros. Construction Co. v. United States, <A href="deliverdocument.asp?cite=232+U.S.+647#660">232 U.S. 647, 660 </A>, 34 S.Ct. 452; Murphy v. United States, <A href="deliverdocument.asp?cite=272+U.S.+630">272 U.S. 630 </A>, 47 S.Ct. 218; Various Items v. United States, <A href="deliverdocument.asp?cite=282+U.S.+577">282 U.S. 577 </A>, 51 S.Ct. 282; Lloyd Sabaudo Societa v. Elting, <A href="deliverdocument.asp?cite=287+U.S.+329#334">287 U.S. 329, 334 </A>, 53 S.Ct. 167, 170.3 <FONT color=#0000FF size=-1><A name=401>[303 U.S. 391, 401] </A>&nbsp; </FONT>2. The remedial character of sanctions imposing additions to a tax has been made clear by this Court in passing upon similar legislation. They are provided primarily as a safeguard for the protection of the revenue and to reimburse the Government for the heavy expense of investigation and the loss resulting from the taxpayer's fraud. <Sup><a href="#f4" name=t4>4 </A></Sup>ckwell v. United States, 13 Wall. 531, 547, 551, the Court said of a provision which added double the value of the goods: 
+<UL>'It must therefore be considered as remedial, as providing indemnity for loss. And it is not the less so because the liability of the wrongdoer is measured by double the value of the goods received, concealed, or purchased, instead of their single value. The act of abstracting goods illegally imported, receiving, concealing, or buying them, interposes difficulties in the way of a government seizure, and impairs, therefore, the value of the government right. It is, then, hardly accurate to say that the only loss the government can sustain from concealing the goods liable to seizure is their single value, or to assert that the liability imposed by the statute of double the value is arbitrary and without reference to indemnification. Double the value may not be more than complete indemnity. ... </UL>
+<UL>'The act of 1823 was, as we have seen, remedial in its nature. Its purpose was to secure full compensation for interference with the rights of the United States.'5 </UL><B>
+<P>3. </B>In sections 276 and 293, 26 U.S.C.A. 276, 293 and notes, it is provided that collection of the 50 per centum addition, like that of the primary tax it- <FONT color=#0000FF size=-1><A name=402>[303 U.S. 391, 402] </A>&nbsp; </FONT>self, may be made 'by distraint' as well as 'by a proceeding in court.' If the section provided a criminal sanction, the provision for collection by distraint would make it unconstitutional. <Sup><a href="#f6" name=t6>6 </A></Sup>e Lipke v. Lederer, <A href="deliverdocument.asp?cite=259+U.S.+557">259 U.S. 557 </A>, 42 S.Ct. 549; Regal Drug Corporation v. Wardell, <A href="deliverdocument.asp?cite=260+U.S.+386">260 U.S. 386 </A>, 43 S.Ct. 152. See, also, United States v. Chouteau, <A href="deliverdocument.asp?cite=102+U.S.+603">102 U.S. 603 </A>, 611; Boyd v. United States, <A href="deliverdocument.asp?cite=116+U.S.+616">116 U.S. 616 </A>, 6 S.Ct. 524; Lees v. United States, <A href="deliverdocument.asp?cite=150+U.S.+476">150 U.S. 476 </A>, 14 S. Ct. 163; United States v. La Franca, <A href="deliverdocument.asp?cite=282+U.S.+568">282 U.S. 568 </A>, 51 S.Ct. 278. That Congress provided a distinctly civil procedure for the collection of the additional 50 per centum indicates clearly that it intended a civil, not a criminal, sanction. Civil procedure is incompatible with the accepted rules and constitutional guaranties governing the trial of criminal prosecutions, and where civil procedure is prescribed for the enforcement of remedial sanctions, those rules and guaranties do not apply. Thus the determination of the facts upon which liability is based may be by an administrative agency instead of a jury,7 or if the prescribed proceeding is in the form of a civil suit, <FONT color=#0000FF size=-1><A name=403>[303 U.S. 391, 403] </A>&nbsp; </FONT>a verdict may be directed against the defendant;8 there is no burden upon the Government to prove its case beyond a reasonable doubt,9 and it may appeal from an adverse decision;10 furthermore, the defendant has no constitutional right to be confronted with the witnesses <FONT color=#0000FF size=-1><A name=404>[303 U.S. 391, 404] </A>&nbsp; </FONT>against him,11 or to refuse to testify;12 and finally, in the civil enforcement of a remedial sanction there can be no double jeopardy. <Sup><a href="#f13" name=t13>13 </A></Sup> 
+<P><B>
+<P>4. </B>The fact that the Revenue Act of 1928 contains two separate and distinct provisions imposing sanctions, and that these appear in different parts of the statute, helps to make clear the character of that here invoked. <Sup><a href="#f14" name=t14>14 </A></Sup>nction of fine and imprisonment prescribed by section 146( b) for willful attempts 'in any manner to evade or de- <FONT color=#0000FF size=-1><A name=405>[303 U.S. 391, 405] </A>&nbsp; </FONT>feat any (income) tax,' introduced into the act under the heading 'Penalties,' is obviously a criminal one. The sanction of 50 per centum addition 'if any part of any deficiency is due to fraud with intent to evade tax,' prescribed by section 293(b), introduced into the act under the heading 'Additions to the tax,' was clearly intended as a civil one. This sanction, and other additions to the tax are set forth in Supplement M, entitled 'Interest and Additions to the Tax.' The supplement includes, besides section 293(b), sections 291, 292, 293(a), and 294, 26 U.S.C.A. 291, 292, 293(a), 294 and notes. Section 291 prescribes a 25 per centum addition for failure to make and file a return; section 292 prescribes interest at the rate of 6 per cent. per annum upon the deficiency from the date prescribed for payment of the tax; section 293(a), an addition of 5 per centum if the deficiency 'is due to negligence, or intentional disregard of rules and regulations but without intent to defraud'; and section 294 prescribes an addition to the tax of 1 per centum per month in case of nonpayment. Obviously all of these 'additions to the Tax' were intended by Congress as civil incidents of the assessment and collection of the income tax. <Sup><a href="#f15" name=t15>15 </A></Sup> 
+<P>
+<P>Third. Mitchell insists that Coffey v. United States, <A href="deliverdocument.asp?cite=116+U.S.+436">116 U.S. 436 </A>, 6 S.Ct. 437, requires affirmance of the judgment; the Government argues that this case is distinguishable, and, if not, that it should be disapproved. The Circuit Court of Appeals, citing Stone v. United States, <A href="deliverdocument.asp?cite=167+U.S.+178">167 U.S. 178 </A>, 186-189, 17 S.Ct. 778, and later cases, recognized that the rule of the Coffey Case 'did not apply to a situation where there had been an acquittal upon a criminal charge followed by a civil action requiring a different degree of proof'; but <FONT color=#0000FF size=-1><A name=406>[303 U.S. 391, 406] </A>&nbsp; </FONT>construing section 293(b) as imposing a penalty designed to punish fraudulent tax dodgers 'and not as a mere preventive measure,' it thought that the Coffey Case and United States v. La Franca, <A href="deliverdocument.asp?cite=282+U.S.+568">282 U.S. 568 </A>, 51 S.Ct. 278, required it 'to treat the imposition of the penalty of 50 per cent. as barred by the prior acquittal of Mitchell in the criminal action.' Since we construe section 293(b) as imposing a civil administrative sanction, neither case presents an obstacle to the recovery of the $364,354.92, the 50 per centum addition here in issue. 
+<P>REVERSED. 
+<P>Mr. Justice McREYNOLDS is of opinion that the judgment of the Circuit Court of Appeals should be affirmed. 
+<P>Mr. Justice CARDOZO and Mr. Justice REED took no part in the consideration or decision of this case. 
+<UL></UL>
+<H3>Footnotes </H3>
+<P>[ <Sup><a href="#t1" name=f1>Footnote 1 </A></Sup>ed States v. Warner Bros. Pictures, Inc., D.C.E.D.Mo., 13 F. Supp. 614, affirmed on other grounds <A href="deliverdocument.asp?cite=298+U.S.+643">298 U.S. 643 </A>, 56 S.Ct. 948; United States v. Donaldson-Shultz Co., 4 Cir., 148 F. 581; United States v. Schneider, C.C.D.Or., 35 F. 107; Sanden v. Morgan, D.C.S.D.N.Y., 225 F. 266, 268, 269. 
+<P>
+<P>[ <Sup><a href="#t2" name=f2>Footnote 2 </A></Sup>cal of this class of sanctions is the deportation of aliens. Fong Yue Ting v. United States, <A href="deliverdocument.asp?cite=149+U.S.+698">149 U.S. 698 </A>, 13 S.Ct. 1016; Low Wah Suey v. Backus, <A href="deliverdocument.asp?cite=225+U.S.+460">225 U.S. 460 </A>, 32 S.Ct. 734; Zakonaite v. Wolf, <A href="deliverdocument.asp?cite=226+U.S.+272">226 U.S. 272 </A>, 33 S.Ct. 31; Bugajewitz v. Adams, <A href="deliverdocument.asp?cite=228+U.S.+585">228 U.S. 585 </A>, 33 S.Ct. 607; Ng Fung Ho v. White, <A href="deliverdocument.asp?cite=259+U.S.+276">259 U.S. 276 </A>, 42 S.Ct. 492; United States ex rel. Bilokumsky v. Tod, <A href="deliverdocument.asp?cite=263+U.S.+149">263 U.S. 149 </A>, 44 S.Ct. 54. Disbarment is likewise a sanction of this type. Ex parte Wall, <A href="deliverdocument.asp?cite=107+U.S.+265">107 U.S. 265 </A>, 2 S.Ct. 569. Compare also Hawker v. New York, <A href="deliverdocument.asp?cite=170+U.S.+189#196">170 U.S. 189, 196 </A>, 199 S., 200, 18 S.Ct. 573. Board of Trade v. Wallace, 7 Cir., 67 F.2d 402, 407; Farmers' Livestock Commission Co. v. United States, D.C.E.d.ill., 54 F.2d 375, 378. 
+<P>
+<P>[ <Sup><a href="#t3" name=f3>Footnote 3 </A></Sup> also, notes 7 to 13, infra. The distinction here taken between sanctions that are remedial and those that are punitive has not generally been specifically enunciated. In determining whether particular rules of criminal procedure are applicable to civil actions to enforce sanctions, the cases have usually attempted to distinguish between the type of procedural rule involved rather than the kind of sanction being enforced. Thus Hepner v. United States, <A href="deliverdocument.asp?cite=213+U.S.+103#111">213 U.S. 103, 111 </A>, 112 S., 29 S.Ct. 474, 27 L.R.A.,N.S., 739, 16 Ann.Cas. 960, holding that a verdict may be directed for the Government, and United States v. Regan, <A href="deliverdocument.asp?cite=232+U.S.+37#50">232 U.S. 37, 50 </A>, 34 S.Ct. 213, holding that the Government need not prove its case beyond a reasonable doubt, distinguished Boyd v. United States, <A href="deliverdocument.asp?cite=116+U.S.+616">116 U.S. 616 </A>, 6 S.Ct. 524, and Lees v. United States, <A href="deliverdocument.asp?cite=150+U.S.+476">150 U.S. 476 </A>, 14 S.Ct. 163, holding that the defendant could not be required to be a witness against himself, on the ground that 'the guaranty in the 5th Amendment to the Constitution against compulsory self- incrimination ... is of broader scope than are the guaranties in article 3 and the 6th Amendment governing trials in criminal prosecutions.' United States v. Regan, <A href="deliverdocument.asp?cite=232+U.S.+37">232 U.S. 37 </A>, at page 50, 34 S.Ct. 213, 217. Compare also Pierce v. United States, <A href="deliverdocument.asp?cite=255+U.S.+398#401">255 U.S. 398, 401 </A>, 41 S.Ct. 365, 366. 
+<P>
+<P>[ <Sup><a href="#t4" name=f4>Footnote 4 </A></Sup>or v. United States, 3 How. 197, 210; Bartlett v. Kane, 16 How. 263, 274; Cliquot's Champagne, 3 Wall. 114, 145; Dorsheimer v. United States, 7 Wall. 166, 173; Passavant v. United States, <A href="deliverdocument.asp?cite=148+U.S.+214#221">148 U.S. 214, 221 </A>, 13 S.Ct. 572. Compare McDowell v. Heiner, D.C.W.D.Pa., 9 F.2d 120, affirmed on opinion below, 3 Cir., 15 F.2d 1015; Doll v. Evans, C.C.E.D.Pa., 7 Fed.Cas. p. 855, No. 3,969; Stearns v. United States, C.C., 22 Fed.Cas. p. 1188, No. 13,341. 
+<P>[ <Sup><a href="#t5" name=f5>Footnote 5 </A></Sup>are United States v. Claflin, <A href="deliverdocument.asp?cite=97+U.S.+546#552">97 U.S. 546, 552 </A>, 553 S.. 
+<P>
+<P>[ <Sup><a href="#t6" name=f6>Footnote 6 </A></Sup> though Congress may not provide civil procedure for the enforcement of punitive sanctions, nothing in the Constitution prevents the enforcement of distinctly remedial sanctions by a criminal instead of a civil form of proceeding. Compare United States v. Stevenson, <A href="deliverdocument.asp?cite=215+U.S.+190">215 U.S. 190 </A>, 30 S.Ct. 35, with United States v. Regan, <A href="deliverdocument.asp?cite=232+U.S.+37">232 U.S. 37 </A>, 34 S.Ct. 213, both enforcing the sanction prescribed in 34 Stat. 898. The fact that a criminal procedure is prescribed for the enforcement of a sanction may be an indication that it is intended to be punitive, but cannot be deemed conclusive if alternative enforcement by a civil proceeding is sustained. 
+<P>[ <Sup><a href="#t7" name=f7>Footnote 7 </A></Sup>avant v. United States, <A href="deliverdocument.asp?cite=148+U.S.+214">148 U.S. 214 </A>, 13 S.Ct. 572; Oceanic Steam Navigation Co. v. Stranahan, <A href="deliverdocument.asp?cite=214+U.S.+320">214 U.S. 320 </A>, 29 S.Ct. 671; Elting v. North German Lloyd, <A href="deliverdocument.asp?cite=287+U.S.+324#327">287 U.S. 324, 327 </A>, 328 S., 53 S. Ct. 164, 166; Lloyd Sabaudo Societa v. Elting, <A href="deliverdocument.asp?cite=287+U.S.+329#334">287 U.S. 329, 334 </A>, 53 S.Ct. 167, 170; cf. Hamburg-American Line v. United States, <A href="deliverdocument.asp?cite=291+U.S.+420">291 U.S. 420 </A>, 54 S.Ct. 491; Osaka Shosen Kaisha Line v. United States, <A href="deliverdocument.asp?cite=300+U.S.+98">300 U.S. 98 </A>, 57 S.Ct. 356. Compare, also, San Souci v. Compagnie Francaise de Navigation A Vapeur, 1 Cir., 71 F.2d 651, 653; Lloyd Royal Belge, S.A., v. Elting, 2 Cir., 61 F.2d 745, 747; Navigazione Libera Triestina v. United States, 9 Cir., 36 F.2d 631, 633; Clay v. Swope, C.C.D.Ky., 38 F. 396. And see cases cited in note 2, supra. 
+<P>Administrative determination of sanctions imposed by the income tax laws has likewise been upheld. Berlin v. Commissioner, 2 Cir., 59 F.2d 996, 997; McDowell v. Heiner, D.C.W.D.Pa., 9 F.2d 120, affirmed on opinion below, 3 Cir., 15 F.2d 1015; Board v. Commissioner, 6 Cir., 51 F.2d 73, 76; Wickham v. Commissioner, 8 Cir., 65 F.2d 527, 531, 532; Little v. Helvering, 8 Cir., 75 F.2d 436, 439; Bothwell v. Commissioner, 10 Cir., 77 F.2d 35, 38; Doll v. Evans, C.C.E.D.Pa., Fed.Cas.No.3,969. 
+<P>
+<P>[ <Sup><a href="#t8" name=f8>Footnote 8 </A></Sup>er v. United States, <A href="deliverdocument.asp?cite=213+U.S.+103">213 U.S. 103 </A>, 29 S.Ct. 474, 27 L.R.A., N.S., 739, 16 Ann.Cas. 960; Four Packages v. United States, <A href="deliverdocument.asp?cite=97+U.S.+404">97 U.S. 404 </A>, 412; Chicago, B. &amp; Q. Ry. Co. v. United States, <A href="deliverdocument.asp?cite=220+U.S.+559#578">220 U.S. 559, 578 </A>, 31 S.Ct. 612. Compare United States v. Thompson, C.C.S.D.N.Y., 41 F. 28; United States v. Atlantic Coast Line Ry. Co., D.C.S.D.Ga., 182 F. 284. 
+<P>[ <Sup><a href="#t9" name=f9>Footnote 9 </A></Sup>enthal's Tobacco v. United States, <A href="deliverdocument.asp?cite=97+U.S.+237">97 U.S. 237 </A>, 265-267, 271; United States v. Regan, <A href="deliverdocument.asp?cite=232+U.S.+37">232 U.S. 37 </A>, 34 S.Ct. 213; Grant Bros. Const. Co. v. United States, <A href="deliverdocument.asp?cite=232+U.S.+647#660">232 U.S. 647, 660 </A>, 34 S.Ct. 452. Compare New York Cent. &amp; H.R.R. Co. v. United States, 1 Cir., 165 F. 833, 839; Grain Distillery No. 8 v. United States, 4 Cir., 204 F. 429; Pocahontas Distilling Co. v. United States, 4 Cir., 218 F. 782, 786; United States v. Louisville &amp; N. Ry. Co., D.C.S.D.Ala., 162 F. 185, affirmed, 5 Cir., 174 F. 1021; St. Louis-South Western Ry. Co. v. United States, 5 Cir., 183 F. 770, 771; United States v. Illinois Cent. Ry. Co., 6 Cir., 170 F. 542, 545, 546; Atchison, T. &amp; S.F. Ry. Co. v. United States, 8 Cir., 178 F. 12, 14; Missouri, K. &amp; T. Ry. Co. v. United States, 8 Cir., 178 F. 15, 17, 18. Compare also Act of March 2, 1799, c. 22, 718 1 Stat. 627, 678; Locke v. United States, 7 Cranch 339, 348; Cliquot's Champagne, 3 Wall. 114, 143, 144. 
+<P>[ <Sup><a href="#t10" name=f10>Footnote 10 </A></Sup>are United States v. Claflin, <A href="deliverdocument.asp?cite=97+U.S.+546">97 U.S. 546 </A>; United States v. Zucker, <A href="deliverdocument.asp?cite=161+U.S.+475">161 U.S. 475 </A>, 16 S.Ct. 641; United States v. Regan, <A href="deliverdocument.asp?cite=232+U.S.+37">232 U.S. 37 </A>, 34 S.Ct. 213. See, also, United States v. Baltimore &amp; O.S.W. Ry. Co., 6 Cir., 159 F. 33, 38, modified <A href="deliverdocument.asp?cite=220+U.S.+94">220 U.S. 94 </A>, 31 S.Ct. 368; United States v. Louisville &amp; N. Ry. Co., 6 Cir., 167 F. 306, 307, 308; United States v. Illinois Cent. Ry. Co., 6 Cir., 170 F. 542, 545. Compare United States v. Sanges, <A href="deliverdocument.asp?cite=144+U.S.+310">144 U.S. 310 </A>, 12 S.Ct. 609. 
+<P>Similarly, if the Government is successful it may recover costs as in other civil suits. Grant Bros. Const. Co. v. United States, <A href="deliverdocument.asp?cite=232+U.S.+647#665">232 U.S. 647, 665 </A>, 34 S.Ct. 452. See, also, United States v. Southern Pac. Co., C.C.D.Or., 172 F. 909, 911; United States v. Minneapolis, St. P. &amp; S. S.M. Ry. Co., D.C.D.Minn., 235 F. 951, 952, 953. 
+<P>
+<P>[ <Sup><a href="#t11" name=f11>Footnote 11 </A></Sup>ed States v. Zucker, <A href="deliverdocument.asp?cite=161+U.S.+475">161 U.S. 475 </A>, 16 S.Ct. 641; Grant Bros. Construction Co. v. United States, <A href="deliverdocument.asp?cite=232+U.S.+647#660">232 U.S. 647, 660 </A>, 34 S.Ct. 452. 
+<P>[ <Sup><a href="#t12" name=f12>Footnote 12 </A></Sup>are United States ex rel. Bilokumsky v. Tod, <A href="deliverdocument.asp?cite=263+U.S.+149#155">263 U.S. 149, 155 </A>, 44 S.Ct. 54, 56. We do not construe Boyd v. United States, <A href="deliverdocument.asp?cite=116+U.S.+616">116 U.S. 616 </A>, 6 S.Ct. 524, or Lees v. United States, <A href="deliverdocument.asp?cite=150+U.S.+476">150 U.S. 476 </A>, 14 S.Ct. 163, as holding to the contrary where the sanction involved is remedial, not punitive. See note 3, supra. 
+<P>[ <Sup><a href="#t13" name=f13>Footnote 13 </A></Sup>hy v. United States, <A href="deliverdocument.asp?cite=272+U.S.+630">272 U.S. 630 </A>, 47 S.Ct. 218; Various Items v. United States, <A href="deliverdocument.asp?cite=282+U.S.+577">282 U.S. 577 </A>, 51 S.Ct. 282. Compare Egner v. United States, 3 Cir., 16 F.2d 597; Wood v. United States, 4 Cir., 204 F. 55, 57; United States v. St. Louis-South Western Ry. Co., 5 Cir., 184 F. 28, 32; Slick v. United States, 7 Cir., 1 F.2d 897, 898. See, also, United States v. Three Copper Stills, D.C.D.Ky., 47 F. 495, 499; United States v. Olsen, D.C.N.D.Cal., 57 F. 579, 582-586; Castle v. United States, Ct.Cl., 17 F.Supp. 515, 518-520. Compare Hanby v. Commissioner, 4 Cir., 67 F.2d 125. 
+<P>[ <Sup><a href="#t14" name=f14>Footnote 14 </A></Sup>Board of Tax Appeals said in Mitchell v. Commissioner, 32 B.T. A. 1093, 1136: 'A careful study of the two sections convinces us that they are basically different in character and were enacted for wholly different purposes. The language of the two sections differs widely and contemplates situations which may require entirely dissimilar proof.' 
+<P>
+<P>[ <Sup><a href="#t15" name=f15>Footnote 15 </A></Sup>ion 104, Revenue Act of 1928, 45 Stat. 814, imposes a somewhat similar additional tax of 50 per cent. of the net income in the case of corporations formed or availed of for the purpose of avoiding surtax on their shareholders through improper accumulation of surplus. Co
+
+
+<!--END DOCUMENT-->
+<div class="tmp-citationizer">
+	<B><EM>Citationizer<SUP>©</SUP> Summary of Documents Citing This Document</EM></B><HR>
+	<TABLE>
+	<THEAD>
+		<tr>
+		<TH ALIGN=LEFT>Cite</FONT></TH>
+		<TH ALIGN=LEFT>Name</FONT></TH>
+		<TH ALIGN=LEFT>Level</FONT></TH>
+		</tr>
+	</THEAD>
+	<TBODY>
+	<TR><TD><FONT FACE=ARIAL SIZE=1>None Found.</FONT></TD></TR>
+	</TBODY>
+	</TABLE>
+	<B><EM>Citationizer: Table of Authority</EM></B><HR>
+	<TABLE>
+	<THEAD>
+		<tr>
+		<TH ALIGN=LEFT>Cite</FONT></TH>
+		<TH ALIGN=LEFT>Name</FONT></TH>
+		<TH ALIGN=LEFT>Level</FONT></TH>
+		</tr>
+	</THEAD>
+	<TBODY>
+	<TR><TD><FONT FACE=ARIAL SIZE=1>None Found.</FONT></TD></TR>
+	</TBODY>
+	</TABLE>
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+
+				<div class="tmp-modal-box" tabindex="0" class="" style="display:none;">
+					<div class="tmp-modal-head"></div>
+					<div class="tmp-modal-content"></div>
+				</div>
+		<script src="/assets/js/jquery-1.11.1.min.js"></script>
+		<script src="/assets/js/vendor/jquery-cookie.js"></script>	
+		<script src="/assets/js/opinions-navigation.js"></script>
+		<script src="/assets/js/hotfix.js"></script>
+
+<script>
+if(dbCode.indexOf('STOKST')==0){
+	// Create new script element
+	const formatting_script = document.createElement('script');
+	formatting_script.src = '/assets/js/formatting-statutes.js';
+	// Append to the `head` element
+	document.head.appendChild(formatting_script);
+	
+	
+	// Create new script element
+	const hotkeys_script = document.createElement('script');
+	hotkeys_script.src = 'https://unpkg.com/hotkeys-js/dist/hotkeys.min.js';
+
+	hotkeys_script.addEventListener('load', function() {
+		hotkeys('ctrl+alt+k', function (event, handler){
+		  switch (handler.key) {
+			case 'ctrl+alt+k':
+				if($('.paragraphs').length == 0){ fixlayout(); };
+			  break;
+			default: alert(event);
+		  }
+		});
+	});
+	// Append to the `head` element
+	document.head.appendChild(hotkeys_script);
+}
+</script>
+<!-- /CONTENT/ --></div></div>
+	<footer id="colophon" class="site-footer fullwidth" data-elastic-exclude>
+		<div class="site-info oksc-content">
+			<div class="center-brand">
+				<a class="oscn-brand" href="/">
+					<div class="oscn-brand-container">
+						<div class="oscn-logo"><img src="https://www.oscn.net/static/supreme-court-seal-updated-color.svg"></div>
+						<div class="oscn-full-name"><span>OKLAHOMA <br>STATE <br>COURTS <br>NETWORK </span></div>
+						<div class="oscn-abbreviation"><span>OSCN</span></div>
+					</div>
+				</a>
+			</div>
+			<div class="row">
+				<div class="col-xs"></div>
+				<div class="col-xs" style="text-align: center;">
+								
+					The Oklahoma Supreme Court<br />
+					2100 N. Lincoln Blvd., Suite 1<br />
+					Oklahoma City, OK 73105<br />
+					<br />
+					<br />					
+				</div>
+				<div class="col-xs"></div>
+			</div>
+		</div><!-- .site-info -->
+	</footer><!-- #colophon -->
+	</div>
+		<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mustache.js/4.1.0/mustache.min.js?ver=1" id="mustache-js"></script>
+        <script src="/assets/js/jquery-1.11.1.min.js"></script>
+        <script src="/assets/js/vendor/jquery-cookie.js"></script>		
+        <script src="/assets/js/bootstrap.min.js"></script>
+		<!--<script src="/assets/js/adobe.aria.menu.min.js"></script>-->
+        <!--<script src="/assets/js/navigation.js"></script>-->
+        <!--<script src="/assets/js/oscn.js"></script>-->
+        <script src="/assets/js/table.sort.filter.js"></script>
+<script>
+	if (window.NodeList && !NodeList.prototype.forEach) { NodeList.prototype.forEach = Array.prototype.forEach; }
+	
+	var d = new Date()
+	var cb = d.getFullYear().toString() + (d.getMonth()+1).toString() + ("0" + d.getDate()).slice(-2) + d.getHours()
+	
+	var anchors = document.querySelectorAll("a[href$='.pdf']")
+	anchors.forEach(function(a){
+		a.href = a.href.split('?')[0] + "?d=" + cb;		
+	});
+	
+</script>
+<!--[if IE 7]>
+	<script>
+		var height = $(".home-banner").height();
+		$("#bg").height(height);
+	</script>
+<![endif]-->    </body>
+</html>

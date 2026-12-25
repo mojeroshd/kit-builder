@@ -5,7 +5,7 @@
  "narration_sha256": "d6a3728fa4cb233d01cb512f2818b70f39bf60daf60d1cde5f5217be54af34a9",
  "claim_ledger": {
   "artifact": "claim-ledger.csv",
-  "sha256": "a072ab4678cde031df8c4de8f30efb19c0f08052948ecc1de1dfade365348d7f"
+  "sha256": "482f053c103d4e057bb39375deba692af21c5ab77c6d59507af31569190f451d"
  },
  "sources": [
   {
@@ -13,12 +13,42 @@
    "locator": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
    "snapshot": {
     "artifact": "research/sources/s-fed-history-snapshot",
-    "sha256": "efb78de604bbe7cdc896201718ef63443046a317260ba2e4639fccd31ca5bb71"
+    "sha256": "3c8b777d9eecf9a5523b2ca45d8ce4695ab9af375a87d0269afac167c537e0cb"
    },
    "pinpoint": "Charles E. Mitchell, the president of the National City Bank",
    "provenance": {
     "artifact": "research/sources/provenance-s-fed-history.json",
-    "sha256": "66e3e6647ef97fc24b265157e354a5906388505b633d27c94f0f1ad88aa806e5"
+    "sha256": "b1f7c1e6e1ffd54e1dbd2fa3fe8f56aad6fa55cd0dff57999fec5d576a609672"
+   }
+  },
+  {
+   "id": "S-WIKIPEDIA-MITCHELL",
+   "locator": "https://en.wikipedia.org/wiki/Charles_E._Mitchell",
+   "snapshot": {
+    "artifact": "research/sources/s-wikipedia-mitchell-snapshot",
+    "sha256": "a9f704c840973bf0291ae9fc978b82748dfd9e1be38dbd13d06a7e81f06dae0e"
+   },
+   "pinpoint": "He became known as \"Sunshine Charley\" by the press due to his relentless promotion of buying securities",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-wikipedia-mitchell.json",
+    "sha256": "c4409902565bc0373923f58b8736b898d0873467d83f457cc0e72dd0cddc1c0c"
+   }
+  },
+  {
+   "id": "S-SENATE-FINAL-REPORT",
+   "locator": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "snapshot": {
+    "artifact": "research/sources/s-senate-final-report-snapshot",
+    "sha256": "4ad897beedd3df0231dc791b10d82cd4c74286f98183ed9698dfbbe88ca21959"
+   },
+   "pinpoint": "funds of the National City Bank and National City Co., $3,481,732",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-senate-final-report.json",
+    "sha256": "2243d74088d687da95bdecd98b37909dd3bd0c2bd0bb974c2251e61ffe3d2049"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-senate-final-report.txt",
+    "sha256": "345741f598b898d57265d37da553895341dc3adc9ad4f0c8f36c97f195c7aafa"
    }
   },
   {
@@ -28,23 +58,14 @@
     "artifact": "research/sources/s-senate-pecora-snapshot",
     "sha256": "183e152850cd7afcf4dfeb264f44f671a8fb4ac5b717b0ec1f8d3243e6b0ab1f"
    },
-   "pinpoint": "second largest bank",
+   "pinpoint": "second largest bank in the country",
    "provenance": {
     "artifact": "research/sources/provenance-s-senate-pecora.json",
-    "sha256": "f950f9f235c42bcd9fb5f742ef5a8bbcacca4e955222b509b44e89ab6e2dffb4"
-   }
-  },
-  {
-   "id": "S-SENATE-FINAL-REPORT",
-   "locator": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
-   "snapshot": {
-    "artifact": "research/sources/s-senate-final-report-snapshot",
-    "sha256": "2f1d74d201e5fd53421187ccde5dc9dc65ab0e1339a9d2c952aed5dbe75bd769"
+    "sha256": "450d8198e649370fd2d56dedb8760375ab6fe9de889b09c9d8041dabdab4c856"
    },
-   "pinpoint": "3,481,732",
-   "provenance": {
-    "artifact": "research/sources/provenance-s-senate-final-report.json",
-    "sha256": "8cbc35e02f6b825c251e58ec239a7176f1253814e826556551572b6c62a3df54"
+   "transcription": {
+    "artifact": "research/sources/transcription-s-senate-pecora.txt",
+    "sha256": "9cac489f7c1ab3005a9fd1dd3563f9dd94f82173f8980a4cab5291625ebc1af3"
    }
   },
   {
@@ -54,10 +75,27 @@
     "artifact": "research/sources/s-fraser-hamlin-snapshot",
     "sha256": "dd7393f29bbff9ee2608e14d34261a310da8674dce6763b2e251eac5a869c3d4"
    },
-   "pinpoint": "paramount to any",
+   "pinpoint": "paramount to any Federal reserve warning, or anything else",
    "provenance": {
     "artifact": "research/sources/provenance-s-fraser-hamlin.json",
-    "sha256": "825f8f786f995d2391dbe68f8a4fa94f6f36adce2df203f1380fd3355ef21a1e"
+    "sha256": "820e84584348743dc3afe25d0eab76e8dc01de0bda2586f57928e5ab4b2a3d14"
+   }
+  },
+  {
+   "id": "S-FEDBAR",
+   "locator": "https://www.fedbar.org/wp-content/uploads/2011/01/coverstory-pdf-1.pdf",
+   "snapshot": {
+    "artifact": "research/sources/s-fedbar-snapshot",
+    "sha256": "ac4fca768742e79c8056fce7f4ab3d945a2605c30e70b4e3f250e2510ea3c896"
+   },
+   "pinpoint": "acquitted Mitchell on June 22, 1933",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-fedbar.json",
+    "sha256": "6cca8d521bb3af6702f449aefa090389de4335ee1de8b3a30ba91438bec83914"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-fedbar.txt",
+    "sha256": "33197256b87a9705d347503dd2d7fb1f367a24cce615c4517aeb2dec0fc1081f"
    }
   },
   {
@@ -65,25 +103,33 @@
    "locator": "https://www.oscn.net/applications/oscn/deliverdocument.asp?citeid=423181",
    "snapshot": {
     "artifact": "research/sources/s-helvering-snapshot",
-    "sha256": "a45bb3e16a354db19b48a70f9c6d913350587f927e51754e71024e7ae780a1e6"
+    "sha256": "ab9c27c508798c85158459e37aac9c1b1ae0531cb45f3777275ef3c9f49eba0a"
    },
-   "pinpoint": "728,709.84",
+   "pinpoint": "additional assessment of $364,354. 92",
    "provenance": {
     "artifact": "research/sources/provenance-s-helvering.json",
-    "sha256": "0bfe88d703549567af5102ee7e2eabbd1528e34af9547b9530872b1ac74031a9"
+    "sha256": "a7946a4c25a90fb32f5016b96cf75819cde49900c482d4e3f0d2c58a962d39f2"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-helvering.txt",
+    "sha256": "0bd8c04e212660f071e97767429fca8484db275b2d815e9c2eecb5421854566b"
    }
   },
   {
-   "id": "S-FRASER-HEARING-19330302",
-   "locator": "http://fraser.stlouisfed.org/docs/publications/sensep/sensep_19330302.pdf",
+   "id": "S-FED-GLASS-STEAGALL",
+   "locator": "https://www.federalreservehistory.org/-/media/Project/FedHistory/FedHistory/Documents/essaysPDFs/Banking-Act-of-1933-GlassSteagall--Federal-Reserve-History.pdf",
    "snapshot": {
-    "artifact": "research/sources/s-fraser-hearing-19330302-snapshot",
-    "sha256": "b13aa2cabf1c8bb99f6374c3b75fdc773a5997ed124209cb4da25572536737ee"
+    "artifact": "research/sources/s-fed-glass-steagall-snapshot",
+    "sha256": "0c3a565a60d3955aa18b39f45a1d4844be27a7e533df14535c243dc9222c5a99"
    },
-   "pinpoint": "FURTHER TESTIMONY OF CHARLES E. MITCHELL",
+   "pinpoint": "separated commercial banking from investment banking and created the Federal Deposit Insurance Corporation",
    "provenance": {
-    "artifact": "research/sources/provenance-s-fraser-hearing-19330302.json",
-    "sha256": "499d0884628cdd473ab556d9169498879ec26763427f398b666a011a1dcc7516"
+    "artifact": "research/sources/provenance-s-fed-glass-steagall.json",
+    "sha256": "a7364eb71aebb92ab8f67ff50108bb2ded22e551a17ccfa876e766e81ccd85f0"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-fed-glass-steagall.txt",
+    "sha256": "9ffd5462d74b0c4722020e0fda40e89603e8873c76246fc155061606c90bb980"
    }
   }
  ],
@@ -91,189 +137,250 @@
   {
    "id": "C01",
    "verdict": "supported",
-   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+   "source": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+   "source_evidence": "S-FED-HISTORY"
   },
   {
    "id": "C02",
    "verdict": "supported",
-   "source_evidence": "https://en.wikipedia.org/wiki/Charles_E._Mitchell"
+   "source": "https://en.wikipedia.org/wiki/Charles_E._Mitchell",
+   "source_evidence": "S-WIKIPEDIA-MITCHELL"
   },
   {
    "id": "C03",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C04",
    "verdict": "supported",
-   "source_evidence": "https://en.wikipedia.org/wiki/Charles_E._Mitchell"
+   "source": "https://en.wikipedia.org/wiki/Charles_E._Mitchell",
+   "source_evidence": "S-WIKIPEDIA-MITCHELL"
   },
   {
    "id": "C05",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C06",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C07",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C08",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C09",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C10",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C11",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C12",
    "verdict": "supported",
-   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+   "source": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+   "source_evidence": "S-FED-HISTORY"
   },
   {
    "id": "C13",
    "verdict": "supported",
-   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+   "source": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+   "source_evidence": "S-FED-HISTORY"
   },
   {
    "id": "C14",
    "verdict": "supported",
-   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+   "source": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+   "source_evidence": "S-FED-HISTORY"
   },
   {
    "id": "C15",
    "verdict": "supported",
-   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+   "source": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+   "source_evidence": "S-FED-HISTORY"
   },
   {
    "id": "C16",
    "verdict": "supported",
-   "source_evidence": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt"
+   "source": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt",
+   "source_evidence": "S-FRASER-HAMLIN"
   },
   {
    "id": "C17",
    "verdict": "supported",
-   "source_evidence": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt"
+   "source": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt",
+   "source_evidence": "S-FRASER-HAMLIN"
   },
   {
    "id": "C18",
    "verdict": "supported",
-   "source_evidence": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt"
+   "source": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt",
+   "source_evidence": "S-FRASER-HAMLIN"
   },
   {
    "id": "C19",
    "verdict": "supported",
-   "source_evidence": "https://en.wikipedia.org/wiki/Charles_E._Mitchell"
+   "source": "https://en.wikipedia.org/wiki/Charles_E._Mitchell",
+   "source_evidence": "S-WIKIPEDIA-MITCHELL"
   },
   {
    "id": "C20",
    "verdict": "supported",
-   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+   "source": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+   "source_evidence": "S-FED-HISTORY"
   },
   {
    "id": "C21",
    "verdict": "supported",
-   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+   "source": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+   "source_evidence": "S-FED-HISTORY"
   },
   {
    "id": "C22",
    "verdict": "supported",
-   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+   "source": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+   "source_evidence": "S-FED-HISTORY"
   },
   {
    "id": "C23",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C24",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C25",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C26",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C27",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C28",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf",
+   "source_evidence": "S-SENATE-PECORA"
   },
   {
    "id": "C29",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf",
+   "source_evidence": "S-SENATE-PECORA"
   },
   {
    "id": "C30",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C31",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-investigation-citations.pdf",
+   "source_evidence": "S-SENATE-PECORA"
   },
   {
    "id": "C32",
    "verdict": "supported",
-   "source_evidence": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf"
+   "source": "https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf",
+   "source_evidence": "S-SENATE-FINAL-REPORT"
   },
   {
    "id": "C33",
    "verdict": "supported",
-   "source_evidence": "https://www.fedbar.org/wp-content/uploads/2011/01/coverstory-pdf-1.pdf"
+   "source": "https://www.fedbar.org/wp-content/uploads/2011/01/coverstory-pdf-1.pdf",
+   "source_evidence": "S-FEDBAR"
   },
   {
    "id": "C34",
    "verdict": "supported",
-   "source_evidence": "https://www.oscn.net/applications/oscn/deliverdocument.asp?citeid=423181"
+   "source": "https://www.oscn.net/applications/oscn/deliverdocument.asp?citeid=423181",
+   "source_evidence": "S-HELVERING"
   },
   {
    "id": "C35",
    "verdict": "supported",
-   "source_evidence": "https://www.fedbar.org/wp-content/uploads/2011/01/coverstory-pdf-1.pdf"
+   "source": "https://www.fedbar.org/wp-content/uploads/2011/01/coverstory-pdf-1.pdf",
+   "source_evidence": "S-FEDBAR"
   },
   {
    "id": "C36",
    "verdict": "supported",
-   "source_evidence": "https://www.sec.gov/news/testimony/testarchive/1997/tsty1097.txt"
+   "source": "https://www.federalreservehistory.org/-/media/Project/FedHistory/FedHistory/Documents/essaysPDFs/Banking-Act-of-1933-GlassSteagall--Federal-Reserve-History.pdf",
+   "source_evidence": "S-FED-GLASS-STEAGALL"
   },
   {
    "id": "C37",
    "verdict": "supported",
-   "source_evidence": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+   "source": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+   "source_evidence": "S-FED-HISTORY"
   }
  ],
  "unresolved": [],
- "hook_honesty": "Hook verbatim per locked packaging; immediately corrected in narration sentence 2-4. Mitchell did not walk away before crash: Fed History Sep 1929 encouragement + Oct 24 pool; wife sale after crash for tax (Senate report p322-323); resigned 26 Feb 1933."
+ "hook_honesty": "Hook verbatim per locked packaging; immediately corrected in narration sentence 2-4. Mitchell did not walk away before crash: Fed History Sep 1929 encouragement + Oct 24 pool; wife sale after crash for tax (Senate report p322-323); resigned 26 Feb 1933.",
+ "notes": "Provenance repaired 2026-12-24/25: every source re-fetched with scripts/source_fetch.py (full snapshot + provenance bound; PDFs carry pdftotext transcription). SEC testimony URL bot-blocked (403) on re-fetch, so C36 remapped to the Federal Reserve History Banking Act of 1933 (Glass-Steagall) essay PDF covering separation + FDIC. FRASER hearing PDF fetch timed out twice and no claim referenced it, so that source row was dropped. Claims bind source-evidence ids; claim-ledger hash rebound.",
+ "spoken_figures": [
+  {
+   "exact": 1500000000,
+   "spoken": 500000000,
+   "written": "half billion"
+  }
+ ],
+ "figure_exemptions": [
+  {
+   "figure": "27",
+   "reason_code": "episode-number"
+  }
+ ],
+ "comparisons": [
+  {
+   "phrase": "twelve percent more",
+   "claim_id": "C21"
+  },
+  {
+   "phrase": "almost half",
+   "claim_id": "C21"
+  }
+ ]
 }

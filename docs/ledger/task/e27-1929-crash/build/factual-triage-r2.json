@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "film_sha256": "a57584ee9a576f4239c59765dcc0f860d0ca245667248950648c5169778feb11",
+ "duration_s": 596.117,
+ "routes": [
+  "fresh-eyes-agent",
+  "gemini-neon-high",
+  "gemini-hydrogen",
+  "gemini-helium",
+  "qwen4-max"
+ ],
+ "verdict": "ACCEPTED",
+ "findings": [
+  {
+   "id": "D16-CLAIMS",
+   "disposition": "FIXED",
+   "verdict": "ACCEPTED",
+   "finding": "37 claims verified against primary anchors before text lock (gate4-factual-pass.md, claim-verification.json)",
+   "fix_evidence": "claim-verification.json bound to narration d6a3728f; provenance re-fetched with scripts/source_fetch.py at seal time",
+   "reverified_film_sha256": "a57584ee9a576f4239c59765dcc0f860d0ca245667248950648c5169778feb11"
+  },
+  {
+   "id": "D16-6M-CALL-LOANS",
+   "disposition": "REFUTED",
+   "verdict": "ACCEPTED",
+   "finding": "Qwen pre-render objection to $6M call loans 26 Mar 1929",
+   "fix_evidence": "Verified against Hamlin/Federal Reserve primary source (round4); script stands",
+   "reverified_film_sha256": "a57584ee9a576f4239c59765dcc0f860d0ca245667248950648c5169778feb11"
+  },
+  {
+   "id": "D16-2872305",
+   "disposition": "REFUTED",
+   "verdict": "ACCEPTED",
+   "finding": "Helium r2: narration claimed $2,870,305.50 vs card $2,872,305.50 at 06:55",
+   "fix_evidence": "ASR-verified correct $2,872,305.50 spoken at 412.5s in final master; reviewer mishearing, no regen",
+   "reverified_film_sha256": "a57584ee9a576f4239c59765dcc0f860d0ca245667248950648c5169778feb11"
+  }
+ ],
+ "note": "D16 factual pass bound to delivered r2 film; pre-render 4-reviewer rounds (Neon/Hydrogen/Helium/Qwen) plus gate4 factual pass. Owner waiver 2026-12-24: upload r2 private as-is for viewing."
+}

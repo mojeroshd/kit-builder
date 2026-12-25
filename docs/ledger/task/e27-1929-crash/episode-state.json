@@ -11,6 +11,47 @@
       "sealed_on": "2026-12-24T22:07:39+00:00",
       "sha256": "df08105faab136dd085da39e76d172cc71cae11b74bacce76a94654d380bf836"
     },
+    "text_lock": {
+      "artifact": "narration.md",
+      "claim_verification": {
+        "artifact": "claim-verification.json",
+        "sha256": "7be2c4c549e064bd4d8da0cfc1abea98e2ce55518dc252912625898f959dda38"
+      },
+      "date": "2026-12-24",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "482f053c103d4e057bb39375deba692af21c5ab77c6d59507af31569190f451d"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "ae20c11dfbd5f4a02a025ce1ed0a44fdbf9b8d2265a29780fd538c3920efa6e7"
+          }
+        },
+        "reviewer": "agent claim verification 2026-12-24 (primary anchors: Senate Pecora report, Senate Historical Office citations, Fed History, FRASER Hamlin, Helvering v. Mitchell)"
+      },
+      "line_checklist": {
+        "claims_verified": {
+          "evidence": {
+            "artifact": "claim-verification.json",
+            "sha256": "7be2c4c549e064bd4d8da0cfc1abea98e2ce55518dc252912625898f959dda38"
+          },
+          "status": "done"
+        },
+        "quotes_verified": {
+          "evidence": {
+            "artifact": "quotes-plan.json",
+            "sha256": "ae20c11dfbd5f4a02a025ce1ed0a44fdbf9b8d2265a29780fd538c3920efa6e7"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "59f6baa1fe909a8517d215a0f9c9b1227b0b7f58728d7055f7d9aea0016d77f4",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-25T04:14:29+00:00",
+      "sha256": "d6a3728fa4cb233d01cb512f2818b70f39bf60daf60d1cde5f5217be54af34a9"
+    },
     "topic": {
       "artifact": "research-brief.md",
       "date": "2026-12-24",
@@ -18,7 +59,47 @@
       "recorded_by": "Muse",
       "sealed_on": "2026-12-24T22:05:14+00:00",
       "sha256": "5b3b459e766024d1abb556bd81abc4f90484b3da0ff945f35910762480a19405"
+    },
+    "voice": {
+      "artifact": "build/voice-record.md",
+      "checks": {
+        "narration_alignment": {
+          "artifact": "narration-alignment.json",
+          "sha256": "3611d0c3a4c0730993741899ed0d1421575db81b2c39072ccda27ed741ff7d72"
+        },
+        "repair_log": {
+          "artifact": "build/repair-log.md",
+          "sha256": "657a31e4fc5f105b3aab8ee7678f5defd558738c815247022c160ddf9bfc9578"
+        },
+        "repair_requests": 18,
+        "synthesis_requests": 2,
+        "tts_journal": {
+          "artifact": "build/tts-journal.jsonl",
+          "sha256": "d40c5827408f95e03b75bd28cd6a032121611ef482332a7e4a0da3b610ef8a24"
+        }
+      },
+      "date": "2026-12-24",
+      "line_checklist": {
+        "alignment_checked": {
+          "evidence": {
+            "artifact": "narration-alignment.json",
+            "sha256": "3611d0c3a4c0730993741899ed0d1421575db81b2c39072ccda27ed741ff7d72"
+          },
+          "status": "done"
+        },
+        "narration_two_part": {
+          "evidence": {
+            "artifact": "build/tts-journal.jsonl",
+            "sha256": "d40c5827408f95e03b75bd28cd6a032121611ef482332a7e4a0da3b610ef8a24"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "153d9ab20f1decf6afac9348a442ed16c1bb06ed4d8220f266b731dad94873dc",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-25T04:16:42+00:00",
+      "sha256": "3737698ead36bf2c5e832b8dd4303b1010751f4713b61f6d02effbf21f4a1c28"
     }
   },
-  "state_sha256": "26b9e3751c2b85f30604cf27d572e03ea0dda9bf5cb744e5737a11999d238856"
+  "state_sha256": "87eddfc9c0564c75e174e068d5ff5d7a279771541d6d401b223ce5df31a0e68d"
 }

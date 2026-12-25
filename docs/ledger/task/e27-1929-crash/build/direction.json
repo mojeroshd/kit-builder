@@ -1,0 +1,68 @@
+{
+ "episode": "E27",
+ "status": "seam 286.84s + 1.6s chapter beat BLACK OCTOBER; narration master 591.12s; film 596.117s",
+ "shots": 85,
+ "chapters": [
+  {
+   "n": 1,
+   "title": "The hook",
+   "start_s": 0.0,
+   "question": "Did Mitchell walk away before the crash?",
+   "hero_shot": "E27_01"
+  },
+  {
+   "n": 2,
+   "title": "The salesman",
+   "start_s": 36.72,
+   "question": "How did a bank become a stock shop?",
+   "hero_shot": "E27_08"
+  },
+  {
+   "n": 3,
+   "title": "The borrowed-money machine",
+   "start_s": 159.348,
+   "question": "Who kept the margin credit flowing?",
+   "hero_shot": "E27_38"
+  },
+  {
+   "n": 4,
+   "title": "Black October",
+   "start_s": 288.468,
+   "question": "Where was Sunshine Charlie during the fall?",
+   "hero_shot": "E27_40"
+  },
+  {
+   "n": 5,
+   "title": "Two kinds of rescue",
+   "start_s": 354.857,
+   "question": "Who got rescued inside the bank, and who kept paying?",
+   "hero_shot": "E27_45"
+  },
+  {
+   "n": 6,
+   "title": "The receipts",
+   "start_s": 446.445,
+   "question": "What did Pecora make Mitchell admit?",
+   "hero_shot": "E27_66"
+  },
+  {
+   "n": 7,
+   "title": "What changed",
+   "start_s": 534.025,
+   "question": "What laws did the hearings produce?",
+   "hero_shot": "E27_85"
+  }
+ ],
+ "seam": {
+  "shot_id": "E27_40",
+  "hold_s": 1.6,
+  "chapter_title": "BLACK OCTOBER",
+  "note": "Part 1 286.84s, 1.6s seam silence over BLACK OCTOBER chapter card, Part 2 opens 288.468s"
+ },
+ "hero_holds": [
+  "E27_01 CHARLES MITCHELL",
+  "E27_40 BLACK OCTOBER",
+  "E27_85 EndCard NEXT THE 1% TAX"
+ ],
+ "note": "Direction record assembled at seal time from narration.md chapter headings, build/captions.srt chapter start times and shotlist.json (85 shots); pre-render 4-reviewer rounds reviewed script/narration/contact sheet before render."
+}

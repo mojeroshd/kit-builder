@@ -1,5 +1,5 @@
 claim_id,claim,source,status,claim_value
-C01,"Hook legend corrected: Mitchell did NOT walk away/sell before crash; stayed, encouraged buying Sep 1929, joined Oct 24 pool",https://www.federalreservehistory.org/essays/stock-market-crash-of-1929,verified,1929
+C01,"Hook legend corrected: Mitchell did NOT walk away/sell before crash; stayed, encouraged buying Sep 1929, joined Oct 24 pool; four years later Senate receipts read aloud (1933)",https://www.federalreservehistory.org/essays/stock-market-crash-of-1929,verified,1929; 4; 1933
 C02,"Mitchell from Chelsea Mass, Amherst 1899; took over National City Co 1916; president of bank 1921",https://en.wikipedia.org/wiki/Charles_E._Mitchell,verified,1899; 1916; 1921
 C03,National banks barred from securities dealing directly; affiliate owned by same shareholders,https://www.senate.gov/about/resources/pdf/pecora-final-report.pdf,verified,
 C04,Sunshine Charlie nickname for relentless promotion of buying securities,https://en.wikipedia.org/wiki/Charles_E._Mitchell,verified,
@@ -34,5 +34,5 @@ C32,"Peruvian bond issues $90M floated, in default; internal risk warnings (p207
 C33,"Mitchell submitted resignation Sun 26 Feb 1933, board accepted 27 Feb; indicted Mar 1933; acquitted 22 Jun 1933",https://www.fedbar.org/wp-content/uploads/2011/01/coverstory-pdf-1.pdf,verified,26; 1933; 22
 C34,"Civil deficiency $728,709.84 + 50% addition $364,354.92; Helvering 1938 acquittal no bar",https://www.oscn.net/applications/oscn/deliverdocument.asp?citeid=423181,verified,728709.84; 50; 50%; 364354.92; 1938
 C35,Eventually paid about $1.1M taxes and penalties,https://www.fedbar.org/wp-content/uploads/2011/01/coverstory-pdf-1.pdf,verified,1.1; $1.1M
-C36,Securities Act 1933 disclosure; Banking Act 1933 Glass-Steagall separation + deposit insurance; Exchange Act 1934 SEC; Fed margin power,https://www.sec.gov/news/testimony/testarchive/1997/tsty1097.txt,verified,1933; 1934
+C36,Securities Act 1933 disclosure; Banking Act 1933 Glass-Steagall separation + deposit insurance; Exchange Act 1934 SEC; Fed margin power,https://www.federalreservehistory.org/-/media/Project/FedHistory/FedHistory/Documents/essaysPDFs/Banking-Act-of-1933-GlassSteagall--Federal-Reserve-History.pdf,verified,1933; 1934
 C37,Next episode E28 one percent tax (catalogue queue),https://www.federalreservehistory.org/essays/stock-market-crash-of-1929,verified,1; 1%

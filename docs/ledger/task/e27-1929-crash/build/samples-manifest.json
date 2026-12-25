@@ -1,0 +1,18 @@
+{
+ "schema": "timeledger.samples-completion-manifest.v1",
+ "episode": 27,
+ "date": "2026-12-24",
+ "episode_duration_s": 596.117,
+ "preflight": {
+  "artifact": "build/preflight-record.json",
+  "sha256": "bb20d76da76348f5cd238326e5f9c41f4824132d08eee6290aea6906c324d062"
+ },
+ "windows": [
+  {
+   "kind": "preflight_stills_pack",
+   "shots": 85,
+   "note": "start/mid/final stills per shot in bound preflight record, core layers PASS e1a6e7ef"
+  }
+ ],
+ "note": "Scene sample evidence is the preflight stills pack bound in build/preflight-record.json plus pre-render 4-reviewer contact-sheet review; no separate samples.mp4 rendered for E27."
+}

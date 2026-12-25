@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.fedbar.org/wp-content/uploads/2011/01/coverstory-pdf-1.pdf",
+  "final_url": "https://www.fedbar.org/wp-content/uploads/2011/01/coverstory-pdf-1.pdf",
+  "http_status": 200,
+  "response_sha256": "ac4fca768742e79c8056fce7f4ab3d945a2605c30e70b4e3f250e2510ea3c896",
+  "response_bytes": 184828,
+  "snapshot_sha256": "ac4fca768742e79c8056fce7f4ab3d945a2605c30e70b4e3f250e2510ea3c896",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-25T04:08:17.016185+00:00"
+}

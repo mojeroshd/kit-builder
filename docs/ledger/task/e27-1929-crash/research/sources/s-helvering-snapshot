@@ -94,7 +94,7 @@ var dbCode='FDCSUS&year=1938';
 				function PrintOnly() 		{	window.location.href='deliverdocument.asp?citeid='+CiteID+'&PrintOnly=true';	}
 				</SCRIPT>	
 
-				<!--Responding Server:OSCNL1WEB2501 -->
+				<!--Responding Server:OSCNL1WEB2504 -->
   
 
 

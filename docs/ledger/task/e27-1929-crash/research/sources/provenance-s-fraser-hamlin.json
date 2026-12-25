@@ -1,13 +1,13 @@
 {
- "schema": "timeledger.source-provenance.v1",
- "tool": "python urllib fetch (scripts/source_fetch.py absent on this branch; same record shape)",
- "url": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt",
- "final_url": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt",
- "http_status": 200,
- "response_sha256": "dd7393f29bbff9ee2608e14d34261a310da8674dce6763b2e251eac5a869c3d4",
- "response_bytes": 29956,
- "snapshot_sha256": "dd7393f29bbff9ee2608e14d34261a310da8674dce6763b2e251eac5a869c3d4",
- "excerpt": false,
- "excerpt_offset": null,
- "fetched_at": "2026-12-24T17:10:10.031989+00:00"
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt",
+  "final_url": "https://fraser.stlouisfed.org/files/text/historical/eccles/016_06_0022.txt",
+  "http_status": 200,
+  "response_sha256": "dd7393f29bbff9ee2608e14d34261a310da8674dce6763b2e251eac5a869c3d4",
+  "response_bytes": 29956,
+  "snapshot_sha256": "dd7393f29bbff9ee2608e14d34261a310da8674dce6763b2e251eac5a869c3d4",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-25T04:08:18.328866+00:00"
 }
