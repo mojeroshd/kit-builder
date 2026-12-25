@@ -11,6 +11,49 @@
       "sealed_on": "2026-12-24T22:07:39+00:00",
       "sha256": "df08105faab136dd085da39e76d172cc71cae11b74bacce76a94654d380bf836"
     },
+    "full_render": {
+      "artifact": "build/full-render-record.json",
+      "cold_review": {
+        "file_sha256": "a57584ee9a576f4239c59765dcc0f860d0ca245667248950648c5169778feb11",
+        "routes": [
+          "gemini-hydrogen",
+          "qwen4-max",
+          "gemini-neon-high",
+          "gemini-helium",
+          "agent-frame-viewing"
+        ],
+        "triage_ref": "build/cold-review-triage-r2.json",
+        "triage_sha256": "b9313470a29f3dba60a61cf7002161dcf07e98fd7a2ef6c6c380f70dc0c9baad"
+      },
+      "date": "2026-12-24",
+      "line_checklist": {
+        "cold_review": {
+          "evidence": {
+            "artifact": "build/cold-review-triage-r2.json",
+            "sha256": "b9313470a29f3dba60a61cf7002161dcf07e98fd7a2ef6c6c380f70dc0c9baad"
+          },
+          "status": "done"
+        },
+        "final_checks": {
+          "evidence": {
+            "artifact": "build/run-record-r2.json",
+            "sha256": "44f536b3169cae2e4458daa141819a6d1588401931520a7d93f0a404dc08dbfe"
+          },
+          "status": "done"
+        },
+        "render_complete": {
+          "evidence": {
+            "artifact": "build/full-render-record.json",
+            "sha256": "303bc87f69f539d06b8da8d86cc7143c8d4c89d6250e1413c5e83dfbf2884657"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "a40b12014f57e80d479f10ccce1cfca5ad7ac39310556fc41e953b7a2cb738cd",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-25T04:54:34+00:00",
+      "sha256": "303bc87f69f539d06b8da8d86cc7143c8d4c89d6250e1413c5e83dfbf2884657"
+    },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
       "date": "2026-12-24",
@@ -190,5 +233,5 @@
       "sha256": "3737698ead36bf2c5e832b8dd4303b1010751f4713b61f6d02effbf21f4a1c28"
     }
   },
-  "state_sha256": "62c9bf0812fc468633c2fc549d9a19d5950cdb2c638491602a137e5b07c7855d"
+  "state_sha256": "09d2ae51638243e999703563686de7dbbbaadc96b46f203cb6249455567443f3"
 }
