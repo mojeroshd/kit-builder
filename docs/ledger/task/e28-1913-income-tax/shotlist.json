@@ -375,7 +375,7 @@
       {
        "from": "1862",
        "to": "1872",
-       "label": "CIVIL WAR INCOME TAX",
+       "label": "CONGRESS TAXED INCOMES",
        "cue": "E28_009",
        "anchor": "Congress taxed incomes",
        "anchor_onset_s": 1.02,
@@ -392,18 +392,18 @@
       {
        "from": "1872",
        "to": "1873",
-       "label": "EXPIRED IN 1872",
+       "label": "LET THE TAX EXPIRE",
        "cue": "E28_009",
-       "anchor": "expire in eighteen seventy-two",
-       "anchor_onset_s": 3.68,
+       "anchor": "let the tax expire",
+       "anchor_onset_s": 3.12,
        "sync": {
         "cue": "E28_009",
-        "word": "expire",
-        "onset_s": 3.68
+        "word": "let",
+        "onset_s": 3.12
        },
        "reveal": [
-        3.68,
-        4.38
+        3.12,
+        3.82
        ]
       }
      ],
@@ -476,8 +476,7 @@
       {
        "text": "CHARLES POLLOCK",
        "sub": "A SHAREHOLDER",
-       "icon": "dollar",
-       "claim": "C01"
+       "icon": "dollar"
       },
       {
        "text": "POLLOCK SUED",
@@ -545,7 +544,7 @@
       {
        "from": "1895",
        "to": "1896",
-       "label": "5-4 DECISION",
+       "label": "FIVE VOTES TO FOUR",
        "cue": "E28_012",
        "anchor": "five votes to four",
        "anchor_onset_s": 1.16,
@@ -562,7 +561,7 @@
       {
        "from": "1895",
        "to": "1896",
-       "label": "TAX STRUCK DOWN",
+       "label": "STRUCK THE TAX DOWN",
        "cue": "E28_012",
        "anchor": "struck the tax down",
        "anchor_onset_s": 3.04,
@@ -585,7 +584,7 @@
     },
     "source": "Pollock v. Farmers' Loan",
     "title": {
-     "text": "POLLOCK \u00b7 SUPREME COURT \u00b7 1895",
+     "text": "POLLOCK 5-4 \u00b7 1895",
      "reveal": [
       0.1,
       0.4
@@ -1353,11 +1352,11 @@
      "out": 3.14
     },
     "value": {
-     "text": "318-14",
+     "text": "318",
      "claim": "C03",
      "reveal": [
-      0.976,
-      1.176
+      0.9,
+      1.1
      ],
      "out": 3.14,
      "sync": {
@@ -1368,8 +1367,8 @@
     "label": {
      "text": "HOUSE VOTE \u00b7 318 TO 14",
      "reveal": [
-      0.336,
-      0.536
+      0.9,
+      1.1
      ],
      "out": 3.14
     },
@@ -1645,7 +1644,7 @@
      },
      "events": [
       {
-       "from": "1909",
+       "from": "1913",
        "to": "1913-02",
        "label": "FIRST TAX WAS TINY",
        "cue": "E28_039",
@@ -1662,11 +1661,45 @@
        ]
       },
       {
+       "from": "1913",
+       "to": "1913-02",
+       "label": "LIMITS IN ORDINARY LAW",
+       "cue": "E28_039",
+       "anchor": "ordinary law",
+       "anchor_onset_s": 2.702,
+       "sync": {
+        "cue": "E28_039",
+        "word": "ordinary",
+        "onset_s": 2.702
+       },
+       "reveal": [
+        2.702,
+        3.402
+       ]
+      },
+      {
+       "from": "1913",
+       "to": "1913-02",
+       "label": "LATER CONGRESS CHANGES",
+       "cue": "E28_039",
+       "anchor": "later Congress could change",
+       "anchor_onset_s": 4.142,
+       "sync": {
+        "cue": "E28_039",
+        "word": "later",
+        "onset_s": 4.142
+       },
+       "reveal": [
+        4.142,
+        4.842
+       ]
+      },
+      {
        "from": "1913-02",
        "to": "1913-03",
        "label": "DELAWARE: 36TH STATE",
        "cue": "E28_040",
-       "anchor": "Delaware became the thirty-sixth state to ratify",
+       "anchor": "Delaware became the thirty-sixth state",
        "anchor_onset_s": 9.042,
        "sync": {
         "cue": "E28_040",
@@ -1898,10 +1931,10 @@
      }
     },
     "label": {
-     "text": "NORMAL TAX \u00b7 1913",
+     "text": "ONE PERCENT TAX",
      "reveal": [
-      0.102,
-      0.302
+      0.762,
+      0.962
      ],
      "out": 6.12
     },
@@ -2122,7 +2155,7 @@
       {
        "from": "1913",
        "to": "1914",
-       "label": "INCOME OVER $500,000",
+       "label": "THOUSAND DOLLARS",
        "cue": "E28_054",
        "anchor": "five hundred thousand dollars",
        "anchor_onset_s": 1.39,
@@ -2139,7 +2172,7 @@
       {
        "from": "1913",
        "to": "1914",
-       "label": "EXTRA TAX: 6%",
+       "label": "EXTRA TAX REACHED 6%",
        "cue": "E28_054",
        "anchor": "extra tax reached six percent",
        "anchor_onset_s": 2.902,
@@ -2279,7 +2312,7 @@
       {
        "from": "1913",
        "to": "1914",
-       "label": "RETURNS FILED",
+       "label": "RETURNS WERE FILED",
        "cue": "E28_058",
        "anchor": "returns were filed",
        "anchor_onset_s": 1.657,
@@ -2296,7 +2329,7 @@
       {
        "from": "1913",
        "to": "1914",
-       "label": "$28M RAISED",
+       "label": "TAX RAISED $28M",
        "cue": "E28_059",
        "anchor": "tax raised about twenty-eight million dollars",
        "anchor_onset_s": 2.977,
@@ -2720,7 +2753,7 @@
       {
        "from": "1916",
        "to": "1917",
-       "label": "SUPREME COURT",
+       "label": "SUPREME COURT UPHELD",
        "cue": "E28_070",
        "anchor": "Supreme Court upheld",
        "anchor_onset_s": 1.257,
@@ -2737,7 +2770,7 @@
       {
        "from": "1916",
        "to": "1917",
-       "label": "TAX UPHELD",
+       "label": "UNION PACIFIC RAILROAD",
        "cue": "E28_070",
        "anchor": "Union Pacific Railroad",
        "anchor_onset_s": 3.637,
@@ -2760,7 +2793,7 @@
     },
     "source": "Brushaber v. Union Pacific",
     "title": {
-     "text": "BRUSHABER \u00b7 1916",
+     "text": "BRUSHABER: TAX UPHELD \u00b7 1916",
      "reveal": [
       0.1,
       0.4
@@ -2833,7 +2866,7 @@
       {
        "from": "1913",
        "to": "1914",
-       "label": "STATUTE, NOT AMENDMENT",
+       "label": "LIMITS NEVER LOCKED",
        "cue": "E28_073",
        "anchor": "limits were never locked",
        "anchor_onset_s": 0.897,
@@ -2850,7 +2883,7 @@
       {
        "from": "1913",
        "to": "1914",
-       "label": "CONGRESS COULD CHANGE",
+       "label": "INTO THE CONSTITUTION",
        "cue": "E28_073",
        "anchor": "locked into the Constitution",
        "anchor_onset_s": 1.757,
@@ -2989,7 +3022,7 @@
       {
        "from": "1917-04",
        "to": "1917-12",
-       "label": "AMERICA ENTERS",
+       "label": "AMERICA ENTERED",
        "cue": "E28_078",
        "anchor": "America entered",
        "anchor_onset_s": 1.8,
@@ -3006,7 +3039,7 @@
       {
        "from": "1917-04",
        "to": "1918",
-       "label": "THE FIRST WORLD WAR",
+       "label": "FIRST WORLD WAR",
        "cue": "E28_078",
        "anchor": "First World War",
        "anchor_onset_s": 2.72,
@@ -3090,14 +3123,12 @@
       {
        "text": "SINGLE: $1,000",
        "sub": "EXEMPTION CUT",
-       "icon": "dollar",
-       "claim": "C10"
+       "icon": "dollar"
       },
       {
        "text": "MARRIED: $2,000",
        "sub": "EXEMPTION FELL",
-       "icon": "bank",
-       "claim": "C10"
+       "icon": "bank"
       }
      ],
      "steps": [
@@ -3215,7 +3246,7 @@
       {
        "from": "1918",
        "to": "1919",
-       "label": "TOP RATE: 77%",
+       "label": "REACHED 77 PERCENT",
        "cue": "E28_082",
        "anchor": "reached seventy-seven percent",
        "anchor_onset_s": 2.32,
@@ -3231,8 +3262,25 @@
       },
       {
        "from": "1913",
+       "to": "1918",
+       "label": "RETURNS ROSE",
+       "cue": "E28_083",
+       "anchor": "Returns rose",
+       "anchor_onset_s": 4.7,
+       "sync": {
+        "cue": "E28_083",
+        "word": "Returns",
+        "onset_s": 4.7
+       },
+       "reveal": [
+        4.7,
+        5.4
+       ]
+      },
+      {
+       "from": "1913",
        "to": "1914",
-       "label": "1913: 357,598",
+       "label": "FIFTY-EIGHT THOUSAND",
        "cue": "E28_083",
        "anchor": "three hundred fifty-eight thousand",
        "anchor_onset_s": 6.2,
@@ -3249,18 +3297,35 @@
       {
        "from": "1918",
        "to": "1919",
-       "label": "1918: 4.4 MILLION",
+       "label": "POINT FOUR MILLION",
        "cue": "E28_083",
-       "anchor": "thirteen to about four point four million",
+       "anchor": "four point four million",
        "anchor_onset_s": 7.26,
        "sync": {
         "cue": "E28_083",
-        "word": "thirteen",
+        "word": "four",
         "onset_s": 7.26
        },
        "reveal": [
         7.26,
         7.96
+       ]
+      },
+      {
+       "from": "1918",
+       "to": "1919",
+       "label": "NINETEEN EIGHTEEN",
+       "cue": "E28_083",
+       "anchor": "million in nineteen eighteen",
+       "anchor_onset_s": 9.54,
+       "sync": {
+        "cue": "E28_083",
+        "word": "million",
+        "onset_s": 9.54
+       },
+       "reveal": [
+        9.54,
+        10.24
        ]
       }
      ],
@@ -3304,7 +3369,7 @@
       {
        "from": "1913",
        "to": "1914",
-       "label": "1913: $28M",
+       "label": "REVENUE ROSE $28M",
        "cue": "E28_084",
        "anchor": "revenue rose from twenty-eight million dollars",
        "anchor_onset_s": 1.02,
@@ -3321,18 +3386,35 @@
       {
        "from": "1918",
        "to": "1919",
-       "label": "1918: $1.128B",
+       "label": "ONE POINT ONE BILLION",
        "cue": "E28_084",
-       "anchor": "than one point one billion",
+       "anchor": "one point one billion",
        "anchor_onset_s": 3.82,
        "sync": {
         "cue": "E28_084",
-        "word": "than",
+        "word": "one",
         "onset_s": 3.82
        },
        "reveal": [
         3.82,
         4.52
+       ]
+      },
+      {
+       "from": "1918",
+       "to": "1919",
+       "label": "BILLION DOLLARS",
+       "cue": "E28_084",
+       "anchor": "billion dollars",
+       "anchor_onset_s": 4.88,
+       "sync": {
+        "cue": "E28_084",
+        "word": "billion",
+        "onset_s": 4.88
+       },
+       "reveal": [
+        4.88,
+        5.58
        ]
       },
       {
@@ -3489,10 +3571,10 @@
      }
     },
     "label": {
-     "text": "TOP RATE \u00b7 1925",
+     "text": "RATE WAS 25%",
      "reveal": [
-      1.26,
-      1.46
+      1.9,
+      2.1
      ],
      "out": 10.41
     },
@@ -3530,7 +3612,7 @@
       {
        "from": "1917",
        "to": "1945",
-       "label": "WAR UP, PEACE PARTWAY",
+       "label": "PATTERN REPEATS",
        "cue": "E28_091",
        "anchor": "pattern because it repeats",
        "anchor_onset_s": 0.338,
@@ -3881,13 +3963,13 @@
       {
        "from": "1940",
        "to": "1941",
-       "label": "1940: 7 MILLION",
+       "label": "SEVEN MILLION",
        "cue": "E28_104",
-       "anchor": "taxpayers rose from about seven million",
+       "anchor": "seven million",
        "anchor_onset_s": 1.038,
        "sync": {
         "cue": "E28_104",
-        "word": "taxpayers",
+        "word": "seven",
         "onset_s": 1.038
        },
        "reveal": [
@@ -3898,7 +3980,7 @@
       {
        "from": "1945",
        "to": "1946",
-       "label": "1945: 42 MILLION",
+       "label": "FORTY-TWO MILLION",
        "cue": "E28_104",
        "anchor": "forty-two million",
        "anchor_onset_s": 4.68,
@@ -4148,7 +4230,7 @@
       {
        "from": "1943-06",
        "to": "1943-07",
-       "label": "SIGNED 9 JUNE 1943",
+       "label": "ROOSEVELT SIGNED",
        "cue": "E28_108",
        "anchor": "Roosevelt signed",
        "anchor_onset_s": 3.177,
@@ -4165,7 +4247,24 @@
       {
        "from": "1943-06",
        "to": "1944",
-       "label": "EMPLOYERS DEDUCT TAX",
+       "label": "CURRENT TAX PAYMENT",
+       "cue": "E28_108",
+       "anchor": "Current Tax Payment Act",
+       "anchor_onset_s": 4.197,
+       "sync": {
+        "cue": "E28_108",
+        "word": "Current",
+        "onset_s": 4.197
+       },
+       "reveal": [
+        4.197,
+        4.897
+       ]
+      },
+      {
+       "from": "1943-06",
+       "to": "1944",
+       "label": "DEDUCT TAX FROM WAGES",
        "cue": "E28_109",
        "anchor": "deduct tax from wages",
        "anchor_onset_s": 7.757,
@@ -4182,7 +4281,7 @@
       {
        "from": "1943-07",
        "to": "1944",
-       "label": "SENT TO GOVERNMENT",
+       "label": "SEND TO GOVERNMENT",
        "cue": "E28_109",
        "anchor": "send it to the government",
        "anchor_onset_s": 9.257,
@@ -4280,7 +4379,7 @@
       {
        "from": "1943",
        "to": "1944",
-       "label": "TAX ENTERS PAYCHECK",
+       "label": "ENTERED THE PAYCHECK",
        "cue": "E28_111",
        "anchor": "entered the paycheck",
        "anchor_onset_s": 2.037,
@@ -4298,11 +4397,11 @@
        "from": "1943",
        "to": "1944",
        "label": "NOT A LOOPHOLE",
-       "cue": "E28_111",
+       "cue": "E28_112",
        "anchor": "Not a loophole",
        "anchor_onset_s": 3.737,
        "sync": {
-        "cue": "E28_111",
+        "cue": "E28_112",
         "word": "Not",
         "onset_s": 3.737
        },
@@ -4382,8 +4481,7 @@
       {
        "text": "94% TOP RATE",
        "sub": "1944 \u00b7 TOP SLICE",
-       "icon": "gavel",
-       "claim": "C16"
+       "icon": "gavel"
       }
      ],
      "steps": [
@@ -5024,7 +5122,7 @@
       {
        "from": "1913",
        "to": "1917",
-       "label": "1913: NUMBERS LOW",
+       "label": "FIRST NUMBERS LOW",
        "cue": "E28_127",
        "anchor": "set the first numbers low",
        "anchor_onset_s": 0.125,
@@ -5041,24 +5139,75 @@
       {
        "from": "1917",
        "to": "1943",
-       "label": "WARS SET THEM HIGHER",
+       "label": "LATER CONGRESSES",
        "cue": "E28_127",
-       "anchor": "world wars, set them very differently",
-       "anchor_onset_s": 3.685,
+       "anchor": "later Congresses",
+       "anchor_onset_s": 1.945,
        "sync": {
         "cue": "E28_127",
-        "word": "world",
-        "onset_s": 3.685
+        "word": "later",
+        "onset_s": 1.945
        },
        "reveal": [
-        3.685,
-        4.385
+        1.945,
+        2.645
+       ]
+      },
+      {
+       "from": "1917",
+       "to": "1943",
+       "label": "TWO WORLD WARS",
+       "cue": "E28_127",
+       "anchor": "two world wars",
+       "anchor_onset_s": 3.345,
+       "sync": {
+        "cue": "E28_127",
+        "word": "two",
+        "onset_s": 3.345
+       },
+       "reveal": [
+        3.345,
+        4.045
+       ]
+      },
+      {
+       "from": "1940",
+       "to": "1943",
+       "label": "SET THEM DIFFERENTLY",
+       "cue": "E28_127",
+       "anchor": "set them very differently",
+       "anchor_onset_s": 4.925,
+       "sync": {
+        "cue": "E28_127",
+        "word": "set",
+        "onset_s": 4.925
+       },
+       "reveal": [
+        4.925,
+        5.625
+       ]
+      },
+      {
+       "from": "1943",
+       "to": "1945",
+       "label": "FEW HUNDRED THOUSAND",
+       "cue": "E28_128",
+       "anchor": "few hundred thousand returns",
+       "anchor_onset_s": 7.905,
+       "sync": {
+        "cue": "E28_128",
+        "word": "few",
+        "onset_s": 7.905
+       },
+       "reveal": [
+        7.905,
+        8.605
        ]
       },
       {
        "from": "1943",
        "to": "1952",
-       "label": "AMERICA'S MAIN REVENUE",
+       "label": "PAYS FOR GOVERNMENT",
        "cue": "E28_128",
        "anchor": "pays for its government",
        "anchor_onset_s": 11.045,
