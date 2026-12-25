@@ -470,7 +470,7 @@
      "nodes": [
       {
        "text": "1894: TRIED AGAIN",
-       "sub": "2% ABOVE $4,000",
+       "sub": "ABOVE $4,000",
        "icon": "bank",
        "value": 2,
        "valueText": "2%",
@@ -3142,7 +3142,7 @@
       },
       {
        "text": "SINGLE: $1,000",
-       "sub": "EXEMPTION CUT",
+       "sub": "CUT",
        "icon": "dollar",
        "value": 1000,
        "valueText": "$1,000",
@@ -3150,7 +3150,7 @@
       },
       {
        "text": "MARRIED: $2,000",
-       "sub": "EXEMPTION FELL",
+       "sub": "FELL",
        "icon": "bank",
        "value": 2000,
        "valueText": "$2,000",
