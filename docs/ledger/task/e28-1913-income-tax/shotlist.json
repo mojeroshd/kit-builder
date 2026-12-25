@@ -1365,7 +1365,7 @@
      }
     },
     "label": {
-     "text": "HOUSE VOTE \u00b7 318 TO 14",
+     "text": "EIGHTEEN TO FOURTEEN",
      "reveal": [
       0.9,
       1.1
@@ -3299,11 +3299,11 @@
        "to": "1919",
        "label": "POINT FOUR MILLION",
        "cue": "E28_083",
-       "anchor": "four point four million",
+       "anchor": "thirteen to about four point four million",
        "anchor_onset_s": 7.26,
        "sync": {
         "cue": "E28_083",
-        "word": "four",
+        "word": "thirteen",
         "onset_s": 7.26
        },
        "reveal": [
@@ -3388,11 +3388,11 @@
        "to": "1919",
        "label": "ONE POINT ONE BILLION",
        "cue": "E28_084",
-       "anchor": "one point one billion",
+       "anchor": "than one point one billion",
        "anchor_onset_s": 3.82,
        "sync": {
         "cue": "E28_084",
-        "word": "one",
+        "word": "than",
         "onset_s": 3.82
        },
        "reveal": [
@@ -3571,10 +3571,10 @@
      }
     },
     "label": {
-     "text": "RATE WAS 25%",
+     "text": "TWENTY-FIVE PERCENT",
      "reveal": [
-      1.9,
-      2.1
+      2.1,
+      2.3
      ],
      "out": 10.41
     },
@@ -3965,11 +3965,11 @@
        "to": "1941",
        "label": "SEVEN MILLION",
        "cue": "E28_104",
-       "anchor": "seven million",
+       "anchor": "taxpayers rose from about seven million",
        "anchor_onset_s": 1.038,
        "sync": {
         "cue": "E28_104",
-        "word": "seven",
+        "word": "taxpayers",
         "onset_s": 1.038
        },
        "reveal": [
@@ -5176,15 +5176,15 @@
        "label": "SET THEM DIFFERENTLY",
        "cue": "E28_127",
        "anchor": "set them very differently",
-       "anchor_onset_s": 4.925,
+       "anchor_onset_s": 5.14,
        "sync": {
         "cue": "E28_127",
-        "word": "set",
-        "onset_s": 4.925
+        "word": "differently",
+        "onset_s": 5.14
        },
        "reveal": [
-        4.925,
-        5.625
+        5.14,
+        5.84
        ]
       },
       {
