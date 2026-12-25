@@ -87,8 +87,9 @@ shutil.copy2(ORIG/"p017-full.jpg", ASSETS/"p017.jpg")
 
 # Form 1040 (1913), US government form, public domain; crop source banner
 form_src = ROOT / "runtime/e28/tmp/form1040-1.jpg"
-im = Image.open(form_src); w, h = im.size
-im.crop((int(0.03*w), int(0.055*h), int(0.97*w), int(0.985*h))).save(ASSETS/"form1040-1913.jpg", quality=92)
+if form_src.exists():
+    im = Image.open(form_src); w, h = im.size
+    im.crop((int(0.03*w), int(0.055*h), int(0.97*w), int(0.985*h))).save(ASSETS/"form1040-1913.jpg", quality=92)
 
 # p076 portrait: pad to 16:9 blurred backdrop so QuoteCard does not cover-crop the face
 from PIL import ImageFilter
@@ -550,7 +551,9 @@ shots["E28_38"]["props"]["focal"] = {"x": 0.18, "y": 0.395}
 shots["E28_82"]["props"]["focal"] = {"x": 0.49, "y": 0.425}
 # crowd/poster shots: focal must not aim at a small face (zoom materiality)
 shots["E28_31"]["props"]["focal"] = {"x": 0.35, "y": 0.55}
-shots["E28_69"]["props"]["focal"] = {"x": 0.5, "y": 0.55}
+shots["E28_69"]["props"]["focal"] = {"x": 0.5, "y": 0.35}
+shots["E28_69"]["props"]["camera"] = {"scaleFrom":1.0,"scaleTo":1.1,"txFrom":0,"txTo":0,"tyFrom":-3,"tyTo":3}
+shots["E28_16"]["props"]["focal"] = {"x": 0.5, "y": 0.3}
 shots["E28_58"]["props"]["camera"] = {"scaleFrom":1.15,"scaleTo":1.3,"txFrom":0,"txTo":0,"tyFrom":6,"tyTo":6}
 
 # ---------- pool rebuild: only used assets ----------
