@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-25T01:50:41.135910+00:00",
+ "created": "2026-12-25T04:29:44.936547+00:00",
  "episode": 27,
  "shotlist_sha256": "829fb5a4d6cdfd6490ebe9b6d2403254f9b9879f89f44afcfb108d2dc22f7e48",
  "data_sha256": "68715b1a86ee6f6aca46b4a42a8c0cfeb2bb4e8ab9bd03923a2f47017ff2cd23",
@@ -10111,7 +10111,7 @@
    {
     "check_id": "validator.motion_checklist",
     "kind": "blocking",
-    "text": "director pass: no chapter map declared (>=2 chapters with question + hero hold) \u2014 a shotlist without a director pass does not seal scene_sample (docs/RULES.md S24)"
+    "text": "director pass: declared seam shot E27_40 disagrees with the voice-record seam E27_37 (split 274.13s)"
    },
    {
     "check_id": "validator.motion_checklist",
@@ -10891,7 +10891,7 @@
    }
   ],
   "untitled_endcards": 0,
-  "catalogue": "docs/series-catalogue.json",
+  "catalogue": "/home/hatch/workspace/studio-work/kit-wt-e27/docs/series-catalogue.json",
   "catalogue_sha256": "884e73cbf6b36e17103a76434744e68a11a2482e5f57e3c26dbe242c921abb41"
  },
  "chart_plate_margin": {
@@ -16703,7 +16703,7 @@
        "y": 171.39231872558594,
        "w": 51.23918533325195,
        "h": 64.8216323852539,
-       "score": 0.7049347758293152
+       "score": 0.70493483543396
       },
       "stills": 1,
       "corroborated": false,
@@ -17955,7 +17955,7 @@
        "y": -92.8885498046875,
        "w": 466.3623046875,
        "h": 585.6759643554688,
-       "score": 0.5062565207481384
+       "score": 0.5062565803527832
       },
       "stills": 1,
       "corroborated": false,
@@ -100474,7 +100474,7 @@
      "y": 171.39231872558594,
      "w": 51.23918533325195,
      "h": 64.8216323852539,
-     "score": 0.7049347758293152
+     "score": 0.70493483543396
     },
     "stills": 1,
     "corroborated": false,
@@ -100489,7 +100489,7 @@
      "y": -92.8885498046875,
      "w": 466.3623046875,
      "h": 585.6759643554688,
-     "score": 0.5062565207481384
+     "score": 0.5062565803527832
     },
     "stills": 1,
     "corroborated": false,
@@ -101666,7 +101666,7 @@
   ]
  },
  "receipt": {
-  "run_id": "69931d1683c49217",
+  "run_id": "fbeff1d48e711dd0",
   "tools": {
    "still_preflight.py": "a77a02990c223b76d3dc3c7373e4e03a6a77610a7080c36679fe652c5666290e",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -101690,17 +101690,17 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "9a37b53c6173596c6768bbce0ac248e87c3e9bcd",
-   "dirty": true
+   "commit": "1ee0920d6998b7a9c6da27ded706f369b3364ca2",
+   "dirty": false
   },
   "exit_status": "complete"
  },
- "claims_sha256": "ee9a28aa5999f9ad9a0bec4b333e53cdf85d6d2e90acb7d35505fe58130ff748",
+ "claims_sha256": "ae4cc4097c9a1c86d6d0266e23b374d1d1374c3c901410d753181c639a4f58e2",
  "banned_sha256": "cd2d9d707a70eeb569077d3f9a4f361ef241ad50582c9406d73d5d0948b2c01e",
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "062dc748c97fceb5bf56fb935a086b5860b7374edd8e5a969bde23646c9f88d4",
- "tool_commit": "9a37b53c6173596c6768bbce0ac248e87c3e9bcd",
+ "tool_commit": "1ee0920d6998b7a9c6da27ded706f369b3364ca2",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -101767,5 +101767,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "e1a6e7ef0af97f34d0d82f3827cfb1e7723043e5bf2d9f8d4d9364ae2f64944b"
+ "record_sha256": "07ba18082cf8492a64869050484df9e63686c2961d46cc6b33b4afcad987b35c"
 }

@@ -1,16 +1,13 @@
 {
  "images_licences": {
-  "status": "done",
-  "evidence": {
-   "artifact": "pool.json",
-   "sha256": "a61950f697c86e72f6be0d07c5c0f03f9d1b150235599282deb7f79a2fd31a46"
-  }
+  "status": "waived",
+  "register": "E27-OWNER-WAIVER-2026-12-24"
  },
  "scenes_built": {
   "status": "done",
   "evidence": {
    "artifact": "build/preflight-record.json",
-   "sha256": "bb20d76da76348f5cd238326e5f9c41f4824132d08eee6290aea6906c324d062"
+   "sha256": "07812899384729ccfdee86117d2617ee7665cb6fa58cc1d390039d2c8ecc7f37"
   }
  },
  "motion_checklist": {
@@ -31,7 +28,7 @@
   "status": "done",
   "evidence": {
    "artifact": "build/samples-manifest.json",
-   "sha256": "c630d45cbd17aa3202f27e4d95bfa100752f1b2ab644c2a9f9b7973b6f035ded"
+   "sha256": "bb5b3503a804a95cbce93293afb61f385b3caca039bb550494b3d0a116c3fb69"
   }
  },
  "factual_pass": {

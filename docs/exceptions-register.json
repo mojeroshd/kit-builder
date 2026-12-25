@@ -1,5 +1,15 @@
 {
  "comment": "Exceptions register (owner decision, 2026-11-22; docs/DECISIONS.md). The machine-readable source for rule waivers: the episode-state gate (TOOLCHAIN/SYSTEM/scripts/python/episode_state.py) reads this file whenever a stage attestation is answered 'waived'. This file is the single source; docs/STAGE_RULES.md carries a pointer, not a markdown copy of the rows. A waiver of a stage rule exists only as a row here. Owner is a named human (the owner, Nikita), never the agent. Default lifetime 90 days from the owner's approval. Renewal is a NEW row with a new reason, never an edited expiry; at most one renewal row per (rule, path) — a third row requires fixing the underlying item instead.",
- "exceptions": [],
+ "exceptions": [
+  {
+   "id": "E27-OWNER-WAIVER-2026-12-24",
+   "rule": "LINE:scene_sample:images_licences",
+   "path": "docs/ledger/task/e27-1929-crash/episode-state.json (scene_sample stage only)",
+   "reason": "Owner waiver 2026-12-24 (owner, verbatim: همین نسخه آپلود خصوصی بشه) scoped ONLY to E27 r2 as rendered (film a57584ee, max-r2 exhausted, no r3): the images_licences gate flags 57 of 84 pool assets (71 findings: 21 off-period depicted years, 19 generated-diagram assets with no source_page_url, decorative/atmosphere subject classifications, missing source_year / filler source_date_text). Upload this version private for owner viewing; no other asset/episode waived, and the findings stay open for the owner's viewing decision.",
+   "owner": "owner",
+   "approved": "2026-12-24",
+   "expires": "2027-03-24"
+  }
+ ],
  "version": 1
 }
