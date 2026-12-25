@@ -1795,15 +1795,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.33
+     "y": 0.393
     },
     "camera": {
-     "scaleFrom": 1.02,
-     "scaleTo": 1.14,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.27,
      "txFrom": -4,
      "txTo": 4,
-     "tyFrom": 0,
-     "tyTo": 0
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "card": {
      "title": "PRESIDENT WILSON",
@@ -4510,25 +4510,25 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "EMPLOYERS COLLECT",
-       "sub": "UNDER PENALTY",
+       "text": "THE COLLECTORS",
+       "sub": "UNPAID, PENALTY",
        "icon": "bank"
       },
       {
-       "text": "NEVER HOLDS IT",
-       "sub": "THE TAX MONEY",
+       "text": "NEVER HELD",
+       "sub": "THE MONEY",
        "icon": "dollar"
       },
       {
-       "text": "WORKER NEVER",
-       "sub": "HAD TO SAVE",
+       "text": "NEVER HAD TO",
+       "sub": "SAVE IT",
        "icon": "factory"
       }
      ],
      "steps": [
       1.377,
-      4.957,
-      6.497
+      5.437,
+      6.777
      ],
      "step_anchors": [
       {
@@ -4538,25 +4538,25 @@
       },
       {
        "cue": "E28_116",
-       "word": "never",
-       "onset_s": 4.957
+       "word": "held",
+       "onset_s": 5.437
       },
       {
        "cue": "E28_116",
-       "word": "worker",
-       "onset_s": 6.497
+       "word": "never",
+       "onset_s": 6.777
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 4.957
+       "at": 5.437
       },
       {
        "from": 1,
        "to": 2,
-       "at": 6.497
+       "at": 6.777
       }
      ],
      "out": 8.58
