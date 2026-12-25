@@ -1,5 +1,5 @@
 {
- "alignment_sha256": "ef7478429017c8d04aaa4a4ad115dac3a49187780ae8f8b8df64b679162f2a78",
+ "alignment_sha256": "bcece8a7d94614b5b79fb211bfaf17a954efc516a14eb48657685db228132d13",
  "asr_sha256": "ee3b63c3cadead8226568223f77bbf0d652535307184eca603ca0f703ecdf437",
  "atom_count": 1478,
  "atoms": [
@@ -5916,7 +5916,7 @@
    "start": 590.7248
   }
  ],
- "narration_sha256": "d6a3728fa4cb233d01cb512f2818b70f39bf60daf60d1cde5f5217be54af34a9",
+ "narration_sha256": "0a19f4bcd2eb2b5d9c7abefd08d38d02d9976b002c2d4faade9012802bc8d016",
  "schema": "narration-alignment/1",
  "token_count": 1567,
  "tokens": [
@@ -5939,7 +5939,7 @@
    "token": "num<27>",
    "words": [
     "27",
-    "—"
+    "\u2014"
    ]
   },
   {
@@ -6182,7 +6182,7 @@
    "token": "money",
    "words": [
     "money",
-    "—"
+    "\u2014"
    ]
   },
   {
@@ -13735,8 +13735,8 @@
    "onset": null,
    "token": "seam",
    "words": [
-    "[SEAM",
-    "—"
+    "#[SEAM",
+    "\u2014"
    ]
   },
   {

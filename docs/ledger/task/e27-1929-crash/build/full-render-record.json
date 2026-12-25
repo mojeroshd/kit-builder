@@ -14,8 +14,8 @@
  },
  "captions": {
   "file": "build/captions.srt",
-  "cues": 117,
-  "file_sha256": "0227bf5ef514f7d2bd981db4637cd5e4e0628e49b1d026364eb7baeb5cd8323c"
+  "cues": 116,
+  "file_sha256": "29f157fc481c74fbe8f8365cbb0cb5b91183dcc3d8c6060ca4f7644d761624e9"
  },
  "cold_review": {
   "artifact": "build/cold-review-triage-r2.json",
