@@ -14,95 +14,28 @@
      "E28_001"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
-    "statement": {
-     "text": "NEVER PAY A DIME",
-     "groups": [
-      {
-       "text": "NEVER PAY",
-       "at": 4.26
-      },
-      {
-       "text": "A DIME",
-       "at": 4.66
-      }
-     ],
-     "zone": "lower",
-     "reveal": [
-      0.05,
-      5.36
-     ],
-     "out": 10.46,
-     "headline": true
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE LEGEND",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "CONGRESS PROMISED",
-       "sub": "THE LEGEND",
-       "icon": "bank"
-      },
-      {
-       "text": "NEVER PAY",
-       "sub": "A DIME",
-       "icon": "dollar"
-      },
-      {
-       "text": "WARTIME LOOPHOLE",
-       "sub": "TOOK PAYCHECK",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      1.54,
-      4.26,
-      7.94
-     ],
-     "step_anchors": [
-      {
-       "cue": "E28_001",
-       "word": "promised",
-       "onset_s": 1.54
-      },
-      {
-       "cue": "E28_001",
-       "word": "pay",
-       "onset_s": 4.26
-      },
-      {
-       "cue": "E28_001",
-       "word": "loophole",
-       "onset_s": 7.94
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 4.26
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 7.94
-      }
-     ],
-     "out": 10.46
-    },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -1,
-     "txTo": 1
+     "scaleTo": 1.15,
+     "txFrom": -2,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "NEVER PAY A DIME",
+     "subline": "THE LEGEND \u00b7 1913",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.46
     }
    },
    "asset_id": "e28-bd-p098",
@@ -288,7 +221,7 @@
     },
     "source": "Revenue Acts 1913-1945",
     "title": {
-     "text": "THE GATE",
+     "text": "THE GATE: $3,000 / $4,000",
      "reveal": [
       0.1,
       0.4
@@ -316,17 +249,17 @@
      "groups": [
       {
        "text": "A DELIBERATE",
-       "at": 5.62
+       "at": 0.35
       },
       {
        "text": "MACHINE",
-       "at": 5.67
+       "at": 5.62
       }
      ],
-     "zone": "lower",
+     "zone": "center",
      "reveal": [
       0.05,
-      6.37
+      6.32
      ],
      "out": 8.66,
      "headline": true
@@ -392,19 +325,8 @@
       }
      ],
      "out": 8.66
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -1,
-     "txTo": 1
     }
-   },
-   "asset_id": "e28-bd-p028",
-   "asset": {
-    "file": "p028.jpg"
-   },
-   "credit": "Public domain"
+   }
   },
   {
    "shot_id": "E28_05",
@@ -1045,14 +967,14 @@
      "groups": [
       {
        "text": "SAME COAT,",
-       "at": 6.876
+       "at": 0.35
       },
       {
        "text": "SAME TARIFF",
        "at": 7.636
       }
      ],
-     "zone": "lower",
+     "zone": "center",
      "reveal": [
       0.05,
       8.336
@@ -1121,19 +1043,8 @@
       }
      ],
      "out": 10.1
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -1,
-     "txTo": 1
     }
-   },
-   "asset_id": "e28-bd-p103",
-   "asset": {
-    "file": "p103.jpg"
-   },
-   "credit": "Public domain"
+   }
   },
   {
    "shot_id": "E28_15",
@@ -2037,8 +1948,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.621,
-     "y": 0.348
+     "x": 0.35,
+     "y": 0.55
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2245,7 +2156,7 @@
       {
        "from": "1913",
        "to": "1914",
-       "label": "EXTRA TAX REACHED",
+       "label": "REACHED SIX PERCENT",
        "cue": "E28_054",
        "anchor": "extra tax reached six percent",
        "anchor_onset_s": 2.902,
@@ -2268,7 +2179,7 @@
     },
     "source": "Revenue Act 1913",
     "title": {
-     "text": "THE SURTAX",
+     "text": "SURTAX: 6% OVER $500,000",
      "reveal": [
       0.1,
       0.4
@@ -2402,7 +2313,7 @@
       {
        "from": "1913",
        "to": "1914",
-       "label": "TAX RAISED MILLION",
+       "label": "TWENTY-EIGHT MILLION",
        "cue": "E28_059",
        "anchor": "tax raised about twenty-eight million dollars",
        "anchor_onset_s": 2.977,
@@ -2425,7 +2336,7 @@
     },
     "source": "IRS historical highlights",
     "title": {
-     "text": "1913 \u00b7 THE WHOLE TAX",
+     "text": "357,598 RETURNS - $28M",
      "reveal": [
       0.1,
       0.4
@@ -2449,8 +2360,8 @@
    "template": "QuoteCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.15
+     "x": 0.18,
+     "y": 0.395
     },
     "quote": {
      "text": "the wealth of the country should bear its just share",
@@ -2462,12 +2373,18 @@
      "out": 8.3
     },
     "attribution": {
-     "text": "CORDELL HULL \u00b7 1913",
+     "text": "HULL \u00b7 1913",
      "reveal": [
       3.237,
       3.637
      ],
      "out": 8.3
+    },
+    "camera": {
+     "scaleFrom": 1.11,
+     "scaleTo": 1.0,
+     "txFrom": 0,
+     "txTo": 0
     }
    },
    "asset_id": "e28-bd-p076",
@@ -2994,31 +2911,30 @@
      "E28_075"
     ]
    },
-   "template": "DocPage",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "FOURTH LIBERTY LOAN \u00b7 1918",
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": -3,
+     "tyTo": 3
+    },
+    "card": {
+     "title": "FOURTH LIBERTY LOAN",
+     "subline": "1918",
+     "anchor": "top",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 7.09
-    },
-    "camera_move": "pan-v",
-    "focus": {
-     "x0": 0.1,
-     "y0": 0.1,
-     "x1": 0.9,
-     "y1": 0.9
-    },
-    "crop": {
-     "x0": 0,
-     "y0": 0,
-     "x1": 1,
-     "y1": 1
-    },
-    "docAspect": 0.6009,
-    "band_none": "whole poster shown; title at top is the readable passage"
+    }
    },
    "asset_id": "e28-bd-p016",
    "asset": {
@@ -3367,7 +3283,7 @@
       {
        "from": "1913",
        "to": "1918",
-       "label": "THIRTEEN MILLION",
+       "label": "POINT FOUR MILLION",
        "cue": "E28_083",
        "anchor": "thirteen to about four point four million",
        "anchor_onset_s": 7.26,
@@ -3384,7 +3300,7 @@
       {
        "from": "1918",
        "to": "1919",
-       "label": "MILLION EIGHTEEN",
+       "label": "NINETEEN EIGHTEEN",
        "cue": "E28_083",
        "anchor": "million in nineteen eighteen",
        "anchor_onset_s": 9.54,
@@ -3407,7 +3323,7 @@
     },
     "source": "Revenue Act 1918",
     "title": {
-     "text": "RETURNS FILED",
+     "text": "RETURNS: 357,598 TO 4.4M",
      "reveal": [
       0.1,
       0.4
@@ -3456,7 +3372,7 @@
       {
        "from": "1914",
        "to": "1918",
-       "label": "THAN POINT BILLION",
+       "label": "ONE POINT ONE BILLION",
        "cue": "E28_084",
        "anchor": "than one point one billion",
        "anchor_onset_s": 3.82,
@@ -3513,7 +3429,7 @@
     },
     "source": "IRS historical highlights",
     "title": {
-     "text": "INCOME TAX REVENUE",
+     "text": "REVENUE: $28M TO $1.128B",
      "reveal": [
       0.1,
       0.4
@@ -3733,8 +3649,8 @@
      "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.25,
-     "scaleTo": 1.4,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.3,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 6,
@@ -3957,7 +3873,8 @@
      ],
      "out": 9.0,
      "claim": "C13",
-     "valueText": "1932"
+     "valueText": "1932",
+     "anchor": "top"
     }
    },
    "asset_id": "e28-063-p119-hoover",
@@ -3981,7 +3898,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.496,
+     "x": 0.498,
      "y": 0.397
     },
     "camera": {
@@ -3999,12 +3916,14 @@
       0.05,
       0.35
      ],
-     "out": 7.16
+     "out": 7.16,
+     "anchor": "top",
+     "side": "left"
     }
    },
    "asset_id": "e28-064-p030",
    "asset": {
-    "file": "p030.jpg"
+    "file": "p028.jpg"
    },
    "credit": "Public domain"
   },
@@ -4030,7 +3949,7 @@
       {
        "from": "1940",
        "to": "1941-01",
-       "label": "TAXPAYERS ROSE MILLION",
+       "label": "SEVEN MILLION",
        "cue": "E28_104",
        "anchor": "taxpayers rose from about seven million",
        "anchor_onset_s": 1.038,
@@ -4064,6 +3983,23 @@
       {
        "from": "1945",
        "to": "1946",
+       "label": "FORTY-TWO MILLION",
+       "cue": "E28_104",
+       "anchor": "forty-two million",
+       "anchor_onset_s": 4.68,
+       "sync": {
+        "cue": "E28_104",
+        "word": "forty-two",
+        "onset_s": 4.68
+       },
+       "reveal": [
+        4.68,
+        5.38
+       ]
+      },
+      {
+       "from": "1945",
+       "to": "1946",
        "label": "FORTY-FIVE",
        "cue": "E28_104",
        "anchor": "forty-five",
@@ -4087,7 +4023,7 @@
     },
     "source": "IRS historical highlights",
     "title": {
-     "text": "INDIVIDUAL TAXPAYERS",
+     "text": "TAXPAYERS: 7M TO 42M",
      "reveal": [
       0.1,
       0.4
@@ -4411,8 +4347,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.478,
-     "y": 0.096
+     "x": 0.5,
+     "y": 0.55
     },
     "camera": {
      "scaleFrom": 1.05,
@@ -5353,16 +5289,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.477,
-     "y": 0.315
+     "x": 0.49,
+     "y": 0.425
     },
     "camera": {
-     "scaleFrom": 1.13,
-     "scaleTo": 1.02,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
      "txFrom": -6,
      "txTo": 6,
-     "tyFrom": 6,
-     "tyTo": 6
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "card": {
      "title": "CHOSEN, STEP BY STEP",
@@ -5371,7 +5307,8 @@
       0.1,
       0.8
      ],
-     "out": 5.48
+     "out": 5.48,
+     "anchor": "top"
     }
    },
    "asset_id": "e28-082-p116-fdr",
@@ -5511,7 +5448,8 @@
       0.1,
       0.8
      ],
-     "out": 9.06
+     "out": 9.06,
+     "anchor": "top"
     }
    },
    "asset_id": "e28-bd-p112-bonus",

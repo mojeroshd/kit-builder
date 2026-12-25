@@ -14,20 +14,6 @@
    "subject": "HOUSE OF REPRESENTATIVES chamber, c.1913",
    "sha256": "96acfa6b0b47962448d1f770d6c4d9c9ad2d6e307b0212f32d81f75d4a7b8760"
   },
-  "e28-bd-p028": {
-   "file": "p028.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Bethlehem Fairfield shipyard workers, 1943, viewed",
-   "narration_line": "E28_04 \u2014 The paycheck part came thirty years later, in a second world war, and it was no loophole.",
-   "credit": "Public domain",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEighteen_hundred_workers_are_carried_from_the_Bethlehem_Fairfield_shipyard_8d28049v.jpg",
-   "subject": "Bethlehem Fairfield shipyard workers, 1943",
-   "sha256": "3b2d444b399c2a141191914bfbc4dbfac34ecdc4ab142d138de58409257fb3da"
-  },
   "e28-005-p106": {
    "file": "p106.jpg",
    "verdict": "PASS",
@@ -87,20 +73,6 @@
    "source_page_url": "http://www.loc.gov/item/2010651466/",
    "subject": "The custom house ordeal",
    "sha256": "7c731aab6f9005436847b5de7b49c60a77eaca89f759efdd4d1ad35263c0ffb5"
-  },
-  "e28-bd-p103": {
-   "file": "p103.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "A question of duty, Puck cartoon, tariff era, viewed",
-   "narration_line": "E28_14 \u2014 A laborer buying shoes, sugar, or a wool coat paid that cost at the counter.",
-   "credit": "Public domain",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "original source page",
-   "source_page_url": "http://www.loc.gov/item/2010652212/",
-   "subject": "A question of duty, Puck cartoon, tariff era",
-   "sha256": "1cc1776e17338b2566e152fed8b2d75ab741e4b4d2cffc5aa23f03f4d8d07342"
   },
   "e28-016-p109": {
    "file": "p109.jpg",
@@ -362,43 +334,43 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3APortrait_of_Cordell_Hull.jpg",
    "subject": "Portrait of Cordell Hull",
    "face": {
-    "x0": 0.42,
-    "y0": 0.1,
-    "x1": 0.62,
-    "y1": 0.52
+    "x0": 0.14,
+    "y0": 0.22,
+    "x1": 0.22,
+    "y1": 0.66
    },
    "faces": [
     {
-     "x0": 0.42,
-     "y0": 0.1,
-     "x1": 0.62,
-     "y1": 0.52,
+     "x0": 0.14,
+     "y0": 0.22,
+     "x1": 0.22,
+     "y1": 0.66,
      "score": 0.9,
      "landmarks": {
       "right_eye": [
-       0.46,
-       0.26
+       0.12,
+       0.38
       ],
       "left_eye": [
-       0.5800000000000001,
-       0.26
+       0.24,
+       0.38
       ],
       "nose": [
-       0.52,
-       0.33999999999999997
+       0.18,
+       0.45999999999999996
       ],
       "right_mouth": [
-       0.47000000000000003,
-       0.42000000000000004
+       0.13,
+       0.54
       ],
       "left_mouth": [
-       0.5700000000000001,
-       0.42000000000000004
+       0.22999999999999998,
+       0.54
       ]
      }
     }
    ],
-   "sha256": "e59208f18877f83d0c7b4a0b4151679d7b8b11ee3a35db1a1e8942cb15ec4ac8"
+   "sha256": "6f993d2a2e5a47c5cbd43a1953422aca4ecab49d2f143bed9575d7960113042c"
   },
   "e28-bd-form1040-1913": {
    "file": "form1040-1913.jpg",
@@ -476,7 +448,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3A%22Clear_the_Way_%21%21_Buy_Bonds_Fourth_Liberty_Loan%22_World_War_I_poster_%28cropped%29.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3A%22Clear_the_Way_%21%21_Buy_Bonds_Fourth_Liberty_Loan%22_World_War_I_poster_%28cropped%29.jpg",
    "subject": "File:\"Clear the Way !! Buy Bonds Fourth Liberty Loan\" World War I poster (cropped).jpg",
-   "sha256": "ae25f3b834d21b903e3b01ae8edfc7495b8308c92a4c133b282850d85321101f",
+   "sha256": "7081c79e21ba69e8a2f3d4f63f59b8ccf28806891f68287951ede4614bf1270e",
    "size_px": [
     1920,
     1080
@@ -641,22 +613,18 @@
    ]
   },
   "e28-064-p030": {
-   "file": "p030.jpg",
+   "file": "p028.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Viewed on labelled contact sheet 2026-12-25",
-   "narration_line": "It was who paid, and how. The Revenue Act of nineteen forty-two sharply lowered exemptions and widened the tax.",
+   "identity_as_read": "Bethlehem Fairfield shipyard workers, 1943, viewed",
+   "narration_line": "E28_64 \u2014 It was who paid, and how. The Revenue Act of nineteen forty-two sharply lowered exemptions",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AHiggins_shipyard_workers_8d39925v.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AHiggins_shipyard_workers_8d39925v.jpg",
-   "subject": "File:Higgins shipyard workers 8d39925v.jpg",
-   "sha256": "6b749f94246966616523d8834bfee02beb4bb8452e43ef087907193ac36f2c9e",
-   "size_px": [
-    1920,
-    1080
-   ]
+   "license_provenance": "original source page",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEighteen_hundred_workers_are_carried_from_the_Bethlehem_Fairfield_shipyard_8d28049v.jpg",
+   "subject": "Bethlehem Fairfield shipyard workers, 1943",
+   "sha256": "3b2d444b399c2a141191914bfbc4dbfac34ecdc4ab142d138de58409257fb3da"
   },
   "e28-069-p117-payroll": {
    "file": "p117-payroll.jpg",
@@ -756,7 +724,7 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File:FDR_portrait_in_1932_60391.jpg",
    "subject": "File:FDR portrait in 1932 60391.jpg",
    "narration_line": "E28_131 \u2014 It was chosen, step by step, by later Congresses facing wars and depression.",
-   "sha256": "724f24928e779c703f600cbc9ce2acdb0954f39f34e06f2e9395bfd03a948bbb",
+   "sha256": "7dd8e8c1736e70bd9a15fe80534fff87c775f80d51ecca5cd674fbea293fb05c",
    "size_px": [
     1920,
     1080

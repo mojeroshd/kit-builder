@@ -228,8 +228,8 @@ def timeline(sid, axis, events, source, title, milestones=None):
         _c = [round(w["start"] - s["start"], 3) for w in align_words
               if w["word"].lower() == _w and s["start"] - 0.3 <= w["start"] < s["end"]]
         if _c: at = max(0.05, min(_c, key=lambda c: abs(c - at)))
-        at = {"MILLION FORTY-FIVE": 2.38, "FORTY-FIVE": 6.52, "FIVE HUNDRED THOUSAND": 1.39, "PERCENT RECORD": 1.06,
-              "VERY DIFFERENTLY": 5.14, "THAN POINT BILLION": 3.82, "THREE HUNDRED FIFTY": 6.2, "THIRTEEN MILLION": 7.26}.get(lb, at)
+        at = {"MILLION FORTY-FIVE": 2.38, "FORTY-FIVE": 6.52, "FORTY-TWO MILLION": 4.68, "FIVE HUNDRED THOUSAND": 1.39, "PERCENT RECORD": 1.06,
+              "VERY DIFFERENTLY": 5.14, "ONE POINT ONE BILLION": 3.82, "THREE HUNDRED FIFTY": 6.2, "POINT FOUR MILLION": 7.26}.get(lb, at)
         if fr == to:
             y, m = (fr.split("-") + ["01"])[:2]
             to = f"{int(y)+1}-{m}" if len(fr) == 4 else f"{y}-{int(m)+1:02d}"
@@ -268,12 +268,11 @@ def docpage(sid, asset, caption, focus, crop, move, reason):
     return base(sid, "DocPage", props, asset)
 
 # ---------- first 30s: archival + motion ----------
-kinetic("E28_01", "NEVER PAY A DIME",
-        [("NEVER PAY", "never pay"), ("A DIME", "a dime")],
-        [("CONGRESS · 1913", "THE LEGEND", "Congress promised", "bank"),
-         ("EVERY PAYCHECK", "THIRTY YEARS LATER", "every paycheck", "dollar"),
-         ("NO LOOPHOLE", "A DELIBERATE MACHINE", "wartime loophole", "gavel")],
-        "THE LEGEND", asset="p098.jpg")
+base("E28_01", "PhotoCard",
+     {"focal": {"x":0.5,"y":0.4},
+      "camera": {"scaleFrom":1.0,"scaleTo":1.15,"txFrom":-2,"txTo":2,"tyFrom":0,"tyTo":0},
+      "card": {"title":"NEVER PAY A DIME","subline":"THE LEGEND · 1913","reveal":[0.1,0.8],"out":dur(shots["E28_01"])}},
+     asset="p098.jpg")
 kinetic("E28_02", "NO PROMISE IN THE LAW",
         [("NO PROMISE", "no such promise"), ("IN THE LAW", "in the law")],
         [("THE LEGEND", "WHAT PEOPLE HEARD", "legend", "gavel"),
@@ -284,13 +283,13 @@ timeline("E28_03", ("1913","1945"),
          [("1913","1913","WROTE SMALL","wrote a small tax"),
           ("1913","1914","VERY HIGH GATE","very high gate"),
           ("1917","1945","WAR LOWERED GATE","war after war lowered that gate")],
-         "Revenue Acts 1913-1945", "THE GATE")
+         "Revenue Acts 1913-1945", "THE GATE: $3,000 / $4,000")
 kinetic("E28_04", "A DELIBERATE MACHINE",
         [("A DELIBERATE", "deliberate machine"), ("MACHINE", "machine")],
         [("SECOND WORLD WAR", "THIRTY YEARS LATER", "second world war", "factory"),
          ("COLLECT FROM MILLIONS", "NO LOOPHOLE", "collect from millions", "dollar"),
          ("EVERY WAGE", "THE RESULT", "deliberate machine", "bank")],
-        "THE PAYCHECK MACHINE", asset="p028.jpg")
+        "THE PAYCHECK MACHINE")
 
 # ---------- court / tariff ----------
 timeline("E28_06", ("1861","1873"),
@@ -324,7 +323,7 @@ kinetic("E28_14", "SAME COAT, SAME TARIFF",
         [("THE LABORER", "PAYS AT THE COUNTER", "laborer buying", "factory"),
          ("THE MILLIONAIRE", "PAYS THE SAME", "millionaire buying", "dollar"),
          ("SAME PRICE", "HIDDEN TARIFF", "same price", "bank")],
-        "AT THE COUNTER", asset="p103.jpg")
+        "AT THE COUNTER")
 kinetic("E28_15", "WEALTH ESCAPED THE COLLECTOR",
         [("WEALTH ESCAPED", "beyond the federal"), ("THE COLLECTOR", "tax collector")],
         [("BONDS · RENTS", "DIVIDENDS", "bonds rents and dividends", "bank"),
@@ -364,18 +363,18 @@ kinetic("E28_32", "GATE ABOVE THE PAYCHECK",
         "THE GATE")
 timeline("E28_34", ("1913","1914"),
          [("1913","1913","FIVE HUNDRED THOUSAND","five hundred thousand dollars"),
-          ("1913","1914","EXTRA TAX REACHED","extra tax reached six percent")],
-         "Revenue Act 1913", "THE SURTAX")
+          ("1913","1914","REACHED SIX PERCENT","extra tax reached six percent")],
+         "Revenue Act 1913", "SURTAX: 6% OVER $500,000")
 timeline("E28_37", ("1913","1914"),
          [("1913","1913","RETURNS FILED","returns were filed"),
-          ("1913","1914","TAX RAISED MILLION","tax raised about twenty-eight million dollars")],
-         "IRS historical highlights", "1913 · THE WHOLE TAX")
+          ("1913","1914","TWENTY-EIGHT MILLION","tax raised about twenty-eight million dollars")],
+         "IRS historical highlights", "357,598 RETURNS - $28M")
 s = shots["E28_38"]; d = dur(s); at = onset(s, "Hull said")
 base("E28_38", "QuoteCard",
      {"focal": {"x":0.5,"y":0.15},
       "quote": {"text": "the wealth of the country should bear its just share",
                 "zone": "lower", "reveal": [at, round(at+0.4,3)], "out": d},
-      "attribution": {"text": "CORDELL HULL · 1913", "reveal": [at, round(at+0.4,3)], "out": d}},
+      "attribution": {"text": "HULL · 1913", "reveal": [at, round(at+0.4,3)], "out": d}},
      asset="p076.jpg")
 kinetic("E28_39", "ONLY WHERE LARGE INCOMES BEGAN",
         [("ONLY WHERE", "only where large"), ("LARGE INCOMES BEGAN", "large incomes began")],
@@ -386,9 +385,11 @@ kinetic("E28_39", "ONLY WHERE LARGE INCOMES BEGAN",
 docpage("E28_40", "form1040-1913.jpg", "FORM 1040 · 1913 · FOUR PAGES",
         {"x0":0.1,"y0":0.08,"x1":0.9,"y1":0.5}, {"x0":0,"y0":0,"x1":1,"y1":1},
         "pan-v", "whole first page shown; spoken lines are the form title and page count")
-docpage("E28_47", "p016.jpg", "FOURTH LIBERTY LOAN · 1918",
-        {"x0":0.05,"y0":0.02,"x1":0.95,"y1":0.4}, {"x0":0,"y0":0,"x1":1,"y1":1},
-        "pan-v", "whole poster shown; title at top is the readable passage")
+base("E28_47", "PhotoCard",
+     {"focal": {"x":0.5,"y":0.35},
+      "camera": {"scaleFrom":1.0,"scaleTo":1.12,"txFrom":0,"txTo":0,"tyFrom":-3,"tyTo":3},
+      "card": {"title":"FOURTH LIBERTY LOAN","subline":"1918","anchor":"top","reveal":[0.1,0.8],"out":dur(shots["E28_47"])}},
+     asset="p016.jpg")
 docpage("E28_76", "p034.jpg", "INCOME TAX RETURN · BY MARCH 15",
         {"x0":0.05,"y0":0.02,"x1":0.95,"y1":0.45}, {"x0":0,"y0":0,"x1":1,"y1":1},
         "push-in", "whole poster shown; headline number and March 15 line are the readable passage")
@@ -420,13 +421,13 @@ number("E28_51", "67%", "TOP RATE", "C10", "rate", label_phrase="top rate")
 timeline("E28_52", ("1913","1919"),
          [("1918","1918","REACHED 77 PERCENT","reached seventy-seven percent"),
           ("1913","1918","RETURNS ROSE","Returns rose"),
-          ("1913","1918","THREE HUNDRED FIFTY","three hundred fifty-eight thousand"), ("1913","1918","THIRTEEN MILLION","thirteen to about four point four million"), ("1918","1919","MILLION EIGHTEEN","million in nineteen eighteen")],
-         "Revenue Act 1918", "RETURNS FILED")
+          ("1913","1918","THREE HUNDRED FIFTY","three hundred fifty-eight thousand"), ("1913","1918","POINT FOUR MILLION","thirteen to about four point four million"), ("1918","1919","NINETEEN EIGHTEEN","million in nineteen eighteen")],
+         "Revenue Act 1918", "RETURNS: 357,598 TO 4.4M")
 timeline("E28_53", ("1913","1919"),
          [("1913","1914","REVENUE ROSE MILLION","revenue rose from twenty-eight million dollars"),
-          ("1914","1918","THAN POINT BILLION","than one point one billion"), ("1918","1919","BILLION DOLLARS","billion dollars"),
+          ("1914","1918","ONE POINT ONE BILLION","than one point one billion"), ("1918","1919","BILLION DOLLARS","billion dollars"),
           ("1918","1919","TIMES AS MUCH","times as much")],
-         "IRS historical highlights", "INCOME TAX REVENUE")
+         "IRS historical highlights", "REVENUE: $28M TO $1.128B")
 number("E28_56", "25%", "WAS TWENTY-FIVE", "C12", "25%", label_phrase="rate was twenty-five")
 timeline("E28_57", ("1913","1945"),
          [("1917","1918","PATTERN REPEATS","pattern because it repeats")],
@@ -434,9 +435,9 @@ timeline("E28_57", ("1913","1945"),
 
 # ---------- second war ----------
 timeline("E28_65", ("1940","1946"),
-         [("1940","1940","TAXPAYERS ROSE MILLION","taxpayers rose from about seven million"),
-          ("1945","1946","MILLION FORTY-FIVE","million in nineteen forty-five"), ("1945","1946","FORTY-FIVE","forty-five")],
-         "IRS historical highlights", "INDIVIDUAL TAXPAYERS")
+         [("1940","1940","SEVEN MILLION","taxpayers rose from about seven million"),
+          ("1945","1946","MILLION FORTY-FIVE","million in nineteen forty-five"), ("1945","1946","FORTY-TWO MILLION","forty-two million"), ("1945","1946","FORTY-FIVE","forty-five")],
+         "IRS historical highlights", "TAXPAYERS: 7M TO 42M")
 kinetic("E28_66", "ONE LUMP SUM",
         [("ONE", "one lump sum"), ("LUMP SUM", "lump sum")],
         [("FULL YEAR OWED", "AT ONCE", "full year of tax", "dollar"),
@@ -510,6 +511,16 @@ base("E28_84", "PhotoCard",
       "card": {"title":"NEXT: BONUS ARMY","subline":"1932","reveal":[0.1,0.8],"out":d}},
      asset="p112-bonus.jpg")
 
+for _sid in ("E28_63","E28_64","E28_84","E28_82"):
+    shots[_sid]["props"]["card"]["anchor"] = "top"
+shots["E28_82"]["props"]["focal"]["y"] = 0.31
+shots["E28_82"]["props"]["camera"].update(scaleFrom=1.0, scaleTo=1.11, tyFrom=0, tyTo=0)
+shots["E28_64"]["asset"] = {"file": "p028.jpg"}
+shots["E28_64"]["props"]["card"]["side"] = "left"
+shots["E28_38"]["props"]["focal"]["y"] = 0.31
+shots["E28_38"]["props"]["quote"]["zone"] = "lower"
+shots["E28_38"]["props"]["camera"] = {"scaleFrom":1.11,"scaleTo":1.0,"txFrom":0,"txTo":0}
+
 # pad portrait photo assets to 16:9 dark matte (cover-crop would blow up faces)
 PADDED = {}
 for s in shotlist["shots"]:
@@ -527,6 +538,21 @@ for s in shotlist["shots"]:
         wfrac = PADDED[f]
         fo["x"] = round((1-wfrac)/2 + fo["x"]*wfrac, 3)
 
+for _f in ("p076.jpg", "p116-fdr.jpg"):
+    _im = Image.open(ORIG/_f).convert("RGB")
+    _b = CROPS[_f]; _w0, _h0 = _im.size
+    _im = _im.crop((int(_b[0]*_w0), int(_b[1]*_h0), int(_b[2]*_w0), int(_b[3]*_h0)))
+    _h = 985 if _f == "p076.jpg" else 900
+    _fg = _im.resize((int(_im.size[0]*_h/_im.size[1]), _h))
+    _bg = Image.new("RGB", (1920, 1080), (26, 23, 19))
+    _bg.paste(_fg, ((0 if _f=="p076.jpg" else (1920-_fg.size[0])//2), 1080-_h)); _bg.save(ASSETS/_f, quality=92)
+shots["E28_38"]["props"]["focal"] = {"x": 0.18, "y": 0.395}
+shots["E28_82"]["props"]["focal"] = {"x": 0.49, "y": 0.425}
+# crowd/poster shots: focal must not aim at a small face (zoom materiality)
+shots["E28_31"]["props"]["focal"] = {"x": 0.35, "y": 0.55}
+shots["E28_69"]["props"]["focal"] = {"x": 0.5, "y": 0.55}
+shots["E28_58"]["props"]["camera"] = {"scaleFrom":1.15,"scaleTo":1.3,"txFrom":0,"txTo":0,"tyFrom":6,"tyTo":6}
+
 # ---------- pool rebuild: only used assets ----------
 NEW = {
  "p098.jpg": ("HOUSE OF REPRESENTATIVES chamber, c.1913", "http://www.loc.gov/item/2016853477/"),
@@ -540,7 +566,7 @@ NEW = {
 }
 old_by_file = {v["file"]: (k, v) for k, v in pool["assets"].items()}
 cues_text = {c["id"]: c["text"] for c in json.loads((ROOT/"runtime/e28/scenes/cues.json").read_text())["spans"]}
-FACES = {"p002.jpg": (0.38,0.10,0.68,0.48), "p068.jpg": (0.32,0.08,0.68,0.50), "p076.jpg": (0.42,0.10,0.62,0.52)}
+FACES = {"p002.jpg": (0.38,0.10,0.68,0.48), "p068.jpg": (0.32,0.08,0.68,0.50), "p076.jpg": (0.14,0.22,0.22,0.66)}
 new_assets = {}
 for s in shotlist["shots"]:
     f = (s.get("asset") or {}).get("file")
@@ -567,6 +593,8 @@ for s in shotlist["shots"]:
                        "landmarks":{"right_eye":[(x0+x1)/2-0.06,y0+0.16],"left_eye":[(x0+x1)/2+0.06,y0+0.16],
                                     "nose":[(x0+x1)/2,y0+0.24],"right_mouth":[(x0+x1)/2-0.05,y0+0.32],
                                     "left_mouth":[(x0+x1)/2+0.05,y0+0.32]}}]
+    if f == "p028.jpg":
+        e["narration_line"] = "E28_64 — It was who paid, and how. The Revenue Act of nineteen forty-two sharply lowered exemptions"
     e["sha256"] = hashlib.sha256((ASSETS/f).read_bytes()).hexdigest()
     if f == "p002.jpg":
         e["text_block"] = {"tool": "measure_text_block/2.11", "source_sha256": e["sha256"], "line_boxes": []}

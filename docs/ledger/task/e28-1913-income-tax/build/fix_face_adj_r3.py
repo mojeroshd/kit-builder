@@ -10,7 +10,7 @@ PKT = ROOT / "docs/ledger/task/e28-1913-income-tax"
 shots = json.loads((PKT/"shotlist.json").read_text())["shots"]
 faces = json.loads((ROOT/"runtime/e28/tmp/preflight-work/face-records.json").read_text())["records"]
 PORTRAIT = {"E28_12","E28_19","E28_20","E28_26","E28_28","E28_29","E28_38",
-            "E28_45","E28_55","E28_58","E28_61","E28_78","E28_82"}
+            "E28_45","E28_55","E28_61","E28_78","E28_82"}
 adj = []
 for s in shots:
     sid = s["shot_id"]; f = (s.get("asset") or {}).get("file")
