@@ -29,7 +29,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "HOOK",
+     "title": "ONLY 1%",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -71,7 +71,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P061",
+     "title": "NO PROMISE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -80,11 +80,11 @@
      "out": 7.66
     }
    },
-   "asset_id": "e28-002-p061",
+   "asset_id": "e28-002-d02-legend",
    "asset": {
-    "file": "p061.jpg"
+    "file": "d02-legend.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_03",
@@ -112,7 +112,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "LEGEND",
+     "title": "HIGH GATE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -121,9 +121,9 @@
      "out": 5.02
     }
    },
-   "asset_id": "e28-003-d02-legend",
+   "asset_id": "e28-003-d03-gate",
    "asset": {
-    "file": "d02-legend.jpg"
+    "file": "d03-gate.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -154,7 +154,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "GATE",
+     "title": "PAYCHECK MACHINE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -163,11 +163,11 @@
      "out": 8.9
     }
    },
-   "asset_id": "e28-004-d03-gate",
+   "asset_id": "e28-004-p028",
    "asset": {
-    "file": "d03-gate.jpg"
+    "file": "p028.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_05",
@@ -196,7 +196,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P106",
+     "title": "EVERY WAGE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -237,7 +237,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "PAYCHECK",
+     "title": "CIVIL WAR TAX",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -246,9 +246,9 @@
      "out": 5.98
     }
    },
-   "asset_id": "e28-006-d37-paycheck",
+   "asset_id": "e28-006-d25-civilwar",
    "asset": {
-    "file": "d37-paycheck.jpg"
+    "file": "d25-civilwar.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -279,7 +279,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "CIVILWAR",
+     "title": "1894",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -288,9 +288,9 @@
      "out": 11.8
     }
    },
-   "asset_id": "e28-007-d25-civilwar",
+   "asset_id": "e28-007-d26-1894",
    "asset": {
-    "file": "d25-civilwar.jpg"
+    "file": "d26-1894.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -320,7 +320,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P083",
+     "title": "5 TO 4",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -329,11 +329,11 @@
      "out": 4.74
     }
    },
-   "asset_id": "e28-008-p083",
+   "asset_id": "e28-008-d04-pollock",
    "asset": {
-    "file": "p083.jpg"
+    "file": "d04-pollock.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_09",
@@ -362,7 +362,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "1894",
+     "title": "DIRECT TAX",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -371,9 +371,9 @@
      "out": 9.66
     }
    },
-   "asset_id": "e28-009-d26-1894",
+   "asset_id": "e28-009-d05-direct",
    "asset": {
-    "file": "d26-1894.jpg"
+    "file": "d05-direct.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -404,7 +404,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P004",
+     "title": "THE COURT",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -413,9 +413,9 @@
      "out": 11.23
     }
    },
-   "asset_id": "e28-010-p004",
+   "asset_id": "e28-010-p083",
    "asset": {
-    "file": "p004.jpg"
+    "file": "p083.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -445,7 +445,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "POLLOCK",
+     "title": "18 YEARS",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -454,9 +454,9 @@
      "out": 3.8
     }
    },
-   "asset_id": "e28-011-d04-pollock",
+   "asset_id": "e28-011-d27-18years",
    "asset": {
-    "file": "d04-pollock.jpg"
+    "file": "d27-18years.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -487,7 +487,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P002",
+     "title": "GREAT WEALTH",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -496,9 +496,9 @@
      "out": 7.88
     }
    },
-   "asset_id": "e28-012-p002",
+   "asset_id": "e28-012-p014",
    "asset": {
-    "file": "p002.jpg"
+    "file": "p014.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -528,7 +528,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "DIRECT",
+     "title": "AT THE PORT",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -537,11 +537,11 @@
      "out": 4.78
     }
    },
-   "asset_id": "e28-013-d05-direct",
+   "asset_id": "e28-013-p102",
    "asset": {
-    "file": "d05-direct.jpg"
+    "file": "p102.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_14",
@@ -570,7 +570,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "P102",
+     "title": "AT THE COUNTER",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -579,11 +579,11 @@
      "out": 9.48
     }
    },
-   "asset_id": "e28-014-p102",
+   "asset_id": "e28-014-d06-tariff",
    "asset": {
-    "file": "p102.jpg"
+    "file": "d06-tariff.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_15",
@@ -612,7 +612,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "P103",
+     "title": "WEALTH ESCAPES",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -621,11 +621,11 @@
      "out": 9.22
     }
    },
-   "asset_id": "e28-015-p103",
+   "asset_id": "e28-015-d28-wealth",
    "asset": {
-    "file": "p103.jpg"
+    "file": "d28-wealth.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_16",
@@ -653,7 +653,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P109",
+     "title": "THE CONTRAST",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -695,7 +695,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P014",
+     "title": "A NEW LINE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -704,9 +704,9 @@
      "out": 6.5
     }
    },
-   "asset_id": "e28-017-p014",
+   "asset_id": "e28-017-p090",
    "asset": {
-    "file": "p014.jpg"
+    "file": "p090.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -736,7 +736,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "TARIFF",
+     "title": "1909",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -745,9 +745,9 @@
      "out": 4.66
     }
    },
-   "asset_id": "e28-018-d06-tariff",
+   "asset_id": "e28-018-d29-1909",
    "asset": {
-    "file": "d06-tariff.jpg"
+    "file": "d29-1909.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -778,7 +778,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P013",
+     "title": "ALDRICH",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -787,9 +787,9 @@
      "out": 10.48
     }
    },
-   "asset_id": "e28-019-p013",
+   "asset_id": "e28-019-p065",
    "asset": {
-    "file": "p013.jpg"
+    "file": "p065.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -820,7 +820,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "WEALTH",
+     "title": "TAFT",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -829,11 +829,11 @@
      "out": 7.84
     }
    },
-   "asset_id": "e28-020-d28-wealth",
+   "asset_id": "e28-020-p093",
    "asset": {
-    "file": "d28-wealth.jpg"
+    "file": "p093.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_21",
@@ -861,7 +861,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P015",
+     "title": "THE VOTES",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -870,11 +870,11 @@
      "out": 3.5
     }
    },
-   "asset_id": "e28-021-p015",
+   "asset_id": "e28-021-d08-votes",
    "asset": {
-    "file": "p015.jpg"
+    "file": "d08-votes.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_22",
@@ -903,7 +903,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "18YEARS",
+     "title": "THE WORDS",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -912,11 +912,11 @@
      "out": 13.16
     }
    },
-   "asset_id": "e28-022-d27-18years",
+   "asset_id": "e28-022-p089",
    "asset": {
-    "file": "d27-18years.jpg"
+    "file": "p089.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_23",
@@ -944,7 +944,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "P065",
+     "title": "NO RATE, NO FLOOR",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -953,11 +953,11 @@
      "out": 2.18
     }
    },
-   "asset_id": "e28-023-p065",
+   "asset_id": "e28-023-d07-amendment",
    "asset": {
-    "file": "p065.jpg"
+    "file": "d07-amendment.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_24",
@@ -986,7 +986,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P068",
+     "title": "NO EXEMPTION",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -995,9 +995,9 @@
      "out": 4.28
     }
    },
-   "asset_id": "e28-024-p068",
+   "asset_id": "e28-024-p091",
    "asset": {
-    "file": "p068.jpg"
+    "file": "p091.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -1028,7 +1028,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "1909",
+     "title": "36TH STATE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1037,9 +1037,9 @@
      "out": 11.44
     }
    },
-   "asset_id": "e28-025-d29-1909",
+   "asset_id": "e28-025-d09-ratify",
    "asset": {
-    "file": "d29-1909.jpg"
+    "file": "d09-ratify.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -1069,7 +1069,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P093",
+     "title": "CERTIFIED",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1078,9 +1078,9 @@
      "out": 5.46
     }
    },
-   "asset_id": "e28-026-p093",
+   "asset_id": "e28-026-p082",
    "asset": {
-    "file": "p093.jpg"
+    "file": "p082.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -1111,7 +1111,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P097",
+     "title": "GATE OPEN",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1153,7 +1153,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P099",
+     "title": "WILSON SIGNS",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1162,9 +1162,9 @@
      "out": 10.76
     }
    },
-   "asset_id": "e28-028-p099",
+   "asset_id": "e28-028-p060",
    "asset": {
-    "file": "p099.jpg"
+    "file": "p060.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -1194,7 +1194,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "VOTES",
+     "title": "CORDELL HULL",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1203,11 +1203,11 @@
      "out": 3.58
     }
    },
-   "asset_id": "e28-029-d08-votes",
+   "asset_id": "e28-029-p072",
    "asset": {
-    "file": "d08-votes.jpg"
+    "file": "p072.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_30",
@@ -1236,7 +1236,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "P089",
+     "title": "1913 RATES",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1245,11 +1245,11 @@
      "out": 6.88
     }
    },
-   "asset_id": "e28-030-p089",
+   "asset_id": "e28-030-d10-rates1913",
    "asset": {
-    "file": "p089.jpg"
+    "file": "d10-rates1913.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_31",
@@ -1277,7 +1277,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "AMENDMENT",
+     "title": "MARRIED: $4,000",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1286,11 +1286,11 @@
      "out": 3.78
     }
    },
-   "asset_id": "e28-031-d07-amendment",
+   "asset_id": "e28-031-p107",
    "asset": {
-    "file": "d07-amendment.jpg"
+    "file": "p107.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_32",
@@ -1319,7 +1319,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P090",
+     "title": "THE GATE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1328,11 +1328,11 @@
      "out": 8.38
     }
    },
-   "asset_id": "e28-032-p090",
+   "asset_id": "e28-032-d11-exempt",
    "asset": {
-    "file": "p090.jpg"
+    "file": "d11-exempt.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_33",
@@ -1361,7 +1361,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P091",
+     "title": "RICH INCOMES",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1370,9 +1370,9 @@
      "out": 5.6
     }
    },
-   "asset_id": "e28-033-p091",
+   "asset_id": "e28-033-p042",
    "asset": {
-    "file": "p091.jpg"
+    "file": "p042.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -1402,7 +1402,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P082",
+     "title": "SURTAX 6%",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1411,9 +1411,9 @@
      "out": 7.88
     }
    },
-   "asset_id": "e28-034-p082",
+   "asset_id": "e28-034-p013",
    "asset": {
-    "file": "p082.jpg"
+    "file": "p013.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -1444,7 +1444,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "RATIFY",
+     "title": "TOP RATE 7%",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1453,11 +1453,11 @@
      "out": 9.37
     }
    },
-   "asset_id": "e28-035-d09-ratify",
+   "asset_id": "e28-035-p036",
    "asset": {
-    "file": "d09-ratify.jpg"
+    "file": "p036.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_36",
@@ -1485,7 +1485,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P060",
+     "title": "RETURNS DUE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1494,9 +1494,9 @@
      "out": 3.78
     }
    },
-   "asset_id": "e28-036-p060",
+   "asset_id": "e28-036-p047",
    "asset": {
-    "file": "p060.jpg"
+    "file": "p047.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -1527,7 +1527,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P062",
+     "title": "358,000 RETURNS",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1536,11 +1536,11 @@
      "out": 9.38
     }
    },
-   "asset_id": "e28-037-p062",
+   "asset_id": "e28-037-d12-returns1913",
    "asset": {
-    "file": "p062.jpg"
+    "file": "d12-returns1913.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_38",
@@ -1569,7 +1569,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "P072",
+     "title": "ITS JUST SHARE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1578,11 +1578,11 @@
      "out": 8.18
     }
    },
-   "asset_id": "e28-038-p072",
+   "asset_id": "e28-038-d30-hull",
    "asset": {
-    "file": "p072.jpg"
+    "file": "d30-hull.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_39",
@@ -1610,7 +1610,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "P076",
+     "title": "HULL",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1652,7 +1652,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "RATES1913",
+     "title": "FORM 1040",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1661,9 +1661,9 @@
      "out": 3.44
     }
    },
-   "asset_id": "e28-040-d10-rates1913",
+   "asset_id": "e28-040-d13-form",
    "asset": {
-    "file": "d10-rates1913.jpg"
+    "file": "d13-form.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -1693,7 +1693,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "EXEMPT",
+     "title": "THE CALCULATION",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1702,11 +1702,11 @@
      "out": 5.12
     }
    },
-   "asset_id": "e28-041-d11-exempt",
+   "asset_id": "e28-041-p044",
    "asset": {
-    "file": "d11-exempt.jpg"
+    "file": "p044.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_42",
@@ -1735,7 +1735,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P107",
+     "title": "LATE PENALTY",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1744,11 +1744,11 @@
      "out": 10.28
     }
    },
-   "asset_id": "e28-042-p107",
+   "asset_id": "e28-042-d14-penalty",
    "asset": {
-    "file": "p107.jpg"
+    "file": "d14-penalty.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_43",
@@ -1777,7 +1777,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P110",
+     "title": "NONE OF THIS APPLIED",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1818,7 +1818,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "RETURNS1913",
+     "title": "1916: UPHELD",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1827,9 +1827,9 @@
      "out": 5.78
     }
    },
-   "asset_id": "e28-044-d12-returns1913",
+   "asset_id": "e28-044-d31-brushaber",
    "asset": {
-    "file": "d12-returns1913.jpg"
+    "file": "d31-brushaber.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -1860,7 +1860,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P036",
+     "title": "MEANT FOR THE FEW",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1869,9 +1869,9 @@
      "out": 8.24
     }
    },
-   "asset_id": "e28-045-p036",
+   "asset_id": "e28-045-p062",
    "asset": {
-    "file": "p036.jpg"
+    "file": "p062.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -1901,7 +1901,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "FORM",
+     "title": "NOT LOCKED IN",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1910,11 +1910,11 @@
      "out": 3.12
     }
    },
-   "asset_id": "e28-046-d13-form",
+   "asset_id": "e28-046-p098",
    "asset": {
-    "file": "d13-form.jpg"
+    "file": "p098.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_47",
@@ -1943,7 +1943,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "PENALTY",
+     "title": "WAITING",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1952,11 +1952,11 @@
      "out": 6.04
     }
    },
-   "asset_id": "e28-047-d14-penalty",
+   "asset_id": "e28-047-p016",
    "asset": {
-    "file": "d14-penalty.jpg"
+    "file": "p016.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_48",
@@ -1985,7 +1985,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P044",
+     "title": "WAR SPREADS",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1994,9 +1994,9 @@
      "out": 9.96
     }
    },
-   "asset_id": "e28-048-p044",
+   "asset_id": "e28-048-p022",
    "asset": {
-    "file": "p044.jpg"
+    "file": "p022.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -2026,7 +2026,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "HULL",
+     "title": "APRIL 1917",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2035,9 +2035,9 @@
      "out": 4.8
     }
    },
-   "asset_id": "e28-049-d30-hull",
+   "asset_id": "e28-049-d32-ww1",
    "asset": {
-    "file": "d30-hull.jpg"
+    "file": "d32-ww1.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -2068,7 +2068,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P064",
+     "title": "EXEMPTION FALLS",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2077,11 +2077,11 @@
      "out": 8.94
     }
    },
-   "asset_id": "e28-050-p064",
+   "asset_id": "e28-050-d16-exempt1917",
    "asset": {
-    "file": "p064.jpg"
+    "file": "d16-exempt1917.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_51",
@@ -2109,7 +2109,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "BRUSHABER",
+     "title": "TOP RATES",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2118,9 +2118,9 @@
      "out": 6.54
     }
    },
-   "asset_id": "e28-051-d31-brushaber",
+   "asset_id": "e28-051-d15-toprates",
    "asset": {
-    "file": "d31-brushaber.jpg"
+    "file": "d15-toprates.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -2151,7 +2151,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "WW1",
+     "title": "RETURNS RISE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2160,9 +2160,9 @@
      "out": 14.8
     }
    },
-   "asset_id": "e28-052-d32-ww1",
+   "asset_id": "e28-052-d17-returns",
    "asset": {
-    "file": "d32-ww1.jpg"
+    "file": "d17-returns.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -2193,7 +2193,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P022",
+     "title": "REVENUE RISES",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2202,11 +2202,11 @@
      "out": 10.44
     }
    },
-   "asset_id": "e28-053-p022",
+   "asset_id": "e28-053-d18-revenue",
    "asset": {
-    "file": "p022.jpg"
+    "file": "d18-revenue.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_54",
@@ -2234,7 +2234,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "P016",
+     "title": "UNCHANGED",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2243,9 +2243,9 @@
      "out": 3.82
     }
    },
-   "asset_id": "e28-054-p016",
+   "asset_id": "e28-054-p021",
    "asset": {
-    "file": "p016.jpg"
+    "file": "p021.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -2276,7 +2276,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "P017",
+     "title": "MELLON",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2285,9 +2285,9 @@
      "out": 8.86
     }
    },
-   "asset_id": "e28-055-p017",
+   "asset_id": "e28-055-p111-mellon",
    "asset": {
-    "file": "p017.jpg"
+    "file": "p111-mellon.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -2318,7 +2318,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P021",
+     "title": "1925: 25%",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2327,11 +2327,11 @@
      "out": 9.24
     }
    },
-   "asset_id": "e28-056-p021",
+   "asset_id": "e28-056-d19-mellon",
    "asset": {
-    "file": "p021.jpg"
+    "file": "d19-mellon.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_57",
@@ -2359,7 +2359,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "TOPRATES",
+     "title": "THE PATTERN",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2368,9 +2368,9 @@
      "out": 3.06
     }
    },
-   "asset_id": "e28-057-d15-toprates",
+   "asset_id": "e28-057-d33-pattern",
    "asset": {
-    "file": "d15-toprates.jpg"
+    "file": "d33-pattern.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -2401,7 +2401,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "EXEMPT1917",
+     "title": "WAR UP, PEACE DOWN",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2410,11 +2410,11 @@
      "out": 3.94
     }
    },
-   "asset_id": "e28-058-d16-exempt1917",
+   "asset_id": "e28-058-p017",
    "asset": {
-    "file": "d16-exempt1917.jpg"
+    "file": "p017.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_59",
@@ -2442,7 +2442,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "RETURNS",
+     "title": "EACH EMERGENCY",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2451,11 +2451,11 @@
      "out": 4.28
     }
    },
-   "asset_id": "e28-059-d17-returns",
+   "asset_id": "e28-059-p026",
    "asset": {
-    "file": "d17-returns.jpg"
+    "file": "p026.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_60",
@@ -2484,7 +2484,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "REVENUE",
+     "title": "NO NEW AMENDMENT",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2493,11 +2493,11 @@
      "out": 8.66
     }
    },
-   "asset_id": "e28-060-d18-revenue",
+   "asset_id": "e28-060-p094",
    "asset": {
-    "file": "d18-revenue.jpg"
+    "file": "p094.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_61",
@@ -2526,7 +2526,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "PATTERN",
+     "title": "THE MACHINE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2535,11 +2535,11 @@
      "out": 4.14
     }
    },
-   "asset_id": "e28-061-d33-pattern",
+   "asset_id": "e28-061-p064",
    "asset": {
-    "file": "d33-pattern.jpg"
+    "file": "p064.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_62",
@@ -2567,7 +2567,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "P037",
+     "title": "DEPRESSION",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2576,9 +2576,9 @@
      "out": 4.3
     }
    },
-   "asset_id": "e28-062-p037",
+   "asset_id": "e28-062-p113-breadline",
    "asset": {
-    "file": "p037.jpg"
+    "file": "p113-breadline.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -2609,7 +2609,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "MELLON",
+     "title": "1932",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2618,11 +2618,11 @@
      "out": 9.56
     }
    },
-   "asset_id": "e28-063-d19-mellon",
+   "asset_id": "e28-063-p119-hoover",
    "asset": {
-    "file": "d19-mellon.jpg"
+    "file": "p119-hoover.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_64",
@@ -2650,7 +2650,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P057",
+     "title": "WHO PAID",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2659,9 +2659,9 @@
      "out": 2.28
     }
    },
-   "asset_id": "e28-064-p057",
+   "asset_id": "e28-064-p030",
    "asset": {
-    "file": "p057.jpg"
+    "file": "p030.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -2734,7 +2734,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "LUMPSUM",
+     "title": "ONE LUMP SUM",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2775,7 +2775,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "RUML",
+     "title": "PAY AS YOU EARN",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2817,7 +2817,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P030",
+     "title": "9 JUNE 1943",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2826,11 +2826,11 @@
      "out": 8.44
     }
    },
-   "asset_id": "e28-068-p030",
+   "asset_id": "e28-068-d21-withhold",
    "asset": {
-    "file": "p030.jpg"
+    "file": "d21-withhold.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_69",
@@ -2858,7 +2858,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P028",
+     "title": "20% WITHHELD",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2867,9 +2867,9 @@
      "out": 4.76
     }
    },
-   "asset_id": "e28-069-p028",
+   "asset_id": "e28-069-p117-payroll",
    "asset": {
-    "file": "p028.jpg"
+    "file": "p117-payroll.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -2900,7 +2900,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "WITHHOLD",
+     "title": "INTO THE PAYCHECK",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2909,9 +2909,9 @@
      "out": 4.02
     }
    },
-   "asset_id": "e28-070-d21-withhold",
+   "asset_id": "e28-070-d37-paycheck",
    "asset": {
-    "file": "d21-withhold.jpg"
+    "file": "d37-paycheck.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -2942,7 +2942,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "P034",
+     "title": "94% TOP RATE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2951,11 +2951,11 @@
      "out": 10.66
     }
    },
-   "asset_id": "e28-071-p034",
+   "asset_id": "e28-071-d22-94",
    "asset": {
-    "file": "p034.jpg"
+    "file": "d22-94.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_72",
@@ -2983,7 +2983,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "94",
+     "title": "VERY FEW PEOPLE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -2992,11 +2992,11 @@
      "out": 3.68
     }
    },
-   "asset_id": "e28-072-d22-94",
+   "asset_id": "e28-072-p015",
    "asset": {
-    "file": "d22-94.jpg"
+    "file": "p015.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_73",
@@ -3025,7 +3025,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "STAYED",
+     "title": "THE COLLECTORS",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -3034,11 +3034,11 @@
      "out": 6.08
     }
    },
-   "asset_id": "e28-073-d38-stayed",
+   "asset_id": "e28-073-p032",
    "asset": {
-    "file": "d38-stayed.jpg"
+    "file": "p032.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_74",
@@ -3066,7 +3066,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "MASS",
+     "title": "MASS TAX",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -3108,7 +3108,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "DOOR",
+     "title": "WITHHOLDING STAYED",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -3117,9 +3117,9 @@
      "out": 6.96
     }
    },
-   "asset_id": "e28-075-d39-door",
+   "asset_id": "e28-075-d38-stayed",
    "asset": {
-    "file": "d39-door.jpg"
+    "file": "d38-stayed.jpg"
    },
    "credit": "Own work (Time And Ledger)"
   },
@@ -3150,7 +3150,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "REVENUE SHARE",
+     "title": "THE MASS TAX",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -3159,11 +3159,11 @@
      "out": 6.1
     }
    },
-   "asset_id": "e28-076-d40-revenue-share",
+   "asset_id": "e28-076-p034",
    "asset": {
-    "file": "d40-revenue-share.jpg"
+    "file": "p034.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_77",
@@ -3191,7 +3191,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "CLOSE",
+     "title": "THE 1% WAS REAL",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -3233,7 +3233,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "P078",
+     "title": "1913",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -3242,9 +3242,9 @@
      "out": 8.56
     }
    },
-   "asset_id": "e28-078-p078",
+   "asset_id": "e28-078-p061",
    "asset": {
-    "file": "p078.jpg"
+    "file": "p061.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -3274,7 +3274,7 @@
      "tyTo": 3
     },
     "card": {
-     "title": "P081",
+     "title": "NO CEILING",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -3283,9 +3283,9 @@
      "out": 3.74
     }
    },
-   "asset_id": "e28-079-p081",
+   "asset_id": "e28-079-p118-capitolhall",
    "asset": {
-    "file": "p081.jpg"
+    "file": "p118-capitolhall.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -3316,7 +3316,7 @@
      "tyTo": -3
     },
     "card": {
-     "title": "P087",
+     "title": "LATER CONGRESSES",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -3325,9 +3325,9 @@
      "out": 12.38
     }
    },
-   "asset_id": "e28-080-p087",
+   "asset_id": "e28-080-p112-bonus",
    "asset": {
-    "file": "p087.jpg"
+    "file": "p112-bonus.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -3358,7 +3358,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P098",
+     "title": "CENTRAL REVENUE",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -3367,11 +3367,11 @@
      "out": 6.3
     }
    },
-   "asset_id": "e28-081-p098",
+   "asset_id": "e28-081-d40-revenue-share",
    "asset": {
-    "file": "p098.jpg"
+    "file": "d40-revenue-share.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_82",
@@ -3399,7 +3399,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P077",
+     "title": "CHOSEN, STEP BY STEP",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -3408,9 +3408,9 @@
      "out": 5.38
     }
    },
-   "asset_id": "e28-082-p077",
+   "asset_id": "e28-082-p116-fdr",
    "asset": {
-    "file": "p077.jpg"
+    "file": "p116-fdr.jpg"
    },
    "credit": "Wikimedia Commons / Library of Congress"
   },
@@ -3441,7 +3441,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "P094",
+     "title": "NO LOCK ON THE DOOR",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -3450,11 +3450,11 @@
      "out": 7.22
     }
    },
-   "asset_id": "e28-083-p094",
+   "asset_id": "e28-083-d39-door",
    "asset": {
-    "file": "p094.jpg"
+    "file": "d39-door.jpg"
    },
-   "credit": "Wikimedia Commons / Library of Congress"
+   "credit": "Own work (Time And Ledger)"
   },
   {
    "shot_id": "E28_84",
@@ -3483,7 +3483,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "BONUS",
+     "title": "NEXT: BONUS ARMY",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -3492,11 +3492,11 @@
      "out": 8.87
     }
    },
-   "asset_id": "e28-084-d24-bonus",
+   "asset_id": "e28-084-p114-bonuscapitol",
    "asset": {
-    "file": "d24-bonus.jpg"
+    "file": "p114-bonuscapitol.jpg"
    },
-   "credit": "Own work (Time And Ledger)"
+   "credit": "Wikimedia Commons / Library of Congress"
   },
   {
    "shot_id": "E28_85",
