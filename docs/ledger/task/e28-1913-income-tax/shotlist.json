@@ -260,10 +260,7 @@
       {
        "text": "YEARS LATER",
        "sub": "PAYCHECK PART",
-       "icon": "dollar",
-       "value": 30,
-       "valueText": "30",
-       "claim": "C17"
+       "icon": "dollar"
       },
       {
        "text": "SECOND WORLD WAR",
@@ -1733,7 +1730,9 @@
         9.042,
         9.742
        ],
-       "claim": "C05"
+       "claim": "C05",
+       "value": 36,
+       "valueText": "36"
       }
      ],
      "reveal": [
@@ -2209,7 +2208,9 @@
         2.902,
         3.602
        ],
-       "claim": "C07"
+       "claim": "C07",
+       "value": 6,
+       "valueText": "6%"
       }
      ],
      "reveal": [
@@ -3290,7 +3291,9 @@
         2.32,
         3.02
        ],
-       "claim": "C11"
+       "claim": "C11",
+       "value": 77,
+       "valueText": "77%"
       },
       {
        "from": "1913",
@@ -3401,7 +3404,7 @@
       {
        "from": "1913",
        "to": "1914",
-       "label": "REVENUE ROSE $28M",
+       "label": "REVENUE ROSE",
        "cue": "E28_084",
        "anchor": "revenue rose from twenty-eight million dollars",
        "anchor_onset_s": 1.02,
@@ -3413,8 +3416,7 @@
        "reveal": [
         1.02,
         1.72
-       ],
-       "claim": "C08"
+       ]
       },
       {
        "from": "1918",
