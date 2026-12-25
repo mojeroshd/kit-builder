@@ -228,7 +228,7 @@ def timeline(sid, axis, events, source, title, milestones=None):
         _c = [round(w["start"] - s["start"], 3) for w in align_words
               if w["word"].lower() == _w and s["start"] - 0.3 <= w["start"] < s["end"]]
         if _c: at = max(0.05, min(_c, key=lambda c: abs(c - at)))
-        at = {"MILLION FORTY-FIVE": 2.38, "FORTY-FIVE": 5.3, "PERCENT RECORD": 1.06,
+        at = {"MILLION FORTY-FIVE": 2.38, "FORTY-FIVE": 6.52, "FIVE HUNDRED THOUSAND": 1.39, "PERCENT RECORD": 1.06,
               "VERY DIFFERENTLY": 5.14, "THAN POINT BILLION": 3.82, "THREE HUNDRED FIFTY": 6.2, "THIRTEEN MILLION": 7.26}.get(lb, at)
         if fr == to:
             y, m = (fr.split("-") + ["01"])[:2]
@@ -372,7 +372,7 @@ timeline("E28_37", ("1913","1914"),
          "IRS historical highlights", "1913 · THE WHOLE TAX")
 s = shots["E28_38"]; d = dur(s); at = onset(s, "Hull said")
 base("E28_38", "QuoteCard",
-     {"focal": {"x":0.5,"y":0.08},
+     {"focal": {"x":0.5,"y":0.15},
       "quote": {"text": "the wealth of the country should bear its just share",
                 "zone": "lower", "reveal": [at, round(at+0.4,3)], "out": d},
       "attribution": {"text": "CORDELL HULL · 1913", "reveal": [at, round(at+0.4,3)], "out": d}},
@@ -509,6 +509,23 @@ base("E28_84", "PhotoCard",
       "camera": {"scaleFrom":1.05,"scaleTo":1.18,"txFrom":-2,"txTo":2,"tyFrom":0,"tyTo":0},
       "card": {"title":"NEXT: BONUS ARMY","subline":"1932","reveal":[0.1,0.8],"out":d}},
      asset="p112-bonus.jpg")
+
+# pad portrait photo assets to 16:9 dark matte (cover-crop would blow up faces)
+PADDED = {}
+for s in shotlist["shots"]:
+    f = (s.get("asset") or {}).get("file")
+    if not f or s["template"] not in ("PhotoCard", "KineticStatement"): continue
+    im = Image.open(ASSETS/f).convert("RGB")
+    if im.size[0]/im.size[1] >= 1.3: continue
+    if f not in PADDED:
+        fg = im.resize((int(im.size[0]*1080/im.size[1]), 1080))
+        bg = Image.new("RGB", (1920, 1080), (26, 23, 19))
+        bg.paste(fg, ((1920-fg.size[0])//2, 0)); bg.save(ASSETS/f, quality=92)
+        PADDED[f] = fg.size[0]/1920
+    fo = s["props"].get("focal")
+    if fo:
+        wfrac = PADDED[f]
+        fo["x"] = round((1-wfrac)/2 + fo["x"]*wfrac, 3)
 
 # ---------- pool rebuild: only used assets ----------
 NEW = {

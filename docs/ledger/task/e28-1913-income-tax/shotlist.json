@@ -958,7 +958,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.477,
+     "x": 0.489,
      "y": 0.447
     },
     "camera": {
@@ -1427,7 +1427,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.53,
+     "x": 0.512,
      "y": 0.442
     },
     "camera": {
@@ -1816,7 +1816,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.413,
+     "x": 0.465,
      "y": 0.361
     },
     "camera": {
@@ -1900,7 +1900,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.501,
+     "x": 0.5,
      "y": 0.393
     },
     "camera": {
@@ -1941,7 +1941,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.488,
+     "x": 0.495,
      "y": 0.408
     },
     "camera": {
@@ -2179,7 +2179,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.222,
+     "x": 0.402,
      "y": 0.6
     },
     "camera": {
@@ -2231,15 +2231,15 @@
        "label": "FIVE HUNDRED THOUSAND",
        "cue": "E28_054",
        "anchor": "five hundred thousand dollars",
-       "anchor_onset_s": 0.3,
+       "anchor_onset_s": 1.39,
        "sync": {
         "cue": "E28_054",
         "word": "five",
-        "onset_s": 0.3
+        "onset_s": 1.39
        },
        "reveal": [
-        0.3,
-        1.0
+        1.39,
+        2.09
        ]
       },
       {
@@ -2450,7 +2450,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.08
+     "y": 0.15
     },
     "quote": {
      "text": "the wealth of the country should bear its just share",
@@ -2884,7 +2884,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.508,
+     "x": 0.505,
      "y": 0.43
     },
     "camera": {
@@ -3536,7 +3536,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.296,
+     "x": 0.367,
      "y": 0.524
     },
     "camera": {
@@ -3578,7 +3578,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.43,
+     "x": 0.47,
      "y": 0.397
     },
     "camera": {
@@ -3854,7 +3854,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.558,
+     "x": 0.523,
      "y": 0.426
     },
     "camera": {
@@ -3895,7 +3895,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.498,
+     "x": 0.499,
      "y": 0.4
     },
     "camera": {
@@ -4067,15 +4067,15 @@
        "label": "FORTY-FIVE",
        "cue": "E28_104",
        "anchor": "forty-five",
-       "anchor_onset_s": 5.3,
+       "anchor_onset_s": 6.52,
        "sync": {
         "cue": "E28_104",
         "word": "forty-five",
-        "onset_s": 5.3
+        "onset_s": 6.52
        },
        "reveal": [
-        5.3,
-        6.0
+        6.52,
+        6.92
        ]
       }
      ],
@@ -4411,7 +4411,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.438,
+     "x": 0.478,
      "y": 0.096
     },
     "camera": {
@@ -4581,7 +4581,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.504,
+     "x": 0.502,
      "y": 0.4
     },
     "camera": {
@@ -4975,7 +4975,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.437,
+     "x": 0.473,
      "y": 0.438
     },
     "camera": {
@@ -5353,7 +5353,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.443,
+     "x": 0.477,
      "y": 0.315
     },
     "camera": {
