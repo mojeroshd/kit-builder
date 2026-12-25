@@ -773,7 +773,7 @@
     },
     "diagram": {
      "layout": "chain",
-     "title": "18 YEARS OF TARIFFS",
+     "title": "TARIFFS",
      "titleAt": 0.1,
      "purpose": "flow",
      "nodes": [
@@ -784,7 +784,7 @@
       },
       {
        "text": "EVERYDAY GOODS",
-       "sub": "TAXED AT PURCHASE",
+       "sub": "TAXED TOO",
        "icon": "dollar"
       },
       {
