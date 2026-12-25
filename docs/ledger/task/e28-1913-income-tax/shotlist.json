@@ -392,9 +392,9 @@
       {
        "from": "1872",
        "to": "1873",
-       "label": "TAX EXPIRE 1872",
+       "label": "CONGRESS TAX EXPIRE",
        "cue": "E28_009",
-       "anchor": "let the tax expire",
+       "anchor": "Congress taxed incomes to pay for the war, then let the tax expire",
        "anchor_onset_s": 3.12,
        "sync": {
         "cue": "E28_009",
@@ -1663,9 +1663,9 @@
       {
        "from": "1913",
        "to": "1913-02",
-       "label": "ORDINARY LAW LIMITS",
+       "label": "ORDINARY LAW LIMIT",
        "cue": "E28_039",
-       "anchor": "ordinary law",
+       "anchor": "Every limit that made the first tax tiny would live in ordinary law",
        "anchor_onset_s": 2.702,
        "sync": {
         "cue": "E28_039",
@@ -1698,11 +1698,11 @@
        "from": "1913-02",
        "to": "1913-03",
        "label": "FEBRUARY DELAWARE",
-       "cue": "E28_039",
+       "cue": "E28_040",
        "anchor": "third of February, nineteen thirteen, Delaware became",
        "anchor_onset_s": 7.26,
        "sync": {
-        "cue": "E28_039",
+        "cue": "E28_040",
         "word": "february",
         "onset_s": 7.26
        },
