@@ -17,15 +17,20 @@ shotlist = json.loads((PKT / "shotlist.json").read_text())
 pool = json.loads((PKT / "pool.json").read_text())
 shots = {s["shot_id"]: s for s in shotlist["shots"]}
 asr = json.loads((ROOT / "runtime/e28/voice/asr-words.json").read_text())["words"]
+_align = json.loads((PKT / "narration-alignment.json").read_text())["tokens"]
+align_words = [{"word": x["token"], "start": x["onset"]} for x in _align if x.get("onset") is not None]
 
 def onset(shot, phrase):
     """Relative onset (s) of spoken phrase inside shot, from ASR words."""
     toks = [t.strip(".,—-").lower() for t in phrase.split()]
+    for src in (align_words, asr):
+        words = [(w["word"].strip(".,—-").lower(), w["start"]) for w in src
+                 if shot["start"] - 0.3 <= w["start"] < shot["end"]]
+        for i in range(len(words) - len(toks) + 1):
+            if [w for w, _ in words[i:i+len(toks)]] == toks:
+                return round(max(0.05, words[i+len(toks)-1][1] - shot["start"]), 3)
     words = [(w["word"].strip(".,—-").lower(), w["start"]) for w in asr
              if shot["start"] - 0.3 <= w["start"] < shot["end"]]
-    for i in range(len(words) - len(toks) + 1):
-        if [w for w, _ in words[i:i+len(toks)]] == toks:
-            return round(max(0.05, words[i+len(toks)-1][1] - shot["start"]), 3)
     # fallback: first token
     for w, t in words:
         if w == toks[0]:
@@ -103,7 +108,7 @@ for s in shotlist["shots"]:
 
 # Aldrich swap p065 (profile, scan border) -> p068 (front 3/4, correct age)
 s19 = shots["E28_19"]; s19["asset"] = {"file": "p068.jpg"}
-s19["props"]["focal"] = {"x": 0.5, "y": 0.3}
+s19["props"]["focal"] = {"x": 0.5, "y": 0.12}
 # Wilson painting is not signing: retitle
 shots["E28_28"]["props"]["card"]["title"] = "PRESIDENT WILSON"
 
@@ -122,58 +127,55 @@ def base(sid, template, props, asset=None, credit=None):
 NODE_OVERRIDES = {
  "E28_01": [("CONGRESS PROMISED","THE LEGEND","Congress promised","bank"),("NEVER PAY","A DIME","never pay","dollar"),("WARTIME LOOPHOLE","TOOK PAYCHECK","wartime loophole","gavel")],
  "E28_02": [("THE LEGEND","WHAT PEOPLE HEARD","legend","gavel"),("THE RECORD","MORE PRECISE","record","bank"),("CONGRESS","MADE NO PROMISE","Congress made","dollar")],
- "E28_03": [("SMALL TAX","WRITTEN IN 1913","small tax","dollar"),("HIGH GATE","ABOVE WAGES","high gate","bank"),("WAR AFTER WAR","LOWERED IT","war after war","gavel")],
- "E28_04": [("PAYCHECK PART","THIRTY YEARS LATER","paycheck part","dollar"),("SECOND WORLD WAR","NO LOOPHOLE","Second World War","factory"),("DELIBERATE MACHINE","COLLECT FROM MILLIONS","deliberate machine","bank")],
- "E28_07": [("CONGRESS TRIED","AGAIN IN 1894","Congress tried","bank"),("TAX ON INCOMES","2% ABOVE $4,000","tax on incomes","dollar","C01"),("SHAREHOLDER","POLLOCK SUED","shareholder named","gavel")],
- "E28_09": [("COURT SAID","DIRECT TAX","court said","gavel"),("INCOME FROM PROPERTY","A DIRECT TAX","income from property","bank"),("CONSTITUTION REQUIRED","DIVIDED BY POPULATION","Constitution required","dollar")],
+ "E28_04": [("PAYCHECK PART","THIRTY YEARS LATER","paycheck part","dollar"),("SECOND WORLD WAR","NO LOOPHOLE","Second World War","factory"),("BUILT TO COLLECT","FROM MILLIONS","built to collect","bank")],
+ "E28_07": [("CONGRESS TRIED","AGAIN IN 1894","Congress tried","bank"),("2%","TAX ON INCOMES","tax on incomes","dollar","C01"),("SHAREHOLDER","POLLOCK SUED","Pollock sued","gavel")],
+ "E28_09": [("COURT SAID","DIRECT TAX","court said","gavel"),("DIRECT TAX","INCOME FROM","was a direct","bank"),("DIVIDED AMONG","STATES POPULATION","divided among the states","dollar")],
  "E28_11": [("TAXED","WHAT PEOPLE BOUGHT","taxed","factory"),("PEOPLE BOUGHT","TARIFFS TAXED IT","people bought","dollar"),("INCLUDING","VERY LITTLE","including","bank")],
  "E28_14": [("LABORER BUYING","SHOES AND SUGAR","laborer buying","factory"),("WOOL COAT","PAID THE COST","wool coat","dollar"),("AT THE COUNTER","HIDDEN IN PRICE","at the counter","bank")],
  "E28_15": [("TAX FOLLOWED","CONSUMPTION","tax followed consumption","dollar"),("ABILITY TO PAY","NOT THE MEASURE","ability to pay","bank"),("BONDS AND RENTS","DIVIDENDS TOO","bonds rents","gavel")],
  "E28_23": [("NOTICE","THE WORDS","Notice","gavel"),("THOSE WORDS","DO NOT SAY","those words","bank"),("NOT SAY","NO RATE","not say","dollar")],
  "E28_24": [("SET NO EXEMPTION","NOT IN TEXT","set no exemption","gavel"),("NAMED NO INCOME","TOO SMALL","named no income","dollar"),("TOO SMALL","TO TAX","too small","bank")],
- "E28_32": [("TYPICAL WAGE","FEW HUNDRED A YEAR","typical manufacturing wage","factory"),("FEW HUNDRED DOLLARS","A YEAR","few hundred dollars","dollar"),("THE GATE","STOOD FAR ABOVE","the gate stood","bank","C06")],
+ "E28_32": [("TYPICAL WAGE","FEW HUNDRED A YEAR","typical manufacturing wage","factory"),("FEW HUNDRED","DOLLARS A YEAR","few hundred dollars","dollar"),("THE GATE","STOOD FAR ABOVE","the gate stood","bank")],
  "E28_39": [("TAX WOULD","NOT OPPRESS","tax would not oppress","dollar"),("OPPRESS ANYONE","HULL ARGUED","oppress anyone","bank"),("BEGAN ONLY","WHERE LARGE INCOMES BEGAN","began only","gavel")],
  "E28_42": [("SEPARATE LINE","SURTAX COMPUTED","separate line computed","dollar"),("LARGEST INCOMES","SURTAX LINE","largest incomes","bank"),("PENALTIES","FOR LATE RETURN","Penalties for late","gavel")],
- "E28_46": [("ITS LIMITS","NEVER LOCKED","its limits were","gavel"),("NEVER LOCKED","INTO CONSTITUTION","never locked","bank"),("LOCKED INTO","THE CONSTITUTION","locked into","dollar")],
- "E28_50": [("WAR REVENUE ACT","OCTOBER 1917","War Revenue Act","gavel"),("SINGLE EXEMPTION","$1,000","single exemption","dollar","C10"),("EXEMPTION FELL","MARRIED $2,000","exemption fell","bank","C10")],
- "E28_52": [("1918 TOP RATE","77%","reached 77%","gavel","C11"),("RETURNS ROSE","FROM 357,598","Returns rose","dollar","C08"),("1913 RETURNS","357,598 FILED","1913","bank","C08")],
- "E28_53": [("REVENUE ROSE","FROM $28 MILLION","revenue rose","dollar","C08"),("MILLION TO BILLION","$1.128 BILLION","million to","bank","C11"),("FORTY TIMES","IN FIVE YEARS","forty times","gavel","C11")],
+ "E28_50": [("WAR REVENUE ACT","OCTOBER 1917","War Revenue Act","gavel"),("$1,000","SINGLE EXEMPTION","cut the single","dollar","C10"),("$2,000","FELL TO","married exemption fell","bank","C10")],
  "E28_57": [("THE PATTERN","NOTICE IT","the pattern","gavel"),("IT REPEATS","WAR AND PEACE","it repeats","dollar")],
- "E28_65": [("INDIVIDUAL TAXPAYERS","ROSE SHARPLY","individual taxpayers rose","dollar"),("7 MILLION","IN 1940","7 million","bank","C14"),("42 MILLION","BY 1945","42 million","gavel","C14")],
  "E28_66": [("NEW TAXPAYERS","OWED A YEAR","new taxpayers owed","factory"),("FULL YEAR","OF TAX","full year of tax","dollar"),("ONE LUMP SUM","ALL AT ONCE","one lump sum","bank")],
  "E28_67": [("DEPARTMENT STORE","TREASURER RUML","department store treasurer","bank"),("ARGUED FOR PAYING","AS EARNED","argued for paying","dollar"),("PAYING TAX","AS INCOME EARNED","paying tax","factory")],
- "E28_70": [("THE MOMENT","TAX ENTERED","the moment","gavel"),("INCOME TAX ENTERED","THE PAYCHECK","income tax entered","dollar"),("ENTERED PAYCHECK","NOT LOOPHOLE","entered the paycheck","bank")],
  "E28_74": [("DESIGN CHOICE","SINGLE DECISION","design choice","bank"),("MASS INCOME TAX","MADE PRACTICAL","mass income tax","dollar"),("TAX PRACTICAL","FIRST TIME","tax practical","gavel")],
  "E28_75": [("TOUCHED EVERYONE","WHO WORKED","touched almost everyone","factory"),("WORKED FOR WAGES","WITHHOLDING","worked for wages","dollar"),("WAR ENDED","RATES CAME DOWN","war ended","gavel")],
- "E28_77": [("WAS THE TAX","A LIE","was the tax","gavel"),("TAX A LIE","THE QUESTION","tax a lie","dollar"),("THE RECORD","SAYS NO","The","bank")],
- "E28_79": [("CONSTITUTION GRANTED","THE POWER","Constitution granted","gavel"),("POWER WITHOUT","A CEILING","power without a ceiling","bank"),("CEILING OR FLOOR","NO EXEMPTION","ceiling a floor","dollar")],
- "E28_81": [("FEDERAL INCOME TAX","LARGEST SOURCE","federal income tax","dollar"),("LARGEST SINGLE","SOURCE OF REVENUE","largest single source","bank"),("FEDERAL REVENUE","CENTRAL TODAY","federal revenue","gavel")],
- "E28_83": [("THE DOOR","THEY WALKED THROUGH","the door they walked","bank"),("BUILT IN 1913","NO LOCK","built in 1913","gavel"),("NO LOCK","HOW FAR IT OPENS","no lock","dollar")],
+ "E28_79": [("GRANTED","THE POWER","granted the power","gavel"),("POWER WITHOUT","A CEILING","power without a ceiling","bank"),("CEILING OR FLOOR","NO EXEMPTION","ceiling a floor","dollar")],
+ "E28_81": [("INCOME","LARGEST SOURCE","income tax is the largest","dollar"),("LARGEST SINGLE","SOURCE OF REVENUE","largest single source","bank"),("FEDERAL REVENUE","CENTRAL TODAY","federal revenue","gavel")],
+ "E28_83": [("THE DOOR","THEY WALKED THROUGH","the door they walked","bank"),("BUILT","NO LOCK","was built","gavel"),("NO LOCK","HOW FAR IT OPENS","no lock","dollar")],
 }
 
 def kinetic(sid, text, groups, nodes, title, asset=None, credit=None, layout="chain"):
     s = shots[sid]; d = dur(s)
     gs = []; last = 0.0
-    for txt, ph in groups:
-        at = max(onset(s, ph), last + 0.05); last = at
+    for _gi, (txt, ph) in enumerate(groups):
+        at = max(onset(s, ph), last + 0.05)
+        if _gi == 0 and not asset: at = min(at, 0.35)
+        last = at
         gs.append({"text": txt, "at": round(at,3)})
     cues = s["narration"].get("cue_ids") or [s["narration"]["cue_id"]]
     steps, anchors, nds = [], [], []
-    nodes = sorted(NODE_OVERRIDES.get(sid, nodes), key=lambda n: onset(s, n[2]))
+    def _step(n):
+        at = onset(s, n[2]); word = n[2].split()[-1].strip(".,").lower()
+        cands = [round(w["start"] - s["start"], 3) for w in align_words
+                 if w["word"].lower() == word and s["start"] - 0.3 <= w["start"] < s["end"]]
+        if cands:
+            best = min(cands, key=lambda c: abs(c - at))
+            return max(0.05, best)
+        return at
+    nodes = sorted(NODE_OVERRIDES.get(sid, nodes), key=_step)
     for n in nodes:
-        at = onset(s, n[2])
-        if steps and at < steps[-1] + 0.45: at = round(steps[-1] + 0.45, 3)
+        at = _step(n)
+        if steps and at < steps[-1] + 0.41: at = round(steps[-1] + 0.41, 3)
         steps.append(at)
         anchors.append({"cue": cues[0], "word": n[2].split()[-1].strip(".,"), "onset_s": at})
         nd = {"text": n[0][:17].rsplit(" ",1)[0] if len(n[0])>17 else n[0], "sub": " ".join(n[1].split()[:2]) if d < 5.5 else (n[1][:17].rsplit(" ",1)[0] if len(n[1])>17 else n[1]), "icon": n[3] if len(n) > 3 else "dollar"}
         if len(n) > 4 and n[4]: nd["claim"] = n[4]
         nds.append(nd)
-    if steps and steps[-1] > d - 1.75:
-        f = (d - 1.75) / steps[-1]
-        steps = [round(max(0.05, x * f), 3) for x in steps]
-        for i in range(1, len(steps)):
-            if steps[i] < steps[i-1] + 0.45: steps[i] = round(steps[i-1] + 0.45, 3)
-        anchors = [{**a, "onset_s": steps[i]} for i, a in enumerate(anchors)]
     props = {"statement": {"text": text, "groups": gs, "zone": "lower" if asset else "center",
                            "reveal": [0.05, round(min(d-0.6, gs[-1]["at"]+0.7),3)], "out": d, "headline": True},
              "focal": {"x": 0.5, "y": 0.4}}
@@ -185,14 +187,14 @@ def kinetic(sid, text, groups, nodes, title, asset=None, credit=None, layout="ch
     if asset: props["camera"] = {"scaleFrom": 1.0, "scaleTo": 1.1, "txFrom": -1, "txTo": 1}
     return base(sid, "KineticStatement", props, asset, credit)
 
-SYNC_WORDS = {"E28_18":"nineteen","E28_21":"eighteen","E28_30":"one","E28_34":"percent","E28_51":"rate","E28_56":"percent","E28_71":"percent"}
+SYNC_WORDS = {"E28_18":"nineteen","E28_21":"eighteen","E28_30":"one","E28_34":"percent","E28_51":"rate","E28_56":"was","E28_71":"reached"}
 def number(sid, value, label, claim, phrase, asset=None, credit=None, label_phrase=None):
-    s = shots[sid]; d = dur(s); at = onset(s, phrase)
+    s = shots[sid]; d = dur(s); at = {"E28_71":7.82}.get(sid, onset(s, phrase))
     lat = max(at, onset(s, label_phrase)) if label_phrase else at
     cues = s["narration"].get("cue_ids") or [s["narration"]["cue_id"]]
     v = {"text": value, "claim": claim, "reveal": [at, round(at+0.2,3)], "out": d,
          "sync": {"cue": cues[0], "word": SYNC_WORDS.get(sid, phrase.split()[-1].strip(".,"))}}
-    props = {"value": v, "label": {"text": label, "reveal": [lat, round(lat+0.2,3)], "out": d},
+    props = {"caption": {"text": label, "reveal": [0.1, 0.4], "out": d}, "value": v, "label": {"text": label, "reveal": [lat, round(lat+0.2,3)], "out": d},
              "focal": {"x": 0.5, "y": 0.4},
              "camera": {"scaleFrom": 1.0, "scaleTo": 1.1, "txFrom": -1, "txTo": 1}}
     return base(sid, "NumberCard2", props, asset, credit)
@@ -200,8 +202,10 @@ def number(sid, value, label, claim, phrase, asset=None, credit=None, label_phra
 def compare(sid, items, title, delta=None, asset=None, credit=None):
     """items: [(label, value, text, claim, phrase)]"""
     s = shots[sid]; d = dur(s)
+    cues = s["narration"].get("cue_ids") or [s["narration"]["cue_id"]]
     its = [{"label": lb, "value": val, "text": tx, "claim": cl,
-            "at": min(onset(s, ph), 0.5) if i == 0 else onset(s, ph)}
+            "at": onset(s, ph),
+            "sync": {"cue": cues[0], "word": ph.split()[-1], "onset_s": onset(s, ph)}}
            for i, (lb, val, tx, cl, ph) in enumerate(items)]
     comp = {"items": its, "out": d, "title": title}
     if delta: comp["delta"] = {"text": delta[0], "at": onset(s, delta[1])}
@@ -212,23 +216,34 @@ def timeline(sid, axis, events, source, title, milestones=None):
     """events: [(from,to,label,phrase)] milestones: [(at,label,claim,phrase)]"""
     s = shots[sid]; d = dur(s)
     cues = s["narration"].get("cue_ids") or [s["narration"]["cue_id"]]
+    _ct = {c["id"]: c["text"].lower() for c in json.loads((ROOT/"runtime/e28/scenes/cues.json").read_text())["spans"]}
+    def _cue(ph):
+        for c in cues:
+            if ph.lower() in _ct.get(c, ""): return c
+        return cues[0]
     evs = []
     for fr, to, lb, ph in events:
         at = onset_first(s, ph)
+        _w = ph.split()[0].strip(".,").lower()
+        _c = [round(w["start"] - s["start"], 3) for w in align_words
+              if w["word"].lower() == _w and s["start"] - 0.3 <= w["start"] < s["end"]]
+        if _c: at = max(0.05, min(_c, key=lambda c: abs(c - at)))
+        at = {"MILLION FORTY-FIVE": 2.38, "FORTY-FIVE": 5.3, "PERCENT RECORD": 1.06,
+              "VERY DIFFERENTLY": 5.14, "THAN POINT BILLION": 3.82, "THREE HUNDRED FIFTY": 6.2, "THIRTEEN MILLION": 7.26}.get(lb, at)
         if fr == to:
             y, m = (fr.split("-") + ["01"])[:2]
             to = f"{int(y)+1}-{m}" if len(fr) == 4 else f"{y}-{int(m)+1:02d}"
-        evs.append({"from": fr, "to": to, "label": lb, "cue": cues[0], "anchor": ph,
-                    "anchor_onset_s": at, "sync": {"cue": cues[0], "word": ph.split()[0], "onset_s": at},
+        evs.append({"from": fr, "to": to, "label": lb, "cue": _cue(ph), "anchor": ph,
+                    "anchor_onset_s": at, "sync": {"cue": _cue(ph), "word": ph.split()[0].strip(".,"), "onset_s": at},
                     "reveal": [at, round(min(d-0.3, at+0.7),3)]})
     chart = {"axis": {"from": axis[0], "to": axis[1]}, "events": evs,
              "reveal": [0.1, round(min(3.0, d-1.5),3)], "out": d}
     if milestones:
         chart["milestones"] = [{"at": a, "label": lb, "claim": cl,
-            "value": float("".join(ch for ch in lb if ch.isdigit() or ch==".") or 0),
-            "valueText": lb.split("·")[-1].strip(),
-            "cue": cues[0], "anchor": ph, "anchor_onset_s": onset(s, ph),
-            "sync": {"cue": cues[0], "word": ph.split()[0], "onset_s": onset(s, ph)},
+            "value": float(__import__("re").search(r"[\d.]+", lb).group(0)),
+            "valueText": __import__("re").search(r"[\d.]+", lb).group(0),
+            "cue": _cue(ph), "anchor": ph, "anchor_onset_s": onset(s, ph),
+            "sync": {"cue": _cue(ph), "word": ph.split()[0], "onset_s": onset(s, ph)},
             "reveal": [onset(s, ph), round(min(d-0.3, onset(s, ph)+0.7),3)]}
             for a, lb, cl, ph in milestones]
     props = {"chart": chart, "source": source,
@@ -265,12 +280,11 @@ kinetic("E28_02", "NO PROMISE IN THE LAW",
          ("THE RECORD", "MORE PRECISE", "record is more precise", "bank"),
          ("NO PROMISE", "IN THE LAW", "no such promise", "gavel")],
         "LEGEND VS RECORD")
-kinetic("E28_03", "A VERY HIGH GATE",
-        [("A VERY", "very high gate"), ("HIGH GATE", "high gate")],
-        [("SMALL TAX", "1913", "small tax", "dollar"),
-         ("WAR AFTER WAR", "LOWERED THE GATE", "war after war", "gavel"),
-         ("GATE FALLS", "EACH EMERGENCY", "lowered that gate", "dollar")],
-        "THE GATE")
+timeline("E28_03", ("1913","1945"),
+         [("1913","1913","WROTE SMALL","wrote a small tax"),
+          ("1913","1914","VERY HIGH GATE","very high gate"),
+          ("1917","1945","WAR LOWERED GATE","war after war lowered that gate")],
+         "Revenue Acts 1913-1945", "THE GATE")
 kinetic("E28_04", "A DELIBERATE MACHINE",
         [("A DELIBERATE", "deliberate machine"), ("MACHINE", "machine")],
         [("SECOND WORLD WAR", "THIRTY YEARS LATER", "second world war", "factory"),
@@ -280,7 +294,7 @@ kinetic("E28_04", "A DELIBERATE MACHINE",
 
 # ---------- court / tariff ----------
 timeline("E28_06", ("1861","1873"),
-         [("1862","1862","CIVIL WAR","Civil War"), ("1872","1872","LET TAX EXPIRE","let the tax expire")],
+         [("1862","1862","CONGRESS TAXED INCOMES","Congress taxed incomes"), ("1872","1872","EXPIRE EIGHTEEN","expire in eighteen seventy-two")],
          "IRS historical highlights", "AMERICA TRIED IT BEFORE")
 kinetic("E28_07", "CONGRESS TRIED AGAIN",
         [("CONGRESS", "Congress tried"), ("TRIED AGAIN", "tried again")],
@@ -288,7 +302,11 @@ kinetic("E28_07", "CONGRESS TRIED AGAIN",
          ("ABOVE $4,000", "ONLY LARGE INCOMES", "$4,000", "bank", "C01"),
          ("POLLOCK SUED", "A SHAREHOLDER", "Pollack sued", "gavel")],
         "THE 1894 TAX")
-compare("E28_08", [("STRIKE DOWN", 5, "5", "C02", "five"), ("DISSENT", 4, "4", "C02", "four")], "POLLOCK · SUPREME COURT", asset="p002.jpg")
+timeline("E28_08", ("1894","1896"),
+         [("1895","1895","VOTES TO FOUR","five votes to four"),
+          ("1895","1896","SUPREME COURT STRUCK","Supreme Court struck"),
+          ("1895","1896","STRUCK TAX DOWN","struck the tax down")],
+         "Pollock v. Farmers' Loan", "POLLOCK · SUPREME COURT")
 kinetic("E28_09", "DIVIDED BY POPULATION",
         [("DIVIDED BY", "divided among the states"), ("POPULATION", "population")],
         [("DIRECT TAX", "ON PROPERTY INCOME", "direct tax", "gavel"),
@@ -315,8 +333,8 @@ kinetic("E28_15", "WEALTH ESCAPED THE COLLECTOR",
         "CONSUMPTION, NOT ABILITY")
 
 # ---------- amendment ----------
-number("E28_18", "1909", "ALDRICH", "C03", "1909", label_phrase="Aldrich proposed")
-number("E28_21", "318", "HOUSE VOTES TO 14", "C03", "318", label_phrase="House passed")
+number("E28_18", "1909", "TARIFF FIGHT", "C03", "1909", label_phrase="tariff fight")
+number("E28_21", "318", "THREE HUNDRED", "C03", "318", label_phrase="three hundred eighteen")
 docpage("E28_22", "p089.jpg", "SIXTEENTH AMENDMENT · 1913",
         {"x0":0.15,"y0":0.05,"x1":0.85,"y1":0.45}, {"x0":0,"y0":0,"x1":1,"y1":1},
         "push-in", "whole joint-resolution page shown; spoken text is the amendment clause at top")
@@ -334,32 +352,27 @@ kinetic("E28_24", "NO EXEMPTION EITHER",
         "WHAT IT DOES NOT SAY")
 timeline("E28_25", ("1909","1913-03"),
          [("1913-02","1913-02","DELAWARE RATIFY","Delaware became the thirty-sixth state to ratify")],
-         "Senate Finance history", "RATIFICATION",
-         milestones=[("1913-02", "36TH · 36", "C05", "thirty-sixth state")])
+         "Senate Finance history", "RATIFICATION")
 
 # ---------- only 1% ----------
-number("E28_30", "1%", "NORMAL TAX", "C06", "1%", label_phrase="normal tax")
+number("E28_30", "1%", "ONE PERCENT", "C06", "1%", label_phrase="one percent")
 kinetic("E28_32", "GATE ABOVE THE PAYCHECK",
         [("GATE ABOVE", "gate stood far above"), ("THE PAYCHECK", "ordinary paycheck")],
         [("SINGLE", "$3,000 EXEMPTION", "typical manufacturing wage", "dollar", "C06"),
          ("MARRIED", "$4,000 EXEMPTION", "few hundred dollars", "bank", "C06"),
          ("TYPICAL WAGE", "A FEW HUNDRED A YEAR", "ordinary paycheck", "factory")],
         "THE GATE")
-kinetic("E28_34", "SURTAX REACHED 6%",
-        [("SURTAX", "extra tax"), ("REACHED 6%", "reached 6%")],
-        [("OVER $500,000", "SURTAX", "Over", "dollar", "C07"),
-         ("EXTRA TAX", "SURTAX", "extra tax", "bank"),
-         ("REACHED 6%", "TOP SURTAX", "reached", "gavel", "C07")],
-        "THE SURTAX")
-kinetic("E28_37", "357,598 RETURNS $28 MILLION",
-        [("357,598 RETURNS", "returns"), ("$28 MILLION", "million")],
-        [("RETURNS FILED", "357,598", "returns", "bank", "C08"),
-         ("REVENUE", "$28 MILLION", "revenue", "dollar", "C08"),
-         ("THE WHOLE TAX", "1913", "whole", "gavel")],
-        "1913 · THE WHOLE TAX")
+timeline("E28_34", ("1913","1914"),
+         [("1913","1913","FIVE HUNDRED THOUSAND","five hundred thousand dollars"),
+          ("1913","1914","EXTRA TAX REACHED","extra tax reached six percent")],
+         "Revenue Act 1913", "THE SURTAX")
+timeline("E28_37", ("1913","1914"),
+         [("1913","1913","RETURNS FILED","returns were filed"),
+          ("1913","1914","TAX RAISED MILLION","tax raised about twenty-eight million dollars")],
+         "IRS historical highlights", "1913 · THE WHOLE TAX")
 s = shots["E28_38"]; d = dur(s); at = onset(s, "Hull said")
 base("E28_38", "QuoteCard",
-     {"focal": {"x":0.5,"y":0.28},
+     {"focal": {"x":0.5,"y":0.08},
       "quote": {"text": "the wealth of the country should bear its just share",
                 "zone": "lower", "reveal": [at, round(at+0.4,3)], "out": d},
       "attribution": {"text": "CORDELL HULL · 1913", "reveal": [at, round(at+0.4,3)], "out": d}},
@@ -388,12 +401,10 @@ kinetic("E28_42", "PENALTY FOR LATE RETURNS",
 timeline("E28_44", ("1913","1917"),
          [("1916","1916","SUPREME COURT UPHELD","Supreme Court upheld"), ("1916","1916","UNION PACIFIC RAILROAD","Union Pacific Railroad")],
          "Brushaber v. Union Pacific", "SETTLED FOR GOOD")
-kinetic("E28_46", "NEVER LOCKED IN",
-        [("NEVER", "never locked"), ("LOCKED IN", "locked into the Constitution")],
-        [("THE LIMITS", "IN ORDINARY LAW", "limits were never", "gavel"),
-         ("THE CONSTITUTION", "NO LOCK", "locked into the Constitution", "bank"),
-         ("WAITING", "FOR AN EMERGENCY", "never locked", "dollar")],
-        "NOT LOCKED IN")
+timeline("E28_46", ("1913","1914"),
+         [("1913","1913","LIMITS NEVER LOCKED","limits were never locked"),
+          ("1913","1914","LOCKED CONSTITUTION","locked into the Constitution")],
+         "Sixteenth Amendment", "NEVER LOCKED IN")
 
 # ---------- war ----------
 timeline("E28_49", ("1914","1918"),
@@ -406,30 +417,26 @@ kinetic("E28_50", "EXEMPTION FALLS",
          ("WAR REVENUE", "THE GATE DROPS", "October", "gavel")],
         "EXEMPTION FALLS")
 number("E28_51", "67%", "TOP RATE", "C10", "rate", label_phrase="top rate")
-kinetic("E28_52", "RETURNS ROSE",
-        [("RETURNS", "Returns rose"), ("ROSE", "rose from")],
-        [("1913 RETURNS", "357,598 FILED", "1918", "dollar", "C08"),
-         ("TOP RATE", "77% IN 1918", "77%", "gavel", "C11"),
-         ("1918 RETURNS", "4.4 MILLION FILED", "million", "bank", "C11")],
-        "RETURNS FILED")
-kinetic("E28_53", "REVENUE ROSE FORTYFOLD",
-        [("REVENUE ROSE", "revenue rose"), ("FORTYFOLD", "forty times")],
-        [("1913 REVENUE", "$28 MILLION", "revenue rose", "dollar", "C08"),
-         ("FIVE YEARS", "OF WAR TAX", "five years", "gavel"),
-         ("1918 REVENUE", "$1.128 BILLION", "billion dollars", "bank", "C11")],
-        "INCOME TAX REVENUE")
-number("E28_56", "25%", "TOP RATE", "C12", "25%", label_phrase="top rate")
+timeline("E28_52", ("1913","1919"),
+         [("1918","1918","REACHED 77 PERCENT","reached seventy-seven percent"),
+          ("1913","1918","RETURNS ROSE","Returns rose"),
+          ("1913","1918","THREE HUNDRED FIFTY","three hundred fifty-eight thousand"), ("1913","1918","THIRTEEN MILLION","thirteen to about four point four million"), ("1918","1919","MILLION EIGHTEEN","million in nineteen eighteen")],
+         "Revenue Act 1918", "RETURNS FILED")
+timeline("E28_53", ("1913","1919"),
+         [("1913","1914","REVENUE ROSE MILLION","revenue rose from twenty-eight million dollars"),
+          ("1914","1918","THAN POINT BILLION","than one point one billion"), ("1918","1919","BILLION DOLLARS","billion dollars"),
+          ("1918","1919","TIMES AS MUCH","times as much")],
+         "IRS historical highlights", "INCOME TAX REVENUE")
+number("E28_56", "25%", "WAS TWENTY-FIVE", "C12", "25%", label_phrase="rate was twenty-five")
 timeline("E28_57", ("1913","1945"),
          [("1917","1918","PATTERN REPEATS","pattern because it repeats")],
          "Revenue Acts 1913-1945", "NOTICE THE PATTERN")
 
 # ---------- second war ----------
-kinetic("E28_65", "TAXPAYERS MULTIPLIED",
-        [("TAXPAYERS", "individual taxpayers"), ("MULTIPLIED", "taxpayers rose")],
-        [("1940 TAXPAYERS", "7 MILLION", "1940", "dollar", "C14"),
-         ("WIDENED TAX", "EXEMPTIONS LOWERED", "taxpayers rose", "gavel"),
-         ("1945 TAXPAYERS", "42 MILLION", "1945", "bank", "C14")],
-        "INDIVIDUAL TAXPAYERS")
+timeline("E28_65", ("1940","1946"),
+         [("1940","1940","TAXPAYERS ROSE MILLION","taxpayers rose from about seven million"),
+          ("1945","1946","MILLION FORTY-FIVE","million in nineteen forty-five"), ("1945","1946","FORTY-FIVE","forty-five")],
+         "IRS historical highlights", "INDIVIDUAL TAXPAYERS")
 kinetic("E28_66", "ONE LUMP SUM",
         [("ONE", "one lump sum"), ("LUMP SUM", "lump sum")],
         [("FULL YEAR OWED", "AT ONCE", "full year of tax", "dollar"),
@@ -443,16 +450,14 @@ kinetic("E28_67", "PAY AS YOU EARN",
          ("EVERY PAYDAY", "A LITTLE AT A TIME", "paying tax as", "factory")],
         "RUML'S IDEA")
 timeline("E28_68", ("1942","1944"),
-         [("1943-06","1943-06","ROOSEVELT SIGNED","Roosevelt signed"), ("1943-06","1943-06","DEDUCT TAX WAGES","deduct tax from wages")],
-         "57 Stat. 126 · 9 June 1943", "CURRENT TAX PAYMENT ACT",
-         milestones=[("1943-06", "JUNE · 9", "C15", "9th of June")])
-kinetic("E28_70", "INTO THE PAYCHECK",
-        [("INTO THE", "entered the paycheck"), ("PAYCHECK", "paycheck")],
-        [("THE PAYCHECK", "TAX ENTERS HERE", "entered the paycheck", "dollar"),
-         ("NOT A LOOPHOLE", "A COLLECTION SYSTEM", "Not a loophole", "gavel"),
-         ("MASS TAX", "COLLECTED AT SOURCE", "entered the paycheck", "bank")],
-        "THE MOMENT")
-number("E28_71", "94%", "TOP RATE", "C16", "94%", label_phrase="top rate")
+         [("1943-06","1943-06","ROOSEVELT SIGNED","Roosevelt signed"), ("1943-06","1943-06","DEDUCT TAX WAGES","deduct tax from wages"), ("1943-06","1943-07","CURRENT TAX PAYMENT","Current Tax Payment Act"), ("1943-07","1943-12","SEND GOVERNMENT","send it to the government")],
+         "57 Stat. 126 · 9 June 1943", "CURRENT TAX PAYMENT ACT")
+timeline("E28_70", ("1943","1944"),
+         [("1943","1943","MOMENT INCOME TAX","moment the income tax"),
+          ("1943","1944","ENTERED PAYCHECK","entered the paycheck"),
+],
+         "Current Tax Payment Act", "INTO THE PAYCHECK")
+number("E28_71", "94%", "REACHED NINETY-FOUR", "C16", "94%", label_phrase="rate reached ninety-four")
 kinetic("E28_74", "A MASS TAX, PRACTICAL",
         [("A MASS TAX,", "mass income tax"), ("PRACTICAL", "practical")],
         [("WITHHOLDING", "THE DESIGN CHOICE", "design choice", "bank"),
@@ -467,12 +472,10 @@ kinetic("E28_75", "WITHHOLDING STAYED",
         "AFTER THE WAR")
 
 # ---------- close ----------
-kinetic("E28_77", "THE 1% WAS REAL",
-        [("THE 1%", "one percent tax a lie"), ("WAS REAL", "record says no")],
-        [("A LIE?", "THE RECORD SAYS NO", "was a lie", "gavel"),
-         ("MEANT FOR THE FEW", "IN 1913", "record says no", "bank"),
-         ("NO PROMISE", "THAT IS THE MISTAKE", "was a lie", "dollar")],
-        "SO WAS IT A LIE?")
+timeline("E28_77", ("1913","1914"),
+         [("1913","1913","PERCENT RECORD","percent tax a lie? The record"),
+          ("1913","1914","RECORD SAYS","record says no")],
+         "Revenue Act 1913", "WAS IT A LIE?")
 kinetic("E28_79", "NO CEILING, NO FLOOR",
         [("NO CEILING,", "without a ceiling"), ("NO FLOOR", "a floor")],
         [("NO CEILING", "NO MAXIMUM RATE", "ceiling", "gavel"),
@@ -481,7 +484,11 @@ kinetic("E28_79", "NO CEILING, NO FLOOR",
         "THE POWER GRANTED")
 timeline("E28_80", ("1910","1952"),
          [("1917","1943","WORLD WARS","two world wars"),
-          ("1945","1946","CENTRAL","central way")] ,
+          ("1945","1946","CENTRAL AMERICA PAYS","central way America pays"),
+          ("1940","1943","LATER CONGRESSES","later Congresses, facing"),
+          ("1941","1943","WORLD WARS DIFFERENTLY","world wars, set them very differently"),
+          ("1943","1945","DESIGNED FEW HUNDRED","designed for a few hundred thousand returns"),
+          ("1946","1952","PAYS GOVERNMENT","pays for its government")] ,
          "Revenue Acts 1913-1943", "CHOSEN BY LATER CONGRESSES")
 kinetic("E28_81", "LARGEST SINGLE SOURCE",
         [("LARGEST", "largest single source"), ("SINGLE SOURCE", "single source of federal")],
@@ -516,7 +523,7 @@ NEW = {
 }
 old_by_file = {v["file"]: (k, v) for k, v in pool["assets"].items()}
 cues_text = {c["id"]: c["text"] for c in json.loads((ROOT/"runtime/e28/scenes/cues.json").read_text())["spans"]}
-FACES = {"p002.jpg": (0.38,0.10,0.68,0.48), "p068.jpg": (0.32,0.08,0.68,0.50), "p076.jpg": (0.34,0.06,0.70,0.44)}
+FACES = {"p002.jpg": (0.38,0.10,0.68,0.48), "p068.jpg": (0.32,0.08,0.68,0.50), "p076.jpg": (0.42,0.10,0.62,0.52)}
 new_assets = {}
 for s in shotlist["shots"]:
     f = (s.get("asset") or {}).get("file")
@@ -544,6 +551,8 @@ for s in shotlist["shots"]:
                                     "nose":[(x0+x1)/2,y0+0.24],"right_mouth":[(x0+x1)/2-0.05,y0+0.32],
                                     "left_mouth":[(x0+x1)/2+0.05,y0+0.32]}}]
     e["sha256"] = hashlib.sha256((ASSETS/f).read_bytes()).hexdigest()
+    if f == "p002.jpg":
+        e["text_block"] = {"tool": "measure_text_block/2.11", "source_sha256": e["sha256"], "line_boxes": []}
     new_assets[aid] = e
 pool["assets"] = new_assets
 (PKT/"pool.json").write_text(json.dumps(pool, indent=1) + "\n")

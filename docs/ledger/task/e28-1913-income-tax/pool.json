@@ -42,57 +42,6 @@
    "subject": "Group of youngest workers in Irby Tobacco Factory, New Orleans. Very few youngsters there, and none under age.  Location: New Orleans, Louisiana.",
    "sha256": "2f053fa7e3c4c69091a33afcf1ef1872cf7cc17ebb5e67ae1c67e5d45d5126ea"
   },
-  "e28-bd-p002": {
-   "file": "p002.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Chief Justice Melville Fuller portrait, viewed",
-   "narration_line": "E28_08 \u2014 In eighteen ninety-five, by five votes to four, the Supreme Court struck the tax down.",
-   "credit": "Public domain",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AChief_Justice_Melville_Fuller%2C_The_Green_Bag_%281889%E2%80%931914%29%2C_Volume_01%2C_no_caption.jpg",
-   "subject": "Chief Justice Melville Fuller portrait",
-   "face": {
-    "x0": 0.38,
-    "y0": 0.1,
-    "x1": 0.68,
-    "y1": 0.48
-   },
-   "faces": [
-    {
-     "x0": 0.38,
-     "y0": 0.1,
-     "x1": 0.68,
-     "y1": 0.48,
-     "score": 0.9,
-     "landmarks": {
-      "right_eye": [
-       0.47000000000000003,
-       0.26
-      ],
-      "left_eye": [
-       0.5900000000000001,
-       0.26
-      ],
-      "nose": [
-       0.53,
-       0.33999999999999997
-      ],
-      "right_mouth": [
-       0.48000000000000004,
-       0.42000000000000004
-      ],
-      "left_mouth": [
-       0.5800000000000001,
-       0.42000000000000004
-      ]
-     }
-    }
-   ],
-   "sha256": "74c327755a7da1b47ff0a4b7c4a7040f316826f2c78e18e87ba0b3ebfe43b9c8"
-  },
   "e28-010-p083": {
    "file": "p083.jpg",
    "verdict": "PASS",
@@ -413,38 +362,38 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3APortrait_of_Cordell_Hull.jpg",
    "subject": "Portrait of Cordell Hull",
    "face": {
-    "x0": 0.34,
-    "y0": 0.06,
-    "x1": 0.7,
-    "y1": 0.44
+    "x0": 0.42,
+    "y0": 0.1,
+    "x1": 0.62,
+    "y1": 0.52
    },
    "faces": [
     {
-     "x0": 0.34,
-     "y0": 0.06,
-     "x1": 0.7,
-     "y1": 0.44,
+     "x0": 0.42,
+     "y0": 0.1,
+     "x1": 0.62,
+     "y1": 0.52,
      "score": 0.9,
      "landmarks": {
       "right_eye": [
        0.46,
-       0.22
+       0.26
       ],
       "left_eye": [
        0.5800000000000001,
-       0.22
+       0.26
       ],
       "nose": [
        0.52,
-       0.3
+       0.33999999999999997
       ],
       "right_mouth": [
        0.47000000000000003,
-       0.38
+       0.42000000000000004
       ],
       "left_mouth": [
        0.5700000000000001,
-       0.38
+       0.42000000000000004
       ]
      }
     }

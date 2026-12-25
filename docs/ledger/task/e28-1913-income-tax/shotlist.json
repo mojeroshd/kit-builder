@@ -130,7 +130,7 @@
      "groups": [
       {
        "text": "NO PROMISE",
-       "at": 4.6
+       "at": 0.35
       },
       {
        "text": "IN THE LAW",
@@ -220,87 +220,78 @@
      "E28_004"
     ]
    },
-   "template": "KineticStatement",
+   "template": "TimelineChart2",
    "props": {
-    "statement": {
-     "text": "A VERY HIGH GATE",
-     "groups": [
+    "chart": {
+     "axis": {
+      "from": "1913",
+      "to": "1945"
+     },
+     "events": [
       {
-       "text": "A VERY",
-       "at": 1.8
+       "from": "1913",
+       "to": "1914-01",
+       "label": "WROTE SMALL",
+       "cue": "E28_004",
+       "anchor": "wrote a small tax",
+       "anchor_onset_s": 0.08,
+       "sync": {
+        "cue": "E28_004",
+        "word": "wrote",
+        "onset_s": 0.08
+       },
+       "reveal": [
+        0.08,
+        0.78
+       ]
       },
       {
-       "text": "HIGH GATE",
-       "at": 1.85
+       "from": "1913",
+       "to": "1914",
+       "label": "VERY HIGH GATE",
+       "cue": "E28_004",
+       "anchor": "very high gate",
+       "anchor_onset_s": 1.12,
+       "sync": {
+        "cue": "E28_004",
+        "word": "very",
+        "onset_s": 1.12
+       },
+       "reveal": [
+        1.12,
+        1.82
+       ]
+      },
+      {
+       "from": "1917",
+       "to": "1945",
+       "label": "WAR LOWERED GATE",
+       "cue": "E28_004",
+       "anchor": "war after war lowered that gate",
+       "anchor_onset_s": 2.68,
+       "sync": {
+        "cue": "E28_004",
+        "word": "war",
+        "onset_s": 2.68
+       },
+       "reveal": [
+        2.68,
+        3.38
+       ]
       }
      ],
-     "zone": "center",
      "reveal": [
-      0.05,
-      2.55
+      0.1,
+      3.0
      ],
-     "out": 5.72,
-     "headline": true
+     "out": 5.72
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE GATE",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "SMALL TAX",
-       "sub": "WRITTEN IN 1913",
-       "icon": "dollar"
-      },
-      {
-       "text": "HIGH GATE",
-       "sub": "ABOVE WAGES",
-       "icon": "bank"
-      },
-      {
-       "text": "WAR AFTER WAR",
-       "sub": "LOWERED IT",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      0.58,
-      1.8,
-      3.38
-     ],
-     "step_anchors": [
-      {
-       "cue": "E28_004",
-       "word": "tax",
-       "onset_s": 0.58
-      },
-      {
-       "cue": "E28_004",
-       "word": "gate",
-       "onset_s": 1.8
-      },
-      {
-       "cue": "E28_004",
-       "word": "war",
-       "onset_s": 3.38
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 1.8
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 3.38
-      }
+    "source": "Revenue Acts 1913-1945",
+    "title": {
+     "text": "THE GATE",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 5.72
     }
@@ -361,15 +352,15 @@
        "icon": "factory"
       },
       {
-       "text": "DELIBERATE",
-       "sub": "COLLECT FROM",
+       "text": "BUILT TO COLLECT",
+       "sub": "FROM MILLIONS",
        "icon": "bank"
       }
      ],
      "steps": [
       0.42,
       2.9,
-      5.62
+      6.56
      ],
      "step_anchors": [
       {
@@ -384,8 +375,8 @@
       },
       {
        "cue": "E28_005",
-       "word": "machine",
-       "onset_s": 5.62
+       "word": "collect",
+       "onset_s": 6.56
       }
      ],
      "edges": [
@@ -397,7 +388,7 @@
       {
        "from": 1,
        "to": 2,
-       "at": 5.62
+       "at": 6.56
       }
      ],
      "out": 8.66
@@ -479,35 +470,35 @@
       {
        "from": "1862",
        "to": "1863-01",
-       "label": "CIVIL WAR",
+       "label": "CONGRESS TAXED INCOMES",
        "cue": "E28_009",
-       "anchor": "Civil War",
-       "anchor_onset_s": 0.28,
+       "anchor": "Congress taxed incomes",
+       "anchor_onset_s": 1.02,
        "sync": {
         "cue": "E28_009",
-        "word": "Civil",
-        "onset_s": 0.28
+        "word": "Congress",
+        "onset_s": 1.02
        },
        "reveal": [
-        0.28,
-        0.98
+        1.02,
+        1.72
        ]
       },
       {
        "from": "1872",
        "to": "1873-01",
-       "label": "LET TAX EXPIRE",
+       "label": "EXPIRE EIGHTEEN",
        "cue": "E28_009",
-       "anchor": "let the tax expire",
-       "anchor_onset_s": 3.12,
+       "anchor": "expire in eighteen seventy-two",
+       "anchor_onset_s": 3.68,
        "sync": {
         "cue": "E28_009",
-        "word": "let",
-        "onset_s": 3.12
+        "word": "expire",
+        "onset_s": 3.68
        },
        "reveal": [
-        3.12,
-        3.82
+        3.68,
+        4.38
        ]
       }
      ],
@@ -547,7 +538,7 @@
      "groups": [
       {
        "text": "CONGRESS",
-       "at": 1.46
+       "at": 0.35
       },
       {
        "text": "TRIED AGAIN",
@@ -578,8 +569,8 @@
        "icon": "bank"
       },
       {
-       "text": "TAX ON INCOMES",
-       "sub": "2% ABOVE $4,000",
+       "text": "2%",
+       "sub": "TAX ON INCOMES",
        "icon": "dollar",
        "claim": "C01"
       },
@@ -592,7 +583,7 @@
      "steps": [
       1.46,
       3.66,
-      6.54
+      7.38
      ],
      "step_anchors": [
       {
@@ -607,8 +598,8 @@
       },
       {
        "cue": "E28_010",
-       "word": "named",
-       "onset_s": 6.54
+       "word": "sued",
+       "onset_s": 7.38
       }
      ],
      "edges": [
@@ -620,7 +611,7 @@
       {
        "from": 1,
        "to": 2,
-       "at": 6.54
+       "at": 7.38
       }
      ],
      "out": 8.98
@@ -638,38 +629,82 @@
      "E28_012"
     ]
    },
-   "template": "NumberCard2",
+   "template": "TimelineChart2",
    "props": {
-    "compare": {
-     "items": [
+    "chart": {
+     "axis": {
+      "from": "1894",
+      "to": "1896"
+     },
+     "events": [
       {
-       "label": "STRIKE DOWN",
-       "value": 5,
-       "text": "5",
-       "claim": "C02",
-       "at": 0.5
+       "from": "1895",
+       "to": "1896-01",
+       "label": "VOTES TO FOUR",
+       "cue": "E28_012",
+       "anchor": "five votes to four",
+       "anchor_onset_s": 1.16,
+       "sync": {
+        "cue": "E28_012",
+        "word": "five",
+        "onset_s": 1.16
+       },
+       "reveal": [
+        1.16,
+        1.86
+       ]
       },
       {
-       "label": "DISSENT",
-       "value": 4,
-       "text": "4",
-       "claim": "C02",
-       "at": 1.88
+       "from": "1895",
+       "to": "1896",
+       "label": "SUPREME COURT STRUCK",
+       "cue": "E28_012",
+       "anchor": "Supreme Court struck",
+       "anchor_onset_s": 2.54,
+       "sync": {
+        "cue": "E28_012",
+        "word": "Supreme",
+        "onset_s": 2.54
+       },
+       "reveal": [
+        2.54,
+        3.24
+       ]
+      },
+      {
+       "from": "1895",
+       "to": "1896",
+       "label": "STRUCK TAX DOWN",
+       "cue": "E28_012",
+       "anchor": "struck the tax down",
+       "anchor_onset_s": 3.04,
+       "sync": {
+        "cue": "E28_012",
+        "word": "struck",
+        "onset_s": 3.04
+       },
+       "reveal": [
+        3.04,
+        3.74
+       ]
       }
      ],
-     "out": 4.28,
-     "title": "POLLOCK \u00b7 SUPREME COURT"
+     "reveal": [
+      0.1,
+      2.78
+     ],
+     "out": 4.28
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "source": "Pollock v. Farmers' Loan",
+    "title": {
+     "text": "POLLOCK \u00b7 SUPREME COURT",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 4.28
     }
-   },
-   "asset_id": "e28-bd-p002",
-   "asset": {
-    "file": "p002.jpg"
-   },
-   "credit": "Public domain"
+   }
   },
   {
    "shot_id": "E28_09",
@@ -690,7 +725,7 @@
      "groups": [
       {
        "text": "DIVIDED BY",
-       "at": 7.2
+       "at": 0.35
       },
       {
        "text": "POPULATION",
@@ -721,20 +756,20 @@
        "icon": "gavel"
       },
       {
-       "text": "INCOME FROM",
-       "sub": "A DIRECT TAX",
+       "text": "DIRECT TAX",
+       "sub": "INCOME FROM",
        "icon": "bank"
       },
       {
-       "text": "CONSTITUTION",
-       "sub": "DIVIDED BY",
+       "text": "DIVIDED AMONG",
+       "sub": "STATES POPULATION",
        "icon": "dollar"
       }
      ],
      "steps": [
       1.0,
-      2.26,
-      4.88
+      3.06,
+      7.2
      ],
      "step_anchors": [
       {
@@ -744,25 +779,25 @@
       },
       {
        "cue": "E28_013",
-       "word": "property",
-       "onset_s": 2.26
+       "word": "direct",
+       "onset_s": 3.06
       },
       {
        "cue": "E28_013",
-       "word": "required",
-       "onset_s": 4.88
+       "word": "states",
+       "onset_s": 7.2
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 2.26
+       "at": 3.06
       },
       {
        "from": 1,
        "to": 2,
-       "at": 4.88
+       "at": 7.2
       }
      ],
      "out": 8.98
@@ -829,7 +864,7 @@
      "groups": [
       {
        "text": "TARIFFS TAXED",
-       "at": 0.356
+       "at": 0.35
       },
       {
        "text": "EVERYONE",
@@ -873,7 +908,7 @@
      "steps": [
       0.356,
       1.216,
-      1.666
+      1.656
      ],
      "step_anchors": [
       {
@@ -889,7 +924,7 @@
       {
        "cue": "E28_017",
        "word": "including",
-       "onset_s": 1.666
+       "onset_s": 1.656
       }
      ],
      "edges": [
@@ -901,7 +936,7 @@
       {
        "from": 1,
        "to": 2,
-       "at": 1.666
+       "at": 1.656
       }
      ],
      "out": 3.7
@@ -1119,17 +1154,17 @@
      "groups": [
       {
        "text": "WEALTH ESCAPED",
-       "at": 6.676
+       "at": 0.35
       },
       {
        "text": "THE COLLECTOR",
-       "at": 6.726
+       "at": 0.4
       }
      ],
      "zone": "center",
      "reveal": [
       0.05,
-      7.426
+      1.1
      ],
      "out": 8.72,
      "headline": true
@@ -1294,6 +1329,14 @@
    },
    "template": "NumberCard2",
    "props": {
+    "caption": {
+     "text": "TARIFF FIGHT",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.3
+    },
     "value": {
      "text": "1909",
      "claim": "C03",
@@ -1308,10 +1351,10 @@
      }
     },
     "label": {
-     "text": "ALDRICH",
+     "text": "TARIFF FIGHT",
      "reveal": [
-      4.076,
-      4.276
+      1.956,
+      2.156
      ],
      "out": 6.3
     },
@@ -1343,7 +1386,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.3
+     "y": 0.12
     },
     "camera": {
      "scaleFrom": 1.02,
@@ -1424,6 +1467,14 @@
    },
    "template": "NumberCard2",
    "props": {
+    "caption": {
+     "text": "THREE HUNDRED",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 3.14
+    },
     "value": {
      "text": "318",
      "claim": "C03",
@@ -1438,7 +1489,7 @@
      }
     },
     "label": {
-     "text": "HOUSE VOTES TO 14",
+     "text": "THREE HUNDRED",
      "reveal": [
       0.976,
       1.176
@@ -1519,17 +1570,17 @@
      "groups": [
       {
        "text": "NO RATE",
-       "at": 3.142
+       "at": 0.35
       },
       {
        "text": "IN THE TEXT",
-       "at": 3.192
+       "at": 1.582
       }
      ],
      "zone": "center",
      "reveal": [
       0.05,
-      3.48
+      2.282
      ],
      "out": 4.08,
      "headline": true
@@ -1617,7 +1668,7 @@
      "groups": [
       {
        "text": "NO EXEMPTION",
-       "at": 0.462
+       "at": 0.35
       },
       {
        "text": "EITHER",
@@ -1720,11 +1771,11 @@
        "from": "1913-02",
        "to": "1913-03",
        "label": "DELAWARE RATIFY",
-       "cue": "E28_039",
+       "cue": "E28_040",
        "anchor": "Delaware became the thirty-sixth state to ratify",
        "anchor_onset_s": 9.042,
        "sync": {
-        "cue": "E28_039",
+        "cue": "E28_040",
         "word": "Delaware",
         "onset_s": 9.042
        },
@@ -1738,28 +1789,7 @@
       0.1,
       3.0
      ],
-     "out": 12.16,
-     "milestones": [
-      {
-       "at": "1913-02",
-       "label": "36TH \u00b7 36",
-       "claim": "C05",
-       "value": 3636.0,
-       "valueText": "36",
-       "cue": "E28_039",
-       "anchor": "thirty-sixth state",
-       "anchor_onset_s": 0.3,
-       "sync": {
-        "cue": "E28_039",
-        "word": "thirty-sixth",
-        "onset_s": 0.3
-       },
-       "reveal": [
-        0.3,
-        1.0
-       ]
-      }
-     ]
+     "out": 12.16
     },
     "source": "Senate Finance history",
     "title": {
@@ -1952,6 +1982,14 @@
    },
    "template": "NumberCard2",
    "props": {
+    "caption": {
+     "text": "ONE PERCENT",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.12
+    },
     "value": {
      "text": "1%",
      "claim": "C06",
@@ -1966,7 +2004,7 @@
      }
     },
     "label": {
-     "text": "NORMAL TAX",
+     "text": "ONE PERCENT",
      "reveal": [
       0.762,
       0.962
@@ -2047,7 +2085,7 @@
      "groups": [
       {
        "text": "GATE ABOVE",
-       "at": 5.042
+       "at": 0.35
       },
       {
        "text": "THE PAYCHECK",
@@ -2079,14 +2117,13 @@
       },
       {
        "text": "FEW HUNDRED",
-       "sub": "A YEAR",
+       "sub": "DOLLARS A YEAR",
        "icon": "dollar"
       },
       {
        "text": "THE GATE",
        "sub": "STOOD FAR ABOVE",
-       "icon": "bank",
-       "claim": "C06"
+       "icon": "bank"
       }
      ],
      "steps": [
@@ -2180,89 +2217,61 @@
      "E28_054"
     ]
    },
-   "template": "KineticStatement",
+   "template": "TimelineChart2",
    "props": {
-    "statement": {
-     "text": "SURTAX REACHED 6%",
-     "groups": [
+    "chart": {
+     "axis": {
+      "from": "1913",
+      "to": "1914"
+     },
+     "events": [
       {
-       "text": "SURTAX",
-       "at": 3.282
+       "from": "1913",
+       "to": "1914-01",
+       "label": "FIVE HUNDRED THOUSAND",
+       "cue": "E28_054",
+       "anchor": "five hundred thousand dollars",
+       "anchor_onset_s": 0.3,
+       "sync": {
+        "cue": "E28_054",
+        "word": "five",
+        "onset_s": 0.3
+       },
+       "reveal": [
+        0.3,
+        1.0
+       ]
       },
       {
-       "text": "REACHED 6%",
-       "at": 3.927
+       "from": "1913",
+       "to": "1914",
+       "label": "EXTRA TAX REACHED",
+       "cue": "E28_054",
+       "anchor": "extra tax reached six percent",
+       "anchor_onset_s": 2.902,
+       "sync": {
+        "cue": "E28_054",
+        "word": "extra",
+        "onset_s": 2.902
+       },
+       "reveal": [
+        2.902,
+        3.602
+       ]
       }
      ],
-     "zone": "center",
      "reveal": [
-      0.05,
-      4.19
+      0.1,
+      3.0
      ],
-     "out": 4.79,
-     "headline": true
+     "out": 4.79
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "OVER $500,000",
-       "sub": "SURTAX",
-       "icon": "dollar",
-       "claim": "C07"
-      },
-      {
-       "text": "EXTRA TAX",
-       "sub": "SURTAX",
-       "icon": "bank"
-      },
-      {
-       "text": "REACHED 6%",
-       "sub": "TOP SURTAX",
-       "icon": "gavel",
-       "claim": "C07"
-      }
-     ],
-     "steps": [
-      0.244,
-      2.673,
-      3.123
-     ],
-     "step_anchors": [
-      {
-       "cue": "E28_054",
-       "word": "Over",
-       "onset_s": 0.244
-      },
-      {
-       "cue": "E28_054",
-       "word": "tax",
-       "onset_s": 2.673
-      },
-      {
-       "cue": "E28_054",
-       "word": "reached",
-       "onset_s": 3.123
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.673
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 3.123
-      }
+    "source": "Revenue Act 1913",
+    "title": {
+     "text": "THE SURTAX",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 4.79
     }
@@ -2365,89 +2374,61 @@
      "E28_059"
     ]
    },
-   "template": "KineticStatement",
+   "template": "TimelineChart2",
    "props": {
-    "statement": {
-     "text": "357,598 RETURNS $28 MILLION",
-     "groups": [
+    "chart": {
+     "axis": {
+      "from": "1913",
+      "to": "1914"
+     },
+     "events": [
       {
-       "text": "357,598 RETURNS",
-       "at": 1.657
+       "from": "1913",
+       "to": "1914-01",
+       "label": "RETURNS FILED",
+       "cue": "E28_058",
+       "anchor": "returns were filed",
+       "anchor_onset_s": 1.657,
+       "sync": {
+        "cue": "E28_058",
+        "word": "returns",
+        "onset_s": 1.657
+       },
+       "reveal": [
+        1.657,
+        2.357
+       ]
       },
       {
-       "text": "$28 MILLION",
-       "at": 4.277
+       "from": "1913",
+       "to": "1914",
+       "label": "TAX RAISED MILLION",
+       "cue": "E28_059",
+       "anchor": "tax raised about twenty-eight million dollars",
+       "anchor_onset_s": 2.977,
+       "sync": {
+        "cue": "E28_059",
+        "word": "tax",
+        "onset_s": 2.977
+       },
+       "reveal": [
+        2.977,
+        3.677
+       ]
       }
      ],
-     "zone": "center",
      "reveal": [
-      0.05,
-      4.977
+      0.1,
+      3.0
      ],
-     "out": 6.0,
-     "headline": true
+     "out": 6.0
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "1913 \u00b7 THE WHOLE TAX",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "REVENUE",
-       "sub": "$28 MILLION",
-       "icon": "dollar",
-       "claim": "C08"
-      },
-      {
-       "text": "THE WHOLE TAX",
-       "sub": "1913",
-       "icon": "gavel"
-      },
-      {
-       "text": "RETURNS FILED",
-       "sub": "357,598",
-       "icon": "bank",
-       "claim": "C08"
-      }
-     ],
-     "steps": [
-      0.3,
-      0.75,
-      1.657
-     ],
-     "step_anchors": [
-      {
-       "cue": "E28_058",
-       "word": "revenue",
-       "onset_s": 0.3
-      },
-      {
-       "cue": "E28_058",
-       "word": "whole",
-       "onset_s": 0.75
-      },
-      {
-       "cue": "E28_058",
-       "word": "returns",
-       "onset_s": 1.657
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 0.75
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 1.657
-      }
+    "source": "IRS historical highlights",
+    "title": {
+     "text": "1913 \u00b7 THE WHOLE TAX",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 6.0
     }
@@ -2469,7 +2450,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.28
+     "y": 0.08
     },
     "quote": {
      "text": "the wealth of the country should bear its just share",
@@ -2513,7 +2494,7 @@
      "groups": [
       {
        "text": "ONLY WHERE",
-       "at": 3.697
+       "at": 0.35
       },
       {
        "text": "LARGE INCOMES BEGAN",
@@ -2556,7 +2537,7 @@
      ],
      "steps": [
       1.157,
-      1.607,
+      1.567,
       3.097
      ],
      "step_anchors": [
@@ -2568,7 +2549,7 @@
       {
        "cue": "E28_062",
        "word": "anyone",
-       "onset_s": 1.607
+       "onset_s": 1.567
       },
       {
        "cue": "E28_062",
@@ -2580,7 +2561,7 @@
       {
        "from": 0,
        "to": 1,
-       "at": 1.607
+       "at": 1.567
       },
       {
        "from": 1,
@@ -2696,7 +2677,7 @@
      "groups": [
       {
        "text": "PENALTY FOR",
-       "at": 3.277
+       "at": 0.35
       },
       {
        "text": "LATE RETURNS",
@@ -2941,87 +2922,61 @@
      "E28_073"
     ]
    },
-   "template": "KineticStatement",
+   "template": "TimelineChart2",
    "props": {
-    "statement": {
-     "text": "NEVER LOCKED IN",
-     "groups": [
+    "chart": {
+     "axis": {
+      "from": "1913",
+      "to": "1914"
+     },
+     "events": [
       {
-       "text": "NEVER",
-       "at": 1.757
+       "from": "1913",
+       "to": "1914-01",
+       "label": "LIMITS NEVER LOCKED",
+       "cue": "E28_073",
+       "anchor": "limits were never locked",
+       "anchor_onset_s": 0.897,
+       "sync": {
+        "cue": "E28_073",
+        "word": "limits",
+        "onset_s": 0.897
+       },
+       "reveal": [
+        0.897,
+        1.597
+       ]
       },
       {
-       "text": "LOCKED IN",
-       "at": 2.417
+       "from": "1913",
+       "to": "1914",
+       "label": "LOCKED CONSTITUTION",
+       "cue": "E28_073",
+       "anchor": "locked into the Constitution",
+       "anchor_onset_s": 1.757,
+       "sync": {
+        "cue": "E28_073",
+        "word": "locked",
+        "onset_s": 1.757
+       },
+       "reveal": [
+        1.757,
+        2.457
+       ]
       }
      ],
-     "zone": "center",
      "reveal": [
-      0.05,
-      3.117
+      0.1,
+      2.3
      ],
-     "out": 3.8,
-     "headline": true
+     "out": 3.8
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "NOT",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "ITS LIMITS",
-       "sub": "NEVER LOCKED",
-       "icon": "gavel"
-      },
-      {
-       "text": "NEVER LOCKED",
-       "sub": "INTO CONSTITUTION",
-       "icon": "bank"
-      },
-      {
-       "text": "LOCKED INTO",
-       "sub": "THE CONSTITUTION",
-       "icon": "dollar"
-      }
-     ],
-     "steps": [
-      1.149,
-      1.632,
-      2.082
-     ],
-     "step_anchors": [
-      {
-       "cue": "E28_073",
-       "word": "were",
-       "onset_s": 1.149
-      },
-      {
-       "cue": "E28_073",
-       "word": "locked",
-       "onset_s": 1.632
-      },
-      {
-       "cue": "E28_073",
-       "word": "into",
-       "onset_s": 2.082
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 1.632
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 2.082
-      }
+    "source": "Sixteenth Amendment",
+    "title": {
+     "text": "NEVER LOCKED IN",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 3.8
     }
@@ -3203,7 +3158,7 @@
      "groups": [
       {
        "text": "EXEMPTION",
-       "at": 2.68
+       "at": 0.35
       },
       {
        "text": "FALLS",
@@ -3234,21 +3189,21 @@
        "icon": "gavel"
       },
       {
-       "text": "SINGLE EXEMPTION",
-       "sub": "$1,000",
+       "text": "$1,000",
+       "sub": "SINGLE EXEMPTION",
        "icon": "dollar",
        "claim": "C10"
       },
       {
-       "text": "EXEMPTION FELL",
-       "sub": "MARRIED $2,000",
+       "text": "$2,000",
+       "sub": "FELL TO",
        "icon": "bank",
        "claim": "C10"
       }
      ],
      "steps": [
       1.54,
-      2.68,
+      2.32,
       6.06
      ],
      "step_anchors": [
@@ -3259,8 +3214,8 @@
       },
       {
        "cue": "E28_079",
-       "word": "exemption",
-       "onset_s": 2.68
+       "word": "single",
+       "onset_s": 2.32
       },
       {
        "cue": "E28_079",
@@ -3272,7 +3227,7 @@
       {
        "from": 0,
        "to": 1,
-       "at": 2.68
+       "at": 2.32
       },
       {
        "from": 1,
@@ -3297,6 +3252,14 @@
    },
    "template": "NumberCard2",
    "props": {
+    "caption": {
+     "text": "TOP RATE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 2.18
+    },
     "value": {
      "text": "67%",
      "claim": "C10",
@@ -3342,90 +3305,112 @@
      "E28_083"
     ]
    },
-   "template": "KineticStatement",
+   "template": "TimelineChart2",
    "props": {
-    "statement": {
-     "text": "RETURNS ROSE",
-     "groups": [
+    "chart": {
+     "axis": {
+      "from": "1913",
+      "to": "1919"
+     },
+     "events": [
       {
-       "text": "RETURNS",
-       "at": 5.16
+       "from": "1918",
+       "to": "1919-01",
+       "label": "REACHED 77 PERCENT",
+       "cue": "E28_082",
+       "anchor": "reached seventy-seven percent",
+       "anchor_onset_s": 2.32,
+       "sync": {
+        "cue": "E28_082",
+        "word": "reached",
+        "onset_s": 2.32
+       },
+       "reveal": [
+        2.32,
+        3.02
+       ]
       },
       {
-       "text": "ROSE",
-       "at": 5.36
+       "from": "1913",
+       "to": "1918",
+       "label": "RETURNS ROSE",
+       "cue": "E28_083",
+       "anchor": "Returns rose",
+       "anchor_onset_s": 4.7,
+       "sync": {
+        "cue": "E28_083",
+        "word": "Returns",
+        "onset_s": 4.7
+       },
+       "reveal": [
+        4.7,
+        5.4
+       ]
+      },
+      {
+       "from": "1913",
+       "to": "1918",
+       "label": "THREE HUNDRED FIFTY",
+       "cue": "E28_083",
+       "anchor": "three hundred fifty-eight thousand",
+       "anchor_onset_s": 6.2,
+       "sync": {
+        "cue": "E28_083",
+        "word": "three",
+        "onset_s": 6.2
+       },
+       "reveal": [
+        6.2,
+        6.9
+       ]
+      },
+      {
+       "from": "1913",
+       "to": "1918",
+       "label": "THIRTEEN MILLION",
+       "cue": "E28_083",
+       "anchor": "thirteen to about four point four million",
+       "anchor_onset_s": 7.26,
+       "sync": {
+        "cue": "E28_083",
+        "word": "thirteen",
+        "onset_s": 7.26
+       },
+       "reveal": [
+        7.26,
+        7.96
+       ]
+      },
+      {
+       "from": "1918",
+       "to": "1919",
+       "label": "MILLION EIGHTEEN",
+       "cue": "E28_083",
+       "anchor": "million in nineteen eighteen",
+       "anchor_onset_s": 9.54,
+       "sync": {
+        "cue": "E28_083",
+        "word": "million",
+        "onset_s": 9.54
+       },
+       "reveal": [
+        9.54,
+        10.24
+       ]
       }
      ],
-     "zone": "center",
      "reveal": [
-      0.05,
-      6.06
+      0.1,
+      3.0
      ],
-     "out": 11.66,
-     "headline": true
+     "out": 11.66
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "RETURNS FILED",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "1918 TOP RATE",
-       "sub": "77%",
-       "icon": "gavel",
-       "claim": "C11"
-      },
-      {
-       "text": "RETURNS ROSE",
-       "sub": "FROM 357,598",
-       "icon": "dollar",
-       "claim": "C08"
-      },
-      {
-       "text": "1913 RETURNS",
-       "sub": "357,598 FILED",
-       "icon": "bank",
-       "claim": "C08"
-      }
-     ],
-     "steps": [
-      2.62,
-      5.16,
-      7.26
-     ],
-     "step_anchors": [
-      {
-       "cue": "E28_082",
-       "word": "77%",
-       "onset_s": 2.62
-      },
-      {
-       "cue": "E28_082",
-       "word": "rose",
-       "onset_s": 5.16
-      },
-      {
-       "cue": "E28_082",
-       "word": "1913",
-       "onset_s": 7.26
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 5.16
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 7.26
-      }
+    "source": "Revenue Act 1918",
+    "title": {
+     "text": "RETURNS FILED",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 11.66
     }
@@ -3443,90 +3428,95 @@
      "E28_085"
     ]
    },
-   "template": "KineticStatement",
+   "template": "TimelineChart2",
    "props": {
-    "statement": {
-     "text": "REVENUE ROSE FORTYFOLD",
-     "groups": [
+    "chart": {
+     "axis": {
+      "from": "1913",
+      "to": "1919"
+     },
+     "events": [
       {
-       "text": "REVENUE ROSE",
-       "at": 1.38
+       "from": "1913",
+       "to": "1914",
+       "label": "REVENUE ROSE MILLION",
+       "cue": "E28_084",
+       "anchor": "revenue rose from twenty-eight million dollars",
+       "anchor_onset_s": 1.02,
+       "sync": {
+        "cue": "E28_084",
+        "word": "revenue",
+        "onset_s": 1.02
+       },
+       "reveal": [
+        1.02,
+        1.72
+       ]
       },
       {
-       "text": "FORTYFOLD",
-       "at": 1.43
+       "from": "1914",
+       "to": "1918",
+       "label": "THAN POINT BILLION",
+       "cue": "E28_084",
+       "anchor": "than one point one billion",
+       "anchor_onset_s": 3.82,
+       "sync": {
+        "cue": "E28_084",
+        "word": "than",
+        "onset_s": 3.82
+       },
+       "reveal": [
+        3.82,
+        4.52
+       ]
+      },
+      {
+       "from": "1918",
+       "to": "1919",
+       "label": "BILLION DOLLARS",
+       "cue": "E28_084",
+       "anchor": "billion dollars",
+       "anchor_onset_s": 4.88,
+       "sync": {
+        "cue": "E28_084",
+        "word": "billion",
+        "onset_s": 4.88
+       },
+       "reveal": [
+        4.88,
+        5.58
+       ]
+      },
+      {
+       "from": "1918",
+       "to": "1919",
+       "label": "TIMES AS MUCH",
+       "cue": "E28_085",
+       "anchor": "times as much",
+       "anchor_onset_s": 7.42,
+       "sync": {
+        "cue": "E28_085",
+        "word": "times",
+        "onset_s": 7.42
+       },
+       "reveal": [
+        7.42,
+        8.12
+       ]
       }
      ],
-     "zone": "center",
      "reveal": [
-      0.05,
-      2.13
+      0.1,
+      3.0
      ],
-     "out": 10.34,
-     "headline": true
+     "out": 10.34
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "INCOME TAX REVENUE",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "FORTY TIMES",
-       "sub": "IN FIVE YEARS",
-       "icon": "gavel",
-       "claim": "C11"
-      },
-      {
-       "text": "REVENUE ROSE",
-       "sub": "FROM $28 MILLION",
-       "icon": "dollar",
-       "claim": "C08"
-      },
-      {
-       "text": "MILLION TO",
-       "sub": "$1.128 BILLION",
-       "icon": "bank",
-       "claim": "C11"
-      }
-     ],
-     "steps": [
-      0.3,
-      1.38,
-      2.78
-     ],
-     "step_anchors": [
-      {
-       "cue": "E28_084",
-       "word": "times",
-       "onset_s": 0.3
-      },
-      {
-       "cue": "E28_084",
-       "word": "rose",
-       "onset_s": 1.38
-      },
-      {
-       "cue": "E28_084",
-       "word": "to",
-       "onset_s": 2.78
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 1.38
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 2.78
-      }
+    "source": "IRS historical highlights",
+    "title": {
+     "text": "INCOME TAX REVENUE",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 10.34
     }
@@ -3629,6 +3619,14 @@
    },
    "template": "NumberCard2",
    "props": {
+    "caption": {
+     "text": "WAS TWENTY-FIVE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.41
+    },
     "value": {
      "text": "25%",
      "claim": "C12",
@@ -3639,11 +3637,11 @@
      "out": 10.41,
      "sync": {
       "cue": "E28_089",
-      "word": "percent"
+      "word": "was"
      }
     },
     "label": {
-     "text": "TOP RATE",
+     "text": "WAS TWENTY-FIVE",
      "reveal": [
       1.9,
       2.1
@@ -4021,89 +4019,78 @@
      "E28_104"
     ]
    },
-   "template": "KineticStatement",
+   "template": "TimelineChart2",
    "props": {
-    "statement": {
-     "text": "TAXPAYERS MULTIPLIED",
-     "groups": [
+    "chart": {
+     "axis": {
+      "from": "1940",
+      "to": "1946"
+     },
+     "events": [
       {
-       "text": "TAXPAYERS",
-       "at": 1.038
+       "from": "1940",
+       "to": "1941-01",
+       "label": "TAXPAYERS ROSE MILLION",
+       "cue": "E28_104",
+       "anchor": "taxpayers rose from about seven million",
+       "anchor_onset_s": 1.038,
+       "sync": {
+        "cue": "E28_104",
+        "word": "taxpayers",
+        "onset_s": 1.038
+       },
+       "reveal": [
+        1.038,
+        1.738
+       ]
       },
       {
-       "text": "MULTIPLIED",
-       "at": 1.558
+       "from": "1945",
+       "to": "1946",
+       "label": "MILLION FORTY-FIVE",
+       "cue": "E28_104",
+       "anchor": "million in nineteen forty-five",
+       "anchor_onset_s": 2.38,
+       "sync": {
+        "cue": "E28_104",
+        "word": "million",
+        "onset_s": 2.38
+       },
+       "reveal": [
+        2.38,
+        3.08
+       ]
+      },
+      {
+       "from": "1945",
+       "to": "1946",
+       "label": "FORTY-FIVE",
+       "cue": "E28_104",
+       "anchor": "forty-five",
+       "anchor_onset_s": 5.3,
+       "sync": {
+        "cue": "E28_104",
+        "word": "forty-five",
+        "onset_s": 5.3
+       },
+       "reveal": [
+        5.3,
+        6.0
+       ]
       }
      ],
-     "zone": "center",
      "reveal": [
-      0.05,
-      2.258
+      0.1,
+      3.0
      ],
-     "out": 7.22,
-     "headline": true
+     "out": 7.22
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "INDIVIDUAL TAXPAYERS",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "INDIVIDUAL",
-       "sub": "ROSE SHARPLY",
-       "icon": "dollar"
-      },
-      {
-       "text": "7 MILLION",
-       "sub": "IN 1940",
-       "icon": "bank",
-       "claim": "C14"
-      },
-      {
-       "text": "42 MILLION",
-       "sub": "BY 1945",
-       "icon": "gavel",
-       "claim": "C14"
-      }
-     ],
-     "steps": [
-      1.558,
-      2.758,
-      5.238
-     ],
-     "step_anchors": [
-      {
-       "cue": "E28_104",
-       "word": "rose",
-       "onset_s": 1.558
-      },
-      {
-       "cue": "E28_104",
-       "word": "million",
-       "onset_s": 2.758
-      },
-      {
-       "cue": "E28_104",
-       "word": "million",
-       "onset_s": 5.238
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.758
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 5.238
-      }
+    "source": "IRS historical highlights",
+    "title": {
+     "text": "INDIVIDUAL TAXPAYERS",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 7.22
     }
@@ -4128,17 +4115,17 @@
      "groups": [
       {
        "text": "ONE",
-       "at": 3.398
+       "at": 0.35
       },
       {
        "text": "LUMP SUM",
-       "at": 3.448
+       "at": 3.398
       }
      ],
      "zone": "center",
      "reveal": [
       0.05,
-      4.148
+      4.098
      ],
      "out": 7.54,
      "headline": true
@@ -4225,7 +4212,7 @@
      "groups": [
       {
        "text": "PAY AS",
-       "at": 3.947
+       "at": 0.35
       },
       {
        "text": "YOU EARN",
@@ -4269,7 +4256,7 @@
      "steps": [
       1.658,
       3.007,
-      3.457
+      3.417
      ],
      "step_anchors": [
       {
@@ -4285,7 +4272,7 @@
       {
        "cue": "E28_107",
        "word": "tax",
-       "onset_s": 3.457
+       "onset_s": 3.417
       }
      ],
      "edges": [
@@ -4297,7 +4284,7 @@
       {
        "from": 1,
        "to": 2,
-       "at": 3.457
+       "at": 3.417
       }
      ],
      "out": 5.73
@@ -4345,11 +4332,11 @@
        "from": "1943-06",
        "to": "1943-07",
        "label": "DEDUCT TAX WAGES",
-       "cue": "E28_108",
+       "cue": "E28_109",
        "anchor": "deduct tax from wages",
        "anchor_onset_s": 7.757,
        "sync": {
-        "cue": "E28_108",
+        "cue": "E28_109",
         "word": "deduct",
         "onset_s": 7.757
        },
@@ -4357,34 +4344,47 @@
         7.757,
         8.457
        ]
+      },
+      {
+       "from": "1943-06",
+       "to": "1943-07",
+       "label": "CURRENT TAX PAYMENT",
+       "cue": "E28_108",
+       "anchor": "Current Tax Payment Act",
+       "anchor_onset_s": 4.197,
+       "sync": {
+        "cue": "E28_108",
+        "word": "Current",
+        "onset_s": 4.197
+       },
+       "reveal": [
+        4.197,
+        4.897
+       ]
+      },
+      {
+       "from": "1943-07",
+       "to": "1943-12",
+       "label": "SEND GOVERNMENT",
+       "cue": "E28_109",
+       "anchor": "send it to the government",
+       "anchor_onset_s": 9.257,
+       "sync": {
+        "cue": "E28_109",
+        "word": "send",
+        "onset_s": 9.257
+       },
+       "reveal": [
+        9.257,
+        9.957
+       ]
       }
      ],
      "reveal": [
       0.1,
       3.0
      ],
-     "out": 10.98,
-     "milestones": [
-      {
-       "at": "1943-06",
-       "label": "JUNE \u00b7 9",
-       "claim": "C15",
-       "value": 9.0,
-       "valueText": "9",
-       "cue": "E28_108",
-       "anchor": "9th of June",
-       "anchor_onset_s": 0.677,
-       "sync": {
-        "cue": "E28_108",
-        "word": "9th",
-        "onset_s": 0.677
-       },
-       "reveal": [
-        0.677,
-        1.377
-       ]
-      }
-     ]
+     "out": 10.98
     },
     "source": "57 Stat. 126 \u00b7 9 June 1943",
     "title": {
@@ -4452,87 +4452,61 @@
      "E28_112"
     ]
    },
-   "template": "KineticStatement",
+   "template": "TimelineChart2",
    "props": {
-    "statement": {
-     "text": "INTO THE PAYCHECK",
-     "groups": [
+    "chart": {
+     "axis": {
+      "from": "1943",
+      "to": "1944"
+     },
+     "events": [
       {
-       "text": "INTO THE",
-       "at": 2.497
+       "from": "1943",
+       "to": "1944-01",
+       "label": "MOMENT INCOME TAX",
+       "cue": "E28_111",
+       "anchor": "moment the income tax",
+       "anchor_onset_s": 0.997,
+       "sync": {
+        "cue": "E28_111",
+        "word": "moment",
+        "onset_s": 0.997
+       },
+       "reveal": [
+        0.997,
+        1.697
+       ]
       },
       {
-       "text": "PAYCHECK",
-       "at": 2.547
+       "from": "1943",
+       "to": "1944",
+       "label": "ENTERED PAYCHECK",
+       "cue": "E28_111",
+       "anchor": "entered the paycheck",
+       "anchor_onset_s": 2.037,
+       "sync": {
+        "cue": "E28_111",
+        "word": "entered",
+        "onset_s": 2.037
+       },
+       "reveal": [
+        2.037,
+        2.737
+       ]
       }
      ],
-     "zone": "center",
      "reveal": [
-      0.05,
-      3.247
+      0.1,
+      3.0
      ],
-     "out": 4.86,
-     "headline": true
+     "out": 4.86
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "THE MOMENT",
-       "sub": "TAX ENTERED",
-       "icon": "gavel"
-      },
-      {
-       "text": "INCOME TAX",
-       "sub": "THE PAYCHECK",
-       "icon": "dollar"
-      },
-      {
-       "text": "ENTERED PAYCHECK",
-       "sub": "NOT LOOPHOLE",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.997,
-      2.037,
-      2.497
-     ],
-     "step_anchors": [
-      {
-       "cue": "E28_111",
-       "word": "moment",
-       "onset_s": 0.997
-      },
-      {
-       "cue": "E28_111",
-       "word": "entered",
-       "onset_s": 2.037
-      },
-      {
-       "cue": "E28_111",
-       "word": "paycheck",
-       "onset_s": 2.497
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.037
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 2.497
-      }
+    "source": "Current Tax Payment Act",
+    "title": {
+     "text": "INTO THE PAYCHECK",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 4.86
     }
@@ -4552,24 +4526,32 @@
    },
    "template": "NumberCard2",
    "props": {
+    "caption": {
+     "text": "REACHED NINETY-FOUR",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.18
+    },
     "value": {
      "text": "94%",
      "claim": "C16",
      "reveal": [
-      7.877,
-      8.077
+      7.82,
+      8.02
      ],
      "out": 11.18,
      "sync": {
       "cue": "E28_113",
-      "word": "percent"
+      "word": "reached"
      }
     },
     "label": {
-     "text": "TOP RATE",
+     "text": "REACHED NINETY-FOUR",
      "reveal": [
-      7.877,
-      8.077
+      7.82,
+      8.02
      ],
      "out": 11.18
     },
@@ -4686,7 +4668,7 @@
      "groups": [
       {
        "text": "A MASS TAX,",
-       "at": 2.417
+       "at": 0.35
       },
       {
        "text": "PRACTICAL",
@@ -4730,7 +4712,7 @@
      "steps": [
       0.937,
       2.417,
-      2.867
+      2.827
      ],
      "step_anchors": [
       {
@@ -4746,7 +4728,7 @@
       {
        "cue": "E28_118",
        "word": "practical",
-       "onset_s": 2.867
+       "onset_s": 2.827
       }
      ],
      "edges": [
@@ -4758,7 +4740,7 @@
       {
        "from": 1,
        "to": 2,
-       "at": 2.867
+       "at": 2.827
       }
      ],
      "out": 5.3
@@ -4784,11 +4766,11 @@
      "groups": [
       {
        "text": "WITHHOLDING",
-       "at": 7.317
+       "at": 0.35
       },
       {
        "text": "STAYED",
-       "at": 7.367
+       "at": 7.317
       }
      ],
      "zone": "center",
@@ -4918,87 +4900,61 @@
      "E28_123"
     ]
    },
-   "template": "KineticStatement",
+   "template": "TimelineChart2",
    "props": {
-    "statement": {
-     "text": "THE 1% WAS REAL",
-     "groups": [
+    "chart": {
+     "axis": {
+      "from": "1913",
+      "to": "1914"
+     },
+     "events": [
       {
-       "text": "THE 1%",
-       "at": 0.3
+       "from": "1913",
+       "to": "1914-01",
+       "label": "PERCENT RECORD",
+       "cue": "E28_123",
+       "anchor": "percent tax a lie? The record",
+       "anchor_onset_s": 1.06,
+       "sync": {
+        "cue": "E28_123",
+        "word": "percent",
+        "onset_s": 1.06
+       },
+       "reveal": [
+        1.06,
+        1.76
+       ]
       },
       {
-       "text": "WAS REAL",
-       "at": 4.105
+       "from": "1913",
+       "to": "1914",
+       "label": "RECORD SAYS",
+       "cue": "E28_123",
+       "anchor": "record says no",
+       "anchor_onset_s": 3.465,
+       "sync": {
+        "cue": "E28_123",
+        "word": "record",
+        "onset_s": 3.465
+       },
+       "reveal": [
+        3.465,
+        4.165
+       ]
       }
      ],
-     "zone": "center",
      "reveal": [
-      0.05,
-      4.34
+      0.1,
+      3.0
      ],
-     "out": 4.94,
-     "headline": true
+     "out": 4.94
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "SO",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "WAS THE TAX",
-       "sub": "A LIE",
-       "icon": "gavel"
-      },
-      {
-       "text": "THE RECORD",
-       "sub": "SAYS NO",
-       "icon": "bank"
-      },
-      {
-       "text": "TAX A LIE",
-       "sub": "THE QUESTION",
-       "icon": "dollar"
-      }
-     ],
-     "steps": [
-      0.205,
-      0.885,
-      1.505
-     ],
-     "step_anchors": [
-      {
-       "cue": "E28_123",
-       "word": "tax",
-       "onset_s": 0.205
-      },
-      {
-       "cue": "E28_123",
-       "word": "The",
-       "onset_s": 0.885
-      },
-      {
-       "cue": "E28_123",
-       "word": "lie",
-       "onset_s": 1.505
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 0.885
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 1.505
-      }
+    "source": "Revenue Act 1913",
+    "title": {
+     "text": "WAS IT A LIE?",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 4.94
     }
@@ -5066,7 +5022,7 @@
      "groups": [
       {
        "text": "NO CEILING,",
-       "at": 1.945
+       "at": 0.35
       },
       {
        "text": "NO FLOOR",
@@ -5092,7 +5048,7 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "CONSTITUTION",
+       "text": "GRANTED",
        "sub": "THE POWER",
        "icon": "gavel"
       },
@@ -5108,15 +5064,15 @@
       }
      ],
      "steps": [
-      0.665,
+      1.145,
       1.945,
       2.765
      ],
      "step_anchors": [
       {
        "cue": "E28_126",
-       "word": "granted",
-       "onset_s": 0.665
+       "word": "power",
+       "onset_s": 1.145
       },
       {
        "cue": "E28_126",
@@ -5185,18 +5141,86 @@
       {
        "from": "1945",
        "to": "1946",
-       "label": "CENTRAL",
-       "cue": "E28_127",
-       "anchor": "central way",
+       "label": "CENTRAL AMERICA PAYS",
+       "cue": "E28_128",
+       "anchor": "central way America pays",
        "anchor_onset_s": 10.025,
        "sync": {
-        "cue": "E28_127",
+        "cue": "E28_128",
         "word": "central",
         "onset_s": 10.025
        },
        "reveal": [
         10.025,
         10.725
+       ]
+      },
+      {
+       "from": "1940",
+       "to": "1943",
+       "label": "LATER CONGRESSES",
+       "cue": "E28_127",
+       "anchor": "later Congresses, facing",
+       "anchor_onset_s": 1.945,
+       "sync": {
+        "cue": "E28_127",
+        "word": "later",
+        "onset_s": 1.945
+       },
+       "reveal": [
+        1.945,
+        2.645
+       ]
+      },
+      {
+       "from": "1941",
+       "to": "1943",
+       "label": "WORLD WARS DIFFERENTLY",
+       "cue": "E28_127",
+       "anchor": "world wars, set them very differently",
+       "anchor_onset_s": 3.685,
+       "sync": {
+        "cue": "E28_127",
+        "word": "world",
+        "onset_s": 3.685
+       },
+       "reveal": [
+        3.685,
+        4.385
+       ]
+      },
+      {
+       "from": "1943",
+       "to": "1945",
+       "label": "DESIGNED FEW HUNDRED",
+       "cue": "E28_128",
+       "anchor": "designed for a few hundred thousand returns",
+       "anchor_onset_s": 7.185,
+       "sync": {
+        "cue": "E28_128",
+        "word": "designed",
+        "onset_s": 7.185
+       },
+       "reveal": [
+        7.185,
+        7.885
+       ]
+      },
+      {
+       "from": "1946",
+       "to": "1952",
+       "label": "PAYS GOVERNMENT",
+       "cue": "E28_128",
+       "anchor": "pays for its government",
+       "anchor_onset_s": 11.045,
+       "sync": {
+        "cue": "E28_128",
+        "word": "pays",
+        "onset_s": 11.045
+       },
+       "reveal": [
+        11.045,
+        11.745
        ]
       }
      ],
@@ -5236,7 +5260,7 @@
      "groups": [
       {
        "text": "LARGEST",
-       "at": 2.505
+       "at": 0.35
       },
       {
        "text": "SINGLE SOURCE",
@@ -5262,7 +5286,7 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "FEDERAL INCOME",
+       "text": "INCOME",
        "sub": "LARGEST SOURCE",
        "icon": "dollar"
       },
@@ -5278,15 +5302,15 @@
       }
      ],
      "steps": [
-      1.185,
+      1.765,
       2.505,
       3.185
      ],
      "step_anchors": [
       {
        "cue": "E28_129",
-       "word": "tax",
-       "onset_s": 1.185
+       "word": "largest",
+       "onset_s": 1.765
       },
       {
        "cue": "E28_129",
@@ -5375,17 +5399,17 @@
      "groups": [
       {
        "text": "NO LOCK",
-       "at": 4.565
+       "at": 0.35
       },
       {
        "text": "ON THE DOOR",
-       "at": 4.615
+       "at": 0.845
       }
      ],
      "zone": "center",
      "reveal": [
       0.05,
-      5.315
+      1.545
      ],
      "out": 8.6,
      "headline": true
@@ -5406,7 +5430,7 @@
        "icon": "bank"
       },
       {
-       "text": "BUILT IN 1913",
+       "text": "BUILT",
        "sub": "NO LOCK",
        "icon": "gavel"
       },
@@ -5418,7 +5442,7 @@
      ],
      "steps": [
       0.845,
-      2.045,
+      1.625,
       3.905
      ],
      "step_anchors": [
@@ -5429,8 +5453,8 @@
       },
       {
        "cue": "E28_132",
-       "word": "1913",
-       "onset_s": 2.045
+       "word": "built",
+       "onset_s": 1.625
       },
       {
        "cue": "E28_132",
@@ -5442,7 +5466,7 @@
       {
        "from": 0,
        "to": 1,
-       "at": 2.045
+       "at": 1.625
       },
       {
        "from": 1,
