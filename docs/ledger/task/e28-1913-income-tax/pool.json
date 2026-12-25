@@ -54,7 +54,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3AJohn_Davison_Rockefeller%2C_1839-1937%2C_head-and-shoulders_portrait%2C_facing_left_LCCN2005683929.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AJohn_Davison_Rockefeller%2C_1839-1937%2C_head-and-shoulders_portrait%2C_facing_left_LCCN2005683929.jpg",
    "subject": "File:John Davison Rockefeller, 1839-1937, head-and-shoulders portrait, facing left LCCN2005683929.jpg",
-   "sha256": "b5a3af4b590b12131ffb2c6b2b1004800bfe8c8f287607b6065f8ed50cdced2d",
+   "sha256": "d5bd14dd886320cf28dd76a3330517aa28685437bac128e7253d92b8e34b41d9",
    "size_px": [
     1920,
     1080
@@ -169,7 +169,7 @@
    "license_provenance": "http://www.loc.gov/item/91784333/",
    "source_page_url": "http://www.loc.gov/item/91784333/",
    "subject": "[William Howard Taft, half-length portrait, facing right]",
-   "sha256": "5166ebf6d80a2a731715439942cf1929a21ba61b99657fe04f28832fb1bd92f5",
+   "sha256": "f21f69d1647e4cb33c014d04a60298bd986bc0d28fe77569557fcce81bb907fb",
    "size_px": [
     1920,
     1080
@@ -205,7 +205,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3ASenator_Philander_Chase_Knox%2C_half-length_portrait%2C_facing_left_LCCN2002722645.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASenator_Philander_Chase_Knox%2C_half-length_portrait%2C_facing_left_LCCN2002722645.jpg",
    "subject": "File:Senator Philander Chase Knox, half-length portrait, facing left LCCN2002722645.jpg",
-   "sha256": "d49178594a7c8787fd3d4ad78f0314927c5a67a3047518db1b525695e6477562",
+   "sha256": "a6226c1403c2251a0f48d1648b6b0747785554c9bd323e9def7e28b4f094d9b3",
    "size_px": [
     1920,
     1080
@@ -237,7 +237,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3APresident_Woodrow_Wilson_%281913%29.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3APresident_Woodrow_Wilson_%281913%29.jpg",
    "subject": "File:President Woodrow Wilson (1913).jpg",
-   "sha256": "5d57be2c6051d1b83bd892444db73dec37cdc7eb942d47de9b34a3174002ef76",
+   "sha256": "e122db9c3802194c8685edce28496d7f4a82074739c69dea0966f0c6cc564278",
    "size_px": [
     1689,
     950
@@ -255,7 +255,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3AHULL%2C_CORDELL._HONORABLE_LCCN2016856662.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AHULL%2C_CORDELL._HONORABLE_LCCN2016856662.jpg",
    "subject": "File:HULL, CORDELL. HONORABLE LCCN2016856662.jpg",
-   "sha256": "b394d95f0e55656d41713f40d39aa66dc1d7407efdb841ae5299967636e8bc23",
+   "sha256": "9d5868bed7daf869b78e0509cbe18ab56a28161dc876aa3fbd5e1ceb561d1ea8",
    "size_px": [
     1920,
     1080
@@ -498,7 +498,7 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File:MELLON,_ANDREW._SECRETARY_LCCN2016860985.jpg",
    "subject": "File:MELLON, ANDREW. SECRETARY LCCN2016860985.jpg",
    "narration_line": "E28_087 \u2014 Only the statute had changed, exactly as its text allowed.",
-   "sha256": "f02c031b6794deeed4e0f25387de7b92db92479a9fd3063668a5d08cd1c3264d",
+   "sha256": "2d43b1d1e9db3549939b63df4e31199e126e6de30ba524b598f5d04d5cab2813",
    "size_px": [
     1920,
     1080
@@ -626,24 +626,6 @@
    "subject": "Bethlehem Fairfield shipyard workers, 1943",
    "sha256": "3b2d444b399c2a141191914bfbc4dbfac34ecdc4ab142d138de58409257fb3da"
   },
-  "e28-069-p117-payroll": {
-   "file": "p117-payroll.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed individually 2026-12-25",
-   "credit": "Public domain",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:%22Buy_Now_For_The_Bigger_7th_War_Loan_Through_Payroll_Savings%22_-_NARA_-_513997.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:%22Buy_Now_For_The_Bigger_7th_War_Loan_Through_Payroll_Savings%22_-_NARA_-_513997.jpg",
-   "subject": "File:\"Buy Now For The Bigger 7th War Loan Through Payroll Savings\" - NARA - 513997.jpg",
-   "narration_line": "E28_110 \u2014 The withholding rate began at twenty percent of wages above the family exemption.",
-   "sha256": "da7bfc4322156dc8e96cd58e58baddda05984a52cb30590488f7da95bbdb8c59",
-   "size_px": [
-    1920,
-    1080
-   ]
-  },
   "e28-072-p015": {
    "file": "p015.jpg",
    "verdict": "PASS",
@@ -661,20 +643,6 @@
     1920,
     1080
    ]
-  },
-  "e28-073-p032": {
-   "file": "p032.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed individually 2026-12-25",
-   "credit": "Public domain",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AWorkers_arriving_at_the_Bethlehem_Fairfield_shipyard_8d15857v.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AWorkers_arriving_at_the_Bethlehem_Fairfield_shipyard_8d15857v.jpg",
-   "subject": "File:Workers arriving at the Bethlehem Fairfield shipyard 8d15857v.jpg",
-   "narration_line": "E28_116 \u2014 Employers became the government's collectors, unpaid and under penalty.",
-   "sha256": "5d081c369abd8b125cb0ce114079f2cc45cfabb469d2392cacef42823ee52ae7"
   },
   "e28-bd-p034": {
    "file": "p034.jpg",
@@ -706,7 +674,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3APresident_Woodrow_Wilson_portrait_December_2_1912.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3APresident_Woodrow_Wilson_portrait_December_2_1912.jpg",
    "subject": "File:President Woodrow Wilson portrait December 2 1912.jpg",
-   "sha256": "9bfa622127172c83934d3c6aab3dd6b27d5a7dd6e1d546a7b57aa1b284dd7f8e",
+   "sha256": "2dedd3ef7064f4bedaeb7c04e61d4a0aaf01f068ea91308a3c6ca0f89b2c389e",
    "size_px": [
     1920,
     1080
@@ -743,6 +711,20 @@
    "source_page_url": "https://www.loc.gov/pictures/item/2016827054/",
    "subject": "Bonus Army -42 B.E.F. Camp Anacostia D.C. 1932 LCCN2016827054",
    "sha256": "193e82e0f7f4996919fa0a7c890b1d94f632cfa38d66765b4ea094dcb2af156e"
+  },
+  "e28-bd-p120-workers": {
+   "file": "p120-workers.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Second shift workers leaving Bethlehem Fairfield shipyard, Baltimore, April 1943, viewed",
+   "narration_line": "E28_69 \u2014 The withholding rate began at twenty percent of wages above the family exemption.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Second_shift_workers_leaving_the_Bethlehem_Fairfield_shipyard_8d27834v.jpg",
+   "subject": "Second shift workers leaving the Bethlehem Fairfield shipyard, April 1943 (Marjory Collins, FSA/OWI)",
+   "sha256": "e50ed5ebe51463621e87c63021e7723f89672a71c8609e6516865597fddc2341"
   }
  },
  "arkivism_searched": "N",
