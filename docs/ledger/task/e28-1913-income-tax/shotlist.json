@@ -4511,24 +4511,24 @@
      "nodes": [
       {
        "text": "THE COLLECTORS",
-       "sub": "UNPAID, PENALTY",
+       "sub": "EMPLOYERS",
        "icon": "bank"
+      },
+      {
+       "text": "UNPAID",
+       "sub": "UNDER PENALTY",
+       "icon": "gavel"
       },
       {
        "text": "NEVER HELD",
        "sub": "THE MONEY",
        "icon": "dollar"
-      },
-      {
-       "text": "NEVER HAD TO",
-       "sub": "SAVE IT",
-       "icon": "factory"
       }
      ],
      "steps": [
       1.377,
-      5.437,
-      6.777
+      3.597,
+      5.437
      ],
      "step_anchors": [
       {
@@ -4538,25 +4538,25 @@
       },
       {
        "cue": "E28_116",
-       "word": "held",
-       "onset_s": 5.437
+       "word": "penalty",
+       "onset_s": 3.597
       },
       {
        "cue": "E28_116",
-       "word": "never",
-       "onset_s": 6.777
+       "word": "held",
+       "onset_s": 5.437
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 5.437
+       "at": 3.597
       },
       {
        "from": 1,
        "to": 2,
-       "at": 6.777
+       "at": 5.437
       }
      ],
      "out": 8.58
