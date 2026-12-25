@@ -147,7 +147,7 @@
       "artifact": "narration.md",
       "claim_verification": {
         "artifact": "claim-verification.json",
-        "sha256": "0a5dc1a3c76b7b0ff8576d794a85d5617efda477d53cba134064d015b9aee904"
+        "sha256": "68e5cf6373413f5e056008bc6b8ce0ab99683117b06dc0b3bd8a8b92fbc13e86"
       },
       "date": "2026-12-24",
       "evidence": {
@@ -182,7 +182,7 @@
       "prev_digest": "59f6baa1fe909a8517d215a0f9c9b1227b0b7f58728d7055f7d9aea0016d77f4",
       "recorded_by": "agent",
       "sealed_on": "2026-12-25T04:14:29+00:00",
-      "sha256": "d6a3728fa4cb233d01cb512f2818b70f39bf60daf60d1cde5f5217be54af34a9"
+      "sha256": "0a19f4bcd2eb2b5d9c7abefd08d38d02d9976b002c2d4faade9012802bc8d016"
     },
     "topic": {
       "artifact": "research-brief.md",
@@ -197,7 +197,7 @@
       "checks": {
         "narration_alignment": {
           "artifact": "narration-alignment.json",
-          "sha256": "3611d0c3a4c0730993741899ed0d1421575db81b2c39072ccda27ed741ff7d72"
+          "sha256": "155dee6afc2b9e41b286c63d5b5c754f932e7e4a11836e866189324328d761ef"
         },
         "repair_log": {
           "artifact": "build/repair-log.md",
@@ -227,11 +227,11 @@
           "status": "done"
         }
       },
-      "prev_digest": "2085ac44cec65b8d7978018d61cd22371d8909829f5052ea69b6327102996f53",
+      "prev_digest": "17cf876daeac3a5a167f9d6f4431ed5d3cdf3d9b8eaf55b1d103bc266c86b25a",
       "recorded_by": "agent",
       "sealed_on": "2026-12-25T04:16:42+00:00",
       "sha256": "3737698ead36bf2c5e832b8dd4303b1010751f4713b61f6d02effbf21f4a1c28"
     }
   },
-  "state_sha256": "09d2ae51638243e999703563686de7dbbbaadc96b46f203cb6249455567443f3"
+  "state_sha256": "ec1bc6be569e19f7346c1934db214007b57a6f76b84196a7d2690a102a936949"
 }
