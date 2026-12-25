@@ -552,7 +552,7 @@ shots["E28_82"]["props"]["focal"] = {"x": 0.49, "y": 0.425}
 # crowd/poster shots: focal must not aim at a small face (zoom materiality)
 shots["E28_31"]["props"]["focal"] = {"x": 0.35, "y": 0.55}
 shots["E28_69"]["props"]["focal"] = {"x": 0.5, "y": 0.35}
-shots["E28_69"]["props"]["camera"] = {"scaleFrom":1.0,"scaleTo":1.1,"txFrom":0,"txTo":0,"tyFrom":3,"tyTo":3}
+shots["E28_69"]["props"]["camera"] = {"scaleFrom":1.0,"scaleTo":1.12,"txFrom":-4,"txTo":4,"tyFrom":3,"tyTo":3}
 shots["E28_16"]["props"]["focal"] = {"x": 0.5, "y": 0.3}
 shots["E28_58"]["props"]["camera"] = {"scaleFrom":1.15,"scaleTo":1.3,"txFrom":0,"txTo":0,"tyFrom":6,"tyTo":6}
 

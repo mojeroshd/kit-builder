@@ -35959,9 +35959,9 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1.1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.12,
+      "txFrom": -4,
+      "txTo": 4,
       "tyFrom": 3,
       "tyTo": 3
      },
