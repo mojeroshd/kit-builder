@@ -55,34 +55,6 @@
    ],
    "bytes": 104753
   },
-  "e27-003-c012": {
-   "file": "e27-003-c012.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Ferdinand Pecora, circa 1933.jpg; assigned beat The hook",
-   "narration_line": "E27_004 \u2014 He stayed, he bought, he borrowed, and four years later a Senate lawyer made him read the receipts out loud.",
-   "credit": "Wikimedia Commons",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFerdinand_Pecora%2C_circa_1933.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFerdinand_Pecora%2C_circa_1933.jpg",
-   "subject": "File:Ferdinand Pecora, circa 1933.jpg",
-   "depicted_period": [
-    1933,
-    1933
-   ],
-   "line_year": 1929,
-   "source_year": 1933,
-   "source_date_text": "no date recorded",
-   "arkivism_searched": "N",
-   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; pool rebuilt 2026-12-24 from pool-full.json for fix-round assets",
-   "sha256": "8ebf1f5b29709e59d1aff50032ab84e19cb9657bad40e0d6a6c8a9c2b1d2da67",
-   "size_px": [
-    1920,
-    1080
-   ],
-   "bytes": 105868
-  },
   "e27-004-l003": {
    "file": "e27-004-l003.jpg",
    "verdict": "PASS",
@@ -428,7 +400,7 @@
    "source_date_text": "2026-12-24",
    "arkivism_searched": "N",
    "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; pool rebuilt 2026-12-24 from pool-full.json for fix-round assets",
-   "sha256": "15d23f3cd8d0c7c4a3385f1c1480c2e1bf1ee7311cfb666dbf14e27d9cadd43f",
+   "sha256": "3990b00aa3560e1b4b8309039772ce7d7f68866e9bcc8bae12584a4e435fab9d",
    "size_px": [
     1600,
     900
@@ -1232,7 +1204,7 @@
    "source_date_text": "2026-12-24",
    "arkivism_searched": "N",
    "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; pool rebuilt 2026-12-24 from pool-full.json for fix-round assets",
-   "sha256": "a1bd692162e161ecfdcba1bb3643e5a35287839c2b9377c054add31ead73f648",
+   "sha256": "173a00ddb4950c70627bd0c5a10878fd4a0248dd6a7b7d1385d898acf7af3bea",
    "size_px": [
     1600,
     900
@@ -1638,7 +1610,7 @@
    "source_date_text": "2026-12-24",
    "arkivism_searched": "N",
    "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; pool rebuilt 2026-12-24 from pool-full.json for fix-round assets",
-   "sha256": "642b14d1f9915c2a013e6dc6b14ff33d3a756c5146423a8bd8bfeafd0be2e97b",
+   "sha256": "e40013fd2da1a878cc1604054b0b80484cb5aea551cea2fc7f542d81beb8df11",
    "size_px": [
     1600,
     900
@@ -1719,7 +1691,7 @@
    "source_date_text": "2026-12-24",
    "arkivism_searched": "N",
    "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; pool rebuilt 2026-12-24 from pool-full.json for fix-round assets",
-   "sha256": "92f3706628a180376989b90cfbe1b767a0393cf4929a9fae4f582fb6df2f87d2",
+   "sha256": "599a6880344bfdb6a64dea773fd17a435e2c27c033894cf8425474e99d2cd767",
    "size_px": [
     1600,
     900
@@ -1983,34 +1955,6 @@
     1920,
     1080
    ]
-  },
-  "e27-066-n138": {
-   "file": "e27-066-n138.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:NORBECK, P. SENATOR LCCN2016860878.jpg; assigned beat The receipts",
-   "narration_line": "E27_089 \u2014 In January nineteen thirty-three the Senate Banking Committee hired Ferdinand Pecora as chief counsel.",
-   "credit": "Wikimedia Commons",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:NORBECK,_P._SENATOR_LCCN2016860878.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:NORBECK,_P._SENATOR_LCCN2016860878.jpg",
-   "subject": "File:NORBECK, P. SENATOR LCCN2016860878.jpg",
-   "depicted_period": [
-    2016,
-    2016
-   ],
-   "line_year": 1929,
-   "source_year": 2016,
-   "source_date_text": "no date recorded",
-   "arkivism_searched": "N",
-   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; pool rebuilt 2026-12-24 from pool-full.json for fix-round assets",
-   "sha256": "8326c404f5dc94f8e5a8e9772c7acc407d896a1aacd7ea0678b548aa36f85bf1",
-   "size_px": [
-    1920,
-    1080
-   ],
-   "bytes": 155541
   },
   "e27-067-d214": {
    "file": "e27-067-d214.jpg",
@@ -2385,7 +2329,7 @@
    "source_date_text": "2026-12-24",
    "arkivism_searched": "N",
    "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; pool rebuilt 2026-12-24 from pool-full.json for fix-round assets",
-   "sha256": "0a51ea931b3e8011acc85e2c2fb78b3bc8c9d452955e2da86b52fbe33e5fba39",
+   "sha256": "2da26bd4d509d0ef62fcc3b3e89c9e58c0d41692f9cad39aa71ed44794bafc29",
    "size_px": [
     1600,
     900
@@ -2466,7 +2410,7 @@
    "source_date_text": "2026-12-24",
    "arkivism_searched": "N",
    "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; pool rebuilt 2026-12-24 from pool-full.json for fix-round assets",
-   "sha256": "f41266455e96830461c3664b0a0dd92426675c66d75f173d06f86719d76daab4",
+   "sha256": "64a87464a8d375aa6ad8c33b69fd4215d846bbc6d73707a01bd8d7dc4c6882f7",
    "size_px": [
     1600,
     900
@@ -2569,49 +2513,6 @@
     "method": "hand measurement 2026-12-24: full-frame viewed directly; ticker apparatus room, no people, no printed numeric text"
    }
   },
-  "e27-045-l036": {
-   "file": "e27-045-l036.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed directly 2026-12-24: aerial NYSE/Wall Street crowd 1929, caption cropped, no readable numeric text",
-   "narration_line": "E27_062 \u2014 On Tuesday the twenty-ninth, Black Tuesday, it fell nearly twelve percent more.",
-   "credit": "Wikimedia Commons",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://www.loc.gov/item/2007678813/",
-   "source_page_url": "https://www.loc.gov/item/2007678813/",
-   "subject": "New York, New York. 1929(?). The New York Stock Exchange on Wall Street",
-   "depicted_period": [
-    1929,
-    1929
-   ],
-   "line_year": 1929,
-   "source_year": 1929,
-   "source_date_text": "1929",
-   "arkivism_searched": "N",
-   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; pool rebuilt 2026-12-24 from pool-full.json for fix-round assets",
-   "sha256": "6140a2644b0b5477dcfedfdce1cff7476f919f36b24097883447156244e1db40",
-   "size_px": [
-    1920,
-    1080
-   ],
-   "bytes": 68064,
-   "text_block": {
-    "lines": 0,
-    "line_boxes": [],
-    "text": "",
-    "numeric": false,
-    "source_sha256": "6140a2644b0b5477dcfedfdce1cff7476f919f36b24097883447156244e1db40",
-    "region": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "tool": "measure_text_block/2.11",
-    "method": "hand measurement 2026-12-24: full-frame viewed directly; aerial NYSE/Wall Street crowd 1929, caption cropped, no readable numeric text"
-   }
-  },
   "e27-028-l037": {
    "file": "e27-028-l037.jpg",
    "verdict": "PASS",
@@ -2639,6 +2540,105 @@
     1080
    ],
    "bytes": 231789
+  },
+  "e27-003-l113": {
+   "file": "e27-003-l113.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:Ferdinand Pecora, circa 1933.jpg; assigned beat The hook",
+   "narration_line": "E27_004 \u2014 He stayed, he bought, he borrowed, and four years later a Senate lawyer made him read the receipts out loud.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2016876767/",
+   "source_page_url": "https://www.loc.gov/item/2016876767/",
+   "subject": "Denies that helping Richard Whitney got him business. Washington, D.C., Dec. 14. Charles E. Mitchell, Chairman of the Board of Blyth and Co. Inc., and former Chairman of the National City Bank of New York, testified before the Federal Monopoly Committee today that he was influential in having George Whitney appointed to the Board of Trustees of the consolidated Edison Co., but denied that this helped him obtain a $33,750,000 piece of consolidated financing. 'Like a lot of other people of the street, I claim a lot of things that are the bunk,' he said. 'Put those claims aside and base my getting the business on my long relationship with consolidated",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1929,
+   "source_year": 1933,
+   "source_date_text": "no date recorded",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; pool rebuilt 2026-12-24 from pool-full.json for fix-round assets",
+   "sha256": "7406517fa24ec3e5a6531448567f6394299a561ce6066fc02ee248e668d3c455",
+   "size_px": [
+    1920,
+    1080
+   ],
+   "bytes": 105868
+  },
+  "e27-045-c004": {
+   "file": "e27-045-c004.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed directly 2026-12-24: aerial NYSE/Wall Street crowd 1929, caption cropped, no readable numeric text",
+   "narration_line": "E27_062 \u2014 On Tuesday the twenty-ninth, Black Tuesday, it fell nearly twelve percent more.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ACrowds_gathering_outside_New_York_Stock_Exchange_%283%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACrowds_gathering_outside_New_York_Stock_Exchange_%283%29.jpg",
+   "subject": "File:Crowds gathering outside New York Stock Exchange (3).jpg",
+   "depicted_period": [
+    1929,
+    1929
+   ],
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "1929",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; pool rebuilt 2026-12-24 from pool-full.json for fix-round assets",
+   "sha256": "6ebec07be1932b6fb441e5e65d3c9afd15f31f89ed17656a02f4319fea1ef2e8",
+   "size_px": [
+    1920,
+    1080
+   ],
+   "bytes": 68064,
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "6ebec07be1932b6fb441e5e65d3c9afd15f31f89ed17656a02f4319fea1ef2e8",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-24: full-frame viewed directly; crowd outside NYSE 24 Oct 1929, no readable numeric text"
+   }
+  },
+  "e27-066-c012": {
+   "file": "e27-066-c012.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed on labelled contact sheet 2026-12-24: File:NORBECK, P. SENATOR LCCN2016860878.jpg; assigned beat The receipts",
+   "narration_line": "E27_089 \u2014 In January nineteen thirty-three the Senate Banking Committee hired Ferdinand Pecora as chief counsel.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFerdinand_Pecora%2C_circa_1933.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFerdinand_Pecora%2C_circa_1933.jpg",
+   "subject": "File:Ferdinand Pecora, circa 1933.jpg",
+   "depicted_period": [
+    2016,
+    2016
+   ],
+   "line_year": 1929,
+   "source_year": 2016,
+   "source_date_text": "no date recorded",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; contact-sheet viewed 2026-12-24; pool rebuilt 2026-12-24 from pool-full.json for fix-round assets",
+   "sha256": "8ebf1f5b29709e59d1aff50032ab84e19cb9657bad40e0d6a6c8a9c2b1d2da67",
+   "size_px": [
+    1920,
+    1080
+   ],
+   "bytes": 155541
   }
  },
  "arkivism_searched": "N",

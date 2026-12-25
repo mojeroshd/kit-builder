@@ -72,9 +72,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 690.34,
+      "x": 660.88,
       "y": 429.68,
-      "w": 237.66,
+      "w": 267.12,
       "h": 78.32
      },
      "frames": {
@@ -87,14 +87,14 @@
      "shot_id": "E27_01",
      "kind": "text",
      "role": "card-title",
-     "text": "THE HOOK",
+     "text": "CHARLES MITCHELL",
      "fontKey": "playfair700",
      "fontSize": 23.5,
      "plate": true,
      "bbox": {
-      "x": 697.34,
+      "x": 667.88,
       "y": 443.18,
-      "w": 134.11,
+      "w": 253.12,
       "h": 31.33
      },
      "frames": {
@@ -112,7 +112,7 @@
      "fontSize": 18,
      "plate": true,
      "bbox": {
-      "x": 697.34,
+      "x": 667.88,
       "y": 477.51,
       "w": 223.66,
       "h": 23.49
@@ -168,9 +168,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 690.34,
+      "x": 660.88,
       "y": 429.68,
-      "w": 237.66,
+      "w": 267.12,
       "h": 78.32
      },
      "frames": {
@@ -187,9 +187,9 @@
      "role": "card-title",
      "space": "frame",
      "bbox": {
-      "x": 697.34,
+      "x": 667.88,
       "y": 443.18,
-      "w": 134.11,
+      "w": 253.12,
       "h": 31.33
      },
      "frames": {
@@ -206,7 +206,7 @@
      "role": "card-subline",
      "space": "frame",
      "bbox": {
-      "x": 697.34,
+      "x": 667.88,
       "y": 477.51,
       "w": 223.66,
       "h": 23.49
@@ -478,8 +478,8 @@
       "tyTo": 0
      },
      "focal": {
-      "x": 0.504,
-      "y": 0.099
+      "x": 0.25,
+      "y": 0.35
      }
     },
     {
@@ -887,9 +887,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 690.34,
+      "x": 660.88,
       "y": 429.68,
-      "w": 237.66,
+      "w": 267.12,
       "h": 78.32
      },
      "frames": {
@@ -902,14 +902,14 @@
      "shot_id": "E27_05",
      "kind": "text",
      "role": "card-title",
-     "text": "THE HOOK",
+     "text": "CHARLES MITCHELL",
      "fontKey": "playfair700",
      "fontSize": 23.5,
      "plate": true,
      "bbox": {
-      "x": 697.34,
+      "x": 667.88,
       "y": 443.18,
-      "w": 134.11,
+      "w": 253.12,
       "h": 31.33
      },
      "frames": {
@@ -927,7 +927,7 @@
      "fontSize": 18,
      "plate": true,
      "bbox": {
-      "x": 697.34,
+      "x": 667.88,
       "y": 477.51,
       "w": 223.66,
       "h": 23.49
@@ -983,9 +983,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 690.34,
+      "x": 660.88,
       "y": 429.68,
-      "w": 237.66,
+      "w": 267.12,
       "h": 78.32
      },
      "frames": {
@@ -1002,9 +1002,9 @@
      "role": "card-title",
      "space": "frame",
      "bbox": {
-      "x": 697.34,
+      "x": 667.88,
       "y": 443.18,
-      "w": 134.11,
+      "w": 253.12,
       "h": 31.33
      },
      "frames": {
@@ -1021,7 +1021,7 @@
      "role": "card-subline",
      "space": "frame",
      "bbox": {
-      "x": 697.34,
+      "x": 667.88,
       "y": 477.51,
       "w": 223.66,
       "h": 23.49
@@ -13586,8 +13586,8 @@
       "tyTo": 0
      },
      "focal": {
-      "x": 0.522,
-      "y": 0.106
+      "x": 0.62,
+      "y": 0.3
      }
     },
     {

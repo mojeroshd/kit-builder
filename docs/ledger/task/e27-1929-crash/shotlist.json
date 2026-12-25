@@ -29,7 +29,7 @@
      "tyTo": 0.0
     },
     "card": {
-     "title": "THE HOOK",
+     "title": "CHARLES MITCHELL",
      "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
@@ -107,8 +107,8 @@
    "template": "KineticStatement",
    "props": {
     "focal": {
-     "x": 0.504,
-     "y": 0.099
+     "x": 0.25,
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -135,9 +135,9 @@
      "headline": true
     }
    },
-   "asset_id": "e27-003-c012",
+   "asset_id": "e27-003-l113",
    "asset": {
-    "file": "e27-003-c012.jpg"
+    "file": "e27-003-l113.jpg"
    },
    "credit": "Wikimedia Commons"
   },
@@ -216,7 +216,7 @@
      "tyTo": 0.0
     },
     "card": {
-     "title": "THE HOOK",
+     "title": "CHARLES MITCHELL",
      "subline": "SUNSHINE CHARLIE \u00b7 1929",
      "reveal": [
       0.1,
@@ -2015,9 +2015,9 @@
      "out": 5.56
     }
    },
-   "asset_id": "e27-045-l036",
+   "asset_id": "e27-045-c004",
    "asset": {
-    "file": "e27-045-l036.jpg"
+    "file": "e27-045-c004.jpg"
    },
    "credit": "Wikimedia Commons"
   },
@@ -2892,8 +2892,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.522,
-     "y": 0.106
+     "x": 0.62,
+     "y": 0.3
     },
     "camera": {
      "scaleFrom": 1.06,
@@ -2913,9 +2913,9 @@
      "out": 5.54
     }
    },
-   "asset_id": "e27-066-n138",
+   "asset_id": "e27-066-c012",
    "asset": {
-    "file": "e27-066-n138.jpg"
+    "file": "e27-066-c012.jpg"
    },
    "credit": "Wikimedia Commons"
   },
