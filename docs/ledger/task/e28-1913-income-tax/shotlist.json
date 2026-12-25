@@ -471,7 +471,10 @@
       {
        "text": "1894: TRIED AGAIN",
        "sub": "2% ABOVE $4,000",
-       "icon": "bank"
+       "icon": "bank",
+       "value": 2,
+       "valueText": "2%",
+       "claim": "C01"
       },
       {
        "text": "CHARLES POLLOCK",
@@ -3140,12 +3143,18 @@
       {
        "text": "SINGLE: $1,000",
        "sub": "EXEMPTION CUT",
-       "icon": "dollar"
+       "icon": "dollar",
+       "value": 1000,
+       "valueText": "$1,000",
+       "claim": "C10"
       },
       {
        "text": "MARRIED: $2,000",
        "sub": "EXEMPTION FELL",
-       "icon": "bank"
+       "icon": "bank",
+       "value": 2000,
+       "valueText": "$2,000",
+       "claim": "C10"
       }
      ],
      "steps": [
@@ -4481,7 +4490,10 @@
       {
        "text": "94% TOP RATE",
        "sub": "1944 \u00b7 TOP SLICE",
-       "icon": "gavel"
+       "icon": "gavel",
+       "value": 94,
+       "valueText": "94%",
+       "claim": "C16"
       }
      ],
      "steps": [
