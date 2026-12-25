@@ -47,7 +47,8 @@
    "disposition": "REFUTED",
    "finding": "Helium fix-first: 06:55 claimed narration $2,870,305.50 vs card $2,872,305.50",
    "fix_evidence": "ASR-verified correct $2,872,305.50 spoken at 412.5s in final master (build/r2-render-record.md); reviewer mishearing",
-   "reverified_film_sha256": "a57584ee9a576f4239c59765dcc0f860d0ca245667248950648c5169778feb11"
+   "reverified_film_sha256": "a57584ee9a576f4239c59765dcc0f860d0ca245667248950648c5169778feb11",
+   "evidence": "ASR-verified correct $2,872,305.50 spoken at 412.5s in final master (build/r2-render-record.md); reviewer mishearing"
   },
   {
    "id": "R2-HELIUM-0214",

@@ -31,5 +31,9 @@
  "run_record": {
   "artifact": "build/run-record-r2.json",
   "sha256": "44f536b3169cae2e4458daa141819a6d1588401931520a7d93f0a404dc08dbfe"
+ },
+ "preflight": {
+  "artifact": "build/preflight-record.json",
+  "sha256": "07812899384729ccfdee86117d2617ee7665cb6fa58cc1d390039d2c8ecc7f37"
  }
 }
