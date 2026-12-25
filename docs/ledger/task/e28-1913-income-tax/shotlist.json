@@ -2148,7 +2148,7 @@
      ],
      "out": 5.83,
      "claim": "C07",
-     "valueText": "$20,000"
+     "valueText": "OVER $20,000"
     }
    },
    "asset_id": "e28-033-p042",
@@ -3486,14 +3486,14 @@
     },
     "source": "IRS historical highlights",
     "title": {
-     "text": "REVENUE TO $1.128B (40X)",
+     "text": "REVENUE: 40 TIMES AS MUCH",
      "reveal": [
       0.1,
       0.4
      ],
      "out": 10.34,
      "claim": "C11",
-     "valueText": "$1.128B"
+     "valueText": "40"
     }
    }
   },
