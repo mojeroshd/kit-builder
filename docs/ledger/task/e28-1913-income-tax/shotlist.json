@@ -392,7 +392,7 @@
       {
        "from": "1872",
        "to": "1873",
-       "label": "LET THE TAX EXPIRE",
+       "label": "TAX EXPIRE 1872",
        "cue": "E28_009",
        "anchor": "let the tax expire",
        "anchor_onset_s": 3.12,
@@ -1663,7 +1663,7 @@
       {
        "from": "1913",
        "to": "1913-02",
-       "label": "LIMITS IN ORDINARY LAW",
+       "label": "ORDINARY LAW LIMITS",
        "cue": "E28_039",
        "anchor": "ordinary law",
        "anchor_onset_s": 2.702,
@@ -1692,6 +1692,23 @@
        "reveal": [
         4.142,
         4.842
+       ]
+      },
+      {
+       "from": "1913-02",
+       "to": "1913-03",
+       "label": "THIRD OF FEBRUARY",
+       "cue": "E28_039",
+       "anchor": "third of February",
+       "anchor_onset_s": 0.3,
+       "sync": {
+        "cue": "E28_039",
+        "word": "third",
+        "onset_s": 0.3
+       },
+       "reveal": [
+        0.3,
+        1.0
        ]
       },
       {
@@ -2329,7 +2346,7 @@
       {
        "from": "1913",
        "to": "1914",
-       "label": "TAX RAISED $28M",
+       "label": "RAISED MILLION DOLLARS",
        "cue": "E28_059",
        "anchor": "tax raised about twenty-eight million dollars",
        "anchor_onset_s": 2.977,
@@ -2883,7 +2900,7 @@
       {
        "from": "1913",
        "to": "1914",
-       "label": "INTO THE CONSTITUTION",
+       "label": "LOCKED IN CONSTITUTION",
        "cue": "E28_073",
        "anchor": "locked into the Constitution",
        "anchor_onset_s": 1.757,
@@ -4392,23 +4409,6 @@
         2.037,
         2.737
        ]
-      },
-      {
-       "from": "1943",
-       "to": "1944",
-       "label": "NOT A LOOPHOLE",
-       "cue": "E28_112",
-       "anchor": "Not a loophole",
-       "anchor_onset_s": 3.737,
-       "sync": {
-        "cue": "E28_112",
-        "word": "Not",
-        "onset_s": 3.737
-       },
-       "reveal": [
-        3.737,
-        4.437
-       ]
       }
      ],
      "reveal": [
@@ -5173,9 +5173,9 @@
       {
        "from": "1940",
        "to": "1943",
-       "label": "SET THEM DIFFERENTLY",
+       "label": "WORLD WARS DIFFERENTLY",
        "cue": "E28_127",
-       "anchor": "set them very differently",
+       "anchor": "facing two world wars, set them very differently",
        "anchor_onset_s": 5.14,
        "sync": {
         "cue": "E28_127",
