@@ -260,7 +260,10 @@
       {
        "text": "30 YEARS LATER",
        "sub": "THE PAYCHECK PART",
-       "icon": "dollar"
+       "icon": "dollar",
+       "value": 30,
+       "valueText": "30",
+       "claim": "C17"
       },
       {
        "text": "SECOND WORLD WAR",
@@ -1729,7 +1732,8 @@
        "reveal": [
         9.042,
         9.742
-       ]
+       ],
+       "claim": "C05"
       }
      ],
      "reveal": [
@@ -2204,7 +2208,8 @@
        "reveal": [
         2.902,
         3.602
-       ]
+       ],
+       "claim": "C07"
       }
      ],
      "reveal": [
@@ -2667,7 +2672,7 @@
       },
       {
        "text": "LATE PENALTY",
-       "sub": "$20 TO $1,000",
+       "sub": "FOR LATE RETURN",
        "icon": "gavel"
       }
      ],
@@ -3138,7 +3143,10 @@
       {
        "text": "WAR REVENUE ACT",
        "sub": "OCTOBER 1917",
-       "icon": "gavel"
+       "icon": "gavel",
+       "value": 1917,
+       "valueText": "1917",
+       "claim": "C10"
       },
       {
        "text": "SINGLE",
@@ -3284,7 +3292,8 @@
        "reveal": [
         2.32,
         3.02
-       ]
+       ],
+       "claim": "C11"
       },
       {
        "from": "1913",
@@ -3407,7 +3416,8 @@
        "reveal": [
         1.02,
         1.72
-       ]
+       ],
+       "claim": "C08"
       },
       {
        "from": "1918",
@@ -3458,7 +3468,8 @@
        "reveal": [
         7.42,
         8.12
-       ]
+       ],
+       "claim": "C11"
       }
      ],
      "reveal": [
@@ -5308,7 +5319,10 @@
       {
        "text": "NOT WRITTEN",
        "sub": "IN 1913",
-       "icon": "gavel"
+       "icon": "gavel",
+       "value": 1913,
+       "valueText": "1913",
+       "claim": "C04"
       }
      ],
      "steps": [
@@ -5443,7 +5457,10 @@
       {
        "text": "BUILT IN 1913",
        "sub": "NO LOCK FITTED",
-       "icon": "gavel"
+       "icon": "gavel",
+       "value": 1913,
+       "valueText": "1913",
+       "claim": "C04"
       },
       {
        "text": "NO LOCK",
