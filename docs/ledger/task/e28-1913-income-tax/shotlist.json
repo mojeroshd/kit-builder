@@ -3142,11 +3142,8 @@
      "nodes": [
       {
        "text": "WAR REVENUE ACT",
-       "sub": "OCTOBER 1917",
-       "icon": "gavel",
-       "value": 1917,
-       "valueText": "1917",
-       "claim": "C10"
+       "sub": "OCTOBER",
+       "icon": "gavel"
       },
       {
        "text": "SINGLE",
@@ -5317,12 +5314,9 @@
        "icon": "bank"
       },
       {
-       "text": "NOT WRITTEN",
+       "text": "NOT WRITTEN THEN",
        "sub": "IN 1913",
-       "icon": "gavel",
-       "value": 1913,
-       "valueText": "1913",
-       "claim": "C04"
+       "icon": "gavel"
       }
      ],
      "steps": [
@@ -5455,12 +5449,9 @@
        "icon": "bank"
       },
       {
-       "text": "BUILT IN 1913",
+       "text": "BUILT THEN",
        "sub": "NO LOCK FITTED",
-       "icon": "gavel",
-       "value": 1913,
-       "valueText": "1913",
-       "claim": "C04"
+       "icon": "gavel"
       },
       {
        "text": "NO LOCK",
