@@ -201,9 +201,11 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -390,7 +392,66 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+# Shared frame cache (perf 2026-12-25): Sections B-K each
+# extracted their own copy of the same (video, frame) — a
+# DocPage end frame, a shot midpoint — with a fresh ffmpeg
+# seek every time. The first extraction of a (video
+# identity, frame, fps) is kept in one per-process cache
+# directory and later requests copy those exact bytes, so
+# every section still sees a PNG byte-identical to its own
+# extraction. The video identity is its real path, inode,
+# size and mtime/ctime: a changed file never hits.
+# KB_FRAME_CACHE=0 disables it.
+_FRAME_CACHE = {}
+_FRAME_CACHE_DIR = [None]
+_FRAME_CACHE_LOCK = threading.Lock()
+
+
+def _frame_cache_key(video, frame_no, fps):
+    if os.environ.get("KB_FRAME_CACHE") == "0":
+        return None
+    try:
+        st = os.stat(video)
+    except OSError:
+        return None
+    return (os.path.realpath(video), st.st_dev, st.st_ino,
+            st.st_size, st.st_mtime_ns, st.st_ctime_ns,
+            int(frame_no), float(fps))
+
+
+def _frame_cache_dir():
+    with _FRAME_CACHE_LOCK:
+        if _FRAME_CACHE_DIR[0] is None:
+            import atexit
+            d = tempfile.mkdtemp(prefix="check-render-frames-")
+            atexit.register(shutil.rmtree, d, True)
+            _FRAME_CACHE_DIR[0] = Path(d)
+        return _FRAME_CACHE_DIR[0]
+
+
 def extract_frame_png(video, frame_no, fps, png):
+    """Cached front of _extract_frame_png_uncached (the
+    shared (video, frame) PNG cache above); same contract."""
+    key = _frame_cache_key(video, frame_no, fps)
+    png = Path(png)
+    if key is not None:
+        with _FRAME_CACHE_LOCK:
+            hit = _FRAME_CACHE.get(key)
+        if hit is not None and hit.is_file():
+            shutil.copyfile(hit, png)
+            return png.is_file() and png.stat().st_size > 0
+    ok = _extract_frame_png_uncached(video, frame_no, fps, png)
+    if ok and key is not None:
+        cdir = _frame_cache_dir()
+        import uuid
+        slot = cdir / f"f-{uuid.uuid4().hex}.png"
+        shutil.copyfile(png, slot)
+        with _FRAME_CACHE_LOCK:
+            _FRAME_CACHE.setdefault(key, slot)
+    return ok
+
+
+def _extract_frame_png_uncached(video, frame_no, fps, png):
     """Write exactly frame `frame_no` of `video` to `png`
     (one PNG), in ONE seeked pass (programme item a).
 
@@ -1539,6 +1600,11 @@ def resolve_outcomes(adjudicated, unadjudicated, *,
 
 def _run(args) -> int:
     _t0 = time.monotonic()
+    # The shared frame cache is scoped to ONE checker run:
+    # nothing extracted for an earlier in-process run (a
+    # test harness, a replay) can answer for this one.
+    with _FRAME_CACHE_LOCK:
+        _FRAME_CACHE.clear()
     shotlist = json.loads(Path(args.shotlist).read_text())
     manifest = json.loads(Path(args.manifest).read_text())
     limits = json.loads(Path(args.limits).read_text())
@@ -3486,6 +3552,10 @@ def _run(args) -> int:
             raw = 1.0 - (1.0 + 6.0 * u) * math.exp(-6.0 * u)
             return raw / (1.0 - 7.0 * math.exp(-6.0))
 
+        def drift_progress_i(u):
+            u = min(1.0, max(0.0, u))
+            return 0.5 * spring_progress_i(u) + 0.5 * u
+
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
         drift_max = spec_rc["map_registration_max_drift_px_at_1080"] * s
@@ -3528,7 +3598,9 @@ def _run(args) -> int:
                         return pts[-1]
 
                     def to_screen(q, local_frame):
-                        p = spring_progress_i((local_frame / fps) / srec["duration_s"]) \
+                        # MapLayer rides the backdrop drift curve
+                        # (camera.mjs driftProgress, 2026-12-25).
+                        p = drift_progress_i((local_frame / fps) / srec["duration_s"]) \
                             if srec["duration_s"] > 0 else 1.0
                         scale = cam["scaleFrom"] + (cam["scaleTo"] - cam["scaleFrom"]) * p
                         tx = cam["txFrom"] + (cam["txTo"] - cam["txFrom"]) * p

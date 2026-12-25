@@ -1803,7 +1803,12 @@ expect("Z-E assessor: centre inside, left eye out — "
        "geometry is R9-Z7 below and Z-B",
        out["state"] == "FAIL"
        and a["violations"] == ["EYE_TARGET_UNREACHABLE"]
-       and abs(a["overflow_end_px"] - 138.4) < 1.0,
+       # 137.2 since the backdrop drift curve (camera.mjs
+       # driftProgress, 2026-12-25): the last RENDERED
+       # frame sits at drift progress 0.9972 (was spring
+       # 0.99998), so the end box overflows 1.2 px less;
+       # the verdict and its violation are unchanged.
+       and abs(a["overflow_end_px"] - 137.2) < 1.0,
        f"overflow_end={a['overflow_end_px']} "
        f"violations={a['violations']}")
 

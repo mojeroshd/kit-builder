@@ -75,8 +75,9 @@
 # under one plan cannot carry into another plan's join.
 #
 # SHAPE: plan (chunk matrix from the package's data.json) ->
-# render (one matrix job per frame-range chunk, each rendering via
-# tools/render_chunks.py --chunk against its own bundle) ->
+# render (one matrix job per batch of up to 4 frame-range chunks,
+# 2026-12-25; each chunk renders via its own tools/render_chunks.py
+# --chunk process, taskset to its own vCPU, against its own bundle) ->
 # join (--carry-only: assembles ONLY the matrix jobs' chunks, each
 # carried on evidence verified against the current inputs, and
 # renders nothing itself; check_render / final_gates; finished
@@ -121,37 +122,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13.9"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24.11.1"
-      - name: Cache pinned ffmpeg packages
-        uses: actions/cache@v4
-        with:
-          path: ~/.apt-ffmpeg-archives
-          key: apt-ffmpeg-7-6.1.1-3ubuntu5-ubuntu-24.04-v1
-      - name: Install ffmpeg
-        # Parity round (2026-12-07): the version is PINNED.
-        # The driver's input fingerprint binds the resolved
-        # ffmpeg -version, so an unpinned apt install let an
-        # archive update between jobs change the fingerprint
-        # and refuse every chunk at the join. The pin is the
-        # ubuntu-24.04 archive's ffmpeg 6.1.1 build — the
-        # version every measured run used. If the archive
-        # stops serving it, this step fails LOUDLY at setup
-        # in every job; there is deliberately no fallback.
-        # Perf pass (2026-12-23): the downloaded .deb archives
-        # are kept in the Actions cache (step above), so the
-        # package download — measured at 10–14 min on some
-        # chunk jobs — is skipped on a hit. The PIN and the
-        # no-fallback rule are unchanged: apt still resolves
-        # exactly 'ffmpeg=7:6.1.1-3ubuntu5' from the live
-        # archive index, and fails loudly if it is gone.
-        run: |
-          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list
-          mkdir -p "$HOME/.apt-ffmpeg-archives/partial"
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq -o Dir::Cache::archives="$HOME/.apt-ffmpeg-archives" 'ffmpeg=7:6.1.1-3ubuntu5'
-          sudo chown -R "$(id -u):$(id -g)" "$HOME/.apt-ffmpeg-archives"
+      # Perf (2026-12-25): the plan job only reads data.json
+      # (render_chunks.py --plan, package --verify-inputs) and
+      # never runs node or ffmpeg — proven: the plan printed
+      # with neither on PATH is byte-identical — so it skips
+      # their setup. Its PATH is never part of any chunk's
+      # input fingerprint (the plan prints no input_hash).
       - name: Download render inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -251,7 +227,14 @@ jobs:
           fi
           python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
             "${ARGS[@]}" > plan.json
-          echo "matrix=$(jq -c '{include: [.chunks[] | {segment, start, end}]}' plan.json)" >> "$GITHUB_OUTPUT"
+          # Perf (2026-12-25): chunks are BATCHED, up to 4 per
+          # matrix job (one per vCPU of the 4-vCPU runner):
+          # every chunk still renders through its own
+          # --chunk invocation under a one-CPU mask, so the
+          # evidence each chunk carries is unchanged; the
+          # runner setup (checkout, ffmpeg, npm ci) is paid
+          # once per batch instead of once per chunk.
+          echo "matrix=$(jq -c '{include: [.chunks as $c | range(0; ($c | length); 4) as $i | {batch: ($i / 4 | floor), chunks: [$c[$i:$i+4][] | {segment, start, end}]}]}' plan.json)" >> "$GITHUB_OUTPUT"
           jq -c . plan.json
 
   render:
@@ -387,31 +370,53 @@ jobs:
       - name: Install project dependencies
         working-directory: inputs/project
         run: npm ci --no-audit --no-fund
-      - name: Render this chunk
+      - name: Render this batch of chunks
+        # Each chunk of the batch is its own render_chunks.py
+        # --chunk process pinned (taskset) to its own vCPU, so
+        # the one-CPU encode pin (ENCODE_DETERMINISM) holds per
+        # chunk exactly as with one chunk per job; the batch
+        # fails if ANY chunk fails. Plan data travels as
+        # quoted single arguments only (jq -r per field).
         env:
-          SEGMENT: ${{ matrix.segment }}
-          START: ${{ matrix.start }}
-          END: ${{ matrix.end }}
+          CHUNKS_JSON: ${{ toJSON(matrix.chunks) }}
           CHUNK_FRAMES: ${{ inputs.chunk_frames }}
         run: |
-          mkdir -p out
-          PADDED="$(printf '%s-%06d-%06d' "$SEGMENT" "$START" "$END")"
-          echo "PADDED=$PADDED" >> "$GITHUB_ENV"
-          python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
-            --project inputs/project --out out \
-            --chunk-frames "$CHUNK_FRAMES" \
-            --chunk "$SEGMENT:$START-$END" \
-            --chunk-out "out/$PADDED.mp4" \
-            --record out/timing.json
-      - name: Upload chunk
+          mkdir -p out/batch
+          CPUS="$(nproc)"
+          N="$(jq 'length' <<<"$CHUNKS_JSON")"
+          PIDS=()
+          for ((i = 0; i < N; i++)); do
+            SEGMENT="$(jq -r ".[$i].segment" <<<"$CHUNKS_JSON")"
+            START="$(jq -r ".[$i].start" <<<"$CHUNKS_JSON")"
+            END="$(jq -r ".[$i].end" <<<"$CHUNKS_JSON")"
+            PADDED="$(printf '%s-%06d-%06d' "$SEGMENT" "$START" "$END")"
+            ARGS=(--project inputs/project --out "out/work-$PADDED"
+                  --chunk-frames "$CHUNK_FRAMES"
+                  --chunk "$SEGMENT:$START-$END"
+                  --chunk-out "out/batch/$PADDED.mp4"
+                  --record "out/batch/timing-chunk-$PADDED.json")
+            taskset -c "$((i % CPUS))" \
+              python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
+              "${ARGS[@]}" > "out/log-$PADDED.txt" 2>&1 &
+            PIDS+=("$!")
+          done
+          RC=0
+          for ((i = 0; i < N; i++)); do
+            wait "${PIDS[$i]}" || RC=1
+          done
+          for f in out/log-*.txt; do
+            echo "::group::$f"; cat "$f"; echo "::endgroup::"
+          done
+          exit "$RC"
+      - name: Upload chunks
         uses: actions/upload-artifact@v4
         with:
-          name: chunk-${{ matrix.segment }}-${{ matrix.start }}-${{ matrix.end }}
+          name: chunk-batch-${{ matrix.batch }}
           path: |
-            out/${{ env.PADDED }}.mp4
-            out/${{ env.PADDED }}.mp4.evidence.json
-            out/${{ env.PADDED }}.mp4.pkthashes
-            out/timing.json
+            out/batch/*.mp4
+            out/batch/*.mp4.evidence.json
+            out/batch/*.mp4.pkthashes
+            out/batch/timing-chunk-*.json
           retention-days: 1
 
   join:
@@ -707,7 +712,7 @@ jobs:
           for d in artifacts/chunk-*; do
             cp "$d"/*.mp4 out/chunks/
             cp "$d"/*.mp4.evidence.json "$d"/*.mp4.pkthashes out/chunks/
-            cp "$d/timing.json" "out/timing-$(basename "$d").json"
+            cp "$d"/timing-chunk-*.json out/
           done
           ARGS=(--project inputs/project --out out
                 --chunk-frames "$CHUNK_FRAMES" --carry-only

@@ -18,6 +18,7 @@ import {
   valueTextConsistent, anchoredCountValue,
 } from './format.mjs';
 import { createAnimatedLineChartBuilder } from './animated-line-chart.mjs';
+import { defaultDrift } from './camera.mjs';
 import {
   ICONS, ICON_NAMES, PARALLAX_GAIN, boxesOverlap, cameraPathAt, hasEventProps, insideSafe,
   mapRawBox, parallaxKeys, parallaxLayer, resolveBeat, unionBox as unionBoxes,
@@ -167,10 +168,8 @@ export function cameraFor(shot) {
     }
     return { scaleFrom: c.scaleFrom, scaleTo: c.scaleTo, txFrom: txF, txTo: txT, tyFrom: tyF, tyTo: tyT };
   }
-  const seed = [...shot.shot_id].reduce((a, ch) => a + ch.charCodeAt(0), 0);
-  return seed % 2 === 0
-    ? { scaleFrom: 1.04, scaleTo: 1.20, txFrom: -1.2, txTo: 1.2, tyFrom: 0, tyTo: 0 }
-    : { scaleFrom: 1.20, scaleTo: 1.04, txFrom: 1.2, txTo: -1.2, tyFrom: 0, tyTo: 0 };
+  // 8-direction default drift (camera.mjs defaultDrift, 2026-12-25).
+  return defaultDrift(shot.shot_id);
 }
 
 export function cameraPath(cam) {

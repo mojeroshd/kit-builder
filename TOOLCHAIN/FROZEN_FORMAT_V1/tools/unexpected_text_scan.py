@@ -175,15 +175,29 @@ def ocr_words(img, region=None, scale=1.0, frame=None, psm=11):
     return words
 
 
+def _ocr_workers():
+    import os
+    try:
+        return max(1, min(8, len(os.sched_getaffinity(0))))
+    except (AttributeError, OSError):
+        return max(1, min(8, os.cpu_count() or 1))
+
+
 def scan_still(path):
-    """All passes over one still -> {word: best_conf}."""
+    """All passes over one still -> {word: best_conf}.
+
+    Perf (2026-12-25): the passes (whole frame, six tiles,
+    two edge strips x two PSMs) are independent tesseract
+    runs, so they run on a thread pool; their results merge
+    in the original pass order (max confidence per word is
+    order-free, and the dict's insertion order is kept), and
+    the first failing pass in that order raises as before."""
     src = Image.open(path).convert("L")
     frame = (src.width, src.height)
-    found = {}
+    jobs = []
     big = ImageOps.autocontrast(src, cutoff=1)
     big = big.resize((big.width * 2, big.height * 2), Image.LANCZOS)
-    for w, c in ocr_words(big).items():
-        found[w] = max(c, found.get(w, -1))
+    jobs.append((big, {}))
     cols, rows = 3, 2
     tw, th = src.width / cols, src.height / rows
     for r_ in range(rows):
@@ -197,9 +211,8 @@ def scan_still(path):
             tile = ImageOps.autocontrast(tile, cutoff=1).resize(
                 (int(tile.width * scale), int(tile.height * scale)),
                 Image.LANCZOS)
-            for w, cf in ocr_words(tile, region=(x0, y0, x1, y1),
-                                   scale=scale, frame=frame).items():
-                found[w] = max(cf, found.get(w, -1))
+            jobs.append((tile, {"region": (x0, y0, x1, y1),
+                                "scale": scale, "frame": frame}))
     # Edge strips at 4x: running heads and folios sit at the page's
     # top and bottom edges, at a scale no wider pass reaches. Each
     # strip is read twice: PSM 11 (sparse) and PSM 6 (uniform
@@ -213,10 +226,19 @@ def scan_still(path):
         strip = ImageOps.autocontrast(strip, cutoff=1).resize(
             (strip.width * 4, strip.height * 4), Image.LANCZOS)
         for psm in (11, 6):
-            for w, cf in ocr_words(strip, region=(0, y0, src.width, y1),
-                                   scale=4.0, frame=frame,
-                                   psm=psm).items():
-                found[w] = max(cf, found.get(w, -1))
+            # Own copy per pass: no PIL image is shared
+            # between two concurrently saving threads.
+            jobs.append((strip.copy(), {"region": (0, y0, src.width, y1),
+                                 "scale": 4.0, "frame": frame,
+                                 "psm": psm}))
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=_ocr_workers()) as ex:
+        futs = [ex.submit(ocr_words, im, **kw) for im, kw in jobs]
+        results = [f.result() for f in futs]
+    found = {}
+    for res in results:
+        for w, c in res.items():
+            found[w] = max(c, found.get(w, -1))
     return found
 
 

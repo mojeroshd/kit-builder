@@ -913,6 +913,21 @@ def spring_progress(u):
             * math.exp(-_SPRING_OMEGA * c)) / _SPRING_RAW_END
 
 
+#: camera.mjs DRIFT_SPRING_WEIGHT (2026-12-25): backdrop
+#: photo / map drift = 0.5 * spring + 0.5 * linear.
+_DRIFT_SPRING_WEIGHT = 0.5
+
+
+def drift_progress(u):
+    """camera.mjs driftProgress: the backdrop (photo / map)
+    camera curve — a blend of the spring step response and
+    linear time, 0 at u=0, exactly 1 at u=1, monotonic. The
+    pure spring stays the DocPage / event curve."""
+    c = min(1.0, max(0.0, u))
+    return (_DRIFT_SPRING_WEIGHT * spring_progress(c)
+            + (1 - _DRIFT_SPRING_WEIGHT) * c)
+
+
 def _lerp(a, b, p):
     return a + (b - a) * p
 
@@ -973,8 +988,8 @@ def _require_numbers(obj, keys, label):
 def photo_chain(iw, ih, focal, camera, width, height):
     """The PhotoBg / MapShot chain: cover-fit with
     object-position = focal, then translate(tx%, 0)
-    scale(s) about the frame centre, s/tx spring-lerped
-    over the shot's duration."""
+    scale(s) about the frame centre, s/tx drift-lerped
+    (drift_progress) over the shot's duration."""
     cs = max(width / iw, height / ih)
     fx, fy = (focal or {}).get("x", 0.5), (focal or {}).get("y", 0.5)
     off_x = (width - iw * cs) * fx
@@ -989,7 +1004,7 @@ def photo_chain(iw, ih, focal, camera, width, height):
 
     def at(frame, frames_total, duration_s, fps):
         u = (frame / fps) / duration_s if duration_s > 0 else 1.0
-        p = spring_progress(u)
+        p = drift_progress(u)
         s = _lerp(cam["scaleFrom"], cam["scaleTo"], p)
         tx = _lerp(cam["txFrom"], cam["txTo"], p) / 100 * width
         ty = _lerp(cam.get("tyFrom", 0.0),
