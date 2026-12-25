@@ -1697,18 +1697,18 @@
       {
        "from": "1913-02",
        "to": "1913-03",
-       "label": "THIRD OF FEBRUARY",
+       "label": "FEBRUARY DELAWARE",
        "cue": "E28_039",
-       "anchor": "third of February",
-       "anchor_onset_s": 0.3,
+       "anchor": "third of February, nineteen thirteen, Delaware became",
+       "anchor_onset_s": 7.26,
        "sync": {
         "cue": "E28_039",
-        "word": "third",
-        "onset_s": 0.3
+        "word": "february",
+        "onset_s": 7.26
        },
        "reveal": [
-        0.3,
-        1.0
+        7.26,
+        7.96
        ]
       },
       {
