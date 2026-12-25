@@ -14,37 +14,102 @@
      "E28_001"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "NEVER PAY A DIME",
+     "groups": [
+      {
+       "text": "NEVER PAY",
+       "at": 4.26
+      },
+      {
+       "text": "A DIME",
+       "at": 4.66
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      5.36
+     ],
+     "out": 10.46,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE LEGEND",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "CONGRESS PROMISED",
+       "sub": "THE LEGEND",
+       "icon": "bank"
+      },
+      {
+       "text": "NEVER PAY",
+       "sub": "A DIME",
+       "icon": "dollar"
+      },
+      {
+       "text": "WARTIME LOOPHOLE",
+       "sub": "TOOK PAYCHECK",
+       "icon": "gavel"
+      }
+     ],
+     "steps": [
+      1.54,
+      4.26,
+      7.94
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_001",
+       "word": "promised",
+       "onset_s": 1.54
+      },
+      {
+       "cue": "E28_001",
+       "word": "pay",
+       "onset_s": 4.26
+      },
+      {
+       "cue": "E28_001",
+       "word": "loophole",
+       "onset_s": 7.94
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.26
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 7.94
+      }
+     ],
+     "out": 10.46
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "ONLY 1%",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 10.46,
-     "claim": "C06",
-     "valueText": "1%"
+     "scaleTo": 1.1,
+     "txFrom": -1,
+     "txTo": 1
     }
    },
-   "asset_id": "e28-001-d01-hook",
+   "asset_id": "e28-bd-p098",
    "asset": {
-    "file": "d01-hook.jpg"
+    "file": "p098.jpg"
    },
-   "credit": "Own work"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_02",
@@ -58,35 +123,91 @@
      "E28_003"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "NO PROMISE IN THE LAW",
+     "groups": [
+      {
+       "text": "NO PROMISE",
+       "at": 4.6
+      },
+      {
+       "text": "IN THE LAW",
+       "at": 5.2
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      5.46
+     ],
+     "out": 6.06,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "NO PROMISE",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "LEGEND VS RECORD",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "THE LEGEND",
+       "sub": "WHAT PEOPLE HEARD",
+       "icon": "gavel"
+      },
+      {
+       "text": "THE RECORD",
+       "sub": "MORE PRECISE",
+       "icon": "bank"
+      },
+      {
+       "text": "CONGRESS",
+       "sub": "MADE NO PROMISE",
+       "icon": "dollar"
+      }
+     ],
+     "steps": [
+      0.76,
+      1.76,
+      3.96
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_002",
+       "word": "legend",
+       "onset_s": 0.76
+      },
+      {
+       "cue": "E28_002",
+       "word": "record",
+       "onset_s": 1.76
+      },
+      {
+       "cue": "E28_002",
+       "word": "made",
+       "onset_s": 3.96
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.76
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.96
+      }
      ],
      "out": 6.06
     }
-   },
-   "asset_id": "e28-002-d02-legend",
-   "asset": {
-    "file": "d02-legend.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_03",
@@ -99,35 +220,91 @@
      "E28_004"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "A VERY HIGH GATE",
+     "groups": [
+      {
+       "text": "A VERY",
+       "at": 1.8
+      },
+      {
+       "text": "HIGH GATE",
+       "at": 1.85
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      2.55
+     ],
+     "out": 5.72,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "HIGH GATE",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "THE GATE",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "SMALL TAX",
+       "sub": "WRITTEN IN 1913",
+       "icon": "dollar"
+      },
+      {
+       "text": "HIGH GATE",
+       "sub": "ABOVE WAGES",
+       "icon": "bank"
+      },
+      {
+       "text": "WAR AFTER WAR",
+       "sub": "LOWERED IT",
+       "icon": "gavel"
+      }
+     ],
+     "steps": [
+      0.58,
+      1.8,
+      3.38
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_004",
+       "word": "tax",
+       "onset_s": 0.58
+      },
+      {
+       "cue": "E28_004",
+       "word": "gate",
+       "onset_s": 1.8
+      },
+      {
+       "cue": "E28_004",
+       "word": "war",
+       "onset_s": 3.38
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.8
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.38
+      }
      ],
      "out": 5.72
     }
-   },
-   "asset_id": "e28-003-d03-gate",
-   "asset": {
-    "file": "d03-gate.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_04",
@@ -141,35 +318,102 @@
      "E28_006"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "A DELIBERATE MACHINE",
+     "groups": [
+      {
+       "text": "A DELIBERATE",
+       "at": 5.62
+      },
+      {
+       "text": "MACHINE",
+       "at": 5.67
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      6.37
+     ],
+     "out": 8.66,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE PAYCHECK MACHINE",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "PAYCHECK PART",
+       "sub": "THIRTY YEARS",
+       "icon": "dollar"
+      },
+      {
+       "text": "SECOND WORLD WAR",
+       "sub": "NO LOOPHOLE",
+       "icon": "factory"
+      },
+      {
+       "text": "DELIBERATE",
+       "sub": "COLLECT FROM",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.42,
+      2.9,
+      5.62
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_005",
+       "word": "part",
+       "onset_s": 0.42
+      },
+      {
+       "cue": "E28_005",
+       "word": "War",
+       "onset_s": 2.9
+      },
+      {
+       "cue": "E28_005",
+       "word": "machine",
+       "onset_s": 5.62
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.9
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 5.62
+      }
+     ],
+     "out": 8.66
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "PAYCHECK MACHINE",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 8.66
+     "scaleTo": 1.1,
+     "txFrom": -1,
+     "txTo": 1
     }
    },
-   "asset_id": "e28-004-d45-paycheck-machine",
+   "asset_id": "e28-bd-p028",
    "asset": {
-    "file": "d45-paycheck-machine.jpg"
+    "file": "p028.jpg"
    },
-   "credit": "Own work"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_05",
@@ -224,35 +468,65 @@
      "E28_009"
     ]
    },
-   "template": "PhotoCard",
+   "template": "TimelineChart2",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "CIVIL WAR TAX",
-     "subline": "1913 INCOME TAX",
+    "chart": {
+     "axis": {
+      "from": "1861",
+      "to": "1873"
+     },
+     "events": [
+      {
+       "from": "1862",
+       "to": "1863-01",
+       "label": "CIVIL WAR",
+       "cue": "E28_009",
+       "anchor": "Civil War",
+       "anchor_onset_s": 0.44,
+       "sync": {
+        "cue": "E28_009",
+        "word": "Civil",
+        "onset_s": 0.44
+       },
+       "reveal": [
+        0.44,
+        1.14
+       ]
+      },
+      {
+       "from": "1872",
+       "to": "1873-01",
+       "label": "LET TAX EXPIRE",
+       "cue": "E28_009",
+       "anchor": "let the tax expire",
+       "anchor_onset_s": 3.68,
+       "sync": {
+        "cue": "E28_009",
+        "word": "let",
+        "onset_s": 3.68
+       },
+       "reveal": [
+        3.68,
+        4.38
+       ]
+      }
+     ],
      "reveal": [
       0.1,
-      0.8
+      3.0
+     ],
+     "out": 6.3
+    },
+    "source": "IRS historical highlights",
+    "title": {
+     "text": "AMERICA TRIED IT BEFORE",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 6.3
     }
-   },
-   "asset_id": "e28-006-d25-civilwar",
-   "asset": {
-    "file": "d25-civilwar.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_07",
@@ -266,37 +540,92 @@
      "E28_011"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "1894",
-     "subline": "1913 INCOME TAX",
+    "statement": {
+     "text": "CONGRESS TRIED AGAIN",
+     "groups": [
+      {
+       "text": "CONGRESS",
+       "at": 1.46
+      },
+      {
+       "text": "TRIED AGAIN",
+       "at": 1.68
+      }
+     ],
+     "zone": "center",
      "reveal": [
-      0.1,
-      0.8
+      0.05,
+      2.38
      ],
      "out": 8.98,
-     "claim": "C01",
-     "valueText": "1894"
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE 1894 TAX",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "CONGRESS TRIED",
+       "sub": "AGAIN IN 1894",
+       "icon": "bank"
+      },
+      {
+       "text": "TAX ON INCOMES",
+       "sub": "2% ABOVE $4,000",
+       "icon": "dollar",
+       "claim": "C01"
+      },
+      {
+       "text": "SHAREHOLDER",
+       "sub": "POLLOCK SUED",
+       "icon": "gavel"
+      }
+     ],
+     "steps": [
+      1.46,
+      3.66,
+      6.54
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_010",
+       "word": "tried",
+       "onset_s": 1.46
+      },
+      {
+       "cue": "E28_010",
+       "word": "incomes",
+       "onset_s": 3.66
+      },
+      {
+       "cue": "E28_010",
+       "word": "named",
+       "onset_s": 6.54
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.66
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.54
+      }
+     ],
+     "out": 8.98
     }
-   },
-   "asset_id": "e28-007-d26-1894",
-   "asset": {
-    "file": "d26-1894.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_08",
@@ -309,37 +638,38 @@
      "E28_012"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "5 TO 4",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "compare": {
+     "items": [
+      {
+       "label": "STRIKE DOWN",
+       "value": 5,
+       "text": "5",
+       "claim": "C02",
+       "at": 0.5
+      },
+      {
+       "label": "DISSENT",
+       "value": 4,
+       "text": "4",
+       "claim": "C02",
+       "at": 1.88
+      }
      ],
      "out": 4.28,
-     "claim": "C02",
-     "valueText": "5"
+     "title": "POLLOCK \u00b7 SUPREME COURT"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
     }
    },
-   "asset_id": "e28-008-d04-pollock",
+   "asset_id": "e28-bd-p002",
    "asset": {
-    "file": "d04-pollock.jpg"
+    "file": "p002.jpg"
    },
-   "credit": "Own work"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_09",
@@ -353,35 +683,91 @@
      "E28_014"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "DIVIDED BY POPULATION",
+     "groups": [
+      {
+       "text": "DIVIDED BY",
+       "at": 7.2
+      },
+      {
+       "text": "POPULATION",
+       "at": 7.58
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      8.28
+     ],
+     "out": 8.98,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "DIRECT TAX",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "WHY IT FAILED",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "COURT SAID",
+       "sub": "DIRECT TAX",
+       "icon": "gavel"
+      },
+      {
+       "text": "INCOME FROM",
+       "sub": "A DIRECT TAX",
+       "icon": "bank"
+      },
+      {
+       "text": "CONSTITUTION",
+       "sub": "DIVIDED BY",
+       "icon": "dollar"
+      }
+     ],
+     "steps": [
+      1.0,
+      2.26,
+      4.88
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_013",
+       "word": "said",
+       "onset_s": 1.0
+      },
+      {
+       "cue": "E28_013",
+       "word": "property",
+       "onset_s": 2.26
+      },
+      {
+       "cue": "E28_013",
+       "word": "required",
+       "onset_s": 4.88
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.26
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.88
+      }
      ],
      "out": 8.98
     }
-   },
-   "asset_id": "e28-009-d05-direct",
-   "asset": {
-    "file": "d05-direct.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_10",
@@ -436,37 +822,91 @@
      "E28_017"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "18 YEARS",
-     "subline": "1913 INCOME TAX",
+    "statement": {
+     "text": "TARIFFS TAXED EVERYONE",
+     "groups": [
+      {
+       "text": "TARIFFS TAXED",
+       "at": 0.356
+      },
+      {
+       "text": "EVERYONE",
+       "at": 2.876
+      }
+     ],
+     "zone": "center",
      "reveal": [
-      0.1,
-      0.8
+      0.05,
+      3.1
      ],
      "out": 3.7,
-     "claim": "C18",
-     "valueText": "18"
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "18",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "TAXED",
+       "sub": "WHAT PEOPLE",
+       "icon": "factory"
+      },
+      {
+       "text": "PEOPLE BOUGHT",
+       "sub": "TARIFFS TAXED",
+       "icon": "dollar"
+      },
+      {
+       "text": "INCLUDING",
+       "sub": "VERY LITTLE",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.356,
+      1.216,
+      1.666
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_017",
+       "word": "taxed",
+       "onset_s": 0.356
+      },
+      {
+       "cue": "E28_017",
+       "word": "bought",
+       "onset_s": 1.216
+      },
+      {
+       "cue": "E28_017",
+       "word": "including",
+       "onset_s": 1.666
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.216
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 1.666
+      }
+     ],
+     "out": 3.7
     }
-   },
-   "asset_id": "e28-011-d27-18years",
-   "asset": {
-    "file": "d27-18years.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_12",
@@ -483,8 +923,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.49,
-     "y": 0.422
+     "x": 0.477,
+     "y": 0.447
     },
     "camera": {
      "scaleFrom": 1.13,
@@ -563,35 +1003,102 @@
      "E28_022"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "SAME COAT, SAME TARIFF",
+     "groups": [
+      {
+       "text": "SAME COAT,",
+       "at": 6.876
+      },
+      {
+       "text": "SAME TARIFF",
+       "at": 7.636
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      8.336
+     ],
+     "out": 10.1,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "AT THE COUNTER",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "LABORER BUYING",
+       "sub": "SHOES AND SUGAR",
+       "icon": "factory"
+      },
+      {
+       "text": "WOOL COAT",
+       "sub": "PAID THE COST",
+       "icon": "dollar"
+      },
+      {
+       "text": "AT THE COUNTER",
+       "sub": "HIDDEN IN PRICE",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      1.416,
+      3.136,
+      4.676
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_021",
+       "word": "buying",
+       "onset_s": 1.416
+      },
+      {
+       "cue": "E28_021",
+       "word": "coat",
+       "onset_s": 3.136
+      },
+      {
+       "cue": "E28_021",
+       "word": "counter",
+       "onset_s": 4.676
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.136
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.676
+      }
+     ],
+     "out": 10.1
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "AT THE COUNTER",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 10.1
+     "scaleTo": 1.1,
+     "txFrom": -1,
+     "txTo": 1
     }
    },
-   "asset_id": "e28-014-d06-tariff",
+   "asset_id": "e28-bd-p103",
    "asset": {
-    "file": "d06-tariff.jpg"
+    "file": "p103.jpg"
    },
-   "credit": "Own work"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_15",
@@ -605,35 +1112,91 @@
      "E28_024"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "WEALTH ESCAPED THE COLLECTOR",
+     "groups": [
+      {
+       "text": "WEALTH ESCAPED",
+       "at": 6.676
+      },
+      {
+       "text": "THE COLLECTOR",
+       "at": 6.726
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      7.426
+     ],
+     "out": 8.72,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "WEALTH ESCAPES",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "CONSUMPTION, NOT ABILITY",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "TAX FOLLOWED",
+       "sub": "CONSUMPTION",
+       "icon": "dollar"
+      },
+      {
+       "text": "ABILITY TO PAY",
+       "sub": "NOT THE MEASURE",
+       "icon": "bank"
+      },
+      {
+       "text": "BONDS AND RENTS",
+       "sub": "DIVIDENDS TOO",
+       "icon": "gavel"
+      }
+     ],
+     "steps": [
+      0.556,
+      2.096,
+      4.836
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_023",
+       "word": "consumption",
+       "onset_s": 0.556
+      },
+      {
+       "cue": "E28_023",
+       "word": "pay",
+       "onset_s": 2.096
+      },
+      {
+       "cue": "E28_023",
+       "word": "rents",
+       "onset_s": 4.836
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.096
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.836
+      }
      ],
      "out": 8.72
     }
-   },
-   "asset_id": "e28-015-d28-wealth",
-   "asset": {
-    "file": "d28-wealth.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_16",
@@ -691,8 +1254,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.501,
+     "y": 0.394
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -729,37 +1292,40 @@
      "E28_028"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
+    "value": {
+     "text": "1909",
+     "claim": "C03",
+     "reveal": [
+      0.096,
+      0.296
+     ],
+     "out": 6.3,
+     "sync": {
+      "cue": "E28_028",
+      "word": "nineteen"
+     }
+    },
+    "label": {
+     "text": "ALDRICH",
+     "reveal": [
+      4.076,
+      4.276
+     ],
+     "out": 6.3
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "1909",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 6.3,
-     "claim": "C03",
-     "valueText": "1909"
+     "scaleTo": 1.1,
+     "txFrom": -1,
+     "txTo": 1
     }
-   },
-   "asset_id": "e28-018-d29-1909",
-   "asset": {
-    "file": "d29-1909.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_19",
@@ -776,8 +1342,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.52,
-     "y": 0.434
+     "x": 0.5,
+     "y": 0.3
     },
     "camera": {
      "scaleFrom": 1.02,
@@ -799,7 +1365,7 @@
    },
    "asset_id": "e28-019-p065",
    "asset": {
-    "file": "p065.jpg"
+    "file": "p068.jpg"
    },
    "credit": "Public domain"
   },
@@ -818,8 +1384,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.512,
-     "y": 0.443
+     "x": 0.53,
+     "y": 0.442
     },
     "camera": {
      "scaleFrom": 1.13,
@@ -856,35 +1422,40 @@
      "E28_033"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
+    "value": {
+     "text": "318",
+     "claim": "C03",
+     "reveal": [
+      0.976,
+      1.176
+     ],
+     "out": 3.14,
+     "sync": {
+      "cue": "E28_033",
+      "word": "eighteen"
+     }
+    },
+    "label": {
+     "text": "HOUSE VOTES TO 14",
+     "reveal": [
+      0.976,
+      1.176
+     ],
+     "out": 3.14
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "THE VOTES",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 3.14
+     "scaleTo": 1.1,
+     "txFrom": -1,
+     "txTo": 1
     }
-   },
-   "asset_id": "e28-021-d08-votes",
-   "asset": {
-    "file": "d08-votes.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_22",
@@ -897,31 +1468,33 @@
      "E28_034"
     ]
    },
-   "template": "PhotoCard",
+   "template": "DocPage",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.2,
-     "scaleTo": 1.05,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 3,
-     "tyTo": -3
-    },
-    "card": {
-     "title": "THE WORDS",
-     "subline": "1913 INCOME TAX",
+    "caption": {
+     "text": "SIXTEENTH AMENDMENT \u00b7 1913",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
      "out": 10.86
-    }
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 0.6621,
+    "band_none": "whole joint-resolution page shown; spoken text is the amendment clause at top"
    },
-   "asset_id": "e28-022-p089",
+   "asset_id": "e28-bd-p089",
    "asset": {
     "file": "p089.jpg"
    },
@@ -939,35 +1512,91 @@
      "E28_036"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "NO RATE IN THE TEXT",
+     "groups": [
+      {
+       "text": "NO RATE",
+       "at": 3.142
+      },
+      {
+       "text": "IN THE TEXT",
+       "at": 3.192
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      3.48
+     ],
+     "out": 4.08,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "NO RATE, NO FLOOR",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "WHAT",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "NOTICE",
+       "sub": "THE WORDS",
+       "icon": "gavel"
+      },
+      {
+       "text": "THOSE WORDS",
+       "sub": "DO NOT",
+       "icon": "bank"
+      },
+      {
+       "text": "NOT SAY",
+       "sub": "NO RATE",
+       "icon": "dollar"
+      }
+     ],
+     "steps": [
+      0.05,
+      0.642,
+      1.582
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_035",
+       "word": "Notice",
+       "onset_s": 0.05
+      },
+      {
+       "cue": "E28_035",
+       "word": "words",
+       "onset_s": 0.642
+      },
+      {
+       "cue": "E28_035",
+       "word": "say",
+       "onset_s": 1.582
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 0.642
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 1.582
+      }
      ],
      "out": 4.08
     }
-   },
-   "asset_id": "e28-023-d07-amendment",
-   "asset": {
-    "file": "d07-amendment.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_24",
@@ -981,35 +1610,91 @@
      "E28_038"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "NO EXEMPTION EITHER",
+     "groups": [
+      {
+       "text": "NO EXEMPTION",
+       "at": 0.462
+      },
+      {
+       "text": "EITHER",
+       "at": 3.622
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      4.322
+     ],
+     "out": 5.0,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "NO EXEMPTION",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "WHAT",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "SET NO EXEMPTION",
+       "sub": "NOT IN",
+       "icon": "gavel"
+      },
+      {
+       "text": "NAMED NO INCOME",
+       "sub": "TOO SMALL",
+       "icon": "dollar"
+      },
+      {
+       "text": "TOO SMALL",
+       "sub": "TO TAX",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.462,
+      2.362,
+      3.042
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_037",
+       "word": "exemption",
+       "onset_s": 0.462
+      },
+      {
+       "cue": "E28_037",
+       "word": "income",
+       "onset_s": 2.362
+      },
+      {
+       "cue": "E28_037",
+       "word": "small",
+       "onset_s": 3.042
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.362
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.042
+      }
      ],
      "out": 5.0
     }
-   },
-   "asset_id": "e28-024-d46-no-exemption",
-   "asset": {
-    "file": "d46-no-exemption.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_25",
@@ -1023,37 +1708,69 @@
      "E28_040"
     ]
    },
-   "template": "PhotoCard",
+   "template": "TimelineChart2",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "36TH STATE",
-     "subline": "1913 INCOME TAX",
+    "chart": {
+     "axis": {
+      "from": "1909",
+      "to": "1913-03"
+     },
+     "events": [
+      {
+       "from": "1913-02",
+       "to": "1913-03",
+       "label": "DELAWARE RATIFY",
+       "cue": "E28_039",
+       "anchor": "Delaware became the thirty-sixth state to ratify",
+       "anchor_onset_s": 9.042,
+       "sync": {
+        "cue": "E28_039",
+        "word": "Delaware",
+        "onset_s": 9.042
+       },
+       "reveal": [
+        9.042,
+        9.742
+       ]
+      }
+     ],
      "reveal": [
       0.1,
-      0.8
+      3.0
      ],
      "out": 12.16,
-     "claim": "C05",
-     "valueText": "36"
+     "milestones": [
+      {
+       "at": "1913-02",
+       "label": "36TH \u00b7 36",
+       "claim": "C05",
+       "value": 3636.0,
+       "valueText": "36",
+       "cue": "E28_039",
+       "anchor": "thirty-sixth state",
+       "anchor_onset_s": 0.3,
+       "sync": {
+        "cue": "E28_039",
+        "word": "thirty-sixth",
+        "onset_s": 0.3
+       },
+       "reveal": [
+        0.3,
+        1.0
+       ]
+      }
+     ]
+    },
+    "source": "Senate Finance history",
+    "title": {
+     "text": "RATIFICATION",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.16
     }
-   },
-   "asset_id": "e28-025-d09-ratify",
-   "asset": {
-    "file": "d09-ratify.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_26",
@@ -1069,7 +1786,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.464,
+     "x": 0.413,
      "y": 0.361
     },
     "camera": {
@@ -1153,7 +1870,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
+     "x": 0.501,
      "y": 0.393
     },
     "camera": {
@@ -1165,7 +1882,7 @@
      "tyTo": 10
     },
     "card": {
-     "title": "WILSON SIGNS",
+     "title": "PRESIDENT WILSON",
      "subline": "1913 INCOME TAX",
      "reveal": [
       0.1,
@@ -1194,8 +1911,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.495,
-     "y": 0.41
+     "x": 0.488,
+     "y": 0.408
     },
     "camera": {
      "scaleFrom": 1.02,
@@ -1233,37 +1950,40 @@
      "E28_048"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
+    "value": {
+     "text": "1%",
+     "claim": "C06",
+     "reveal": [
+      0.762,
+      0.962
+     ],
+     "out": 6.12,
+     "sync": {
+      "cue": "E28_047",
+      "word": "one"
+     }
+    },
+    "label": {
+     "text": "NORMAL TAX",
+     "reveal": [
+      0.762,
+      0.962
+     ],
+     "out": 6.12
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "1913 RATES",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 6.12,
-     "claim": "C06",
-     "valueText": "1913"
+     "scaleTo": 1.1,
+     "txFrom": -1,
+     "txTo": 1
     }
-   },
-   "asset_id": "e28-030-d10-rates1913",
-   "asset": {
-    "file": "d10-rates1913.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_31",
@@ -1320,35 +2040,92 @@
      "E28_051"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "GATE ABOVE THE PAYCHECK",
+     "groups": [
+      {
+       "text": "GATE ABOVE",
+       "at": 5.042
+      },
+      {
+       "text": "THE PAYCHECK",
+       "at": 6.122
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      6.822
+     ],
+     "out": 7.44,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
+    "diagram": {
+     "layout": "chain",
      "title": "THE GATE",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "TYPICAL WAGE",
+       "sub": "FEW HUNDRED A",
+       "icon": "factory"
+      },
+      {
+       "text": "FEW HUNDRED",
+       "sub": "A YEAR",
+       "icon": "dollar"
+      },
+      {
+       "text": "THE GATE",
+       "sub": "STOOD FAR ABOVE",
+       "icon": "bank",
+       "claim": "C06"
+      }
+     ],
+     "steps": [
+      1.102,
+      2.462,
+      4.542
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_050",
+       "word": "wage",
+       "onset_s": 1.102
+      },
+      {
+       "cue": "E28_050",
+       "word": "dollars",
+       "onset_s": 2.462
+      },
+      {
+       "cue": "E28_050",
+       "word": "stood",
+       "onset_s": 4.542
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.462
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.542
+      }
      ],
      "out": 7.44
     }
-   },
-   "asset_id": "e28-032-d11-exempt",
-   "asset": {
-    "file": "d11-exempt.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_33",
@@ -1365,7 +2142,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.401,
+     "x": 0.222,
      "y": 0.6
     },
     "camera": {
@@ -1403,37 +2180,93 @@
      "E28_054"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "SURTAX 6%",
-     "subline": "1913 INCOME TAX",
+    "statement": {
+     "text": "SURTAX REACHED 6%",
+     "groups": [
+      {
+       "text": "SURTAX",
+       "at": 3.282
+      },
+      {
+       "text": "REACHED 6%",
+       "at": 3.927
+      }
+     ],
+     "zone": "center",
      "reveal": [
-      0.1,
-      0.8
+      0.05,
+      4.19
      ],
      "out": 4.79,
-     "claim": "C07",
-     "valueText": "6%"
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "OVER $500,000",
+       "sub": "SURTAX",
+       "icon": "dollar",
+       "claim": "C07"
+      },
+      {
+       "text": "EXTRA TAX",
+       "sub": "SURTAX",
+       "icon": "bank"
+      },
+      {
+       "text": "REACHED 6%",
+       "sub": "TOP SURTAX",
+       "icon": "gavel",
+       "claim": "C07"
+      }
+     ],
+     "steps": [
+      0.244,
+      2.673,
+      3.123
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_054",
+       "word": "Over",
+       "onset_s": 0.244
+      },
+      {
+       "cue": "E28_054",
+       "word": "tax",
+       "onset_s": 2.673
+      },
+      {
+       "cue": "E28_054",
+       "word": "reached",
+       "onset_s": 3.123
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.673
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.123
+      }
+     ],
+     "out": 4.79
     }
-   },
-   "asset_id": "e28-034-d41-surtax",
-   "asset": {
-    "file": "d41-surtax.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_35",
@@ -1532,37 +2365,33 @@
      "E28_059"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "357,598 RETURNS",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "compare": {
+     "items": [
+      {
+       "label": "RETURNS FILED",
+       "value": 357598,
+       "text": "357,598",
+       "claim": "C08",
+       "at": 0.197
+      },
+      {
+       "label": "REVENUE $M",
+       "value": 28,
+       "text": "$28",
+       "claim": "C08",
+       "at": 0.3
+      }
      ],
      "out": 6.0,
-     "claim": "C08",
-     "valueText": "357,598"
+     "title": "1913 \u00b7 THE WHOLE TAX"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
     }
-   },
-   "asset_id": "e28-037-d12-returns1913",
-   "asset": {
-    "file": "d12-returns1913.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_38",
@@ -1576,35 +2405,35 @@
      "E28_061"
     ]
    },
-   "template": "PhotoCard",
+   "template": "QuoteCard",
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.28
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "ITS JUST SHARE",
-     "subline": "1913 INCOME TAX",
+    "quote": {
+     "text": "the wealth of the country should bear its just share",
+     "zone": "lower",
      "reveal": [
-      0.1,
-      0.8
+      3.237,
+      3.637
+     ],
+     "out": 8.3
+    },
+    "attribution": {
+     "text": "CORDELL HULL \u00b7 1913",
+     "reveal": [
+      3.237,
+      3.637
      ],
      "out": 8.3
     }
    },
-   "asset_id": "e28-038-d30-hull",
+   "asset_id": "e28-bd-p076",
    "asset": {
-    "file": "d30-hull.jpg"
+    "file": "p076.jpg"
    },
-   "credit": "Own work"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_39",
@@ -1617,35 +2446,91 @@
      "E28_062"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "ONLY WHERE LARGE INCOMES BEGAN",
+     "groups": [
+      {
+       "text": "ONLY WHERE",
+       "at": 3.697
+      },
+      {
+       "text": "LARGE INCOMES BEGAN",
+       "at": 4.697
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      5.397
+     ],
+     "out": 6.0,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "LARGE INCOMES",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "HULL'S ARGUMENT",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "TAX WOULD",
+       "sub": "NOT OPPRESS",
+       "icon": "dollar"
+      },
+      {
+       "text": "OPPRESS ANYONE",
+       "sub": "HULL ARGUED",
+       "icon": "bank"
+      },
+      {
+       "text": "BEGAN ONLY",
+       "sub": "WHERE LARGE",
+       "icon": "gavel"
+      }
+     ],
+     "steps": [
+      1.157,
+      1.607,
+      3.097
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_062",
+       "word": "oppress",
+       "onset_s": 1.157
+      },
+      {
+       "cue": "E28_062",
+       "word": "anyone",
+       "onset_s": 1.607
+      },
+      {
+       "cue": "E28_062",
+       "word": "only",
+       "onset_s": 3.097
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.607
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.097
+      }
      ],
      "out": 6.0
     }
-   },
-   "asset_id": "e28-039-d42-hull-large",
-   "asset": {
-    "file": "d42-hull-large.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_40",
@@ -1659,37 +2544,37 @@
      "E28_064"
     ]
    },
-   "template": "PhotoCard",
+   "template": "DocPage",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "FORM 1040",
-     "subline": "1913 INCOME TAX",
+    "caption": {
+     "text": "FORM 1040 \u00b7 1913 \u00b7 FOUR PAGES",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
-     "out": 3.52,
-     "claim": "C19",
-     "valueText": "1040"
-    }
+     "out": 3.52
+    },
+    "camera_move": "pan-v",
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 0.781,
+    "band_none": "whole first page shown; spoken lines are the form title and page count"
    },
-   "asset_id": "e28-040-d13-form",
+   "asset_id": "e28-bd-form1040-1913",
    "asset": {
-    "file": "d13-form.jpg"
+    "file": "form1040-1913.jpg"
    },
-   "credit": "Own work"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_41",
@@ -1744,35 +2629,91 @@
      "E28_067"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "PENALTY FOR LATE RETURNS",
+     "groups": [
+      {
+       "text": "PENALTY FOR",
+       "at": 3.277
+      },
+      {
+       "text": "LATE RETURNS",
+       "at": 4.037
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      4.737
+     ],
+     "out": 7.9,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "LATE PENALTY",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "THE FINE PRINT",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "SEPARATE LINE",
+       "sub": "SURTAX COMPUTED",
+       "icon": "dollar"
+      },
+      {
+       "text": "LARGEST INCOMES",
+       "sub": "SURTAX LINE",
+       "icon": "bank"
+      },
+      {
+       "text": "PENALTIES",
+       "sub": "FOR LATE RETURN",
+       "icon": "gavel"
+      }
+     ],
+     "steps": [
+      0.577,
+      1.957,
+      3.837
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_066",
+       "word": "computed",
+       "onset_s": 0.577
+      },
+      {
+       "cue": "E28_066",
+       "word": "incomes",
+       "onset_s": 1.957
+      },
+      {
+       "cue": "E28_066",
+       "word": "late",
+       "onset_s": 3.837
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.957
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.837
+      }
      ],
      "out": 7.9
     }
-   },
-   "asset_id": "e28-042-d14-penalty",
-   "asset": {
-    "file": "d14-penalty.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_43",
@@ -1789,8 +2730,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.501,
+     "y": 0.376
     },
     "camera": {
      "scaleFrom": 1.02,
@@ -1827,37 +2768,65 @@
      "E28_070"
     ]
    },
-   "template": "PhotoCard",
+   "template": "TimelineChart2",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "1916: UPHELD",
-     "subline": "1913 INCOME TAX",
+    "chart": {
+     "axis": {
+      "from": "1913",
+      "to": "1917"
+     },
+     "events": [
+      {
+       "from": "1916",
+       "to": "1917-01",
+       "label": "SUPREME COURT UPHELD",
+       "cue": "E28_070",
+       "anchor": "Supreme Court upheld",
+       "anchor_onset_s": 1.737,
+       "sync": {
+        "cue": "E28_070",
+        "word": "Supreme",
+        "onset_s": 1.737
+       },
+       "reveal": [
+        1.737,
+        2.437
+       ]
+      },
+      {
+       "from": "1916",
+       "to": "1917-01",
+       "label": "UNION PACIFIC RAILROAD",
+       "cue": "E28_070",
+       "anchor": "Union Pacific Railroad",
+       "anchor_onset_s": 4.357,
+       "sync": {
+        "cue": "E28_070",
+        "word": "Union",
+        "onset_s": 4.357
+       },
+       "reveal": [
+        4.357,
+        5.057
+       ]
+      }
+     ],
      "reveal": [
       0.1,
-      0.8
+      3.0
      ],
-     "out": 5.56,
-     "claim": "C09",
-     "valueText": "1916"
+     "out": 5.56
+    },
+    "source": "Brushaber v. Union Pacific",
+    "title": {
+     "text": "SETTLED FOR GOOD",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 5.56
     }
-   },
-   "asset_id": "e28-044-d31-brushaber",
-   "asset": {
-    "file": "d31-brushaber.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_45",
@@ -1912,35 +2881,91 @@
      "E28_073"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "NEVER LOCKED IN",
+     "groups": [
+      {
+       "text": "NEVER",
+       "at": 1.757
+      },
+      {
+       "text": "LOCKED IN",
+       "at": 2.417
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      3.117
+     ],
+     "out": 3.8,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "NOT LOCKED IN",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "NOT",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "ITS LIMITS",
+       "sub": "NEVER LOCKED",
+       "icon": "gavel"
+      },
+      {
+       "text": "NEVER LOCKED",
+       "sub": "INTO CONSTITUTION",
+       "icon": "bank"
+      },
+      {
+       "text": "LOCKED INTO",
+       "sub": "THE CONSTITUTION",
+       "icon": "dollar"
+      }
+     ],
+     "steps": [
+      1.149,
+      1.632,
+      2.082
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_073",
+       "word": "were",
+       "onset_s": 1.149
+      },
+      {
+       "cue": "E28_073",
+       "word": "locked",
+       "onset_s": 1.632
+      },
+      {
+       "cue": "E28_073",
+       "word": "into",
+       "onset_s": 2.082
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.632
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.082
+      }
      ],
      "out": 3.8
     }
-   },
-   "asset_id": "e28-046-d43-not-locked",
-   "asset": {
-    "file": "d43-not-locked.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_47",
@@ -1957,7 +2982,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
+     "x": 0.503,
      "y": 0.4
     },
     "camera": {
@@ -2037,37 +3062,65 @@
      "E28_078"
     ]
    },
-   "template": "PhotoCard",
+   "template": "TimelineChart2",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "APRIL 1917",
-     "subline": "1913 INCOME TAX",
+    "chart": {
+     "axis": {
+      "from": "1914",
+      "to": "1918"
+     },
+     "events": [
+      {
+       "from": "1917-04",
+       "to": "1917-05",
+       "label": "AMERICA ENTERED",
+       "cue": "E28_078",
+       "anchor": "America entered",
+       "anchor_onset_s": 2.1,
+       "sync": {
+        "cue": "E28_078",
+        "word": "America",
+        "onset_s": 2.1
+       },
+       "reveal": [
+        2.1,
+        2.8
+       ]
+      },
+      {
+       "from": "1917-04",
+       "to": "1917-05",
+       "label": "FIRST WORLD WAR",
+       "cue": "E28_078",
+       "anchor": "First World War",
+       "anchor_onset_s": 3.32,
+       "sync": {
+        "cue": "E28_078",
+        "word": "First",
+        "onset_s": 3.32
+       },
+       "reveal": [
+        3.32,
+        3.94
+       ]
+      }
+     ],
      "reveal": [
       0.1,
-      0.8
+      2.74
      ],
-     "out": 4.24,
-     "claim": "C10",
-     "valueText": "1917"
+     "out": 4.24
+    },
+    "source": "War Revenue Act 1917",
+    "title": {
+     "text": "APRIL 1917",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 4.24
     }
-   },
-   "asset_id": "e28-049-d32-ww1",
-   "asset": {
-    "file": "d32-ww1.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_50",
@@ -2081,35 +3134,93 @@
      "E28_080"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "EXEMPTION FALLS",
+     "groups": [
+      {
+       "text": "EXEMPTION",
+       "at": 2.68
+      },
+      {
+       "text": "FALLS",
+       "at": 6.06
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      6.76
+     ],
+     "out": 8.0,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
+    "diagram": {
+     "layout": "chain",
      "title": "EXEMPTION FALLS",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "WAR REVENUE ACT",
+       "sub": "OCTOBER 1917",
+       "icon": "gavel"
+      },
+      {
+       "text": "SINGLE EXEMPTION",
+       "sub": "$1,000",
+       "icon": "dollar",
+       "claim": "C10"
+      },
+      {
+       "text": "EXEMPTION FELL",
+       "sub": "MARRIED $2,000",
+       "icon": "bank",
+       "claim": "C10"
+      }
+     ],
+     "steps": [
+      1.54,
+      2.68,
+      6.06
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_079",
+       "word": "Act",
+       "onset_s": 1.54
+      },
+      {
+       "cue": "E28_079",
+       "word": "exemption",
+       "onset_s": 2.68
+      },
+      {
+       "cue": "E28_079",
+       "word": "fell",
+       "onset_s": 6.06
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.68
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.06
+      }
      ],
      "out": 8.0
     }
-   },
-   "asset_id": "e28-050-d16-exempt1917",
-   "asset": {
-    "file": "d16-exempt1917.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_51",
@@ -2122,35 +3233,40 @@
      "E28_081"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
+    "value": {
+     "text": "67%",
+     "claim": "C10",
+     "reveal": [
+      0.52,
+      0.72
+     ],
+     "out": 2.18,
+     "sync": {
+      "cue": "E28_081",
+      "word": "sixty-seven"
+     }
+    },
+    "label": {
+     "text": "TOP RATE",
+     "reveal": [
+      0.52,
+      0.72
+     ],
+     "out": 2.18
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "TOP RATES",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.05,
-      0.35
-     ],
-     "out": 2.18
+     "scaleTo": 1.1,
+     "txFrom": -1,
+     "txTo": 1
     }
-   },
-   "asset_id": "e28-051-d15-toprates",
-   "asset": {
-    "file": "d15-toprates.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_52",
@@ -2164,35 +3280,94 @@
      "E28_083"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "RETURNS ROSE",
+     "groups": [
+      {
+       "text": "RETURNS",
+       "at": 5.16
+      },
+      {
+       "text": "ROSE",
+       "at": 5.36
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      6.06
+     ],
+     "out": 11.66,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "RETURNS RISE",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "RETURNS FILED",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "1918 TOP RATE",
+       "sub": "77%",
+       "icon": "gavel",
+       "claim": "C11"
+      },
+      {
+       "text": "RETURNS ROSE",
+       "sub": "FROM 357,598",
+       "icon": "dollar",
+       "claim": "C08"
+      },
+      {
+       "text": "1913 RETURNS",
+       "sub": "357,598 FILED",
+       "icon": "bank",
+       "claim": "C08"
+      }
+     ],
+     "steps": [
+      2.62,
+      5.16,
+      7.26
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_082",
+       "word": "77%",
+       "onset_s": 2.62
+      },
+      {
+       "cue": "E28_082",
+       "word": "rose",
+       "onset_s": 5.16
+      },
+      {
+       "cue": "E28_082",
+       "word": "1913",
+       "onset_s": 7.26
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 5.16
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 7.26
+      }
      ],
      "out": 11.66
     }
-   },
-   "asset_id": "e28-052-d17-returns",
-   "asset": {
-    "file": "d17-returns.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_53",
@@ -2206,35 +3381,94 @@
      "E28_085"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "REVENUE ROSE FORTYFOLD",
+     "groups": [
+      {
+       "text": "REVENUE ROSE",
+       "at": 1.38
+      },
+      {
+       "text": "FORTYFOLD",
+       "at": 1.43
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      2.13
+     ],
+     "out": 10.34,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "REVENUE RISES",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "INCOME TAX REVENUE",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "FORTY TIMES",
+       "sub": "IN FIVE YEARS",
+       "icon": "gavel",
+       "claim": "C11"
+      },
+      {
+       "text": "REVENUE ROSE",
+       "sub": "FROM $28 MILLION",
+       "icon": "dollar",
+       "claim": "C08"
+      },
+      {
+       "text": "MILLION TO",
+       "sub": "$1.128 BILLION",
+       "icon": "bank",
+       "claim": "C11"
+      }
+     ],
+     "steps": [
+      0.3,
+      1.38,
+      2.78
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_084",
+       "word": "times",
+       "onset_s": 0.3
+      },
+      {
+       "cue": "E28_084",
+       "word": "rose",
+       "onset_s": 1.38
+      },
+      {
+       "cue": "E28_084",
+       "word": "to",
+       "onset_s": 2.78
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.38
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.78
+      }
      ],
      "out": 10.34
     }
-   },
-   "asset_id": "e28-053-d18-revenue",
-   "asset": {
-    "file": "d18-revenue.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_54",
@@ -2250,7 +3484,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.365,
+     "x": 0.296,
      "y": 0.524
     },
     "camera": {
@@ -2292,7 +3526,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.469,
+     "x": 0.43,
      "y": 0.397
     },
     "camera": {
@@ -2331,37 +3565,40 @@
      "E28_090"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
+    "value": {
+     "text": "25%",
+     "claim": "C12",
+     "reveal": [
+      1.9,
+      2.1
+     ],
+     "out": 10.41,
+     "sync": {
+      "cue": "E28_089",
+      "word": "twenty-five"
+     }
+    },
+    "label": {
+     "text": "TOP RATE",
+     "reveal": [
+      1.9,
+      2.1
+     ],
+     "out": 10.41
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "1925: 25%",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 10.41,
-     "claim": "C12",
-     "valueText": "1925"
+     "scaleTo": 1.1,
+     "txFrom": -1,
+     "txTo": 1
     }
-   },
-   "asset_id": "e28-056-d19-mellon",
-   "asset": {
-    "file": "d19-mellon.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_57",
@@ -2374,35 +3611,48 @@
      "E28_091"
     ]
    },
-   "template": "PhotoCard",
+   "template": "TimelineChart2",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "THE PATTERN",
-     "subline": "1913 INCOME TAX",
+    "chart": {
+     "axis": {
+      "from": "1913",
+      "to": "1945"
+     },
+     "events": [
+      {
+       "from": "1917",
+       "to": "1918",
+       "label": "PATTERN REPEATS",
+       "cue": "E28_091",
+       "anchor": "pattern because it repeats",
+       "anchor_onset_s": 1.178,
+       "sync": {
+        "cue": "E28_091",
+        "word": "pattern",
+        "onset_s": 1.178
+       },
+       "reveal": [
+        1.178,
+        1.878
+       ]
+      }
+     ],
      "reveal": [
-      0.05,
-      0.35
+      0.1,
+      0.8
+     ],
+     "out": 2.3
+    },
+    "source": "Revenue Acts 1913-1945",
+    "title": {
+     "text": "NOTICE THE PATTERN",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 2.3
     }
-   },
-   "asset_id": "e28-057-d33-pattern",
-   "asset": {
-    "file": "d33-pattern.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_58",
@@ -2460,7 +3710,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
+     "x": 0.501,
      "y": 0.4
     },
     "camera": {
@@ -2502,7 +3752,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
+     "x": 0.501,
      "y": 0.4
     },
     "camera": {
@@ -2544,7 +3794,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.522,
+     "x": 0.558,
      "y": 0.426
     },
     "camera": {
@@ -2585,7 +3835,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
+     "x": 0.498,
      "y": 0.4
     },
     "camera": {
@@ -2671,8 +3921,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.496,
+     "y": 0.397
     },
     "camera": {
      "scaleFrom": 1.15,
@@ -2709,35 +3959,93 @@
      "E28_104"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "TAXPAYERS MULTIPLIED",
+     "groups": [
+      {
+       "text": "TAXPAYERS",
+       "at": 1.038
+      },
+      {
+       "text": "MULTIPLIED",
+       "at": 1.558
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      2.258
+     ],
+     "out": 7.22,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "TAXPAYERS",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "INDIVIDUAL TAXPAYERS",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "INDIVIDUAL",
+       "sub": "ROSE SHARPLY",
+       "icon": "dollar"
+      },
+      {
+       "text": "7 MILLION",
+       "sub": "IN 1940",
+       "icon": "bank",
+       "claim": "C14"
+      },
+      {
+       "text": "42 MILLION",
+       "sub": "BY 1945",
+       "icon": "gavel",
+       "claim": "C14"
+      }
+     ],
+     "steps": [
+      1.558,
+      2.758,
+      5.238
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_104",
+       "word": "rose",
+       "onset_s": 1.558
+      },
+      {
+       "cue": "E28_104",
+       "word": "million",
+       "onset_s": 2.758
+      },
+      {
+       "cue": "E28_104",
+       "word": "million",
+       "onset_s": 5.238
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.758
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 5.238
+      }
      ],
      "out": 7.22
     }
-   },
-   "asset_id": "e28-065-d20-taxpayers",
-   "asset": {
-    "file": "d20-taxpayers.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_66",
@@ -2751,35 +4059,91 @@
      "E28_106"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "ONE LUMP SUM",
+     "groups": [
+      {
+       "text": "ONE",
+       "at": 3.398
+      },
+      {
+       "text": "LUMP SUM",
+       "at": 3.448
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      4.148
+     ],
+     "out": 7.54,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "ONE LUMP SUM",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "THE PROBLEM",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "NEW TAXPAYERS",
+       "sub": "OWED A YEAR",
+       "icon": "factory"
+      },
+      {
+       "text": "FULL YEAR",
+       "sub": "OF TAX",
+       "icon": "dollar"
+      },
+      {
+       "text": "ONE LUMP SUM",
+       "sub": "ALL AT ONCE",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      1.138,
+      2.338,
+      3.398
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_105",
+       "word": "owed",
+       "onset_s": 1.138
+      },
+      {
+       "cue": "E28_105",
+       "word": "tax",
+       "onset_s": 2.338
+      },
+      {
+       "cue": "E28_105",
+       "word": "sum",
+       "onset_s": 3.398
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.338
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.398
+      }
      ],
      "out": 7.54
     }
-   },
-   "asset_id": "e28-066-d34-lumpsum",
-   "asset": {
-    "file": "d34-lumpsum.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_67",
@@ -2792,35 +4156,91 @@
      "E28_107"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "PAY AS YOU EARN",
+     "groups": [
+      {
+       "text": "PAY AS",
+       "at": 3.947
+      },
+      {
+       "text": "YOU EARN",
+       "at": 4.587
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      5.13
+     ],
+     "out": 5.73,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "PAY AS YOU EARN",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "RUML'S IDEA",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "DEPARTMENT STORE",
+       "sub": "TREASURER RUML",
+       "icon": "bank"
+      },
+      {
+       "text": "ARGUED FOR PAYING",
+       "sub": "AS EARNED",
+       "icon": "dollar"
+      },
+      {
+       "text": "PAYING TAX",
+       "sub": "AS INCOME EARNED",
+       "icon": "factory"
+      }
+     ],
+     "steps": [
+      1.658,
+      3.007,
+      3.457
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_107",
+       "word": "treasurer",
+       "onset_s": 1.658
+      },
+      {
+       "cue": "E28_107",
+       "word": "paying",
+       "onset_s": 3.007
+      },
+      {
+       "cue": "E28_107",
+       "word": "tax",
+       "onset_s": 3.457
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.007
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.457
+      }
      ],
      "out": 5.73
     }
-   },
-   "asset_id": "e28-067-d35-ruml",
-   "asset": {
-    "file": "d35-ruml.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_68",
@@ -2834,37 +4254,86 @@
      "E28_109"
     ]
    },
-   "template": "PhotoCard",
+   "template": "TimelineChart2",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "9 JUNE 1943",
-     "subline": "1913 INCOME TAX",
+    "chart": {
+     "axis": {
+      "from": "1942",
+      "to": "1944"
+     },
+     "events": [
+      {
+       "from": "1943-06",
+       "to": "1943-07",
+       "label": "ROOSEVELT SIGNED",
+       "cue": "E28_108",
+       "anchor": "Roosevelt signed",
+       "anchor_onset_s": 3.697,
+       "sync": {
+        "cue": "E28_108",
+        "word": "Roosevelt",
+        "onset_s": 3.697
+       },
+       "reveal": [
+        3.697,
+        4.397
+       ]
+      },
+      {
+       "from": "1943-06",
+       "to": "1943-07",
+       "label": "DEDUCT TAX WAGES",
+       "cue": "E28_108",
+       "anchor": "deduct tax from wages",
+       "anchor_onset_s": 8.597,
+       "sync": {
+        "cue": "E28_108",
+        "word": "deduct",
+        "onset_s": 8.597
+       },
+       "reveal": [
+        8.597,
+        9.297
+       ]
+      }
+     ],
      "reveal": [
       0.1,
-      0.8
+      3.0
      ],
      "out": 10.98,
-     "claim": "C15",
-     "valueText": "9"
+     "milestones": [
+      {
+       "at": "1943-06",
+       "label": "JUNE \u00b7 9",
+       "claim": "C15",
+       "value": 9.0,
+       "valueText": "9",
+       "cue": "E28_108",
+       "anchor": "9th of June",
+       "anchor_onset_s": 0.677,
+       "sync": {
+        "cue": "E28_108",
+        "word": "9th",
+        "onset_s": 0.677
+       },
+       "reveal": [
+        0.677,
+        1.377
+       ]
+      }
+     ]
+    },
+    "source": "57 Stat. 126 \u00b7 9 June 1943",
+    "title": {
+     "text": "CURRENT TAX PAYMENT ACT",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.98
     }
-   },
-   "asset_id": "e28-068-d21-withhold",
-   "asset": {
-    "file": "d21-withhold.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_69",
@@ -2880,7 +4349,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.479,
+     "x": 0.438,
      "y": 0.096
     },
     "camera": {
@@ -2921,35 +4390,91 @@
      "E28_112"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "INTO THE PAYCHECK",
+     "groups": [
+      {
+       "text": "INTO THE",
+       "at": 2.497
+      },
+      {
+       "text": "PAYCHECK",
+       "at": 2.547
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      3.247
+     ],
+     "out": 4.86,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "INTO THE PAYCHECK",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "THE",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "THE MOMENT",
+       "sub": "TAX ENTERED",
+       "icon": "gavel"
+      },
+      {
+       "text": "INCOME TAX",
+       "sub": "THE PAYCHECK",
+       "icon": "dollar"
+      },
+      {
+       "text": "ENTERED PAYCHECK",
+       "sub": "NOT LOOPHOLE",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.997,
+      2.037,
+      2.497
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_111",
+       "word": "moment",
+       "onset_s": 0.997
+      },
+      {
+       "cue": "E28_111",
+       "word": "entered",
+       "onset_s": 2.037
+      },
+      {
+       "cue": "E28_111",
+       "word": "paycheck",
+       "onset_s": 2.497
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.037
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.497
+      }
      ],
      "out": 4.86
     }
-   },
-   "asset_id": "e28-070-d37-paycheck",
-   "asset": {
-    "file": "d37-paycheck.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_71",
@@ -2963,37 +4488,40 @@
      "E28_114"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
+    "value": {
+     "text": "94%",
+     "claim": "C16",
+     "reveal": [
+      7.877,
+      8.077
+     ],
+     "out": 11.18,
+     "sync": {
+      "cue": "E28_113",
+      "word": "ninety-four"
+     }
+    },
+    "label": {
+     "text": "TOP RATE",
+     "reveal": [
+      7.877,
+      8.077
+     ],
+     "out": 11.18
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "94% TOP RATE",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 11.18,
-     "claim": "C16",
-     "valueText": "94%"
+     "scaleTo": 1.1,
+     "txFrom": -1,
+     "txTo": 1
     }
-   },
-   "asset_id": "e28-071-d22-94",
-   "asset": {
-    "file": "d22-94.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_72",
@@ -3009,7 +4537,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
+     "x": 0.504,
      "y": 0.4
     },
     "camera": {
@@ -3089,35 +4617,91 @@
      "E28_118"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "A MASS TAX, PRACTICAL",
+     "groups": [
+      {
+       "text": "A MASS TAX,",
+       "at": 2.417
+      },
+      {
+       "text": "PRACTICAL",
+       "at": 2.757
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      3.457
+     ],
+     "out": 5.3,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "MASS TAX",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "THE",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "DESIGN CHOICE",
+       "sub": "SINGLE DECISION",
+       "icon": "bank"
+      },
+      {
+       "text": "MASS INCOME TAX",
+       "sub": "MADE PRACTICAL",
+       "icon": "dollar"
+      },
+      {
+       "text": "TAX PRACTICAL",
+       "sub": "FIRST TIME",
+       "icon": "gavel"
+      }
+     ],
+     "steps": [
+      0.937,
+      2.417,
+      2.867
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_118",
+       "word": "choice",
+       "onset_s": 0.937
+      },
+      {
+       "cue": "E28_118",
+       "word": "tax",
+       "onset_s": 2.417
+      },
+      {
+       "cue": "E28_118",
+       "word": "practical",
+       "onset_s": 2.867
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.417
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.867
+      }
      ],
      "out": 5.3
     }
-   },
-   "asset_id": "e28-074-d36-mass",
-   "asset": {
-    "file": "d36-mass.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_75",
@@ -3131,35 +4715,91 @@
      "E28_120"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "WITHHOLDING STAYED",
+     "groups": [
+      {
+       "text": "WITHHOLDING",
+       "at": 7.317
+      },
+      {
+       "text": "STAYED",
+       "at": 7.367
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      7.54
+     ],
+     "out": 8.14,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "WITHHOLDING STAYED",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "AFTER THE WAR",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "TOUCHED EVERYONE",
+       "sub": "WHO WORKED",
+       "icon": "factory"
+      },
+      {
+       "text": "WORKED FOR WAGES",
+       "sub": "WITHHOLDING",
+       "icon": "dollar"
+      },
+      {
+       "text": "WAR ENDED",
+       "sub": "RATES CAME DOWN",
+       "icon": "gavel"
+      }
+     ],
+     "steps": [
+      0.637,
+      2.057,
+      3.857
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_119",
+       "word": "everyone",
+       "onset_s": 0.637
+      },
+      {
+       "cue": "E28_119",
+       "word": "wages",
+       "onset_s": 2.057
+      },
+      {
+       "cue": "E28_119",
+       "word": "ended",
+       "onset_s": 3.857
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.057
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.857
+      }
      ],
      "out": 8.14
     }
-   },
-   "asset_id": "e28-075-d38-stayed",
-   "asset": {
-    "file": "d38-stayed.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_76",
@@ -3214,37 +4854,91 @@
      "E28_123"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "THE 1% WAS REAL",
-     "subline": "1913 INCOME TAX",
+    "statement": {
+     "text": "THE 1% WAS REAL",
+     "groups": [
+      {
+       "text": "THE 1%",
+       "at": 0.3
+      },
+      {
+       "text": "WAS REAL",
+       "at": 4.105
+      }
+     ],
+     "zone": "center",
      "reveal": [
-      0.1,
-      0.8
+      0.05,
+      4.34
      ],
      "out": 4.94,
-     "claim": "C06",
-     "valueText": "1%"
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "SO",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "WAS THE TAX",
+       "sub": "A LIE",
+       "icon": "gavel"
+      },
+      {
+       "text": "THE RECORD",
+       "sub": "SAYS NO",
+       "icon": "bank"
+      },
+      {
+       "text": "TAX A LIE",
+       "sub": "THE QUESTION",
+       "icon": "dollar"
+      }
+     ],
+     "steps": [
+      0.205,
+      0.885,
+      1.505
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_123",
+       "word": "tax",
+       "onset_s": 0.205
+      },
+      {
+       "cue": "E28_123",
+       "word": "The",
+       "onset_s": 0.885
+      },
+      {
+       "cue": "E28_123",
+       "word": "lie",
+       "onset_s": 1.505
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 0.885
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 1.505
+      }
+     ],
+     "out": 4.94
     }
-   },
-   "asset_id": "e28-077-d23-close",
-   "asset": {
-    "file": "d23-close.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_78",
@@ -3261,7 +4955,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.473,
+     "x": 0.437,
      "y": 0.438
     },
     "camera": {
@@ -3301,35 +4995,91 @@
      "E28_126"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "NO CEILING, NO FLOOR",
+     "groups": [
+      {
+       "text": "NO CEILING,",
+       "at": 1.945
+      },
+      {
+       "text": "NO FLOOR",
+       "at": 2.765
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      3.465
+     ],
+     "out": 5.14,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "NO CEILING",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "THE",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "CONSTITUTION",
+       "sub": "THE POWER",
+       "icon": "gavel"
+      },
+      {
+       "text": "POWER WITHOUT",
+       "sub": "A CEILING",
+       "icon": "bank"
+      },
+      {
+       "text": "CEILING OR FLOOR",
+       "sub": "NO EXEMPTION",
+       "icon": "dollar"
+      }
+     ],
+     "steps": [
+      0.665,
+      1.945,
+      2.765
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_126",
+       "word": "granted",
+       "onset_s": 0.665
+      },
+      {
+       "cue": "E28_126",
+       "word": "ceiling",
+       "onset_s": 1.945
+      },
+      {
+       "cue": "E28_126",
+       "word": "floor",
+       "onset_s": 2.765
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.945
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.765
+      }
      ],
      "out": 5.14
     }
-   },
-   "asset_id": "e28-079-d47-no-ceiling",
-   "asset": {
-    "file": "d47-no-ceiling.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_80",
@@ -3343,35 +5093,65 @@
      "E28_128"
     ]
    },
-   "template": "PhotoCard",
+   "template": "TimelineChart2",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "LATER CONGRESSES",
-     "subline": "1913 INCOME TAX",
+    "chart": {
+     "axis": {
+      "from": "1910",
+      "to": "1952"
+     },
+     "events": [
+      {
+       "from": "1917",
+       "to": "1943",
+       "label": "WORLD WARS",
+       "cue": "E28_127",
+       "anchor": "two world wars",
+       "anchor_onset_s": 4.105,
+       "sync": {
+        "cue": "E28_127",
+        "word": "two",
+        "onset_s": 4.105
+       },
+       "reveal": [
+        4.105,
+        4.805
+       ]
+      },
+      {
+       "from": "1945",
+       "to": "1946",
+       "label": "CENTRAL",
+       "cue": "E28_127",
+       "anchor": "central way",
+       "anchor_onset_s": 10.405,
+       "sync": {
+        "cue": "E28_127",
+        "word": "central",
+        "onset_s": 10.405
+       },
+       "reveal": [
+        10.405,
+        11.105
+       ]
+      }
+     ],
      "reveal": [
       0.1,
-      0.8
+      3.0
+     ],
+     "out": 13.08
+    },
+    "source": "Revenue Acts 1913-1943",
+    "title": {
+     "text": "CHOSEN BY LATER CONGRESSES",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 13.08
     }
-   },
-   "asset_id": "e28-080-d44-central-revenue",
-   "asset": {
-    "file": "d44-central-revenue.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_81",
@@ -3385,35 +5165,91 @@
      "E28_130"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "LARGEST SINGLE SOURCE",
+     "groups": [
+      {
+       "text": "LARGEST",
+       "at": 2.505
+      },
+      {
+       "text": "SINGLE SOURCE",
+       "at": 2.885
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      3.585
+     ],
+     "out": 7.26,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "CENTRAL REVENUE",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "TODAY",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "FEDERAL INCOME",
+       "sub": "LARGEST SOURCE",
+       "icon": "dollar"
+      },
+      {
+       "text": "LARGEST SINGLE",
+       "sub": "SOURCE OF REVENUE",
+       "icon": "bank"
+      },
+      {
+       "text": "FEDERAL REVENUE",
+       "sub": "CENTRAL TODAY",
+       "icon": "gavel"
+      }
+     ],
+     "steps": [
+      1.185,
+      2.505,
+      3.185
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_129",
+       "word": "tax",
+       "onset_s": 1.185
+      },
+      {
+       "cue": "E28_129",
+       "word": "source",
+       "onset_s": 2.505
+      },
+      {
+       "cue": "E28_129",
+       "word": "revenue",
+       "onset_s": 3.185
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.505
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.185
+      }
      ],
      "out": 7.26
     }
-   },
-   "asset_id": "e28-081-d40-revenue-share",
-   "asset": {
-    "file": "d40-revenue-share.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_82",
@@ -3429,7 +5265,7 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.476,
+     "x": 0.443,
      "y": 0.315
     },
     "camera": {
@@ -3468,35 +5304,91 @@
      "E28_133"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "NO LOCK ON THE DOOR",
+     "groups": [
+      {
+       "text": "NO LOCK",
+       "at": 4.565
+      },
+      {
+       "text": "ON THE DOOR",
+       "at": 4.615
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      5.315
+     ],
+     "out": 8.6,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "NO LOCK ON THE DOOR",
-     "subline": "1913 INCOME TAX",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "THE DOOR",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "THE DOOR",
+       "sub": "THEY WALKED",
+       "icon": "bank"
+      },
+      {
+       "text": "BUILT IN 1913",
+       "sub": "NO LOCK",
+       "icon": "gavel"
+      },
+      {
+       "text": "NO LOCK",
+       "sub": "HOW FAR IT OPENS",
+       "icon": "dollar"
+      }
+     ],
+     "steps": [
+      0.845,
+      2.045,
+      3.905
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_132",
+       "word": "walked",
+       "onset_s": 0.845
+      },
+      {
+       "cue": "E28_132",
+       "word": "1913",
+       "onset_s": 2.045
+      },
+      {
+       "cue": "E28_132",
+       "word": "lock",
+       "onset_s": 3.905
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.045
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.905
+      }
      ],
      "out": 8.6
     }
-   },
-   "asset_id": "e28-083-d39-door",
-   "asset": {
-    "file": "d39-door.jpg"
-   },
-   "credit": "Own work"
+   }
   },
   {
    "shot_id": "E28_84",
@@ -3514,19 +5406,19 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": -2,
+     "txTo": 2,
      "tyFrom": 0,
      "tyTo": 0
     },
     "card": {
      "title": "NEXT: BONUS ARMY",
-     "subline": "1913 INCOME TAX",
+     "subline": "1932",
      "reveal": [
       0.1,
       0.8
@@ -3534,11 +5426,11 @@
      "out": 9.06
     }
    },
-   "asset_id": "e28-084-d48-bonus-army",
+   "asset_id": "e28-bd-p112-bonus",
    "asset": {
-    "file": "d48-bonus-army.jpg"
+    "file": "p112-bonus.jpg"
    },
-   "credit": "Own work"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E28_85",

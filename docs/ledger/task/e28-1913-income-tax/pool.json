@@ -1,64 +1,32 @@
 {
  "assets": {
-  "e28-001-d01-hook": {
-   "file": "d01-hook.jpg",
+  "e28-bd-p098": {
+   "file": "p098.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_001 \u2014 In 1913, Congress promised 99% of Americans would never pay a dime in income tax \u2014 until a wartime loophole captured every paycheck.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "HOOK",
-   "sha256": "f0d1f7291af8f9b914d7d50df2f6be71330131afddc35d5e106d3b915d90f20e"
+   "identity_as_read": "HOUSE OF REPRESENTATIVES chamber, c.1913, viewed",
+   "narration_line": "E28_01 \u2014 In 1913, Congress promised 99% of Americans would never pay a dime in income tax \u2014 until a wartime loophole captured every paycheck.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "http://www.loc.gov/item/2016853477/",
+   "subject": "HOUSE OF REPRESENTATIVES chamber, c.1913",
+   "sha256": "96acfa6b0b47962448d1f770d6c4d9c9ad2d6e307b0212f32d81f75d4a7b8760"
   },
-  "e28-002-d02-legend": {
-   "file": "d02-legend.jpg",
+  "e28-bd-p028": {
+   "file": "p028.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_002 \u2014 That is the legend, and the record is more precise.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "LEGEND",
-   "sha256": "0e4950fea2fdce71d250225fc94262a230f24a170f6a918ee2c5092f6bf8e9c4"
-  },
-  "e28-003-d03-gate": {
-   "file": "d03-gate.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_004 \u2014 It wrote a small tax with a very high gate, and then war after war lowered that gate.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "GATE",
-   "sha256": "a05873d2b2797cde8e10b956cea8137497e38c3a2a638a621ef2ee0c0779142c"
-  },
-  "e28-004-d45-paycheck-machine": {
-   "file": "d45-paycheck-machine.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed individually 2026-12-25 (preflight round4)",
-   "narration_line": "The paycheck part came thirty years later, in a second world war, and it was no loophole. It was a deliberate machine, built to collect from millions.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "Own-work diagram card (face-overlap carrier replacement, preflight round4)",
-   "sha256": "56887de642c8c22d81a204887d8919afd9f18c877b5dc50316c055c9977e1a58",
-   "size_px": [
-    1600,
-    900
-   ]
+   "identity_as_read": "Bethlehem Fairfield shipyard workers, 1943, viewed",
+   "narration_line": "E28_04 \u2014 The paycheck part came thirty years later, in a second world war, and it was no loophole.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEighteen_hundred_workers_are_carried_from_the_Bethlehem_Fairfield_shipyard_8d28049v.jpg",
+   "subject": "Bethlehem Fairfield shipyard workers, 1943",
+   "sha256": "00ab73711ff1b5a63268e4ebc6249ddb70ba4b679f4a4b5a885f61f138d9cf50"
   },
   "e28-005-p106": {
    "file": "p106.jpg",
@@ -74,61 +42,56 @@
    "subject": "Group of youngest workers in Irby Tobacco Factory, New Orleans. Very few youngsters there, and none under age.  Location: New Orleans, Louisiana.",
    "sha256": "2f053fa7e3c4c69091a33afcf1ef1872cf7cc17ebb5e67ae1c67e5d45d5126ea"
   },
-  "e28-006-d25-civilwar": {
-   "file": "d25-civilwar.jpg",
+  "e28-bd-p002": {
+   "file": "p002.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_009 \u2014 During the Civil War, Congress taxed incomes to pay for the war, then let the tax expire in eighteen seventy-two.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "CIVILWAR",
-   "sha256": "e912eb8fe709997d1f1a032c4656b1a4544e65fddbbcb30ce8f3f9868bd3ba3a"
-  },
-  "e28-007-d26-1894": {
-   "file": "d26-1894.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_010 \u2014 In eighteen ninety-four Congress tried again, with a two percent tax on incomes above four thousand dollars.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "1894",
-   "sha256": "cfc04ac4d56694f75ba9c884ce74a5ee5d9b8e84d475f690f1caff5f5c187534"
-  },
-  "e28-008-d04-pollock": {
-   "file": "d04-pollock.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_012 \u2014 In eighteen ninety-five, by five votes to four, the Supreme Court struck the tax down.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "POLLOCK",
-   "sha256": "1445b1fe4841e2bb0ca86e3640f6de8587363b515c659570eddc8aafb6010bd5"
-  },
-  "e28-009-d05-direct": {
-   "file": "d05-direct.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_013 \u2014 The Court said a tax on income from property was a direct tax.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "DIRECT",
-   "sha256": "b6dbec7a2778c56f11fbf92a034a75ad0312bf43f7ead62104faf9190cced084"
+   "identity_as_read": "Chief Justice Melville Fuller portrait, viewed",
+   "narration_line": "E28_08 \u2014 In eighteen ninety-five, by five votes to four, the Supreme Court struck the tax down.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AChief_Justice_Melville_Fuller%2C_The_Green_Bag_%281889%E2%80%931914%29%2C_Volume_01%2C_no_caption.jpg",
+   "subject": "Chief Justice Melville Fuller portrait",
+   "face": {
+    "x0": 0.38,
+    "y0": 0.1,
+    "x1": 0.68,
+    "y1": 0.48
+   },
+   "faces": [
+    {
+     "x0": 0.38,
+     "y0": 0.1,
+     "x1": 0.68,
+     "y1": 0.48,
+     "score": 0.9,
+     "landmarks": {
+      "right_eye": [
+       0.47000000000000003,
+       0.26
+      ],
+      "left_eye": [
+       0.5900000000000001,
+       0.26
+      ],
+      "nose": [
+       0.53,
+       0.33999999999999997
+      ],
+      "right_mouth": [
+       0.48000000000000004,
+       0.42000000000000004
+      ],
+      "left_mouth": [
+       0.5800000000000001,
+       0.42000000000000004
+      ]
+     }
+    }
+   ],
+   "sha256": "74c327755a7da1b47ff0a4b7c4a7040f316826f2c78e18e87ba0b3ebfe43b9c8"
   },
   "e28-010-p083": {
    "file": "p083.jpg",
@@ -144,20 +107,6 @@
    "subject": "File:Justices of the Supreme Court of the United States, October 1894.jpg",
    "sha256": "b6bc79caaaba0d708601f9b9c7cd8ce2d89020b8d825fa68e5ca680bff72b112"
   },
-  "e28-011-d27-18years": {
-   "file": "d27-18years.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_017 \u2014 Tariffs taxed what people bought, including people with very little.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "18YEARS",
-   "sha256": "a4022304131f42a42dd11afc99583c5a1790c33ad6e770e125755ebe1d6fba6b"
-  },
   "e28-012-p014": {
    "file": "p014.jpg",
    "verdict": "PASS",
@@ -170,7 +119,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3AJohn_Davison_Rockefeller%2C_1839-1937%2C_head-and-shoulders_portrait%2C_facing_left_LCCN2005683929.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AJohn_Davison_Rockefeller%2C_1839-1937%2C_head-and-shoulders_portrait%2C_facing_left_LCCN2005683929.jpg",
    "subject": "File:John Davison Rockefeller, 1839-1937, head-and-shoulders portrait, facing left LCCN2005683929.jpg",
-   "sha256": "104eb67524f81250f210669b57bdc791af5c71e79beeddc3b9758b4ef9634d01",
+   "sha256": "6b5819cd5480c66ee377e149ef92f7ad727a39079b8415f57c9d665eb8251d5c",
    "size_px": [
     1920,
     1080
@@ -190,33 +139,19 @@
    "subject": "The custom house ordeal",
    "sha256": "7c731aab6f9005436847b5de7b49c60a77eaca89f759efdd4d1ad35263c0ffb5"
   },
-  "e28-014-d06-tariff": {
-   "file": "d06-tariff.jpg",
+  "e28-bd-p103": {
+   "file": "p103.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_021 \u2014 A laborer buying shoes, sugar, or a wool coat paid that cost at the counter.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "TARIFF",
-   "sha256": "861ee7ebf1449845de54150563b9e2274ae1fd4312a855e48e9729dfbd5375d8"
-  },
-  "e28-015-d28-wealth": {
-   "file": "d28-wealth.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_023 \u2014 The tax followed consumption, not ability to pay.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "WEALTH",
-   "sha256": "b2245434ed86d8079b055f8420379f92dfc4e4431cc50b7ed7cab5168fe23b66"
+   "identity_as_read": "A question of duty, Puck cartoon, tariff era, viewed",
+   "narration_line": "E28_14 \u2014 A laborer buying shoes, sugar, or a wool coat paid that cost at the counter.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "http://www.loc.gov/item/2010652212/",
+   "subject": "A question of duty, Puck cartoon, tariff era",
+   "sha256": "1cc1776e17338b2566e152fed8b2d75ab741e4b4d2cffc5aa23f03f4d8d07342"
   },
   "e28-016-p109": {
    "file": "p109.jpg",
@@ -244,43 +179,62 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3A16th_Amendment_income_tax_ratification_cartoon_02_05_1913.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3A16th_Amendment_income_tax_ratification_cartoon_02_05_1913.jpg",
    "subject": "File:16th Amendment income tax ratification cartoon 02 05 1913.jpg",
-   "sha256": "031ee9d4faf8b85b4e9f727b77f925a88c8482b8a72b7201bef1c62ca5912dcd",
+   "sha256": "8bc36b9714b6d16c2af6a7ee603604bba5b9a1ff1eef8cd859d05fed62f4f42d",
    "size_px": [
     1920,
     1080
    ]
   },
-  "e28-018-d29-1909": {
-   "file": "d29-1909.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_028 \u2014 In nineteen oh nine, during a tariff fight, Senator Nelson Aldrich proposed that line.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "1909",
-   "sha256": "595b1bc829c0217e60083ecb1b4e7b488d637623ab913dc45c4b14474e73fb63"
-  },
   "e28-019-p065": {
-   "file": "p065.jpg",
+   "file": "p068.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Viewed on labelled contact sheet 2026-12-25",
-   "narration_line": "E28_029 \u2014 Aldrich led the Senate Finance Committee and opposed an income tax in the tariff bill.",
+   "identity_as_read": "Nelson Wilmarth Aldrich portrait LCCN2013651577, viewed",
+   "narration_line": "E28_19 \u2014 Aldrich led the Senate Finance Committee and opposed an income tax in the tariff bill.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AALDRICH%2C_NELSON_W._SENATOR_LCCN2016857691.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AALDRICH%2C_NELSON_W._SENATOR_LCCN2016857691.jpg",
-   "subject": "File:ALDRICH, NELSON W. SENATOR LCCN2016857691.jpg",
-   "sha256": "8263f2ccda5fc3f5292261d835c58e291a52f8951e550912f58927a2b17a7512",
-   "size_px": [
-    1920,
-    1080
-   ]
+   "license_provenance": "original source page",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ANelson_Wilmarth_Aldrich%2C_head-and-shoulders_portrait%2C_facing_slightly_left_LCCN2013651577.jpg",
+   "subject": "Nelson Wilmarth Aldrich portrait LCCN2013651577",
+   "face": {
+    "x0": 0.32,
+    "y0": 0.08,
+    "x1": 0.68,
+    "y1": 0.5
+   },
+   "faces": [
+    {
+     "x0": 0.32,
+     "y0": 0.08,
+     "x1": 0.68,
+     "y1": 0.5,
+     "score": 0.9,
+     "landmarks": {
+      "right_eye": [
+       0.44,
+       0.24
+      ],
+      "left_eye": [
+       0.56,
+       0.24
+      ],
+      "nose": [
+       0.5,
+       0.32
+      ],
+      "right_mouth": [
+       0.45,
+       0.4
+      ],
+      "left_mouth": [
+       0.55,
+       0.4
+      ]
+     }
+    }
+   ],
+   "sha256": "a4e2795db14e489409ad2f9b2503ddc6e3ff425ea8653148c06fb196e116803b"
   },
   "e28-020-p093": {
    "file": "p093.jpg",
@@ -294,27 +248,13 @@
    "license_provenance": "http://www.loc.gov/item/91784333/",
    "source_page_url": "http://www.loc.gov/item/91784333/",
    "subject": "[William Howard Taft, half-length portrait, facing right]",
-   "sha256": "4d93dc0a30bf9b2bda72aa947cc244b492a0f02131b0cc1d5908b5e6870ec661",
+   "sha256": "5894af97f690d59142a777970f4c0b6aa0a23d2102879530a2b713aac6b767e0",
    "size_px": [
     1920,
     1080
    ]
   },
-  "e28-021-d08-votes": {
-   "file": "d08-votes.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_033 \u2014 The House passed it three hundred eighteen to fourteen.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "VOTES",
-   "sha256": "ef11f12e0fa28caf8df1f599caac312e51dd16645a25603cb44def292cb8e704"
-  },
-  "e28-022-p089": {
+  "e28-bd-p089": {
    "file": "p089.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
@@ -326,57 +266,11 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3A16th_Amendment_Pg1of1_AC.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3A16th_Amendment_Pg1of1_AC.jpg",
    "subject": "File:16th Amendment Pg1of1 AC.jpg",
-   "sha256": "3f0c0bb0c8a56fc749d2b37436f9aca02d90c2c4319ab9da53e1b23cd4d99063",
+   "sha256": "a2f6247a79f01fad54376f93445207044fc57a91df50b2ded0aab7e63af95ff0",
    "size_px": [
     1920,
     1080
    ]
-  },
-  "e28-023-d07-amendment": {
-   "file": "d07-amendment.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "Notice what those words do not say. They set no rate.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "AMENDMENT",
-   "sha256": "df0abda969f6b13156dee7027cfc733c7cdd3c4fe9b7a61d6c15fc1febbca330"
-  },
-  "e28-024-d46-no-exemption": {
-   "file": "d46-no-exemption.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed individually 2026-12-25 (preflight round4)",
-   "narration_line": "They set no exemption. They named no income too small to tax.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "Own-work diagram card (face-overlap carrier replacement, preflight round4)",
-   "sha256": "9223d5b58447fed4ea36564509b6af21a2786c3b71b205a4b81ff9b16fd29d03",
-   "size_px": [
-    1600,
-    900
-   ]
-  },
-  "e28-025-d09-ratify": {
-   "file": "d09-ratify.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_039 \u2014 Every limit that made the first tax tiny would live in ordinary law, where a later Congress could change it.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "RATIFY",
-   "sha256": "e0aa91af3750190dbb39a750b8b989186a306887e92673f6b5e3a3aedde6f2db"
   },
   "e28-026-p082": {
    "file": "p082.jpg",
@@ -390,7 +284,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3ASenator_Philander_Chase_Knox%2C_half-length_portrait%2C_facing_left_LCCN2002722645.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASenator_Philander_Chase_Knox%2C_half-length_portrait%2C_facing_left_LCCN2002722645.jpg",
    "subject": "File:Senator Philander Chase Knox, half-length portrait, facing left LCCN2002722645.jpg",
-   "sha256": "4cd9cde1902364d08cdecacde3feb884ae3edb4d0b5de94c01215bb3eb626bc9",
+   "sha256": "1182b2bb9a3367aa741ee628cab46ad48920436f18cfd06938701719a987bd89",
    "size_px": [
     1920,
     1080
@@ -422,7 +316,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3APresident_Woodrow_Wilson_%281913%29.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3APresident_Woodrow_Wilson_%281913%29.jpg",
    "subject": "File:President Woodrow Wilson (1913).jpg",
-   "sha256": "8c4b72e75ce11337b0bccc3cb5e58ba61c2f8b7e31f2cad84b98d548c48340a0",
+   "sha256": "54071d976377fa5337294374cb9daaedd187929e2ea63e723865e3744c08613e",
    "size_px": [
     1689,
     950
@@ -440,25 +334,11 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3AHULL%2C_CORDELL._HONORABLE_LCCN2016856662.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AHULL%2C_CORDELL._HONORABLE_LCCN2016856662.jpg",
    "subject": "File:HULL, CORDELL. HONORABLE LCCN2016856662.jpg",
-   "sha256": "a3e93523b49d8816a4437c16d9f988fc724ad97ffb2f1869608823ae913e8e8c",
+   "sha256": "b02febcf3327823a6a6cbc56dbc9ee715219a1e634fde193f91f3370711d5db5",
    "size_px": [
     1920,
     1080
    ]
-  },
-  "e28-030-d10-rates1913": {
-   "file": "d10-rates1913.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_047 \u2014 The normal tax was one percent.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "RATES1913",
-   "sha256": "92953b327e719777a1b045b57d576ecfecfd66062789ebfdfa1360e97c9e1443"
   },
   "e28-031-p107": {
    "file": "p107.jpg",
@@ -474,20 +354,6 @@
    "subject": "[22 year old father and wife who worked in oyster cannery. He said \"We bring the baby (2 months old) down to the shucking shed 4 A.M. and she stays in the cradle until night. We earn about $12. a week. The mother does housework as well as the factory work. Varn & Platt Canning Co.]  Location: [Bluffton, South Carolina]",
    "sha256": "302dc9a057baf5add602c8b20a7a46daeba1862914bd6b17af89f708f8f0d29a"
   },
-  "e28-032-d11-exempt": {
-   "file": "d11-exempt.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_050 \u2014 A typical manufacturing wage was only a few hundred dollars a year.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "EXEMPT",
-   "sha256": "e954b7ee75a66c9e81ca84b797506feae4497c96acc2531a08b0c8a38b019568"
-  },
   "e28-033-p042": {
    "file": "p042.jpg",
    "verdict": "PASS",
@@ -500,25 +366,11 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AChemical_National_Bank_Interior_270_Broadway.png",
    "subject": "File:Chemical National Bank Interior 270 Broadway.png",
    "narration_line": "E28_052 \u2014 Rich incomes paid more.",
-   "sha256": "eb18ca3e84d350e53496b50c87b288c07496669e0ef7608487e0ca16a4ac2a46",
+   "sha256": "8fa2212e9d8dc05ed90f5768305fdfd33473f2073fabdd28c5ae1acdede0e2ec",
    "size_px": [
     1920,
     1080
    ]
-  },
-  "e28-034-d41-surtax": {
-   "file": "d41-surtax.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed individually 2026-12-25 (fix round2)",
-   "narration_line": "E28_054 \u2014 Over five hundred thousand dollars, that extra tax reached six percent.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "SURTAX",
-   "sha256": "bc4af7164c624795cd57cf48b4dfe97865ac150fc2897e973295039feb0deab1"
   },
   "e28-035-p036": {
    "file": "p036.jpg",
@@ -548,61 +400,70 @@
    "narration_line": "E28_057 \u2014 Returns were due on the first of March, nineteen fourteen.",
    "sha256": "b4c417bb2e300036f2f9da1fd4c5fb3ef6cc1a5b56ae27a30d9a38cffd86adf4"
   },
-  "e28-037-d12-returns1913": {
-   "file": "d12-returns1913.jpg",
+  "e28-bd-p076": {
+   "file": "p076.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_058 \u2014 About three hundred fifty-eight thousand returns were filed.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "RETURNS1913",
-   "sha256": "c6c201aa955c48c9db6ce893760f3ccc700761568b287e051a9b44966bc163fc"
+   "identity_as_read": "Portrait of Cordell Hull, viewed",
+   "narration_line": "E28_38 \u2014 Fewer than one in a hundred Americans filed at all.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APortrait_of_Cordell_Hull.jpg",
+   "subject": "Portrait of Cordell Hull",
+   "face": {
+    "x0": 0.34,
+    "y0": 0.06,
+    "x1": 0.7,
+    "y1": 0.44
+   },
+   "faces": [
+    {
+     "x0": 0.34,
+     "y0": 0.06,
+     "x1": 0.7,
+     "y1": 0.44,
+     "score": 0.9,
+     "landmarks": {
+      "right_eye": [
+       0.46,
+       0.22
+      ],
+      "left_eye": [
+       0.5800000000000001,
+       0.22
+      ],
+      "nose": [
+       0.52,
+       0.3
+      ],
+      "right_mouth": [
+       0.47000000000000003,
+       0.38
+      ],
+      "left_mouth": [
+       0.5700000000000001,
+       0.38
+      ]
+     }
+    }
+   ],
+   "sha256": "182762e60e417cdc80e17af193de28d684e6b48b3db850cac818356e11e580ac"
   },
-  "e28-038-d30-hull": {
-   "file": "d30-hull.jpg",
+  "e28-bd-form1040-1913": {
+   "file": "form1040-1913.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_060 \u2014 Fewer than one in a hundred Americans filed at all.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "HULL",
-   "sha256": "d9fe1d6cd84c6771df6c0f503b1c5f0bc7275711644b831c606ca43106b63a0d"
-  },
-  "e28-039-d42-hull-large": {
-   "file": "d42-hull-large.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed individually 2026-12-25 (fix round2)",
-   "narration_line": "E28_062 \u2014 He argued the tax would not oppress anyone, because it began only where large incomes began.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "HULL LARGE INCOMES",
-   "sha256": "e375b3139489e4b87a825d0147c55b6e4a43be4f593778d35e65d9ad5b3c18bf"
-  },
-  "e28-040-d13-form": {
-   "file": "d13-form.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_063 \u2014 The form itself tells the story.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "FORM",
-   "sha256": "75d34d1ec067b5c208e04030ea932401619d334d9dcfb769f69994675f3f34bb"
+   "identity_as_read": "Form 1040 (1913), U.S. Internal Revenue, public domain government form, viewed",
+   "narration_line": "E28_40 \u2014 The form itself tells the story.",
+   "credit": "Public domain",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "https://www.irs.gov/prior-year-forms-and-instructions",
+   "subject": "Form 1040 (1913), U.S. Internal Revenue, public domain government form",
+   "sha256": "9cb61d7f73fc3b05ae88171924a6f6b5e839dcaa7ba2be99c5b94c2086235bc3"
   },
   "e28-041-p044": {
    "file": "p044.jpg",
@@ -618,20 +479,6 @@
    "subject": "File:Second National Bank, Toledo, Ohio (approximately 1913) - DPLA - 22f40c36c38f977303f8e7f8371f5708.jpg",
    "sha256": "ec2486e5e540b76208a7475d48b8309e99be6d81adbed713ee0fb871c948a948"
   },
-  "e28-042-d14-penalty": {
-   "file": "d14-penalty.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_066 \u2014 A separate line computed the surtax on the largest incomes.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "PENALTY",
-   "sha256": "748131dc2b76d71304b90a7f759e7b880011ed58575339e8d980cdbd98c0b875"
-  },
   "e28-043-p110-cropped": {
    "file": "p110-cropped.jpg",
    "verdict": "PASS",
@@ -644,25 +491,11 @@
    "license_provenance": "http://www.loc.gov/item/95509007/",
    "source_page_url": "http://www.loc.gov/item/95509007/",
    "subject": "[Three coal miners of the Lorain Coal & Dock Company, Lorado, West Virginia] (handwritten captions cropped)",
-   "sha256": "2f989e85e9ae37c71e0570432a5c9d91ecc1edf9c3e453ad8a4c4c908aba3850",
+   "sha256": "462a24027bd3bb6e4dc929679517d41596404b03b801fe8aa99f1fe992183478",
    "size_px": [
     1920,
     1080
    ]
-  },
-  "e28-044-d31-brushaber": {
-   "file": "d31-brushaber.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_070 \u2014 In nineteen sixteen, the Supreme Court upheld the tax in Brushaber versus Union Pacific Railroad.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "BRUSHABER",
-   "sha256": "317c0ea6a98bacfc27b33886c78ebfd2e47480dd4494dbf6788e1559ff39be50"
   },
   "e28-045-p062": {
    "file": "p062.jpg",
@@ -676,25 +509,11 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3AWoodrow_Wilson%2C_bust_portrait%2C_facing_right_LCCN2006683568.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AWoodrow_Wilson%2C_bust_portrait%2C_facing_right_LCCN2006683568.jpg",
    "subject": "File:Woodrow Wilson, bust portrait, facing right LCCN2006683568.jpg",
-   "sha256": "aab966692af1926c95edb26c45416729eda0fa1570c4993adfc14fc07489611f",
+   "sha256": "d4fb534a4ff54332e2dfd426636af6a71cc5fd703e46c8a63c3f1f73b3f0f4ac",
    "size_px": [
     1920,
     1080
    ]
-  },
-  "e28-046-d43-not-locked": {
-   "file": "d43-not-locked.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed individually 2026-12-25 (fix round2)",
-   "narration_line": "E28_073 \u2014 But its limits were never locked into the Constitution.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "NOT LOCKED",
-   "sha256": "f82de30eac4bb26b74e5ab921df83a8e0bcce7b189899713d5e1d5edb67b8ecc"
   },
   "e28-047-p016": {
    "file": "p016.jpg",
@@ -708,7 +527,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3A%22Clear_the_Way_%21%21_Buy_Bonds_Fourth_Liberty_Loan%22_World_War_I_poster_%28cropped%29.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3A%22Clear_the_Way_%21%21_Buy_Bonds_Fourth_Liberty_Loan%22_World_War_I_poster_%28cropped%29.jpg",
    "subject": "File:\"Clear the Way !! Buy Bonds Fourth Liberty Loan\" World War I poster (cropped).jpg",
-   "sha256": "5ebfa30184e30d7d69d5b02fdf169c6467f2f4041a7812ef8c9335620de3185f",
+   "sha256": "ae25f3b834d21b903e3b01ae8edfc7495b8308c92a4c133b282850d85321101f",
    "size_px": [
     1920,
     1080
@@ -728,76 +547,6 @@
    "subject": "File:1918 - Camp Crane USAAC Soldiers Marching Past Allentown High School.jpg",
    "sha256": "3253b0a7a187dad0438532aaba270c199f784ffa9d0fe0a8d04956c087f76672"
   },
-  "e28-049-d32-ww1": {
-   "file": "d32-ww1.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_078 \u2014 In April nineteen seventeen, America entered the First World War.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "WW1",
-   "sha256": "84ce8057b89ed2fd018fdf7974542225e2e887a4ba60fb7f6570b378e249de12"
-  },
-  "e28-050-d16-exempt1917": {
-   "file": "d16-exempt1917.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_079 \u2014 That October, the War Revenue Act cut the single exemption to one thousand dollars.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "EXEMPT1917",
-   "sha256": "45533d9ee61f1464336d83fafad193a8ad6bd4381e55a386ea168e88b6af28a6"
-  },
-  "e28-051-d15-toprates": {
-   "file": "d15-toprates.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_081 \u2014 The top rate jumped to sixty-seven percent.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "TOPRATES",
-   "sha256": "f9cb67fe4ca76bc9a4a62164445c4d20f6b64cf8f8209b1ebe9a77f9d1798d7b"
-  },
-  "e28-052-d17-returns": {
-   "file": "d17-returns.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_082 \u2014 In nineteen eighteen, it reached seventy-seven percent.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "RETURNS",
-   "sha256": "19a8c73a56b08725ba5117b88a4ca540f0e15b0e632b700f74460174120131b8"
-  },
-  "e28-053-d18-revenue": {
-   "file": "d18-revenue.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_084 \u2014 Individual income tax revenue rose from twenty-eight million dollars to more than one point one billion dollars.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "REVENUE",
-   "sha256": "eaa26210501321d656c101af4a7c6f0d048d0ec033c8ec1d937272fca70d798a"
-  },
   "e28-054-p021": {
    "file": "p021.jpg",
    "verdict": "PASS",
@@ -810,7 +559,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3AWar_bonds_poster_at_Seattle_National_Bank%2C_1917_%28MOHAI_5169%29.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AWar_bonds_poster_at_Seattle_National_Bank%2C_1917_%28MOHAI_5169%29.jpg",
    "subject": "File:War bonds poster at Seattle National Bank, 1917 (MOHAI 5169).jpg",
-   "sha256": "6b5c8c6143785462547332ace8ba605e132d6e94b8f2fdcce0bbcbd9355133b9",
+   "sha256": "4362de749669d6a1ca6adbc685844728ac1bb71442f5e93e46b47eac7ff2f9aa",
    "size_px": [
     1920,
     1080
@@ -828,39 +577,11 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File:MELLON,_ANDREW._SECRETARY_LCCN2016860985.jpg",
    "subject": "File:MELLON, ANDREW. SECRETARY LCCN2016860985.jpg",
    "narration_line": "E28_087 \u2014 Only the statute had changed, exactly as its text allowed.",
-   "sha256": "91f23d4f126617b55956b28b593d6c3801f12807586077c30db790b6c4dcd2d4",
+   "sha256": "4e316934e59373488db2c7b9febde242aca076da30652d73eac4eae19e74cd73",
    "size_px": [
     1920,
     1080
    ]
-  },
-  "e28-056-d19-mellon": {
-   "file": "d19-mellon.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_089 \u2014 By nineteen twenty-five, the top rate was twenty-five percent.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "MELLON",
-   "sha256": "862b30943ba8086a4a8908af3127b2b98549763b2c1114aaf8b5011fc980ebca"
-  },
-  "e28-057-d33-pattern": {
-   "file": "d33-pattern.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_091 \u2014 Notice the pattern, because it repeats.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "PATTERN",
-   "sha256": "c03f81f216d034eb9e4df3f22e85e11f7e924070f13f32666cbb28c88926a48c"
   },
   "e28-058-p017": {
    "file": "p017.jpg",
@@ -874,7 +595,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3A%22Women%5E_Help_America%27s_Sons_Win_The_War._Buy_U.S._Government_Bonds._2nd_Liberty_Loan_of_1917.%22_-_NARA_-_512662.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3A%22Women%5E_Help_America%27s_Sons_Win_The_War._Buy_U.S._Government_Bonds._2nd_Liberty_Loan_of_1917.%22_-_NARA_-_512662.jpg",
    "subject": "File:\"Women^ Help America's Sons Win The War. Buy U.S. Government Bonds. 2nd Liberty Loan of 1917.\" - NARA - 512662.jpg",
-   "sha256": "fb21b597a4d32ba80f2a583b1bfdfc6c4177d304ecb893283217da8ddd6d9328",
+   "sha256": "e4fede3255aa52fa1420cfd7a7cc8eb7db5b32d0102a75b1329c89ec8e3e395b",
    "size_px": [
     1305,
     734
@@ -892,7 +613,7 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASoldiers_at_hospital_at_Camp_Upton%2C_Long_Island_during_the_influenza_epidemic_in_the_fall_of_1918_-_Api-army-mil-e2-c-images-2018-08-28-528278-original.jpg",
    "subject": "File:Soldiers at hospital at Camp Upton, Long Island during the influenza epidemic in the fall of 1918 - Api-army-mil-e2-c-images-2018-08-28-528278-original.jpg",
    "narration_line": "E28_094 \u2014 Each emergency left the tax larger than it had found it.",
-   "sha256": "d510118848cca857b50e4a2d443acdeefeb681190b2e43c38554a6b0cc460d04",
+   "sha256": "db2d66a76a3b96e92ecbaa926bd958664193faf5a6ac8ecc35f11b6a82c41fb6",
    "size_px": [
     1920,
     1080
@@ -910,7 +631,7 @@
    "license_provenance": "http://www.loc.gov/item/93502326/",
    "source_page_url": "http://www.loc.gov/item/93502326/",
    "subject": "Taft on inaugural platform, after inauguration in Senate chamber, March 4, 1909",
-   "sha256": "e76461152fdb476ca6d002ee2e1601596532fdc9b1a73c16651557b5091a0599",
+   "sha256": "9927e8d10a8e6556f5e184cfd0c19e5d5d823a69c77a00adc36fc3a568d2b9fd",
    "size_px": [
     1920,
     1080
@@ -928,7 +649,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3AWoodrow_Wilson_1913-20.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AWoodrow_Wilson_1913-20.jpg",
    "subject": "File:Woodrow Wilson 1913-20.jpg",
-   "sha256": "e154c19058410fc820a8cad0241dde4f16aa256df9687c30073810fe48b96fef",
+   "sha256": "8fa965622b134e136f87e6a71d86d7306e9833a93ab317cdf28d0edf1af814eb",
    "size_px": [
     1920,
     1080
@@ -946,7 +667,7 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Depression,_Breadlines-long_line_of_people_waiting_to_be_fed,_New_York_City,_in_the_absence_of_substantial_government..._-_NARA_-_195524.tif",
    "subject": "File:Depression, Breadlines-long line of people waiting to be fed, New York City - NARA - 195524.tif",
    "narration_line": "E28_099 \u2014 The Depression turned the dial back up.",
-   "sha256": "a4df0450f45d6a443404652695bd8ebb6bf249f1eba0c231edc746fd172ca42c",
+   "sha256": "30c51dea5f2345238537bdbbd9cb66016704c9a192b7a7bc4847763b3001cce4",
    "size_px": [
     1920,
     1080
@@ -982,67 +703,11 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3AHiggins_shipyard_workers_8d39925v.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AHiggins_shipyard_workers_8d39925v.jpg",
    "subject": "File:Higgins shipyard workers 8d39925v.jpg",
-   "sha256": "0ee324f0358940c24fa11b175622bd9de4947053a5f9cafa76411093a908c91d",
+   "sha256": "6b749f94246966616523d8834bfee02beb4bb8452e43ef087907193ac36f2c9e",
    "size_px": [
     1920,
     1080
    ]
-  },
-  "e28-065-d20-taxpayers": {
-   "file": "d20-taxpayers.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "The number of individual taxpayers rose from about seven million in nineteen forty to more than forty-two million in nineteen forty-five.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "TAXPAYERS",
-   "sha256": "a963ada9bf49eb000e90a05b5909519ddf765f7ad70455188b2f0ef7291a1aa7"
-  },
-  "e28-066-d34-lumpsum": {
-   "file": "d34-lumpsum.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_105 \u2014 Millions of new taxpayers owed a full year of tax in one lump sum.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "LUMPSUM",
-   "sha256": "4e0ef41bbddc23e695cb8ebb48256c7f5346518ae496491252d79ed449a675ba"
-  },
-  "e28-067-d35-ruml": {
-   "file": "d35-ruml.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_107 \u2014 Beardsley Ruml, a department-store treasurer, argued for paying tax as income was earned.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "RUML",
-   "sha256": "931d6589a89f2ac64bc2631b46178e62a5554888e217a63b51160fe25a06e998"
-  },
-  "e28-068-d21-withhold": {
-   "file": "d21-withhold.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_108 \u2014 On the ninth of June, nineteen forty-three, Congress passed the Current Tax Payment Act.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "WITHHOLD",
-   "sha256": "02885544cea67ba616422f6795c77b9008e8fa11282deb92252de15daf02af8d"
   },
   "e28-069-p117-payroll": {
    "file": "p117-payroll.jpg",
@@ -1056,39 +721,11 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File:%22Buy_Now_For_The_Bigger_7th_War_Loan_Through_Payroll_Savings%22_-_NARA_-_513997.jpg",
    "subject": "File:\"Buy Now For The Bigger 7th War Loan Through Payroll Savings\" - NARA - 513997.jpg",
    "narration_line": "E28_110 \u2014 The withholding rate began at twenty percent of wages above the family exemption.",
-   "sha256": "8b848fa9e9f2788cd4422db8d46af528a67ada5bb816a9edebfa38101735f7e2",
+   "sha256": "de9dc81c9eba6663cf52c2e8a894a1db0b349c0207d6224b2f135b4590cadcb0",
    "size_px": [
     1920,
     1080
    ]
-  },
-  "e28-070-d37-paycheck": {
-   "file": "d37-paycheck.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_111 \u2014 That is the moment the income tax entered the paycheck.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "PAYCHECK",
-   "sha256": "0b4b8e165fcb455cfcf540bd1624cc15e5157b52715b87f78453ae9509dcce94"
-  },
-  "e28-071-d22-94": {
-   "file": "d22-94.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_113 \u2014 A collection system, designed so a mass tax could actually be collected.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "94",
-   "sha256": "b8d5272e2257ccbfd641388944b951e9f2603d65375cd06dd9446f34788334e2"
   },
   "e28-072-p015": {
    "file": "p015.jpg",
@@ -1102,7 +739,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3ARockefeller_Mansion%2C_54th_Street%2C_New_York_City.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3ARockefeller_Mansion%2C_54th_Street%2C_New_York_City.jpg",
    "subject": "File:Rockefeller Mansion, 54th Street, New York City.jpg",
-   "sha256": "3127a0b10026e0cce670eebecbf7a3b2564622d0f5de1265418491bf51727ce0",
+   "sha256": "a5c936edec919b7f32e04f978355974dc013d9efe3d52248d430f09483c4402c",
    "size_px": [
     1920,
     1080
@@ -1122,34 +759,6 @@
    "narration_line": "E28_116 \u2014 Employers became the government's collectors, unpaid and under penalty.",
    "sha256": "5d081c369abd8b125cb0ce114079f2cc45cfabb469d2392cacef42823ee52ae7"
   },
-  "e28-074-d36-mass": {
-   "file": "d36-mass.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_118 \u2014 That single design choice made a mass income tax practical for the first time.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "MASS",
-   "sha256": "0c15d266de0b2b6f397e5f43f5a1f8c7413daca2a8d50a264fc2e339c135844d"
-  },
-  "e28-075-d38-stayed": {
-   "file": "d38-stayed.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_119 \u2014 Withholding touched almost everyone who worked for wages.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "STAYED",
-   "sha256": "7e99e533b9cfbc9e69594fd5d8709207417ed8351a54a195beaff583531db21f"
-  },
   "e28-076-p034": {
    "file": "p034.jpg",
    "verdict": "PASS",
@@ -1162,25 +771,11 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3A%22YOU_ARE_ONE_OF_50%2C000%2C000_AMERICANS_WHO_MUST_FILL_OUT_AN_INCOME_TAX_RETURN_BY_MARCH_15._DO_IT_NOW%5E_AVOID_THE_RUSH...._-_NARA_-_516202.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3A%22YOU_ARE_ONE_OF_50%2C000%2C000_AMERICANS_WHO_MUST_FILL_OUT_AN_INCOME_TAX_RETURN_BY_MARCH_15._DO_IT_NOW%5E_AVOID_THE_RUSH...._-_NARA_-_516202.jpg",
    "subject": "File:\"YOU ARE ONE OF 50,000,000 AMERICANS WHO MUST FILL OUT AN INCOME TAX RETURN BY MARCH 15. DO IT NOW^ AVOID THE RUSH.... - NARA - 516202.jpg",
-   "sha256": "4e9c28cb3ae3a3b8b2a6ce9600c0370cd2ac939e00560c8efae0dbf9d8063ca9",
+   "sha256": "047593725a94d6eae56e0b1068b06fac8c0feb86f1074aaa7ca697fb0ca31415",
    "size_px": [
     1920,
     1080
    ]
-  },
-  "e28-077-d23-close": {
-   "file": "d23-close.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_123 \u2014 So was the one percent tax a lie? The record says no.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "CLOSE",
-   "sha256": "63b37a432778d50426d56dd0c31757054c35e328660eb27a260eb24251a0581c"
   },
   "e28-078-p061": {
    "file": "p061.jpg",
@@ -1194,57 +789,11 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3APresident_Woodrow_Wilson_portrait_December_2_1912.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3APresident_Woodrow_Wilson_portrait_December_2_1912.jpg",
    "subject": "File:President Woodrow Wilson portrait December 2 1912.jpg",
-   "sha256": "9433c4ef404f43c3830c442367a407f47db3a18da66a2e0ca01bb8a70e9abac1",
+   "sha256": "c4f0fadb1fd3b826c8f979a09025691f8ebfd814149b55a2a4c8b5f903d93a91",
    "size_px": [
     1920,
     1080
    ]
-  },
-  "e28-079-d47-no-ceiling": {
-   "file": "d47-no-ceiling.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed individually 2026-12-25 (preflight round4)",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "Own-work diagram card (face-overlap carrier replacement, preflight round4)",
-   "narration_line": "The Constitution granted the power without a ceiling, a floor, or an exemption.",
-   "sha256": "cdd73a5db8987326dd9485b949e0b68656978d5cbeaf1769d6365b1b8c892059",
-   "size_px": [
-    1600,
-    900
-   ]
-  },
-  "e28-080-d44-central-revenue": {
-   "file": "d44-central-revenue.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed individually 2026-12-25 (fix round2)",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "CENTRAL REVENUE",
-   "narration_line": "E28_127 \u2014 Congress set the first numbers low, and later Congresses, facing two world wars, set them very differently. E28_128 \u2014 A tax designed for a few hundred thousand returns became the central way America pays for its government.",
-   "sha256": "2b51b11617549a45960903d5e5c927390ac1da40e0dd997feb2232fd989fdf2d"
-  },
-  "e28-081-d40-revenue-share": {
-   "file": "d40-revenue-share.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_129 \u2014 Today the federal income tax is the largest single source of federal revenue.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "REVENUE SHARE",
-   "sha256": "9a153c175cb1148ab8fbdc12bf7a5838b5f270ec96d037b60ccc748079d8130f"
   },
   "e28-082-p116-fdr": {
    "file": "p116-fdr.jpg",
@@ -1258,43 +807,25 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File:FDR_portrait_in_1932_60391.jpg",
    "subject": "File:FDR portrait in 1932 60391.jpg",
    "narration_line": "E28_131 \u2014 It was chosen, step by step, by later Congresses facing wars and depression.",
-   "sha256": "0aef99c3f3c5155e1e9f8d3abd327f093487bff6e5375061b222cba8d76f5786",
+   "sha256": "36022242b619f8c5a20b2798fbf37a53510e06b404aab8e8ea923fb9572c12ce",
    "size_px": [
     1920,
     1080
    ]
   },
-  "e28-083-d39-door": {
-   "file": "d39-door.jpg",
+  "e28-bd-p112-bonus": {
+   "file": "p112-bonus.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own-work diagram, viewed",
-   "narration_line": "E28_132 \u2014 But the door they walked through was built in nineteen thirteen, with no lock on how far it could open.",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "DOOR",
-   "sha256": "fbae3facd8f6545b76d67fa021fab2477e73ba443097ac95a9d93e3c1b8c0262"
-  },
-  "e28-084-d48-bonus-army": {
-   "file": "d48-bonus-army.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Viewed individually 2026-12-25 (preflight round4)",
-   "credit": "Own work",
-   "content_class": "diagram",
-   "license": "generated in-house",
-   "license_provenance": "own work",
-   "source_page_url": "",
-   "subject": "Own-work diagram card (face-overlap carrier replacement, preflight round4)",
-   "narration_line": "It just was never guaranteed. Next time, the veterans who marched on Washington for a bonus they were owed, and the army sent to clear their camp.",
-   "sha256": "b61761034bb6dd5b241648efd4d115637b1aab9311fb2be1e069092771ec47ac",
-   "size_px": [
-    1600,
-    900
-   ]
+   "identity_as_read": "Bonus Army -42 B.E.F. Camp Anacostia D.C. 1932 LCCN2016827054, viewed",
+   "narration_line": "E28_84 \u2014 It just was never guaranteed.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "https://www.loc.gov/pictures/item/2016827054/",
+   "subject": "Bonus Army -42 B.E.F. Camp Anacostia D.C. 1932 LCCN2016827054",
+   "sha256": "193e82e0f7f4996919fa0a7c890b1d94f632cfa38d66765b4ea094dcb2af156e"
   }
  },
  "arkivism_searched": "N",
