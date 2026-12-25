@@ -482,15 +482,15 @@
        "label": "CIVIL WAR",
        "cue": "E28_009",
        "anchor": "Civil War",
-       "anchor_onset_s": 0.44,
+       "anchor_onset_s": 0.28,
        "sync": {
         "cue": "E28_009",
         "word": "Civil",
-        "onset_s": 0.44
+        "onset_s": 0.28
        },
        "reveal": [
-        0.44,
-        1.14
+        0.28,
+        0.98
        ]
       },
       {
@@ -499,15 +499,15 @@
        "label": "LET TAX EXPIRE",
        "cue": "E28_009",
        "anchor": "let the tax expire",
-       "anchor_onset_s": 3.68,
+       "anchor_onset_s": 3.12,
        "sync": {
         "cue": "E28_009",
         "word": "let",
-        "onset_s": 3.68
+        "onset_s": 3.12
        },
        "reveal": [
-        3.68,
-        4.38
+        3.12,
+        3.82
        ]
       }
      ],
@@ -2365,31 +2365,91 @@
      "E28_059"
     ]
    },
-   "template": "NumberCard2",
+   "template": "KineticStatement",
    "props": {
-    "compare": {
-     "items": [
+    "statement": {
+     "text": "357,598 RETURNS $28 MILLION",
+     "groups": [
       {
-       "label": "RETURNS FILED",
-       "value": 357598,
-       "text": "357,598",
-       "claim": "C08",
-       "at": 0.197
+       "text": "357,598 RETURNS",
+       "at": 1.657
       },
       {
-       "label": "REVENUE $M",
-       "value": 28,
-       "text": "$28",
-       "claim": "C08",
-       "at": 0.3
+       "text": "$28 MILLION",
+       "at": 4.277
       }
      ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      4.977
+     ],
      "out": 6.0,
-     "title": "1913 \u00b7 THE WHOLE TAX"
+     "headline": true
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "1913 \u00b7 THE WHOLE TAX",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "REVENUE",
+       "sub": "$28 MILLION",
+       "icon": "dollar",
+       "claim": "C08"
+      },
+      {
+       "text": "THE WHOLE TAX",
+       "sub": "1913",
+       "icon": "gavel"
+      },
+      {
+       "text": "RETURNS FILED",
+       "sub": "357,598",
+       "icon": "bank",
+       "claim": "C08"
+      }
+     ],
+     "steps": [
+      0.3,
+      0.75,
+      1.657
+     ],
+     "step_anchors": [
+      {
+       "cue": "E28_058",
+       "word": "revenue",
+       "onset_s": 0.3
+      },
+      {
+       "cue": "E28_058",
+       "word": "whole",
+       "onset_s": 0.75
+      },
+      {
+       "cue": "E28_058",
+       "word": "returns",
+       "onset_s": 1.657
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 0.75
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 1.657
+      }
+     ],
+     "out": 6.0
     }
    }
   },
@@ -2782,15 +2842,15 @@
        "label": "SUPREME COURT UPHELD",
        "cue": "E28_070",
        "anchor": "Supreme Court upheld",
-       "anchor_onset_s": 1.737,
+       "anchor_onset_s": 1.257,
        "sync": {
         "cue": "E28_070",
         "word": "Supreme",
-        "onset_s": 1.737
+        "onset_s": 1.257
        },
        "reveal": [
-        1.737,
-        2.437
+        1.257,
+        1.957
        ]
       },
       {
@@ -2799,15 +2859,15 @@
        "label": "UNION PACIFIC RAILROAD",
        "cue": "E28_070",
        "anchor": "Union Pacific Railroad",
-       "anchor_onset_s": 4.357,
+       "anchor_onset_s": 3.637,
        "sync": {
         "cue": "E28_070",
         "word": "Union",
-        "onset_s": 4.357
+        "onset_s": 3.637
        },
        "reveal": [
-        4.357,
-        5.057
+        3.637,
+        4.337
        ]
       }
      ],
@@ -2979,31 +3039,33 @@
      "E28_075"
     ]
    },
-   "template": "PhotoCard",
+   "template": "DocPage",
    "props": {
-    "focal": {
-     "x": 0.503,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": -3,
-     "tyTo": 3
-    },
-    "card": {
-     "title": "WAITING",
-     "subline": "1913 INCOME TAX",
+    "caption": {
+     "text": "FOURTH LIBERTY LOAN \u00b7 1918",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
      "out": 7.09
-    }
+    },
+    "camera_move": "pan-v",
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 0.6009,
+    "band_none": "whole poster shown; title at top is the readable passage"
    },
-   "asset_id": "e28-047-p016",
+   "asset_id": "e28-bd-p016",
    "asset": {
     "file": "p016.jpg"
    },
@@ -3076,15 +3138,15 @@
        "label": "AMERICA ENTERED",
        "cue": "E28_078",
        "anchor": "America entered",
-       "anchor_onset_s": 2.1,
+       "anchor_onset_s": 1.8,
        "sync": {
         "cue": "E28_078",
         "word": "America",
-        "onset_s": 2.1
+        "onset_s": 1.8
        },
        "reveal": [
-        2.1,
-        2.8
+        1.8,
+        2.5
        ]
       },
       {
@@ -3093,15 +3155,15 @@
        "label": "FIRST WORLD WAR",
        "cue": "E28_078",
        "anchor": "First World War",
-       "anchor_onset_s": 3.32,
+       "anchor_onset_s": 2.72,
        "sync": {
         "cue": "E28_078",
         "word": "First",
-        "onset_s": 3.32
+        "onset_s": 2.72
        },
        "reveal": [
-        3.32,
-        3.94
+        2.72,
+        3.42
        ]
       }
      ],
@@ -3245,7 +3307,7 @@
      "out": 2.18,
      "sync": {
       "cue": "E28_081",
-      "word": "sixty-seven"
+      "word": "rate"
      }
     },
     "label": {
@@ -3577,7 +3639,7 @@
      "out": 10.41,
      "sync": {
       "cue": "E28_089",
-      "word": "twenty-five"
+      "word": "percent"
      }
     },
     "label": {
@@ -3625,15 +3687,15 @@
        "label": "PATTERN REPEATS",
        "cue": "E28_091",
        "anchor": "pattern because it repeats",
-       "anchor_onset_s": 1.178,
+       "anchor_onset_s": 0.338,
        "sync": {
         "cue": "E28_091",
         "word": "pattern",
-        "onset_s": 1.178
+        "onset_s": 0.338
        },
        "reveal": [
-        1.178,
-        1.878
+        0.338,
+        1.038
        ]
       }
      ],
@@ -4268,15 +4330,15 @@
        "label": "ROOSEVELT SIGNED",
        "cue": "E28_108",
        "anchor": "Roosevelt signed",
-       "anchor_onset_s": 3.697,
+       "anchor_onset_s": 3.177,
        "sync": {
         "cue": "E28_108",
         "word": "Roosevelt",
-        "onset_s": 3.697
+        "onset_s": 3.177
        },
        "reveal": [
-        3.697,
-        4.397
+        3.177,
+        3.877
        ]
       },
       {
@@ -4285,15 +4347,15 @@
        "label": "DEDUCT TAX WAGES",
        "cue": "E28_108",
        "anchor": "deduct tax from wages",
-       "anchor_onset_s": 8.597,
+       "anchor_onset_s": 7.757,
        "sync": {
         "cue": "E28_108",
         "word": "deduct",
-        "onset_s": 8.597
+        "onset_s": 7.757
        },
        "reveal": [
-        8.597,
-        9.297
+        7.757,
+        8.457
        ]
       }
      ],
@@ -4500,7 +4562,7 @@
      "out": 11.18,
      "sync": {
       "cue": "E28_113",
-      "word": "ninety-four"
+      "word": "percent"
      }
     },
     "label": {
@@ -4813,31 +4875,33 @@
      "E28_122"
     ]
    },
-   "template": "PhotoCard",
+   "template": "DocPage",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.2,
-     "scaleTo": 1.05,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "THE MASS TAX",
-     "subline": "1913 INCOME TAX",
+    "caption": {
+     "text": "INCOME TAX RETURN \u00b7 BY MARCH 15",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
      "out": 6.9
-    }
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 0.6583,
+    "band_none": "whole poster shown; headline number and March 15 line are the readable passage"
    },
-   "asset_id": "e28-076-p034",
+   "asset_id": "e28-bd-p034",
    "asset": {
     "file": "p034.jpg"
    },
@@ -5107,15 +5171,15 @@
        "label": "WORLD WARS",
        "cue": "E28_127",
        "anchor": "two world wars",
-       "anchor_onset_s": 4.105,
+       "anchor_onset_s": 3.345,
        "sync": {
         "cue": "E28_127",
         "word": "two",
-        "onset_s": 4.105
+        "onset_s": 3.345
        },
        "reveal": [
-        4.105,
-        4.805
+        3.345,
+        4.045
        ]
       },
       {
@@ -5124,15 +5188,15 @@
        "label": "CENTRAL",
        "cue": "E28_127",
        "anchor": "central way",
-       "anchor_onset_s": 10.405,
+       "anchor_onset_s": 10.025,
        "sync": {
         "cue": "E28_127",
         "word": "central",
-        "onset_s": 10.405
+        "onset_s": 10.025
        },
        "reveal": [
-        10.405,
-        11.105
+        10.025,
+        10.725
        ]
       }
      ],

@@ -32,6 +32,15 @@ def onset(shot, phrase):
             return round(max(0.05, t - shot["start"]), 3)
     return 0.3
 
+def onset_first(shot, phrase):
+    toks = [x.strip(".,—-").lower() for x in phrase.split()]
+    words = [(w["word"].strip(".,—-").lower(), w["start"]) for w in asr
+             if shot["start"] - 0.3 <= w["start"] < shot["end"]]
+    for i in range(len(words) - len(toks) + 1):
+        if [w for w, _ in words[i:i+len(toks)]] == toks:
+            return round(max(0.05, words[i][1] - shot["start"]), 3)
+    return onset(shot, phrase)
+
 def dur(s): return round(s["duration_s"], 3)
 
 # ---------- asset crops: blurred-padding seam class ----------
@@ -75,6 +84,13 @@ shutil.copy2(ORIG/"p017-full.jpg", ASSETS/"p017.jpg")
 form_src = ROOT / "runtime/e28/tmp/form1040-1.jpg"
 im = Image.open(form_src); w, h = im.size
 im.crop((int(0.03*w), int(0.055*h), int(0.97*w), int(0.985*h))).save(ASSETS/"form1040-1913.jpg", quality=92)
+
+# p076 portrait: pad to 16:9 blurred backdrop so QuoteCard does not cover-crop the face
+from PIL import ImageFilter
+im = Image.open(ASSETS/"p076.jpg").convert("RGB")
+bg = im.resize((1920, 1080)).filter(ImageFilter.GaussianBlur(40))
+fg = im.resize((int(im.size[0]*1080/im.size[1]), 1080))
+bg.paste(fg, ((1920-fg.size[0])//2, 0)); bg.save(ASSETS/"p076.jpg", quality=92)
 
 # focal remap for cropped photo shots
 for s in shotlist["shots"]:
@@ -169,7 +185,7 @@ def kinetic(sid, text, groups, nodes, title, asset=None, credit=None, layout="ch
     if asset: props["camera"] = {"scaleFrom": 1.0, "scaleTo": 1.1, "txFrom": -1, "txTo": 1}
     return base(sid, "KineticStatement", props, asset, credit)
 
-SYNC_WORDS = {"E28_18":"nineteen","E28_21":"eighteen","E28_30":"one","E28_34":"six","E28_51":"sixty-seven","E28_56":"twenty-five","E28_71":"ninety-four"}
+SYNC_WORDS = {"E28_18":"nineteen","E28_21":"eighteen","E28_30":"one","E28_34":"percent","E28_51":"rate","E28_56":"percent","E28_71":"percent"}
 def number(sid, value, label, claim, phrase, asset=None, credit=None, label_phrase=None):
     s = shots[sid]; d = dur(s); at = onset(s, phrase)
     lat = max(at, onset(s, label_phrase)) if label_phrase else at
@@ -198,7 +214,7 @@ def timeline(sid, axis, events, source, title, milestones=None):
     cues = s["narration"].get("cue_ids") or [s["narration"]["cue_id"]]
     evs = []
     for fr, to, lb, ph in events:
-        at = onset(s, ph)
+        at = onset_first(s, ph)
         if fr == to:
             y, m = (fr.split("-") + ["01"])[:2]
             to = f"{int(y)+1}-{m}" if len(fr) == 4 else f"{y}-{int(m)+1:02d}"
@@ -335,8 +351,11 @@ kinetic("E28_34", "SURTAX REACHED 6%",
          ("EXTRA TAX", "SURTAX", "extra tax", "bank"),
          ("REACHED 6%", "TOP SURTAX", "reached", "gavel", "C07")],
         "THE SURTAX")
-compare("E28_37", [("RETURNS FILED", 357598, "357,598", "C08", "358,000"),
-                   ("REVENUE $M", 28, "$28", "C08", "$28")],
+kinetic("E28_37", "357,598 RETURNS $28 MILLION",
+        [("357,598 RETURNS", "returns"), ("$28 MILLION", "million")],
+        [("RETURNS FILED", "357,598", "returns", "bank", "C08"),
+         ("REVENUE", "$28 MILLION", "revenue", "dollar", "C08"),
+         ("THE WHOLE TAX", "1913", "whole", "gavel")],
         "1913 · THE WHOLE TAX")
 s = shots["E28_38"]; d = dur(s); at = onset(s, "Hull said")
 base("E28_38", "QuoteCard",
@@ -354,6 +373,12 @@ kinetic("E28_39", "ONLY WHERE LARGE INCOMES BEGAN",
 docpage("E28_40", "form1040-1913.jpg", "FORM 1040 · 1913 · FOUR PAGES",
         {"x0":0.1,"y0":0.08,"x1":0.9,"y1":0.5}, {"x0":0,"y0":0,"x1":1,"y1":1},
         "pan-v", "whole first page shown; spoken lines are the form title and page count")
+docpage("E28_47", "p016.jpg", "FOURTH LIBERTY LOAN · 1918",
+        {"x0":0.05,"y0":0.02,"x1":0.95,"y1":0.4}, {"x0":0,"y0":0,"x1":1,"y1":1},
+        "pan-v", "whole poster shown; title at top is the readable passage")
+docpage("E28_76", "p034.jpg", "INCOME TAX RETURN · BY MARCH 15",
+        {"x0":0.05,"y0":0.02,"x1":0.95,"y1":0.45}, {"x0":0,"y0":0,"x1":1,"y1":1},
+        "push-in", "whole poster shown; headline number and March 15 line are the readable passage")
 kinetic("E28_42", "PENALTY FOR LATE RETURNS",
         [("PENALTY FOR", "Penalties for a late"), ("LATE RETURNS", "late return")],
         [("SURTAX LINE", "LARGEST INCOMES", "separate line", "dollar"),
