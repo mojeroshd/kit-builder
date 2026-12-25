@@ -3141,16 +3141,16 @@
        "icon": "gavel"
       },
       {
-       "text": "SINGLE: $1,000",
-       "sub": "CUT",
+       "text": "SINGLE",
+       "sub": "EXEMPTION CUT",
        "icon": "dollar",
        "value": 1000,
        "valueText": "$1,000",
        "claim": "C10"
       },
       {
-       "text": "MARRIED: $2,000",
-       "sub": "FELL",
+       "text": "MARRIED",
+       "sub": "EXEMPTION FELL",
        "icon": "bank",
        "value": 2000,
        "valueText": "$2,000",
