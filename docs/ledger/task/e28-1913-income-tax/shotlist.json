@@ -1368,8 +1368,8 @@
     "label": {
      "text": "HOUSE VOTE \u00b7 318 TO 14",
      "reveal": [
-      0.976,
-      1.176
+      0.85,
+      1.05
      ],
      "out": 3.14
     },
@@ -1468,23 +1468,23 @@
     },
     "diagram": {
      "layout": "chain",
-     "title": "WHAT THE TEXT OMITS",
+     "title": "NO RATE",
      "titleAt": 0.1,
      "purpose": "flow",
      "nodes": [
       {
-       "text": "NOTICE THE WORDS",
-       "sub": "WHAT THEY OMIT",
+       "text": "THE WORDS",
+       "sub": "OMIT IT",
        "icon": "gavel"
       },
       {
        "text": "NO RATE",
-       "sub": "IN THE AMENDMENT",
+       "sub": "IN TEXT",
        "icon": "bank"
       },
       {
        "text": "ORDINARY LAW",
-       "sub": "SETS THE NUMBER",
+       "sub": "SETS IT",
        "icon": "dollar"
       }
      ],
@@ -1566,23 +1566,23 @@
     },
     "diagram": {
      "layout": "chain",
-     "title": "WHAT THE TEXT OMITS",
+     "title": "NO EXEMPTION",
      "titleAt": 0.1,
      "purpose": "flow",
      "nodes": [
       {
        "text": "NO EXEMPTION",
-       "sub": "IN THE TEXT",
+       "sub": "IN TEXT",
        "icon": "gavel"
       },
       {
-       "text": "NO INCOME NAMED",
-       "sub": "TOO SMALL TO TAX",
+       "text": "NO INCOME",
+       "sub": "TOO SMALL",
        "icon": "dollar"
       },
       {
        "text": "ORDINARY LAW",
-       "sub": "SETS THE LIMIT",
+       "sub": "SETS LIMIT",
        "icon": "bank"
       }
      ],
