@@ -645,11 +645,11 @@
       },
       {
        "text": "DIRECT TAXES",
-       "sub": "DIVIDED BY POPULATION",
+       "sub": "BY POPULATION",
        "icon": "bank"
       },
       {
-       "text": "POOR AND RICH STATES",
+       "text": "POOR AND RICH",
        "sub": "CHARGED ALIKE",
        "icon": "dollar"
       }
@@ -779,7 +779,7 @@
      "nodes": [
       {
        "text": "TARIFFS TAXED",
-       "sub": "WHAT PEOPLE BOUGHT",
+       "sub": "WHAT THEY BOUGHT",
        "icon": "factory"
       },
       {
@@ -960,7 +960,7 @@
      "nodes": [
       {
        "text": "THE LABORER",
-       "sub": "PAYS AT THE COUNTER",
+       "sub": "PAYS THE TARIFF",
        "icon": "factory"
       },
       {
@@ -970,7 +970,7 @@
       },
       {
        "text": "THE MILLIONAIRE",
-       "sub": "PAYS THE SAME PRICE",
+       "sub": "SAME PRICE",
        "icon": "bank"
       }
      ],
@@ -1068,7 +1068,7 @@
       },
       {
        "text": "BONDS AND RENTS",
-       "sub": "DIVIDENDS ESCAPED TOO",
+       "sub": "DIVIDENDS ESCAPED",
        "icon": "gavel"
       }
      ],
@@ -1994,7 +1994,7 @@
      "nodes": [
       {
        "text": "TYPICAL WAGE",
-       "sub": "A FEW HUNDRED A YEAR",
+       "sub": "A FEW HUNDRED",
        "icon": "factory"
       },
       {
@@ -2004,7 +2004,7 @@
       },
       {
        "text": "THE GATE",
-       "sub": "FAR ABOVE THE PAYCHECK",
+       "sub": "ABOVE PAYCHECK",
        "icon": "bank"
       }
      ],
@@ -2419,7 +2419,7 @@
       },
       {
        "text": "BEGAN ONLY",
-       "sub": "WHERE LARGE INCOMES DID",
+       "sub": "LARGE INCOMES",
        "icon": "gavel"
       }
      ],
@@ -2592,7 +2592,7 @@
      "nodes": [
       {
        "text": "SURTAX LINE",
-       "sub": "COMPUTED SEPARATELY",
+       "sub": "SEPARATE LINE",
        "icon": "dollar"
       },
       {
@@ -3964,7 +3964,7 @@
      "nodes": [
       {
        "text": "MILLIONS OWED",
-       "sub": "A FULL YEAR AT ONCE",
+       "sub": "FULL YEAR OWED",
        "icon": "factory"
       },
       {
@@ -4061,7 +4061,7 @@
      "nodes": [
       {
        "text": "BEARDSLEY RUML",
-       "sub": "DEPT-STORE TREASURER",
+       "sub": "STORE TREASURER",
        "icon": "bank"
       },
       {
@@ -4071,7 +4071,7 @@
       },
       {
        "text": "EVERY PAYDAY",
-       "sub": "A LITTLE AT A TIME",
+       "sub": "LITTLE BY LITTLE",
        "icon": "factory"
       }
      ],
@@ -4347,17 +4347,17 @@
      "nodes": [
       {
        "text": "COLLECTION SYSTEM",
-       "sub": "MASS TAX MADE POSSIBLE",
+       "sub": "MASS TAX WORKS",
        "icon": "bank"
       },
       {
        "text": "MASS TAX",
-       "sub": "ACTUALLY COLLECTED",
+       "sub": "NOW COLLECTED",
        "icon": "dollar"
       },
       {
        "text": "94% TOP RATE",
-       "sub": "HIGHEST SLICE \u00b7 1944",
+       "sub": "1944 \u00b7 TOP SLICE",
        "icon": "gavel",
        "claim": "C16"
       }
@@ -4487,11 +4487,11 @@
      "nodes": [
       {
        "text": "EMPLOYERS COLLECT",
-       "sub": "UNPAID, UNDER PENALTY",
+       "sub": "UNDER PENALTY",
        "icon": "bank"
       },
       {
-       "text": "WORKER NEVER HOLDS",
+       "text": "NEVER HOLDS IT",
        "sub": "THE TAX MONEY",
        "icon": "dollar"
       },
@@ -4686,7 +4686,7 @@
      "nodes": [
       {
        "text": "EVERY WAGE WORKER",
-       "sub": "TOUCHED BY WITHHOLDING",
+       "sub": "TAX WITHHELD",
        "icon": "factory"
       },
       {
@@ -4696,7 +4696,7 @@
       },
       {
        "text": "WAR ENDED",
-       "sub": "WITHHOLDING STAYED",
+       "sub": "WITHHOLDING STAYS",
        "icon": "gavel"
       }
      ],
@@ -5100,7 +5100,7 @@
      "nodes": [
       {
        "text": "INCOME TAX",
-       "sub": "LARGEST SINGLE SOURCE",
+       "sub": "LARGEST SOURCE",
        "icon": "dollar"
       },
       {
@@ -5109,7 +5109,7 @@
        "icon": "bank"
       },
       {
-       "text": "NOT WRITTEN IN 1913",
+       "text": "NOT IN 1913 TEXT",
        "sub": "CHOSEN LATER",
        "icon": "gavel"
       }
@@ -5240,7 +5240,7 @@
      "nodes": [
       {
        "text": "THE DOOR",
-       "sub": "THEY WALKED THROUGH",
+       "sub": "WALKED THROUGH",
        "icon": "bank"
       },
       {
