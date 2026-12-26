@@ -872,21 +872,44 @@ def _framemd5_lines(dest, bsf=None):
             if line and not line.startswith("#")]
 
 
-def _pts_order(dest):
-    """Packet pts values in storage order, or None."""
+_UNPROBED = object()
+
+
+def packet_table(dest):
+    """Every video packet of dest as {pts, size, flags,
+    duration} (ffprobe's strings) in STORAGE order, from ONE
+    ffprobe call, or None when ffprobe fails. Phase 2
+    (2026-12-26): the join proof used to probe each file
+    three times (packet=pts for the hash ordering,
+    pts,size,flags for the layout, pts,duration for the
+    timeline); each derived view below reads this one table
+    and applies exactly its old validity rule."""
     try:
         probe = run(["ffprobe", "-v", "error", "-select_streams",
-                     "v:0", "-show_entries", "packet=pts",
+                     "v:0", "-show_entries",
+                     "packet=pts,size,flags,duration",
                      "-of", "json", str(dest)])
-        packets = json.loads(probe.stdout).get("packets") or []
+        packets = json.loads(probe.stdout).get("packets")
+    except (OSError, ValueError, TypeError):
+        return None
+    if not isinstance(packets, list):
+        return [] if packets is None else None
+    return packets
+
+
+def _pts_order(dest, table=_UNPROBED):
+    """Packet pts values in storage order, or None."""
+    try:
+        packets = packet_table(dest) if table is _UNPROBED \
+            else table
         if not packets or any("pts" not in p for p in packets):
             return None
         return [int(p["pts"]) for p in packets]
-    except (OSError, ValueError, TypeError):
+    except (ValueError, TypeError):
         return None
 
 
-def packet_hashes(dest):
+def packet_hashes(dest, table=_UNPROBED):
     """The per-packet MD5 list of dest's video stream
     (framemd5 over a stream copy — packet bytes only, no
     decode), in PRESENTATION order (sorted by pts), or
@@ -901,14 +924,14 @@ def packet_hashes(dest):
     evidence, the join proof) indexes ONE packet per
     position."""
     lines = _framemd5_lines(dest)
-    pts = _pts_order(dest)
+    pts = _pts_order(dest, table)
     if lines is None or pts is None or len(lines) != len(pts):
         return None
     hashes = [line.rsplit(",", 1)[-1].strip() for line in lines]
     return [h for _pt, h in sorted(zip(pts, hashes))]
 
 
-def packet_hashes_normalised(dest):
+def packet_hashes_normalised(dest, table=_UNPROBED):
     """packet_hashes over a stream copy whose SPS/PPS
     NAL units (types 7, 8) are stripped by the
     filter_units bitstream filter — the parameter sets
@@ -921,7 +944,7 @@ def packet_hashes_normalised(dest):
     closed — the size-delta exemption is retired)."""
     lines = _framemd5_lines(
         dest, bsf="filter_units=remove_types=7|8")
-    pts = _pts_order(dest)
+    pts = _pts_order(dest, table)
     if lines is None or pts is None or len(lines) != len(pts):
         return None
     hashes = [line.rsplit(",", 1)[-1].strip() for line in lines]
@@ -952,20 +975,6 @@ def parameter_sets(dest):
         data = r.stdout
     except OSError:
         return None
-    out = set()
-    n = len(data)
-    sc = _next_start_code(data, 0)
-    while sc is not None:
-        start = sc[0] + sc[1]
-        nxt = _next_start_code(data, start)
-        j = nxt[0] if nxt is not None else n
-        nal = data[start:j]
-        if nal and (nal[0] & 0x1F) in (7, 8):
-            out.add(hashlib.sha256(nal).hexdigest())
-        i = j if j > i else i + hdr
-    return out
-
-
     return _parameter_set_digests(data)
 
 
@@ -995,39 +1004,49 @@ def _parameter_set_digests(data):
     so every digest, is exactly the old loop's (pinned by
     the parity test in gate5_speed_tests.py, which keeps
     the old loop as its reference)."""
-def packet_layout(dest):
+    out = set()
+    n = len(data)
+    sc = _next_start_code(data, 0)
+    while sc is not None:
+        start = sc[0] + sc[1]
+        nxt = _next_start_code(data, start)
+        j = nxt[0] if nxt is not None else n
+        nal = data[start:j]
+        if nal and (nal[0] & 0x1F) in (7, 8):
+            out.add(hashlib.sha256(nal).hexdigest())
+        sc = nxt
+    return out
+
+
+def packet_layout(dest, table=_UNPROBED):
     """(size, is_keyframe) for every video packet of dest, in
     presentation order (sorted by pts), or None when ffprobe
     fails. Metadata only — no decode."""
     try:
-        probe = run(["ffprobe", "-v", "error", "-select_streams",
-                     "v:0", "-show_entries", "packet=pts,size,flags",
-                     "-of", "json", str(dest)])
-        packets = json.loads(probe.stdout).get("packets") or []
+        packets = packet_table(dest) if table is _UNPROBED \
+            else table
         if not packets or any("pts" not in p for p in packets):
             return None
-        packets.sort(key=lambda p: int(p["pts"]))
+        packets = sorted(packets, key=lambda p: int(p["pts"]))
         layout = [(int(p["size"]), "K" in (p.get("flags") or ""))
                   for p in packets]
-    except (OSError, ValueError, TypeError):
+    except (ValueError, TypeError):
         return None
     return layout or None
 
 
-def packet_timeline(dest):
+def packet_timeline(dest, table=_UNPROBED):
     """(pts, duration) for every video packet of dest, in
     presentation order (sorted by pts), or None when ffprobe
     fails or a packet carries no pts."""
     try:
-        probe = run(["ffprobe", "-v", "error", "-select_streams",
-                     "v:0", "-show_entries", "packet=pts,duration",
-                     "-of", "json", str(dest)])
-        packets = json.loads(probe.stdout).get("packets") or []
+        packets = packet_table(dest) if table is _UNPROBED \
+            else table
         if not packets or any("pts" not in p for p in packets):
             return None
         timeline = sorted((int(p["pts"]), int(p.get("duration") or 0))
                           for p in packets)
-    except (OSError, ValueError, TypeError):
+    except (ValueError, TypeError):
         return None
     return timeline or None
 
@@ -2644,16 +2663,64 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
 
     expected_hashes = [h for _rec, hs in evidence for h in hs]
     n_seams = len(evidence) - 1
-    actual_hashes = packet_hashes(dest)
+    # Phase 2 (2026-12-26): every extraction this proof
+    # set reads is independent of the others (one file,
+    # one ffmpeg/ffprobe call each), so they are fetched
+    # up front on a pool — wave 1 the packet tables (ONE
+    # ffprobe per file, replacing the three per-file
+    # probes), the parameter sets, the boundary-frame
+    # hashes and the stream probe; wave 2 the packet-hash
+    # lists that are ordered by those tables. The checks
+    # below consume the results in their original order
+    # with their original rules, so every entry, detail
+    # and refusal is the serial proof's.
+    bounds = []
+    acc_frames = 0
+    for part in parts[:-1]:
+        acc_frames += part["frames"]
+        bounds.append(acc_frames)
+    _w1 = {("table", None): (packet_table, dest),
+           ("ps", None): (parameter_sets, dest),
+           ("head1", None): (lambda d: head_frame_hashes(d, 1),
+                             dest),
+           ("head1", 0): (lambda d: head_frame_hashes(d, 1),
+                          files[0]),
+           ("stream", None): (probe_stream, dest)}
+    for k, f in enumerate(files):
+        _w1[("table", k)] = (packet_table, f)
+        _w1[("ps", k)] = (parameter_sets, f)
+    for k, s_frame in enumerate(bounds):
+        _w1[("tail2", k)] = (lambda d: tail_frame_hashes(d, 2),
+                             files[k])
+        _w1[("head2", k + 1)] = (lambda d: head_frame_hashes(d, 2),
+                                 files[k + 1])
+        if s_frame >= 2:
+            _w1[("win", k)] = (
+                lambda d, s_frame=s_frame: window_frame_hashes(
+                    d, s_frame - 2, 4, fps), dest)
+    _k1 = list(_w1)
+    _got = dict(zip(_k1, _pmap(lambda key: _w1[key][0](_w1[key][1]),
+                               _k1)))
+    _w2 = {("hash", None): (packet_hashes, dest,
+                            _got[("table", None)]),
+           ("norm", None): (packet_hashes_normalised, dest,
+                            _got[("table", None)])}
+    for k, f in enumerate(files):
+        _w2[("norm", k)] = (packet_hashes_normalised, f,
+                            _got[("table", k)])
+    _k2 = list(_w2)
+    _got.update(zip(_k2, _pmap(
+        lambda key: _w2[key][0](_w2[key][1], _w2[key][2]), _k2)))
+    actual_hashes = _got[("hash", None)]
     # §H (F3): keyframe PAYLOADS bind through the
     # normalised hashes — the joined file's computed
     # live, each chunk's computed live from its file.
-    actual_norm = packet_hashes_normalised(dest)
+    actual_norm = _got[("norm", None)]
     expected_norm = []
     norm_ok = actual_norm is not None
     if norm_ok:
-        for f in files:
-            nh = packet_hashes_normalised(f)
+        for k, f in enumerate(files):
+            nh = _got[("norm", k)]
             if nh is None:
                 norm_ok = False
                 break
@@ -2682,12 +2749,12 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
     # packets keep the exact evidence-hash comparison.
     # All three lists (hashes, normalised hashes, layout)
     # are in pts order — one packet per index.
-    joined_layout = packet_layout(dest)
+    joined_layout = packet_layout(dest, _got[("table", None)])
     chunk_layout = []
     layout_ok = joined_layout is not None
     if layout_ok:
-        for f in files:
-            lay = packet_layout(f)
+        for k, f in enumerate(files):
+            lay = packet_layout(f, _got[("table", k)])
             if lay is None:
                 layout_ok = False
                 break
@@ -2758,25 +2825,19 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
     seam_problems = []
     # The first chunk's head packet is exempted from packet
     # identity (above), so its frame is proven here, decoded:
-    first_joined = head_frame_hashes(dest, 1)
-    first_chunk = head_frame_hashes(files[0], 1)
+    first_joined = _got[("head1", None)]
+    first_chunk = _got[("head1", 0)]
     if first_joined is None or first_chunk is None:
         seam_problems.append("first frame unmeasurable")
     elif first_joined != first_chunk:
         seam_problems.append(
             "the joined file's first frame is not the first "
             "chunk's first frame")
-    timeline = packet_timeline(dest)
-    bounds = []
-    acc_frames = 0
-    for part in parts[:-1]:
-        acc_frames += part["frames"]
-        bounds.append(acc_frames)
+    timeline = packet_timeline(dest, _got[("table", None)])
     for k, s_frame in enumerate(bounds):
-        tail = tail_frame_hashes(files[k], 2)
-        head = head_frame_hashes(files[k + 1], 2)
-        win = window_frame_hashes(dest, s_frame - 2, 4, fps) \
-            if s_frame >= 2 else None
+        tail = _got[("tail2", k)]
+        head = _got[("head2", k + 1)]
+        win = _got.get(("win", k)) if s_frame >= 2 else None
         if tail is None or head is None or win is None:
             seam_problems.append(
                 f"seam at frame {s_frame}: boundary frames "
@@ -2868,12 +2929,12 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
     # still satisfied the union. Batch 17: every
     # chunk's measured set must EQUAL the first
     # chunk's, and the joined file must equal it too.
-    joined_ps = parameter_sets(dest)
+    joined_ps = _got[("ps", None)]
     chunk_ps = None
     ps_ok = joined_ps is not None
     if ps_ok:
-        for f in files:
-            one = parameter_sets(f)
+        for k, f in enumerate(files):
+            one = _got[("ps", k)]
             if one is None:
                 ps_ok = False
                 break
@@ -2901,7 +2962,7 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
               "joined file")
 
     # --- container ------------------------------------------
-    stream = probe_stream(dest)
+    stream = _got[("stream", None)]
     rec0 = evidence[0][0]["probe"]
     if stream is None:
         entry("container", "FAIL", "joined stream probe failed")
@@ -3703,29 +3764,21 @@ def band_off_plan(manifest, data):
 
 def produce_band_off_references(project, out, manifest_path,
                                 data, remotion):
-    """The band-off production under the encode
-    determinism pin (2026-12-07): the reference renders
-    below are real encodes, so they run under a one-CPU
-    mask like every chunk render (the calling thread's
-    mask is pinned for the call and restored after —
-    this runs on the join's main thread, whose other
-    work keeps its original mask)."""
-    saved = None
-    if _RENDER_CPUS:
-        try:
-            saved = os.sched_getaffinity(0)
-            os.sched_setaffinity(0, {_RENDER_CPUS[0]})
-        except OSError:
-            saved = None
-    try:
-        return _produce_band_off_references_inner(
-            project, out, manifest_path, data, remotion)
-    finally:
-        if saved is not None:
-            try:
-                os.sched_setaffinity(0, saved)
-            except OSError:
-                pass
+    """The band-off production. Phase 2 (2026-12-26): the
+    outer one-CPU pin this wrapper used to put on the
+    calling thread for the whole call is REMOVED — it
+    pinned the variant's `remotion bundle` (JS bundling,
+    no encode; the main bundle has never been pinned) and
+    every thread spawned under it to one CPU. The encode
+    determinism pin (ENCODE_DETERMINISM) lives where the
+    encodes are: each reference render runs on a pool
+    worker that pins ITSELF to its own single CPU
+    (pin_render_thread) before its render subprocess
+    starts — including the one-reference case, which now
+    also runs on a worker so the join's main thread never
+    takes a one-CPU mask."""
+    return _produce_band_off_references_inner(
+        project, out, manifest_path, data, remotion)
 
 
 def _produce_band_off_references_inner(project, out,
@@ -3812,19 +3865,8 @@ def _produce_band_off_references_inner(project, out,
         return dest, r
 
     _workers = max(1, min(len(plan), len(_RENDER_CPUS) or 1))
-    if _workers > 1:
-        with ThreadPoolExecutor(max_workers=_workers) as ex:
-            _refs = list(ex.map(_render_ref, plan))
-    else:
-        _refs = []
-        for it in plan:
-            dest = bo_dir / f"{it['shot_id']}.mp4"
-            r = run(render_command(
-                remotion, str(bundle_dir),
-                {"segment": it["segment"],
-                 "start": it["frame"], "end": it["frame"]},
-                dest, 1), cwd=variant, env=renderer_env())
-            _refs.append((dest, r))
+    with ThreadPoolExecutor(max_workers=_workers) as ex:
+        _refs = list(ex.map(_render_ref, plan))
     for item, (dest, r) in zip(plan, _refs):
         if r.returncode != 0 or not dest.is_file():
             raise SystemExit(
