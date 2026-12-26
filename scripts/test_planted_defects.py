@@ -907,8 +907,16 @@ class MusicDefects(unittest.TestCase):
                                   fetch=False)
             self.assertGreaterEqual(record["bed_duration_s"], 6.75)
             self.assertGreaterEqual(len(record["segments"]), 3)
-            self.assertEqual(
-                sum(s["take_s"] for s in record["segments"]), 7.0)
+            # Phase 2 section 5: consecutive rotation tracks
+            # overlap by the crossfade, so coverage is the last
+            # segment's end, not the sum of takes.
+            last = record["segments"][-1]
+            self.assertAlmostEqual(
+                last["start_s"] + last["take_s"], 7.0, places=5)
+            self.assertAlmostEqual(
+                sum(s["take_s"] for s in record["segments"])
+                - MB.CROSSFADE_S * (len(record["segments"]) - 1),
+                7.0, places=5)
 
     def test_tampered_track_refuses(self):
         with tempfile.TemporaryDirectory() as td:
