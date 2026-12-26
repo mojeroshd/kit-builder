@@ -2967,9 +2967,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "YEARS LATER",
+     "text": "30 YEARS LATER",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 50,
      "parent": "E28_04:diagram-panel",
      "bbox": {
       "x": 122,
@@ -2982,10 +2982,10 @@
       "to": 260
      },
      "textBox": {
-      "x": 163,
-      "y": 547.58,
-      "w": 410,
-      "h": 74.65
+      "x": 145.9,
+      "y": 552.88,
+      "w": 444.2,
+      "h": 66.65
      }
     },
     {
@@ -2997,7 +2997,7 @@
      "parent": "E28_04:diagram-node-0",
      "bbox": {
       "x": 332,
-      "y": 465.58,
+      "y": 470.88,
       "w": 72,
       "h": 72
      },
@@ -3016,17 +3016,17 @@
      "shot_id": "E28_04",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "YEARS LATER",
+     "text": "30 YEARS LATER",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 50,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_04:diagram-node-0",
      "bbox": {
-      "x": 163,
-      "y": 547.58,
-      "w": 410,
-      "h": 74.65
+      "x": 145.9,
+      "y": 552.88,
+      "w": 444.2,
+      "h": 66.65
      },
      "frames": {
       "from": 13,
@@ -3038,17 +3038,17 @@
      "shot_id": "E28_04",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "PAYCHECK PART",
+     "text": "THE PAYCHECK PART",
      "fontKey": "garamond700",
-     "fontSize": 40,
+     "fontSize": 38,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_04:diagram-node-0",
      "bbox": {
-      "x": 182,
-      "y": 628.22,
-      "w": 371.99,
-      "h": 52.2
+      "x": 142.84,
+      "y": 625.53,
+      "w": 450.31,
+      "h": 49.59
      },
      "frames": {
       "from": 13,
@@ -3352,7 +3352,7 @@
      "space": "frame",
      "bbox": {
       "x": 332,
-      "y": 465.58,
+      "y": 470.88,
       "w": 72,
       "h": 72
      },
@@ -3370,10 +3370,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 163,
-      "y": 547.58,
-      "w": 410,
-      "h": 74.65
+      "x": 145.9,
+      "y": 552.88,
+      "w": 444.2,
+      "h": 66.65
      },
      "frames": {
       "from": 13,
@@ -3390,10 +3390,10 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 182,
-      "y": 628.22,
-      "w": 371.99,
-      "h": 52.2
+      "x": 142.84,
+      "y": 625.53,
+      "w": 450.31,
+      "h": 49.59
      },
      "frames": {
       "from": 13,
@@ -3930,7 +3930,7 @@
       "milestones": [],
       "bars": [
        {
-        "x": 243.33,
+        "x": 315,
         "y": 389.94,
         "w": 1433.33,
         "h": 110,
@@ -3942,9 +3942,9 @@
         }
        },
        {
-        "x": 1676.67,
+        "x": 1748.33,
         "y": 723.21,
-        "w": 143.33,
+        "w": 59.72,
         "h": 110,
         "color": "rgba(201,170,115,0.12)",
         "stroke": "#c9aa73",
@@ -4113,7 +4113,7 @@
        },
        {
         "text": "CONGRESS TAXED INCOMES",
-        "x": 253.33,
+        "x": 325,
         "y": 421.45,
         "w": 511.17,
         "fontKey": "garamond400",
@@ -4128,10 +4128,10 @@
         }
        },
        {
-        "text": "CONGRESS TAX EXPIRE",
-        "x": 1246.71,
+        "text": "CONGRESS: TAX EXPIRE",
+        "x": 1309,
         "y": 754.72,
-        "w": 419.96,
+        "w": 429.33,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -4145,10 +4145,10 @@
         }
        },
        {
-        "text": "11 YEARS",
-        "x": 912.63,
+        "text": "10 YEARS",
+        "x": 935.06,
         "y": 576.47,
-        "w": 238.08,
+        "w": 252.94,
         "fontKey": "playfair700",
         "size": 54,
         "color": "#c9aa73",
@@ -4158,16 +4158,16 @@
        }
       ],
       "span": {
-       "x": 243.33,
+       "x": 315,
        "y": 278.3,
-       "w": 1576.67,
+       "w": 1493.06,
        "h": 666.55
       },
       "leaders": [
        {
-        "x0": 1676.67,
+        "x0": 1748.33,
         "y0": 778.21,
-        "x1": 1670.67,
+        "x1": 1742.33,
         "y1": 778.21,
         "win": {
          "from": 94,
@@ -4193,7 +4193,7 @@
          52
         ],
         "bbox": {
-         "x": 243.33,
+         "x": 315,
          "y": 389.94,
          "w": 1433.33,
          "h": 110,
@@ -4213,7 +4213,7 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 253.33,
+         "x": 325,
          "y": 421.45,
          "w": 511.17,
          "h": 46.98
@@ -4239,9 +4239,9 @@
          115
         ],
         "bbox": {
-         "x": 1676.67,
+         "x": 1748.33,
          "y": 723.21,
-         "w": 143.33,
+         "w": 59.72,
          "h": 110,
          "color": "rgba(201,170,115,0.12)",
          "stroke": "#c9aa73",
@@ -4250,7 +4250,7 @@
           "to": 115
          }
         },
-        "value": 12,
+        "value": 5,
         "axis": {
          "min": 0,
          "max": 144,
@@ -4259,9 +4259,9 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 1246.71,
+         "x": 1309,
          "y": 754.72,
-         "w": 419.96,
+         "w": 429.33,
          "h": 46.98
         },
         "label_frames": [
@@ -4601,7 +4601,7 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 253.33,
+      "x": 325,
       "y": 421.45,
       "w": 511.17,
       "h": 46.98
@@ -4619,9 +4619,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 1246.71,
+      "x": 1309,
       "y": 754.72,
-      "w": 419.96,
+      "w": 429.33,
       "h": 46.98
      },
      "frames": {
@@ -4637,9 +4637,9 @@
      "role": "span-label",
      "space": "frame",
      "bbox": {
-      "x": 912.63,
+      "x": 935.06,
       "y": 576.47,
-      "w": 238.08,
+      "w": 252.94,
       "h": 71.98
      },
      "frames": {
@@ -4907,7 +4907,7 @@
      "role": "bar",
      "space": "frame",
      "bbox": {
-      "x": 243.33,
+      "x": 315,
       "y": 389.94,
       "w": 1433.33,
       "h": 110
@@ -4925,9 +4925,9 @@
      "role": "bar",
      "space": "frame",
      "bbox": {
-      "x": 1676.67,
+      "x": 1748.33,
       "y": 723.21,
-      "w": 143.33,
+      "w": 59.72,
       "h": 110
      },
      "frames": {
@@ -4943,7 +4943,7 @@
      "role": "leader",
      "space": "frame",
      "bbox": {
-      "x": 1668.67,
+      "x": 1740.33,
       "y": 776.21,
       "w": 10,
       "h": 4
@@ -6057,14 +6057,14 @@
      "shot_id": "E28_08",
      "kind": "text",
      "role": "chart-title",
-     "text": "POLLOCK 5-4 · 1895",
+     "text": "POLLOCK · SUPREME COURT · 1895",
      "fontKey": "playfair700",
      "fontSize": 40,
      "plate": true,
      "bbox": {
-      "x": 765.35,
+      "x": 605.25,
       "y": 92,
-      "w": 389.3,
+      "w": 709.51,
       "h": 53.32
      },
      "frames": {
@@ -6176,10 +6176,10 @@
         "role": "axis-label"
        },
        {
-        "text": "FIVE VOTES TO FOUR",
+        "text": "5-4 DECISION",
         "x": 970,
         "y": 421.45,
-        "w": 377.28,
+        "w": 232.92,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -6192,10 +6192,10 @@
         }
        },
        {
-        "text": "STRUCK THE TAX DOWN",
+        "text": "TAX STRUCK DOWN",
         "x": 970,
         "y": 754.72,
-        "w": 450.39,
+        "w": 365.56,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -6255,7 +6255,7 @@
         "label_bbox": {
          "x": 970,
          "y": 421.45,
-         "w": 377.28,
+         "w": 232.92,
          "h": 46.98
         },
         "label_frames": [
@@ -6301,7 +6301,7 @@
         "label_bbox": {
          "x": 970,
          "y": 754.72,
-         "w": 450.39,
+         "w": 365.56,
          "h": 46.98
         },
         "label_frames": [
@@ -6370,9 +6370,9 @@
      "role": "chart-title",
      "space": "frame",
      "bbox": {
-      "x": 765.35,
+      "x": 605.25,
       "y": 92,
-      "w": 389.3,
+      "w": 709.51,
       "h": 53.32
      },
      "frames": {
@@ -6463,7 +6463,7 @@
      "bbox": {
       "x": 970,
       "y": 421.45,
-      "w": 377.28,
+      "w": 232.92,
       "h": 46.98
      },
      "frames": {
@@ -6481,7 +6481,7 @@
      "bbox": {
       "x": 970,
       "y": 754.72,
-      "w": 450.39,
+      "w": 365.56,
       "h": 46.98
      },
      "frames": {
@@ -7199,7 +7199,7 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "BY POPULATION",
+     "text": "POOR AND RICH",
      "fontKey": "playfair700",
      "fontSize": 50,
      "parent": "E28_09:diagram-panel",
@@ -7214,9 +7214,9 @@
       "to": 269
      },
      "textBox": {
-      "x": 1329.16,
+      "x": 1329.32,
       "y": 551.58,
-      "w": 445.67,
+      "w": 445.36,
       "h": 66.65
      }
     },
@@ -7248,16 +7248,16 @@
      "shot_id": "E28_09",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "BY POPULATION",
+     "text": "POOR AND RICH",
      "fontKey": "playfair700",
      "fontSize": 50,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_09:diagram-node-2",
      "bbox": {
-      "x": 1329.16,
+      "x": 1329.32,
       "y": 551.58,
-      "w": 445.67,
+      "w": 445.36,
       "h": 66.65
      },
      "frames": {
@@ -7270,16 +7270,16 @@
      "shot_id": "E28_09",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "STATES DIVIDED",
+     "text": "STATES ALIKE",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_09:diagram-node-2",
      "bbox": {
-      "x": 1372.62,
+      "x": 1400.95,
       "y": 624.23,
-      "w": 358.76,
+      "w": 302.11,
       "h": 52.2
      },
      "frames": {
@@ -7570,9 +7570,9 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 1329.16,
+      "x": 1329.32,
       "y": 551.58,
-      "w": 445.67,
+      "w": 445.36,
       "h": 66.65
      },
      "frames": {
@@ -7590,9 +7590,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 1372.62,
+      "x": 1400.95,
       "y": 624.23,
-      "w": 358.76,
+      "w": 302.11,
       "h": 52.2
      },
      "frames": {
@@ -7848,7 +7848,7 @@
      "shot_id": "E28_11",
      "kind": "text",
      "role": "diagram-title",
-     "text": "TARIFFS",
+     "text": "18 YEARS",
      "fontKey": "garamond700",
      "fontSize": 44,
      "plate": true,
@@ -7857,7 +7857,7 @@
      "bbox": {
       "x": 104,
       "y": 84,
-      "w": 215.77,
+      "w": 237.21,
       "h": 57.42
      },
      "frames": {
@@ -8246,7 +8246,7 @@
      },
      "textBox": {
       "x": 144.52,
-      "y": 551.55,
+      "y": 550.24,
       "w": 446.96,
       "h": 69.32
      }
@@ -8260,7 +8260,7 @@
      "parent": "E28_11:diagram-node-0",
      "bbox": {
       "x": 332,
-      "y": 469.55,
+      "y": 468.24,
       "w": 72,
       "h": 72
      },
@@ -8287,7 +8287,7 @@
      "parent": "E28_11:diagram-node-0",
      "bbox": {
       "x": 144.52,
-      "y": 551.55,
+      "y": 550.24,
       "w": 446.96,
       "h": 69.32
      },
@@ -8301,17 +8301,17 @@
      "shot_id": "E28_11",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "WHAT THEY BOUGHT",
+     "text": "WHAT BOUGHT",
      "fontKey": "garamond700",
-     "fontSize": 38,
+     "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_11:diagram-node-0",
      "bbox": {
-      "x": 145.04,
-      "y": 626.86,
-      "w": 445.91,
-      "h": 49.59
+      "x": 198.55,
+      "y": 625.56,
+      "w": 338.9,
+      "h": 52.2
      },
      "frames": {
       "from": 2,
@@ -8325,9 +8325,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "WHAT THEY BOUGHT",
+     "text": "GOODS BOUGHT",
      "fontKey": "playfair700",
-     "fontSize": 38,
+     "fontSize": 50,
      "parent": "E28_11:diagram-panel",
      "bbox": {
       "x": 714,
@@ -8340,10 +8340,10 @@
       "to": 111
      },
      "textBox": {
-      "x": 735.7,
-      "y": 559.57,
-      "w": 448.6,
-      "h": 50.65
+      "x": 734.22,
+      "y": 551.58,
+      "w": 451.55,
+      "h": 66.65
      }
     },
     {
@@ -8355,7 +8355,7 @@
      "parent": "E28_11:diagram-node-1",
      "bbox": {
       "x": 924,
-      "y": 477.57,
+      "y": 469.58,
       "w": 72,
       "h": 72
      },
@@ -8374,17 +8374,17 @@
      "shot_id": "E28_11",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "WHAT THEY BOUGHT",
+     "text": "GOODS BOUGHT",
      "fontKey": "playfair700",
-     "fontSize": 38,
+     "fontSize": 50,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_11:diagram-node-1",
      "bbox": {
-      "x": 735.7,
-      "y": 559.57,
-      "w": 448.6,
-      "h": 50.65
+      "x": 734.22,
+      "y": 551.58,
+      "w": 451.55,
+      "h": 66.65
      },
      "frames": {
       "from": 36,
@@ -8396,16 +8396,16 @@
      "shot_id": "E28_11",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "EVERYDAY GOODS",
+     "text": "TAXED TOO",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_11:diagram-node-1",
      "bbox": {
-      "x": 761.11,
-      "y": 616.23,
-      "w": 397.78,
+      "x": 830.68,
+      "y": 624.23,
+      "w": 258.64,
       "h": 52.2
      },
      "frames": {
@@ -8420,9 +8420,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "INCLUDING",
+     "text": "INCLUDING POOR",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 46,
      "parent": "E28_11:diagram-panel",
      "bbox": {
       "x": 1306,
@@ -8435,10 +8435,10 @@
       "to": 111
      },
      "textBox": {
-      "x": 1377.77,
-      "y": 547.58,
-      "w": 348.47,
-      "h": 74.65
+      "x": 1327.7,
+      "y": 554.24,
+      "w": 448.61,
+      "h": 61.32
      }
     },
     {
@@ -8450,7 +8450,7 @@
      "parent": "E28_11:diagram-node-2",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 472.24,
       "w": 72,
       "h": 72
      },
@@ -8469,17 +8469,17 @@
      "shot_id": "E28_11",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "INCLUDING",
+     "text": "INCLUDING POOR",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 46,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_11:diagram-node-2",
      "bbox": {
-      "x": 1377.77,
-      "y": 547.58,
-      "w": 348.47,
-      "h": 74.65
+      "x": 1327.7,
+      "y": 554.24,
+      "w": 448.61,
+      "h": 61.32
      },
      "frames": {
       "from": 50,
@@ -8491,16 +8491,16 @@
      "shot_id": "E28_11",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "VERY LITTLE",
+     "text": "STILL TAXED",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_11:diagram-node-2",
      "bbox": {
-      "x": 1411.66,
-      "y": 628.22,
-      "w": 280.69,
+      "x": 1410.92,
+      "y": 621.56,
+      "w": 282.16,
       "h": 52.2
      },
      "frames": {
@@ -8538,7 +8538,7 @@
      "bbox": {
       "x": 104,
       "y": 84,
-      "w": 215.77,
+      "w": 237.21,
       "h": 57.42
      },
      "frames": {
@@ -8615,7 +8615,7 @@
      "space": "frame",
      "bbox": {
       "x": 332,
-      "y": 469.55,
+      "y": 468.24,
       "w": 72,
       "h": 72
      },
@@ -8634,7 +8634,7 @@
      "space": "frame",
      "bbox": {
       "x": 144.52,
-      "y": 551.55,
+      "y": 550.24,
       "w": 446.96,
       "h": 69.32
      },
@@ -8653,10 +8653,10 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 145.04,
-      "y": 626.86,
-      "w": 445.91,
-      "h": 49.59
+      "x": 198.55,
+      "y": 625.56,
+      "w": 338.9,
+      "h": 52.2
      },
      "frames": {
       "from": 2,
@@ -8694,7 +8694,7 @@
      "space": "frame",
      "bbox": {
       "x": 924,
-      "y": 477.57,
+      "y": 469.58,
       "w": 72,
       "h": 72
      },
@@ -8712,10 +8712,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 735.7,
-      "y": 559.57,
-      "w": 448.6,
-      "h": 50.65
+      "x": 734.22,
+      "y": 551.58,
+      "w": 451.55,
+      "h": 66.65
      },
      "frames": {
       "from": 36,
@@ -8732,9 +8732,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 761.11,
-      "y": 616.23,
-      "w": 397.78,
+      "x": 830.68,
+      "y": 624.23,
+      "w": 258.64,
       "h": 52.2
      },
      "frames": {
@@ -8773,7 +8773,7 @@
      "space": "frame",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 472.24,
       "w": 72,
       "h": 72
      },
@@ -8791,10 +8791,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 1377.77,
-      "y": 547.58,
-      "w": 348.47,
-      "h": 74.65
+      "x": 1327.7,
+      "y": 554.24,
+      "w": 448.61,
+      "h": 61.32
      },
      "frames": {
       "from": 50,
@@ -8811,9 +8811,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 1411.66,
-      "y": 628.22,
-      "w": 280.69,
+      "x": 1410.92,
+      "y": 621.56,
+      "w": 282.16,
       "h": 52.2
      },
      "frames": {
@@ -12340,13 +12340,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 684.21,
+      "x": 746.19,
       "y": 601.17,
-      "w": 551.57,
+      "w": 427.63,
       "h": 74.98
      },
      "frames": {
-      "from": 23,
+      "from": 5,
       "to": 94
      }
     },
@@ -12355,18 +12355,18 @@
      "shot_id": "E28_21",
      "kind": "text",
      "role": "value-label",
-     "text": "EIGHTEEN TO FOURTEEN",
+     "text": "HOUSE VOTE 318-14",
      "fontKey": "garamond400",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 708.21,
+      "x": 770.19,
       "y": 615.17,
-      "w": 503.57,
+      "w": 379.63,
       "h": 46.98
      },
      "frames": {
-      "from": 27,
+      "from": 9,
       "to": 94
      }
     }
@@ -12417,13 +12417,13 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 684.21,
+      "x": 746.19,
       "y": 601.17,
-      "w": 551.57,
+      "w": 427.63,
       "h": 74.98
      },
      "frames": {
-      "from": 23,
+      "from": 5,
       "to": 94
      },
      "basis": "element",
@@ -12436,13 +12436,13 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 708.21,
+      "x": 770.19,
       "y": 615.17,
-      "w": 503.57,
+      "w": 379.63,
       "h": 46.98
      },
      "frames": {
-      "from": 27,
+      "from": 9,
       "to": 94
      },
      "basis": "element",
@@ -12674,7 +12674,7 @@
      "shot_id": "E28_23",
      "kind": "text",
      "role": "diagram-title",
-     "text": "NO RATE",
+     "text": "TEXT OMITS",
      "fontKey": "garamond700",
      "fontSize": 44,
      "plate": true,
@@ -12683,7 +12683,7 @@
      "bbox": {
       "x": 104,
       "y": 84,
-      "w": 235.69,
+      "w": 323.41,
       "h": 57.42
      },
      "frames": {
@@ -13056,9 +13056,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "NOTICE",
+     "text": "NOTICE WORDS",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 52,
      "parent": "E28_23:diagram-panel",
      "bbox": {
       "x": 122,
@@ -13071,10 +13071,10 @@
       "to": 122
      },
      "textBox": {
-      "x": 249.46,
-      "y": 547.58,
-      "w": 237.08,
-      "h": 74.65
+      "x": 142.47,
+      "y": 550.24,
+      "w": 451.07,
+      "h": 69.32
      }
     },
     {
@@ -13086,7 +13086,7 @@
      "parent": "E28_23:diagram-node-0",
      "bbox": {
       "x": 332,
-      "y": 465.58,
+      "y": 468.24,
       "w": 72,
       "h": 72
      },
@@ -13105,17 +13105,17 @@
      "shot_id": "E28_23",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "NOTICE",
+     "text": "NOTICE WORDS",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 52,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_23:diagram-node-0",
      "bbox": {
-      "x": 249.46,
-      "y": 547.58,
-      "w": 237.08,
-      "h": 74.65
+      "x": 142.47,
+      "y": 550.24,
+      "w": 451.07,
+      "h": 69.32
      },
      "frames": {
       "from": 0,
@@ -13127,16 +13127,16 @@
      "shot_id": "E28_23",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "THE WORDS",
+     "text": "OMITTED",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_23:diagram-node-0",
      "bbox": {
-      "x": 235.53,
-      "y": 628.22,
-      "w": 264.94,
+      "x": 264.64,
+      "y": 625.56,
+      "w": 206.72,
       "h": 52.2
      },
      "frames": {
@@ -13151,9 +13151,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "THOSE WORDS",
+     "text": "WORDS OMIT RATE",
      "fontKey": "playfair700",
-     "fontSize": 55,
+     "fontSize": 42,
      "parent": "E28_23:diagram-panel",
      "bbox": {
       "x": 714,
@@ -13166,10 +13166,10 @@
       "to": 122
      },
      "textBox": {
-      "x": 734.84,
-      "y": 548.24,
-      "w": 450.32,
-      "h": 73.32
+      "x": 735,
+      "y": 556.91,
+      "w": 450,
+      "h": 55.99
      }
     },
     {
@@ -13181,7 +13181,7 @@
      "parent": "E28_23:diagram-node-1",
      "bbox": {
       "x": 924,
-      "y": 466.24,
+      "y": 474.91,
       "w": 72,
       "h": 72
      },
@@ -13200,17 +13200,17 @@
      "shot_id": "E28_23",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "THOSE WORDS",
+     "text": "WORDS OMIT RATE",
      "fontKey": "playfair700",
-     "fontSize": 55,
+     "fontSize": 42,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_23:diagram-node-1",
      "bbox": {
-      "x": 734.84,
-      "y": 548.24,
-      "w": 450.32,
-      "h": 73.32
+      "x": 735,
+      "y": 556.91,
+      "w": 450,
+      "h": 55.99
      },
      "frames": {
       "from": 13,
@@ -13222,16 +13222,16 @@
      "shot_id": "E28_23",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "WHAT THEY OMIT",
+     "text": "NO RATE",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_23:diagram-node-1",
      "bbox": {
-      "x": 760.58,
-      "y": 627.56,
-      "w": 398.83,
+      "x": 861.17,
+      "y": 618.89,
+      "w": 197.65,
       "h": 52.2
      },
      "frames": {
@@ -13317,16 +13317,16 @@
      "shot_id": "E28_23",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "NO RATE",
+     "text": "A RATE",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_23:diagram-node-2",
      "bbox": {
-      "x": 1453.17,
+      "x": 1471.53,
       "y": 628.22,
-      "w": 197.65,
+      "w": 160.94,
       "h": 52.2
      },
      "frames": {
@@ -13364,7 +13364,7 @@
      "bbox": {
       "x": 104,
       "y": 84,
-      "w": 235.69,
+      "w": 323.41,
       "h": 57.42
      },
      "frames": {
@@ -13441,7 +13441,7 @@
      "space": "frame",
      "bbox": {
       "x": 332,
-      "y": 465.58,
+      "y": 468.24,
       "w": 72,
       "h": 72
      },
@@ -13459,10 +13459,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 249.46,
-      "y": 547.58,
-      "w": 237.08,
-      "h": 74.65
+      "x": 142.47,
+      "y": 550.24,
+      "w": 451.07,
+      "h": 69.32
      },
      "frames": {
       "from": 0,
@@ -13479,9 +13479,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 235.53,
-      "y": 628.22,
-      "w": 264.94,
+      "x": 264.64,
+      "y": 625.56,
+      "w": 206.72,
       "h": 52.2
      },
      "frames": {
@@ -13520,7 +13520,7 @@
      "space": "frame",
      "bbox": {
       "x": 924,
-      "y": 466.24,
+      "y": 474.91,
       "w": 72,
       "h": 72
      },
@@ -13538,10 +13538,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 734.84,
-      "y": 548.24,
-      "w": 450.32,
-      "h": 73.32
+      "x": 735,
+      "y": 556.91,
+      "w": 450,
+      "h": 55.99
      },
      "frames": {
       "from": 13,
@@ -13558,9 +13558,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 760.58,
-      "y": 627.56,
-      "w": 398.83,
+      "x": 861.17,
+      "y": 618.89,
+      "w": 197.65,
       "h": 52.2
      },
      "frames": {
@@ -13637,9 +13637,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 1453.17,
+      "x": 1471.53,
       "y": 628.22,
-      "w": 197.65,
+      "w": 160.94,
       "h": 52.2
      },
      "frames": {
@@ -14132,16 +14132,16 @@
      "shot_id": "E28_24",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "SET IN TEXT",
+     "text": "IN THE TEXT",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_24:diagram-node-0",
      "bbox": {
-      "x": 234.1,
+      "x": 227.66,
       "y": 625.56,
-      "w": 267.79,
+      "w": 280.69,
       "h": 52.2
      },
      "frames": {
@@ -14156,9 +14156,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "NO INCOME",
+     "text": "NO INCOME NAMED",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 41,
      "parent": "E28_24:diagram-panel",
      "bbox": {
       "x": 714,
@@ -14171,10 +14171,10 @@
       "to": 150
      },
      "textBox": {
-      "x": 780.09,
-      "y": 547.58,
-      "w": 359.81,
-      "h": 74.65
+      "x": 736.65,
+      "y": 557.57,
+      "w": 446.7,
+      "h": 54.65
      }
     },
     {
@@ -14186,7 +14186,7 @@
      "parent": "E28_24:diagram-node-1",
      "bbox": {
       "x": 924,
-      "y": 465.58,
+      "y": 475.57,
       "w": 72,
       "h": 72
      },
@@ -14205,17 +14205,17 @@
      "shot_id": "E28_24",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "NO INCOME",
+     "text": "NO INCOME NAMED",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 41,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_24:diagram-node-1",
      "bbox": {
-      "x": 780.09,
-      "y": 547.58,
-      "w": 359.81,
-      "h": 74.65
+      "x": 736.65,
+      "y": 557.57,
+      "w": 446.7,
+      "h": 54.65
      },
      "frames": {
       "from": 71,
@@ -14227,16 +14227,16 @@
      "shot_id": "E28_24",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "NAMED TOO SMALL",
+     "text": "TOO SMALL",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_24:diagram-node-1",
      "bbox": {
-      "x": 747.29,
-      "y": 628.22,
-      "w": 425.42,
+      "x": 834.95,
+      "y": 618.23,
+      "w": 250.11,
       "h": 52.2
      },
      "frames": {
@@ -14251,9 +14251,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "TOO SMALL",
+     "text": "TOO SMALL TO TAX",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 41,
      "parent": "E28_24:diagram-panel",
      "bbox": {
       "x": 1306,
@@ -14266,10 +14266,10 @@
       "to": 150
      },
      "textBox": {
-      "x": 1372.62,
-      "y": 547.58,
-      "w": 358.76,
-      "h": 74.65
+      "x": 1328.38,
+      "y": 557.57,
+      "w": 447.24,
+      "h": 54.65
      }
     },
     {
@@ -14281,7 +14281,7 @@
      "parent": "E28_24:diagram-node-2",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 475.57,
       "w": 72,
       "h": 72
      },
@@ -14300,17 +14300,17 @@
      "shot_id": "E28_24",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "TOO SMALL",
+     "text": "TOO SMALL TO TAX",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 41,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_24:diagram-node-2",
      "bbox": {
-      "x": 1372.62,
-      "y": 547.58,
-      "w": 358.76,
-      "h": 74.65
+      "x": 1328.38,
+      "y": 557.57,
+      "w": 447.24,
+      "h": 54.65
      },
      "frames": {
       "from": 85,
@@ -14322,16 +14322,16 @@
      "shot_id": "E28_24",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "TO TAX",
+     "text": "ORDINARY LAW",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_24:diagram-node-2",
      "bbox": {
-      "x": 1468.38,
-      "y": 628.22,
-      "w": 167.24,
+      "x": 1374.95,
+      "y": 618.23,
+      "w": 354.1,
       "h": 52.2
      },
      "frames": {
@@ -14484,9 +14484,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 234.1,
+      "x": 227.66,
       "y": 625.56,
-      "w": 267.79,
+      "w": 280.69,
       "h": 52.2
      },
      "frames": {
@@ -14525,7 +14525,7 @@
      "space": "frame",
      "bbox": {
       "x": 924,
-      "y": 465.58,
+      "y": 475.57,
       "w": 72,
       "h": 72
      },
@@ -14543,10 +14543,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 780.09,
-      "y": 547.58,
-      "w": 359.81,
-      "h": 74.65
+      "x": 736.65,
+      "y": 557.57,
+      "w": 446.7,
+      "h": 54.65
      },
      "frames": {
       "from": 71,
@@ -14563,9 +14563,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 747.29,
-      "y": 628.22,
-      "w": 425.42,
+      "x": 834.95,
+      "y": 618.23,
+      "w": 250.11,
       "h": 52.2
      },
      "frames": {
@@ -14604,7 +14604,7 @@
      "space": "frame",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 475.57,
       "w": 72,
       "h": 72
      },
@@ -14622,10 +14622,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 1372.62,
-      "y": 547.58,
-      "w": 358.76,
-      "h": 74.65
+      "x": 1328.38,
+      "y": 557.57,
+      "w": 447.24,
+      "h": 54.65
      },
      "frames": {
       "from": 85,
@@ -14642,9 +14642,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 1468.38,
-      "y": 628.22,
-      "w": 167.24,
+      "x": 1374.95,
+      "y": 618.23,
+      "w": 354.1,
       "h": 52.2
      },
      "frames": {
@@ -14915,10 +14915,10 @@
         }
        },
        {
-        "text": "ORDINARY LAW LIMIT",
-        "x": 1334.02,
+        "text": "TINY TAX, ORDINARY LAW",
+        "x": 1256.76,
         "y": 454.77,
-        "w": 407.18,
+        "w": 484.44,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -14949,10 +14949,10 @@
         }
        },
        {
-        "text": "FEBRUARY DELAWARE",
-        "x": 1368.27,
+        "text": "FEBRUARY: DELAWARE",
+        "x": 1358.89,
         "y": 721.4,
-        "w": 407.33,
+        "w": 416.71,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -14966,10 +14966,10 @@
         }
        },
        {
-        "text": "DELAWARE STATE",
-        "x": 1445.23,
+        "text": "DELAWARE: 36TH STATE",
+        "x": 1336.06,
         "y": 854.71,
-        "w": 330.37,
+        "w": 439.54,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -15120,9 +15120,9 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 1334.02,
+         "x": 1256.76,
          "y": 454.77,
-         "w": 407.18,
+         "w": 484.44,
          "h": 46.98
         },
         "label_frames": [
@@ -15212,9 +15212,9 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 1368.27,
+         "x": 1358.89,
          "y": 721.4,
-         "w": 407.33,
+         "w": 416.71,
          "h": 46.98
         },
         "label_frames": [
@@ -15258,9 +15258,9 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 1445.23,
+         "x": 1336.06,
          "y": 854.71,
-         "w": 330.37,
+         "w": 439.54,
          "h": 46.98
         },
         "label_frames": [
@@ -15482,9 +15482,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 1334.02,
+      "x": 1256.76,
       "y": 454.77,
-      "w": 407.18,
+      "w": 484.44,
       "h": 46.98
      },
      "frames": {
@@ -15518,9 +15518,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 1368.27,
+      "x": 1358.89,
       "y": 721.4,
-      "w": 407.33,
+      "w": 416.71,
       "h": 46.98
      },
      "frames": {
@@ -15536,9 +15536,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 1445.23,
+      "x": 1336.06,
       "y": 854.71,
-      "w": 330.37,
+      "w": 439.54,
       "h": 46.98
      },
      "frames": {
@@ -16750,13 +16750,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 747.13,
+      "x": 748.02,
       "y": 601.17,
-      "w": 425.74,
+      "w": 423.96,
       "h": 74.98
      },
      "frames": {
-      "from": 18,
+      "from": 65,
       "to": 184
      }
     },
@@ -16765,18 +16765,18 @@
      "shot_id": "E28_30",
      "kind": "text",
      "role": "value-label",
-     "text": "ONE PERCENT TAX",
+     "text": "ONLY ABOVE $3,000",
      "fontKey": "garamond400",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 771.13,
+      "x": 772.02,
       "y": 615.17,
-      "w": 377.74,
+      "w": 375.96,
       "h": 46.98
      },
      "frames": {
-      "from": 23,
+      "from": 69,
       "to": 184
      }
     }
@@ -16827,13 +16827,13 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 747.13,
+      "x": 748.02,
       "y": 601.17,
-      "w": 425.74,
+      "w": 423.96,
       "h": 74.98
      },
      "frames": {
-      "from": 18,
+      "from": 65,
       "to": 184
      },
      "basis": "element",
@@ -16846,13 +16846,13 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 771.13,
+      "x": 772.02,
       "y": 615.17,
-      "w": 377.74,
+      "w": 375.96,
       "h": 46.98
      },
      "frames": {
-      "from": 23,
+      "from": 69,
       "to": 184
      },
      "basis": "element",
@@ -17556,16 +17556,16 @@
      "shot_id": "E28_32",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "A FEW HUNDRED",
+     "text": "A FEW HUNDRED $",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_32:diagram-node-0",
      "bbox": {
-      "x": 182,
+      "x": 166.3,
       "y": 626.89,
-      "w": 371.99,
+      "w": 403.41,
       "h": 52.2
      },
      "frames": {
@@ -17580,9 +17580,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "FEW HUNDRED",
+     "text": "A FEW HUNDRED",
      "fontKey": "playfair700",
-     "fontSize": 55,
+     "fontSize": 49,
      "parent": "E28_32:diagram-panel",
      "bbox": {
       "x": 714,
@@ -17595,10 +17595,10 @@
       "to": 223
      },
      "textBox": {
-      "x": 735.1,
-      "y": 548.24,
-      "w": 449.8,
-      "h": 73.32
+      "x": 734.05,
+      "y": 552.24,
+      "w": 451.9,
+      "h": 65.32
      }
     },
     {
@@ -17610,7 +17610,7 @@
      "parent": "E28_32:diagram-node-1",
      "bbox": {
       "x": 924,
-      "y": 466.24,
+      "y": 470.24,
       "w": 72,
       "h": 72
      },
@@ -17629,17 +17629,17 @@
      "shot_id": "E28_32",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "FEW HUNDRED",
+     "text": "A FEW HUNDRED",
      "fontKey": "playfair700",
-     "fontSize": 55,
+     "fontSize": 49,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_32:diagram-node-1",
      "bbox": {
-      "x": 735.1,
-      "y": 548.24,
-      "w": 449.8,
-      "h": 73.32
+      "x": 734.05,
+      "y": 552.24,
+      "w": 451.9,
+      "h": 65.32
      },
      "frames": {
       "from": 59,
@@ -17651,16 +17651,16 @@
      "shot_id": "E28_32",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "DOLLARS A YEAR",
+     "text": "GATE: $3,000",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_32:diagram-node-1",
      "bbox": {
-      "x": 773.1,
-      "y": 627.56,
-      "w": 373.8,
+      "x": 827.13,
+      "y": 623.56,
+      "w": 265.73,
       "h": 52.2
      },
      "frames": {
@@ -17691,7 +17691,7 @@
      },
      "textBox": {
       "x": 1398.34,
-      "y": 547.58,
+      "y": 550.19,
       "w": 307.32,
       "h": 74.65
      }
@@ -17705,7 +17705,7 @@
      "parent": "E28_32:diagram-node-2",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 468.19,
       "w": 72,
       "h": 72
      },
@@ -17732,7 +17732,7 @@
      "parent": "E28_32:diagram-node-2",
      "bbox": {
       "x": 1398.34,
-      "y": 547.58,
+      "y": 550.19,
       "w": 307.32,
       "h": 74.65
      },
@@ -17746,17 +17746,17 @@
      "shot_id": "E28_32",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "ABOVE PAYCHECK",
+     "text": "ABOVE THE PAYCHECK",
      "fontKey": "garamond700",
-     "fontSize": 40,
+     "fontSize": 36,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_32:diagram-node-2",
      "bbox": {
-      "x": 1352.77,
-      "y": 628.22,
-      "w": 398.45,
-      "h": 52.2
+      "x": 1326.29,
+      "y": 630.83,
+      "w": 451.42,
+      "h": 46.98
      },
      "frames": {
       "from": 132,
@@ -17908,9 +17908,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 182,
+      "x": 166.3,
       "y": 626.89,
-      "w": 371.99,
+      "w": 403.41,
       "h": 52.2
      },
      "frames": {
@@ -17949,7 +17949,7 @@
      "space": "frame",
      "bbox": {
       "x": 924,
-      "y": 466.24,
+      "y": 470.24,
       "w": 72,
       "h": 72
      },
@@ -17967,10 +17967,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 735.1,
-      "y": 548.24,
-      "w": 449.8,
-      "h": 73.32
+      "x": 734.05,
+      "y": 552.24,
+      "w": 451.9,
+      "h": 65.32
      },
      "frames": {
       "from": 59,
@@ -17987,9 +17987,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 773.1,
-      "y": 627.56,
-      "w": 373.8,
+      "x": 827.13,
+      "y": 623.56,
+      "w": 265.73,
       "h": 52.2
      },
      "frames": {
@@ -18028,7 +18028,7 @@
      "space": "frame",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 468.19,
       "w": 72,
       "h": 72
      },
@@ -18047,7 +18047,7 @@
      "space": "frame",
      "bbox": {
       "x": 1398.34,
-      "y": 547.58,
+      "y": 550.19,
       "w": 307.32,
       "h": 74.65
      },
@@ -18066,10 +18066,10 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 1352.77,
-      "y": 628.22,
-      "w": 398.45,
-      "h": 52.2
+      "x": 1326.29,
+      "y": 630.83,
+      "w": 451.42,
+      "h": 46.98
      },
      "frames": {
       "from": 132,
@@ -18351,14 +18351,14 @@
      "shot_id": "E28_34",
      "kind": "text",
      "role": "chart-title",
-     "text": "SURTAX: 6% OVER $500,000",
+     "text": "SURTAX TO 6% · OVER $500K",
      "fontKey": "playfair700",
      "fontSize": 40,
      "plate": true,
      "bbox": {
-      "x": 674.71,
+      "x": 665.83,
       "y": 92,
-      "w": 570.57,
+      "w": 588.34,
       "h": 53.32
      },
      "frames": {
@@ -18454,10 +18454,10 @@
         "role": "axis-label"
        },
        {
-        "text": "THOUSAND DOLLARS",
+        "text": "OVER $500K",
         "x": 110,
         "y": 421.45,
-        "w": 394.59,
+        "w": 206.92,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -18533,7 +18533,7 @@
         "label_bbox": {
          "x": 110,
          "y": 421.45,
-         "w": 394.59,
+         "w": 206.92,
          "h": 46.98
         },
         "label_frames": [
@@ -18648,9 +18648,9 @@
      "role": "chart-title",
      "space": "frame",
      "bbox": {
-      "x": 674.71,
+      "x": 665.83,
       "y": 92,
-      "w": 570.57,
+      "w": 588.34,
       "h": 53.32
      },
      "frames": {
@@ -18723,7 +18723,7 @@
      "bbox": {
       "x": 110,
       "y": 421.45,
-      "w": 394.59,
+      "w": 206.92,
       "h": 46.98
      },
      "frames": {
@@ -19328,14 +19328,14 @@
      "shot_id": "E28_37",
      "kind": "text",
      "role": "chart-title",
-     "text": "1913: 357,598 RETURNS · $28M",
+     "text": "1913: 358K RETURNS · $28M",
      "fontKey": "playfair700",
      "fontSize": 40,
      "plate": true,
      "bbox": {
-      "x": 669.8,
+      "x": 691.31,
       "y": 92,
-      "w": 580.4,
+      "w": 537.39,
       "h": 53.32
      },
      "frames": {
@@ -19431,10 +19431,10 @@
         "role": "axis-label"
        },
        {
-        "text": "RETURNS WERE FILED",
+        "text": "358K RETURNS FILED",
         "x": 110,
         "y": 421.45,
-        "w": 399.39,
+        "w": 375.35,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -19447,10 +19447,10 @@
         }
        },
        {
-        "text": "RAISED MILLION DOLLARS",
+        "text": "$28M RAISED",
         "x": 110,
         "y": 754.72,
-        "w": 483.35,
+        "w": 227.93,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -19477,7 +19477,7 @@
         "key": "TimelineChart2:event:0",
         "role": "event",
         "cue": "E28_058",
-        "anchor": "returns were filed",
+        "anchor": "three hundred fifty-eight thousand returns were filed",
         "anchor_onset_s": 1.66,
         "reveal": [
          1.66,
@@ -19510,7 +19510,7 @@
         "label_bbox": {
          "x": 110,
          "y": 421.45,
-         "w": 399.39,
+         "w": 375.35,
          "h": 46.98
         },
         "label_frames": [
@@ -19556,7 +19556,7 @@
         "label_bbox": {
          "x": 110,
          "y": 754.72,
-         "w": 483.35,
+         "w": 227.93,
          "h": 46.98
         },
         "label_frames": [
@@ -19633,9 +19633,9 @@
      "role": "chart-title",
      "space": "frame",
      "bbox": {
-      "x": 669.8,
+      "x": 691.31,
       "y": 92,
-      "w": 580.4,
+      "w": 537.39,
       "h": 53.32
      },
      "frames": {
@@ -19708,7 +19708,7 @@
      "bbox": {
       "x": 110,
       "y": 421.45,
-      "w": 399.39,
+      "w": 375.35,
       "h": 46.98
      },
      "frames": {
@@ -19726,7 +19726,7 @@
      "bbox": {
       "x": 110,
       "y": 754.72,
-      "w": 483.35,
+      "w": 227.93,
       "h": 46.98
      },
      "frames": {
@@ -20486,9 +20486,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "NOT OPPRESS",
+     "text": "OPPRESS NO ONE",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 47,
      "parent": "E28_39:diagram-panel",
      "bbox": {
       "x": 122,
@@ -20501,10 +20501,10 @@
       "to": 180
      },
      "textBox": {
-      "x": 154.77,
-      "y": 547.58,
-      "w": 426.47,
-      "h": 74.65
+      "x": 143.11,
+      "y": 553.57,
+      "w": 449.77,
+      "h": 62.65
      }
     },
     {
@@ -20516,7 +20516,7 @@
      "parent": "E28_39:diagram-node-0",
      "bbox": {
       "x": 332,
-      "y": 465.58,
+      "y": 471.57,
       "w": 72,
       "h": 72
      },
@@ -20535,17 +20535,17 @@
      "shot_id": "E28_39",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "NOT OPPRESS",
+     "text": "OPPRESS NO ONE",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 47,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_39:diagram-node-0",
      "bbox": {
-      "x": 154.77,
-      "y": 547.58,
-      "w": 426.47,
-      "h": 74.65
+      "x": 143.11,
+      "y": 553.57,
+      "w": 449.77,
+      "h": 62.65
      },
      "frames": {
       "from": 35,
@@ -20557,16 +20557,16 @@
      "shot_id": "E28_39",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "ANYONE",
+     "text": "HULL ARGUED",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_39:diagram-node-0",
      "bbox": {
-      "x": 274.51,
-      "y": 628.22,
-      "w": 186.98,
+      "x": 210.71,
+      "y": 622.23,
+      "w": 314.58,
       "h": 52.2
      },
      "frames": {
@@ -20581,9 +20581,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "BEGAN ONLY",
+     "text": "BEGAN ONLY WHERE",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 39,
      "parent": "E28_39:diagram-panel",
      "bbox": {
       "x": 714,
@@ -20596,10 +20596,10 @@
       "to": 180
      },
      "textBox": {
-      "x": 764.4,
-      "y": 547.58,
-      "w": 391.2,
-      "h": 74.65
+      "x": 735.8,
+      "y": 558.91,
+      "w": 448.4,
+      "h": 51.99
      }
     },
     {
@@ -20611,7 +20611,7 @@
      "parent": "E28_39:diagram-node-1",
      "bbox": {
       "x": 924,
-      "y": 465.58,
+      "y": 476.91,
       "w": 72,
       "h": 72
      },
@@ -20630,17 +20630,17 @@
      "shot_id": "E28_39",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "BEGAN ONLY",
+     "text": "BEGAN ONLY WHERE",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 39,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_39:diagram-node-1",
      "bbox": {
-      "x": 764.4,
-      "y": 547.58,
-      "w": 391.2,
-      "h": 74.65
+      "x": 735.8,
+      "y": 558.91,
+      "w": 448.4,
+      "h": 51.99
      },
      "frames": {
       "from": 83,
@@ -20660,7 +20660,7 @@
      "parent": "E28_39:diagram-node-1",
      "bbox": {
       "x": 780.98,
-      "y": 628.22,
+      "y": 616.89,
       "w": 358.05,
       "h": 52.2
      },
@@ -20692,7 +20692,7 @@
      },
      "textBox": {
       "x": 1328.7,
-      "y": 552.24,
+      "y": 552.89,
       "w": 446.6,
       "h": 65.32
      }
@@ -20706,7 +20706,7 @@
      "parent": "E28_39:diagram-node-2",
      "bbox": {
       "x": 1516,
-      "y": 470.24,
+      "y": 470.89,
       "w": 72,
       "h": 72
      },
@@ -20733,7 +20733,7 @@
      "parent": "E28_39:diagram-node-2",
      "bbox": {
       "x": 1328.7,
-      "y": 552.24,
+      "y": 552.89,
       "w": 446.6,
       "h": 65.32
      },
@@ -20747,17 +20747,17 @@
      "shot_id": "E28_39",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "BEGAN THERE",
+     "text": "OTHERS LEFT ALONE",
      "fontKey": "garamond700",
-     "fontSize": 40,
+     "fontSize": 39,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_39:diagram-node-2",
      "bbox": {
-      "x": 1397.82,
-      "y": 623.56,
-      "w": 308.36,
-      "h": 52.2
+      "x": 1330.43,
+      "y": 624.21,
+      "w": 443.13,
+      "h": 50.9
      },
      "frames": {
       "from": 111,
@@ -20871,7 +20871,7 @@
      "space": "frame",
      "bbox": {
       "x": 332,
-      "y": 465.58,
+      "y": 471.57,
       "w": 72,
       "h": 72
      },
@@ -20889,10 +20889,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 154.77,
-      "y": 547.58,
-      "w": 426.47,
-      "h": 74.65
+      "x": 143.11,
+      "y": 553.57,
+      "w": 449.77,
+      "h": 62.65
      },
      "frames": {
       "from": 35,
@@ -20909,9 +20909,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 274.51,
-      "y": 628.22,
-      "w": 186.98,
+      "x": 210.71,
+      "y": 622.23,
+      "w": 314.58,
       "h": 52.2
      },
      "frames": {
@@ -20950,7 +20950,7 @@
      "space": "frame",
      "bbox": {
       "x": 924,
-      "y": 465.58,
+      "y": 476.91,
       "w": 72,
       "h": 72
      },
@@ -20968,10 +20968,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 764.4,
-      "y": 547.58,
-      "w": 391.2,
-      "h": 74.65
+      "x": 735.8,
+      "y": 558.91,
+      "w": 448.4,
+      "h": 51.99
      },
      "frames": {
       "from": 83,
@@ -20989,7 +20989,7 @@
      "space": "frame",
      "bbox": {
       "x": 780.98,
-      "y": 628.22,
+      "y": 616.89,
       "w": 358.05,
       "h": 52.2
      },
@@ -21029,7 +21029,7 @@
      "space": "frame",
      "bbox": {
       "x": 1516,
-      "y": 470.24,
+      "y": 470.89,
       "w": 72,
       "h": 72
      },
@@ -21048,7 +21048,7 @@
      "space": "frame",
      "bbox": {
       "x": 1328.7,
-      "y": 552.24,
+      "y": 552.89,
       "w": 446.6,
       "h": 65.32
      },
@@ -21067,10 +21067,10 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 1397.82,
-      "y": 623.56,
-      "w": 308.36,
-      "h": 52.2
+      "x": 1330.43,
+      "y": 624.21,
+      "w": 443.13,
+      "h": 50.9
      },
      "frames": {
       "from": 111,
@@ -21975,16 +21975,16 @@
      "shot_id": "E28_42",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "SEPARATE LINE",
+     "text": "A SEPARATE LINE",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_42:diagram-node-0",
      "bbox": {
-      "x": 199.64,
+      "x": 178.5,
       "y": 628.22,
-      "w": 336.71,
+      "w": 379.01,
       "h": 52.2
      },
      "frames": {
@@ -22165,16 +22165,16 @@
      "shot_id": "E28_42",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "FOR LATE RETURN",
+     "text": "$20 TO $1,000",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_42:diagram-node-2",
      "bbox": {
-      "x": 1345.99,
+      "x": 1413.99,
       "y": 628.22,
-      "w": 412.02,
+      "w": 276.02,
       "h": 52.2
      },
      "frames": {
@@ -22327,9 +22327,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 199.64,
+      "x": 178.5,
       "y": 628.22,
-      "w": 336.71,
+      "w": 379.01,
       "h": 52.2
      },
      "frames": {
@@ -22485,9 +22485,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 1345.99,
+      "x": 1413.99,
       "y": 628.22,
-      "w": 412.02,
+      "w": 276.02,
       "h": 52.2
      },
      "frames": {
@@ -22921,17 +22921,16 @@
         "role": "axis-label"
        },
        {
-        "text": "SUPREME COURT UPHELD",
-        "x": 907.76,
+        "text": "SUPREME COURT",
+        "x": 1400,
         "y": 421.45,
-        "w": 472.24,
+        "w": 313.4,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
         "align": "left",
         "h": 46.98,
         "role": "event-label",
-        "leader": true,
         "mechWin": {
          "from": 38,
          "to": 44
@@ -22962,16 +22961,6 @@
        "h": 666.55
       },
       "leaders": [
-       {
-        "x0": 1390,
-        "y0": 444.94,
-        "x1": 1384,
-        "y1": 444.94,
-        "win": {
-         "from": 38,
-         "to": 59
-        }
-       },
        {
         "x0": 1390,
         "y0": 778.21,
@@ -23021,16 +23010,16 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 907.76,
+         "x": 1400,
          "y": 421.45,
-         "w": 472.24,
+         "w": 313.4,
          "h": 46.98
         },
         "label_frames": [
          38,
          44
         ],
-        "leader": true
+        "leader": false
        },
        {
         "key": "TimelineChart2:event:1",
@@ -23265,9 +23254,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 907.76,
+      "x": 1400,
       "y": 421.45,
-      "w": 472.24,
+      "w": 313.4,
       "h": 46.98
      },
      "frames": {
@@ -23440,24 +23429,6 @@
     },
     {
      "id": "E28_44:chart:chart-leader:1",
-     "shot_id": "E28_44",
-     "kind": "chart-leader",
-     "role": "leader",
-     "space": "frame",
-     "bbox": {
-      "x": 1382,
-      "y": 442.94,
-      "w": 10,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 167
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E28_44:chart:chart-leader:2",
      "shot_id": "E28_44",
      "kind": "chart-leader",
      "role": "leader",
@@ -23865,10 +23836,10 @@
         }
        },
        {
-        "text": "LOCKED IN CONSTITUTION",
+        "text": "NEVER LOCKED IN",
         "x": 110,
         "y": 754.72,
-        "w": 502.78,
+        "w": 336.16,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -23941,7 +23912,7 @@
         "key": "TimelineChart2:event:1",
         "role": "event",
         "cue": "E28_073",
-        "anchor": "locked into the Constitution",
+        "anchor": "never locked into the Constitution",
         "anchor_onset_s": 1.76,
         "reveal": [
          1.76,
@@ -23974,7 +23945,7 @@
         "label_bbox": {
          "x": 110,
          "y": 754.72,
-         "w": 502.78,
+         "w": 336.16,
          "h": 46.98
         },
         "label_frames": [
@@ -24136,7 +24107,7 @@
      "bbox": {
       "x": 110,
       "y": 754.72,
-      "w": 502.78,
+      "w": 336.16,
       "h": 46.98
      },
      "frames": {
@@ -25909,16 +25880,16 @@
      "shot_id": "E28_50",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "OCTOBER",
+     "text": "OCTOBER 1917",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_50:diagram-node-0",
      "bbox": {
-      "x": 262.27,
+      "x": 210.23,
       "y": 619.56,
-      "w": 211.47,
+      "w": 315.55,
       "h": 52.2
      },
      "frames": {
@@ -26305,9 +26276,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 262.27,
+      "x": 210.23,
       "y": 619.56,
-      "w": 211.47,
+      "w": 315.55,
       "h": 52.2
      },
      "frames": {
@@ -26731,14 +26702,14 @@
      "shot_id": "E28_52",
      "kind": "text",
      "role": "chart-title",
-     "text": "RETURNS: 357,598 TO 4.4M",
+     "text": "RETURNS: 358K TO 4.4M",
      "fontKey": "playfair700",
      "fontSize": 40,
      "plate": true,
      "bbox": {
-      "x": 694.77,
+      "x": 716.27,
       "y": 92,
-      "w": 530.46,
+      "w": 487.45,
       "h": 53.32
      },
      "frames": {
@@ -26950,17 +26921,16 @@
         "role": "axis-label"
        },
        {
-        "text": "REACHED 77 PERCENT",
-        "x": 1117.66,
+        "text": "TOP RATE 77%",
+        "x": 1543.33,
         "y": 321.46,
-        "w": 405.67,
+        "w": 250.77,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
         "align": "left",
         "h": 46.98,
         "role": "event-label",
-        "leader": true,
         "mechWin": {
          "from": 70,
          "to": 76
@@ -26983,44 +26953,42 @@
         }
        },
        {
-        "text": "FIFTY-EIGHT THOUSAND",
-        "x": 396.67,
+        "text": "1913: 358K",
+        "x": 110,
         "y": 588.09,
-        "w": 449.18,
+        "w": 169.68,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
         "align": "left",
         "h": 46.98,
         "role": "event-label",
-        "leader": true,
         "mechWin": {
          "from": 186,
          "to": 192
         }
        },
        {
-        "text": "POINT FOUR MILLION",
-        "x": 1124.66,
+        "text": "1918: 4.4M",
+        "x": 1543.33,
         "y": 721.4,
-        "w": 398.68,
+        "w": 168.55,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
         "align": "left",
         "h": 46.98,
         "role": "event-label",
-        "leader": true,
         "mechWin": {
          "from": 218,
          "to": 224
         }
        },
        {
-        "text": "NINETEEN EIGHTEEN",
-        "x": 1133.58,
+        "text": "RETURNS IN 1918",
+        "x": 1216.89,
         "y": 854.71,
-        "w": 389.76,
+        "w": 306.44,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -27041,36 +27009,6 @@
        "h": 666.55
       },
       "leaders": [
-       {
-        "x0": 1533.33,
-        "y0": 344.95,
-        "x1": 1527.33,
-        "y1": 344.95,
-        "win": {
-         "from": 70,
-         "to": 91
-        }
-       },
-       {
-        "x0": 386.67,
-        "y0": 611.58,
-        "x1": 392.67,
-        "y1": 611.58,
-        "win": {
-         "from": 186,
-         "to": 207
-        }
-       },
-       {
-        "x0": 1533.33,
-        "y0": 744.89,
-        "x1": 1527.33,
-        "y1": 744.89,
-        "win": {
-         "from": 218,
-         "to": 239
-        }
-       },
        {
         "x0": 1533.33,
         "y0": 878.2,
@@ -27120,16 +27058,16 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 1117.66,
+         "x": 1543.33,
          "y": 321.46,
-         "w": 405.67,
+         "w": 250.77,
          "h": 46.98
         },
         "label_frames": [
          70,
          76
         ],
-        "leader": true
+        "leader": false
        },
        {
         "key": "TimelineChart2:event:1",
@@ -27212,16 +27150,16 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 396.67,
+         "x": 110,
          "y": 588.09,
-         "w": 449.18,
+         "w": 169.68,
          "h": 46.98
         },
         "label_frames": [
          186,
          192
         ],
-        "leader": true
+        "leader": false
        },
        {
         "key": "TimelineChart2:event:3",
@@ -27258,16 +27196,16 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 1124.66,
+         "x": 1543.33,
          "y": 721.4,
-         "w": 398.68,
+         "w": 168.55,
          "h": 46.98
         },
         "label_frames": [
          218,
          224
         ],
-        "leader": true
+        "leader": false
        },
        {
         "key": "TimelineChart2:event:4",
@@ -27304,9 +27242,9 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 1133.58,
+         "x": 1216.89,
          "y": 854.71,
-         "w": 389.76,
+         "w": 306.44,
          "h": 46.98
         },
         "label_frames": [
@@ -27383,9 +27321,9 @@
      "role": "chart-title",
      "space": "frame",
      "bbox": {
-      "x": 694.77,
+      "x": 716.27,
       "y": 92,
-      "w": 530.46,
+      "w": 487.45,
       "h": 53.32
      },
      "frames": {
@@ -27546,9 +27484,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 1117.66,
+      "x": 1543.33,
       "y": 321.46,
-      "w": 405.67,
+      "w": 250.77,
       "h": 46.98
      },
      "frames": {
@@ -27582,9 +27520,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 396.67,
+      "x": 110,
       "y": 588.09,
-      "w": 449.18,
+      "w": 169.68,
       "h": 46.98
      },
      "frames": {
@@ -27600,9 +27538,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 1124.66,
+      "x": 1543.33,
       "y": 721.4,
-      "w": 398.68,
+      "w": 168.55,
       "h": 46.98
      },
      "frames": {
@@ -27618,9 +27556,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 1133.58,
+      "x": 1216.89,
       "y": 854.71,
-      "w": 389.76,
+      "w": 306.44,
       "h": 46.98
      },
      "frames": {
@@ -27871,60 +27809,6 @@
      "space": "frame",
      "bbox": {
       "x": 1525.33,
-      "y": 342.95,
-      "w": 10,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 350
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E28_52:chart:chart-leader:2",
-     "shot_id": "E28_52",
-     "kind": "chart-leader",
-     "role": "leader",
-     "space": "frame",
-     "bbox": {
-      "x": 384.67,
-      "y": 609.58,
-      "w": 10,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 350
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E28_52:chart:chart-leader:3",
-     "shot_id": "E28_52",
-     "kind": "chart-leader",
-     "role": "leader",
-     "space": "frame",
-     "bbox": {
-      "x": 1525.33,
-      "y": 742.89,
-      "w": 10,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 350
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E28_52:chart:chart-leader:4",
-     "shot_id": "E28_52",
-     "kind": "chart-leader",
-     "role": "leader",
-     "space": "frame",
-     "bbox": {
-      "x": 1525.33,
       "y": 876.2,
       "w": 10,
       "h": 4
@@ -27991,14 +27875,14 @@
      "shot_id": "E28_53",
      "kind": "text",
      "role": "chart-title",
-     "text": "REVENUE: 40 TIMES AS MUCH",
+     "text": "REVENUE: $28M TO $1.1B+",
      "fontKey": "playfair700",
      "fontSize": 40,
      "plate": true,
      "bbox": {
-      "x": 652.79,
+      "x": 696.16,
       "y": 92,
-      "w": 614.42,
+      "w": 527.69,
       "h": 53.32
      },
      "frames": {
@@ -28198,34 +28082,32 @@
         "role": "axis-label"
        },
        {
-        "text": "REVENUE ROSE",
-        "x": 396.67,
+        "text": "1913: $28M",
+        "x": 110,
         "y": 338.13,
-        "w": 276.39,
+        "w": 176.53,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
         "align": "left",
         "h": 46.98,
         "role": "event-label",
-        "leader": true,
         "mechWin": {
          "from": 31,
          "to": 37
         }
        },
        {
-        "text": "ONE POINT ONE BILLION",
-        "x": 1071.81,
+        "text": "1918: $1.1B+",
+        "x": 1543.33,
         "y": 504.77,
-        "w": 451.52,
+        "w": 195.65,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
         "align": "left",
         "h": 46.98,
         "role": "event-label",
-        "leader": true,
         "mechWin": {
          "from": 115,
          "to": 121
@@ -28273,26 +28155,6 @@
        "h": 666.55
       },
       "leaders": [
-       {
-        "x0": 386.67,
-        "y0": 361.62,
-        "x1": 392.67,
-        "y1": 361.62,
-        "win": {
-         "from": 31,
-         "to": 52
-        }
-       },
-       {
-        "x0": 1533.33,
-        "y0": 528.26,
-        "x1": 1527.33,
-        "y1": 528.26,
-        "win": {
-         "from": 115,
-         "to": 136
-        }
-       },
        {
         "x0": 1533.33,
         "y0": 694.89,
@@ -28352,16 +28214,16 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 396.67,
+         "x": 110,
          "y": 338.13,
-         "w": 276.39,
+         "w": 176.53,
          "h": 46.98
         },
         "label_frames": [
          31,
          37
         ],
-        "leader": true
+        "leader": false
        },
        {
         "key": "TimelineChart2:event:1",
@@ -28398,16 +28260,16 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 1071.81,
+         "x": 1543.33,
          "y": 504.77,
-         "w": 451.52,
+         "w": 195.65,
          "h": 46.98
         },
         "label_frames": [
          115,
          121
         ],
-        "leader": true
+        "leader": false
        },
        {
         "key": "TimelineChart2:event:2",
@@ -28569,9 +28431,9 @@
      "role": "chart-title",
      "space": "frame",
      "bbox": {
-      "x": 652.79,
+      "x": 696.16,
       "y": 92,
-      "w": 614.42,
+      "w": 527.69,
       "h": 53.32
      },
      "frames": {
@@ -28732,9 +28594,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 396.67,
+      "x": 110,
       "y": 338.13,
-      "w": 276.39,
+      "w": 176.53,
       "h": 46.98
      },
      "frames": {
@@ -28750,9 +28612,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 1071.81,
+      "x": 1543.33,
       "y": 504.77,
-      "w": 451.52,
+      "w": 195.65,
       "h": 46.98
      },
      "frames": {
@@ -29020,42 +28882,6 @@
      "role": "leader",
      "space": "frame",
      "bbox": {
-      "x": 384.67,
-      "y": 359.62,
-      "w": 10,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 310
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E28_53:chart:chart-leader:2",
-     "shot_id": "E28_53",
-     "kind": "chart-leader",
-     "role": "leader",
-     "space": "frame",
-     "bbox": {
-      "x": 1525.33,
-      "y": 526.26,
-      "w": 10,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 310
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E28_53:chart:chart-leader:3",
-     "shot_id": "E28_53",
-     "kind": "chart-leader",
-     "role": "leader",
-     "space": "frame",
-     "bbox": {
       "x": 1525.33,
       "y": 692.89,
       "w": 10,
@@ -29068,7 +28894,7 @@
      "basis": "exact"
     },
     {
-     "id": "E28_53:chart:chart-leader:4",
+     "id": "E28_53:chart:chart-leader:2",
      "shot_id": "E28_53",
      "kind": "chart-leader",
      "role": "leader",
@@ -29568,13 +29394,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 701.7,
+      "x": 781.32,
       "y": 601.17,
-      "w": 516.61,
+      "w": 357.36,
       "h": 74.98
      },
      "frames": {
-      "from": 59,
+      "from": 32,
       "to": 312
      }
     },
@@ -29583,18 +29409,18 @@
      "shot_id": "E28_56",
      "kind": "text",
      "role": "value-label",
-     "text": "TWENTY-FIVE PERCENT",
+     "text": "TOP RATE · 1925",
      "fontKey": "garamond400",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 725.7,
+      "x": 805.32,
       "y": 615.17,
-      "w": 468.61,
+      "w": 309.36,
       "h": 46.98
      },
      "frames": {
-      "from": 63,
+      "from": 36,
       "to": 312
      }
     }
@@ -29645,13 +29471,13 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 701.7,
+      "x": 781.32,
       "y": 601.17,
-      "w": 516.61,
+      "w": 357.36,
       "h": 74.98
      },
      "frames": {
-      "from": 59,
+      "from": 32,
       "to": 312
      },
      "basis": "element",
@@ -29664,13 +29490,13 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 725.7,
+      "x": 805.32,
       "y": 615.17,
-      "w": 468.61,
+      "w": 309.36,
       "h": 46.98
      },
      "frames": {
-      "from": 63,
+      "from": 36,
       "to": 312
      },
      "basis": "element",
@@ -29732,14 +29558,14 @@
      "shot_id": "E28_57",
      "kind": "text",
      "role": "chart-title",
-     "text": "THE PATTERN REPEATS",
+     "text": "WAR UP, PEACE PARTWAY",
      "fontKey": "playfair700",
      "fontSize": 40,
      "plate": true,
      "bbox": {
-      "x": 719.5,
+      "x": 697.36,
       "y": 265.63,
-      "w": 494.76,
+      "w": 539.03,
       "h": 53.32
      },
      "frames": {
@@ -30191,9 +30017,9 @@
      "role": "chart-title",
      "space": "frame",
      "bbox": {
-      "x": 719.5,
+      "x": 697.36,
       "y": 265.63,
-      "w": 494.76,
+      "w": 539.03,
       "h": 53.32
      },
      "frames": {
@@ -32510,9 +32336,9 @@
       "milestones": [],
       "bars": [
        {
-        "x": 100,
+        "x": 219.44,
         "y": 389.94,
-        "w": 286.67,
+        "w": 143.33,
         "h": 110,
         "color": "rgba(201,170,115,0.12)",
         "stroke": "#c9aa73",
@@ -32524,7 +32350,7 @@
        {
         "x": 1533.33,
         "y": 723.21,
-        "w": 286.67,
+        "w": 119.44,
         "h": 110,
         "color": "rgba(201,170,115,0.12)",
         "stroke": "#c9aa73",
@@ -32620,10 +32446,10 @@
         "role": "axis-label"
        },
        {
-        "text": "SEVEN MILLION",
-        "x": 396.67,
+        "text": "1940: 7M",
+        "x": 372.78,
         "y": 421.45,
-        "w": 285.81,
+        "w": 141.71,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -32637,10 +32463,10 @@
         }
        },
        {
-        "text": "FORTY-TWO MILLION",
-        "x": 1131.61,
+        "text": "1945: OVER 42M",
+        "x": 1253.4,
         "y": 754.72,
-        "w": 391.72,
+        "w": 269.93,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -32654,10 +32480,10 @@
         }
        },
        {
-        "text": "6 YEARS",
-        "x": 846.77,
+        "text": "5 YEARS",
+        "x": 825.77,
         "y": 576.47,
-        "w": 226.46,
+        "w": 220.68,
         "fontKey": "playfair700",
         "size": 54,
         "color": "#c9aa73",
@@ -32667,16 +32493,16 @@
        }
       ],
       "span": {
-       "x": 100,
+       "x": 219.44,
        "y": 278.3,
-       "w": 1720,
+       "w": 1433.33,
        "h": 666.55
       },
       "leaders": [
        {
-        "x0": 386.67,
+        "x0": 362.78,
         "y0": 444.94,
-        "x1": 392.67,
+        "x1": 368.78,
         "y1": 444.94,
         "win": {
          "from": 31,
@@ -32712,9 +32538,9 @@
          52
         ],
         "bbox": {
-         "x": 100,
+         "x": 219.44,
          "y": 389.94,
-         "w": 286.67,
+         "w": 143.33,
          "h": 110,
          "color": "rgba(201,170,115,0.12)",
          "stroke": "#c9aa73",
@@ -32723,7 +32549,7 @@
           "to": 52
          }
         },
-        "value": 12,
+        "value": 6,
         "axis": {
          "min": 0,
          "max": 72,
@@ -32732,9 +32558,9 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 396.67,
+         "x": 372.78,
          "y": 421.45,
-         "w": 285.81,
+         "w": 141.71,
          "h": 46.98
         },
         "label_frames": [
@@ -32760,7 +32586,7 @@
         "bbox": {
          "x": 1533.33,
          "y": 723.21,
-         "w": 286.67,
+         "w": 119.44,
          "h": 110,
          "color": "rgba(201,170,115,0.12)",
          "stroke": "#c9aa73",
@@ -32769,7 +32595,7 @@
           "to": 161
          }
         },
-        "value": 12,
+        "value": 5,
         "axis": {
          "min": 0,
          "max": 72,
@@ -32778,9 +32604,9 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 1131.61,
+         "x": 1253.4,
          "y": 754.72,
-         "w": 391.72,
+         "w": 269.93,
          "h": 46.98
         },
         "label_frames": [
@@ -33012,9 +32838,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 396.67,
+      "x": 372.78,
       "y": 421.45,
-      "w": 285.81,
+      "w": 141.71,
       "h": 46.98
      },
      "frames": {
@@ -33030,9 +32856,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 1131.61,
+      "x": 1253.4,
       "y": 754.72,
-      "w": 391.72,
+      "w": 269.93,
       "h": 46.98
      },
      "frames": {
@@ -33048,9 +32874,9 @@
      "role": "span-label",
      "space": "frame",
      "bbox": {
-      "x": 846.77,
+      "x": 825.77,
       "y": 576.47,
-      "w": 226.46,
+      "w": 220.68,
       "h": 71.98
      },
      "frames": {
@@ -33210,9 +33036,9 @@
      "role": "bar",
      "space": "frame",
      "bbox": {
-      "x": 100,
+      "x": 219.44,
       "y": 389.94,
-      "w": 286.67,
+      "w": 143.33,
       "h": 110
      },
      "frames": {
@@ -33230,7 +33056,7 @@
      "bbox": {
       "x": 1533.33,
       "y": 723.21,
-      "w": 286.67,
+      "w": 119.44,
       "h": 110
      },
      "frames": {
@@ -33246,7 +33072,7 @@
      "role": "leader",
      "space": "frame",
      "bbox": {
-      "x": 384.67,
+      "x": 360.78,
       "y": 442.94,
       "w": 10,
       "h": 4
@@ -34786,9 +34612,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "ARGUED FOR",
+     "text": "ARGUED: PAY TAX",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 45,
      "parent": "E28_67:diagram-panel",
      "bbox": {
       "x": 714,
@@ -34801,10 +34627,10 @@
       "to": 172
      },
      "textBox": {
-      "x": 761.72,
-      "y": 547.58,
-      "w": 396.55,
-      "h": 74.65
+      "x": 738.57,
+      "y": 556.87,
+      "w": 442.86,
+      "h": 59.99
      }
     },
     {
@@ -34816,7 +34642,7 @@
      "parent": "E28_67:diagram-node-1",
      "bbox": {
       "x": 924,
-      "y": 465.58,
+      "y": 474.87,
       "w": 72,
       "h": 72
      },
@@ -34835,17 +34661,17 @@
      "shot_id": "E28_67",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "ARGUED FOR",
+     "text": "ARGUED: PAY TAX",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 45,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_67:diagram-node-1",
      "bbox": {
-      "x": 761.72,
-      "y": 547.58,
-      "w": 396.55,
-      "h": 74.65
+      "x": 738.57,
+      "y": 556.87,
+      "w": 442.86,
+      "h": 59.99
      },
      "frames": {
       "from": 73,
@@ -34857,17 +34683,17 @@
      "shot_id": "E28_67",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "PAYING TAX",
+     "text": "AS INCOME IS EARNED",
      "fontKey": "garamond700",
-     "fontSize": 40,
+     "fontSize": 37,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_67:diagram-node-1",
      "bbox": {
-      "x": 823.5,
-      "y": 628.22,
-      "w": 273,
-      "h": 52.2
+      "x": 734.51,
+      "y": 622.85,
+      "w": 450.99,
+      "h": 48.29
      },
      "frames": {
       "from": 73,
@@ -34881,9 +34707,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "AS EARNED",
+     "text": "INCOME EARNED",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 48,
      "parent": "E28_67:diagram-panel",
      "bbox": {
       "x": 1306,
@@ -34896,10 +34722,10 @@
       "to": 172
      },
      "textBox": {
-      "x": 1380.8,
-      "y": 547.58,
-      "w": 342.41,
-      "h": 74.65
+      "x": 1327.97,
+      "y": 552.91,
+      "w": 448.06,
+      "h": 63.98
      }
     },
     {
@@ -34911,7 +34737,7 @@
      "parent": "E28_67:diagram-node-2",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 470.91,
       "w": 72,
       "h": 72
      },
@@ -34930,17 +34756,17 @@
      "shot_id": "E28_67",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "AS EARNED",
+     "text": "INCOME EARNED",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 48,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_67:diagram-node-2",
      "bbox": {
-      "x": 1380.8,
-      "y": 547.58,
-      "w": 342.41,
-      "h": 74.65
+      "x": 1327.97,
+      "y": 552.91,
+      "w": 448.06,
+      "h": 63.98
      },
      "frames": {
       "from": 118,
@@ -34952,16 +34778,16 @@
      "shot_id": "E28_67",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "INCOME EARNED",
+     "text": "EVERY PAYDAY",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_67:diagram-node-2",
      "bbox": {
-      "x": 1365.6,
-      "y": 628.22,
-      "w": 372.79,
+      "x": 1386.04,
+      "y": 622.89,
+      "w": 331.93,
       "h": 52.2
      },
      "frames": {
@@ -35155,7 +34981,7 @@
      "space": "frame",
      "bbox": {
       "x": 924,
-      "y": 465.58,
+      "y": 474.87,
       "w": 72,
       "h": 72
      },
@@ -35173,10 +34999,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 761.72,
-      "y": 547.58,
-      "w": 396.55,
-      "h": 74.65
+      "x": 738.57,
+      "y": 556.87,
+      "w": 442.86,
+      "h": 59.99
      },
      "frames": {
       "from": 73,
@@ -35193,10 +35019,10 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 823.5,
-      "y": 628.22,
-      "w": 273,
-      "h": 52.2
+      "x": 734.51,
+      "y": 622.85,
+      "w": 450.99,
+      "h": 48.29
      },
      "frames": {
       "from": 73,
@@ -35234,7 +35060,7 @@
      "space": "frame",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 470.91,
       "w": 72,
       "h": 72
      },
@@ -35252,10 +35078,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 1380.8,
-      "y": 547.58,
-      "w": 342.41,
-      "h": 74.65
+      "x": 1327.97,
+      "y": 552.91,
+      "w": 448.06,
+      "h": 63.98
      },
      "frames": {
       "from": 118,
@@ -35272,9 +35098,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 1365.6,
-      "y": 628.22,
-      "w": 372.79,
+      "x": 1386.04,
+      "y": 622.89,
+      "w": 331.93,
       "h": 52.2
      },
      "frames": {
@@ -38523,9 +38349,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "THE COLLECTORS",
+     "text": "EMPLOYERS COLLECT",
      "fontKey": "playfair700",
-     "fontSize": 45,
+     "fontSize": 36,
      "parent": "E28_73:diagram-panel",
      "bbox": {
       "x": 122,
@@ -38538,10 +38364,10 @@
       "to": 257
      },
      "textBox": {
-      "x": 142.04,
-      "y": 554.91,
-      "w": 451.91,
-      "h": 59.99
+      "x": 145.63,
+      "y": 560.91,
+      "w": 444.74,
+      "h": 47.99
      }
     },
     {
@@ -38553,7 +38379,7 @@
      "parent": "E28_73:diagram-node-0",
      "bbox": {
       "x": 332,
-      "y": 472.91,
+      "y": 478.91,
       "w": 72,
       "h": 72
      },
@@ -38572,17 +38398,17 @@
      "shot_id": "E28_73",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "THE COLLECTORS",
+     "text": "EMPLOYERS COLLECT",
      "fontKey": "playfair700",
-     "fontSize": 45,
+     "fontSize": 36,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_73:diagram-node-0",
      "bbox": {
-      "x": 142.04,
-      "y": 554.91,
-      "w": 451.91,
-      "h": 59.99
+      "x": 145.63,
+      "y": 560.91,
+      "w": 444.74,
+      "h": 47.99
      },
      "frames": {
       "from": 41,
@@ -38594,16 +38420,16 @@
      "shot_id": "E28_73",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "EMPLOYERS",
+     "text": "ITS COLLECTORS",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_73:diagram-node-0",
      "bbox": {
-      "x": 239.31,
-      "y": 620.89,
-      "w": 257.38,
+      "x": 184.27,
+      "y": 614.89,
+      "w": 367.46,
       "h": 52.2
      },
      "frames": {
@@ -38618,9 +38444,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "UNPAID",
+     "text": "UNPAID COLLECTORS",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 37,
      "parent": "E28_73:diagram-panel",
      "bbox": {
       "x": 714,
@@ -38633,10 +38459,10 @@
       "to": 257
      },
      "textBox": {
-      "x": 842.26,
-      "y": 547.58,
-      "w": 235.49,
-      "h": 74.65
+      "x": 735.67,
+      "y": 560.24,
+      "w": 448.67,
+      "h": 49.32
      }
     },
     {
@@ -38648,7 +38474,7 @@
      "parent": "E28_73:diagram-node-1",
      "bbox": {
       "x": 924,
-      "y": 465.58,
+      "y": 478.24,
       "w": 72,
       "h": 72
      },
@@ -38667,17 +38493,17 @@
      "shot_id": "E28_73",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "UNPAID",
+     "text": "UNPAID COLLECTORS",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 37,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_73:diagram-node-1",
      "bbox": {
-      "x": 842.26,
-      "y": 547.58,
-      "w": 235.49,
-      "h": 74.65
+      "x": 735.67,
+      "y": 560.24,
+      "w": 448.67,
+      "h": 49.32
      },
      "frames": {
       "from": 108,
@@ -38697,7 +38523,7 @@
      "parent": "E28_73:diagram-node-1",
      "bbox": {
       "x": 774.4,
-      "y": 628.22,
+      "y": 615.56,
       "w": 371.2,
       "h": 52.2
      },
@@ -38713,9 +38539,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "NEVER HELD",
+     "text": "NEVER HELD IT",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 53,
      "parent": "E28_73:diagram-panel",
      "bbox": {
       "x": 1306,
@@ -38728,10 +38554,10 @@
       "to": 257
      },
      "textBox": {
-      "x": 1356.63,
-      "y": 547.58,
-      "w": 390.73,
-      "h": 74.65
+      "x": 1328.83,
+      "y": 549.58,
+      "w": 446.35,
+      "h": 70.65
      }
     },
     {
@@ -38743,7 +38569,7 @@
      "parent": "E28_73:diagram-node-2",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 467.58,
       "w": 72,
       "h": 72
      },
@@ -38762,17 +38588,17 @@
      "shot_id": "E28_73",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "NEVER HELD",
+     "text": "NEVER HELD IT",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 53,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_73:diagram-node-2",
      "bbox": {
-      "x": 1356.63,
-      "y": 547.58,
-      "w": 390.73,
-      "h": 74.65
+      "x": 1328.83,
+      "y": 549.58,
+      "w": 446.35,
+      "h": 70.65
      },
      "frames": {
       "from": 163,
@@ -38784,16 +38610,16 @@
      "shot_id": "E28_73",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "THE MONEY",
+     "text": "NO SAVING NEEDED",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_73:diagram-node-2",
      "bbox": {
-      "x": 1421.32,
-      "y": 628.22,
-      "w": 261.37,
+      "x": 1335.78,
+      "y": 626.22,
+      "w": 432.43,
       "h": 52.2
      },
      "frames": {
@@ -38908,7 +38734,7 @@
      "space": "frame",
      "bbox": {
       "x": 332,
-      "y": 472.91,
+      "y": 478.91,
       "w": 72,
       "h": 72
      },
@@ -38926,10 +38752,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 142.04,
-      "y": 554.91,
-      "w": 451.91,
-      "h": 59.99
+      "x": 145.63,
+      "y": 560.91,
+      "w": 444.74,
+      "h": 47.99
      },
      "frames": {
       "from": 41,
@@ -38946,9 +38772,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 239.31,
-      "y": 620.89,
-      "w": 257.38,
+      "x": 184.27,
+      "y": 614.89,
+      "w": 367.46,
       "h": 52.2
      },
      "frames": {
@@ -38987,7 +38813,7 @@
      "space": "frame",
      "bbox": {
       "x": 924,
-      "y": 465.58,
+      "y": 478.24,
       "w": 72,
       "h": 72
      },
@@ -39005,10 +38831,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 842.26,
-      "y": 547.58,
-      "w": 235.49,
-      "h": 74.65
+      "x": 735.67,
+      "y": 560.24,
+      "w": 448.67,
+      "h": 49.32
      },
      "frames": {
       "from": 108,
@@ -39026,7 +38852,7 @@
      "space": "frame",
      "bbox": {
       "x": 774.4,
-      "y": 628.22,
+      "y": 615.56,
       "w": 371.2,
       "h": 52.2
      },
@@ -39066,7 +38892,7 @@
      "space": "frame",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 467.58,
       "w": 72,
       "h": 72
      },
@@ -39084,10 +38910,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 1356.63,
-      "y": 547.58,
-      "w": 390.73,
-      "h": 74.65
+      "x": 1328.83,
+      "y": 549.58,
+      "w": 446.35,
+      "h": 70.65
      },
      "frames": {
       "from": 163,
@@ -39104,9 +38930,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 1421.32,
-      "y": 628.22,
-      "w": 261.37,
+      "x": 1335.78,
+      "y": 626.22,
+      "w": 432.43,
       "h": 52.2
      },
      "frames": {
@@ -40739,7 +40565,7 @@
      },
      "textBox": {
       "x": 1366.3,
-      "y": 549.53,
+      "y": 547.58,
       "w": 371.4,
       "h": 74.65
      }
@@ -40753,7 +40579,7 @@
      "parent": "E28_75:diagram-node-2",
      "bbox": {
       "x": 1516,
-      "y": 467.53,
+      "y": 465.58,
       "w": 72,
       "h": 72
      },
@@ -40780,7 +40606,7 @@
      "parent": "E28_75:diagram-node-2",
      "bbox": {
       "x": 1366.3,
-      "y": 549.53,
+      "y": 547.58,
       "w": 371.4,
       "h": 74.65
      },
@@ -40794,17 +40620,17 @@
      "shot_id": "E28_75",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "WITHHOLDING STAYS",
+     "text": "IT STAYED",
      "fontKey": "garamond700",
-     "fontSize": 37,
+     "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_75:diagram-node-2",
      "bbox": {
-      "x": 1330.33,
-      "y": 630.18,
-      "w": 443.33,
-      "h": 48.29
+      "x": 1438.6,
+      "y": 628.22,
+      "w": 226.8,
+      "h": 52.2
      },
      "frames": {
       "from": 111,
@@ -41076,7 +40902,7 @@
      "space": "frame",
      "bbox": {
       "x": 1516,
-      "y": 467.53,
+      "y": 465.58,
       "w": 72,
       "h": 72
      },
@@ -41095,7 +40921,7 @@
      "space": "frame",
      "bbox": {
       "x": 1366.3,
-      "y": 549.53,
+      "y": 547.58,
       "w": 371.4,
       "h": 74.65
      },
@@ -41114,10 +40940,10 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 1330.33,
-      "y": 630.18,
-      "w": 443.33,
-      "h": 48.29
+      "x": 1438.6,
+      "y": 628.22,
+      "w": 226.8,
+      "h": 52.2
      },
      "frames": {
       "from": 111,
@@ -43165,9 +42991,9 @@
         }
        },
        {
-        "x": 1451.43,
+        "x": 222.86,
         "y": 749.33,
-        "w": 81.9,
+        "w": 163.81,
         "h": 57.77,
         "color": "rgba(201,170,115,0.12)",
         "stroke": "#c9aa73",
@@ -43348,10 +43174,10 @@
         }
        },
        {
-        "text": "WORLD WARS DIFFERENTLY",
-        "x": 808.31,
+        "text": "WARS SET DIFFERENTLY",
+        "x": 885.08,
         "y": 643.63,
-        "w": 510.26,
+        "w": 433.49,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#f2ece1",
@@ -43366,7 +43192,7 @@
        },
        {
         "text": "FEW HUNDRED THOUSAND",
-        "x": 942.43,
+        "x": 396.67,
         "y": 754.72,
         "w": 499,
         "fontKey": "garamond400",
@@ -43427,9 +43253,9 @@
         }
        },
        {
-        "x0": 1451.43,
+        "x0": 386.67,
         "y0": 778.21,
-        "x1": 1445.43,
+        "x1": 392.67,
         "y1": 778.21,
         "win": {
          "from": 237,
@@ -43623,9 +43449,9 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 808.31,
+         "x": 885.08,
          "y": 643.63,
-         "w": 510.26,
+         "w": 433.49,
          "h": 46.98
         },
         "label_frames": [
@@ -43649,9 +43475,9 @@
          258
         ],
         "bbox": {
-         "x": 1451.43,
+         "x": 222.86,
          "y": 749.33,
-         "w": 81.9,
+         "w": 163.81,
          "h": 57.77,
          "color": "rgba(201,170,115,0.12)",
          "stroke": "#c9aa73",
@@ -43660,7 +43486,7 @@
           "to": 258
          }
         },
-        "value": 24,
+        "value": 48,
         "axis": {
          "min": 0,
          "max": 504,
@@ -43669,7 +43495,7 @@
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 942.43,
+         "x": 396.67,
          "y": 754.72,
          "w": 499,
          "h": 46.98
@@ -44047,9 +43873,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 808.31,
+      "x": 885.08,
       "y": 643.63,
-      "w": 510.26,
+      "w": 433.49,
       "h": 46.98
      },
      "frames": {
@@ -44065,7 +43891,7 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 942.43,
+      "x": 396.67,
       "y": 754.72,
       "w": 499,
       "h": 46.98
@@ -44353,9 +44179,9 @@
      "role": "bar",
      "space": "frame",
      "bbox": {
-      "x": 1451.43,
+      "x": 222.86,
       "y": 749.33,
-      "w": 81.9,
+      "w": 163.81,
       "h": 57.77
      },
      "frames": {
@@ -44425,7 +44251,7 @@
      "role": "leader",
      "space": "frame",
      "bbox": {
-      "x": 1443.43,
+      "x": 384.67,
       "y": 776.21,
       "w": 10,
       "h": 4
@@ -44976,7 +44802,7 @@
      },
      "textBox": {
       "x": 734.24,
-      "y": 556.24,
+      "y": 557.55,
       "w": 451.52,
       "h": 57.32
      }
@@ -44990,7 +44816,7 @@
      "parent": "E28_81:diagram-node-1",
      "bbox": {
       "x": 924,
-      "y": 474.24,
+      "y": 475.55,
       "w": 72,
       "h": 72
      },
@@ -45017,7 +44843,7 @@
      "parent": "E28_81:diagram-node-1",
      "bbox": {
       "x": 734.24,
-      "y": 556.24,
+      "y": 557.55,
       "w": 451.52,
       "h": 57.32
      },
@@ -45031,17 +44857,17 @@
      "shot_id": "E28_81",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "ITS MAIN SOURCE",
+     "text": "ITS LARGEST SOURCE",
      "fontKey": "garamond700",
-     "fontSize": 40,
+     "fontSize": 38,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_81:diagram-node-1",
      "bbox": {
-      "x": 766.17,
-      "y": 619.56,
-      "w": 387.66,
-      "h": 52.2
+      "x": 739.23,
+      "y": 620.86,
+      "w": 441.55,
+      "h": 49.59
      },
      "frames": {
       "from": 75,
@@ -45055,9 +44881,9 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "NOT WRITTEN THEN",
+     "text": "NOT WRITTEN IN 1913",
      "fontKey": "playfair700",
-     "fontSize": 39,
+     "fontSize": 38,
      "parent": "E28_81:diagram-panel",
      "bbox": {
       "x": 1306,
@@ -45070,10 +44896,10 @@
       "to": 218
      },
      "textBox": {
-      "x": 1331.32,
-      "y": 558.91,
-      "w": 441.36,
-      "h": 51.99
+      "x": 1328.05,
+      "y": 559.57,
+      "w": 447.9,
+      "h": 50.65
      }
     },
     {
@@ -45085,7 +44911,7 @@
      "parent": "E28_81:diagram-node-2",
      "bbox": {
       "x": 1516,
-      "y": 476.91,
+      "y": 477.57,
       "w": 72,
       "h": 72
      },
@@ -45104,17 +44930,17 @@
      "shot_id": "E28_81",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "NOT WRITTEN THEN",
+     "text": "NOT WRITTEN IN 1913",
      "fontKey": "playfair700",
-     "fontSize": 39,
+     "fontSize": 38,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_81:diagram-node-2",
      "bbox": {
-      "x": 1331.32,
-      "y": 558.91,
-      "w": 441.36,
-      "h": 51.99
+      "x": 1328.05,
+      "y": 559.57,
+      "w": 447.9,
+      "h": 50.65
      },
      "frames": {
       "from": 155,
@@ -45126,16 +44952,16 @@
      "shot_id": "E28_81",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "IN 1913",
+     "text": "CHOSEN LATER",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_81:diagram-node-2",
      "bbox": {
-      "x": 1474.8,
-      "y": 616.89,
-      "w": 154.39,
+      "x": 1384.08,
+      "y": 616.23,
+      "w": 335.83,
       "h": 52.2
      },
      "frames": {
@@ -45329,7 +45155,7 @@
      "space": "frame",
      "bbox": {
       "x": 924,
-      "y": 474.24,
+      "y": 475.55,
       "w": 72,
       "h": 72
      },
@@ -45348,7 +45174,7 @@
      "space": "frame",
      "bbox": {
       "x": 734.24,
-      "y": 556.24,
+      "y": 557.55,
       "w": 451.52,
       "h": 57.32
      },
@@ -45367,10 +45193,10 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 766.17,
-      "y": 619.56,
-      "w": 387.66,
-      "h": 52.2
+      "x": 739.23,
+      "y": 620.86,
+      "w": 441.55,
+      "h": 49.59
      },
      "frames": {
       "from": 75,
@@ -45408,7 +45234,7 @@
      "space": "frame",
      "bbox": {
       "x": 1516,
-      "y": 476.91,
+      "y": 477.57,
       "w": 72,
       "h": 72
      },
@@ -45426,10 +45252,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 1331.32,
-      "y": 558.91,
-      "w": 441.36,
-      "h": 51.99
+      "x": 1328.05,
+      "y": 559.57,
+      "w": 447.9,
+      "h": 50.65
      },
      "frames": {
       "from": 155,
@@ -45446,9 +45272,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 1474.8,
-      "y": 616.89,
-      "w": 154.39,
+      "x": 1384.08,
+      "y": 616.23,
+      "w": 335.83,
       "h": 52.2
      },
      "frames": {
@@ -46181,7 +46007,7 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "BUILT THEN",
+     "text": "BUILT IN 1913",
      "fontKey": "playfair700",
      "fontSize": 56,
      "parent": "E28_83:diagram-panel",
@@ -46196,9 +46022,9 @@
       "to": 258
      },
      "textBox": {
-      "x": 774.37,
+      "x": 762.77,
       "y": 547.58,
-      "w": 371.27,
+      "w": 394.46,
       "h": 74.65
      }
     },
@@ -46230,16 +46056,16 @@
      "shot_id": "E28_83",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "BUILT THEN",
+     "text": "BUILT IN 1913",
      "fontKey": "playfair700",
      "fontSize": 56,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E28_83:diagram-node-1",
      "bbox": {
-      "x": 774.37,
+      "x": 762.77,
       "y": 547.58,
-      "w": 371.27,
+      "w": 394.46,
       "h": 74.65
      },
      "frames": {
@@ -46292,7 +46118,7 @@
      },
      "textBox": {
       "x": 1412.89,
-      "y": 547.58,
+      "y": 550.19,
       "w": 278.22,
       "h": 74.65
      }
@@ -46306,7 +46132,7 @@
      "parent": "E28_83:diagram-node-2",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 468.19,
       "w": 72,
       "h": 72
      },
@@ -46333,7 +46159,7 @@
      "parent": "E28_83:diagram-node-2",
      "bbox": {
       "x": 1412.89,
-      "y": 547.58,
+      "y": 550.19,
       "w": 278.22,
       "h": 74.65
      },
@@ -46347,17 +46173,17 @@
      "shot_id": "E28_83",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "HOW FAR IT OPENS",
+     "text": "ON HOW FAR IT OPENS",
      "fontKey": "garamond700",
-     "fontSize": 40,
+     "fontSize": 36,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E28_83:diagram-node-2",
      "bbox": {
-      "x": 1342.06,
-      "y": 628.22,
-      "w": 419.87,
-      "h": 52.2
+      "x": 1326.56,
+      "y": 630.83,
+      "w": 450.88,
+      "h": 46.98
      },
      "frames": {
       "from": 117,
@@ -46568,9 +46394,9 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 774.37,
+      "x": 762.77,
       "y": 547.58,
-      "w": 371.27,
+      "w": 394.46,
       "h": 74.65
      },
      "frames": {
@@ -46629,7 +46455,7 @@
      "space": "frame",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 468.19,
       "w": 72,
       "h": 72
      },
@@ -46648,7 +46474,7 @@
      "space": "frame",
      "bbox": {
       "x": 1412.89,
-      "y": 547.58,
+      "y": 550.19,
       "w": 278.22,
       "h": 74.65
      },
@@ -46667,10 +46493,10 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 1342.06,
-      "y": 628.22,
-      "w": 419.87,
-      "h": 52.2
+      "x": 1326.56,
+      "y": 630.83,
+      "w": 450.88,
+      "h": 46.98
      },
      "frames": {
       "from": 117,
