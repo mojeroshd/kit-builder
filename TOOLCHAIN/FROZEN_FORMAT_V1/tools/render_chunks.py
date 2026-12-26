@@ -953,21 +953,12 @@ def parameter_sets(dest):
     except OSError:
         return None
     out = set()
-    i = 0
     n = len(data)
-    while i < n:
-        if data[i:i + 4] == b"\x00\x00\x00\x01":
-            start, hdr = i + 4, 4
-        elif data[i:i + 3] == b"\x00\x00\x01":
-            start, hdr = i + 3, 3
-        else:
-            i += 1
-            continue
-        j = start
-        while j < n and not (
-                data[j:j + 4] == b"\x00\x00\x00\x01"
-                or data[j:j + 3] == b"\x00\x00\x01"):
-            j += 1
+    sc = _next_start_code(data, 0)
+    while sc is not None:
+        start = sc[0] + sc[1]
+        nxt = _next_start_code(data, start)
+        j = nxt[0] if nxt is not None else n
         nal = data[start:j]
         if nal and (nal[0] & 0x1F) in (7, 8):
             out.add(hashlib.sha256(nal).hexdigest())
@@ -975,6 +966,35 @@ def parameter_sets(dest):
     return out
 
 
+    return _parameter_set_digests(data)
+
+
+def _next_start_code(data, pos):
+    """(position, header length) of the first Annex-B start
+    code at or after `pos` — 00 00 00 01 (4) or 00 00 01
+    (3) — or None. The byte-scan this replaces (Phase 2)
+    tested a 4-byte code before a 3-byte one at every
+    position, so the first match is the first 00 00 01 at
+    q, widened to the 4-byte code at q-1 when that byte
+    is a zero still at or after `pos` (any earlier match
+    would contain an earlier 00 00 01). bytes.find runs in
+    C; the result is identical."""
+    q = data.find(b"\x00\x00\x01", pos)
+    if q < 0:
+        return None
+    if q - 1 >= pos and data[q - 1] == 0:
+        return q - 1, 4
+    return q, 3
+
+
+def _parameter_set_digests(data):
+    """The SPS/PPS (NAL types 7, 8) payload digest set of
+    an Annex-B byte stream. Phase 2 (2026-12-26): the
+    per-byte Python loop is replaced by bytes.find over
+    the same start-code grammar — every NAL boundary, and
+    so every digest, is exactly the old loop's (pinned by
+    the parity test in gate5_speed_tests.py, which keeps
+    the old loop as its reference)."""
 def packet_layout(dest):
     """(size, is_keyframe) for every video packet of dest, in
     presentation order (sorted by pts), or None when ffprobe
