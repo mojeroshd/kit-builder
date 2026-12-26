@@ -161,7 +161,9 @@ add(4, 4, "PhotoCard", "c020.jpg", title="POLICE SHOT TWO THAT DAY", sub="CAVALR
 add(5, 6, "DocPage", "c007.jpg", caption="CERTIFICATES · PAYMENT 1945")
 add(7, 7, "PhotoCard", "c017.jpg", title="THIRTEEN YEARS EARLY", sub="WASHINGTON · 1932")
 add(8, 9, "TimelineChart2", None, title="DEBT ADMITTED · PAID 1936", source="Adjusted Compensation Acts 1924 · 1936",
-    axis=("1924", "1945"), events=[("1924", "1932", "DEBT ADMITTED", 8, "debt"), ("1932", "1933", "BAYONETS GAS BURNING", 8, "bayonets"), ("1932", "1933", "BURNING CAMP 1932", 8, "burning"), ("1936", "1937", "PAID NINE YEARS EARLY", 9, "paid"), ("1936", "1937", "ANOTHER VETO BEATEN", 9, "veto")])
+    # r3 retime: last two events anchored on "finally"/"another" so no
+    # >3.0s freeze gap (mechanism_bindings) at the new pace.
+    axis=("1924", "1945"), events=[("1924", "1932", "DEBT ADMITTED", 8, "debt"), ("1932", "1933", "BAYONETS GAS BURNING", 8, "bayonets"), ("1932", "1933", "BURNING CAMP 1932", 8, "burning"), ("1936", "1937", "PAID NINE YEARS EARLY", 9, "finally"), ("1936", "1937", "ANOTHER VETO BEATEN", 9, "another")])
 # Tombstone bonus
 add(10, 11, "PhotoCard", "c075.jpg", title="THE FIRST WORLD WAR", sub="A.E.F. IN FRANCE")
 add(12, 13, "NumberCard2", "c077.jpg", value="$30", claim="C21", label="$30 A MONTH · PRIVATE'S PAY", sync=(12, "month"))
@@ -193,7 +195,9 @@ add(37, 38, "ShareDonut2", None, title="BORROW UP TO 50% · 1931", source="Emerg
 add(39, 40, "PhotoCard", "c027.jpg", title="OVERRIDDEN A DAY LATER", sub="HOOVER VETOED · LOANS WENT OUT")
 add(41, 43, "KineticStatement", None, statement="A LOAN AGAINST YOUR OWN MONEY",
     nodes=[("HALF THE BONUS", "MONTHS OF RENT"), ("STILL A LOAN", "AGAINST OWN MONEY"), ("OTHER HALF LOCKED", "UNTIL 1945")],
-    anchors=[(41, "half"), (42, "loan"), (43, "locked")], title="HALF NOW, HALF LOCKED")
+    # r3 retime: last node anchored on "other" (cue 43 first word), not
+    # "locked" (last word) — manifest needs animation + 1.2s hold.
+    anchors=[(41, "half"), (42, "loan"), (43, "other")], title="HALF NOW, HALF LOCKED")
 add(44, 45, "PhotoCard", "c078.jpg", title="PATMAN WANTED IT NOW", sub="WRIGHT PATMAN OF TEXAS")
 add(46, 46, "PhotoCard", "c003.jpg", title="THE DEBT EXISTED", sub="NOT THE QUESTION ANYMORE")
 add(47, 48, "KineticStatement", None, statement="HUNGER DOES NOT WAIT",
@@ -376,7 +380,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
             assert len(label) <= 22, label
             o = onset(f"E29_{cue_n:03d}", word, start) or 0.35
             events.append({"from": frm, "to": to, "label": label, "cue": f"E29_{cue_n:03d}",
-                           "anchor": {"debt":"debt the government admitted","bayonets":"bayonets, gas, and a burning camp","burning":"burning camp","paid":"paid nine years early","veto":"another president's veto","redeemed":"redeemed until nineteen forty-five","certificate":"certificate bore interest","house":"house passed","vote":"vote was two hundred eleven","cavalry":"cavalry under major george patton led","infantry":"infantry followed with fixed bayonets","vetoed":"vetoed a bonus bill","ledger":"ledger had not gone","family":"money went to his family","money":"money went to his family","passed":"house passed patman's bill","tanks":"tanks brought up the rear","congress":"congress let that veto stand","gas":"gas, and a burning camp","pennsylvania":"advance down pennsylvania avenue","died":"died first, the money went to his family","george":"major george patton","story":"story of how that debt"}.get(word,word), "anchor_onset_s": o,
+                           "anchor": {"debt":"debt the government admitted","bayonets":"bayonets, gas, and a burning camp","burning":"burning camp","paid":"paid nine years early","finally":"finally paid, nine years early","another":"over another president's veto","veto":"another president's veto","redeemed":"redeemed until nineteen forty-five","certificate":"certificate bore interest","house":"house passed","vote":"vote was two hundred eleven","cavalry":"cavalry under major george patton led","infantry":"infantry followed with fixed bayonets","vetoed":"vetoed a bonus bill","ledger":"ledger had not gone","family":"money went to his family","money":"money went to his family","passed":"house passed patman's bill","tanks":"tanks brought up the rear","congress":"congress let that veto stand","gas":"gas, and a burning camp","pennsylvania":"advance down pennsylvania avenue","died":"died first, the money went to his family","george":"major george patton","story":"story of how that debt"}.get(word,word), "anchor_onset_s": o,
                            "sync": {"cue": f"E29_{cue_n:03d}", "word": word, "onset_s": o},
                            "reveal": [o, round(o+0.7, 2)]})
         pr.update({"chart": {"axis": {"from": spec["axis"][0], "to": spec["axis"][1]},

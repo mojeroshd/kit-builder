@@ -123,3 +123,44 @@ E29_11/E29_42/E29_43 or catalogue update before render.
   (24 findings; r2 had 20), zoom-framing core FAIL, narration_coverage_tiling
   EndCard pad (narration side, parent handling), first_reveal advisory.
   No render/upload. Narration/audio untouched.
+
+## Fix round r3 audio (2026-12-26, reviewer voice-switch + misreads)
+- Regen Charon gemini-3.8-flash-tts, style "Investigative, conversational",
+  delivery respellings only (captions locked): could->kud, would->wud,
+  Patman/Patman's->Pat-man/Pat-man's (build/make_voice_spec.py).
+  Takes: P1 r3a/r3b/r3c + P2 r3a/r3b generated; P2 r3c stopped hard on
+  429 (10 requests/day free-tier cap, journal FAIL row) — no retry.
+- Chosen closest pair P1-r3a + P2-r3b by measured pitch/LUFS/pace:
+  F0 median 112.7/108.1 Hz (0.72 semitones), LUFS -19.97/-18.13
+  (P2 gain -1.84 dB in master), pace 174.4/162.2 wpm. P1-r3a internal
+  30s-window drift 1.21 st (r2 P1: 3.58 st, the ~2:00 switch);
+  P2-r3a rejected (F0 98.2 Hz, late-third drop to 90.1 Hz).
+  P1 209.55s sha256 358c0340..., P2 340.30s sha256 cd058b54...
+- Master runtime/e29/voice/narration-master.wav 553.67s
+  sha256 13dd07464271e0de6d4833d1b51e3c3c86663c992fde3b2290dbab6f22b5eb0e;
+  MP3 sha256 ce848e3ec05ddc5e0f699478717abf238c5cd2e3d94652e48a638d4ee2272ee5.
+  Seam silence 1.62s at 209.55-211.17s; last spoken word end 551.88s;
+  EndCard starts 553.67s, pad 1.79s >= 0.8s (apad 1.2->2.2s in
+  build_master.py; r2 pad 0.685s / narration_coverage_tiling now PASS).
+- ASR (Groq whisper-large-v3, full both parts, every candidate):
+  zero prompt-leak (no style text, no kud/wud heard); chosen pair
+  could x6 (109.17/152.47/360.29/434.32/496.16/542.54s), would x5
+  (120.93/197.33/380.81/527.12/530.64s), Patman x2 (182.85/186.43s),
+  Patman's word-level 300.25-300.75s — all heard correctly, no
+  could->to / would->will. 129/129 cues matched, ratio 0.952;
+  alignment resealed 1,548 tokens / 1,470 matched. ASR stamps clamped
+  monotonic + ends clamped to next start (build_master.py).
+- Retimed via existing route only (build_master -> alignment ->
+  build_shotlist -> manifests): visual assignments and all on-screen
+  copy byte-identical to 27c4261e (verified programmatically);
+  timing-only anchor moves: E29_23 last Kinetic node locked->other,
+  E29_06 last timeline events paid/veto->finally/another (freeze gap).
+  Manifests 73 shots / 404 elements (1080+540), project prepped,
+  219 stills re-rendered, all72 sheets regenerated and viewed.
+- Preflight (still_preflight, production): PASS asr-binding, validator
+  (incl. narration_coverage_tiling, seam, mechanism), layout 1080+540,
+  geometry, word-sync, assembly, window-gates, chart-plate-margin,
+  photo-motion, spec-parity, stills-pack, endcard, audio-denylist.
+  OPEN (pre-existing classes from 27c4261e, not introduced here):
+  face-overlap FAIL (23 findings; r3 visual had 24), zoom-framing core
+  FAIL, first_reveal advisory. No render/upload.

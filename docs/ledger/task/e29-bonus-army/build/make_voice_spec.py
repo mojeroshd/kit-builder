@@ -11,12 +11,15 @@ def clean(s):
     return re.sub(r"\s+", " ", s).strip()
 parts = [clean(p1), clean(p2.split("]", 1)[1])]
 RESPELL = [("Anacostia", "An-a-cost-ee-a"), ("Hushka", "Hoosh-ka"),
-           ("Pelham Glassford", "Pel-am Glass-ford"), ("Wright Patman", "Wright Pat-man"),
-           ("MacArthur", "Mac-Arthur"), ("tear-gas", "tear gas")]
+           ("Pelham Glassford", "Pel-am Glass-ford"), ("Patman's", "Pat-man's"),
+           ("Patman", "Pat-man"), ("MacArthur", "Mac-Arthur"), ("tear-gas", "tear gas")]
+# r3 audio fix: reviewers heard could->to / would->will (reduced vowels).
+# Phonetic respelling forces the full vowel; captions stay locked text.
+RESPELL += [(r"\bcould\b", "kud"), (r"\bwould\b", "wud")]
 spec = {"parts": []}
 for i, part in enumerate(parts, 1):
     d = part
-    for a, b in RESPELL: d = d.replace(a, b)
+    for a, b in RESPELL: d = re.sub(a, b, d) if a.startswith(r"\b") else d.replace(a, b)
     spec["parts"].append({"part": i, "delivery": d, "words": len(part.split())})
     print(i, len(part.split()), "words", len(d), "chars")
 out = ROOT / "runtime/e29/voice/spec.json"

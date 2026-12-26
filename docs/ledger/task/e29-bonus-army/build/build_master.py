@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""E29 master + cues + captions. Seam 2.5s silence (music bridge in mix).
-Cue starts by ASR word alignment (E28 method). Final cue padded +1.2s
-silence so silent EndCard starts >=0.8s after last spoken word."""
+"""E29 master + cues + captions. Seam 1.62s silence (music bridge in mix).
+Cue starts by ASR word alignment (E28 method). Final cue padded +2.2s
+silence so silent EndCard starts >=0.8s after last spoken word even
+when the ASR last-word end runs past the part file end (r2: pad was
+0.685s, preflight narration_coverage_tiling flagged it)."""
 import difflib, hashlib, json, re, subprocess
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[5]
@@ -26,7 +28,7 @@ master_wav = V / "narration-master.wav"; master_mp3 = V / "narration-master.mp3"
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(p1), "-i", str(p2),
                 "-filter_complex",
                 f"[0:a]aresample=48000[a];[1:a]aresample=48000,volume={gain}dB,"
-                f"adelay={int((d1+SEAM)*1000)}:all=1,apad=pad_dur=1.2[b];"
+                f"adelay={int((d1+SEAM)*1000)}:all=1,apad=pad_dur=2.2[b];"
                 f"[a][b]amix=inputs=2:duration=longest:normalize=0[out]",
                 "-map", "[out]", "-ac", "1", "-ar", "48000",
                 "-c:a", "pcm_s16le", str(master_wav)], check=True)
@@ -55,6 +57,16 @@ for part, off in ((1, 0.0), (2, d1 + SEAM)):
     for w in d["words"]:
         words.append({"word": w["word"], "start": round(w["start"] + off, 3),
                       "end": round(w["end"] + off, 3)})
+# Groq stamps occasionally regress (r3: 7 atoms up to 0.42s); clamp
+# monotonic for the word-sync layer, as in the r1 package.
+prev = 0.0
+for w in words:
+    w["start"] = max(w["start"], prev); prev = w["start"]
+    w["end"] = max(w["end"], w["start"])
+# ASR ends also overrun the next word (r3: "overseas." ends 0.6s into
+# the next cue, read as a straddler by word-sync); clamp to next start.
+for a, b in zip(words, words[1:]):
+    a["end"] = min(a["end"], b["start"]) if b["start"] > a["start"] else a["end"]
 (V / "asr-words.json").write_text(json.dumps({"words": words}, indent=1) + "\n")
 last_word_end = max(w["end"] for w in words)
 print("last spoken word end", last_word_end, "master", total, "pad", round(total - last_word_end, 2))
