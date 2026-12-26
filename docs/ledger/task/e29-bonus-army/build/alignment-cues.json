@@ -1,11 +1,11 @@
 {
  "episode": "E29",
- "master_duration_s": 551.7,
- "master_sha256": "15c2479bce0e11adf48621c6efa186f842ebf928f7d3ce14d3658d90c4ad0006",
- "last_word_end_s": 550.51,
+ "master_duration_s": 554.96,
+ "master_sha256": "12787a43c34bd93fe1325e303a3ea033ff7e02d27cbcf28110382a78a8eea654",
+ "last_word_end_s": 554.27,
  "seam_s": [
-  201.8,
-  203.42
+  193.78,
+  195.4
  ],
  "cues": [
   {
@@ -13,524 +13,524 @@
    "text": "In July 1932, America's own army rode tanks and tear gas into a camp of the veterans it owed money to.",
    "part": 1,
    "start": 0.0,
-   "end": 7.9
+   "end": 8.08
   },
   {
    "cue_id": "E29_002",
-   "text": "That sentence needs one correction before it can stand.",
+   "text": "That sentence needs two corrections before it can stand.",
    "part": 1,
-   "start": 7.9,
-   "end": 10.82
+   "start": 8.08,
+   "end": 10.94
   },
   {
    "cue_id": "E29_003",
    "text": "The tanks did not ride in alone, and the tear gas was thrown, not ridden.",
    "part": 1,
-   "start": 10.82,
-   "end": 16.28
+   "start": 10.94,
+   "end": 15.22
   },
   {
    "cue_id": "E29_004",
    "text": "Cavalry and infantry came with the tanks, and police had already shot two veterans that day.",
    "part": 1,
-   "start": 16.28,
-   "end": 21.64
+   "start": 15.22,
+   "end": 20.46
   },
   {
    "cue_id": "E29_005",
    "text": "The men in the camp were not asking for a gift.",
    "part": 1,
-   "start": 21.64,
-   "end": 24.42
+   "start": 20.46,
+   "end": 22.88
   },
   {
    "cue_id": "E29_006",
    "text": "They held certificates from their own government, promising payment in nineteen forty-five.",
    "part": 1,
-   "start": 24.42,
-   "end": 27.82
+   "start": 22.88,
+   "end": 26.62
   },
   {
    "cue_id": "E29_007",
    "text": "They had come to Washington to ask for that money thirteen years early.",
    "part": 1,
-   "start": 27.82,
-   "end": 33.02
+   "start": 26.62,
+   "end": 31.52
   },
   {
    "cue_id": "E29_008",
    "text": "This is how a debt the government admitted it owed ended with bayonets, gas, and a burning camp.",
    "part": 1,
-   "start": 33.02,
-   "end": 39.1
+   "start": 31.52,
+   "end": 37.18
   },
   {
    "cue_id": "E29_009",
    "text": "It is also the story of how that debt was finally paid, nine years early, over another president's veto.",
    "part": 1,
-   "start": 39.1,
-   "end": 46.0
+   "start": 37.18,
+   "end": 43.2
   },
   {
    "cue_id": "E29_010",
    "text": "The debt began with the First World War.",
    "part": 1,
-   "start": 46.0,
-   "end": 48.44
+   "start": 43.2,
+   "end": 45.56
   },
   {
    "cue_id": "E29_011",
    "text": "Men who served overseas had earned far less than many civilians earned at home.",
    "part": 1,
-   "start": 48.44,
-   "end": 52.52
+   "start": 45.56,
+   "end": 49.62
   },
   {
    "cue_id": "E29_012",
    "text": "A private's pay had been about thirty dollars a month, while wartime wages at home had climbed far higher.",
    "part": 1,
-   "start": 52.52,
-   "end": 58.12
+   "start": 49.62,
+   "end": 54.88
   },
   {
    "cue_id": "E29_013",
    "text": "The men came back to a country that thanked them in speeches and then argued for six years about the bill.",
    "part": 1,
-   "start": 58.12,
-   "end": 63.9
+   "start": 54.88,
+   "end": 60.48
   },
   {
    "cue_id": "E29_014",
    "text": "Veterans argued that the difference should be made up, and Congress listened.",
    "part": 1,
-   "start": 63.9,
-   "end": 67.7
+   "start": 60.48,
+   "end": 64.16
   },
   {
    "cue_id": "E29_015",
    "text": "In nineteen twenty-four it passed the World War Adjusted Compensation Act.",
    "part": 1,
-   "start": 67.7,
-   "end": 71.82
+   "start": 64.16,
+   "end": 68.26
   },
   {
    "cue_id": "E29_016",
    "text": "President Calvin Coolidge vetoed the bill, calling its cost a burden on taxpayers.",
    "part": 1,
-   "start": 71.82,
-   "end": 76.44
+   "start": 68.26,
+   "end": 72.88
   },
   {
    "cue_id": "E29_017",
    "text": "Congress overrode him, and the act became law on the nineteenth of May, nineteen twenty-four.",
    "part": 1,
-   "start": 76.44,
-   "end": 81.88
+   "start": 72.88,
+   "end": 77.84
   },
   {
    "cue_id": "E29_018",
    "text": "The formula was simple enough to write on a card.",
    "part": 1,
-   "start": 81.88,
-   "end": 84.8
+   "start": 77.84,
+   "end": 80.46
   },
   {
    "cue_id": "E29_019",
    "text": "A veteran earned one dollar for each day of service inside the United States.",
    "part": 1,
-   "start": 84.8,
-   "end": 88.76
+   "start": 80.46,
+   "end": 84.24
   },
   {
    "cue_id": "E29_020",
    "text": "He earned one dollar and twenty-five cents for each day overseas.",
    "part": 1,
-   "start": 88.76,
-   "end": 91.96
+   "start": 84.24,
+   "end": 87.66
   },
   {
    "cue_id": "E29_021",
    "text": "The credit stopped at five hundred dollars for home service.",
    "part": 1,
-   "start": 91.96,
-   "end": 94.82
+   "start": 87.66,
+   "end": 90.36
   },
   {
    "cue_id": "E29_022",
    "text": "It stopped at six hundred twenty-five dollars for service overseas.",
    "part": 1,
-   "start": 94.82,
-   "end": 98.6
+   "start": 90.36,
+   "end": 93.66
   },
   {
    "cue_id": "E29_023",
    "text": "Anyone owed fifty dollars or less was paid in cash at once.",
    "part": 1,
-   "start": 98.6,
-   "end": 102.36
+   "start": 93.66,
+   "end": 97.23
   },
   {
    "cue_id": "E29_024",
    "text": "Everyone else received an adjusted service certificate instead of money.",
    "part": 1,
-   "start": 102.36,
-   "end": 106.14
+   "start": 97.23,
+   "end": 100.67
   },
   {
    "cue_id": "E29_025",
    "text": "The certificate bore interest, and it could not be redeemed until nineteen forty-five.",
    "part": 1,
-   "start": 106.14,
-   "end": 110.46
+   "start": 100.67,
+   "end": 105.13
   },
   {
    "cue_id": "E29_026",
    "text": "If the veteran died first, the money went to his family.",
    "part": 1,
-   "start": 110.46,
-   "end": 114.2
+   "start": 105.13,
+   "end": 108.43
   },
   {
    "cue_id": "E29_027",
    "text": "Veterans gave the arrangement a bitter name: the tombstone bonus.",
    "part": 1,
-   "start": 114.2,
-   "end": 118.52
+   "start": 108.43,
+   "end": 112.77
   },
   {
    "cue_id": "E29_028",
    "text": "Many said they would be dead before the government paid.",
    "part": 1,
-   "start": 118.52,
-   "end": 121.6
+   "start": 112.77,
+   "end": 115.65
   },
   {
    "cue_id": "E29_029",
    "text": "More than three and a half million certificates were issued in all.",
    "part": 1,
-   "start": 121.6,
-   "end": 124.84
+   "start": 115.65,
+   "end": 119.07
   },
   {
    "cue_id": "E29_030",
    "text": "Together they carried a face value of about three point six billion dollars.",
    "part": 1,
-   "start": 124.84,
-   "end": 129.24
+   "start": 119.07,
+   "end": 123.15
   },
   {
    "cue_id": "E29_031",
    "text": "In good years, that wait was an insult.",
    "part": 1,
-   "start": 129.24,
-   "end": 132.28
+   "start": 123.15,
+   "end": 125.51
   },
   {
    "cue_id": "E29_032",
    "text": "In the Depression, it became a lifeline locked in a drawer.",
    "part": 1,
-   "start": 132.28,
-   "end": 135.98
+   "start": 125.51,
+   "end": 129.51
   },
   {
    "cue_id": "E29_033",
    "text": "Then the economy collapsed under the men holding those certificates.",
    "part": 1,
-   "start": 135.98,
-   "end": 139.72
+   "start": 129.51,
+   "end": 132.75
   },
   {
    "cue_id": "E29_034",
    "text": "By nineteen thirty-two, unemployment stood at twenty-three point six percent.",
    "part": 1,
-   "start": 139.72,
-   "end": 143.68
+   "start": 132.75,
+   "end": 135.97
   },
   {
    "cue_id": "E29_035",
    "text": "Roughly one worker in four had no job at all.",
    "part": 1,
-   "start": 143.68,
-   "end": 147.66
+   "start": 135.97,
+   "end": 140.25
   },
   {
    "cue_id": "E29_036",
    "text": "A certificate worth hundreds of dollars could not buy bread that winter.",
    "part": 1,
-   "start": 147.66,
-   "end": 151.54
+   "start": 140.25,
+   "end": 144.15
   },
   {
    "cue_id": "E29_037",
    "text": "Congress had already cracked the drawer open once.",
    "part": 1,
-   "start": 151.54,
-   "end": 154.18
+   "start": 144.15,
+   "end": 146.57
   },
   {
    "cue_id": "E29_038",
    "text": "In February nineteen thirty-one, it let veterans borrow up to fifty percent of a certificate's face value.",
    "part": 1,
-   "start": 154.18,
-   "end": 159.58
+   "start": 146.57,
+   "end": 152.43
   },
   {
    "cue_id": "E29_039",
    "text": "President Herbert Hoover vetoed that loan bill too.",
    "part": 1,
-   "start": 159.58,
-   "end": 162.7
+   "start": 152.43,
+   "end": 155.59
   },
   {
    "cue_id": "E29_040",
    "text": "Congress overrode him the next day, and the loans went out.",
    "part": 1,
-   "start": 162.7,
-   "end": 165.94
+   "start": 155.59,
+   "end": 158.63
   },
   {
    "cue_id": "E29_041",
    "text": "For many families, half the bonus meant a few more months of rent.",
    "part": 1,
-   "start": 165.94,
-   "end": 169.34
+   "start": 158.63,
+   "end": 162.15
   },
   {
    "cue_id": "E29_042",
    "text": "But a loan against your own money is still a loan.",
    "part": 1,
-   "start": 169.34,
-   "end": 172.44
+   "start": 162.15,
+   "end": 164.99
   },
   {
    "cue_id": "E29_043",
    "text": "The other half stayed locked until nineteen forty-five.",
    "part": 1,
-   "start": 172.44,
-   "end": 175.66
+   "start": 164.99,
+   "end": 168.13
   },
   {
    "cue_id": "E29_044",
    "text": "Representative Wright Patman of Texas wanted the whole sum paid now.",
    "part": 1,
-   "start": 175.66,
-   "end": 179.74
+   "start": 168.13,
+   "end": 172.07
   },
   {
    "cue_id": "E29_045",
    "text": "Patman was a veteran himself, and he kept introducing the bill.",
    "part": 1,
-   "start": 179.74,
-   "end": 183.24
+   "start": 172.07,
+   "end": 175.53
   },
   {
    "cue_id": "E29_046",
    "text": "The question was no longer whether the debt existed.",
    "part": 1,
-   "start": 183.24,
-   "end": 186.1
+   "start": 175.53,
+   "end": 178.65
   },
   {
    "cue_id": "E29_047",
    "text": "Hoover's answer was fiscal: the Treasury had no spare billions, and borrowing them would deepen the crisis.",
    "part": 1,
-   "start": 186.1,
-   "end": 192.26
+   "start": 178.65,
+   "end": 183.35
   },
   {
    "cue_id": "E29_048",
    "text": "The veterans' answer was simpler: the money was already theirs, and hunger does not wait for a maturity date.",
    "part": 1,
-   "start": 192.26,
-   "end": 198.54
+   "start": 183.35,
+   "end": 189.39
   },
   {
    "cue_id": "E29_049",
    "text": "The question was whether hungry men had to wait thirteen more years.",
    "part": 1,
-   "start": 198.54,
-   "end": 203.42
+   "start": 189.39,
+   "end": 195.4
   },
   {
    "cue_id": "E29_050",
    "text": "In the spring of nineteen thirty-two, veterans decided to ask in person.",
    "part": 2,
-   "start": 203.42,
-   "end": 208.12
+   "start": 195.4,
+   "end": 200.56
   },
   {
    "cue_id": "E29_051",
    "text": "Walter Waters, an unemployed former sergeant in Portland, Oregon, proposed riding freight trains east.",
    "part": 2,
-   "start": 208.12,
-   "end": 214.5
+   "start": 200.56,
+   "end": 207.2
   },
   {
    "cue_id": "E29_052",
    "text": "Contingent after contingent joined along the way.",
    "part": 2,
-   "start": 214.5,
-   "end": 217.32
+   "start": 207.2,
+   "end": 210.16
   },
   {
    "cue_id": "E29_053",
    "text": "They called themselves the Bonus Expeditionary Force.",
    "part": 2,
-   "start": 217.32,
-   "end": 220.94
+   "start": 210.16,
+   "end": 213.88
   },
   {
    "cue_id": "E29_054",
    "text": "Newspapers gave them a shorter name: the Bonus Army.",
    "part": 2,
-   "start": 220.94,
-   "end": 224.06
+   "start": 213.88,
+   "end": 217.72
   },
   {
    "cue_id": "E29_055",
    "text": "The count most often cited is about seventeen thousand veterans.",
    "part": 2,
-   "start": 224.06,
-   "end": 228.06
+   "start": 217.72,
+   "end": 220.78
   },
   {
    "cue_id": "E29_056",
    "text": "With wives, children, and supporters, the total reached about forty-three thousand people.",
    "part": 2,
-   "start": 228.06,
-   "end": 233.26
+   "start": 220.78,
+   "end": 226.94
   },
   {
    "cue_id": "E29_057",
    "text": "No one took a census, and honest estimates vary.",
    "part": 2,
-   "start": 233.26,
-   "end": 236.84
+   "start": 226.94,
+   "end": 230.12
   },
   {
    "cue_id": "E29_058",
    "text": "What is not in dispute is the scale: tens of thousands, camped in the capital for weeks.",
    "part": 2,
-   "start": 236.84,
-   "end": 243.12
+   "start": 230.12,
+   "end": 236.88
   },
   {
    "cue_id": "E29_059",
    "text": "The largest camp rose on the Anacostia Flats, across the river from the Capitol.",
    "part": 2,
-   "start": 243.12,
-   "end": 247.7
+   "start": 236.88,
+   "end": 241.48
   },
   {
    "cue_id": "E29_060",
    "text": "Men built shacks from scrap lumber, packing crates, and tin.",
    "part": 2,
-   "start": 247.7,
-   "end": 251.46
+   "start": 241.48,
+   "end": 244.88
   },
   {
    "cue_id": "E29_061",
    "text": "They laid out streets, ran kitchens, and held daily parades.",
    "part": 2,
-   "start": 251.46,
-   "end": 255.46
+   "start": 244.88,
+   "end": 249.32
   },
   {
    "cue_id": "E29_062",
    "text": "Black and white veterans lived and organized together in that camp.",
    "part": 2,
-   "start": 255.46,
-   "end": 259.12
+   "start": 249.32,
+   "end": 253.04
   },
   {
    "cue_id": "E29_063",
    "text": "In segregated Washington, that alone made the settlement remarkable.",
    "part": 2,
-   "start": 259.12,
-   "end": 263.3
+   "start": 253.04,
+   "end": 258.04
   },
   {
    "cue_id": "E29_064",
    "text": "Other veterans occupied empty government buildings downtown, slated for demolition.",
    "part": 2,
-   "start": 263.3,
-   "end": 268.02
+   "start": 258.04,
+   "end": 263.12
   },
   {
    "cue_id": "E29_065",
    "text": "Police chief Pelham Glassford treated them with unusual patience.",
    "part": 2,
-   "start": 268.02,
-   "end": 271.62
+   "start": 263.12,
+   "end": 266.9
   },
   {
    "cue_id": "E29_066",
    "text": "He helped them find food and places to camp.",
    "part": 2,
-   "start": 271.62,
-   "end": 274.4
+   "start": 266.9,
+   "end": 269.78
   },
   {
    "cue_id": "E29_067",
    "text": "The camps were disciplined, with their own guards, kitchens, and rules against disorder.",
    "part": 2,
-   "start": 274.4,
-   "end": 279.44
+   "start": 269.78,
+   "end": 275.06
   },
   {
    "cue_id": "E29_068",
    "text": "That discipline was the point: these were soldiers presenting a claim, not a mob demanding charity.",
    "part": 2,
-   "start": 279.44,
-   "end": 285.68
+   "start": 275.06,
+   "end": 282.06
   },
   {
    "cue_id": "E29_069",
    "text": "For a few weeks, the capital held its breath and waited for Congress.",
    "part": 2,
-   "start": 285.68,
-   "end": 289.92
+   "start": 282.06,
+   "end": 286.62
   },
   {
    "cue_id": "E29_070",
    "text": "On the fifteenth of June, nineteen thirty-two, the House passed Patman's bill.",
    "part": 2,
-   "start": 289.92,
-   "end": 294.1
+   "start": 286.62,
+   "end": 291.38
   },
   {
    "cue_id": "E29_071",
    "text": "The vote was two hundred eleven to one hundred seventy-six.",
    "part": 2,
-   "start": 294.1,
-   "end": 297.66
+   "start": 291.38,
+   "end": 295.02
   },
   {
    "cue_id": "E29_072",
    "text": "Two days later, thousands of veterans massed outside the Capitol.",
    "part": 2,
-   "start": 297.66,
-   "end": 301.44
+   "start": 295.02,
+   "end": 299.12
   },
   {
    "cue_id": "E29_073",
    "text": "Inside, the Senate debated into the night.",
    "part": 2,
-   "start": 301.44,
-   "end": 304.22
+   "start": 299.12,
+   "end": 302.54
   },
   {
    "cue_id": "E29_074",
    "text": "President Hoover had promised a veto, and the Senate Finance Committee urged defeat.",
    "part": 2,
-   "start": 304.22,
-   "end": 308.3
+   "start": 302.54,
+   "end": 307.84
   },
   {
    "cue_id": "E29_075",
    "text": "The bill failed, sixty-two votes to eighteen.",
    "part": 2,
-   "start": 308.3,
+   "start": 307.84,
    "end": 311.36
   },
   {
@@ -538,378 +538,378 @@
    "text": "When the news reached the crowd, Waters asked the men to sing.",
    "part": 2,
    "start": 311.36,
-   "end": 316.12
+   "end": 315.12
   },
   {
    "cue_id": "E29_077",
    "text": "They sang America, and then they went back to their camps.",
    "part": 2,
-   "start": 316.12,
-   "end": 319.98
+   "start": 315.12,
+   "end": 319.42
   },
   {
    "cue_id": "E29_078",
    "text": "Congress adjourned in July, and many marchers drifted home.",
    "part": 2,
-   "start": 319.98,
-   "end": 323.46
+   "start": 319.42,
+   "end": 322.92
   },
   {
    "cue_id": "E29_079",
    "text": "But thousands stayed, because home offered nothing better.",
    "part": 2,
-   "start": 323.46,
-   "end": 327.6
+   "start": 322.92,
+   "end": 326.86
   },
   {
    "cue_id": "E29_080",
    "text": "The government began pressing them to leave the downtown buildings.",
    "part": 2,
-   "start": 327.6,
-   "end": 330.96
+   "start": 326.86,
+   "end": 330.06
   },
   {
    "cue_id": "E29_081",
    "text": "A deadline was set, then extended, then allowed to expire.",
    "part": 2,
-   "start": 330.96,
-   "end": 335.42
+   "start": 330.06,
+   "end": 334.84
   },
   {
    "cue_id": "E29_082",
    "text": "By late July, the argument over money had become an argument over ground.",
    "part": 2,
-   "start": 335.42,
-   "end": 339.8
+   "start": 334.84,
+   "end": 339.22
   },
   {
    "cue_id": "E29_083",
    "text": "Officials warned that the downtown buildings were unsafe and had to come down.",
    "part": 2,
-   "start": 339.8,
-   "end": 344.12
+   "start": 339.22,
+   "end": 343.18
   },
   {
    "cue_id": "E29_084",
    "text": "The veterans heard something else: that Washington wanted them invisible before it wanted them paid.",
    "part": 2,
-   "start": 344.12,
-   "end": 349.84
+   "start": 343.18,
+   "end": 348.98
   },
   {
    "cue_id": "E29_085",
    "text": "And ground, unlike a certificate, could be cleared by force.",
    "part": 2,
-   "start": 349.84,
-   "end": 354.38
+   "start": 348.98,
+   "end": 354.02
   },
   {
    "cue_id": "E29_086",
    "text": "On the twenty-eighth of July, nineteen thirty-two, police moved to evict veterans from a downtown building.",
    "part": 2,
-   "start": 354.38,
-   "end": 359.04
+   "start": 354.02,
+   "end": 359.42
   },
   {
    "cue_id": "E29_087",
    "text": "A fight broke out, bricks were thrown, and officers opened fire.",
    "part": 2,
-   "start": 359.04,
-   "end": 364.5
+   "start": 359.42,
+   "end": 363.28
   },
   {
    "cue_id": "E29_088",
    "text": "Two veterans were fatally shot: William Hushka of Chicago and Eric Carlson of Oakland.",
    "part": 2,
-   "start": 364.5,
-   "end": 369.9
+   "start": 363.28,
+   "end": 368.92
   },
   {
    "cue_id": "E29_089",
-   "text": "Both had served in France.",
+   "text": "Both were World War I veterans.",
    "part": 2,
-   "start": 369.9,
-   "end": 371.68
+   "start": 368.92,
+   "end": 371.06
   },
   {
    "cue_id": "E29_090",
    "text": "Both would be buried at Arlington National Cemetery.",
    "part": 2,
-   "start": 371.68,
-   "end": 374.88
+   "start": 371.06,
+   "end": 374.54
   },
   {
    "cue_id": "E29_091",
    "text": "That afternoon, President Hoover ordered the Army to clear the area.",
    "part": 2,
-   "start": 374.88,
-   "end": 378.9
+   "start": 374.54,
+   "end": 378.78
   },
   {
    "cue_id": "E29_092",
    "text": "General Douglas MacArthur, the Army chief of staff, took personal command.",
    "part": 2,
-   "start": 378.9,
-   "end": 383.1
+   "start": 378.78,
+   "end": 382.9
   },
   {
    "cue_id": "E29_093",
    "text": "His aide was a major named Dwight Eisenhower.",
    "part": 2,
-   "start": 383.1,
-   "end": 386.56
+   "start": 382.9,
+   "end": 386.04
   },
   {
    "cue_id": "E29_094",
    "text": "Cavalry under Major George Patton led the advance down Pennsylvania Avenue.",
    "part": 2,
-   "start": 386.56,
-   "end": 390.68
+   "start": 386.04,
+   "end": 390.3
   },
   {
    "cue_id": "E29_095",
    "text": "Infantry followed with fixed bayonets, and tanks brought up the rear.",
    "part": 2,
-   "start": 390.68,
-   "end": 394.8
+   "start": 390.3,
+   "end": 394.12
   },
   {
    "cue_id": "E29_096",
    "text": "Soldiers put on gas masks and threw tear-gas grenades into the crowd.",
    "part": 2,
-   "start": 394.8,
-   "end": 398.56
+   "start": 394.12,
+   "end": 398.26
   },
   {
    "cue_id": "E29_097",
    "text": "Veterans, wives, children, and onlookers fled the fumes.",
    "part": 2,
-   "start": 398.56,
-   "end": 402.66
+   "start": 398.26,
+   "end": 402.54
   },
   {
    "cue_id": "E29_098",
    "text": "Troops set fire to the downtown shanties as they advanced.",
    "part": 2,
-   "start": 402.66,
-   "end": 406.22
+   "start": 402.54,
+   "end": 405.98
   },
   {
    "cue_id": "E29_099",
    "text": "Hoover sent word that the men should not be pursued across the Anacostia bridge.",
    "part": 2,
-   "start": 406.22,
-   "end": 410.28
+   "start": 405.98,
+   "end": 410.02
   },
   {
    "cue_id": "E29_100",
    "text": "MacArthur crossed anyway, after nine o'clock that night.",
    "part": 2,
-   "start": 410.28,
-   "end": 413.28
+   "start": 410.02,
+   "end": 413.62
   },
   {
    "cue_id": "E29_101",
    "text": "Whether he disobeyed a clear order or exceeded vague ones is still argued.",
    "part": 2,
-   "start": 413.28,
-   "end": 418.16
+   "start": 413.62,
+   "end": 418.26
   },
   {
    "cue_id": "E29_102",
    "text": "What happened next is not argued at all.",
    "part": 2,
-   "start": 418.16,
-   "end": 420.8
+   "start": 418.26,
+   "end": 421.02
   },
   {
    "cue_id": "E29_103",
    "text": "The great camp on the Anacostia Flats was cleared and burned.",
    "part": 2,
-   "start": 420.8,
-   "end": 424.66
+   "start": 421.02,
+   "end": 424.74
   },
   {
    "cue_id": "E29_104",
    "text": "Families fled into Maryland with whatever they could carry.",
    "part": 2,
-   "start": 424.66,
-   "end": 427.62
+   "start": 424.74,
+   "end": 427.7
   },
   {
    "cue_id": "E29_105",
    "text": "By morning, the Bonus Army was gone from Washington.",
    "part": 2,
-   "start": 427.62,
-   "end": 431.3
+   "start": 427.7,
+   "end": 431.5
   },
   {
    "cue_id": "E29_106",
    "text": "The photographs of that night, camp burning within sight of the Capitol, did lasting damage.",
    "part": 2,
-   "start": 431.3,
-   "end": 436.62
+   "start": 431.5,
+   "end": 436.76
   },
   {
    "cue_id": "E29_107",
    "text": "Hoover lost the election that November in a landslide.",
    "part": 2,
-   "start": 436.62,
-   "end": 440.04
+   "start": 436.76,
+   "end": 439.96
   },
   {
    "cue_id": "E29_108",
-   "text": "The new administration quietly offered veterans places in the new Civilian Conservation Corps in nineteen thirty-three.",
+   "text": "Fourteen Senate incumbents lost their seats as well.",
    "part": 2,
-   "start": 440.04,
-   "end": 447.06
+   "start": 439.96,
+   "end": 443.86
   },
   {
    "cue_id": "E29_109",
-   "text": "It was work and food, and thousands took it, but it was not the bonus.",
+   "text": "The new administration quietly offered veterans places in the new Civilian Conservation Corps in nineteen thirty-three.",
    "part": 2,
-   "start": 447.06,
-   "end": 451.94
+   "start": 443.86,
+   "end": 450.14
   },
   {
    "cue_id": "E29_110",
-   "text": "Fourteen Senate incumbents lost their seats as well.",
+   "text": "It was work and food, and thousands took it, but it was not the bonus.",
    "part": 2,
-   "start": 451.94,
-   "end": 455.32
+   "start": 450.14,
+   "end": 456.02
   },
   {
    "cue_id": "E29_111",
    "text": "The veterans marched again in nineteen thirty-three, in smaller numbers.",
    "part": 2,
-   "start": 455.32,
-   "end": 459.3
+   "start": 456.02,
+   "end": 459.96
   },
   {
    "cue_id": "E29_112",
    "text": "The new president, Franklin Roosevelt, also opposed immediate payment.",
    "part": 2,
-   "start": 459.3,
-   "end": 463.72
+   "start": 459.96,
+   "end": 464.1
   },
   {
    "cue_id": "E29_113",
    "text": "He vetoed a bonus bill in nineteen thirty-five, and Congress let that veto stand.",
    "part": 2,
-   "start": 463.72,
-   "end": 468.86
+   "start": 464.1,
+   "end": 469.15
   },
   {
    "cue_id": "E29_114",
    "text": "But the ledger had not gone away.",
    "part": 2,
-   "start": 468.86,
-   "end": 471.25
+   "start": 469.15,
+   "end": 472.0
   },
   {
    "cue_id": "E29_115",
    "text": "In January nineteen thirty-six, Congress passed the Adjusted Compensation Payment Act.",
    "part": 2,
-   "start": 471.25,
-   "end": 476.75
+   "start": 472.0,
+   "end": 477.15
   },
   {
    "cue_id": "E29_116",
    "text": "Roosevelt vetoed it on the twenty-fourth of January.",
    "part": 2,
-   "start": 476.75,
-   "end": 479.48
+   "start": 477.15,
+   "end": 480.06
   },
   {
    "cue_id": "E29_117",
    "text": "This time Congress overrode him, the Senate voting seventy-six to nineteen.",
    "part": 2,
-   "start": 479.48,
-   "end": 484.36
+   "start": 480.06,
+   "end": 485.39
   },
   {
    "cue_id": "E29_118",
    "text": "The act became law on the twenty-seventh of January, nineteen thirty-six.",
    "part": 2,
-   "start": 484.36,
-   "end": 488.98
+   "start": 485.39,
+   "end": 490.33
   },
   {
    "cue_id": "E29_119",
    "text": "Certificates were exchanged for Treasury bonds that could be cashed from June that year.",
    "part": 2,
-   "start": 488.98,
-   "end": 493.71
+   "start": 490.33,
+   "end": 495.25
   },
   {
    "cue_id": "E29_120",
    "text": "Payments averaged about five hundred eighty dollars a man.",
    "part": 2,
-   "start": 493.71,
-   "end": 497.38
+   "start": 495.25,
+   "end": 498.31
   },
   {
    "cue_id": "E29_121",
    "text": "In all, nearly two billion dollars reached about three million veterans.",
    "part": 2,
-   "start": 497.38,
-   "end": 502.21
+   "start": 498.31,
+   "end": 503.21
   },
   {
    "cue_id": "E29_122",
    "text": "The money arrived nine years before the nineteen forty-five date on the certificates.",
    "part": 2,
-   "start": 502.21,
-   "end": 506.54
+   "start": 503.21,
+   "end": 507.83
   },
   {
    "cue_id": "E29_123",
    "text": "It arrived four years after Hushka and Carlson died asking for it.",
    "part": 2,
-   "start": 506.54,
-   "end": 510.94
+   "start": 507.83,
+   "end": 512.43
   },
   {
    "cue_id": "E29_124",
    "text": "So the debt was real, the wait was real, and the tanks were real.",
    "part": 2,
-   "start": 510.94,
-   "end": 516.98
+   "start": 512.43,
+   "end": 518.17
   },
   {
    "cue_id": "E29_125",
    "text": "The government paid in the end, over a president's veto, as it had promised in the beginning, over another president's veto.",
    "part": 2,
-   "start": 516.98,
-   "end": 524.51
+   "start": 518.17,
+   "end": 526.41
   },
   {
    "cue_id": "E29_126",
    "text": "A later generation would draw the lesson plainly: when the next war ended, benefits would be written to start at once, not in twenty years.",
    "part": 2,
-   "start": 524.51,
-   "end": 532.72
+   "start": 526.41,
+   "end": 534.72
   },
   {
    "cue_id": "E29_127",
    "text": "The only thing it never paid for was the night it sent soldiers against its own.",
    "part": 2,
-   "start": 532.72,
-   "end": 537.7
+   "start": 534.72,
+   "end": 539.7
   },
   {
    "cue_id": "E29_128",
    "text": "Next time, a man promised investors returns no honest business could earn, and for a while, the money really did arrive.",
    "part": 2,
-   "start": 537.7,
-   "end": 545.51
+   "start": 539.7,
+   "end": 548.13
   },
   {
    "cue_id": "E29_129",
    "text": "His name was Charles Ponzi, and his ledger balanced only as long as new money kept walking through the door.",
    "part": 2,
-   "start": 545.51,
-   "end": 551.7
+   "start": 548.13,
+   "end": 554.96
   }
  ]
 }

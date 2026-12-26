@@ -1,515 +1,515 @@
 1
-00:00:00,000 --> 00:00:07,900
+00:00:00,000 --> 00:00:08,080
 In July 1932, America's own army rode tanks and tear gas into a camp of the veterans it owed money to.
 
 2
-00:00:07,900 --> 00:00:10,820
-That sentence needs one correction before it can stand.
+00:00:08,080 --> 00:00:10,940
+That sentence needs two corrections before it can stand.
 
 3
-00:00:10,820 --> 00:00:16,280
+00:00:10,940 --> 00:00:15,220
 The tanks did not ride in alone, and the tear gas was thrown, not ridden.
 
 4
-00:00:16,280 --> 00:00:21,640
+00:00:15,220 --> 00:00:20,460
 Cavalry and infantry came with the tanks, and police had already shot two veterans that day.
 
 5
-00:00:21,640 --> 00:00:24,420
+00:00:20,460 --> 00:00:22,880
 The men in the camp were not asking for a gift.
 
 6
-00:00:24,420 --> 00:00:27,820
+00:00:22,880 --> 00:00:26,620
 They held certificates from their own government, promising payment in nineteen forty-five.
 
 7
-00:00:27,820 --> 00:00:33,020
+00:00:26,620 --> 00:00:31,520
 They had come to Washington to ask for that money thirteen years early.
 
 8
-00:00:33,020 --> 00:00:39,100
+00:00:31,520 --> 00:00:37,180
 This is how a debt the government admitted it owed ended with bayonets, gas, and a burning camp.
 
 9
-00:00:39,100 --> 00:00:46,000
+00:00:37,180 --> 00:00:43,200
 It is also the story of how that debt was finally paid, nine years early, over another president's veto.
 
 10
-00:00:46,000 --> 00:00:48,440
+00:00:43,200 --> 00:00:45,560
 The debt began with the First World War.
 
 11
-00:00:48,440 --> 00:00:52,520
+00:00:45,560 --> 00:00:49,620
 Men who served overseas had earned far less than many civilians earned at home.
 
 12
-00:00:52,520 --> 00:00:58,120
+00:00:49,620 --> 00:00:54,880
 A private's pay had been about thirty dollars a month, while wartime wages at home had climbed far higher.
 
 13
-00:00:58,120 --> 00:01:03,900
+00:00:54,880 --> 00:01:00,480
 The men came back to a country that thanked them in speeches and then argued for six years about the bill.
 
 14
-00:01:03,900 --> 00:01:07,700
+00:01:00,480 --> 00:01:04,160
 Veterans argued that the difference should be made up, and Congress listened.
 
 15
-00:01:07,700 --> 00:01:11,820
+00:01:04,160 --> 00:01:08,260
 In nineteen twenty-four it passed the World War Adjusted Compensation Act.
 
 16
-00:01:11,820 --> 00:01:16,440
+00:01:08,260 --> 00:01:12,880
 President Calvin Coolidge vetoed the bill, calling its cost a burden on taxpayers.
 
 17
-00:01:16,440 --> 00:01:21,880
+00:01:12,880 --> 00:01:17,840
 Congress overrode him, and the act became law on the nineteenth of May, nineteen twenty-four.
 
 18
-00:01:21,880 --> 00:01:24,800
+00:01:17,840 --> 00:01:20,460
 The formula was simple enough to write on a card.
 
 19
-00:01:24,800 --> 00:01:28,760
+00:01:20,460 --> 00:01:24,240
 A veteran earned one dollar for each day of service inside the United States.
 
 20
-00:01:28,760 --> 00:01:31,960
+00:01:24,240 --> 00:01:27,660
 He earned one dollar and twenty-five cents for each day overseas.
 
 21
-00:01:31,960 --> 00:01:34,820
+00:01:27,660 --> 00:01:30,360
 The credit stopped at five hundred dollars for home service.
 
 22
-00:01:34,820 --> 00:01:38,600
+00:01:30,360 --> 00:01:33,660
 It stopped at six hundred twenty-five dollars for service overseas.
 
 23
-00:01:38,600 --> 00:01:42,360
+00:01:33,660 --> 00:01:37,230
 Anyone owed fifty dollars or less was paid in cash at once.
 
 24
-00:01:42,360 --> 00:01:46,140
+00:01:37,230 --> 00:01:40,670
 Everyone else received an adjusted service certificate instead of money.
 
 25
-00:01:46,140 --> 00:01:50,460
+00:01:40,670 --> 00:01:45,130
 The certificate bore interest, and it could not be redeemed until nineteen forty-five.
 
 26
-00:01:50,460 --> 00:01:54,200
+00:01:45,130 --> 00:01:48,430
 If the veteran died first, the money went to his family.
 
 27
-00:01:54,200 --> 00:01:58,520
+00:01:48,430 --> 00:01:52,770
 Veterans gave the arrangement a bitter name: the tombstone bonus.
 
 28
-00:01:58,520 --> 00:02:01,600
+00:01:52,770 --> 00:01:55,650
 Many said they would be dead before the government paid.
 
 29
-00:02:01,600 --> 00:02:04,840
+00:01:55,650 --> 00:01:59,070
 More than three and a half million certificates were issued in all.
 
 30
-00:02:04,840 --> 00:02:09,240
+00:01:59,070 --> 00:02:03,150
 Together they carried a face value of about three point six billion dollars.
 
 31
-00:02:09,240 --> 00:02:12,280
+00:02:03,150 --> 00:02:05,510
 In good years, that wait was an insult.
 
 32
-00:02:12,280 --> 00:02:15,980
+00:02:05,510 --> 00:02:09,510
 In the Depression, it became a lifeline locked in a drawer.
 
 33
-00:02:15,980 --> 00:02:19,720
+00:02:09,510 --> 00:02:12,750
 Then the economy collapsed under the men holding those certificates.
 
 34
-00:02:19,720 --> 00:02:23,680
+00:02:12,750 --> 00:02:15,970
 By nineteen thirty-two, unemployment stood at twenty-three point six percent.
 
 35
-00:02:23,680 --> 00:02:27,660
+00:02:15,970 --> 00:02:20,250
 Roughly one worker in four had no job at all.
 
 36
-00:02:27,660 --> 00:02:31,540
+00:02:20,250 --> 00:02:24,150
 A certificate worth hundreds of dollars could not buy bread that winter.
 
 37
-00:02:31,540 --> 00:02:34,180
+00:02:24,150 --> 00:02:26,570
 Congress had already cracked the drawer open once.
 
 38
-00:02:34,180 --> 00:02:39,580
+00:02:26,570 --> 00:02:32,430
 In February nineteen thirty-one, it let veterans borrow up to fifty percent of a certificate's face value.
 
 39
-00:02:39,580 --> 00:02:42,700
+00:02:32,430 --> 00:02:35,590
 President Herbert Hoover vetoed that loan bill too.
 
 40
-00:02:42,700 --> 00:02:45,940
+00:02:35,590 --> 00:02:38,630
 Congress overrode him the next day, and the loans went out.
 
 41
-00:02:45,940 --> 00:02:49,340
+00:02:38,630 --> 00:02:42,150
 For many families, half the bonus meant a few more months of rent.
 
 42
-00:02:49,340 --> 00:02:52,440
+00:02:42,150 --> 00:02:44,990
 But a loan against your own money is still a loan.
 
 43
-00:02:52,440 --> 00:02:55,660
+00:02:44,990 --> 00:02:48,130
 The other half stayed locked until nineteen forty-five.
 
 44
-00:02:55,660 --> 00:02:59,740
+00:02:48,130 --> 00:02:52,070
 Representative Wright Patman of Texas wanted the whole sum paid now.
 
 45
-00:02:59,740 --> 00:03:03,240
+00:02:52,070 --> 00:02:55,530
 Patman was a veteran himself, and he kept introducing the bill.
 
 46
-00:03:03,240 --> 00:03:06,100
+00:02:55,530 --> 00:02:58,650
 The question was no longer whether the debt existed.
 
 47
-00:03:06,100 --> 00:03:12,260
+00:02:58,650 --> 00:03:03,350
 Hoover's answer was fiscal: the Treasury had no spare billions, and borrowing them would deepen the crisis.
 
 48
-00:03:12,260 --> 00:03:18,540
+00:03:03,350 --> 00:03:09,390
 The veterans' answer was simpler: the money was already theirs, and hunger does not wait for a maturity date.
 
 49
-00:03:18,540 --> 00:03:23,420
+00:03:09,390 --> 00:03:15,400
 The question was whether hungry men had to wait thirteen more years.
 
 50
-00:03:23,420 --> 00:03:28,120
+00:03:15,400 --> 00:03:20,560
 In the spring of nineteen thirty-two, veterans decided to ask in person.
 
 51
-00:03:28,120 --> 00:03:34,500
+00:03:20,560 --> 00:03:27,200
 Walter Waters, an unemployed former sergeant in Portland, Oregon, proposed riding freight trains east.
 
 52
-00:03:34,500 --> 00:03:37,320
+00:03:27,200 --> 00:03:30,160
 Contingent after contingent joined along the way.
 
 53
-00:03:37,320 --> 00:03:40,940
+00:03:30,160 --> 00:03:33,880
 They called themselves the Bonus Expeditionary Force.
 
 54
-00:03:40,940 --> 00:03:44,060
+00:03:33,880 --> 00:03:37,720
 Newspapers gave them a shorter name: the Bonus Army.
 
 55
-00:03:44,060 --> 00:03:48,060
+00:03:37,720 --> 00:03:40,780
 The count most often cited is about seventeen thousand veterans.
 
 56
-00:03:48,060 --> 00:03:53,260
+00:03:40,780 --> 00:03:46,940
 With wives, children, and supporters, the total reached about forty-three thousand people.
 
 57
-00:03:53,260 --> 00:03:56,840
+00:03:46,940 --> 00:03:50,120
 No one took a census, and honest estimates vary.
 
 58
-00:03:56,840 --> 00:04:03,120
+00:03:50,120 --> 00:03:56,880
 What is not in dispute is the scale: tens of thousands, camped in the capital for weeks.
 
 59
-00:04:03,120 --> 00:04:07,700
+00:03:56,880 --> 00:04:01,480
 The largest camp rose on the Anacostia Flats, across the river from the Capitol.
 
 60
-00:04:07,700 --> 00:04:11,460
+00:04:01,480 --> 00:04:04,880
 Men built shacks from scrap lumber, packing crates, and tin.
 
 61
-00:04:11,460 --> 00:04:15,460
+00:04:04,880 --> 00:04:09,320
 They laid out streets, ran kitchens, and held daily parades.
 
 62
-00:04:15,460 --> 00:04:19,120
+00:04:09,320 --> 00:04:13,040
 Black and white veterans lived and organized together in that camp.
 
 63
-00:04:19,120 --> 00:04:23,300
+00:04:13,040 --> 00:04:18,040
 In segregated Washington, that alone made the settlement remarkable.
 
 64
-00:04:23,300 --> 00:04:28,020
+00:04:18,040 --> 00:04:23,120
 Other veterans occupied empty government buildings downtown, slated for demolition.
 
 65
-00:04:28,020 --> 00:04:31,620
+00:04:23,120 --> 00:04:26,900
 Police chief Pelham Glassford treated them with unusual patience.
 
 66
-00:04:31,620 --> 00:04:34,400
+00:04:26,900 --> 00:04:29,780
 He helped them find food and places to camp.
 
 67
-00:04:34,400 --> 00:04:39,440
+00:04:29,780 --> 00:04:35,060
 The camps were disciplined, with their own guards, kitchens, and rules against disorder.
 
 68
-00:04:39,440 --> 00:04:45,680
+00:04:35,060 --> 00:04:42,060
 That discipline was the point: these were soldiers presenting a claim, not a mob demanding charity.
 
 69
-00:04:45,680 --> 00:04:49,920
+00:04:42,060 --> 00:04:46,620
 For a few weeks, the capital held its breath and waited for Congress.
 
 70
-00:04:49,920 --> 00:04:54,100
+00:04:46,620 --> 00:04:51,380
 On the fifteenth of June, nineteen thirty-two, the House passed Patman's bill.
 
 71
-00:04:54,100 --> 00:04:57,660
+00:04:51,380 --> 00:04:55,020
 The vote was two hundred eleven to one hundred seventy-six.
 
 72
-00:04:57,660 --> 00:05:01,440
+00:04:55,020 --> 00:04:59,120
 Two days later, thousands of veterans massed outside the Capitol.
 
 73
-00:05:01,440 --> 00:05:04,220
+00:04:59,120 --> 00:05:02,540
 Inside, the Senate debated into the night.
 
 74
-00:05:04,220 --> 00:05:08,300
+00:05:02,540 --> 00:05:07,840
 President Hoover had promised a veto, and the Senate Finance Committee urged defeat.
 
 75
-00:05:08,300 --> 00:05:11,360
+00:05:07,840 --> 00:05:11,360
 The bill failed, sixty-two votes to eighteen.
 
 76
-00:05:11,360 --> 00:05:16,120
+00:05:11,360 --> 00:05:15,120
 When the news reached the crowd, Waters asked the men to sing.
 
 77
-00:05:16,120 --> 00:05:19,980
+00:05:15,120 --> 00:05:19,420
 They sang America, and then they went back to their camps.
 
 78
-00:05:19,980 --> 00:05:23,460
+00:05:19,420 --> 00:05:22,920
 Congress adjourned in July, and many marchers drifted home.
 
 79
-00:05:23,460 --> 00:05:27,600
+00:05:22,920 --> 00:05:26,860
 But thousands stayed, because home offered nothing better.
 
 80
-00:05:27,600 --> 00:05:30,960
+00:05:26,860 --> 00:05:30,060
 The government began pressing them to leave the downtown buildings.
 
 81
-00:05:30,960 --> 00:05:35,420
+00:05:30,060 --> 00:05:34,840
 A deadline was set, then extended, then allowed to expire.
 
 82
-00:05:35,420 --> 00:05:39,800
+00:05:34,840 --> 00:05:39,220
 By late July, the argument over money had become an argument over ground.
 
 83
-00:05:39,800 --> 00:05:44,120
+00:05:39,220 --> 00:05:43,180
 Officials warned that the downtown buildings were unsafe and had to come down.
 
 84
-00:05:44,120 --> 00:05:49,840
+00:05:43,180 --> 00:05:48,980
 The veterans heard something else: that Washington wanted them invisible before it wanted them paid.
 
 85
-00:05:49,840 --> 00:05:54,380
+00:05:48,980 --> 00:05:54,020
 And ground, unlike a certificate, could be cleared by force.
 
 86
-00:05:54,380 --> 00:05:59,040
+00:05:54,020 --> 00:05:59,420
 On the twenty-eighth of July, nineteen thirty-two, police moved to evict veterans from a downtown building.
 
 87
-00:05:59,040 --> 00:06:04,500
+00:05:59,420 --> 00:06:03,280
 A fight broke out, bricks were thrown, and officers opened fire.
 
 88
-00:06:04,500 --> 00:06:09,900
+00:06:03,280 --> 00:06:08,920
 Two veterans were fatally shot: William Hushka of Chicago and Eric Carlson of Oakland.
 
 89
-00:06:09,900 --> 00:06:11,680
-Both had served in France.
+00:06:08,920 --> 00:06:11,060
+Both were World War I veterans.
 
 90
-00:06:11,680 --> 00:06:14,880
+00:06:11,060 --> 00:06:14,540
 Both would be buried at Arlington National Cemetery.
 
 91
-00:06:14,880 --> 00:06:18,900
+00:06:14,540 --> 00:06:18,780
 That afternoon, President Hoover ordered the Army to clear the area.
 
 92
-00:06:18,900 --> 00:06:23,100
+00:06:18,780 --> 00:06:22,900
 General Douglas MacArthur, the Army chief of staff, took personal command.
 
 93
-00:06:23,100 --> 00:06:26,560
+00:06:22,900 --> 00:06:26,040
 His aide was a major named Dwight Eisenhower.
 
 94
-00:06:26,560 --> 00:06:30,680
+00:06:26,040 --> 00:06:30,300
 Cavalry under Major George Patton led the advance down Pennsylvania Avenue.
 
 95
-00:06:30,680 --> 00:06:34,800
+00:06:30,300 --> 00:06:34,120
 Infantry followed with fixed bayonets, and tanks brought up the rear.
 
 96
-00:06:34,800 --> 00:06:38,560
+00:06:34,120 --> 00:06:38,260
 Soldiers put on gas masks and threw tear-gas grenades into the crowd.
 
 97
-00:06:38,560 --> 00:06:42,660
+00:06:38,260 --> 00:06:42,540
 Veterans, wives, children, and onlookers fled the fumes.
 
 98
-00:06:42,660 --> 00:06:46,220
+00:06:42,540 --> 00:06:45,980
 Troops set fire to the downtown shanties as they advanced.
 
 99
-00:06:46,220 --> 00:06:50,280
+00:06:45,980 --> 00:06:50,020
 Hoover sent word that the men should not be pursued across the Anacostia bridge.
 
 100
-00:06:50,280 --> 00:06:53,280
+00:06:50,020 --> 00:06:53,620
 MacArthur crossed anyway, after nine o'clock that night.
 
 101
-00:06:53,280 --> 00:06:58,160
+00:06:53,620 --> 00:06:58,260
 Whether he disobeyed a clear order or exceeded vague ones is still argued.
 
 102
-00:06:58,160 --> 00:07:00,800
+00:06:58,260 --> 00:07:01,020
 What happened next is not argued at all.
 
 103
-00:07:00,800 --> 00:07:04,660
+00:07:01,020 --> 00:07:04,740
 The great camp on the Anacostia Flats was cleared and burned.
 
 104
-00:07:04,660 --> 00:07:07,620
+00:07:04,740 --> 00:07:07,700
 Families fled into Maryland with whatever they could carry.
 
 105
-00:07:07,620 --> 00:07:11,300
+00:07:07,700 --> 00:07:11,500
 By morning, the Bonus Army was gone from Washington.
 
 106
-00:07:11,300 --> 00:07:16,620
+00:07:11,500 --> 00:07:16,760
 The photographs of that night, camp burning within sight of the Capitol, did lasting damage.
 
 107
-00:07:16,620 --> 00:07:20,040
+00:07:16,760 --> 00:07:19,960
 Hoover lost the election that November in a landslide.
 
 108
-00:07:20,040 --> 00:07:27,060
-The new administration quietly offered veterans places in the new Civilian Conservation Corps in nineteen thirty-three.
-
-109
-00:07:27,060 --> 00:07:31,940
-It was work and food, and thousands took it, but it was not the bonus.
-
-110
-00:07:31,940 --> 00:07:35,320
+00:07:19,960 --> 00:07:23,860
 Fourteen Senate incumbents lost their seats as well.
 
+109
+00:07:23,860 --> 00:07:30,140
+The new administration quietly offered veterans places in the new Civilian Conservation Corps in nineteen thirty-three.
+
+110
+00:07:30,140 --> 00:07:36,020
+It was work and food, and thousands took it, but it was not the bonus.
+
 111
-00:07:35,320 --> 00:07:39,300
+00:07:36,020 --> 00:07:39,960
 The veterans marched again in nineteen thirty-three, in smaller numbers.
 
 112
-00:07:39,300 --> 00:07:43,720
+00:07:39,960 --> 00:07:44,100
 The new president, Franklin Roosevelt, also opposed immediate payment.
 
 113
-00:07:43,720 --> 00:07:48,860
+00:07:44,100 --> 00:07:49,150
 He vetoed a bonus bill in nineteen thirty-five, and Congress let that veto stand.
 
 114
-00:07:48,860 --> 00:07:51,250
+00:07:49,150 --> 00:07:52,000
 But the ledger had not gone away.
 
 115
-00:07:51,250 --> 00:07:56,750
+00:07:52,000 --> 00:07:57,150
 In January nineteen thirty-six, Congress passed the Adjusted Compensation Payment Act.
 
 116
-00:07:56,750 --> 00:07:59,480
+00:07:57,150 --> 00:08:00,060
 Roosevelt vetoed it on the twenty-fourth of January.
 
 117
-00:07:59,480 --> 00:08:04,360
+00:08:00,060 --> 00:08:05,390
 This time Congress overrode him, the Senate voting seventy-six to nineteen.
 
 118
-00:08:04,360 --> 00:08:08,980
+00:08:05,390 --> 00:08:10,330
 The act became law on the twenty-seventh of January, nineteen thirty-six.
 
 119
-00:08:08,980 --> 00:08:13,710
+00:08:10,330 --> 00:08:15,250
 Certificates were exchanged for Treasury bonds that could be cashed from June that year.
 
 120
-00:08:13,710 --> 00:08:17,380
+00:08:15,250 --> 00:08:18,310
 Payments averaged about five hundred eighty dollars a man.
 
 121
-00:08:17,380 --> 00:08:22,210
+00:08:18,310 --> 00:08:23,210
 In all, nearly two billion dollars reached about three million veterans.
 
 122
-00:08:22,210 --> 00:08:26,540
+00:08:23,210 --> 00:08:27,830
 The money arrived nine years before the nineteen forty-five date on the certificates.
 
 123
-00:08:26,540 --> 00:08:30,940
+00:08:27,830 --> 00:08:32,430
 It arrived four years after Hushka and Carlson died asking for it.
 
 124
-00:08:30,940 --> 00:08:36,980
+00:08:32,430 --> 00:08:38,170
 So the debt was real, the wait was real, and the tanks were real.
 
 125
-00:08:36,980 --> 00:08:44,510
+00:08:38,170 --> 00:08:46,410
 The government paid in the end, over a president's veto, as it had promised in the beginning, over another president's veto.
 
 126
-00:08:44,510 --> 00:08:52,720
+00:08:46,410 --> 00:08:54,720
 A later generation would draw the lesson plainly: when the next war ended, benefits would be written to start at once, not in twenty years.
 
 127
-00:08:52,720 --> 00:08:57,700
+00:08:54,720 --> 00:08:59,700
 The only thing it never paid for was the night it sent soldiers against its own.
 
 128
-00:08:57,700 --> 00:09:05,510
+00:08:59,700 --> 00:09:08,130
 Next time, a man promised investors returns no honest business could earn, and for a while, the money really did arrive.
 
 129
-00:09:05,510 --> 00:09:11,700
+00:09:08,130 --> 00:09:14,960
 His name was Charles Ponzi, and his ledger balanced only as long as new money kept walking through the door.
