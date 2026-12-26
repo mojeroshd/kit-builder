@@ -1188,12 +1188,11 @@ def sha256_file(path):
 FLOOR_REENCODE_TARGETS_KBPS = (10000, 12000, 14000)
 
 
-def measure_avg_video_bitrate_kbps(dest):
-    """A file's average video bitrate in kbps, measured
-    exactly as final_gates measures the deliverable
-    (sum of video packet sizes over the video stream's
-    duration). None when the file cannot be probed —
-    callers fail closed on None."""
+def measure_video_bytes_seconds(dest):
+    """(sum of video packet bytes, video stream duration in
+    seconds) of a file — the two terms final_gates divides
+    for the deliverable's average bitrate — or None when
+    the file cannot be probed (callers fail closed)."""
     dest = Path(dest)
     pk = run(["ffprobe", "-v", "error", "-select_streams",
               "v:0", "-show_entries", "packet=size",
@@ -1211,7 +1210,40 @@ def measure_avg_video_bitrate_kbps(dest):
         return None
     if vdur <= 0:
         return None
+    return total, vdur
+
+
+def measure_avg_video_bitrate_kbps(dest):
+    """A file's average video bitrate in kbps, measured
+    exactly as final_gates measures the deliverable
+    (sum of video packet sizes over the video stream's
+    duration). None when the file cannot be probed —
+    callers fail closed on None."""
+    m = measure_video_bytes_seconds(dest)
+    if m is None:
+        return None
+    total, vdur = m
     return total * 8 / vdur / 1000.0
+
+
+def segment_weighted_kbps(measures, frames, fps):
+    """The segment-level average a joined segment carries:
+    the chunks' summed video bytes over their summed
+    duration — the same packet-bytes-over-duration
+    quantity final_gates judges on the film, at segment
+    scope. Phase 2 (2026-12-26). The duration term is the
+    LARGER of the chunks' summed stream durations and the
+    segment's plan duration (frames / fps), so the
+    estimate can only err LOW (towards a re-encode),
+    never high. Because the film is the duration-weighted
+    mean of its segments, every segment at or above the
+    floor puts the film at or above it."""
+    total_bytes = sum(b for b, _d in measures)
+    total_s = max(sum(d for _b, d in measures),
+                  frames / float(fps))
+    if total_s <= 0:
+        return None
+    return total_bytes * 8 / total_s / 1000.0
 
 
 def filler_reencode_command(src, dest, target_kbps, fps,
@@ -1312,38 +1344,83 @@ def _pmap(fn, seq):
 def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
                          seg_dims, spec=None):
     """The floor guarantee, applied per segment over the
-    plan's chunk files at `dest_for(item)`. Returns a list
-    of phase dicts (one per segment that needed the pass,
-    plus one summary phase when none did is NOT emitted —
-    silence means every segment already held the floor).
-    Raises SystemExit (failing the run closed) when a
-    chunk cannot be measured, a re-encode fails, a
-    re-encoded chunk's frames/dimensions move, or the
-    floor still does not hold at the top target."""
+    plan's chunk files at `dest_for(item)`. Returns one
+    phase dict PER SEGMENT, in segment order — the floor
+    decision is recorded even when it is a no-op
+    (decision "held": the segment's bytes are untouched)
+    as well as when the segment was re-encoded (decision
+    "reencoded"). Raises SystemExit (failing the run
+    closed) when a chunk cannot be measured, a re-encode
+    fails, a re-encoded chunk's frames/dimensions move, or
+    the floor still does not hold at the top target.
+
+    Phase 2 (2026-12-26): the floor is judged on the
+    SEGMENT-LEVEL weighted average (segment_weighted_kbps
+    — summed packet bytes over summed duration, the
+    quantity final_gates measures on the joined film),
+    not on every chunk's own average. A dark chunk inside
+    a segment whose joined average clears the floor no
+    longer triggers a whole-segment re-encode (the 685 s
+    encode floor of run 51785354102); a segment whose
+    joined average is under the floor is re-encoded
+    exactly as before (whole segment, one uniform filler
+    profile, -threads 1, bit-deterministic), and the
+    result is re-judged at segment level. The decision is
+    a pure function of the chunk bytes, so it is the same
+    on every run over the same chunks."""
     phases = []
     by_segment = {}
     for item in plan:
         by_segment.setdefault(item["segment"], []).append(item)
-    for seg_id, items in sorted(by_segment.items()):
-        # Perf (2026-12-25): the per-chunk bitrate probes
-        # and the -threads 1 re-encodes below are
-        # independent per chunk and run on a pool; every
-        # verdict and failure is identical to the serial
-        # loop (results consumed in plan order).
-        measured = {}
-        _avgs = _pmap(lambda it: measure_avg_video_bitrate_kbps(
-            Path(dest_for(it))), items)
-        for item, avg in zip(items, _avgs):
-            dest = Path(dest_for(item))
-            if avg is None:
-                raise SystemExit(
-                    f"encode floor: chunk {dest.name} cannot "
-                    f"be measured — the floor cannot be "
-                    f"guaranteed, failing closed")
-            measured[item["start"]] = avg
-        if all(a >= floor_kbps for a in measured.values()):
-            continue
+    order = sorted(by_segment)
+    # Every chunk of every segment is measured on one pool
+    # (independent probes); verdicts are consumed in plan
+    # order below, and the first unmeasurable chunk in that
+    # order refuses, exactly as the serial loop did.
+    _flat = [it for seg_id in order for it in by_segment[seg_id]]
+    _t_measure = time.perf_counter()
+    _all = _pmap(lambda it: measure_video_bytes_seconds(
+        Path(dest_for(it))), _flat)
+    _measure_s = round(time.perf_counter() - _t_measure, 3)
+    _meas_of = {}
+    for item, m in zip(_flat, _all):
+        dest = Path(dest_for(item))
+        if m is None:
+            raise SystemExit(
+                f"encode floor: chunk {dest.name} cannot "
+                f"be measured — the floor cannot be "
+                f"guaranteed, failing closed")
+        _meas_of[(item["segment"], item["start"])] = m
+    for seg_id in order:
+        items = by_segment[seg_id]
+        seg_frames = sum(it["frames"] for it in items)
+        measures = [_meas_of[(seg_id, it["start"])]
+                    for it in items]
+        measured = {it["start"]: m[0] * 8 / m[1] / 1000.0
+                    for it, m in zip(items, measures)}
+        seg_avg = segment_weighted_kbps(measures, seg_frames, fps)
+        if seg_avg is None:
+            raise SystemExit(
+                f"encode floor: segment {seg_id} has no "
+                f"measurable duration — the floor cannot be "
+                f"guaranteed, failing closed")
         before_min = min(measured.values())
+        if seg_avg >= floor_kbps:
+            phases.append({
+                "name": f"encode-floor:{seg_id}",
+                "segment": seg_id,
+                "decision": "held",
+                "basis": "segment-weighted-average",
+                "seconds": 0.0,
+                "floor_kbps": floor_kbps,
+                "segment_avg_kbps": round(seg_avg, 1),
+                "min_chunk_kbps": round(before_min, 1),
+                "chunks": len(items)})
+            print(f"encode floor: segment {seg_id}: weighted "
+                  f"average {seg_avg:.0f} kbps holds the "
+                  f"{floor_kbps:.0f} kbps floor (minimum chunk "
+                  f"{before_min:.0f} kbps) — no re-encode")
+            continue
         _floor_t0 = time.perf_counter()
         # The buffer is sized from the shortest sub-floor
         # chunk (the chunk with the least time to catch up
@@ -1351,12 +1428,15 @@ def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
         # of rate: long segments keep the quality-safe 2 s
         # buffer; a sub-second black tail cannot hold the
         # whole segment's profile hostage beyond what its
-        # own stuffing needs.
-        shortest_sub_s = min(
-            item["frames"] / fps for item in items
-            if measured[item["start"]] < floor_kbps)
+        # own stuffing needs. (A sub-floor segment always
+        # has at least one sub-floor chunk: its weighted
+        # average is a mean of the chunks' averages.)
+        _sub = [item["frames"] / fps for item in items
+                if measured[item["start"]] < floor_kbps]
+        shortest_sub_s = min(_sub) if _sub else min(
+            item["frames"] / fps for item in items)
         # Re-encode the WHOLE segment at an escalating
-        # constant rate until every chunk holds the floor.
+        # constant rate until the segment holds the floor.
         landed = None
         for target in FLOOR_REENCODE_TARGETS_KBPS:
             bufsize = int(target * max(2.0 / fps,
@@ -1391,14 +1471,17 @@ def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
                         f"{item['frames']} frames at "
                         f"{seg_dims[seg_id]} — failing closed")
                 tmp.replace(dest)
-            _after = _pmap(lambda it: measure_avg_video_bitrate_kbps(
+            _after = _pmap(lambda it: measure_video_bytes_seconds(
                 Path(dest_for(it))), items)
-            after = {item["start"]: a
-                     for item, a in zip(items, _after)}
-            if all(a is not None and a >= floor_kbps
-                   for a in after.values()):
-                landed = (target, bufsize, min(after.values()))
-                break
+            if all(m is not None for m in _after):
+                after_avg = segment_weighted_kbps(
+                    _after, seg_frames, fps)
+                if after_avg is not None \
+                        and after_avg >= floor_kbps:
+                    landed = (target, bufsize, min(
+                        m[0] * 8 / m[1] / 1000.0
+                        for m in _after), after_avg)
+                    break
         if landed is None:
             raise SystemExit(
                 f"encode floor: segment {seg_id} still "
@@ -1420,25 +1503,31 @@ def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
         phases.append({
             "name": f"encode-floor:{seg_id}",
             "segment": seg_id,
-            # Parity round (2026-12-07): the phase now
-            # carries its seconds — these re-encodes are
-            # real join-side work and the record should
-            # show what they cost, not hide them inside
-            # the join's wall time.
+            "decision": "reencoded",
+            "basis": "segment-weighted-average",
+            # Parity round (2026-12-07): the phase carries
+            # its seconds — these re-encodes are real
+            # join-side work and the record shows what
+            # they cost.
             "seconds": round(time.perf_counter()
                              - _floor_t0, 3),
             "floor_kbps": floor_kbps,
+            "segment_avg_kbps": round(seg_avg, 1),
             "min_before_kbps": round(before_min, 1),
             "target_kbps": landed[0],
             "bufsize_kbps": landed[1],
             "min_after_kbps": round(landed[2], 1),
+            "segment_avg_after_kbps": round(landed[3], 1),
             "chunks": len(items)})
-        print(f"encode floor: segment {seg_id}: minimum "
-              f"chunk average {before_min:.0f} kbps was "
-              f"below the {floor_kbps:.0f} kbps floor — "
-              f"segment re-encoded with HRD filler at "
-              f"{landed[0]} kbps; minimum now "
-              f"{landed[2]:.0f} kbps")
+        print(f"encode floor: segment {seg_id}: weighted "
+              f"average {seg_avg:.0f} kbps was below the "
+              f"{floor_kbps:.0f} kbps floor — segment "
+              f"re-encoded with HRD filler at {landed[0]} "
+              f"kbps; weighted average now "
+              f"{landed[3]:.0f} kbps")
+    if phases:
+        # the shared measurement pass, attributed once
+        phases[0]["measure_seconds"] = _measure_s
     return phases
 
 
@@ -4582,14 +4671,23 @@ def main() -> int:
         fps=fps, seg_dims=seg_dims, spec=args.spec)
     for _fp in _floor_phases:
         now_phase(record_path, _fp)
+    _reenc = [p["segment"] for p in _floor_phases
+              if p.get("decision") == "reencoded"]
     record_gate_outcomes(record_path, [{
         "gate": "encode_floor", "check_id": "encode_floor",
         "section": "", "outcome": "PASS",
-        "detail": f"every chunk measures at or above the "
+        "detail": f"every segment's weighted average video "
+                  f"bitrate measures at or above the "
                   f"{float(_floor_kbps):.0f} kbps floor "
-                  f"(spec {str(_floor_spec_sha)[:12]}…); "
-                  f"{len(_floor_phases)} segment(s) needed "
-                  f"the filler re-encode"}])
+                  f"(spec {str(_floor_spec_sha)[:12]}…; "
+                  f"basis: segment-weighted average, the "
+                  f"final_gates measurement); "
+                  f"{len(_reenc)} segment(s) needed the "
+                  f"filler re-encode"
+                  + (f" ({', '.join(_reenc)})" if _reenc
+                     else ""),
+        "decisions": {p["segment"]: p.get("decision")
+                      for p in _floor_phases}}])
 
     # Join each segment's chunks by stream copy. v2.11, W1:
     # the join first consumes every chunk's bound evidence
