@@ -345,19 +345,19 @@
    "subject": "Bonus Army -47 B.E.F., Camp Anacostia, D.C '32 LCCN2016827055 (cropped)",
    "sha256": "4f22db763633c55fdccdac0f063d550a2224768c594563f61ccb0223c3bc2747"
   },
-  "e29-c040": {
-   "file": "c040.jpg",
+  "e29-c024": {
+   "file": "c024.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Indian bonus veteran \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Bonus Army camp, Anacostia \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_36 \u2014 Black and white veterans lived and organized together in that camp.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Indian_bonus_veteran.jpg",
-   "subject": "Indian bonus veteran",
-   "sha256": "17e8e8fe4d51dd4ae56a10f1025f2d0392ed64081c67cd1d087bdcc0b4792a50"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_camp,_Anacostia.jpg",
+   "subject": "Bonus Army camp, Anacostia",
+   "sha256": "131407c3a0a7e7744fcdcfaf777c0904f047db5c031cd2603bfd35646cfb08cd"
   },
   "e29-c044": {
    "file": "c044.jpg",
@@ -371,7 +371,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Mid-Week_Pictorial_25_June_1932_Page_7.jpg",
    "subject": "Mid-Week Pictorial 25 June 1932 Page 7",
-   "sha256": "09dac4f0786992d67293c3321a3b67c926401b7d31f8b4de9abc51197ad98b98"
+   "sha256": "7f60a824e344c88905f3f8f6db9530eb2b73be64221fb5ab7ac676d0b8a513e6"
   },
   "e29-c048": {
    "file": "c048.jpg",
@@ -441,7 +441,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Midweek_Pictorial_30_July_1932_Page_22.jpg",
    "subject": "Midweek Pictorial 30 July 1932 Page 22",
-   "sha256": "ef263c61443910383393ddc780dde791ead002a9766dea90ff0f543e49abdea6"
+   "sha256": "be31f1fed482e6e55757dccfdda15b720c87a0c397d1a1136f9800b2449eaf0c"
   },
   "e29-c032": {
    "file": "c032.jpg",
@@ -581,21 +581,21 @@
    "license_provenance": "own work",
    "source_page_url": "own-work",
    "subject": "PENNSYLVANIA AVENUE \u00b7 28 JULY 1932",
-   "sha256": "2f594537cfeced4925ff40badceabed6d2e49c2bb54fe4605fc07d3869691772"
+   "sha256": "e95ef72c673fb006a180285a44ee88a696361e894409842f462fdb20651a488a"
   },
-  "e29-c049": {
-   "file": "c049.jpg",
+  "e29-c035": {
+   "file": "c035.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Pittsburgh Sun-Telegraph 1 August 1932 Page 3 \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Evictbonusarmy \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_56 \u2014 Troops set fire to the downtown shanties as they advanced.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Sun-Telegraph_1_August_1932_Page_3.jpg",
-   "subject": "Pittsburgh Sun-Telegraph 1 August 1932 Page 3",
-   "sha256": "cf713dc0492e9f8dc8cc63db0db96adb33836b7975c9e5ab7c8a77f9f0090acf"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Evictbonusarmy.jpg",
+   "subject": "Evictbonusarmy",
+   "sha256": "b203b24bc438cc1d8534367629097508b42befb8d0d55c4723e5b80edb16eb5d"
   },
   "e29-c046": {
    "file": "c046.jpg",
@@ -609,7 +609,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Midweek_Pictorial_6_August_1932_Page_8.jpg",
    "subject": "Midweek Pictorial 6 August 1932 Page 8",
-   "sha256": "1bcb1a2fefb4314e4d3817590bf51ae5e29ec00eaa507c4edc7b0f4b4b75c127"
+   "sha256": "13304793b502eaf490b8ac9f449796f34e92b51796fa6cf59fd48a363f9b6510"
   },
   "e29-c047": {
    "file": "c047.jpg",
@@ -623,7 +623,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Midweek_Pictorial_6_August_1932_Page_9.jpg",
    "subject": "Midweek Pictorial 6 August 1932 Page 9",
-   "sha256": "bce9f5ad093e463e41386f2ca97bae40467ddbf13a5056b8d09f8ea2f5c2cc11"
+   "sha256": "b2c432a93eccbec468590045df7b7d78b9b5e507611192add02e0b3d900ce84d"
   },
   "e29-c085": {
    "file": "c085.jpg",
@@ -695,19 +695,19 @@
    "subject": "Adjusted Compensation Payment Act 1936, 49 Stat. 1099 ch.32 (govinfo STATUTE-49-Pg1099)",
    "sha256": "4a964aed0cb7f8f29dc836e53052b957b0067f62db5061b963a7c4a9843e5846"
   },
-  "e29-c064": {
-   "file": "c064.jpg",
+  "e29-c061": {
+   "file": "c061.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "We want the bonus \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "W. W. Waters (Right) Now Serving Under His Opponent in Bonus Battle 1935 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_69 \u2014 It arrived four years after Hushka and Carlson died asking for it.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:We_want_the_bonus.jpg",
-   "subject": "We want the bonus",
-   "sha256": "63f489fec0bef8d9dbc4fc8341af0d98d682288f2cf44a70ad042b8d2a14d2a8"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:W._W._Waters_(Right)_Now_Serving_Under_His_Opponent_in_Bonus_Battle_1935.jpg",
+   "subject": "W. W. Waters (Right) Now Serving Under His Opponent in Bonus Battle 1935",
+   "sha256": "a8854d4e04dc1f134ab6ba41ae7ee9768de1fec54c2807c9ad980eb038a1c26b"
   },
   "e29-c081": {
    "file": "c081.jpg",
