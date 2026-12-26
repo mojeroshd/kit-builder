@@ -903,8 +903,13 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('`active wording replaced:`', decisions)
         self.assertIn('banned-string fixtures in `TOOLCHAIN/tests/test_rules_docs.py`',
                       decisions)
+        self._assert_phase2_packaging_one_title_rule()
 
-    def test_phase2_packaging_one_title_rule(self):
+    def _assert_phase2_packaging_one_title_rule(self):
+        # Helper, not a test method: the acceptance registry
+        # pins this suite's method names (front-test-boundary,
+        # front_acceptance ACCEPTED), so the check rides on
+        # test_superseded_phrases_absent_from_active_prose.
         # Phase 2 packaging (2026-12-25): STAGE_RULES P4 and the
         # production line carry the K24 story-first rule (anchor
         # + twist, <= 60 chars, no "Explained"/"What Was"), the
