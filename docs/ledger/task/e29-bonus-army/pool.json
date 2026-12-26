@@ -68,7 +68,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:111-SC-3270_-_With_the_A.E.F._in_France._Soldiers_passing_thru_a_French_village_-_NARA_-_55167924.jpg",
    "subject": "111-SC-3270 - With the A.E.F. in France. Soldiers passing thru a French village - NARA - 5",
-   "sha256": "9108744f2e1afdee8802f13455f1ff75d708c161a4030b9e6bd95cb4de2b81be"
+   "sha256": "1647928c57c2bcb84bf766513e27c31b37a0d42dce058332f7960284a45822aa"
   },
   "e29-c028": {
    "file": "c028.jpg",
@@ -110,7 +110,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:President_Calvin_Coolidge,_1924_head-and-shoulders_portrait,_facing_slightly_right_(2).jpeg",
    "subject": "President Calvin Coolidge, 1924 head-and-shoulders portrait, facing slightly right (2)",
-   "sha256": "0508574ae8977cf55262316a0a8586f7cff3eaa2a9097edd6bedcda9d5fe2400",
+   "sha256": "e93c4b5bed98dbf6b1d42a9733f5622ea092c91051a0379db0fabf4d37e75142",
    "face": {
     "x0": 0.35,
     "y0": 0.2,
@@ -189,7 +189,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_stages_huge_demonstration_at_empty_Capitol.jpg",
    "subject": "Bonus Army stages huge demonstration at empty Capitol",
-   "sha256": "c1f2ba2dba024a78e1923017c29f2844f73c0ad323ad9e56f85be23ee659de0c"
+   "sha256": "fc2025b7b800d4c6b9851202a3092e998f745221eb5cf339be299ee40214b234"
   },
   "e29-c078": {
    "file": "c078.jpg",
@@ -218,6 +218,20 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File:-50_B.E.F._Camp_Anacostia_D.C.,_D.C_'32_LCCN2016827053_(cropped).jpg",
    "subject": "-50 B.E.F. Camp Anacostia D.C., D.C '32 LCCN2016827053 (cropped)",
    "sha256": "9dd2b08ae30c25e929a8985b377c7880108c2620f7ec9315daf6a4ffb83b49b4"
+  },
+  "e29-c054": {
+   "file": "c054.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "THE CHIEF OF THE B. E. F. CONFERS WITH THE SPEAKER OF THE HOUSE WALTER W. WATERS 1932 \u2014 viewed on labelled contact sheet 2026-12-26",
+   "narration_line": "E29_26 \u2014 Hoover's answer was fiscal: the Treasury had no spare billions, and borrowing them would deepen the crisis.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:THE_CHIEF_OF_THE_B._E._F._CONFERS_WITH_THE_SPEAKER_OF_THE_HOUSE_WALTER_W._WATERS_1932.jpg",
+   "subject": "THE CHIEF OF THE B. E. F. CONFERS WITH THE SPEAKER OF THE HOUSE WALTER W. WATERS 1932",
+   "sha256": "658259e5d79ed8015b0a86c765d9137eb1f379d7da735732af78d88be916e444"
   },
   "e29-c001": {
    "file": "c001.jpg",
@@ -357,7 +371,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Mid-Week_Pictorial_25_June_1932_Page_7.jpg",
    "subject": "Mid-Week Pictorial 25 June 1932 Page 7",
-   "sha256": "9e4b0927280d9043b5d2bf17e1701aa4e5362b4ad71a4f56774f7228a56493f0"
+   "sha256": "09dac4f0786992d67293c3321a3b67c926401b7d31f8b4de9abc51197ad98b98"
   },
   "e29-c048": {
    "file": "c048.jpg",
@@ -387,19 +401,19 @@
    "subject": "Bonus Army \"HDQRS (Headquarters) Springfield, Ohio FIRST AID\" -45 B.E.F. Camp Anacostia D.",
    "sha256": "877cafda64ec76b5d0f6fd86c3ca8bcc5b7a4a3e4a67414db931eda0000b860f"
   },
-  "e29-c024": {
-   "file": "c024.jpg",
+  "e29-c031": {
+   "file": "c031.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Bonus Army camp, Anacostia \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Bonus army on Capitol lawn cph.3a00515 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_40 \u2014 For a few weeks, the capital held its breath and waited for Congress.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_camp,_Anacostia.jpg",
-   "subject": "Bonus Army camp, Anacostia",
-   "sha256": "131407c3a0a7e7744fcdcfaf777c0904f047db5c031cd2603bfd35646cfb08cd"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_army_on_Capitol_lawn_cph.3a00515.jpg",
+   "subject": "Bonus army on Capitol lawn cph.3a00515",
+   "sha256": "5d303485d3ec8010eef42c9b917e69a26bdccf93354b7aa72488aba0442fc8a9"
   },
   "e29-c067": {
    "file": "c067.jpg",
@@ -441,7 +455,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:COMMANDER-IN-CHIEF_WATERS_\u201cWe're_here_for_the_duration.\u201d_1932.jpg",
    "subject": "COMMANDER-IN-CHIEF WATERS \u201cWe're here for the duration.\u201d 1932",
-   "sha256": "cf1505027b769576a8f1970b397e624e2b683df17b22473b87f512e2d0ff6006"
+   "sha256": "a5594fbb8b4451cb79bb5f70e5a70f9b4f0918b12fd4ea816c465838c8611f78"
   },
   "e29-c043": {
    "file": "c043.jpg",
@@ -457,19 +471,19 @@
    "subject": "Mayor McCloskey & B. E. F. \u201cGod sent you here and I\u2019m sending you away.\u201d 1932",
    "sha256": "fe205f1b2beceb264c898506660767505ebcb0a952971b481f4afe161f334bf7"
   },
-  "e29-c026": {
-   "file": "c026.jpg",
+  "e29-c019": {
+   "file": "c019.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Bonus Army camp Trim \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Bonus Army Camp (4226569934) \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_47 \u2014 The government began pressing them to leave the downtown buildings.",
    "credit": "Public domain",
    "content_class": "photograph",
-   "license": "Public domain",
+   "license": "No restrictions",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_camp_Trim.jpg",
-   "subject": "Bonus Army camp Trim",
-   "sha256": "36530a24c788c237f84b5d45ceb0b2f5d7064af330dacc7ab320fc2d4d7da508"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_Camp_(4226569934).jpg",
+   "subject": "Bonus Army Camp (4226569934)",
+   "sha256": "f21a17de68147e464566539c0c5147775e2b33f5b0f63b5774b51d80ab0ed1f1"
   },
   "e29-c023": {
    "file": "c023.jpg",
@@ -511,7 +525,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Midweek_Pictorial_6_August_1932_Page_8.jpg",
    "subject": "Midweek Pictorial 6 August 1932 Page 8",
-   "sha256": "cfcbf17365a41774696586cfa9833f62c499e6eb0d3cbd8210cecbc842adc8c3"
+   "sha256": "82ac4a89999ae0fce4f4c84e91158ed31f4249308382ff59e4a98fafec4faf7d"
   },
   "e29-c083": {
    "file": "c083.jpg",
@@ -555,19 +569,33 @@
    "subject": "G\u00e9n\u00e9ral Douglas Marc Arthur, chef d'Etat major de l'arm\u00e9e am\u00e9ricaine - btv1b90360690",
    "sha256": "c1166ab0aeb2603b39f1631c9f72fca9cc390d8871b4f45a0e7c7f1ab9cf1de8"
   },
-  "e29-c035": {
-   "file": "c035.jpg",
+  "e29-map-penn": {
+   "file": "map-penn.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Evictbonusarmy \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Own-work schematic map PENNSYLVANIA AVENUE \u00b7 28 JULY 1932 viewed on contact sheet",
+   "narration_line": "E29_54 \u2014 Cavalry under Major George Patton led the advance down Pennsylvania Avenue.",
+   "credit": "Time and Ledger graphic",
+   "content_class": "diagram",
+   "license": "generated in house",
+   "license_provenance": "own work",
+   "source_page_url": "own-work",
+   "subject": "PENNSYLVANIA AVENUE \u00b7 28 JULY 1932",
+   "sha256": "2f594537cfeced4925ff40badceabed6d2e49c2bb54fe4605fc07d3869691772"
+  },
+  "e29-c049": {
+   "file": "c049.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Pittsburgh Sun-Telegraph 1 August 1932 Page 3 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_56 \u2014 Troops set fire to the downtown shanties as they advanced.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Evictbonusarmy.jpg",
-   "subject": "Evictbonusarmy",
-   "sha256": "b203b24bc438cc1d8534367629097508b42befb8d0d55c4723e5b80edb16eb5d"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Sun-Telegraph_1_August_1932_Page_3.jpg",
+   "subject": "Pittsburgh Sun-Telegraph 1 August 1932 Page 3",
+   "sha256": "e30cb75d51a44eec2df06d23392bedf885c60f617ac50b8572380f2c8d325b39"
   },
   "e29-c046": {
    "file": "c046.jpg",
@@ -609,7 +637,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Midweek_Pictorial_6_August_1932_Page_8.jpg",
    "subject": "Midweek Pictorial 6 August 1932 Page 8",
-   "sha256": "2bb9a8dd025628786c036a9c90faf5ce625416eda91f8556cb9d2e6a5bbd2dc5"
+   "sha256": "db2b045cfc29e36ef6faab0954fbc8f28e577c824e36232f238d67685fe12d21"
   },
   "e29-c058": {
    "file": "c058.jpg",
@@ -699,15 +727,15 @@
    "file": "c079.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Charles Ponzi \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Chas. Ponzi LCCN2014711137 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_72 \u2014 Next time, a man promised investors returns no honest business could earn, and for a while, the money really did arrive.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Charles_Ponzi.jpg",
-   "subject": "Charles Ponzi",
-   "sha256": "319d2d1b02c2130a69b90dbd4d24eb645f7947ce421d986863398f57c2629b35"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Chas._Ponzi_LCCN2014711137.jpg",
+   "subject": "Chas. Ponzi LCCN2014711137",
+   "sha256": "3be285c1fa1d01d58fea1f8d97f5c68ba7794693d3a730d88881d199c364883e"
   }
  }
 }

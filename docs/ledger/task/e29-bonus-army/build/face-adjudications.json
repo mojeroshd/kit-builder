@@ -5868,5 +5868,51 @@
   "by": "Muse (E29 fix r2, 2026-12-26)",
   "note": "Viewed all72 sheet still E29_71 2026-12-26: crowd/newspaper carrier, no single subject face as zoom target; plate does not cover a subject face.",
   "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E29_54",
+  "kind": "no_face",
+  "by": "Muse (E29 r1 preflight, 2026-12-26)",
+  "note": "Viewed still E29_54 2026-12-26: own-work Pennsylvania Avenue basemap diagram, no faces.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E29_60",
+  "kind": "manual_face",
+  "face": [
+   830,
+   190,
+   110,
+   140
+  ],
+  "by": "Muse (E29 r1 preflight, 2026-12-26)",
+  "note": "Viewed asset c085.jpg (1600x900) 2026-12-26: refugee family member face registered manually in asset pixels; top plate does not cover it.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E29_60",
+  "kind": "manual_face",
+  "face": [
+   1070,
+   320,
+   170,
+   240
+  ],
+  "by": "Muse (E29 r1 preflight, 2026-12-26)",
+  "note": "Viewed asset c085.jpg (1600x900) 2026-12-26: refugee family member face registered manually in asset pixels; top plate does not cover it.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E29_60",
+  "kind": "manual_face",
+  "face": [
+   970,
+   560,
+   90,
+   90
+  ],
+  "by": "Muse (E29 r1 preflight, 2026-12-26)",
+  "note": "Viewed asset c085.jpg (1600x900) 2026-12-26: refugee family member face registered manually in asset pixels; top plate does not cover it.",
+  "expires": "2027-01-31"
  }
 ]
