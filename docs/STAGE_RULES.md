@@ -140,6 +140,71 @@ it unblocks.
 - D15 — Keep text-page flat backing at or under 40% of runtime: a pool text page (document) used as backing under any template other than DocPage counts as flat backing, a DocPage subject treatment does not, and the mix is read from the `asset_mix` section of the preflight record bound into the stage record the same way as D6 (a missing binding or mix is BLOCKED); the only exception is a row of the exceptions register waiving D15 for this episode's scene_sample stage. D15 is advisory at the seal for every open entry, not stage-blocking (era deletion family 5) — the mix still measures and reports through the gating producer. [machine] Source: owner ruling, 2026-11-24 (asset-mix gate); docs/DECISIONS.md, 2026-11-24 (asset-mix gate D15).
 - D16 — Run the fresh-eyes factual viewer pass on the DELIVERED FILM (six-gate item 20, Episode 22 onward core; earlier eras advisory): an agent that did not build the episode reads the finished film against the intent records (locked text, claim ledger, series catalogue, production queue) and verifies every on-screen date, figure and name and the EndCard promise; the scene_sample entry carries `factual_review` {`file_sha256` equal to the delivered film's SHA-256 — never samples.mp4 or the scene_sample artifact — `routes`, `triage_ref`} with the triage-resolution hash-binding mechanism (the triage_ref must resolve to the real structured triage file; entries sealed by the current tooling also store `triage_sha256`). Seal order: (1) seal scene_sample before the render — D16 is INCOMPLETE/advisory there, a sample-bound pass satisfies nothing; (2) render the film; (3) re-record scene_sample with the factual review bound to the delivered film hash; (4) seal full_render, then final_package — D16 is core at both. After a re-render, refresh the dependent seals as a consistent set in the same stage order (scene_sample with D16 re-bound to the new film, then full_render, then final_package); verification refuses the mixed intermediate state until the set is refreshed. Applies to every open entry (closed packets hash-only). [machine] Source: the cold-review skill (fresh-eyes factual viewer pass, 2026-12-04); six-gate item 20 (2026-12-19); seal-refresh order CodeRabbit 6430690138 (2026-12-20).
 
+### Shot-list hard gates from Episode 29 (template diversity, silent EndCard)
+
+Operational copy of docs/RULES.md [S24] (Phase 2 sections 2 and 5,
+2026-12-26; docs/DECISIONS.md). These are pre-render checks in
+`TOOLCHAIN/FROZEN_FORMAT_V1/tools/validate_shotlist.py`
+(`check_template_diversity`, `check_silent_endcard`); they run
+wherever the validator runs (the scene station's preflight
+included), report on the core check ids
+`validator.template_contracts` and
+`validator.narration_coverage_tiling`, and block (exit 1).
+Episodes 1-28 are closed and never re-judged; the gates bind every
+shotlist from Episode 29. They add to, and never replace or weaken,
+the mandatory 4-account review protocol (pre-render and
+post-render; HANDOFF.md section 4 is its one statement), and they
+do not touch the music balance.
+
+- Template diversity — over the non-EndCard shots:
+  PhotoCard/PhotoFull at most 70%; at least one animated template;
+  any single animated template at most 8 uses per episode and at
+  most 25% of the non-photo shots; never two KineticStatement shots
+  back to back; an episode carrying numeric, financial or
+  statistical claims uses at least 4 distinct animated templates.
+  An episode carries such claims when any shot uses a number or
+  chart template, any shot's props display a figure or bind a claim
+  id, any claim-ledger row designates a value (claim_value column or
+  designations sidecar), or any narration cue speaks money, a
+  percentage or a million/billion/trillion scale. The animated
+  templates are the src/templates.tsx registry's kept templates
+  minus PhotoCard, PhotoFull and EndCard: AnimatedLineChart,
+  LineChart, DualLineChart2, SlopeChart2, ShareDonut2, UnitGrid2,
+  MoneyFlow2, WaterfallChart2, TimeBreakdown2, AreaCompare,
+  TimelineChart2, NumberCard, NumberCard2, DocPage, QuoteCard,
+  MapShot, KineticStatement. BarChart (banned from Episode 13) and
+  the superseded originals (refused from Episode 14) never count.
+- Silent EndCard — every episode ends on a silent EndCard: the last
+  shot is an EndCard, no EndCard carries cue_ids, and the EndCard
+  starts at least 0.8 s after the last spoken word ends in the
+  sealed narration alignment (`narration-alignment.json`, token and
+  atom `end`). Pad the final cue's span with that silence so the
+  last narrated shot ends there. An alignment that cannot measure
+  the last word (absent, or its final token untimed) is INCOMPLETE,
+  never a pass.
+
+Data-to-template map — which data goes to which template:
+
+| Data the line carries | Template |
+|---|---|
+| one series over time | AnimatedLineChart (drawn on its spoken beats) or LineChart |
+| two series diverging or converging | DualLineChart2 |
+| before and after per named item | SlopeChart2 |
+| shares of one whole | ShareDonut2 |
+| an x-of-100 proportion in units | UnitGrid2 |
+| money moving between named parties | MoneyFlow2 |
+| a total built up or drawn down step by step | WaterfallChart2 |
+| how a period or total splits over time | TimeBreakdown2 |
+| two magnitudes compared as areas | AreaCompare |
+| dated events in sequence | TimelineChart2 |
+| one headline figure counting against a comparison anchor | NumberCard2 (NumberCard for a static figure) |
+| a document is the evidence | DocPage |
+| verbatim words are the evidence | QuoteCard |
+| geography, a route or a region | MapShot |
+| a claim with no number, place or document (only with a qualifying event) | KineticStatement |
+| the named person, place or object | PhotoCard or PhotoFull (70% cap) |
+| the next episode's question | EndCard (silent, last) |
+
 ## Full render (state stage: full_render)
 
 - F1 — Run the full render only after the scene station's checks pass, with the recorded scene sample verified against the episode state (boundary: docs/RULES.md C17, its single home). [machine] Source: docs/RULES.md [C17]; docs/RULES.md [S29]. WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.
