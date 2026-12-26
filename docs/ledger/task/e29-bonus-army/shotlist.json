@@ -197,7 +197,7 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "CAVALRY AND INFANTRY",
+     "text": "POLICE SHOT TWO THAT DAY",
      "reveal": [
       0.1,
       0.5
@@ -337,7 +337,7 @@
       {
        "from": "1932",
        "to": "1933",
-       "label": "BAYONETS AND BURNING",
+       "label": "BAYONETS GAS BURNING",
        "cue": "E29_008",
        "anchor": "bayonets, gas, and a burning camp",
        "anchor_onset_s": 2.9,
@@ -349,6 +349,23 @@
        "reveal": [
         2.9,
         3.6
+       ]
+      },
+      {
+       "from": "1932",
+       "to": "1933",
+       "label": "BURNING CAMP 1932",
+       "cue": "E29_008",
+       "anchor": "burning camp",
+       "anchor_onset_s": 4.46,
+       "sync": {
+        "cue": "E29_008",
+        "word": "burning",
+        "onset_s": 4.46
+       },
+       "reveal": [
+        4.46,
+        5.16
        ]
       },
       {
@@ -369,43 +386,9 @@
        ]
       },
       {
-       "from": "1932",
-       "to": "1933",
-       "label": "BURNING CAMP GAS",
-       "cue": "E29_008",
-       "anchor": "gas, and a burning camp",
-       "anchor_onset_s": 3.86,
-       "sync": {
-        "cue": "E29_008",
-        "word": "gas",
-        "onset_s": 3.86
-       },
-       "reveal": [
-        3.86,
-        4.56
-       ]
-      },
-      {
-       "from": "1932",
-       "to": "1936",
-       "label": "STORY OF THAT DEBT",
-       "cue": "E29_009",
-       "anchor": "story of how that debt",
-       "anchor_onset_s": 6.28,
-       "sync": {
-        "cue": "E29_009",
-        "word": "story",
-        "onset_s": 6.28
-       },
-       "reveal": [
-        6.28,
-        6.98
-       ]
-      },
-      {
        "from": "1936",
        "to": "1937",
-       "label": "ANOTHER VETO",
+       "label": "ANOTHER VETO BEATEN",
        "cue": "E29_009",
        "anchor": "another president's veto",
        "anchor_onset_s": 10.4,
@@ -465,7 +448,7 @@
     },
     "card": {
      "title": "THE FIRST WORLD WAR",
-     "subline": "SERVED OVERSEAS",
+     "subline": "A.E.F. IN FRANCE",
      "reveal": [
       0.1,
       0.8
@@ -473,9 +456,9 @@
      "out": 6.42
     }
    },
-   "asset_id": "e29-c019",
+   "asset_id": "e29-c075",
    "asset": {
-    "file": "c019.jpg"
+    "file": "c075.jpg"
    },
    "credit": "Public domain"
   },
@@ -636,8 +619,8 @@
      "y": 0.2
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
@@ -829,8 +812,8 @@
        ]
       },
       {
-       "from": "1945",
-       "to": "1946",
+       "from": "1924",
+       "to": "1945",
        "label": "BORE INTEREST",
        "cue": "E29_025",
        "anchor": "certificate bore interest",
@@ -846,11 +829,11 @@
        ]
       },
       {
-       "from": "1945",
-       "to": "1946",
-       "label": "DIED FIRST",
+       "from": "1924",
+       "to": "1945",
+       "label": "DIED: FAMILY PAID",
        "cue": "E29_026",
-       "anchor": "veteran died first",
+       "anchor": "died first, the money went to his family",
        "anchor_onset_s": 4.957,
        "sync": {
         "cue": "E29_026",
@@ -860,23 +843,6 @@
        "reveal": [
         4.957,
         5.66
-       ]
-      },
-      {
-       "from": "1945",
-       "to": "1946",
-       "label": "MONEY TO FAMILY",
-       "cue": "E29_026",
-       "anchor": "money went to his family",
-       "anchor_onset_s": 5.997,
-       "sync": {
-        "cue": "E29_026",
-        "word": "money",
-        "onset_s": 5.997
-       },
-       "reveal": [
-        5.997,
-        6.7
        ]
       }
      ],
@@ -888,7 +854,7 @@
     },
     "source": "Adjusted service certificates",
     "title": {
-     "text": "CERTIFICATE DUE 1945",
+     "text": "NOT REDEEMABLE UNTIL 1945",
      "reveal": [
       0.1,
       0.4
@@ -939,12 +905,12 @@
      "nodes": [
       {
        "text": "BITTER NAME",
-       "sub": "TOMBSTONE BONUS",
+       "sub": "VETERANS NAMED IT",
        "icon": "bank"
       },
       {
        "text": "TOMBSTONE BONUS",
-       "sub": "VETERANS CALLED IT",
+       "sub": "PAPER, NOT CASH",
        "icon": "bank"
       },
       {
@@ -1285,8 +1251,8 @@
      "tyTo": 0
     },
     "card": {
-     "title": "HOOVER VETOED IT TOO",
-     "subline": "OVERRIDDEN A DAY LATER",
+     "title": "OVERRIDDEN A DAY LATER",
+     "subline": "HOOVER VETOED \u00b7 LOANS WENT OUT",
      "anchor": "top",
      "reveal": [
       0.1,
@@ -1412,13 +1378,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.22
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1431,9 +1397,9 @@
      "out": 7.4
     }
    },
-   "asset_id": "e29-c054",
+   "asset_id": "e29-c078",
    "asset": {
-    "file": "c054.jpg"
+    "file": "c078.jpg"
    },
    "credit": "Public domain"
   },
@@ -1463,8 +1429,8 @@
      "tyTo": 0
     },
     "card": {
-     "title": "HOOVER'S ANSWER WAS FISCAL",
-     "subline": "NO SPARE BILLIONS",
+     "title": "THE DEBT EXISTED",
+     "subline": "NOT THE QUESTION ANYMORE",
      "reveal": [
       0.1,
       0.8
@@ -1490,54 +1456,87 @@
      "E29_048"
     ]
    },
-   "template": "QuoteCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "HUNGER DOES NOT WAIT",
+     "groups": [
+      {
+       "text": "HUNGER DOES NOT WAIT",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      10.34
+     ],
+     "out": 10.59,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.2
+     "y": 0.4
     },
-    "faces": {
-     "aspect": 1.5,
-     "boxes": [
+    "diagram": {
+     "layout": "chain",
+     "title": "TWO ANSWERS",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
       {
-       "x0": 0.78,
-       "y0": 0.25,
-       "x1": 0.9,
-       "y1": 0.55
+       "text": "HOOVER'S ANSWER",
+       "sub": "NO SPARE BILLIONS",
+       "icon": "bank"
+      },
+      {
+       "text": "DEEPENS THE CRISIS",
+       "sub": "TREASURY WARNING",
+       "icon": "bank"
+      },
+      {
+       "text": "ALREADY THEIRS",
+       "sub": "VETERANS' ANSWER",
+       "icon": "bank"
       }
-     ]
-    },
-    "quote": {
-     "text": "hunger does not wait",
-     "zone": "lower",
-     "reveal": [
-      0.35,
-      0.75
      ],
-     "out": 10.74
-    },
-    "attribution": {
-     "text": "VETERANS \u00b7 1932",
-     "reveal": [
-      0.35,
-      0.75
+     "steps": [
+      0.217,
+      4.077,
+      7.777
      ],
-     "out": 10.74
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 0
+     "step_anchors": [
+      {
+       "cue": "E29_047",
+       "word": "answer",
+       "onset_s": 0.217
+      },
+      {
+       "cue": "E29_047",
+       "word": "deepen",
+       "onset_s": 4.077
+      },
+      {
+       "cue": "E29_048",
+       "word": "already",
+       "onset_s": 7.777
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.077
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 7.777
+      }
+     ],
+     "out": 10.59
     }
-   },
-   "asset_id": "e29-c011",
-   "asset": {
-    "file": "c011.jpg"
-   },
-   "credit": "Public domain"
+   }
   },
   {
    "shot_id": "E29_27",
@@ -1604,20 +1603,16 @@
     "path": {
      "points": [
       [
-       0.14,
-       0.72
+       0.0771,
+       0.1844
       ],
       [
-       0.39,
-       0.47
+       0.6379,
+       0.3193
       ],
       [
-       0.64,
-       0.58
-      ],
-      [
-       0.86,
-       0.33
+       0.8074,
+       0.4296
       ]
      ],
      "reveal": [
@@ -1635,9 +1630,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleTo": 1.07,
+     "txFrom": -2,
+     "txTo": 2,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -1862,9 +1857,9 @@
      "out": 6.76
     }
    },
-   "asset_id": "e29-c014",
+   "asset_id": "e29-c025",
    "asset": {
-    "file": "c014.jpg"
+    "file": "c025.jpg"
    },
    "credit": "Public domain"
   },
@@ -1892,20 +1887,16 @@
     "path": {
      "points": [
       [
-       0.14,
-       0.72
+       0.5333,
+       0.4552
       ],
       [
-       0.39,
-       0.47
+       0.5759,
+       0.4828
       ],
       [
-       0.64,
-       0.58
-      ],
-      [
-       0.86,
-       0.33
+       0.6333,
+       0.5793
       ]
      ],
      "reveal": [
@@ -1923,9 +1914,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleTo": 1.07,
+     "txFrom": -2,
+     "txTo": 2,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -2034,19 +2025,19 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.2
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
     "card": {
      "title": "EMPTY BUILDINGS DOWNTOWN",
-     "subline": "SLATED FOR DEMOLITION",
+     "subline": "DEMOLITION ROW \u00b7 PENN. AVE",
      "anchor": "top",
      "reveal": [
       0.1,
@@ -2055,9 +2046,9 @@
      "out": 5.08
     }
    },
-   "asset_id": "e29-c023",
+   "asset_id": "e29-c044",
    "asset": {
-    "file": "c023.jpg"
+    "file": "c044.jpg"
    },
    "credit": "Public domain"
   },
@@ -2081,9 +2072,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2197,80 +2188,48 @@
      "E29_071"
     ]
    },
-   "template": "TimelineChart2",
+   "template": "NumberCard2",
    "props": {
-    "chart": {
-     "axis": {
-      "from": "1932-06",
-      "to": "1932-07"
-     },
-     "events": [
-      {
-       "from": "1932-06",
-       "to": "1932-07",
-       "label": "HOUSE PASSED IT",
-       "cue": "E29_070",
-       "anchor": "house passed",
-       "anchor_onset_s": 2.858,
-       "sync": {
-        "cue": "E29_070",
-        "word": "house",
-        "onset_s": 2.858
-       },
-       "reveal": [
-        2.858,
-        3.56
-       ]
-      },
-      {
-       "from": "1932-06",
-       "to": "1932-07",
-       "label": "VOTE TWO HUNDRED",
-       "cue": "E29_071",
-       "anchor": "vote was two hundred eleven",
-       "anchor_onset_s": 4.858,
-       "sync": {
-        "cue": "E29_071",
-        "word": "vote",
-        "onset_s": 4.858
-       },
-       "reveal": [
-        4.858,
-        5.56
-       ]
-      },
-      {
-       "from": "1932-06",
-       "to": "1932-07",
-       "label": "PATMAN BILL PASSED",
-       "cue": "E29_070",
-       "anchor": "house passed patman's bill",
-       "anchor_onset_s": 3.058,
-       "sync": {
-        "cue": "E29_070",
-        "word": "passed",
-        "onset_s": 3.058
-       },
-       "reveal": [
-        3.058,
-        3.76
-       ]
-      }
-     ],
-     "reveal": [
-      0.1,
-      3.0
-     ],
-     "out": 8.4
-    },
-    "source": "House vote 15 June 1932",
-    "title": {
-     "text": "HOUSE PASSED \u00b7 211 TO 176",
+    "caption": {
+     "text": "HOUSE PASSED 211 TO 176",
      "reveal": [
       0.1,
       0.4
      ],
      "out": 8.4
+    },
+    "value": {
+     "text": "211",
+     "claim": "C11",
+     "reveal": [
+      2.858,
+      3.06
+     ],
+     "out": 8.4,
+     "sync": {
+      "cue": "E29_070",
+      "word": "house"
+     }
+    },
+    "label": {
+     "text": "HOUSE PASSED 211 TO 176",
+     "reveal": [
+      2.858,
+      3.06
+     ],
+     "out": 8.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
     }
    }
   },
@@ -2341,8 +2300,8 @@
      "tyTo": 0
     },
     "card": {
-     "title": "HOOVER PROMISED A VETO",
-     "subline": "FINANCE COMMITTEE URGED DEFEAT",
+     "title": "DRIVE ON CONGRESS",
+     "subline": "HOOVER PROMISED A VETO",
      "anchor": "top",
      "reveal": [
       0.1,
@@ -2351,9 +2310,9 @@
      "out": 5.3
     }
    },
-   "asset_id": "e29-c044",
+   "asset_id": "e29-c045",
    "asset": {
-    "file": "c044.jpg"
+    "file": "c045.jpg"
    },
    "credit": "Public domain"
   },
@@ -2475,15 +2434,14 @@
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.12,
-     "txFrom": -4,
-     "txTo": 4,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
     "card": {
      "title": "MANY DRIFTED HOME",
      "subline": "THOUSANDS STAYED",
-     "anchor": "top",
      "reveal": [
       0.1,
       0.8
@@ -2491,9 +2449,9 @@
      "out": 7.44
     }
    },
-   "asset_id": "e29-c031",
+   "asset_id": "e29-c043",
    "asset": {
-    "file": "c031.jpg"
+    "file": "c043.jpg"
    },
    "credit": "Public domain"
   },
@@ -2552,87 +2510,34 @@
      "E29_084"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "AN ARGUMENT OVER GROUND",
-     "groups": [
-      {
-       "text": "AN ARGUMENT OVER GROUND",
-       "at": 0.35
-      }
-     ],
-     "zone": "center",
-     "reveal": [
-      0.05,
-      13.74
-     ],
-     "out": 14.14,
-     "headline": true
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "MONEY, THEN GROUND",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "MONEY TO GROUND",
-       "sub": "ARGUMENT CHANGED",
-       "icon": "bank"
-      },
-      {
-       "text": "BUILDINGS UNSAFE",
-       "sub": "OFFICIALS WARNED",
-       "icon": "bank"
-      },
-      {
-       "text": "WANTED INVISIBLE",
-       "sub": "BEFORE WANTED PAID",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      1.438,
-      6.338,
-      11.698
-     ],
-     "step_anchors": [
-      {
-       "cue": "E29_082",
-       "word": "money",
-       "onset_s": 1.438
-      },
-      {
-       "cue": "E29_083",
-       "word": "unsafe",
-       "onset_s": 6.338
-      },
-      {
-       "cue": "E29_084",
-       "word": "invisible",
-       "onset_s": 11.698
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 6.338
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 11.698
-      }
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "AN ARGUMENT OVER GROUND",
+     "reveal": [
+      0.1,
+      0.5
      ],
      "out": 14.14
     }
-   }
+   },
+   "asset_id": "e29-c023",
+   "asset": {
+    "file": "c023.jpg"
+   },
+   "credit": "Public domain"
   },
   {
    "shot_id": "E29_49",
@@ -2662,6 +2567,7 @@
     "card": {
      "title": "CLEARED BY FORCE",
      "subline": "UNLIKE A CERTIFICATE",
+     "anchor": "top",
      "reveal": [
       0.1,
       0.8
@@ -2669,9 +2575,9 @@
      "out": 5.04
     }
    },
-   "asset_id": "e29-c064",
+   "asset_id": "e29-c006",
    "asset": {
-    "file": "c064.jpg"
+    "file": "c006.jpg"
    },
    "credit": "Public domain"
   },
@@ -2691,13 +2597,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.2
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.12,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2711,9 +2617,9 @@
      "out": 9.26
     }
    },
-   "asset_id": "e29-c061",
+   "asset_id": "e29-c084",
    "asset": {
-    "file": "c061.jpg"
+    "file": "c084.jpg"
    },
    "credit": "Public domain"
   },
@@ -2753,9 +2659,9 @@
      "out": 11.26
     }
    },
-   "asset_id": "e29-c059",
+   "asset_id": "e29-c083",
    "asset": {
-    "file": "c059.jpg"
+    "file": "c083.jpg"
    },
    "credit": "Public domain"
   },
@@ -2774,20 +2680,19 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.2
     },
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.12,
-     "txFrom": -4,
-     "txTo": 4,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
     "card": {
      "title": "HOOVER ORDERED THE ARMY",
      "subline": "CLEAR THE AREA",
-     "anchor": "top",
      "reveal": [
       0.1,
       0.8
@@ -2795,9 +2700,9 @@
      "out": 4.24
     }
    },
-   "asset_id": "e29-c045",
+   "asset_id": "e29-c039",
    "asset": {
-    "file": "c045.jpg"
+    "file": "c039.jpg"
    },
    "credit": "Public domain"
   },
@@ -2883,7 +2788,24 @@
       {
        "from": "1932-07",
        "to": "1932-08",
-       "label": "FIXED BAYONETS",
+       "label": "PENNSYLVANIA AVENUE",
+       "cue": "E29_094",
+       "anchor": "advance down pennsylvania avenue",
+       "anchor_onset_s": 2.817,
+       "sync": {
+        "cue": "E29_094",
+        "word": "pennsylvania",
+        "onset_s": 2.817
+       },
+       "reveal": [
+        2.817,
+        3.52
+       ]
+      },
+      {
+       "from": "1932-07",
+       "to": "1932-08",
+       "label": "BAYONETS FIXED",
        "cue": "E29_095",
        "anchor": "infantry followed with fixed bayonets",
        "anchor_onset_s": 4.257,
@@ -2900,24 +2822,7 @@
       {
        "from": "1932-07",
        "to": "1932-08",
-       "label": "GEORGE PATTON",
-       "cue": "E29_094",
-       "anchor": "major george patton",
-       "anchor_onset_s": 0.717,
-       "sync": {
-        "cue": "E29_094",
-        "word": "george",
-        "onset_s": 0.717
-       },
-       "reveal": [
-        0.717,
-        1.42
-       ]
-      },
-      {
-       "from": "1932-07",
-       "to": "1932-08",
-       "label": "TANKS BROUGHT REAR",
+       "label": "TANKS AT THE REAR",
        "cue": "E29_095",
        "anchor": "tanks brought up the rear",
        "anchor_onset_s": 6.497,
@@ -2961,36 +2866,87 @@
      "E29_097"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "FLED THE FUMES",
+     "groups": [
+      {
+       "text": "FLED THE FUMES",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      8.02
+     ],
+     "out": 8.42,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "GAS MASKS \u00b7 TEAR GAS",
-     "subline": "FLED THE FUMES",
-     "anchor": "top",
-     "reveal": [
-      0.1,
-      0.8
+    "diagram": {
+     "layout": "chain",
+     "title": "28 JULY \u00b7 THE ADVANCE",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "SOLDIERS ADVANCED",
+       "sub": "28 JULY 1932",
+       "icon": "bank"
+      },
+      {
+       "text": "GAS MASKS ON",
+       "sub": "TEAR-GAS GRENADES",
+       "icon": "bank"
+      },
+      {
+       "text": "TEAR GAS THROWN",
+       "sub": "INTO THE CROWD",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.05,
+      0.777,
+      1.737
+     ],
+     "step_anchors": [
+      {
+       "cue": "E29_096",
+       "word": "soldiers",
+       "onset_s": 0.05
+      },
+      {
+       "cue": "E29_096",
+       "word": "gas",
+       "onset_s": 0.777
+      },
+      {
+       "cue": "E29_096",
+       "word": "threw",
+       "onset_s": 1.737
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 0.777
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 1.737
+      }
      ],
      "out": 8.42
     }
-   },
-   "asset_id": "e29-c006",
-   "asset": {
-    "file": "c006.jpg"
-   },
-   "credit": "Public domain"
+   }
   },
   {
    "shot_id": "E29_56",
@@ -3027,9 +2983,9 @@
      "out": 3.44
     }
    },
-   "asset_id": "e29-c047",
+   "asset_id": "e29-c035",
    "asset": {
-    "file": "c047.jpg"
+    "file": "c035.jpg"
    },
    "credit": "Public domain"
   },
@@ -3075,17 +3031,17 @@
      "nodes": [
       {
        "text": "HOOVER SENT WORD",
-       "sub": "DO NOT PURSUE",
+       "sub": "TO MacARTHUR",
        "icon": "bank"
       },
       {
-       "text": "DO NOT PURSUE",
-       "sub": "ACROSS BRIDGE",
+       "text": "NO PURSUIT ORDER",
+       "sub": "ACROSS THE BRIDGE",
        "icon": "bank"
       },
       {
        "text": "CROSSED ANYWAY",
-       "sub": "AFTER NINE",
+       "sub": "AFTER 9 P.M.",
        "icon": "bank"
       }
      ],
@@ -3162,7 +3118,7 @@
      "x1": 1,
      "y1": 1
     },
-    "docAspect": 0.7435,
+    "docAspect": 2.1695,
     "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
    },
    "asset_id": "e29-c046",
@@ -3198,7 +3154,7 @@
     },
     "card": {
      "title": "CAMP CLEARED AND BURNED",
-     "subline": "ANACOSTIA FLATS",
+     "subline": "IN THE CAPITOL SHADOW",
      "reveal": [
       0.1,
       0.8
@@ -3206,9 +3162,9 @@
      "out": 3.72
     }
    },
-   "asset_id": "e29-c051",
+   "asset_id": "e29-c047",
    "asset": {
-    "file": "c051.jpg"
+    "file": "c047.jpg"
    },
    "credit": "Public domain"
   },
@@ -3247,9 +3203,9 @@
      "out": 6.76
     }
    },
-   "asset_id": "e29-c034",
+   "asset_id": "e29-c085",
    "asset": {
-    "file": "c034.jpg"
+    "file": "c085.jpg"
    },
    "credit": "Public domain"
   },
@@ -3280,7 +3236,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "BURNING WITHIN SIGHT",
+     "title": "THE CAMP BURNED",
      "subline": "HOOVER LOST IN NOVEMBER",
      "reveal": [
       0.1,
@@ -3316,15 +3272,15 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.12,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
      "tyFrom": 0,
      "tyTo": 0
     },
     "card": {
      "title": "WORK AND FOOD OFFERED",
-     "subline": "NOT THE BONUS",
+     "subline": "CCC CAMPS \u00b7 1933",
      "reveal": [
       0.1,
       0.8
@@ -3332,9 +3288,9 @@
      "out": 16.06
     }
    },
-   "asset_id": "e29-c009",
+   "asset_id": "e29-c080",
    "asset": {
-    "file": "c009.jpg"
+    "file": "c080.jpg"
    },
    "credit": "Public domain"
   },
@@ -3402,7 +3358,7 @@
       {
        "from": "1935",
        "to": "1936",
-       "label": "VETOED BILL 1935",
+       "label": "VETOED BONUS BILL",
        "cue": "E29_113",
        "anchor": "vetoed a bonus bill",
        "anchor_onset_s": 0.117,
@@ -3414,23 +3370,6 @@
        "reveal": [
         0.117,
         0.82
-       ]
-      },
-      {
-       "from": "1936",
-       "to": "1937",
-       "label": "LEDGER NOT GONE",
-       "cue": "E29_114",
-       "anchor": "ledger had not gone",
-       "anchor_onset_s": 5.335,
-       "sync": {
-        "cue": "E29_114",
-        "word": "ledger",
-        "onset_s": 5.335
-       },
-       "reveal": [
-        5.335,
-        6.04
        ]
       },
       {
@@ -3448,6 +3387,23 @@
        "reveal": [
         2.715,
         3.42
+       ]
+      },
+      {
+       "from": "1936",
+       "to": "1937",
+       "label": "LEDGER NOT GONE",
+       "cue": "E29_114",
+       "anchor": "ledger had not gone",
+       "anchor_onset_s": 5.335,
+       "sync": {
+        "cue": "E29_114",
+        "word": "ledger",
+        "onset_s": 5.335
+       },
+       "reveal": [
+        5.335,
+        6.04
        ]
       }
      ],
@@ -3483,7 +3439,7 @@
    "template": "DocPage",
    "props": {
     "caption": {
-     "text": "PAYMENT ACT \u00b7 JANUARY 1936",
+     "text": "PAYMENT ACT \u00b7 27 JANUARY 1936",
      "reveal": [
       0.1,
       0.5
@@ -3503,12 +3459,12 @@
      "x1": 1,
      "y1": 1
     },
-    "docAspect": 1.3625,
+    "docAspect": 1.7778,
     "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
    },
-   "asset_id": "e29-c065",
+   "asset_id": "e29-c082",
    "asset": {
-    "file": "c065.jpg"
+    "file": "c082.jpg"
    },
    "credit": "Public domain"
   },
@@ -3705,9 +3661,9 @@
      "out": 10.34
     }
    },
-   "asset_id": "e29-c062",
+   "asset_id": "e29-c064",
    "asset": {
-    "file": "c062.jpg"
+    "file": "c064.jpg"
    },
    "credit": "Public domain"
   },
@@ -3752,17 +3708,17 @@
      "nodes": [
       {
        "text": "PAID IN THE END",
-       "sub": "OVER A VETO",
+       "sub": "VETO BEATEN \u00b7 1936",
        "icon": "bank"
       },
       {
        "text": "PROMISED AT START",
-       "sub": "OVER A VETO",
+       "sub": "VETO BEATEN \u00b7 1924",
        "icon": "bank"
       },
       {
        "text": "BEGINNING PROMISE",
-       "sub": "OVER A VETO",
+       "sub": "VETO BEATEN \u00b7 1924",
        "icon": "bank"
       }
      ],
@@ -3832,8 +3788,7 @@
     },
     "card": {
      "title": "BENEFITS START AT ONCE",
-     "subline": "THE LESSON \u00b7 NEXT WAR",
-     "anchor": "top",
+     "subline": "GI BILL SIGNED \u00b7 1944",
      "reveal": [
       0.1,
       0.8
@@ -3841,9 +3796,9 @@
      "out": 13.29
     }
    },
-   "asset_id": "e29-c030",
+   "asset_id": "e29-c081",
    "asset": {
-    "file": "c030.jpg"
+    "file": "c081.jpg"
    },
    "credit": "Public domain"
   },
@@ -3863,7 +3818,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.22
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -3882,9 +3837,9 @@
      "out": 15.26
     }
    },
-   "asset_id": "e29-c066",
+   "asset_id": "e29-c079",
    "asset": {
-    "file": "c066.jpg"
+    "file": "c079.jpg"
    },
    "credit": "Public domain"
   },

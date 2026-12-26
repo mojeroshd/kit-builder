@@ -83,3 +83,43 @@ E29_11/E29_42/E29_43 or catalogue update before render.
 - Catalogue: in_production E29 Bonus Army, queue head PONZI (E30) then Plaza/Black Monday/Nixon; EndCard NEXT/PONZI.
 - Sheets ALL 72 shots: runtime/e29/sheets/all72-sheet-0/1/2.jpg (24 each, final stills, viewed).
 - Preflight r2: layout/geometry/assembly/chart-margin/photo-motion/spec-parity/stills-pack/audio-denylist PASS. OPEN: face-overlap 20 findings (E29_09/11/22/43/45/69/71 crowd/newspaper detector), zoom-framing core FAIL (portrait/crowd), word-sync 1 (E29_26 element out 0.10s past next word), endcard advisory. No render.
+
+## Fix round r3 visual sweep (2026-12-26, parent all72 review)
+- Maps 28/34: real basemap geography (state polygons, Natural Earth-derived
+  public-domain `build/us-states.geojson` committed; Potomac/Anacostia rivers,
+  MD/VA labels on 34); city labels inside frame, animated path = the only
+  route line (Portland-Chicago-Washington; Downtown-Capitol-Anacostia Flats),
+  no return line, no baked title under the MapShot label.
+- Timelines audited all: 6/15/54/64 clean complete labels (15 title reads
+  NOT REDEEMABLE UNTIL 1945); 41 converted TimelineChart2 -> NumberCard2
+  "211 / HOUSE PASSED 211 TO 176" (claim C11). Mix: photo 43/72, Kinetic 7,
+  Number 7, Timeline 4, DocPage 3, Area 3, Donut 2, Map 2, Line 1.
+- Replacements (pool unused first, else Commons/govinfo PD, licence-bound in
+  pool.json, every image viewed): 7 AEF France c075; 24 Wright Patman
+  portrait c078 (was Waters/Garner handshake mislabelled Patman); 26 QuoteCard
+  fabricated attribution removed -> KineticStatement two-answers; 33 ground
+  camp c025 (31/33 aerials de-duplicated); 37 partly-demolished Penn. Ave
+  garage crop c044; 43 Capitol Plaza crowd crop c045; 46 McCloskey train
+  farewell c043; 48 camp-ground photo c023 (Kinetic->photo, balances caps);
+  49 police seizure c006; 50 police carrying marcher out c084 (heads intact);
+  51 Arlington Tomb tribute crop c083; 52 Hoover c039; 55 gas-mask Kinetic
+  (no period gas photo in pool; WWI mask rejected as misleading); 56 burning
+  shacks c035; 58 single burning photo crop c046; 59 cleared shacks under
+  Capitol crop c047; 60 refugee family crop c085; 62 CCC enrollees clearing
+  brush c080; 65 Adjusted Compensation Payment Act 49 Stat. 1099 ch.32
+  govinfo page crop c082; 69 mock grave c064; 71 GI Bill signing c081;
+  72 Charles Ponzi portrait c079. Newspaper spreads 43/52/56/59 and all
+  others cropped to one relevant photo (c044/c045/c046/c047 + c083-c085
+  distinct-photo crops of the same pages). Kinetic duplicate copy fixed
+  16/57/70 and audited all 7 (no duplicate node/sub text). Captions
+  truth-matched 3/22/25/61. Portrait/document carriers padded to 16:9
+  (24/38/43/46/52/60/65) so heads/document edges are not amputated.
+- Manifests rebuilt (73 shots, 404 elements, 1080+540), project prepped,
+  219 stills re-rendered, all72 sheets regenerated and viewed.
+- Preflight (still_preflight, production): PASS asr-binding, layout 1080+540,
+  geometry, word-sync, assembly, window-gates, chart-plate-margin,
+  photo-motion, spec-parity, stills-pack, endcard, audio-denylist.
+  OPEN (pre-existing classes, not introduced here): face-overlap FAIL
+  (24 findings; r2 had 20), zoom-framing core FAIL, narration_coverage_tiling
+  EndCard pad (narration side, parent handling), first_reveal advisory.
+  No render/upload. Narration/audio untouched.
