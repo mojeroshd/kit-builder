@@ -24,7 +24,11 @@ from pathlib import Path
 
 METRICS = ("impressions", "ctr", "views", "subs")
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Append, never insert at 0: scripts/ holds CLI wrappers named like
+# the TOOLCHAIN modules (listening_record, episode_state), and a
+# front-of-path insert here shadowed them for later importers.
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.append(str(Path(__file__).resolve().parent))
 from yt_revival import packaging_recommendation  # noqa: E402
 
 
