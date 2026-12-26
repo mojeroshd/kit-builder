@@ -34,13 +34,13 @@
    "hold_s": 1.62
   }
  },
- "timing_status": "from narration-alignment.json master 551.70s; seam 1.62s; silent EndCard after 1.19s pad",
+ "timing_status": "master 554.96s; seam 1.62s; silent EndCard after last spoken word",
  "shots": [
   {
    "shot_id": "E29_01",
    "start": 0.0,
-   "end": 7.9,
-   "duration_s": 7.9,
+   "end": 8.08,
+   "duration_s": 8.08,
    "narration": {
     "cue_id": "E29_001",
     "cue_ids": [
@@ -68,7 +68,7 @@
       0.1,
       0.8
      ],
-     "out": 7.9
+     "out": 8.08
     }
    },
    "asset_id": "e29-c050",
@@ -79,9 +79,9 @@
   },
   {
    "shot_id": "E29_02",
-   "start": 7.9,
-   "end": 16.28,
-   "duration_s": 8.38,
+   "start": 8.08,
+   "end": 15.22,
+   "duration_s": 7.14,
    "narration": {
     "cue_id": "E29_002",
     "cue_ids": [
@@ -92,19 +92,19 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "ONE CORRECTION FIRST",
+     "text": "TWO CORRECTIONS FIRST",
      "groups": [
       {
-       "text": "ONE CORRECTION FIRST",
+       "text": "TWO CORRECTIONS FIRST",
        "at": 0.35
       }
      ],
      "zone": "center",
      "reveal": [
       0.05,
-      7.98
+      6.74
      ],
-     "out": 8.38,
+     "out": 7.14,
      "headline": true
     },
     "focal": {
@@ -118,7 +118,7 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "ONE CORRECTION",
+       "text": "TWO CORRECTIONS",
        "sub": "BEFORE IT CAN STAND",
        "icon": "bank"
       },
@@ -134,48 +134,48 @@
       }
      ],
      "steps": [
-      0.9,
-      3.02,
-      5.94
+      1.0,
+      2.94,
+      5.32
      ],
      "step_anchors": [
       {
        "cue": "E29_002",
-       "word": "correction",
-       "onset_s": 0.9
+       "word": "corrections",
+       "onset_s": 1.0
       },
       {
        "cue": "E29_003",
        "word": "tanks",
-       "onset_s": 3.02
+       "onset_s": 2.94
       },
       {
        "cue": "E29_003",
        "word": "thrown",
-       "onset_s": 5.94
+       "onset_s": 5.32
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 3.02
+       "at": 2.94
       },
       {
        "from": 1,
        "to": 2,
-       "at": 5.94
+       "at": 5.32
       }
      ],
-     "out": 8.38
+     "out": 7.14
     }
    }
   },
   {
    "shot_id": "E29_03",
-   "start": 16.28,
-   "end": 21.64,
-   "duration_s": 5.36,
+   "start": 15.22,
+   "end": 20.46,
+   "duration_s": 5.24,
    "narration": {
     "cue_id": "E29_004",
     "cue_ids": [
@@ -202,7 +202,7 @@
       0.1,
       0.5
      ],
-     "out": 5.36
+     "out": 5.24
     }
    },
    "asset_id": "e29-c020",
@@ -213,9 +213,9 @@
   },
   {
    "shot_id": "E29_04",
-   "start": 21.64,
-   "end": 27.82,
-   "duration_s": 6.18,
+   "start": 20.46,
+   "end": 26.62,
+   "duration_s": 6.16,
    "narration": {
     "cue_id": "E29_005",
     "cue_ids": [
@@ -231,7 +231,7 @@
       0.1,
       0.5
      ],
-     "out": 6.18
+     "out": 6.16
     },
     "camera_move": "push-in",
     "focus": {
@@ -257,9 +257,9 @@
   },
   {
    "shot_id": "E29_05",
-   "start": 27.82,
-   "end": 33.02,
-   "duration_s": 5.2,
+   "start": 26.62,
+   "end": 31.52,
+   "duration_s": 4.9,
    "narration": {
     "cue_id": "E29_007",
     "cue_ids": [
@@ -288,7 +288,7 @@
       0.1,
       0.8
      ],
-     "out": 5.2
+     "out": 4.9
     }
    },
    "asset_id": "e29-c017",
@@ -299,9 +299,9 @@
   },
   {
    "shot_id": "E29_06",
-   "start": 33.02,
-   "end": 46.0,
-   "duration_s": 12.98,
+   "start": 31.52,
+   "end": 43.2,
+   "duration_s": 11.68,
    "narration": {
     "cue_id": "E29_008",
     "cue_ids": [
@@ -323,15 +323,15 @@
        "label": "DEBT ADMITTED",
        "cue": "E29_008",
        "anchor": "debt the government admitted",
-       "anchor_onset_s": 0.64,
+       "anchor_onset_s": 0.72,
        "sync": {
         "cue": "E29_008",
         "word": "debt",
-        "onset_s": 0.64
+        "onset_s": 0.72
        },
        "reveal": [
-        0.64,
-        1.34
+        0.72,
+        1.42
        ]
       },
       {
@@ -340,15 +340,15 @@
        "label": "BAYONETS AND BURNING",
        "cue": "E29_008",
        "anchor": "bayonets, gas, and a burning camp",
-       "anchor_onset_s": 2.54,
+       "anchor_onset_s": 2.9,
        "sync": {
         "cue": "E29_008",
         "word": "bayonets",
-        "onset_s": 2.54
+        "onset_s": 2.9
        },
        "reveal": [
-        2.54,
-        3.24
+        2.9,
+        3.6
        ]
       },
       {
@@ -357,15 +357,15 @@
        "label": "PAID NINE YEARS EARLY",
        "cue": "E29_009",
        "anchor": "paid nine years early",
-       "anchor_onset_s": 8.14,
+       "anchor_onset_s": 7.88,
        "sync": {
         "cue": "E29_009",
         "word": "paid",
-        "onset_s": 8.14
+        "onset_s": 7.88
        },
        "reveal": [
-        8.14,
-        8.84
+        7.88,
+        8.58
        ]
       },
       {
@@ -374,15 +374,15 @@
        "label": "BURNING CAMP GAS",
        "cue": "E29_008",
        "anchor": "gas, and a burning camp",
-       "anchor_onset_s": 3.54,
+       "anchor_onset_s": 3.86,
        "sync": {
         "cue": "E29_008",
         "word": "gas",
-        "onset_s": 3.54
+        "onset_s": 3.86
        },
        "reveal": [
-        3.54,
-        4.24
+        3.86,
+        4.56
        ]
       },
       {
@@ -391,15 +391,15 @@
        "label": "STORY OF THAT DEBT",
        "cue": "E29_009",
        "anchor": "story of how that debt",
-       "anchor_onset_s": 6.76,
+       "anchor_onset_s": 6.28,
        "sync": {
         "cue": "E29_009",
         "word": "story",
-        "onset_s": 6.76
+        "onset_s": 6.28
        },
        "reveal": [
-        6.76,
-        7.46
+        6.28,
+        6.98
        ]
       },
       {
@@ -408,15 +408,15 @@
        "label": "ANOTHER VETO",
        "cue": "E29_009",
        "anchor": "another president's veto",
-       "anchor_onset_s": 11.04,
+       "anchor_onset_s": 10.4,
        "sync": {
         "cue": "E29_009",
         "word": "veto",
-        "onset_s": 11.04
+        "onset_s": 10.4
        },
        "reveal": [
-        11.04,
-        11.74
+        10.4,
+        11.1
        ]
       }
      ],
@@ -424,7 +424,7 @@
       0.1,
       3.0
      ],
-     "out": 12.98
+     "out": 11.68
     },
     "source": "Adjusted Compensation Acts 1924 \u00b7 1936",
     "title": {
@@ -433,15 +433,15 @@
       0.1,
       0.4
      ],
-     "out": 12.98
+     "out": 11.68
     }
    }
   },
   {
    "shot_id": "E29_07",
-   "start": 46.0,
-   "end": 52.52,
-   "duration_s": 6.52,
+   "start": 43.2,
+   "end": 49.62,
+   "duration_s": 6.42,
    "narration": {
     "cue_id": "E29_010",
     "cue_ids": [
@@ -470,7 +470,7 @@
       0.1,
       0.8
      ],
-     "out": 6.52
+     "out": 6.42
     }
    },
    "asset_id": "e29-c019",
@@ -481,9 +481,9 @@
   },
   {
    "shot_id": "E29_08",
-   "start": 52.52,
-   "end": 63.9,
-   "duration_s": 11.38,
+   "start": 49.62,
+   "end": 60.48,
+   "duration_s": 10.86,
    "narration": {
     "cue_id": "E29_012",
     "cue_ids": [
@@ -499,16 +499,16 @@
       0.1,
       0.4
      ],
-     "out": 11.38
+     "out": 10.86
     },
     "value": {
      "text": "$30",
      "claim": "C21",
      "reveal": [
-      1.82,
-      2.02
+      1.78,
+      1.98
      ],
-     "out": 11.38,
+     "out": 10.86,
      "sync": {
       "cue": "E29_012",
       "word": "month"
@@ -517,10 +517,10 @@
     "label": {
      "text": "$30 A MONTH \u00b7 PRIVATE'S PAY",
      "reveal": [
-      1.82,
-      2.02
+      1.78,
+      1.98
      ],
-     "out": 11.38
+     "out": 10.86
     },
     "focal": {
      "x": 0.5,
@@ -538,9 +538,9 @@
   },
   {
    "shot_id": "E29_09",
-   "start": 63.9,
-   "end": 71.82,
-   "duration_s": 7.92,
+   "start": 60.48,
+   "end": 68.26,
+   "duration_s": 7.78,
    "narration": {
     "cue_id": "E29_014",
     "cue_ids": [
@@ -568,19 +568,19 @@
       0.1,
       0.5
      ],
-     "out": 7.92
+     "out": 7.78
     }
    },
-   "asset_id": "e29-c052",
+   "asset_id": "e29-c028",
    "asset": {
-    "file": "c052.jpg"
+    "file": "c028.jpg"
    },
    "credit": "Public domain"
   },
   {
    "shot_id": "E29_10",
-   "start": 71.82,
-   "end": 76.44,
+   "start": 68.26,
+   "end": 72.88,
    "duration_s": 4.62,
    "narration": {
     "cue_id": "E29_016",
@@ -620,9 +620,9 @@
   },
   {
    "shot_id": "E29_11",
-   "start": 76.44,
-   "end": 81.88,
-   "duration_s": 5.44,
+   "start": 72.88,
+   "end": 77.84,
+   "duration_s": 4.96,
    "narration": {
     "cue_id": "E29_017",
     "cue_ids": [
@@ -650,7 +650,7 @@
       0.1,
       0.8
      ],
-     "out": 5.44
+     "out": 4.96
     }
    },
    "asset_id": "e29-c073",
@@ -661,9 +661,9 @@
   },
   {
    "shot_id": "E29_12",
-   "start": 81.88,
-   "end": 91.96,
-   "duration_s": 10.08,
+   "start": 77.84,
+   "end": 87.66,
+   "duration_s": 9.82,
    "narration": {
     "cue_id": "E29_018",
     "cue_ids": [
@@ -691,7 +691,7 @@
       0.1,
       0.8
      ],
-     "out": 10.08
+     "out": 9.82
     },
     "source": "World War Adjusted Compensation Act 1924",
     "title": {
@@ -700,15 +700,15 @@
       0.1,
       0.4
      ],
-     "out": 10.08
+     "out": 9.82
     }
    }
   },
   {
    "shot_id": "E29_13",
-   "start": 91.96,
-   "end": 98.6,
-   "duration_s": 6.64,
+   "start": 87.66,
+   "end": 93.66,
+   "duration_s": 6.0,
    "narration": {
     "cue_id": "E29_021",
     "cue_ids": [
@@ -735,7 +735,7 @@
       0.1,
       0.8
      ],
-     "out": 6.64
+     "out": 6.0
     },
     "source": "Adjusted Compensation Act 1924",
     "title": {
@@ -744,15 +744,15 @@
       0.1,
       0.4
      ],
-     "out": 6.64
+     "out": 6.0
     }
    }
   },
   {
    "shot_id": "E29_14",
-   "start": 98.6,
-   "end": 106.14,
-   "duration_s": 7.54,
+   "start": 93.66,
+   "end": 100.67,
+   "duration_s": 7.01,
    "narration": {
     "cue_id": "E29_023",
     "cue_ids": [
@@ -782,7 +782,7 @@
       0.1,
       0.8
      ],
-     "out": 7.54
+     "out": 7.01
     }
    },
    "asset_id": "e29-c068",
@@ -793,9 +793,9 @@
   },
   {
    "shot_id": "E29_15",
-   "start": 106.14,
-   "end": 114.2,
-   "duration_s": 8.06,
+   "start": 100.67,
+   "end": 108.43,
+   "duration_s": 7.76,
    "narration": {
     "cue_id": "E29_025",
     "cue_ids": [
@@ -817,15 +817,15 @@
        "label": "REDEEMED UNTIL 1945",
        "cue": "E29_025",
        "anchor": "redeemed until nineteen forty-five",
-       "anchor_onset_s": 2.217,
+       "anchor_onset_s": 2.117,
        "sync": {
         "cue": "E29_025",
         "word": "redeemed",
-        "onset_s": 2.217
+        "onset_s": 2.117
        },
        "reveal": [
-        2.217,
-        2.92
+        2.117,
+        2.82
        ]
       },
       {
@@ -834,15 +834,15 @@
        "label": "BORE INTEREST",
        "cue": "E29_025",
        "anchor": "certificate bore interest",
-       "anchor_onset_s": 0.077,
+       "anchor_onset_s": 0.097,
        "sync": {
         "cue": "E29_025",
         "word": "certificate",
-        "onset_s": 0.077
+        "onset_s": 0.097
        },
        "reveal": [
-        0.077,
-        0.78
+        0.097,
+        0.8
        ]
       },
       {
@@ -851,15 +851,15 @@
        "label": "DIED FIRST",
        "cue": "E29_026",
        "anchor": "veteran died first",
-       "anchor_onset_s": 4.757,
+       "anchor_onset_s": 4.957,
        "sync": {
         "cue": "E29_026",
         "word": "died",
-        "onset_s": 4.757
+        "onset_s": 4.957
        },
        "reveal": [
-        4.757,
-        5.46
+        4.957,
+        5.66
        ]
       },
       {
@@ -868,15 +868,15 @@
        "label": "MONEY TO FAMILY",
        "cue": "E29_026",
        "anchor": "money went to his family",
-       "anchor_onset_s": 6.097,
+       "anchor_onset_s": 5.997,
        "sync": {
         "cue": "E29_026",
         "word": "money",
-        "onset_s": 6.097
+        "onset_s": 5.997
        },
        "reveal": [
-        6.097,
-        6.8
+        5.997,
+        6.7
        ]
       }
      ],
@@ -884,7 +884,7 @@
       0.1,
       3.0
      ],
-     "out": 8.06
+     "out": 7.76
     },
     "source": "Adjusted service certificates",
     "title": {
@@ -893,15 +893,15 @@
       0.1,
       0.4
      ],
-     "out": 8.06
+     "out": 7.76
     }
    }
   },
   {
    "shot_id": "E29_16",
-   "start": 114.2,
-   "end": 121.6,
-   "duration_s": 7.4,
+   "start": 108.43,
+   "end": 115.65,
+   "duration_s": 7.22,
    "narration": {
     "cue_id": "E29_027",
     "cue_ids": [
@@ -922,9 +922,9 @@
      "zone": "center",
      "reveal": [
       0.05,
-      7.0
+      6.82
      ],
-     "out": 7.4,
+     "out": 7.22,
      "headline": true
     },
     "focal": {
@@ -954,48 +954,48 @@
       }
      ],
      "steps": [
-      1.397,
-      2.777,
-      5.177
+      1.257,
+      2.597,
+      5.157
      ],
      "step_anchors": [
       {
        "cue": "E29_027",
        "word": "bitter",
-       "onset_s": 1.397
+       "onset_s": 1.257
       },
       {
        "cue": "E29_027",
        "word": "tombstone",
-       "onset_s": 2.777
+       "onset_s": 2.597
       },
       {
        "cue": "E29_028",
        "word": "dead",
-       "onset_s": 5.177
+       "onset_s": 5.157
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 2.777
+       "at": 2.597
       },
       {
        "from": 1,
        "to": 2,
-       "at": 5.177
+       "at": 5.157
       }
      ],
-     "out": 7.4
+     "out": 7.22
     }
    }
   },
   {
    "shot_id": "E29_17",
-   "start": 121.6,
-   "end": 129.24,
-   "duration_s": 7.64,
+   "start": 115.65,
+   "end": 123.15,
+   "duration_s": 7.5,
    "narration": {
     "cue_id": "E29_029",
     "cue_ids": [
@@ -1011,16 +1011,16 @@
       0.1,
       0.4
      ],
-     "out": 7.64
+     "out": 7.5
     },
     "value": {
      "text": "$3.6B",
      "claim": "C05",
      "reveal": [
-      4.337,
-      4.54
+      4.277,
+      4.48
      ],
-     "out": 7.64,
+     "out": 7.5,
      "sync": {
       "cue": "E29_030",
       "word": "face"
@@ -1029,10 +1029,10 @@
     "label": {
      "text": "FACE VALUE \u00b7 3.5M CERTIFICATES",
      "reveal": [
-      4.337,
-      4.54
+      4.277,
+      4.48
      ],
-     "out": 7.64
+     "out": 7.5
     },
     "focal": {
      "x": 0.5,
@@ -1050,9 +1050,9 @@
   },
   {
    "shot_id": "E29_18",
-   "start": 129.24,
-   "end": 135.98,
-   "duration_s": 6.74,
+   "start": 123.15,
+   "end": 129.51,
+   "duration_s": 6.36,
    "narration": {
     "cue_id": "E29_031",
     "cue_ids": [
@@ -1080,7 +1080,7 @@
       0.1,
       0.5
      ],
-     "out": 6.74
+     "out": 6.36
     }
    },
    "asset_id": "e29-c021",
@@ -1091,9 +1091,9 @@
   },
   {
    "shot_id": "E29_19",
-   "start": 135.98,
-   "end": 143.68,
-   "duration_s": 7.7,
+   "start": 129.51,
+   "end": 135.97,
+   "duration_s": 6.46,
    "narration": {
     "cue_id": "E29_033",
     "cue_ids": [
@@ -1106,9 +1106,9 @@
     "chart": {
      "reveal": [
       0.1,
-      5.4
+      4.16
      ],
-     "out": 7.7,
+     "out": 6.46,
      "unit": "%",
      "points": [
       {
@@ -1148,15 +1148,15 @@
       0.1,
       0.4
      ],
-     "out": 7.7
+     "out": 6.46
     }
    }
   },
   {
    "shot_id": "E29_20",
-   "start": 143.68,
-   "end": 151.54,
-   "duration_s": 7.86,
+   "start": 135.97,
+   "end": 144.15,
+   "duration_s": 8.18,
    "narration": {
     "cue_id": "E29_035",
     "cue_ids": [
@@ -1192,7 +1192,7 @@
       0.0,
       1.5
      ],
-     "out": 7.86
+     "out": 8.18
     },
     "source": "BLS unemployment 1932",
     "title": {
@@ -1201,15 +1201,15 @@
       0.1,
       0.4
      ],
-     "out": 7.86
+     "out": 8.18
     }
    }
   },
   {
    "shot_id": "E29_21",
-   "start": 151.54,
-   "end": 159.58,
-   "duration_s": 8.04,
+   "start": 144.15,
+   "end": 152.43,
+   "duration_s": 8.28,
    "narration": {
     "cue_id": "E29_037",
     "cue_ids": [
@@ -1245,7 +1245,7 @@
       0.0,
       1.5
      ],
-     "out": 8.04
+     "out": 8.28
     },
     "source": "Emergency Adjusted Compensation Act 1931",
     "title": {
@@ -1254,15 +1254,15 @@
       0.1,
       0.4
      ],
-     "out": 8.04
+     "out": 8.28
     }
    }
   },
   {
    "shot_id": "E29_22",
-   "start": 159.58,
-   "end": 165.94,
-   "duration_s": 6.36,
+   "start": 152.43,
+   "end": 158.63,
+   "duration_s": 6.2,
    "narration": {
     "cue_id": "E29_039",
     "cue_ids": [
@@ -1278,33 +1278,34 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleTo": 1.12,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
     "card": {
      "title": "HOOVER VETOED IT TOO",
-     "subline": "OVERRIDDEN NEXT DAY",
+     "subline": "OVERRIDDEN A DAY LATER",
+     "anchor": "top",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 6.36
+     "out": 6.2
     }
    },
-   "asset_id": "e29-c039",
+   "asset_id": "e29-c027",
    "asset": {
-    "file": "c039.jpg"
+    "file": "c027.jpg"
    },
    "credit": "Public domain"
   },
   {
    "shot_id": "E29_23",
-   "start": 165.94,
-   "end": 175.66,
-   "duration_s": 9.72,
+   "start": 158.63,
+   "end": 168.13,
+   "duration_s": 9.5,
    "narration": {
     "cue_id": "E29_041",
     "cue_ids": [
@@ -1326,9 +1327,9 @@
      "zone": "center",
      "reveal": [
       0.05,
-      9.32
+      9.1
      ],
-     "out": 9.72,
+     "out": 9.5,
      "headline": true
     },
     "focal": {
@@ -1358,48 +1359,48 @@
       }
      ],
      "steps": [
-      0.957,
-      3.797,
-      7.337
+      1.017,
+      3.817,
+      7.057
      ],
      "step_anchors": [
       {
        "cue": "E29_041",
        "word": "half",
-       "onset_s": 0.957
+       "onset_s": 1.017
       },
       {
        "cue": "E29_042",
        "word": "loan",
-       "onset_s": 3.797
+       "onset_s": 3.817
       },
       {
        "cue": "E29_043",
        "word": "locked",
-       "onset_s": 7.337
+       "onset_s": 7.057
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 3.797
+       "at": 3.817
       },
       {
        "from": 1,
        "to": 2,
-       "at": 7.337
+       "at": 7.057
       }
      ],
-     "out": 9.72
+     "out": 9.5
     }
    }
   },
   {
    "shot_id": "E29_24",
-   "start": 175.66,
-   "end": 183.24,
-   "duration_s": 7.58,
+   "start": 168.13,
+   "end": 175.53,
+   "duration_s": 7.4,
    "narration": {
     "cue_id": "E29_044",
     "cue_ids": [
@@ -1427,7 +1428,7 @@
       0.1,
       0.5
      ],
-     "out": 7.58
+     "out": 7.4
     }
    },
    "asset_id": "e29-c054",
@@ -1438,14 +1439,13 @@
   },
   {
    "shot_id": "E29_25",
-   "start": 183.24,
-   "end": 192.26,
-   "duration_s": 9.02,
+   "start": 175.53,
+   "end": 178.65,
+   "duration_s": 3.12,
    "narration": {
     "cue_id": "E29_046",
     "cue_ids": [
-     "E29_046",
-     "E29_047"
+     "E29_046"
     ]
    },
    "template": "PhotoCard",
@@ -1469,7 +1469,7 @@
       0.1,
       0.8
      ],
-     "out": 9.02
+     "out": 3.12
     }
    },
    "asset_id": "e29-c003",
@@ -1480,12 +1480,13 @@
   },
   {
    "shot_id": "E29_26",
-   "start": 192.26,
-   "end": 198.54,
-   "duration_s": 6.28,
+   "start": 178.65,
+   "end": 189.39,
+   "duration_s": 10.74,
    "narration": {
-    "cue_id": "E29_048",
+    "cue_id": "E29_047",
     "cue_ids": [
+     "E29_047",
      "E29_048"
     ]
    },
@@ -1510,18 +1511,18 @@
      "text": "hunger does not wait",
      "zone": "lower",
      "reveal": [
-      3.977,
-      4.38
+      0.35,
+      0.75
      ],
-     "out": 6.28
+     "out": 10.74
     },
     "attribution": {
      "text": "VETERANS \u00b7 1932",
      "reveal": [
-      3.977,
-      4.38
+      0.35,
+      0.75
      ],
-     "out": 6.28
+     "out": 10.74
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1540,9 +1541,9 @@
   },
   {
    "shot_id": "E29_27",
-   "start": 198.54,
-   "end": 203.42,
-   "duration_s": 4.88,
+   "start": 189.39,
+   "end": 195.4,
+   "duration_s": 6.01,
    "narration": {
     "cue_id": "E29_049",
     "cue_ids": [
@@ -1569,7 +1570,7 @@
       0.1,
       0.5
      ],
-     "out": 4.88
+     "out": 6.01
     }
    },
    "asset_id": "e29-c001",
@@ -1580,9 +1581,9 @@
   },
   {
    "shot_id": "E29_28",
-   "start": 203.42,
-   "end": 214.5,
-   "duration_s": 11.08,
+   "start": 195.4,
+   "end": 207.2,
+   "duration_s": 11.8,
    "narration": {
     "cue_id": "E29_050",
     "cue_ids": [
@@ -1598,7 +1599,7 @@
       0.3,
       1.0
      ],
-     "out": 11.08
+     "out": 11.8
     },
     "path": {
      "points": [
@@ -1623,14 +1624,14 @@
       0.04,
       0.9
      ],
-     "out": 11.08
+     "out": 11.8
     },
     "pathWindow": {
      "reveal": [
       0.05,
-      7.76
+      8.26
      ],
-     "out": 11.08
+     "out": 11.8
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1649,9 +1650,9 @@
   },
   {
    "shot_id": "E29_29",
-   "start": 214.5,
-   "end": 217.32,
-   "duration_s": 2.82,
+   "start": 207.2,
+   "end": 210.16,
+   "duration_s": 2.96,
    "narration": {
     "cue_id": "E29_052",
     "cue_ids": [
@@ -1665,10 +1666,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1679,7 +1680,7 @@
       0.1,
       0.8
      ],
-     "out": 2.82
+     "out": 2.96
     }
    },
    "asset_id": "e29-c018",
@@ -1690,9 +1691,9 @@
   },
   {
    "shot_id": "E29_30",
-   "start": 217.32,
-   "end": 224.06,
-   "duration_s": 6.74,
+   "start": 210.16,
+   "end": 217.72,
+   "duration_s": 7.56,
    "narration": {
     "cue_id": "E29_053",
     "cue_ids": [
@@ -1708,9 +1709,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleTo": 1.12,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1720,7 +1721,7 @@
       0.1,
       0.5
      ],
-     "out": 6.74
+     "out": 7.56
     }
    },
    "asset_id": "e29-c005",
@@ -1731,9 +1732,9 @@
   },
   {
    "shot_id": "E29_31",
-   "start": 224.06,
-   "end": 228.06,
-   "duration_s": 4.0,
+   "start": 217.72,
+   "end": 220.78,
+   "duration_s": 3.06,
    "narration": {
     "cue_id": "E29_055",
     "cue_ids": [
@@ -1761,7 +1762,7 @@
       0.1,
       0.8
      ],
-     "out": 4.0
+     "out": 3.06
     }
    },
    "asset_id": "e29-c012",
@@ -1772,9 +1773,9 @@
   },
   {
    "shot_id": "E29_32",
-   "start": 228.06,
-   "end": 236.84,
-   "duration_s": 8.78,
+   "start": 220.78,
+   "end": 230.12,
+   "duration_s": 9.34,
    "narration": {
     "cue_id": "E29_056",
     "cue_ids": [
@@ -1790,16 +1791,16 @@
       0.1,
       0.4
      ],
-     "out": 8.78
+     "out": 9.34
     },
     "value": {
      "text": "43K",
      "claim": "C09",
      "reveal": [
-      3.16,
-      3.36
+      3.82,
+      4.02
      ],
-     "out": 8.78,
+     "out": 9.34,
      "sync": {
       "cue": "E29_056",
       "word": "forty-three"
@@ -1808,10 +1809,10 @@
     "label": {
      "text": "43,000 PEOPLE \u00b7 17,000 VETERANS",
      "reveal": [
-      4.0,
-      4.2
+      4.82,
+      5.02
      ],
-     "out": 8.78
+     "out": 9.34
     },
     "focal": {
      "x": 0.5,
@@ -1829,9 +1830,9 @@
   },
   {
    "shot_id": "E29_33",
-   "start": 236.84,
-   "end": 243.12,
-   "duration_s": 6.28,
+   "start": 230.12,
+   "end": 236.88,
+   "duration_s": 6.76,
    "narration": {
     "cue_id": "E29_058",
     "cue_ids": [
@@ -1858,7 +1859,7 @@
       0.1,
       0.5
      ],
-     "out": 6.28
+     "out": 6.76
     }
    },
    "asset_id": "e29-c014",
@@ -1869,9 +1870,9 @@
   },
   {
    "shot_id": "E29_34",
-   "start": 243.12,
-   "end": 247.7,
-   "duration_s": 4.58,
+   "start": 236.88,
+   "end": 241.48,
+   "duration_s": 4.6,
    "narration": {
     "cue_id": "E29_059",
     "cue_ids": [
@@ -1886,7 +1887,7 @@
       0.3,
       1.0
      ],
-     "out": 4.58
+     "out": 4.6
     },
     "path": {
      "points": [
@@ -1911,14 +1912,14 @@
       0.04,
       0.9
      ],
-     "out": 4.58
+     "out": 4.6
     },
     "pathWindow": {
      "reveal": [
       0.05,
-      3.21
+      3.22
      ],
-     "out": 4.58
+     "out": 4.6
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1937,9 +1938,9 @@
   },
   {
    "shot_id": "E29_35",
-   "start": 247.7,
-   "end": 255.46,
-   "duration_s": 7.76,
+   "start": 241.48,
+   "end": 249.32,
+   "duration_s": 7.84,
    "narration": {
     "cue_id": "E29_060",
     "cue_ids": [
@@ -1968,7 +1969,7 @@
       0.1,
       0.8
      ],
-     "out": 7.76
+     "out": 7.84
     }
    },
    "asset_id": "e29-c016",
@@ -1979,9 +1980,9 @@
   },
   {
    "shot_id": "E29_36",
-   "start": 255.46,
-   "end": 263.3,
-   "duration_s": 7.84,
+   "start": 249.32,
+   "end": 258.04,
+   "duration_s": 8.72,
    "narration": {
     "cue_id": "E29_062",
     "cue_ids": [
@@ -1997,9 +1998,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleTo": 1.12,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2009,7 +2010,7 @@
       0.1,
       0.5
      ],
-     "out": 7.84
+     "out": 8.72
     }
    },
    "asset_id": "e29-c040",
@@ -2020,9 +2021,9 @@
   },
   {
    "shot_id": "E29_37",
-   "start": 263.3,
-   "end": 268.02,
-   "duration_s": 4.72,
+   "start": 258.04,
+   "end": 263.12,
+   "duration_s": 5.08,
    "narration": {
     "cue_id": "E29_064",
     "cue_ids": [
@@ -2051,7 +2052,7 @@
       0.1,
       0.8
      ],
-     "out": 4.72
+     "out": 5.08
     }
    },
    "asset_id": "e29-c023",
@@ -2062,9 +2063,9 @@
   },
   {
    "shot_id": "E29_38",
-   "start": 268.02,
-   "end": 274.4,
-   "duration_s": 6.38,
+   "start": 263.12,
+   "end": 269.78,
+   "duration_s": 6.66,
    "narration": {
     "cue_id": "E29_065",
     "cue_ids": [
@@ -2093,7 +2094,7 @@
       0.1,
       0.8
      ],
-     "out": 6.38
+     "out": 6.66
     }
    },
    "asset_id": "e29-c048",
@@ -2104,9 +2105,9 @@
   },
   {
    "shot_id": "E29_39",
-   "start": 274.4,
-   "end": 285.68,
-   "duration_s": 11.28,
+   "start": 269.78,
+   "end": 282.06,
+   "duration_s": 12.28,
    "narration": {
     "cue_id": "E29_067",
     "cue_ids": [
@@ -2134,7 +2135,7 @@
       0.1,
       0.5
      ],
-     "out": 11.28
+     "out": 12.28
     }
    },
    "asset_id": "e29-c010",
@@ -2145,9 +2146,9 @@
   },
   {
    "shot_id": "E29_40",
-   "start": 285.68,
-   "end": 289.92,
-   "duration_s": 4.24,
+   "start": 282.06,
+   "end": 286.62,
+   "duration_s": 4.56,
    "narration": {
     "cue_id": "E29_069",
     "cue_ids": [
@@ -2175,7 +2176,7 @@
       0.1,
       0.8
      ],
-     "out": 4.24
+     "out": 4.56
     }
    },
    "asset_id": "e29-c024",
@@ -2186,9 +2187,9 @@
   },
   {
    "shot_id": "E29_41",
-   "start": 289.92,
-   "end": 297.66,
-   "duration_s": 7.74,
+   "start": 286.62,
+   "end": 295.02,
+   "duration_s": 8.4,
    "narration": {
     "cue_id": "E29_070",
     "cue_ids": [
@@ -2210,15 +2211,15 @@
        "label": "HOUSE PASSED IT",
        "cue": "E29_070",
        "anchor": "house passed",
-       "anchor_onset_s": 2.358,
+       "anchor_onset_s": 2.858,
        "sync": {
         "cue": "E29_070",
         "word": "house",
-        "onset_s": 2.358
+        "onset_s": 2.858
        },
        "reveal": [
-        2.358,
-        3.06
+        2.858,
+        3.56
        ]
       },
       {
@@ -2227,15 +2228,15 @@
        "label": "VOTE TWO HUNDRED",
        "cue": "E29_071",
        "anchor": "vote was two hundred eleven",
-       "anchor_onset_s": 4.218,
+       "anchor_onset_s": 4.858,
        "sync": {
         "cue": "E29_071",
         "word": "vote",
-        "onset_s": 4.218
+        "onset_s": 4.858
        },
        "reveal": [
-        4.218,
-        4.92
+        4.858,
+        5.56
        ]
       },
       {
@@ -2244,15 +2245,15 @@
        "label": "PATMAN BILL PASSED",
        "cue": "E29_070",
        "anchor": "house passed patman's bill",
-       "anchor_onset_s": 2.558,
+       "anchor_onset_s": 3.058,
        "sync": {
         "cue": "E29_070",
         "word": "passed",
-        "onset_s": 2.558
+        "onset_s": 3.058
        },
        "reveal": [
-        2.558,
-        3.26
+        3.058,
+        3.76
        ]
       }
      ],
@@ -2260,7 +2261,7 @@
       0.1,
       3.0
      ],
-     "out": 7.74
+     "out": 8.4
     },
     "source": "House vote 15 June 1932",
     "title": {
@@ -2269,15 +2270,15 @@
       0.1,
       0.4
      ],
-     "out": 7.74
+     "out": 8.4
     }
    }
   },
   {
    "shot_id": "E29_42",
-   "start": 297.66,
-   "end": 304.22,
-   "duration_s": 6.56,
+   "start": 295.02,
+   "end": 302.54,
+   "duration_s": 7.52,
    "narration": {
     "cue_id": "E29_072",
     "cue_ids": [
@@ -2293,9 +2294,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleTo": 1.12,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2305,7 +2306,7 @@
       0.1,
       0.5
      ],
-     "out": 6.56
+     "out": 7.52
     }
    },
    "asset_id": "e29-c067",
@@ -2316,9 +2317,9 @@
   },
   {
    "shot_id": "E29_43",
-   "start": 304.22,
-   "end": 308.3,
-   "duration_s": 4.08,
+   "start": 302.54,
+   "end": 307.84,
+   "duration_s": 5.3,
    "narration": {
     "cue_id": "E29_074",
     "cue_ids": [
@@ -2332,21 +2333,22 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
     "card": {
      "title": "HOOVER PROMISED A VETO",
      "subline": "FINANCE COMMITTEE URGED DEFEAT",
+     "anchor": "top",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 4.08
+     "out": 5.3
     }
    },
    "asset_id": "e29-c044",
@@ -2357,9 +2359,9 @@
   },
   {
    "shot_id": "E29_44",
-   "start": 308.3,
-   "end": 316.12,
-   "duration_s": 7.82,
+   "start": 307.84,
+   "end": 315.12,
+   "duration_s": 7.28,
    "narration": {
     "cue_id": "E29_075",
     "cue_ids": [
@@ -2375,16 +2377,16 @@
       0.1,
       0.4
      ],
-     "out": 7.82
+     "out": 7.28
     },
     "value": {
      "text": "62",
      "claim": "C12",
      "reveal": [
-      1.078,
-      1.28
+      0.318,
+      0.52
      ],
-     "out": 7.82,
+     "out": 7.28,
      "sync": {
       "cue": "E29_075",
       "word": "failed"
@@ -2393,10 +2395,10 @@
     "label": {
      "text": "BILL FAILED 62 TO 18",
      "reveal": [
-      1.078,
-      1.28
+      0.318,
+      0.52
      ],
-     "out": 7.82
+     "out": 7.28
     },
     "focal": {
      "x": 0.5,
@@ -2414,9 +2416,9 @@
   },
   {
    "shot_id": "E29_45",
-   "start": 316.12,
-   "end": 319.98,
-   "duration_s": 3.86,
+   "start": 315.12,
+   "end": 319.42,
+   "duration_s": 4.3,
    "narration": {
     "cue_id": "E29_077",
     "cue_ids": [
@@ -2443,20 +2445,20 @@
       0.1,
       0.5
      ],
-     "out": 3.86
+     "out": 4.3
     }
    },
-   "asset_id": "e29-c008",
+   "asset_id": "e29-c032",
    "asset": {
-    "file": "c008.jpg"
+    "file": "c032.jpg"
    },
    "credit": "Public domain"
   },
   {
    "shot_id": "E29_46",
-   "start": 319.98,
-   "end": 327.6,
-   "duration_s": 7.62,
+   "start": 319.42,
+   "end": 326.86,
+   "duration_s": 7.44,
    "narration": {
     "cue_id": "E29_078",
     "cue_ids": [
@@ -2472,9 +2474,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleTo": 1.12,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2486,20 +2488,20 @@
       0.1,
       0.8
      ],
-     "out": 7.62
+     "out": 7.44
     }
    },
-   "asset_id": "e29-c043",
+   "asset_id": "e29-c031",
    "asset": {
-    "file": "c043.jpg"
+    "file": "c031.jpg"
    },
    "credit": "Public domain"
   },
   {
    "shot_id": "E29_47",
-   "start": 327.6,
-   "end": 335.42,
-   "duration_s": 7.82,
+   "start": 326.86,
+   "end": 334.84,
+   "duration_s": 7.98,
    "narration": {
     "cue_id": "E29_080",
     "cue_ids": [
@@ -2528,7 +2530,7 @@
       0.1,
       0.8
      ],
-     "out": 7.82
+     "out": 7.98
     }
    },
    "asset_id": "e29-c026",
@@ -2539,9 +2541,9 @@
   },
   {
    "shot_id": "E29_48",
-   "start": 335.42,
-   "end": 349.84,
-   "duration_s": 14.42,
+   "start": 334.84,
+   "end": 348.98,
+   "duration_s": 14.14,
    "narration": {
     "cue_id": "E29_082",
     "cue_ids": [
@@ -2563,9 +2565,9 @@
      "zone": "center",
      "reveal": [
       0.05,
-      14.02
+      13.74
      ],
-     "out": 14.42,
+     "out": 14.14,
      "headline": true
     },
     "focal": {
@@ -2595,48 +2597,48 @@
       }
      ],
      "steps": [
-      1.518,
-      6.438,
-      11.638
+      1.438,
+      6.338,
+      11.698
      ],
      "step_anchors": [
       {
        "cue": "E29_082",
        "word": "money",
-       "onset_s": 1.518
+       "onset_s": 1.438
       },
       {
        "cue": "E29_083",
        "word": "unsafe",
-       "onset_s": 6.438
+       "onset_s": 6.338
       },
       {
        "cue": "E29_084",
        "word": "invisible",
-       "onset_s": 11.638
+       "onset_s": 11.698
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 6.438
+       "at": 6.338
       },
       {
        "from": 1,
        "to": 2,
-       "at": 11.638
+       "at": 11.698
       }
      ],
-     "out": 14.42
+     "out": 14.14
     }
    }
   },
   {
    "shot_id": "E29_49",
-   "start": 349.84,
-   "end": 354.38,
-   "duration_s": 4.54,
+   "start": 348.98,
+   "end": 354.02,
+   "duration_s": 5.04,
    "narration": {
     "cue_id": "E29_085",
     "cue_ids": [
@@ -2664,7 +2666,7 @@
       0.1,
       0.8
      ],
-     "out": 4.54
+     "out": 5.04
     }
    },
    "asset_id": "e29-c064",
@@ -2675,9 +2677,9 @@
   },
   {
    "shot_id": "E29_50",
-   "start": 354.38,
-   "end": 364.5,
-   "duration_s": 10.12,
+   "start": 354.02,
+   "end": 363.28,
+   "duration_s": 9.26,
    "narration": {
     "cue_id": "E29_086",
     "cue_ids": [
@@ -2693,9 +2695,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleTo": 1.12,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2706,7 +2708,7 @@
       0.1,
       0.8
      ],
-     "out": 10.12
+     "out": 9.26
     }
    },
    "asset_id": "e29-c061",
@@ -2717,9 +2719,9 @@
   },
   {
    "shot_id": "E29_51",
-   "start": 364.5,
-   "end": 374.88,
-   "duration_s": 10.38,
+   "start": 363.28,
+   "end": 374.54,
+   "duration_s": 11.26,
    "narration": {
     "cue_id": "E29_088",
     "cue_ids": [
@@ -2748,7 +2750,7 @@
       0.1,
       0.5
      ],
-     "out": 10.38
+     "out": 11.26
     }
    },
    "asset_id": "e29-c059",
@@ -2759,9 +2761,9 @@
   },
   {
    "shot_id": "E29_52",
-   "start": 374.88,
-   "end": 378.9,
-   "duration_s": 4.02,
+   "start": 374.54,
+   "end": 378.78,
+   "duration_s": 4.24,
    "narration": {
     "cue_id": "E29_091",
     "cue_ids": [
@@ -2776,9 +2778,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleTo": 1.12,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2790,7 +2792,7 @@
       0.1,
       0.8
      ],
-     "out": 4.02
+     "out": 4.24
     }
    },
    "asset_id": "e29-c045",
@@ -2801,9 +2803,9 @@
   },
   {
    "shot_id": "E29_53",
-   "start": 378.9,
-   "end": 386.56,
-   "duration_s": 7.66,
+   "start": 378.78,
+   "end": 386.04,
+   "duration_s": 7.26,
    "narration": {
     "cue_id": "E29_092",
     "cue_ids": [
@@ -2832,7 +2834,7 @@
       0.1,
       0.8
      ],
-     "out": 7.66
+     "out": 7.26
     }
    },
    "asset_id": "e29-c038",
@@ -2843,9 +2845,9 @@
   },
   {
    "shot_id": "E29_54",
-   "start": 386.56,
-   "end": 394.8,
-   "duration_s": 8.24,
+   "start": 386.04,
+   "end": 394.12,
+   "duration_s": 8.08,
    "narration": {
     "cue_id": "E29_094",
     "cue_ids": [
@@ -2884,15 +2886,15 @@
        "label": "FIXED BAYONETS",
        "cue": "E29_095",
        "anchor": "infantry followed with fixed bayonets",
-       "anchor_onset_s": 4.117,
+       "anchor_onset_s": 4.257,
        "sync": {
         "cue": "E29_095",
         "word": "infantry",
-        "onset_s": 4.117
+        "onset_s": 4.257
        },
        "reveal": [
-        4.117,
-        4.82
+        4.257,
+        4.96
        ]
       },
       {
@@ -2901,15 +2903,15 @@
        "label": "GEORGE PATTON",
        "cue": "E29_094",
        "anchor": "major george patton",
-       "anchor_onset_s": 0.977,
+       "anchor_onset_s": 0.717,
        "sync": {
         "cue": "E29_094",
         "word": "george",
-        "onset_s": 0.977
+        "onset_s": 0.717
        },
        "reveal": [
-        0.977,
-        1.68
+        0.717,
+        1.42
        ]
       },
       {
@@ -2918,15 +2920,15 @@
        "label": "TANKS BROUGHT REAR",
        "cue": "E29_095",
        "anchor": "tanks brought up the rear",
-       "anchor_onset_s": 6.217,
+       "anchor_onset_s": 6.497,
        "sync": {
         "cue": "E29_095",
         "word": "tanks",
-        "onset_s": 6.217
+        "onset_s": 6.497
        },
        "reveal": [
-        6.217,
-        6.92
+        6.497,
+        7.2
        ]
       }
      ],
@@ -2934,7 +2936,7 @@
       0.1,
       3.0
      ],
-     "out": 8.24
+     "out": 8.08
     },
     "source": "National Archives \u00b7 28 July 1932",
     "title": {
@@ -2943,15 +2945,15 @@
       0.1,
       0.4
      ],
-     "out": 8.24
+     "out": 8.08
     }
    }
   },
   {
    "shot_id": "E29_55",
-   "start": 394.8,
-   "end": 402.66,
-   "duration_s": 7.86,
+   "start": 394.12,
+   "end": 402.54,
+   "duration_s": 8.42,
    "narration": {
     "cue_id": "E29_096",
     "cue_ids": [
@@ -2976,24 +2978,25 @@
     "card": {
      "title": "GAS MASKS \u00b7 TEAR GAS",
      "subline": "FLED THE FUMES",
+     "anchor": "top",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 7.86
+     "out": 8.42
     }
    },
-   "asset_id": "e29-c076",
+   "asset_id": "e29-c006",
    "asset": {
-    "file": "c076.jpg"
+    "file": "c006.jpg"
    },
    "credit": "Public domain"
   },
   {
    "shot_id": "E29_56",
-   "start": 402.66,
-   "end": 406.22,
-   "duration_s": 3.56,
+   "start": 402.54,
+   "end": 405.98,
+   "duration_s": 3.44,
    "narration": {
     "cue_id": "E29_098",
     "cue_ids": [
@@ -3021,7 +3024,7 @@
       0.1,
       0.8
      ],
-     "out": 3.56
+     "out": 3.44
     }
    },
    "asset_id": "e29-c047",
@@ -3032,9 +3035,9 @@
   },
   {
    "shot_id": "E29_57",
-   "start": 406.22,
-   "end": 413.28,
-   "duration_s": 7.06,
+   "start": 405.98,
+   "end": 413.62,
+   "duration_s": 7.64,
    "narration": {
     "cue_id": "E29_099",
     "cue_ids": [
@@ -3055,9 +3058,9 @@
      "zone": "center",
      "reveal": [
       0.05,
-      6.66
+      7.24
      ],
-     "out": 7.06,
+     "out": 7.64,
      "headline": true
     },
     "focal": {
@@ -3089,7 +3092,7 @@
      "steps": [
       0.05,
       3.057,
-      4.397
+      4.357
      ],
      "step_anchors": [
       {
@@ -3105,7 +3108,7 @@
       {
        "cue": "E29_100",
        "word": "crossed",
-       "onset_s": 4.397
+       "onset_s": 4.357
       }
      ],
      "edges": [
@@ -3117,18 +3120,18 @@
       {
        "from": 1,
        "to": 2,
-       "at": 4.397
+       "at": 4.357
       }
      ],
-     "out": 7.06
+     "out": 7.64
     }
    }
   },
   {
    "shot_id": "E29_58",
-   "start": 413.28,
-   "end": 420.8,
-   "duration_s": 7.52,
+   "start": 413.62,
+   "end": 421.02,
+   "duration_s": 7.4,
    "narration": {
     "cue_id": "E29_101",
     "cue_ids": [
@@ -3144,7 +3147,7 @@
       0.1,
       0.5
      ],
-     "out": 7.52
+     "out": 7.4
     },
     "camera_move": "push-in",
     "focus": {
@@ -3159,7 +3162,7 @@
      "x1": 1,
      "y1": 1
     },
-    "docAspect": 0.7438,
+    "docAspect": 0.7435,
     "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
    },
    "asset_id": "e29-c046",
@@ -3170,9 +3173,9 @@
   },
   {
    "shot_id": "E29_59",
-   "start": 420.8,
-   "end": 424.66,
-   "duration_s": 3.86,
+   "start": 421.02,
+   "end": 424.74,
+   "duration_s": 3.72,
    "narration": {
     "cue_id": "E29_103",
     "cue_ids": [
@@ -3200,7 +3203,7 @@
       0.1,
       0.8
      ],
-     "out": 3.86
+     "out": 3.72
     }
    },
    "asset_id": "e29-c051",
@@ -3211,9 +3214,9 @@
   },
   {
    "shot_id": "E29_60",
-   "start": 424.66,
-   "end": 431.3,
-   "duration_s": 6.64,
+   "start": 424.74,
+   "end": 431.5,
+   "duration_s": 6.76,
    "narration": {
     "cue_id": "E29_104",
     "cue_ids": [
@@ -3241,7 +3244,7 @@
       0.1,
       0.5
      ],
-     "out": 6.64
+     "out": 6.76
     }
    },
    "asset_id": "e29-c034",
@@ -3252,9 +3255,9 @@
   },
   {
    "shot_id": "E29_61",
-   "start": 431.3,
-   "end": 440.04,
-   "duration_s": 8.74,
+   "start": 431.5,
+   "end": 439.96,
+   "duration_s": 8.46,
    "narration": {
     "cue_id": "E29_106",
     "cue_ids": [
@@ -3283,7 +3286,7 @@
       0.1,
       0.8
      ],
-     "out": 8.74
+     "out": 8.46
     }
    },
    "asset_id": "e29-c058",
@@ -3294,9 +3297,9 @@
   },
   {
    "shot_id": "E29_62",
-   "start": 440.04,
-   "end": 455.32,
-   "duration_s": 15.28,
+   "start": 439.96,
+   "end": 456.02,
+   "duration_s": 16.06,
    "narration": {
     "cue_id": "E29_108",
     "cue_ids": [
@@ -3313,9 +3316,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleTo": 1.12,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3326,7 +3329,7 @@
       0.1,
       0.8
      ],
-     "out": 15.28
+     "out": 16.06
     }
    },
    "asset_id": "e29-c009",
@@ -3337,9 +3340,9 @@
   },
   {
    "shot_id": "E29_63",
-   "start": 455.32,
-   "end": 463.72,
-   "duration_s": 8.4,
+   "start": 456.02,
+   "end": 464.1,
+   "duration_s": 8.08,
    "narration": {
     "cue_id": "E29_111",
     "cue_ids": [
@@ -3367,7 +3370,7 @@
       0.1,
       0.5
      ],
-     "out": 8.4
+     "out": 8.08
     }
    },
    "asset_id": "e29-c053",
@@ -3378,9 +3381,9 @@
   },
   {
    "shot_id": "E29_64",
-   "start": 463.72,
-   "end": 471.25,
-   "duration_s": 7.53,
+   "start": 464.1,
+   "end": 472.0,
+   "duration_s": 7.9,
    "narration": {
     "cue_id": "E29_113",
     "cue_ids": [
@@ -3402,15 +3405,15 @@
        "label": "VETOED BILL 1935",
        "cue": "E29_113",
        "anchor": "vetoed a bonus bill",
-       "anchor_onset_s": 0.097,
+       "anchor_onset_s": 0.117,
        "sync": {
         "cue": "E29_113",
         "word": "vetoed",
-        "onset_s": 0.097
+        "onset_s": 0.117
        },
        "reveal": [
-        0.097,
-        0.8
+        0.117,
+        0.82
        ]
       },
       {
@@ -3419,15 +3422,15 @@
        "label": "LEDGER NOT GONE",
        "cue": "E29_114",
        "anchor": "ledger had not gone",
-       "anchor_onset_s": 5.455,
+       "anchor_onset_s": 5.335,
        "sync": {
         "cue": "E29_114",
         "word": "ledger",
-        "onset_s": 5.455
+        "onset_s": 5.335
        },
        "reveal": [
-        5.455,
-        6.16
+        5.335,
+        6.04
        ]
       },
       {
@@ -3436,15 +3439,15 @@
        "label": "CONGRESS LET STAND",
        "cue": "E29_113",
        "anchor": "congress let that veto stand",
-       "anchor_onset_s": 2.815,
+       "anchor_onset_s": 2.715,
        "sync": {
         "cue": "E29_113",
         "word": "congress",
-        "onset_s": 2.815
+        "onset_s": 2.715
        },
        "reveal": [
-        2.815,
-        3.51
+        2.715,
+        3.42
        ]
       }
      ],
@@ -3452,7 +3455,7 @@
       0.1,
       3.0
      ],
-     "out": 7.53
+     "out": 7.9
     },
     "source": "Adjusted Compensation Payment Act",
     "title": {
@@ -3461,15 +3464,15 @@
       0.1,
       0.4
      ],
-     "out": 7.53
+     "out": 7.9
     }
    }
   },
   {
    "shot_id": "E29_65",
-   "start": 471.25,
-   "end": 479.48,
-   "duration_s": 8.23,
+   "start": 472.0,
+   "end": 480.06,
+   "duration_s": 8.06,
    "narration": {
     "cue_id": "E29_115",
     "cue_ids": [
@@ -3485,7 +3488,7 @@
       0.1,
       0.5
      ],
-     "out": 8.23
+     "out": 8.06
     },
     "camera_move": "push-in",
     "focus": {
@@ -3500,7 +3503,7 @@
      "x1": 1,
      "y1": 1
     },
-    "docAspect": 1.3632,
+    "docAspect": 1.3625,
     "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
    },
    "asset_id": "e29-c065",
@@ -3511,9 +3514,9 @@
   },
   {
    "shot_id": "E29_66",
-   "start": 479.48,
-   "end": 488.98,
-   "duration_s": 9.5,
+   "start": 480.06,
+   "end": 490.33,
+   "duration_s": 10.27,
    "narration": {
     "cue_id": "E29_117",
     "cue_ids": [
@@ -3529,16 +3532,16 @@
       0.1,
       0.4
      ],
-     "out": 9.5
+     "out": 10.27
     },
     "value": {
      "text": "76",
      "claim": "C19",
      "reveal": [
-      2.755,
-      2.96
+      3.015,
+      3.22
      ],
-     "out": 9.5,
+     "out": 10.27,
      "sync": {
       "cue": "E29_117",
       "word": "seventy-six"
@@ -3547,10 +3550,10 @@
     "label": {
      "text": "SENATE OVERRIDE 76-19 \u00b7 LAW 1936",
      "reveal": [
-      5.615,
-      5.82
+      5.895,
+      6.09
      ],
-     "out": 9.5
+     "out": 10.27
     },
     "focal": {
      "x": 0.5,
@@ -3568,9 +3571,9 @@
   },
   {
    "shot_id": "E29_67",
-   "start": 488.98,
-   "end": 497.38,
-   "duration_s": 8.4,
+   "start": 490.33,
+   "end": 498.31,
+   "duration_s": 7.98,
    "narration": {
     "cue_id": "E29_119",
     "cue_ids": [
@@ -3597,7 +3600,7 @@
       0.1,
       0.8
      ],
-     "out": 8.4
+     "out": 7.98
     },
     "source": "Smithsonian \u00b7 June 1936 payments",
     "title": {
@@ -3606,15 +3609,15 @@
       0.1,
       0.4
      ],
-     "out": 8.4
+     "out": 7.98
     }
    }
   },
   {
    "shot_id": "E29_68",
-   "start": 497.38,
-   "end": 506.54,
-   "duration_s": 9.16,
+   "start": 498.31,
+   "end": 507.83,
+   "duration_s": 9.52,
    "narration": {
     "cue_id": "E29_121",
     "cue_ids": [
@@ -3630,16 +3633,16 @@
       0.1,
       0.4
      ],
-     "out": 9.16
+     "out": 9.52
     },
     "value": {
      "text": "$2B",
      "claim": "C20",
      "reveal": [
-      0.915,
-      1.11
+      0.785,
+      0.99
      ],
-     "out": 9.16,
+     "out": 9.52,
      "sync": {
       "cue": "E29_121",
       "word": "nearly"
@@ -3648,10 +3651,10 @@
     "label": {
      "text": "NEARLY $2B \u00b7 3M VETERANS",
      "reveal": [
-      0.915,
-      1.11
+      0.785,
+      0.99
      ],
-     "out": 9.16
+     "out": 9.52
     },
     "focal": {
      "x": 0.5,
@@ -3669,9 +3672,9 @@
   },
   {
    "shot_id": "E29_69",
-   "start": 506.54,
-   "end": 516.98,
-   "duration_s": 10.44,
+   "start": 507.83,
+   "end": 518.17,
+   "duration_s": 10.34,
    "narration": {
     "cue_id": "E29_123",
     "cue_ids": [
@@ -3699,20 +3702,20 @@
       0.1,
       0.5
      ],
-     "out": 10.44
+     "out": 10.34
     }
    },
-   "asset_id": "e29-c013",
+   "asset_id": "e29-c062",
    "asset": {
-    "file": "c013.jpg"
+    "file": "c062.jpg"
    },
    "credit": "Public domain"
   },
   {
    "shot_id": "E29_70",
-   "start": 516.98,
-   "end": 524.51,
-   "duration_s": 7.53,
+   "start": 518.17,
+   "end": 526.41,
+   "duration_s": 8.24,
    "narration": {
     "cue_id": "E29_125",
     "cue_ids": [
@@ -3732,9 +3735,9 @@
      "zone": "center",
      "reveal": [
       0.05,
-      7.13
+      7.84
      ],
-     "out": 7.53,
+     "out": 8.24,
      "headline": true
     },
     "focal": {
@@ -3764,48 +3767,48 @@
       }
      ],
      "steps": [
-      0.375,
-      3.635,
-      4.355
+      0.365,
+      3.685,
+      4.285
      ],
      "step_anchors": [
       {
        "cue": "E29_125",
        "word": "paid",
-       "onset_s": 0.375
+       "onset_s": 0.365
       },
       {
        "cue": "E29_125",
        "word": "promised",
-       "onset_s": 3.635
+       "onset_s": 3.685
       },
       {
        "cue": "E29_125",
        "word": "beginning",
-       "onset_s": 4.355
+       "onset_s": 4.285
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 3.635
+       "at": 3.685
       },
       {
        "from": 1,
        "to": 2,
-       "at": 4.355
+       "at": 4.285
       }
      ],
-     "out": 7.53
+     "out": 8.24
     }
    }
   },
   {
    "shot_id": "E29_71",
-   "start": 524.51,
-   "end": 537.7,
-   "duration_s": 13.19,
+   "start": 526.41,
+   "end": 539.7,
+   "duration_s": 13.29,
    "narration": {
     "cue_id": "E29_126",
     "cue_ids": [
@@ -3830,24 +3833,25 @@
     "card": {
      "title": "BENEFITS START AT ONCE",
      "subline": "THE LESSON \u00b7 NEXT WAR",
+     "anchor": "top",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 13.19
+     "out": 13.29
     }
    },
-   "asset_id": "e29-c025",
+   "asset_id": "e29-c030",
    "asset": {
-    "file": "c025.jpg"
+    "file": "c030.jpg"
    },
    "credit": "Public domain"
   },
   {
    "shot_id": "E29_72",
-   "start": 537.7,
-   "end": 551.7,
-   "duration_s": 14.0,
+   "start": 539.7,
+   "end": 554.96,
+   "duration_s": 15.26,
    "narration": {
     "cue_id": "E29_128",
     "cue_ids": [
@@ -3870,12 +3874,12 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "NEXT \u00b7 CHARLES PONZI",
+     "text": "CHARLES PONZI",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 14.0
+     "out": 15.26
     }
    },
    "asset_id": "e29-c066",
@@ -3886,8 +3890,8 @@
   },
   {
    "shot_id": "E29_73",
-   "start": 551.7,
-   "end": 556.7,
+   "start": 554.96,
+   "end": 559.96,
    "duration_s": 5.0,
    "narration": {
     "cue_ids": []

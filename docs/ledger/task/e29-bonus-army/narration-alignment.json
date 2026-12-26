@@ -1,6 +1,6 @@
 {
- "alignment_sha256": "9995daf7c2ceba9c1f9354147030233f9a806ebe135b8cef045a40b87f3e2a81",
- "asr_sha256": "988e433f6a6117850238be7979962c6e66d641519354c3281da6088909e43600",
+ "alignment_sha256": "e4cd9bf5cb45720d3fae7193030952f144a0eacdeb334850b4c114a7d9b95dd2",
+ "asr_sha256": "c0d50ae0cf5bc3368205797637bb85a06c203e174a69390fdabb48d83a98e6dd",
  "atom_count": 1476,
  "atoms": [
   {
@@ -741,7 +741,7 @@
   },
   {
    "end": 57.7,
-   "start": 56.54
+   "start": 56.74
   },
   {
    "end": 57.82,
@@ -1193,7 +1193,7 @@
   },
   {
    "end": 98.607,
-   "start": 97.707
+   "start": 98.007
   },
   {
    "end": 98.967,
@@ -1249,7 +1249,7 @@
   },
   {
    "end": 102.787,
-   "start": 102.227
+   "start": 102.367
   },
   {
    "end": 103.007,
@@ -1321,7 +1321,7 @@
   },
   {
    "end": 109.507,
-   "start": 108.547
+   "start": 108.907
   },
   {
    "end": 109.687,
@@ -1385,7 +1385,7 @@
   },
   {
    "end": 115.647,
-   "start": 113.987
+   "start": 114.227
   },
   {
    "end": 115.767,
@@ -3165,7 +3165,7 @@
   },
   {
    "end": 284.82,
-   "start": 283.88
+   "start": 284.04
   },
   {
    "end": 285.018,
@@ -3441,7 +3441,7 @@
   },
   {
    "end": 315.118,
-   "start": 313.998
+   "start": 314.158
   },
   {
    "end": 315.558,
@@ -3509,7 +3509,7 @@
   },
   {
    "end": 321.498,
-   "start": 320.918
+   "start": 321.198
   },
   {
    "end": 321.878,
@@ -5849,7 +5849,7 @@
   },
   {
    "end": 550.255,
-   "start": 549.075
+   "start": 549.135
   },
   {
    "end": 550.415,
@@ -7963,7 +7963,7 @@
    "atom_first": 184,
    "atom_last": 184,
    "end": 57.7,
-   "onset": 56.54,
+   "onset": 56.74,
    "token": "and",
    "words": [
     "and"
@@ -9201,7 +9201,7 @@
    "atom_first": 297,
    "atom_last": 297,
    "end": 98.607,
-   "onset": 97.707,
+   "onset": 98.007,
    "token": "adjusted",
    "words": [
     "adjusted"
@@ -9341,7 +9341,7 @@
    "atom_first": 311,
    "atom_last": 311,
    "end": 102.787,
-   "onset": 102.227,
+   "onset": 102.367,
    "token": "be",
    "words": [
     "be"
@@ -9522,7 +9522,7 @@
    "atom_first": 329,
    "atom_last": 329,
    "end": 109.507,
-   "onset": 108.547,
+   "onset": 108.907,
    "token": "arrangement",
    "words": [
     "arrangement"
@@ -9682,7 +9682,7 @@
    "atom_first": 345,
    "atom_last": 345,
    "end": 115.647,
-   "onset": 113.987,
+   "onset": 114.227,
    "token": "paid",
    "words": [
     "paid."
@@ -14428,7 +14428,7 @@
    "atom_first": 790,
    "atom_last": 790,
    "end": 284.82,
-   "onset": 283.88,
+   "onset": 284.04,
    "token": "and",
    "words": [
     "and"
@@ -15164,7 +15164,7 @@
    "atom_first": 859,
    "atom_last": 859,
    "end": 315.118,
-   "onset": 313.998,
+   "onset": 314.158,
    "token": "sing",
    "words": [
     "sing."
@@ -15334,7 +15334,7 @@
    "atom_first": 876,
    "atom_last": 876,
    "end": 321.498,
-   "onset": 320.918,
+   "onset": 321.198,
    "token": "many",
    "words": [
     "many"
@@ -21299,7 +21299,7 @@
    "atom_first": 1461,
    "atom_last": 1461,
    "end": 550.255,
-   "onset": 549.075,
+   "onset": 549.135,
    "token": "and",
    "words": [
     "and"

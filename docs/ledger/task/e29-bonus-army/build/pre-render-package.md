@@ -75,3 +75,11 @@ E29_11/E29_42/E29_43 or catalogue update before render.
 - Hushka pronunciation via respelling; ASR heard "Houshka".
 - Some newspaper-page carriers are dense at phone size; plates anchored top on crowd shots.
 - Face-overlap/zoom preflight findings above; interim thumbnail is typeset, not Flow-generated.
+
+## Fix round r2 (2026-12-26, 3 fix-first / Qwen render)
+- Script: hook "two corrections"; Hushka verified stateside-only (10th Division never deployed; Carlson France) -> "Both were World War I veterans"; "Fourteen Senate incumbents..." moved directly after Hoover landslide.
+- Narration regen both parts Charon: P1 193.78s, P2 358.36s, master 554.96s mp3 sha256 12787a43..., ASR zero prompt-leak, 129/129 cues ratio 0.95, kept/damage clean, alignment resealed 1548 tokens/1468 matched, captions/alignment retimed.
+- Visuals: WWI gas masks -> 1932 police clash c006; c001 cropped to bottom camp frame; maps redrawn true lat/long graticule (Portland/Chicago/Washington; Downtown/Capitol/Anacostia); post-eviction Waters-Florida/Mayor clippings -> Waters 1932 c032 + Capitol lawn night c031; duplicate newspaper c052 -> Bonus Bureau 1924 c028; duplicate/intact camp c025/c013 -> Chicago vets c030 + Waters/police c062; off-topic Hoover stage c039 -> Capitol crowd c027; uncropped scans cropped class-wide (c001/c034/c053/c044/c045/c047/c046/c065/c009/c051 + replacements).
+- Catalogue: in_production E29 Bonus Army, queue head PONZI (E30) then Plaza/Black Monday/Nixon; EndCard NEXT/PONZI.
+- Sheets ALL 72 shots: runtime/e29/sheets/all72-sheet-0/1/2.jpg (24 each, final stills, viewed).
+- Preflight r2: layout/geometry/assembly/chart-margin/photo-motion/spec-parity/stills-pack/audio-denylist PASS. OPEN: face-overlap 20 findings (E29_09/11/22/43/45/69/71 crowd/newspaper detector), zoom-framing core FAIL (portrait/crowd), word-sync 1 (E29_26 element out 0.10s past next word), endcard advisory. No render.

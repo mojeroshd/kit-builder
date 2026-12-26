@@ -47,6 +47,16 @@ CROPS = {  # local -> (x0,y0,x1,y1) fractions, viewed on contact sheets
  "c048.jpg": (0.03, 0.02, 0.97, 0.98), "c040.jpg": (0.03, 0.03, 0.97, 0.97),
  "c058.jpg": (0.03, 0.03, 0.97, 0.97), "c064.jpg": (0.03, 0.03, 0.97, 0.97),
  "c066.jpg": (0.03, 0.03, 0.97, 0.97), "c059.jpg": (0.03, 0.03, 0.97, 0.97),
+ # r2 reviewer round: uncropped scans/newspapers class-wide
+ "c001.jpg": (0.02, 0.52, 0.98, 0.98),  # bottom camp frame only, double-negative removed
+ "c034.jpg": (0.04, 0.06, 0.96, 0.94), "c053.jpg": (0.01, 0.02, 0.99, 0.86),
+ "c044.jpg": (0.03, 0.03, 0.97, 0.97), "c045.jpg": (0.03, 0.03, 0.97, 0.97),
+ "c047.jpg": (0.03, 0.03, 0.97, 0.97), "c046.jpg": (0.03, 0.03, 0.97, 0.97),
+ "c065.jpg": (0.02, 0.02, 0.98, 0.98), "c009.jpg": (0.03, 0.03, 0.97, 0.97),
+ "c051.jpg": (0.02, 0.02, 0.98, 0.98), "c032.jpg": (0.02, 0.01, 0.98, 0.82),
+ "c028.jpg": (0.03, 0.03, 0.97, 0.97), "c006.jpg": (0.02, 0.02, 0.98, 0.98),
+ "c030.jpg": (0.03, 0.03, 0.97, 0.97), "c031.jpg": (0.02, 0.02, 0.98, 0.98),
+ "c027.jpg": (0.02, 0.02, 0.98, 0.98), "c062.jpg": (0.02, 0.02, 0.98, 0.98),
 }
 def prep(local):
     src = RT / "pool" / local
@@ -74,10 +84,34 @@ def make_map(name, title, labels):
         d.text((min(x-90,1250), y+40), lab, fill=(240, 235, 220), font=small)
     dst = assets_dir / name; im.save(dst, quality=92); return dst
 
-make_map("map-route.jpg", "PORTLAND TO WASHINGTON · 1932",
-         ["PORTLAND", "FREIGHT EAST", "CONTINGENTS", "WASHINGTON"])
-make_map("map-anacostia.jpg", "WASHINGTON · JULY 1932",
-         ["DOWNTOWN", "PENNSYLVANIA AVE", "BRIDGE", "ANACOSTIA"])
+def make_geo_map(name, title, places, route=True):
+    # Real geography: equirectangular plot of true lat/long, graticule labelled.
+    im = Image.new("RGB", (1600, 900), (24, 22, 18)); d = ImageDraw.Draw(im)
+    try: big = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", 52)
+    except Exception: big = ImageFont.load_default()
+    try: small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 36)
+    except Exception: small = big
+    d.text((140, 40), title, fill=(232, 220, 190), font=big)
+    lons=[p[2] for p in places]; lats=[p[1] for p in places]
+    lo0,lo1=min(lons)-6,max(lons)+6; la0,la1=min(lats)-4,max(lats)+4
+    def xy(lat,lon): return (140+(lon-lo0)/(lo1-lo0)*1320, 780-(lat-la0)/(la1-la0)*600)
+    for lon in range(int(lo0//10*10), int(lo1)+1, 10):
+        x,_=xy(la0,lon); d.line([(x,180),(x,780)], fill=(70,64,50), width=2)
+        d.text((x-30,800), f"{abs(lon)}W", fill=(170,160,140), font=small)
+    for lat in range(int(la0//5*5), int(la1)+1, 5):
+        _,y=xy(lat,lo0); d.line([(140,y),(1460,y)], fill=(70,64,50), width=2)
+        d.text((30,y-18), f"{lat}N", fill=(170,160,140), font=small)
+    pts=[xy(lat,lon) for _,lat,lon in places]
+    if route: d.line(pts, fill=(201,162,39), width=10)
+    for (lab,lat,lon),(x,y) in zip(places,pts):
+        d.ellipse((x-20,y-20,x+20,y+20), fill=(201,162,39))
+        d.text((min(max(x-90,150),1180), y+34), lab, fill=(240,235,220), font=small)
+    dst = assets_dir / name; im.save(dst, quality=92); return dst
+
+make_geo_map("map-route.jpg", "PORTLAND TO WASHINGTON · 1932",
+    [("PORTLAND OR",45.52,-122.68),("CHICAGO IL",41.88,-87.63),("WASHINGTON DC",38.90,-77.04)])
+make_geo_map("map-anacostia.jpg", "WASHINGTON · JULY 1932",
+    [("DOWNTOWN",38.920,-77.060),("CAPITOL",38.890,-77.009),("ANACOSTIA",38.850,-76.960)])
 
 # ---- shot plan: (cue_first, cue_last, template, asset_local_or_None, spec) ----
 # spec keys interpreted per template below.
@@ -85,9 +119,9 @@ P = []
 def add(a, b, t, asset=None, **spec): P.append((a, b, t, asset, spec))
 # Hook / correction (first 30s archival + motion)
 add(1, 1, "PhotoCard", "c050.jpg", title="TANKS AND TEAR GAS", sub="JULY 1932 · THE CAMP")
-add(2, 3, "KineticStatement", None, statement="ONE CORRECTION FIRST",
-    nodes=[("ONE CORRECTION", "BEFORE IT CAN STAND"), ("THE TANKS", "DID NOT RIDE ALONE"), ("TEAR GAS", "WAS THROWN")],
-    anchors=[(2, "correction"), (3, "tanks"), (3, "thrown")], title="THE RECORD, PRECISELY")
+add(2, 3, "KineticStatement", None, statement="TWO CORRECTIONS FIRST",
+    nodes=[("TWO CORRECTIONS", "BEFORE IT CAN STAND"), ("THE TANKS", "DID NOT RIDE ALONE"), ("TEAR GAS", "WAS THROWN")],
+    anchors=[(2, "corrections"), (3, "tanks"), (3, "thrown")], title="THE RECORD, PRECISELY")
 add(4, 4, "PhotoCard", "c020.jpg", title="CAVALRY AND INFANTRY", sub="POLICE SHOT TWO VETERANS")
 add(5, 6, "DocPage", "c007.jpg", caption="CERTIFICATES · PAYMENT 1945")
 add(7, 7, "PhotoCard", "c017.jpg", title="THIRTEEN YEARS EARLY", sub="WASHINGTON · 1932")
@@ -96,7 +130,7 @@ add(8, 9, "TimelineChart2", None, title="DEBT ADMITTED · PAID 1936", source="Ad
 # Tombstone bonus
 add(10, 11, "PhotoCard", "c019.jpg", title="THE FIRST WORLD WAR", sub="SERVED OVERSEAS")
 add(12, 13, "NumberCard2", "c077.jpg", value="$30", claim="C21", label="$30 A MONTH · PRIVATE'S PAY", sync=(12, "month"))
-add(14, 15, "PhotoCard", "c052.jpg", title="CONGRESS LISTENED · 1924", sub="ADJUSTED COMPENSATION ACT")
+add(14, 15, "PhotoCard", "c028.jpg", title="CONGRESS LISTENED · 1924", sub="ADJUSTED COMPENSATION ACT")
 add(16, 16, "PhotoCard", "c070.jpg", title="COOLIDGE VETOED IT", sub="A BURDEN ON TAXPAYERS")
 add(17, 17, "PhotoCard", "c073.jpg", title="CONGRESS OVERRrode HIM".upper(), sub="LAW · 19 MAY 1924")
 add(18, 20, "AreaCompare", None, title="CREDIT PER DAY OF SERVICE", source="World War Adjusted Compensation Act 1924",
@@ -121,14 +155,14 @@ add(35, 36, "ShareDonut2", None, title="ONE WORKER IN FOUR · NO JOB", source="B
 add(37, 38, "ShareDonut2", None, title="BORROW UP TO 50% · 1931", source="Emergency Adjusted Compensation Act 1931",
     segments=[("BORROWABLE", 50, "50%", "C07"), ("STILL LOCKED", 50, "50%", "C07")],
     total=("FACE VALUE", 100, "100.0%", "C07"), highlight="BORROWABLE")
-add(39, 40, "PhotoCard", "c039.jpg", title="HOOVER VETOED IT TOO", sub="OVERRIDDEN NEXT DAY")
+add(39, 40, "PhotoCard", "c027.jpg", title="HOOVER VETOED IT TOO", sub="OVERRIDDEN A DAY LATER")
 add(41, 43, "KineticStatement", None, statement="A LOAN AGAINST YOUR OWN MONEY",
     nodes=[("HALF THE BONUS", "MONTHS OF RENT"), ("STILL A LOAN", "AGAINST OWN MONEY"), ("OTHER HALF LOCKED", "UNTIL 1945")],
     anchors=[(41, "half"), (42, "loan"), (43, "locked")], title="HALF NOW, HALF LOCKED")
 add(44, 45, "PhotoCard", "c054.jpg", title="PATMAN WANTED IT NOW", sub="A VETERAN HIMSELF")
-add(46, 47, "PhotoCard", "c039.jpg", title="HOOVER'S ANSWER WAS FISCAL", sub="NO SPARE BILLIONS")
-add(48, 48, "QuoteCard", "c011.jpg", quote="hunger does not wait",
-    attribution="VETERANS · 1932", sync=(48, "hunger"))
+add(46, 46, "PhotoCard", "c039.jpg", title="HOOVER'S ANSWER WAS FISCAL", sub="NO SPARE BILLIONS")
+add(47, 48, "QuoteCard", "c011.jpg", quote="hunger does not wait",
+    attribution="VETERANS · 1932", sync=(47, "simpler"))
 add(49, 49, "PhotoCard", "c001.jpg", title="THIRTEEN MORE YEARS", sub="HUNGRY MEN HAD TO WAIT")
 # March
 add(50, 51, "MapShot", "map-route.jpg", label="PORTLAND TO WASHINGTON")
@@ -151,8 +185,8 @@ add(70, 71, "TimelineChart2", None, title="HOUSE PASSED · 211 TO 176", source="
 add(72, 73, "PhotoCard", "c027.jpg", title="THOUSANDS OUTSIDE THE CAPITOL", sub="SENATE DEBATED INTO NIGHT")
 add(74, 74, "PhotoCard", "c044.jpg", title="HOOVER PROMISED A VETO", sub="FINANCE COMMITTEE URGED DEFEAT")
 add(75, 76, "NumberCard2", "c039.jpg", value="62", claim="C12", label="BILL FAILED 62 TO 18", sync=(75, "failed"))
-add(77, 77, "PhotoCard", "c008.jpg", title="WATERS ASKED THEM TO SING", sub="THEY SANG AMERICA")
-add(78, 79, "PhotoCard", "c043.jpg", title="MANY DRIFTED HOME", sub="THOUSANDS STAYED")
+add(77, 77, "PhotoCard", "c032.jpg", title="WATERS ASKED THEM TO SING", sub="THEY SANG AMERICA")
+add(78, 79, "PhotoCard", "c031.jpg", title="MANY DRIFTED HOME", sub="THOUSANDS STAYED")
 add(80, 81, "PhotoCard", "c026.jpg", title="PRESSING THEM TO LEAVE", sub="DEADLINE EXPIRED")
 add(82, 84, "KineticStatement", None, statement="AN ARGUMENT OVER GROUND",
     nodes=[("MONEY TO GROUND", "ARGUMENT CHANGED"), ("BUILDINGS UNSAFE", "OFFICIALS WARNED"), ("WANTED INVISIBLE", "BEFORE WANTED PAID")],
@@ -166,7 +200,7 @@ add(92, 93, "PhotoCard", "c038.jpg", title="MacARTHUR TOOK COMMAND", sub="AIDE �
 add(94, 95, "TimelineChart2", None, title="CAVALRY · INFANTRY · TANKS", source="National Archives · 28 July 1932",
     axis=("1932-07", "1932-08"), events=[("1932-07", "1932-08", "CAVALRY PATTON LED", 94, "cavalry"),
     ("1932-07", "1932-08", "FIXED BAYONETS", 95, "infantry"), ("1932-07", "1932-08", "GEORGE PATTON", 94, "george"), ("1932-07", "1932-08", "TANKS BROUGHT REAR", 95, "tanks")])
-add(96, 97, "PhotoCard", "c076.jpg", title="GAS MASKS · TEAR GAS", sub="FLED THE FUMES")
+add(96, 97, "PhotoCard", "c006.jpg", title="GAS MASKS · TEAR GAS", sub="FLED THE FUMES")
 add(98, 98, "PhotoCard", "c047.jpg", title="SHANTIES SET ON FIRE", sub="AS THEY ADVANCED")
 add(99, 100, "KineticStatement", None, statement="CROSSED ANYWAY AFTER NINE",
     nodes=[("HOOVER SENT WORD", "DO NOT PURSUE"), ("DO NOT PURSUE", "ACROSS BRIDGE"), ("CROSSED ANYWAY", "AFTER NINE")],
@@ -190,8 +224,8 @@ add(123, 124, "PhotoCard", "c059.jpg", title="FOUR YEARS AFTER THEY DIED", sub="
 add(125, 125, "KineticStatement", None, statement="PAID OVER A PRESIDENT'S VETO",
     nodes=[("PAID IN THE END", "OVER A VETO"), ("PROMISED AT START", "OVER A VETO"), ("BEGINNING PROMISE", "OVER A VETO")],
     anchors=[(125, "paid"), (125, "promised"), (125, "beginning")], title="TWO VETOES, ONE DEBT")
-add(126, 127, "PhotoCard", "c025.jpg", title="BENEFITS START AT ONCE", sub="THE LESSON · NEXT WAR")
-add(128, 129, "PhotoCard", "c066.jpg", title="NEXT · CHARLES PONZI", sub="RETURNS NO BUSINESS COULD EARN")
+add(126, 127, "PhotoCard", "c030.jpg", title="BENEFITS START AT ONCE", sub="THE LESSON · NEXT WAR")
+add(128, 129, "PhotoCard", "c066.jpg", title="CHARLES PONZI", sub="RETURNS NO BUSINESS COULD EARN")
 
 # fix duplicate assets: DocPage c007 reused as PhotoCard later is a repeat image.
 # Swap shot 23-24 asset to c028? already used. Use c068 (work no bonus) there.
@@ -203,7 +237,7 @@ for i, (a, b, t, asset, spec) in enumerate(P):
     if a == 86: P[i] = (a, b, t, "c061.jpg", spec)   # clash already 4
     if a == 91: P[i] = (a, b, t, "c045.jpg", spec)   # Hoover already used
     if a == 103: P[i] = (a, b, t, "c051.jpg", spec)  # burning already hook
-    if a == 123: P[i] = (a, b, t, "c060.jpg", spec) if False else (a, b, t, "c013.jpg", spec)
+    if a == 123: P[i] = (a, b, t, "c060.jpg", spec) if False else (a, b, t, "c062.jpg", spec)
     if a == 56: P[i] = (a, b, t, None, spec)
     if a == 29: P[i] = (a, b, t, None, spec)
     if a == 117: P[i] = (a, b, t, None, spec)
@@ -239,6 +273,8 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
             "narration": {"cue_id": cue_ids[0], "cue_ids": cue_ids}, "template": template,
             "props": {}}
     sf, st, txf, txt = CAM[i % len(CAM)]
+    if asset in ("c067.jpg","c044.jpg","c045.jpg","c005.jpg","c018.jpg","c040.jpg","c027.jpg","c031.jpg","c061.jpg","c009.jpg"):
+        sf, st, txf, txt = (1.0, 1.12, -4, 4)  # motion floor + crowd faces in frame
     camera = {"scaleFrom": sf, "scaleTo": st, "txFrom": txf, "txTo": txt, "tyFrom": 0, "tyTo": 0}
     if asset:
         if asset.startswith("map-"):
@@ -279,7 +315,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
                    "caption": {"text": spec["title"], "reveal": [0.1, 0.5], "out": dur}})
     elif template == "PhotoCard":
         pr.update({"focal": {"x": 0.5, "y": 0.2 if asset=="c073.jpg" else 0.4}, "camera": camera,
-                   "card": {"title": spec["title"], "subline": spec["sub"], **({"claim":"C03"} if "$50" in spec["title"] else {}), **({"anchor":"top"} if asset in ("c027.jpg","c030.jpg","c043.jpg","c049.jpg","c006.jpg","c017.jpg","c052.jpg","c023.jpg","c008.jpg","c045.jpg","c062.jpg") else {}),
+                   "card": {"title": spec["title"], "subline": spec["sub"], **({"claim":"C03"} if "$50" in spec["title"] else {}), **({"anchor":"top"} if asset in ("c027.jpg","c030.jpg","c049.jpg","c006.jpg","c017.jpg","c023.jpg","c045.jpg","c062.jpg","c067.jpg","c044.jpg","c032.jpg","c031.jpg","c028.jpg") else {}),
                             "reveal": [0.1, 0.8], "out": dur}})
     elif template == "KineticStatement":
         nodes = [{"text": t, "sub": s, "icon": "bank"} for t, s in spec["nodes"]]
@@ -386,7 +422,7 @@ doc = {"episode": "E29", "fps": 30,
            {"title": "July 28", "question": "How was the camp cleared?", "hero_shot": "E29_54"},
            {"title": "Paid nine years early", "question": "When did the money arrive?", "hero_shot": "E29_68"}],
            "seam": {"shot_id": "E29_27", "hold_s": 1.62}},
-       "timing_status": "from narration-alignment.json master 551.70s; seam 1.62s; silent EndCard after 1.19s pad",
+       "timing_status": f"master {total}s; seam 1.62s; silent EndCard after last spoken word",
        "shots": shots}
 (PKT / "shotlist.json").write_text(json.dumps(doc, indent=1) + "\n")
 (PKT / "pool.json").write_text(json.dumps({"assets": pool}, indent=1) + "\n")

@@ -70,19 +70,19 @@
    "subject": "Bonus Army Camp (4226569934)",
    "sha256": "e9b467449d2d750eed19700d1bcb8de12932a55851851b8a37f4814c55e946c9"
   },
-  "e29-c052": {
-   "file": "c052.jpg",
+  "e29-c028": {
+   "file": "c028.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "THE BONUS EXPEDITIONARY FORCE\u2019S DRIVE ON WASHINGTON 1932 EDIT \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Bonus Bureau, Personnel Records Division, 11-24-24 LCCN2016838905 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_09 \u2014 Veterans argued that the difference should be made up, and Congress listened.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:THE_BONUS_EXPEDITIONARY_FORCE\u2019S_DRIVE_ON_WASHINGTON_1932_EDIT.jpg",
-   "subject": "THE BONUS EXPEDITIONARY FORCE\u2019S DRIVE ON WASHINGTON 1932 EDIT",
-   "sha256": "d820bebab391856237a6b3cb99b6d8a250e01e278015b3dcdf17478eb947eeab"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Bureau,_Personnel_Records_Division,_11-24-24_LCCN2016838905.jpg",
+   "subject": "Bonus Bureau, Personnel Records Division, 11-24-24 LCCN2016838905",
+   "sha256": "4ca4f2338d1d9a454d5a4bf21f1d638af0ef77a8d0fed9add1f8a154ed01f3c0"
   },
   "e29-c070": {
    "file": "c070.jpg",
@@ -177,19 +177,19 @@
    "subject": "Bonus Army Marchers (4225801129)",
    "sha256": "a4d677c540cf7409c62b98bf0532f192fdb5cd389e13c903e6b64556366692e7"
   },
-  "e29-c039": {
-   "file": "c039.jpg",
+  "e29-c027": {
+   "file": "c027.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Herbert Hoover accepting nomination cph.3b11702 \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Bonus Army stages huge demonstration at empty Capitol \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_22 \u2014 President Herbert Hoover vetoed that loan bill too.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Herbert_Hoover_accepting_nomination_cph.3b11702.jpg",
-   "subject": "Herbert Hoover accepting nomination cph.3b11702",
-   "sha256": "25d3d66f2e7da843685a0e3d5d42942181f0dfcc453356a68714e310a0ccc2d4"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_stages_huge_demonstration_at_empty_Capitol.jpg",
+   "subject": "Bonus Army stages huge demonstration at empty Capitol",
+   "sha256": "c1f2ba2dba024a78e1923017c29f2844f73c0ad323ad9e56f85be23ee659de0c"
   },
   "e29-c054": {
    "file": "c054.jpg",
@@ -224,7 +224,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Bonus Army \"Official Car\" detail with \"Bonus or Bust\" \"B.E.F. Recruiting Officers 5th Div. \u2014 viewed on labelled contact sheet 2026-12-26",
-   "narration_line": "E29_26 \u2014 The veterans' answer was simpler: the money was already theirs, and hunger does not wait for a maturity date.",
+   "narration_line": "E29_26 \u2014 Hoover's answer was fiscal: the Treasury had no spare billions, and borrowing them would deepen the crisis.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
@@ -282,7 +282,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:-42_B.E.F._Camp_Anacostia_D.C._1932_;_Camp_Marks,_B.E.F._'32_LCCN2016827054.jpg",
    "subject": "-42 B.E.F. Camp Anacostia D.C. 1932 ; Camp Marks, B.E.F. '32 LCCN2016827054",
-   "sha256": "ebea10e8fffbe91d0377f83508cae976516865baaf1c1c648608fa744362b6f6"
+   "sha256": "d9d0392a3e2ce4887a6621c4cde509115a314c776430ac0de40c6a4672682f7d"
   },
   "e29-map-route": {
    "file": "map-route.jpg",
@@ -296,7 +296,7 @@
    "license_provenance": "own work",
    "source_page_url": "own-work",
    "subject": "PORTLAND TO WASHINGTON",
-   "sha256": "e595952aff5996cf90d2cc651d90c24d4bb7fca7827883ed7ab35c70bf59061f"
+   "sha256": "9a01ac0993ab755165f1ff832567b073c10fbf6098653a14b309b77fe760e645"
   },
   "e29-c018": {
    "file": "c018.jpg",
@@ -366,7 +366,7 @@
    "license_provenance": "own work",
    "source_page_url": "own-work",
    "subject": "ANACOSTIA FLATS CAMP",
-   "sha256": "180493cb572408b7051187ee7ec67bacd7bfbdec0f01d4724b98cdf84f4596f8"
+   "sha256": "6f297608b3efa0d4767a9ce8e1d82da1dc7d3570a73f7dcc5df65472afeb277e"
   },
   "e29-c016": {
    "file": "c016.jpg",
@@ -478,35 +478,35 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Mid-Week_Pictorial_25_June_1932_Page_7.jpg",
    "subject": "Mid-Week Pictorial 25 June 1932 Page 7",
-   "sha256": "77f922dab55a1569d2b6fdd5215a9d6c227b48b20de9bdd46ee4822413bf9ea1"
+   "sha256": "74c0de7b77673c0e4daa44e9b79b514cdd1842e3de13ca2d22089fe928babb64"
   },
-  "e29-c008": {
-   "file": "c008.jpg",
+  "e29-c032": {
+   "file": "c032.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "B. E. F. Commander in Florida 1932 \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "COMMANDER-IN-CHIEF WATERS \u201cWe're here for the duration.\u201d 1932 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_45 \u2014 They sang America, and then they went back to their camps.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:B._E._F._Commander_in_Florida_1932.jpg",
-   "subject": "B. E. F. Commander in Florida 1932",
-   "sha256": "30c5b8761459799e7168affbb93fa17ae506d30e7bce6758390eb766d6c1b674"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:COMMANDER-IN-CHIEF_WATERS_\u201cWe're_here_for_the_duration.\u201d_1932.jpg",
+   "subject": "COMMANDER-IN-CHIEF WATERS \u201cWe're here for the duration.\u201d 1932",
+   "sha256": "cf1505027b769576a8f1970b397e624e2b683df17b22473b87f512e2d0ff6006"
   },
-  "e29-c043": {
-   "file": "c043.jpg",
+  "e29-c031": {
+   "file": "c031.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Mayor McCloskey & B. E. F. \u201cGod sent you here and I\u2019m sending you away.\u201d 1932 \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Bonus army on Capitol lawn cph.3a00515 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_46 \u2014 Congress adjourned in July, and many marchers drifted home.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Mayor_McCloskey_&_B._E._F._\u201cGod_sent_you_here_and_I\u2019m_sending_you_away.\u201d_1932.jpg",
-   "subject": "Mayor McCloskey & B. E. F. \u201cGod sent you here and I\u2019m sending you away.\u201d 1932",
-   "sha256": "0438745a9e05b92617ef0b36bb0b1adcd9c2cfee4831349d4217b11eb6e90240"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_army_on_Capitol_lawn_cph.3a00515.jpg",
+   "subject": "Bonus army on Capitol lawn cph.3a00515",
+   "sha256": "5d303485d3ec8010eef42c9b917e69a26bdccf93354b7aa72488aba0442fc8a9"
   },
   "e29-c026": {
    "file": "c026.jpg",
@@ -576,7 +576,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Midweek_Pictorial_30_July_1932_Page_22.jpg",
    "subject": "Midweek Pictorial 30 July 1932 Page 22",
-   "sha256": "14c8d46287c283d0d1c392faf821afbb1d0c3f9a7729446466fded480b11d947"
+   "sha256": "ff934c1405ce774a14b4fe6194fbd0f6e65f78f37af50ffae3c03b4338b3bc5b"
   },
   "e29-c038": {
    "file": "c038.jpg",
@@ -592,19 +592,19 @@
    "subject": "G\u00e9n\u00e9ral Douglas Marc Arthur, chef d'Etat major de l'arm\u00e9e am\u00e9ricaine - btv1b90360690",
    "sha256": "c1166ab0aeb2603b39f1631c9f72fca9cc390d8871b4f45a0e7c7f1ab9cf1de8"
   },
-  "e29-c076": {
-   "file": "c076.jpg",
+  "e29-c006": {
+   "file": "c006.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "111-SC-4051 - American soldiers equipped with latest type gas mask. - NARA - 55169506 \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "A RADICAL OFFSHOOT OF 7 THE BONUS ARMY SEEKS TO MARCH ON THE WHITE HOUSE JOHN PACE 1932 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_55 \u2014 Soldiers put on gas masks and threw tear-gas grenades into the crowd.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:111-SC-4051_-_American_soldiers_equipped_with_latest_type_gas_mask._-_NARA_-_55169506.jpg",
-   "subject": "111-SC-4051 - American soldiers equipped with latest type gas mask. - NARA - 55169506",
-   "sha256": "901d11af30decdef874ea89fa1ffdcac0460cdfe072458ae0565a4705d231dba"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:A_RADICAL_OFFSHOOT_OF_7_THE_BONUS_ARMY_SEEKS_TO_MARCH_ON_THE_WHITE_HOUSE_JOHN_PACE_1932.jpg",
+   "subject": "A RADICAL OFFSHOOT OF 7 THE BONUS ARMY SEEKS TO MARCH ON THE WHITE HOUSE JOHN PACE 1932",
+   "sha256": "ac6ebb53f0a9603aa10b3c5d08b17b38ba780bd69595f80ea47aa0592388dd17"
   },
   "e29-c047": {
    "file": "c047.jpg",
@@ -618,7 +618,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Midweek_Pictorial_6_August_1932_Page_9.jpg",
    "subject": "Midweek Pictorial 6 August 1932 Page 9",
-   "sha256": "fd26baea2df39a6ce7a685dd7d45b38061cf35b49e0fd0f9461a7638a237927a"
+   "sha256": "1df6a5f7be7b4edb2365b22dce80b9693f6a1dc71c148ec665479e201eadcf6b"
   },
   "e29-c046": {
    "file": "c046.jpg",
@@ -632,7 +632,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Midweek_Pictorial_6_August_1932_Page_8.jpg",
    "subject": "Midweek Pictorial 6 August 1932 Page 8",
-   "sha256": "1181f5c385e4db23b031bad5e4220a111c50c0870a605792414eaebc53ae55ba"
+   "sha256": "ce773307bc1345d5791dd1290dd9b117fb2fa610137f839aaf34d1c81c8225aa"
   },
   "e29-c051": {
    "file": "c051.jpg",
@@ -646,7 +646,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:THE_BONUS_EXPEDITIONARY_FORCE\u2019S_DRIVE_ON_WASHINGTON_1932.jpg",
    "subject": "THE BONUS EXPEDITIONARY FORCE\u2019S DRIVE ON WASHINGTON 1932",
-   "sha256": "a570c7eda12039369675eb7676becb6d0f308a280780036e43d1e6cc407d3dd3"
+   "sha256": "1a3ce62608ab62005f9664d0defc6b4bd10c6f6a18a416a6c51df8cd95243cd7"
   },
   "e29-c034": {
    "file": "c034.jpg",
@@ -660,7 +660,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:D\u00e9bris_de_l'arm\u00e9e_du_Bonus_\u00e0_Denver,_dans_un_camp_sous_la_neige_-_btv1b9037076f.jpg",
    "subject": "D\u00e9bris de l'arm\u00e9e du Bonus \u00e0 Denver, dans un camp sous la neige - btv1b9037076f",
-   "sha256": "3c28e8a00ff145c647cfa1f8323b7f8fb331dc6a4f67c0b4523fbcca98f1ab08"
+   "sha256": "3afcbcff283505c523578680c265a61ceda61c597f512675a180421c41231b14"
   },
   "e29-c058": {
    "file": "c058.jpg",
@@ -681,14 +681,14 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "B. E. F. Leader Has Job 1933 \u2014 viewed on labelled contact sheet 2026-12-26",
-   "narration_line": "E29_62 \u2014 The new administration quietly offered veterans places in the new Civilian Conservation Corps in nineteen thirty-three.",
+   "narration_line": "E29_62 \u2014 Fourteen Senate incumbents lost their seats as well.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:B._E._F._Leader_Has_Job_1933.jpg",
    "subject": "B. E. F. Leader Has Job 1933",
-   "sha256": "e4a14c1149f1e605bfedb40194438fe7cbee320c9c472ff5cc7441ffa530a3c1"
+   "sha256": "4a1ed17f323d4b8ac8bf291dd23fb48342df5e04289c16fc6028892f5c0bbdd2"
   },
   "e29-c053": {
    "file": "c053.jpg",
@@ -702,7 +702,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:THE_BONUS_EXPEDITION_FORCE_HOLDS_A_NATIONAL_CONVENTION_WORLD_WAR_VETERANS_1932.jpg",
    "subject": "THE BONUS EXPEDITION FORCE HOLDS A NATIONAL CONVENTION WORLD WAR VETERANS 1932",
-   "sha256": "733330d5e22324078e4e06ed69f04c839ad8a221c16ba0ff5116ea6ff9ba23c9"
+   "sha256": "38ec73e19b3597f0e12bccdd8f343bd7721520f499cf90f69e5ce4e1e1bcaa27"
   },
   "e29-c065": {
    "file": "c065.jpg",
@@ -716,35 +716,35 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:What\u2019s_the_Bonus_Army\u2019s_Next_Move_1932.jpg",
    "subject": "What\u2019s the Bonus Army\u2019s Next Move 1932",
-   "sha256": "ffafdc4d89c6ae5f02129197b2afe4959848049680143340816b9e964be31cc7"
+   "sha256": "c4926cc3e4cc24afccb5382d5895c2bf9843e74d1d33a0c994fcd74d5b85b630"
   },
-  "e29-c013": {
-   "file": "c013.jpg",
+  "e29-c062": {
+   "file": "c062.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Bonus Army -41 B.E.F. Camp Anacostia D.C. '32, LCCN2016827056 (cropped) \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Walter W. Waters, leader of the Bonus Army, running from a police officer during the threa \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_69 \u2014 It arrived four years after Hushka and Carlson died asking for it.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_-41_B.E.F._Camp_Anacostia_D.C._'32,_LCCN2016827056_(cropped).jpg",
-   "subject": "Bonus Army -41 B.E.F. Camp Anacostia D.C. '32, LCCN2016827056 (cropped)",
-   "sha256": "2d71deba20d345e9920d97df5b2f21f03f0388ebfa6756ba209e9c9b5daac273"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Walter_W._Waters,_leader_of_the_Bonus_Army,_running_from_a_police_officer_during_the_threatened_riot_of_ex-soldiers,_at_the_US_Capitol_Building,_Washington_DC,_July_23rd_1932_Salvaged.jpg",
+   "subject": "Walter W. Waters, leader of the Bonus Army, running from a police officer during the threa",
+   "sha256": "bd41b2b7340eb10f208fb8d5a1d3849249f7482d975fa053c918d81ce8b802fc"
   },
-  "e29-c025": {
-   "file": "c025.jpg",
+  "e29-c030": {
+   "file": "c030.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Bonus Army camp \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Bonus Vets in Chicago S-l1600-18 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_71 \u2014 A later generation would draw the lesson plainly: when the next war ended, benefits would be written to start at once, not in twenty years.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_camp.jpg",
-   "subject": "Bonus Army camp",
-   "sha256": "1e166cf2c67dc83fad26530c2ac203cc41854c8965c4d7ca36af9496785aadf1"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Vets_in_Chicago_S-l1600-18.jpg",
+   "subject": "Bonus Vets in Chicago S-l1600-18",
+   "sha256": "c11a1339695b97ed14509c173a05a99f3def2554ebd7ebb7fcb413c1fb488424"
   },
   "e29-c066": {
    "file": "c066.jpg",
