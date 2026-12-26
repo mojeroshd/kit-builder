@@ -142,7 +142,7 @@ def loudnorm_two_pass_wav(src, dst):
 
 def main():
     digest = hashlib.sha256(NARRATION.read_bytes()).hexdigest()
-    if digest != ("13dd07464271e0de6d4833d1b51e3c3c86663c992fde3b2290dbab6f22b5eb0e"):
+    if digest != ("b8ad5b9df07b05ebe39b7fd69a7017505a889ffd2bc744d71f9d3bbfdce0e27e"):
         raise SystemExit(f"narration master sha mismatch: {digest}")
     # Next rotation track WITHOUT verified_tracks(): that helper
     # fetches every bank entry incl. banned CAVERNS/Hostile-Planet.
