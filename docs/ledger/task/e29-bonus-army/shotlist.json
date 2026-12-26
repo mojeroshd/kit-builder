@@ -594,7 +594,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.33
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -635,18 +635,18 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.2
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.12,
+     "scaleTo": 1.35,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
     "card": {
-     "title": "CONGRESS OVERRRODE HIM",
+     "title": "CONGRESS OVERRODE HIM",
      "subline": "LAW \u00b7 19 MAY 1924",
      "reveal": [
       0.1,
@@ -1479,7 +1479,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.22
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1952,7 +1952,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.32
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2035,11 +2035,11 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.12,
+     "scaleTo": 1.35,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
@@ -2117,7 +2117,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.53
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2217,7 +2217,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2523,7 +2523,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.28
     },
     "camera": {
      "scaleFrom": 1.1,
@@ -2566,7 +2566,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.2
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2692,7 +2692,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.25
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -2892,7 +2892,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.21
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2903,9 +2903,8 @@
      "tyTo": 0
     },
     "card": {
-     "title": "SHANTIES SET ON FIRE",
-     "subline": "FLAG SCORCHED \u00b7 CAMP MARKS",
-     "anchor": "top",
+     "title": "SHANTIES BURNED",
+     "subline": "CAMP MARKS",
      "reveal": [
       0.1,
       0.8
@@ -3707,7 +3706,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.16
     },
     "camera": {
      "scaleFrom": 1.1,
@@ -3749,13 +3748,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.22
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleTo": 1.35,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },

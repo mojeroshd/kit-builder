@@ -89,13 +89,14 @@ def prep(local):
     if local in CROPS:
         x0, y0, x1, y1 = CROPS[local]
         im = im.crop((int(im.width*x0), int(im.height*y0), int(im.width*x1), int(im.height*y1)))
-    if local in ("c078.jpg", "c043.jpg", "c039.jpg", "c082.jpg", "c048.jpg", "c085.jpg", "c073.jpg", "c079.jpg", "c032.jpg", "c027.jpg", "c044.jpg", "c084.jpg"):
+    if local in ("c078.jpg", "c043.jpg", "c039.jpg", "c082.jpg", "c048.jpg", "c085.jpg", "c073.jpg", "c079.jpg", "c032.jpg", "c027.jpg", "c044.jpg", "c084.jpg", "c054.jpg", "c040.jpg", "c031.jpg", "c006.jpg", "c038.jpg", "c049.jpg", "c081.jpg", "c070.jpg", "c067.jpg"):
         # portrait/document carriers: pad to 16:9 so cover-fit + camera
         # never amputates heads or document edges
-        scale = 900 / im.height
-        fg = im.resize((int(im.width * scale), 900))
+        fg_h = 450 if local == "c038.jpg" else 650 if local in ("c073.jpg", "c048.jpg", "c079.jpg", "c054.jpg", "c040.jpg", "c084.jpg", "c049.jpg", "c070.jpg", "c067.jpg") else 900
+        scale = fg_h / im.height
+        fg = im.resize((int(im.width * scale), fg_h))
         bg = Image.new("RGB", (1600, 900), (26, 23, 18))
-        bg.paste(fg, ((1600 - fg.width) // 2, 0)); im = bg
+        bg.paste(fg, ((1600 - fg.width) // 2, (900 - fg_h) // 2 + {"c073.jpg": 140, "c079.jpg": 140, "c048.jpg": 163}.get(local, 0))); im = bg
     if im.width > 1600:
         im = im.resize((1600, int(im.height*1600/im.width)))
     im.save(dst, quality=90)
@@ -176,7 +177,7 @@ add(10, 11, "PhotoCard", "c075.jpg", title="THE FIRST WORLD WAR", sub="A.E.F. IN
 add(12, 13, "NumberCard2", "c077.jpg", value="$30", claim="C21", label="$30 A MONTH · PRIVATE'S PAY", sync=(12, "month"))
 add(14, 15, "PhotoCard", "c028.jpg", title="CONGRESS LISTENED · 1924", sub="ADJUSTED COMPENSATION ACT")
 add(16, 16, "PhotoCard", "c070.jpg", title="COOLIDGE VETOED IT", sub="A BURDEN ON TAXPAYERS")
-add(17, 17, "PhotoCard", "c073.jpg", title="CONGRESS OVERRrode HIM".upper(), sub="LAW · 19 MAY 1924")
+add(17, 17, "PhotoCard", "c073.jpg", title="CONGRESS OVERRODE HIM", sub="LAW · 19 MAY 1924")
 add(18, 20, "AreaCompare", None, title="CREDIT PER DAY OF SERVICE", source="World War Adjusted Compensation Act 1924",
     before=("HOME $1/DAY", 1, "$1", "C03"), after=("OVERSEAS $1.25/DAY", 1.25, "$1.25", "C03"))
 add(21, 22, "AreaCompare", None, title="CREDIT CAPS · HOME VS OVERSEAS", source="Adjusted Compensation Act 1924",
@@ -243,7 +244,7 @@ add(94, 95, "MapShot", "map-penn.jpg", label="PENNSYLVANIA AVENUE · 28 JULY 193
 add(96, 97, "KineticStatement", None, statement="FLED THE FUMES",
     nodes=[("SOLDIERS ADVANCED", "28 JULY 1932"), ("GAS MASKS ON", "TEAR-GAS GRENADES"), ("TEAR GAS THROWN", "INTO THE CROWD")],
     anchors=[(96, "soldiers"), (96, "gas"), (96, "threw")], title="28 JULY · THE ADVANCE")
-add(98, 98, "PhotoCard", "c049.jpg", title="SHANTIES SET ON FIRE", sub="FLAG SCORCHED · CAMP MARKS")
+add(98, 98, "PhotoCard", "c049.jpg", title="SHANTIES BURNED", sub="CAMP MARKS")
 add(99, 100, "KineticStatement", None, statement="CROSSED ANYWAY AFTER NINE",
     nodes=[("HOOVER SENT WORD", "TO MacARTHUR"), ("NO PURSUIT ORDER", "ACROSS THE BRIDGE"), ("CROSSED ANYWAY", "AFTER 9 P.M.")],
     anchors=[(99, "hoover"), (99, "bridge"), (100, "crossed")], title="THE BRIDGE ORDER")
@@ -316,6 +317,8 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
         sf, st, txf, txt = (1.0, 1.07, -2, 2)  # labels stay inside frame
     if asset in ("c078.jpg", "c043.jpg", "c039.jpg", "c048.jpg", "c073.jpg"):
         sf, st, txf, txt = (1.0, 1.12, -3, 3)  # padded portrait: motion floor, heads stay in frame
+    if asset in ("c073.jpg", "c048.jpg", "c079.jpg"):
+        sf, st, txf, txt = (1.0, 1.35, -3, 3)  # padded portrait: zoom engages eye target
     camera = {"scaleFrom": sf, "scaleTo": st, "txFrom": txf, "txTo": txt, "tyFrom": 0, "tyTo": 0}
     if asset:
         if asset.startswith("map-"):
@@ -351,12 +354,13 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
                     "landmarks":{"right_eye":[0.44,0.36],"left_eye":[0.56,0.36],"nose":[0.5,0.44],"right_mouth":[0.45,0.52],"left_mouth":[0.55,0.52]}}]} if asset in ("c073.jpg","c011.jpg","c015.jpg") else {})}
         shot["asset_id"] = aid; shot["asset"] = {"file": asset}; shot["credit"] = pool[aid]["credit"]
     pr = shot["props"]
+    FOCAL_Y = {"c073.jpg": 0.50, "c054.jpg": 0.22, "c040.jpg": 0.32, "c048.jpg": 0.50, "c031.jpg": 0.53, "c006.jpg": 0.28, "c038.jpg": 0.25, "c049.jpg": 0.21, "c081.jpg": 0.16, "c079.jpg": 0.50, "c070.jpg": 0.33, "c067.jpg": 0.45, "c084.jpg": 0.45}
     if template == "PhotoFull":
-        pr.update({"focal": {"x": 0.5, "y": 0.22 if asset in ("c078.jpg", "c079.jpg", "c039.jpg", "c073.jpg", "c084.jpg") else 0.4}, "camera": camera,
+        pr.update({"focal": {"x": 0.5, "y": FOCAL_Y.get(asset, 0.22 if asset in ("c078.jpg", "c039.jpg", "c084.jpg") else 0.4)}, "camera": camera,
                    "caption": {"text": spec["title"], "reveal": [0.1, 0.5], "out": dur}})
     elif template == "PhotoCard":
-        pr.update({"focal": {"x": 0.35 if asset == "c044.jpg" else 0.5, "y": 0.15 if asset == "c027.jpg" else 0.2 if asset in ("c073.jpg", "c078.jpg", "c079.jpg", "c039.jpg", "c084.jpg", "c044.jpg") else 0.4}, "camera": camera,
-                   "card": {"title": spec["title"], "subline": spec["sub"], **({"claim":"C03"} if "$50" in spec["title"] else {}), **({"anchor":"top"} if asset in ("c030.jpg","c049.jpg","c006.jpg","c017.jpg","c023.jpg","c045.jpg","c062.jpg","c067.jpg","c031.jpg","c028.jpg","c085.jpg","c027.jpg","c044.jpg","c084.jpg") else {}),
+        pr.update({"focal": {"x": 0.35 if asset == "c044.jpg" else 0.5, "y": FOCAL_Y.get(asset, 0.15 if asset == "c027.jpg" else 0.2 if asset in ("c078.jpg", "c039.jpg", "c084.jpg", "c044.jpg") else 0.4)}, "camera": camera,
+                   "card": {"title": spec["title"], "subline": spec["sub"], **({"claim":"C03"} if "$50" in spec["title"] else {}), **({"anchor":"top"} if asset in ("c030.jpg","c006.jpg","c017.jpg","c023.jpg","c045.jpg","c062.jpg","c067.jpg","c031.jpg","c028.jpg","c085.jpg","c027.jpg","c044.jpg","c084.jpg") else {}),
                             "reveal": [0.1, 0.8], "out": dur}})
     elif template == "KineticStatement":
         nodes = [{"text": t, "sub": s, "icon": "bank"} for t, s in spec["nodes"]]
