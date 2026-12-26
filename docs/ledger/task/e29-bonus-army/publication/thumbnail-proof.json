@@ -1,0 +1,23 @@
+{
+ "schema": "timeledger.thumbnail-proof.v1",
+ "producer": "thumbnail_contract.py proof",
+ "image_file": "thumbnail-interim.jpg",
+ "image_sha256": "9c87c0c7d33677a0c4786f16e85d42ad911995504eb8b73886ab10085b17f6e7",
+ "format": "JPEG",
+ "width": 1280,
+ "height": 720,
+ "bytes": 295582,
+ "prompt": "YouTube Thumbnail, interim typeset from period photos",
+ "title": "They Asked for Their WWI Bonus. The Army Brought Tanks.",
+ "thumbnail_text": "PAY US NOW",
+ "mobile_previews": {
+  "320x180": {
+   "file": "thumbnail-interim-preview-320x180.png",
+   "sha256": "049f11371abe0155864ca798b4d96cf0a4d5fc7ac165c20d38bc7210cc9f99d6"
+  },
+  "160x90": {
+   "file": "thumbnail-interim-preview-160x90.png",
+   "sha256": "faf2dc2740e27c369e612eec914c2cb11fbe3f60f98209fa9af010cb0c0a5380"
+  }
+ }
+}

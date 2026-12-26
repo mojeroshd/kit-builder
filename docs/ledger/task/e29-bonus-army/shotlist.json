@@ -54,10 +54,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
+     "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": 1,
-     "txTo": -1,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -189,10 +189,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -273,16 +273,17 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.15,
+     "scaleFrom": 1.12,
      "scaleTo": 1.02,
-     "txFrom": 2,
-     "txTo": -1,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
     "card": {
      "title": "THIRTEEN YEARS EARLY",
      "subline": "WASHINGTON \u00b7 1932",
+     "anchor": "top",
      "reveal": [
       0.1,
       0.8
@@ -290,9 +291,9 @@
      "out": 5.2
     }
    },
-   "asset_id": "e29-c027",
+   "asset_id": "e29-c017",
    "asset": {
-    "file": "c027.jpg"
+    "file": "c017.jpg"
    },
    "credit": "Public domain"
   },
@@ -335,7 +336,7 @@
       },
       {
        "from": "1932",
-       "to": "1932",
+       "to": "1933",
        "label": "BAYONETS AND BURNING",
        "cue": "E29_008",
        "anchor": "bayonets, gas, and a burning camp",
@@ -351,25 +352,8 @@
        ]
       },
       {
-       "from": "1932",
-       "to": "1932",
-       "label": "BURNING CAMP",
-       "cue": "E29_008",
-       "anchor": "burning camp",
-       "anchor_onset_s": 4.38,
-       "sync": {
-        "cue": "E29_008",
-        "word": "burning",
-        "onset_s": 4.38
-       },
-       "reveal": [
-        4.38,
-        5.08
-       ]
-      },
-      {
        "from": "1936",
-       "to": "1936",
+       "to": "1937",
        "label": "PAID NINE YEARS EARLY",
        "cue": "E29_009",
        "anchor": "paid nine years early",
@@ -386,41 +370,41 @@
       },
       {
        "from": "1932",
-       "to": "1932",
-       "label": "GOVERNMENT ADMITTED",
+       "to": "1933",
+       "label": "BURNING CAMP GAS",
        "cue": "E29_008",
-       "anchor": "government admitted it owed",
-       "anchor_onset_s": 0.92,
+       "anchor": "gas, and a burning camp",
+       "anchor_onset_s": 3.54,
        "sync": {
         "cue": "E29_008",
-        "word": "government",
-        "onset_s": 0.92
+        "word": "gas",
+        "onset_s": 3.54
        },
        "reveal": [
-        0.92,
-        1.62
+        3.54,
+        4.24
        ]
       },
       {
-       "from": "1936",
+       "from": "1932",
        "to": "1936",
-       "label": "FINALLY PAID",
+       "label": "STORY OF THAT DEBT",
        "cue": "E29_009",
-       "anchor": "finally paid",
-       "anchor_onset_s": 7.76,
+       "anchor": "story of how that debt",
+       "anchor_onset_s": 6.76,
        "sync": {
         "cue": "E29_009",
-        "word": "finally",
-        "onset_s": 7.76
+        "word": "story",
+        "onset_s": 6.76
        },
        "reveal": [
-        7.76,
-        8.46
+        6.76,
+        7.46
        ]
       },
       {
        "from": "1936",
-       "to": "1936",
+       "to": "1937",
        "label": "ANOTHER VETO",
        "cue": "E29_009",
        "anchor": "another president's veto",
@@ -474,7 +458,7 @@
     "camera": {
      "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": -2,
+     "txFrom": -5,
      "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
@@ -489,9 +473,9 @@
      "out": 6.52
     }
    },
-   "asset_id": "e29-c075",
+   "asset_id": "e29-c019",
    "asset": {
-    "file": "c075.jpg"
+    "file": "c019.jpg"
    },
    "credit": "Public domain"
   },
@@ -544,9 +528,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": -2,
-     "txTo": 2,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -571,10 +555,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
+     "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": 1,
-     "txTo": -1,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -587,9 +571,9 @@
      "out": 7.92
     }
    },
-   "asset_id": "e29-c028",
+   "asset_id": "e29-c052",
    "asset": {
-    "file": "c028.jpg"
+    "file": "c052.jpg"
    },
    "credit": "Public domain"
   },
@@ -608,13 +592,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.08
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 2,
-     "txTo": -2,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -628,9 +612,9 @@
      "out": 4.62
     }
    },
-   "asset_id": "e29-c073",
+   "asset_id": "e29-c070",
    "asset": {
-    "file": "c073.jpg"
+    "file": "c070.jpg"
    },
    "credit": "Public domain"
   },
@@ -649,13 +633,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.2
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -669,9 +653,9 @@
      "out": 5.44
     }
    },
-   "asset_id": "e29-c070",
+   "asset_id": "e29-c073",
    "asset": {
-    "file": "c070.jpg"
+    "file": "c073.jpg"
    },
    "credit": "Public domain"
   },
@@ -784,9 +768,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleTo": 1.1,
      "txFrom": 0,
-     "txTo": 2,
+     "txTo": 5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -824,7 +808,7 @@
     "chart": {
      "axis": {
       "from": "1924",
-      "to": "1945"
+      "to": "1946"
      },
      "events": [
       {
@@ -846,7 +830,7 @@
       },
       {
        "from": "1945",
-       "to": "1945",
+       "to": "1946",
        "label": "BORE INTEREST",
        "cue": "E29_025",
        "anchor": "certificate bore interest",
@@ -863,7 +847,7 @@
       },
       {
        "from": "1945",
-       "to": "1945",
+       "to": "1946",
        "label": "DIED FIRST",
        "cue": "E29_026",
        "anchor": "veteran died first",
@@ -880,7 +864,7 @@
       },
       {
        "from": "1945",
-       "to": "1945",
+       "to": "1946",
        "label": "MONEY TO FAMILY",
        "cue": "E29_026",
        "anchor": "money went to his family",
@@ -1055,10 +1039,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
+     "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": 1,
-     "txTo": -1,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -1084,9 +1068,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 2,
-     "txTo": -2,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1294,9 +1278,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleTo": 1.1,
      "txFrom": 0,
-     "txTo": 2,
+     "txTo": 5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1363,8 +1347,8 @@
        "icon": "bank"
       },
       {
-       "text": "LOAN AGAINST MONEY",
-       "sub": "STILL A LOAN",
+       "text": "STILL A LOAN",
+       "sub": "AGAINST OWN MONEY",
        "icon": "bank"
       },
       {
@@ -1431,9 +1415,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": -2,
-     "txTo": 2,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1471,10 +1455,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
+     "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": 1,
-     "txTo": -1,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1509,7 +1493,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.2
     },
     "faces": {
      "aspect": 1.5,
@@ -1532,7 +1516,7 @@
      "out": 6.28
     },
     "attribution": {
-     "text": "THE VETERANS' ANSWER \u00b7 1932",
+     "text": "VETERANS \u00b7 1932",
      "reveal": [
       3.977,
       4.38
@@ -1541,9 +1525,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 2,
-     "txTo": -2,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -1572,10 +1556,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1588,9 +1572,9 @@
      "out": 4.88
     }
    },
-   "asset_id": "e29-c031",
+   "asset_id": "e29-c001",
    "asset": {
-    "file": "c031.jpg"
+    "file": "c001.jpg"
    },
    "credit": "Public domain"
   },
@@ -1650,9 +1634,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.12,
-     "txFrom": -1,
-     "txTo": 1,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -1681,10 +1665,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.15,
+     "scaleFrom": 1.12,
      "scaleTo": 1.02,
-     "txFrom": 2,
-     "txTo": -1,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1724,9 +1708,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleTo": 1.1,
      "txFrom": 0,
-     "txTo": 2,
+     "txTo": 5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1765,7 +1749,7 @@
     "camera": {
      "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": -2,
+     "txFrom": -5,
      "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
@@ -1835,9 +1819,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": -2,
-     "txTo": 2,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -1861,10 +1845,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
+     "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": 1,
-     "txTo": -1,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1938,9 +1922,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 2,
-     "txTo": -2,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -1970,10 +1954,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2013,9 +1997,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.12,
-     "txFrom": -1,
-     "txTo": 1,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2052,16 +2036,17 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.15,
+     "scaleFrom": 1.12,
      "scaleTo": 1.02,
-     "txFrom": 2,
-     "txTo": -1,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
     "card": {
      "title": "EMPTY BUILDINGS DOWNTOWN",
      "subline": "SLATED FOR DEMOLITION",
+     "anchor": "top",
      "reveal": [
       0.1,
       0.8
@@ -2069,9 +2054,9 @@
      "out": 4.72
     }
    },
-   "asset_id": "e29-c030",
+   "asset_id": "e29-c023",
    "asset": {
-    "file": "c030.jpg"
+    "file": "c023.jpg"
    },
    "credit": "Public domain"
   },
@@ -2095,9 +2080,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleTo": 1.1,
      "txFrom": 0,
-     "txTo": 2,
+     "txTo": 5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2138,7 +2123,7 @@
     "camera": {
      "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": -2,
+     "txFrom": -5,
      "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
@@ -2177,9 +2162,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": -2,
-     "txTo": 2,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2221,7 +2206,7 @@
      "events": [
       {
        "from": "1932-06",
-       "to": "1932-06",
+       "to": "1932-07",
        "label": "HOUSE PASSED IT",
        "cue": "E29_070",
        "anchor": "house passed",
@@ -2238,7 +2223,7 @@
       },
       {
        "from": "1932-06",
-       "to": "1932-06",
+       "to": "1932-07",
        "label": "VOTE TWO HUNDRED",
        "cue": "E29_071",
        "anchor": "vote was two hundred eleven",
@@ -2255,7 +2240,7 @@
       },
       {
        "from": "1932-06",
-       "to": "1932-06",
+       "to": "1932-07",
        "label": "PATMAN BILL PASSED",
        "cue": "E29_070",
        "anchor": "house passed patman's bill",
@@ -2308,9 +2293,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 2,
-     "txTo": -2,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2323,9 +2308,9 @@
      "out": 6.56
     }
    },
-   "asset_id": "e29-c033",
+   "asset_id": "e29-c067",
    "asset": {
-    "file": "c033.jpg"
+    "file": "c067.jpg"
    },
    "credit": "Public domain"
   },
@@ -2347,10 +2332,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2419,9 +2404,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.12,
-     "txFrom": -1,
-     "txTo": 1,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -2445,10 +2430,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.15,
+     "scaleFrom": 1.12,
      "scaleTo": 1.02,
-     "txFrom": 2,
-     "txTo": -1,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2461,9 +2446,9 @@
      "out": 3.86
     }
    },
-   "asset_id": "e29-c032",
+   "asset_id": "e29-c008",
    "asset": {
-    "file": "c032.jpg"
+    "file": "c008.jpg"
    },
    "credit": "Public domain"
   },
@@ -2487,15 +2472,16 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleTo": 1.1,
      "txFrom": 0,
-     "txTo": 2,
+     "txTo": 5,
      "tyFrom": 0,
      "tyTo": 0
     },
     "card": {
      "title": "MANY DRIFTED HOME",
      "subline": "THOUSANDS STAYED",
+     "anchor": "top",
      "reveal": [
       0.1,
       0.8
@@ -2530,7 +2516,7 @@
     "camera": {
      "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": -2,
+     "txFrom": -5,
      "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
@@ -2545,9 +2531,9 @@
      "out": 7.82
     }
    },
-   "asset_id": "e29-c062",
+   "asset_id": "e29-c026",
    "asset": {
-    "file": "c062.jpg"
+    "file": "c026.jpg"
    },
    "credit": "Public domain"
   },
@@ -2664,10 +2650,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
+     "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": 1,
-     "txTo": -1,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2681,9 +2667,9 @@
      "out": 4.54
     }
    },
-   "asset_id": "e29-c006",
+   "asset_id": "e29-c064",
    "asset": {
-    "file": "c006.jpg"
+    "file": "c064.jpg"
    },
    "credit": "Public domain"
   },
@@ -2707,9 +2693,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 2,
-     "txTo": -2,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2749,10 +2735,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2790,15 +2776,16 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.12,
-     "txFrom": -1,
-     "txTo": 1,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
     "card": {
      "title": "HOOVER ORDERED THE ARMY",
      "subline": "CLEAR THE AREA",
+     "anchor": "top",
      "reveal": [
       0.1,
       0.8
@@ -2806,9 +2793,9 @@
      "out": 4.02
     }
    },
-   "asset_id": "e29-c049",
+   "asset_id": "e29-c045",
    "asset": {
-    "file": "c049.jpg"
+    "file": "c045.jpg"
    },
    "credit": "Public domain"
   },
@@ -2831,10 +2818,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.15,
+     "scaleFrom": 1.12,
      "scaleTo": 1.02,
-     "txFrom": 2,
-     "txTo": -1,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2870,13 +2857,13 @@
    "props": {
     "chart": {
      "axis": {
-      "from": "1932-07-28",
-      "to": "1932-07-29"
+      "from": "1932-07",
+      "to": "1932-08"
      },
      "events": [
       {
-       "from": "1932-07-28",
-       "to": "1932-07-28",
+       "from": "1932-07",
+       "to": "1932-08",
        "label": "CAVALRY PATTON LED",
        "cue": "E29_094",
        "anchor": "cavalry under major george patton led",
@@ -2892,8 +2879,8 @@
        ]
       },
       {
-       "from": "1932-07-28",
-       "to": "1932-07-28",
+       "from": "1932-07",
+       "to": "1932-08",
        "label": "FIXED BAYONETS",
        "cue": "E29_095",
        "anchor": "infantry followed with fixed bayonets",
@@ -2909,8 +2896,8 @@
        ]
       },
       {
-       "from": "1932-07-28",
-       "to": "1932-07-28",
+       "from": "1932-07",
+       "to": "1932-08",
        "label": "GEORGE PATTON",
        "cue": "E29_094",
        "anchor": "major george patton",
@@ -2926,8 +2913,8 @@
        ]
       },
       {
-       "from": "1932-07-28",
-       "to": "1932-07-28",
+       "from": "1932-07",
+       "to": "1932-08",
        "label": "TANKS BROUGHT REAR",
        "cue": "E29_095",
        "anchor": "tanks brought up the rear",
@@ -2981,7 +2968,7 @@
     "camera": {
      "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": -2,
+     "txFrom": -5,
      "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
@@ -3021,9 +3008,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": -2,
-     "txTo": 2,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3037,9 +3024,9 @@
      "out": 3.56
     }
    },
-   "asset_id": "e29-c035",
+   "asset_id": "e29-c047",
    "asset": {
-    "file": "c035.jpg"
+    "file": "c047.jpg"
    },
    "credit": "Public domain"
   },
@@ -3199,10 +3186,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3242,9 +3229,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.12,
-     "txFrom": -1,
-     "txTo": 1,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3282,10 +3269,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.15,
+     "scaleFrom": 1.12,
      "scaleTo": 1.02,
-     "txFrom": 2,
-     "txTo": -1,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3326,9 +3313,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.08,
+     "scaleTo": 1.1,
      "txFrom": 0,
-     "txTo": 2,
+     "txTo": 5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3369,7 +3356,7 @@
     "camera": {
      "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": -2,
+     "txFrom": -5,
      "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
@@ -3406,12 +3393,12 @@
     "chart": {
      "axis": {
       "from": "1933",
-      "to": "1936"
+      "to": "1937"
      },
      "events": [
       {
        "from": "1935",
-       "to": "1935",
+       "to": "1936",
        "label": "VETOED BILL 1935",
        "cue": "E29_113",
        "anchor": "vetoed a bonus bill",
@@ -3428,7 +3415,7 @@
       },
       {
        "from": "1936",
-       "to": "1936",
+       "to": "1937",
        "label": "LEDGER NOT GONE",
        "cue": "E29_114",
        "anchor": "ledger had not gone",
@@ -3445,7 +3432,7 @@
       },
       {
        "from": "1935",
-       "to": "1935",
+       "to": "1936",
        "label": "CONGRESS LET STAND",
        "cue": "E29_113",
        "anchor": "congress let that veto stand",
@@ -3571,9 +3558,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 2,
-     "txTo": -2,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -3672,9 +3659,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.12,
-     "txFrom": -1,
-     "txTo": 1,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -3699,10 +3686,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.15,
+     "scaleFrom": 1.12,
      "scaleTo": 1.02,
-     "txFrom": 2,
-     "txTo": -1,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3826,52 +3813,33 @@
      "E29_127"
     ]
    },
-   "template": "QuoteCard",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "faces": {
-     "aspect": 1.5,
-     "boxes": [
-      {
-       "x0": 0.78,
-       "y0": 0.25,
-       "x1": 0.9,
-       "y1": 0.55
-      }
-     ]
-    },
-    "quote": {
-     "text": "benefits would be written to start at once",
-     "zone": "lower",
-     "reveal": [
-      4.185,
-      4.58
-     ],
-     "out": 13.19
-    },
-    "attribution": {
-     "text": "THE LESSON \u00b7 NEXT WAR",
-     "reveal": [
-      4.185,
-      4.58
-     ],
-     "out": 13.19
-    },
     "camera": {
      "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": -2,
+     "txFrom": -5,
      "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
+    },
+    "card": {
+     "title": "BENEFITS START AT ONCE",
+     "subline": "THE LESSON \u00b7 NEXT WAR",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.19
     }
    },
-   "asset_id": "e29-c015",
+   "asset_id": "e29-c025",
    "asset": {
-    "file": "c015.jpg"
+    "file": "c025.jpg"
    },
    "credit": "Public domain"
   },
@@ -3895,9 +3863,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.15,
-     "txFrom": -2,
-     "txTo": 2,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },

@@ -42,54 +42,68 @@
    "subject": "Adjusted Service Certificate",
    "sha256": "14c4f1caa63212bbbab1c07177bb0a02629e8fe0aa9b25fc835f84da7f6984e1"
   },
-  "e29-c027": {
-   "file": "c027.jpg",
+  "e29-c017": {
+   "file": "c017.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Bonus Army stages huge demonstration at empty Capitol \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Bonus Army -48 B.E.F. Camp Anacostia, D.C '32 LCCN2016827053 (cropped) \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_05 \u2014 They had come to Washington to ask for that money thirteen years early.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_stages_huge_demonstration_at_empty_Capitol.jpg",
-   "subject": "Bonus Army stages huge demonstration at empty Capitol",
-   "sha256": "5ec4f1914c956e34227fce6b5b5bb9659d55630bb6d4393b0e37f694e4da29e5"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_-48_B.E.F._Camp_Anacostia,_D.C_'32_LCCN2016827053_(cropped).jpg",
+   "subject": "Bonus Army -48 B.E.F. Camp Anacostia, D.C '32 LCCN2016827053 (cropped)",
+   "sha256": "ebcae17e6114724871e19f18da403b1980d0c2a0c304910d99f24dc82ed22eb6"
   },
-  "e29-c075": {
-   "file": "c075.jpg",
+  "e29-c019": {
+   "file": "c019.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "111-SC-3270 - With the A.E.F. in France. Soldiers passing thru a French village - NARA - 5 \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Bonus Army Camp (4226569934) \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_07 \u2014 The debt began with the First World War.",
    "credit": "Public domain",
    "content_class": "photograph",
-   "license": "Public domain",
+   "license": "No restrictions",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:111-SC-3270_-_With_the_A.E.F._in_France._Soldiers_passing_thru_a_French_village_-_NARA_-_55167924.jpg",
-   "subject": "111-SC-3270 - With the A.E.F. in France. Soldiers passing thru a French village - NARA - 5",
-   "sha256": "9108744f2e1afdee8802f13455f1ff75d708c161a4030b9e6bd95cb4de2b81be"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_Camp_(4226569934).jpg",
+   "subject": "Bonus Army Camp (4226569934)",
+   "sha256": "e9b467449d2d750eed19700d1bcb8de12932a55851851b8a37f4814c55e946c9"
   },
-  "e29-c028": {
-   "file": "c028.jpg",
+  "e29-c052": {
+   "file": "c052.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Bonus Bureau, Personnel Records Division, 11-24-24 LCCN2016838905 \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "THE BONUS EXPEDITIONARY FORCE\u2019S DRIVE ON WASHINGTON 1932 EDIT \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_09 \u2014 Veterans argued that the difference should be made up, and Congress listened.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Bureau,_Personnel_Records_Division,_11-24-24_LCCN2016838905.jpg",
-   "subject": "Bonus Bureau, Personnel Records Division, 11-24-24 LCCN2016838905",
-   "sha256": "e2fb450ddab600bf90e39386ba8591cac878b38ffb7bc5d85b071a074793f547"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:THE_BONUS_EXPEDITIONARY_FORCE\u2019S_DRIVE_ON_WASHINGTON_1932_EDIT.jpg",
+   "subject": "THE BONUS EXPEDITIONARY FORCE\u2019S DRIVE ON WASHINGTON 1932 EDIT",
+   "sha256": "d820bebab391856237a6b3cb99b6d8a250e01e278015b3dcdf17478eb947eeab"
+  },
+  "e29-c070": {
+   "file": "c070.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Calvin Coolidge seated at desk in Oval Office LOC3b39484r \u2014 viewed on labelled contact sheet 2026-12-26",
+   "narration_line": "E29_10 \u2014 President Calvin Coolidge vetoed the bill, calling its cost a burden on taxpayers.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Calvin_Coolidge_seated_at_desk_in_Oval_Office_LOC3b39484r.jpg",
+   "subject": "Calvin Coolidge seated at desk in Oval Office LOC3b39484r",
+   "sha256": "b892e04e2da6df85ad6d4cf211c55adf2c28d386d2bb9a0894ae908c0e5959d1"
   },
   "e29-c073": {
    "file": "c073.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "President Calvin Coolidge, 1924 head-and-shoulders portrait, facing slightly right (2) \u2014 viewed on labelled contact sheet 2026-12-26",
-   "narration_line": "E29_10 \u2014 President Calvin Coolidge vetoed the bill, calling its cost a burden on taxpayers.",
+   "narration_line": "E29_11 \u2014 Congress overrode him, and the act became law on the nineteenth of May, nineteen twenty-four.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
@@ -99,55 +113,41 @@
    "sha256": "0508574ae8977cf55262316a0a8586f7cff3eaa2a9097edd6bedcda9d5fe2400",
    "face": {
     "x0": 0.35,
-    "y0": 0.08,
+    "y0": 0.2,
     "x1": 0.65,
-    "y1": 0.48
+    "y1": 0.6
    },
    "faces": [
     {
      "x0": 0.35,
-     "y0": 0.08,
+     "y0": 0.2,
      "x1": 0.65,
-     "y1": 0.48,
+     "y1": 0.6,
      "score": 0.9,
      "landmarks": {
       "right_eye": [
        0.44,
-       0.24
+       0.36
       ],
       "left_eye": [
        0.56,
-       0.24
+       0.36
       ],
       "nose": [
        0.5,
-       0.32
+       0.44
       ],
       "right_mouth": [
        0.45,
-       0.4
+       0.52
       ],
       "left_mouth": [
        0.55,
-       0.4
+       0.52
       ]
      }
     }
    ]
-  },
-  "e29-c070": {
-   "file": "c070.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Calvin Coolidge seated at desk in Oval Office LOC3b39484r \u2014 viewed on labelled contact sheet 2026-12-26",
-   "narration_line": "E29_11 \u2014 Congress overrode him, and the act became law on the nineteenth of May, nineteen twenty-four.",
-   "credit": "Public domain",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Calvin_Coolidge_seated_at_desk_in_Oval_Office_LOC3b39484r.jpg",
-   "subject": "Calvin Coolidge seated at desk in Oval Office LOC3b39484r",
-   "sha256": "b892e04e2da6df85ad6d4cf211c55adf2c28d386d2bb9a0894ae908c0e5959d1"
   },
   "e29-c068": {
    "file": "c068.jpg",
@@ -234,55 +234,55 @@
    "sha256": "f51731f8b7c945cf2f625ea9e137a174d7c824cca4ec5cf7632c4db68daa7bee",
    "face": {
     "x0": 0.35,
-    "y0": 0.08,
+    "y0": 0.2,
     "x1": 0.65,
-    "y1": 0.48
+    "y1": 0.6
    },
    "faces": [
     {
      "x0": 0.35,
-     "y0": 0.08,
+     "y0": 0.2,
      "x1": 0.65,
-     "y1": 0.48,
+     "y1": 0.6,
      "score": 0.9,
      "landmarks": {
       "right_eye": [
        0.44,
-       0.24
+       0.36
       ],
       "left_eye": [
        0.56,
-       0.24
+       0.36
       ],
       "nose": [
        0.5,
-       0.32
+       0.44
       ],
       "right_mouth": [
        0.45,
-       0.4
+       0.52
       ],
       "left_mouth": [
        0.55,
-       0.4
+       0.52
       ]
      }
     }
    ]
   },
-  "e29-c031": {
-   "file": "c031.jpg",
+  "e29-c001": {
+   "file": "c001.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Bonus army on Capitol lawn cph.3a00515 \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "-42 B.E.F. Camp Anacostia D.C. 1932 ; Camp Marks, B.E.F. '32 LCCN2016827054 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_27 \u2014 The question was whether hungry men had to wait thirteen more years.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_army_on_Capitol_lawn_cph.3a00515.jpg",
-   "subject": "Bonus army on Capitol lawn cph.3a00515",
-   "sha256": "f63817ae96882713c65e83a47c100c9da7b11bcaf431cb0d67470ae0cd7d9ee6"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:-42_B.E.F._Camp_Anacostia_D.C._1932_;_Camp_Marks,_B.E.F._'32_LCCN2016827054.jpg",
+   "subject": "-42 B.E.F. Camp Anacostia D.C. 1932 ; Camp Marks, B.E.F. '32 LCCN2016827054",
+   "sha256": "ebea10e8fffbe91d0377f83508cae976516865baaf1c1c648608fa744362b6f6"
   },
   "e29-map-route": {
    "file": "map-route.jpg",
@@ -296,7 +296,7 @@
    "license_provenance": "own work",
    "source_page_url": "own-work",
    "subject": "PORTLAND TO WASHINGTON",
-   "sha256": "6b47402edd9b634ce2293e77f6bba6b4903b5b02273f759ee5a6c5a00ef6eddb"
+   "sha256": "e595952aff5996cf90d2cc651d90c24d4bb7fca7827883ed7ab35c70bf59061f"
   },
   "e29-c018": {
    "file": "c018.jpg",
@@ -366,7 +366,7 @@
    "license_provenance": "own work",
    "source_page_url": "own-work",
    "subject": "ANACOSTIA FLATS CAMP",
-   "sha256": "6355fcb82314b47e58114df38258fc50b88e8ae750bff3f54b902af7e23fec3a"
+   "sha256": "180493cb572408b7051187ee7ec67bacd7bfbdec0f01d4724b98cdf84f4596f8"
   },
   "e29-c016": {
    "file": "c016.jpg",
@@ -396,19 +396,19 @@
    "subject": "Indian bonus veteran",
    "sha256": "7ef89ba026c23590ce5233dd1b2c4f67e6f819c4b8ef817c6dc0123914d44355"
   },
-  "e29-c030": {
-   "file": "c030.jpg",
+  "e29-c023": {
+   "file": "c023.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Bonus Vets in Chicago S-l1600-18 \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Bonus Army camp, Anacostia, Washington, D.C. \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_37 \u2014 Other veterans occupied empty government buildings downtown, slated for demolition.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Vets_in_Chicago_S-l1600-18.jpg",
-   "subject": "Bonus Vets in Chicago S-l1600-18",
-   "sha256": "e376070261de06742926d4ce26570cb453e8bc7a3691f66c3ac23b6475bf0470"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_camp,_Anacostia,_Washington,_D.C..jpg",
+   "subject": "Bonus Army camp, Anacostia, Washington, D.C.",
+   "sha256": "a267d36d3399827085ffcae7c4bfdd434affc73fa502b6f3360c157e77cdda4c"
   },
   "e29-c048": {
    "file": "c048.jpg",
@@ -452,19 +452,19 @@
    "subject": "Bonus Army camp, Anacostia",
    "sha256": "131407c3a0a7e7744fcdcfaf777c0904f047db5c031cd2603bfd35646cfb08cd"
   },
-  "e29-c033": {
-   "file": "c033.jpg",
+  "e29-c067": {
+   "file": "c067.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Carriers Setting Out on Their Daily Rounds (2550409721) \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "William L. Tierney Bonus Army 1932 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_42 \u2014 Two days later, thousands of veterans massed outside the Capitol.",
    "credit": "Public domain",
    "content_class": "photograph",
-   "license": "No restrictions",
+   "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Carriers_Setting_Out_on_Their_Daily_Rounds_(2550409721).jpg",
-   "subject": "Carriers Setting Out on Their Daily Rounds (2550409721)",
-   "sha256": "5fa52a0eec4e7b8d569527f0b46710d10c918d0dbd6a6c78279842c3f2a935a3"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:William_L._Tierney_Bonus_Army_1932.jpg",
+   "subject": "William L. Tierney Bonus Army 1932",
+   "sha256": "bd3ff7f7908aff0cda69145061a765c49e83075bee2abfef39c1419741767a9d"
   },
   "e29-c044": {
    "file": "c044.jpg",
@@ -480,19 +480,19 @@
    "subject": "Mid-Week Pictorial 25 June 1932 Page 7",
    "sha256": "77f922dab55a1569d2b6fdd5215a9d6c227b48b20de9bdd46ee4822413bf9ea1"
   },
-  "e29-c032": {
-   "file": "c032.jpg",
+  "e29-c008": {
+   "file": "c008.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "COMMANDER-IN-CHIEF WATERS \u201cWe're here for the duration.\u201d 1932 \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "B. E. F. Commander in Florida 1932 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_45 \u2014 They sang America, and then they went back to their camps.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:COMMANDER-IN-CHIEF_WATERS_\u201cWe're_here_for_the_duration.\u201d_1932.jpg",
-   "subject": "COMMANDER-IN-CHIEF WATERS \u201cWe're here for the duration.\u201d 1932",
-   "sha256": "e3bc16b3372a2f37b5d66b113583e5306250a58aadde17aecb9211a5347278ed"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:B._E._F._Commander_in_Florida_1932.jpg",
+   "subject": "B. E. F. Commander in Florida 1932",
+   "sha256": "30c5b8761459799e7168affbb93fa17ae506d30e7bce6758390eb766d6c1b674"
   },
   "e29-c043": {
    "file": "c043.jpg",
@@ -508,33 +508,33 @@
    "subject": "Mayor McCloskey & B. E. F. \u201cGod sent you here and I\u2019m sending you away.\u201d 1932",
    "sha256": "0438745a9e05b92617ef0b36bb0b1adcd9c2cfee4831349d4217b11eb6e90240"
   },
-  "e29-c062": {
-   "file": "c062.jpg",
+  "e29-c026": {
+   "file": "c026.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Walter W. Waters, leader of the Bonus Army, running from a police officer during the threa \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Bonus Army camp Trim \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_47 \u2014 The government began pressing them to leave the downtown buildings.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Walter_W._Waters,_leader_of_the_Bonus_Army,_running_from_a_police_officer_during_the_threatened_riot_of_ex-soldiers,_at_the_US_Capitol_Building,_Washington_DC,_July_23rd_1932_Salvaged.jpg",
-   "subject": "Walter W. Waters, leader of the Bonus Army, running from a police officer during the threa",
-   "sha256": "98b16d8219fe22d9249450f50c005ebce404be1eb2a881d1c22e4cfd7175933d"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_camp_Trim.jpg",
+   "subject": "Bonus Army camp Trim",
+   "sha256": "36530a24c788c237f84b5d45ceb0b2f5d7064af330dacc7ab320fc2d4d7da508"
   },
-  "e29-c006": {
-   "file": "c006.jpg",
+  "e29-c064": {
+   "file": "c064.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "A RADICAL OFFSHOOT OF 7 THE BONUS ARMY SEEKS TO MARCH ON THE WHITE HOUSE JOHN PACE 1932 \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "We want the bonus \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_49 \u2014 And ground, unlike a certificate, could be cleared by force.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:A_RADICAL_OFFSHOOT_OF_7_THE_BONUS_ARMY_SEEKS_TO_MARCH_ON_THE_WHITE_HOUSE_JOHN_PACE_1932.jpg",
-   "subject": "A RADICAL OFFSHOOT OF 7 THE BONUS ARMY SEEKS TO MARCH ON THE WHITE HOUSE JOHN PACE 1932",
-   "sha256": "54cb31e844b85b2895b2fcf7df4a959796ba6d6df44364251c6f39f13e2bca96"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:We_want_the_bonus.jpg",
+   "subject": "We want the bonus",
+   "sha256": "63f489fec0bef8d9dbc4fc8341af0d98d682288f2cf44a70ad042b8d2a14d2a8"
   },
   "e29-c061": {
    "file": "c061.jpg",
@@ -564,19 +564,19 @@
    "subject": "Veterans honor congressman who died making bonus plea before House",
    "sha256": "cb4b48d797739a3b8227efff6ad47d33d3bbae68f63af66d2f2553bb92b12158"
   },
-  "e29-c049": {
-   "file": "c049.jpg",
+  "e29-c045": {
+   "file": "c045.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Pittsburgh Sun-Telegraph 1 August 1932 Page 3 \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Midweek Pictorial 30 July 1932 Page 22 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_52 \u2014 That afternoon, President Hoover ordered the Army to clear the area.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Sun-Telegraph_1_August_1932_Page_3.jpg",
-   "subject": "Pittsburgh Sun-Telegraph 1 August 1932 Page 3",
-   "sha256": "06fa7297337b1e2c8a8b3cb662198b6e59318e67236096407a25ee578ad02a9c"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Midweek_Pictorial_30_July_1932_Page_22.jpg",
+   "subject": "Midweek Pictorial 30 July 1932 Page 22",
+   "sha256": "14c8d46287c283d0d1c392faf821afbb1d0c3f9a7729446466fded480b11d947"
   },
   "e29-c038": {
    "file": "c038.jpg",
@@ -606,19 +606,19 @@
    "subject": "111-SC-4051 - American soldiers equipped with latest type gas mask. - NARA - 55169506",
    "sha256": "901d11af30decdef874ea89fa1ffdcac0460cdfe072458ae0565a4705d231dba"
   },
-  "e29-c035": {
-   "file": "c035.jpg",
+  "e29-c047": {
+   "file": "c047.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Evictbonusarmy \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Midweek Pictorial 6 August 1932 Page 9 \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_56 \u2014 Troops set fire to the downtown shanties as they advanced.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Evictbonusarmy.jpg",
-   "subject": "Evictbonusarmy",
-   "sha256": "a99d267c3ec4341a7cacd9365053507d90dc070820127ea94503cdf4e22f0197"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Midweek_Pictorial_6_August_1932_Page_9.jpg",
+   "subject": "Midweek Pictorial 6 August 1932 Page 9",
+   "sha256": "fd26baea2df39a6ce7a685dd7d45b38061cf35b49e0fd0f9461a7638a237927a"
   },
   "e29-c046": {
    "file": "c046.jpg",
@@ -732,56 +732,19 @@
    "subject": "Bonus Army -41 B.E.F. Camp Anacostia D.C. '32, LCCN2016827056 (cropped)",
    "sha256": "2d71deba20d345e9920d97df5b2f21f03f0388ebfa6756ba209e9c9b5daac273"
   },
-  "e29-c015": {
-   "file": "c015.jpg",
+  "e29-c025": {
+   "file": "c025.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Bonus Army -45 B.E.F. Camp Anacostia D.C '32 LCCN2016827055 (cropped) \u2014 viewed on labelled contact sheet 2026-12-26",
+   "identity_as_read": "Bonus Army camp \u2014 viewed on labelled contact sheet 2026-12-26",
    "narration_line": "E29_71 \u2014 A later generation would draw the lesson plainly: when the next war ended, benefits would be written to start at once, not in twenty years.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_-45_B.E.F._Camp_Anacostia_D.C_'32_LCCN2016827055_(cropped).jpg",
-   "subject": "Bonus Army -45 B.E.F. Camp Anacostia D.C '32 LCCN2016827055 (cropped)",
-   "sha256": "403730bfc13be3c739d78ebbabedf8c64191c28236dc68055a302fbf53056bdf",
-   "face": {
-    "x0": 0.35,
-    "y0": 0.08,
-    "x1": 0.65,
-    "y1": 0.48
-   },
-   "faces": [
-    {
-     "x0": 0.35,
-     "y0": 0.08,
-     "x1": 0.65,
-     "y1": 0.48,
-     "score": 0.9,
-     "landmarks": {
-      "right_eye": [
-       0.44,
-       0.24
-      ],
-      "left_eye": [
-       0.56,
-       0.24
-      ],
-      "nose": [
-       0.5,
-       0.32
-      ],
-      "right_mouth": [
-       0.45,
-       0.4
-      ],
-      "left_mouth": [
-       0.55,
-       0.4
-      ]
-     }
-    }
-   ]
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bonus_Army_camp.jpg",
+   "subject": "Bonus Army camp",
+   "sha256": "1e166cf2c67dc83fad26530c2ac203cc41854c8965c4d7ca36af9496785aadf1"
   },
   "e29-c066": {
    "file": "c066.jpg",

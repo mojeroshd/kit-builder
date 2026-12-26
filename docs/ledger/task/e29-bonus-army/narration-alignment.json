@@ -1,6 +1,6 @@
 {
- "alignment_sha256": "f4bfaa135237156d9a8e8a71d46e0a4c287f028a1a25895802b9c7f735f2fdad",
- "asr_sha256": "6e37b8937d74caa63f17e2ff9eab1c257b7e7cec82d713bdfb6522fe70584540",
+ "alignment_sha256": "73cedbfd2a018827e3386eb3711484b234a01731242a8ab7fe9f563d0c2a4eb2",
+ "asr_sha256": "53a35061fae818abcb12c45887165d52bd8320dfd2c883c3fbbbb063976a0d46",
  "atom_count": 1474,
  "atoms": [
   {
@@ -1193,7 +1193,7 @@
   },
   {
    "end": 103.697,
-   "start": 102.917
+   "start": 103.077
   },
   {
    "end": 104.077,
@@ -1249,7 +1249,7 @@
   },
   {
    "end": 108.357,
-   "start": 107.817
+   "start": 107.977
   },
   {
    "end": 108.537,
@@ -1321,7 +1321,7 @@
   },
   {
    "end": 115.377,
-   "start": 114.557
+   "start": 114.697
   },
   {
    "end": 115.597,
@@ -1513,7 +1513,7 @@
   },
   {
    "end": 133.177,
-   "start": 132.197
+   "start": 132.297
   },
   {
    "end": 133.257,
@@ -1573,7 +1573,7 @@
   },
   {
    "end": 138.137,
-   "start": 137.397
+   "start": 137.757
   },
   {
    "end": 138.377,
@@ -1621,7 +1621,7 @@
   },
   {
    "end": 145.397,
-   "start": 144.537
+   "start": 144.697
   },
   {
    "end": 145.537,
@@ -1893,7 +1893,7 @@
   },
   {
    "end": 167.657,
-   "start": 166.897
+   "start": 167.117
   },
   {
    "end": 167.837,
@@ -1977,7 +1977,7 @@
   },
   {
    "end": 173.277,
-   "start": 172.517
+   "start": 172.737
   },
   {
    "end": 173.557,
@@ -3901,7 +3901,7 @@
   },
   {
    "end": 360.138,
-   "start": 359.038
+   "start": 359.118
   },
   {
    "end": 360.418,
@@ -4081,7 +4081,7 @@
   },
   {
    "end": 377.457,
-   "start": 376.737
+   "start": 377.018
   },
   {
    "end": 377.717,
@@ -4577,7 +4577,7 @@
   },
   {
    "end": 422.257,
-   "start": 421.177
+   "start": 421.537
   },
   {
    "end": 422.597,
@@ -9193,7 +9193,7 @@
    "atom_first": 297,
    "atom_last": 297,
    "end": 103.697,
-   "onset": 102.917,
+   "onset": 103.077,
    "token": "adjusted",
    "words": [
     "adjusted"
@@ -9333,7 +9333,7 @@
    "atom_first": 311,
    "atom_last": 311,
    "end": 108.357,
-   "onset": 107.817,
+   "onset": 107.977,
    "token": "be",
    "words": [
     "be"
@@ -9514,7 +9514,7 @@
    "atom_first": 329,
    "atom_last": 329,
    "end": 115.377,
-   "onset": 114.557,
+   "onset": 114.697,
    "token": "arrangement",
    "words": [
     "arrangement"
@@ -9998,7 +9998,7 @@
    "atom_first": 377,
    "atom_last": 377,
    "end": 133.177,
-   "onset": 132.197,
+   "onset": 132.297,
    "token": "depression",
    "words": [
     "Depression,"
@@ -10189,7 +10189,7 @@
    "atom_first": 392,
    "atom_last": 392,
    "end": 138.137,
-   "onset": 137.397,
+   "onset": 137.757,
    "token": "men",
    "words": [
     "men"
@@ -10322,7 +10322,7 @@
    "atom_first": 404,
    "atom_last": 404,
    "end": 145.397,
-   "onset": 144.537,
+   "onset": 144.697,
    "token": "worker",
    "words": [
     "worker"
@@ -11013,7 +11013,7 @@
    "atom_first": 472,
    "atom_last": 472,
    "end": 167.657,
-   "onset": 166.897,
+   "onset": 167.117,
    "token": "meant",
    "words": [
     "meant"
@@ -11223,7 +11223,7 @@
    "atom_first": 493,
    "atom_last": 493,
    "end": 173.277,
-   "onset": 172.517,
+   "onset": 172.737,
    "token": "stayed",
    "words": [
     "stayed"
@@ -16348,7 +16348,7 @@
    "atom_first": 974,
    "atom_last": 974,
    "end": 360.138,
-   "onset": 359.038,
+   "onset": 359.118,
    "token": "a",
    "words": [
     "A"
@@ -16798,7 +16798,7 @@
    "atom_first": 1019,
    "atom_last": 1019,
    "end": 377.457,
-   "onset": 376.737,
+   "onset": 377.018,
    "token": "to",
    "words": [
     "to"
@@ -18038,7 +18038,7 @@
    "atom_first": 1143,
    "atom_last": 1143,
    "end": 422.257,
-   "onset": 421.177,
+   "onset": 421.537,
    "token": "anacostia",
    "words": [
     "Anacostia"

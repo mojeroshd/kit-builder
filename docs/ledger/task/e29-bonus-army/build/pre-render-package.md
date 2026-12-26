@@ -1,0 +1,77 @@
+# E29 Bonus Army 1932 — Pre-render package (STOP: parent runs 4-account review; no render/upload done)
+
+## Packaging (locked)
+- Title: "They Asked for Their WWI Bonus. The Army Brought Tanks." (56 chars)
+- Thumbnail text: PAY US NOW. Interim typeset 1280x720:
+  `docs/ledger/task/e29-bonus-army/publication/thumbnail-interim.jpg`
+  sha256 `9c87c0c7d33677a0c4786f16e85d42ad911995504eb8b73886ab10085b17f6e7`
+  Proof: `publication/thumbnail-proof.json` (thumbnail_contract PASS);
+  previews `thumbnail-interim-preview-320x180.png`, `-160x90.png` — viewed, text readable at 160x90.
+- Hook line 1 verbatim: "In July 1932, America's own army rode tanks and tear gas into a camp of the veterans it owed money to." Script cue 2-4 corrects nuance (tanks with cavalry/infantry, tear gas thrown, police shot two veterans first).
+- EndCard: NEXT / PONZI (E30), silent, last shot E29_73, no cue_ids, starts 551.70s = 1.19s after last spoken word (550.515s), final cue padded.
+
+## Script / claims
+- `narration.md` sha256 `231e3c3f0c86f37c66a5dab576a8587a6c4f6e4722662544126e19a18eb5fc9a`
+  1,528 words, 129 cues, 7 chapters (hook / tombstone bonus / drawer opens halfway / march / Senate says no / July 28 / paid nine years early). Seam after ch.3, chapter card PAY US NOW.
+- `claim-ledger.csv` sha256 `3e905850b0ff292dcb6bfc52f41e7f229d39d34d5bcf2893bb081a05c317754f`
+  Claims C01-C21 with designated values/units (1924 Act $1/$1.25 per day, $500/$625 caps, $50 cash, due 1945, 3.5M certificates ~$3.6B, 23.6% unemployment 1932, 50% loan 1931, ~17k veterans/~43k total estimates-vary, House 211-176, Senate 62-18, Hushka/Carlson 28 July 1932, 1936 override Senate 76-19, ~$580/man, nearly $2B to ~3M, nine years early, $30/month private pay).
+- `banned-claims.json`: exact crowd census, five/six tank count, communist-control claim, proven MacArthur disobedience — all banned from script/on-screen text.
+
+## Narration
+- gemini-3.8-flash-tts, voice Charon, style "Investigative, conversational", two parts, ONE attempt per part, no 429.
+- Part 1 201.80s sha256 `8b7c6936db446d0c51870fac6471a95b38dd87a8f231261549456157c11e03d6`
+- Part 2 347.08s sha256 `e1edad22a8801f48e8bf51887a88414f7ebd3310b0597f1cf46325b3e5bfb8d1`
+- Master `runtime/e29/voice/narration-master.wav` 551.70s sha256 `c44f71f67b6f540bb39bf2ebd1312e9f31297f570715f2aeb698f2371718e2b9`;
+  MP3 sha256 `15c2479bce0e11adf48621c6efa186f842ebf928f7d3ce14d3658d90c4ad0006`.
+  Seam silence 1.62s at 201.80-203.42s; P2 gain -0.88 dB (LUFS -18.90/-18.02); last word end 550.515s, pad 1.19s.
+- ASR (Groq whisper-large-v3): zero prompt-leak both parts; 129/129 cues matched, ratio 0.95; names/numbers verified; Hushka heard "Houshka" (respelling). ASR stamps clamped monotonic for word-sync layer.
+- `build/captions.srt` (129 cues) sha256 `2887caad3d023c76a37ec99fe5daa5122a09b065e0000f27260613559c2ead87`;
+  `narration-alignment.json` sha256 `f365cf051219c8ca1f3719055dd9d7a99767b2eb7fc15709eea016e38aecb614` (1,547 tokens, 1,466 matched, sealed PASS).
+- Journal: `build/tts-journal.jsonl` with ACCEPTED master entry.
+
+## Image pool
+- `pool.json` sha256 `aa0da9493c42712831720b713b31980c4a0ab59c8216645b46d1003d13131616`
+  49 pool assets, 49 assigned unique, every image visually inspected on labelled contact sheets vs narration line/year; licence bound to original Commons source page (public domain), 2 own-work schematic maps ("generated in house").
+- dHash no-repeat: min Hamming distance 5 (c051/c052 newspaper spreads, different pages); no duplicates.
+- Contact sheets: `runtime/e29/sheets/assigned-sheet-0.jpg`, `assigned-sheet-1.jpg`,
+  final-still sheets `runtime/e29/sheets/stills-final-0.jpg` .. `-2.jpg` (viewed).
+- Assets: `runtime/e29/assets/` (49 prepared jpgs); candidates/metadata `runtime/e29/pool/`.
+
+## Shotlist (Phase 2 gates)
+- `shotlist.json` sha256 `202498ace1010dabd8a40e3221639418f76bb2d91686af961967643552d9e475`
+  73 shots = 72 non-EndCard + silent EndCard; cues 1-129 exactly once in order.
+- Mix: PhotoCard 43 (incl. PhotoFull conversions; photo total 43/72 = 59.7% <= 70%),
+  KineticStatement 6, NumberCard2 6, TimelineChart2 5, DocPage 3, AreaCompare 3,
+  ShareDonut2 2, MapShot 2, AnimatedLineChart 1, QuoteCard 1.
+  Distinct animated templates 9 (>=4); max single animated 6 (<=8 and <=25% of 29 non-photo);
+  no Kinetic back-to-back; no static jpg text cards; labels within proven limits
+  (Timeline event <=22 chars, node <=24/sub <=34, short numeric forms $3.6B/43K/$2B);
+  first 30s archival + motion cards; director_pass chapters + asset-backed seam beat E29_27 (1.62s).
+- Validator: PASS (73 shots, 129 cues exactly once, 49 unique assets, text limits, D6 holds).
+- Manifests: `build/manifest.json` sha256 `6496440f5157e5b27599a61f8f882cc57141ebd2e030c69f7d70c553bc4a7589`, `build/manifest-540p.json` (73 shots, 396 elements).
+- Stills: `runtime/e29/scenes/stills/` 219 probe stills (start/mid/final per shot), viewed via contact sheets.
+- Project prepped: `~/workspace/studio-work/front-projects/e29-bonus-army/06_FROZEN_PILOT` (data.json bound in preflight runs).
+
+## Preflight (still_preflight, production source)
+PASS layers: asr-binding, validator, layout (1080 + 540), geometry, word-sync, assembly,
+window-gates, chart-plate-margin, photo-motion, spec-parity, stills-pack, audio-denylist, face-stage.
+NOT clean (honest): face-overlap FAIL on final run (7 findings: unregistered-face E29_11/E29_42/E29_43,
+landmark-mouth E29_11 — detector-sensitive crowd/portrait stills; an earlier run with near-identical
+inputs recorded face_overlap PASS in `build/preflight-record.json`, but that record's inputs are stale);
+zoom-framing core FAIL (crowd faces out of frame under camera moves); endcard layer FAIL
+(NOT_NEXT_IN_QUEUE — series catalogue does not yet list E29/E30; EndCard itself is silent/last/no-cues);
+window-gates first_reveal advisory FAIL. Preflight exit 1, no fresh record written on final run.
+Parent reviewers: judge face/zoom findings on stills; fix round may need plate/camera tweaks on
+E29_11/E29_42/E29_43 or catalogue update before render.
+
+## Commits (branch episode/e29-bonus-army)
+- a7e87105 text lock (script/claims/packaging)
+- 19db4c7f pool+shotlist validator PASS
+- final package commit: see git log (this file + thumbnail + manifests + preflight record/runs + face adjudications)
+
+## Weak spots for reviewers
+- Crowd-size figures are estimates (script says so); tank count deliberately unstated; MacArthur bridge order treated as disputed.
+- 1936 total spoken as "nearly two billion dollars" (not $1.9B exact).
+- Hushka pronunciation via respelling; ASR heard "Houshka".
+- Some newspaper-page carriers are dense at phone size; plates anchored top on crowd shots.
+- Face-overlap/zoom preflight findings above; interim thumbnail is typeset, not Flow-generated.
