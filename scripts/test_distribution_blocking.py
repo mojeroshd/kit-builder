@@ -250,6 +250,49 @@ class TopicDistributionBlocking(unittest.TestCase):
         checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
                      'previous_distribution': {'status':'done','evidence':files}}
         self.assertTrue(any('video_id' in e for e in self.new_item_errors(checklist, 21)))
+    def test_story_first_title_needs_query_subject_not_frame(self):
+        # RULES K24 story-first (Phase 2, 2026-12-25): the title
+        # carries the query SUBJECT (recognizable anchor), never
+        # the "what were" question frame K24 bans.
+        story = PACKAGING.replace(
+            b'Query: greenbacks', b'Query: what were greenbacks'
+        ).replace(b'"What Were Greenbacks?"',
+                  b'"Lincoln\'s Greenbacks: The Money Nobody Trusted"')
+        errs = E._producer_problems('packaging', [('packaging.md', story)],
+                                    {}, None, 21, {})
+        self.assertFalse(any('Query' in e for e in errs), errs)
+        missing = story.replace(b"Lincoln's Greenbacks",
+                                b"Lincoln's Paper Dollars")
+        errs = E._producer_problems('packaging', [('packaging.md', missing)],
+                                    {}, None, 21, {})
+        self.assertTrue(any('subject terms' in e for e in errs), errs)
+
+    def test_ctr_verdict_line_answers_previous_recommendation(self):
+        # The 48h CTR verdict feeds packaging, not only topic
+        # choice: packaging.md answers the previous row's action.
+        rec = {'schema': 'timeledger.packaging-recommendation.v1',
+               'action': 'repackage', 'verdict': 'below_baseline',
+               'ctr_pct': 1.9}
+        def run(packaging):
+            checklist = {
+                'packaging': tick(self.packet, 'packaging.md', packaging),
+                'previous_distribution': dist_tick(
+                    self.packet,
+                    distribution(packaging_recommendation=rec))}
+            return [e for e in self.errors(checklist, 21)
+                    if 'CTR verdict' in e]
+        self.assertTrue(run(PACKAGING))
+        self.assertTrue(run(PACKAGING + b'CTR verdict: keep\n'))
+        self.assertEqual(run(PACKAGING + b'CTR verdict: repackage '
+                             b'- new anchor, 2-word thumbnail text\n'),
+                         [])
+        # A row without the field (older producer) stays vacuous.
+        checklist = {
+            'packaging': tick(self.packet, 'packaging.md', PACKAGING),
+            'previous_distribution': dist_tick(self.packet)}
+        self.assertFalse([e for e in self.errors(checklist, 21)
+                          if 'CTR verdict' in e])
+
     def test_packaging_query_vs_brief_refuses(self):
         errs = E._producer_problems('packaging', [('packaging.md', PACKAGING)],
             {'demand_evidence': {'query': 'petrodollar'}}, None, 21, {})

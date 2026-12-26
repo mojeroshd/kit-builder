@@ -129,10 +129,29 @@ jobs:
       # their setup. Its PATH is never part of any chunk's
       # input fingerprint (the plan prints no input_hash).
       - name: Download render inputs
+        # Phase 2 (2026-12-26): the dispatcher can start the
+        # run while the prerelease's asset upload is still
+        # landing; the job polls the release's asset list
+        # (up to 3 min) for render-inputs*.zip before the
+        # download, then downloads exactly as before — and
+        # fails loudly if the asset never appears.
         env:
           GH_TOKEN: ${{ github.token }}
           INPUTS_TAG: ${{ inputs.inputs_tag }}
-        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
+        run: |
+          for i in $(seq 1 36); do
+            n="$(gh release view "$INPUTS_TAG" --json assets --jq '[.assets[].name | select(startswith("render-inputs") and endswith(".zip"))] | length' 2>/dev/null || echo 0)"
+            if [ "${n:-0}" -gt 0 ]; then
+              echo "render inputs asset present on $INPUTS_TAG (poll $i)"
+              break
+            fi
+            if [ "$i" -eq 36 ]; then
+              echo "::error::no render-inputs*.zip asset on release $INPUTS_TAG after 3 min of polling"
+              exit 1
+            fi
+            sleep 5
+          done
+          gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
       - name: Verify inputs hash
         env:
           EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
@@ -160,6 +179,34 @@ jobs:
         # packaged gate record, so a chunk rendered from an
         # ungated package and only the join refused it.
         run: python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/package_render_inputs.py --verify-inputs inputs
+      - name: Verify the lockfile resolves remotion
+        # Phase 2 (2026-12-26): the plan job sets up no Node
+        # (see above), so instead of npm ci it proves — from
+        # the packaged lock alone, with the packager's own
+        # render-readiness check — that `npm ci` in the
+        # render and join jobs installs @remotion/cli's
+        # `remotion` bin and that the lock's dependency
+        # closure resolves. A lock that cannot render fails
+        # here, in seconds, before any matrix job starts.
+        run: |
+          python3 - <<'PYEOF'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, "TOOLCHAIN/FROZEN_FORMAT_V1/tools")
+          import package_render_inputs as pri
+          proj = Path("inputs/project")
+          lock = proj / "package-lock.json"
+          try:
+              pri.check_render_ready(proj / "package.json",
+                                     lock if lock.is_file() else None)
+          except pri.IncompleteError as exc:
+              print(f"::error::package-lock.json closure does not resolve: {exc}")
+              sys.exit(1)
+          except SystemExit as exc:
+              print(f"::error::{exc}")
+              sys.exit(1)
+          print("package-lock.json resolves the remotion bin (@remotion/cli) and its closure")
+          PYEOF
       - name: Validate plan.json
         env:
           PLAN_JSON: inputs/plan.json
@@ -249,6 +296,7 @@ jobs:
         with:
           python-version: "3.13.9"
       - name: Cache pinned ffmpeg packages
+        id: ffmpeg-cache
         uses: actions/cache@v4
         with:
           path: ~/.apt-ffmpeg-archives
@@ -270,17 +318,59 @@ jobs:
         # no-fallback rule are unchanged: apt still resolves
         # exactly 'ffmpeg=7:6.1.1-3ubuntu5' from the live
         # archive index, and fails loudly if it is gone.
+        # Phase 2 (2026-12-26): on a cache HIT the cached
+        # .debs are installed directly with dpkg -i — no live
+        # apt-get update — and the result must be exactly the
+        # pin (dpkg-query version check) with a working
+        # ffmpeg; anything else falls back to the pinned apt
+        # path below, which is also the MISS path (unchanged,
+        # no unpinned fallback).
+        env:
+          CACHE_HIT: ${{ steps.ffmpeg-cache.outputs.cache-hit }}
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list
           mkdir -p "$HOME/.apt-ffmpeg-archives/partial"
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq -o Dir::Cache::archives="$HOME/.apt-ffmpeg-archives" 'ffmpeg=7:6.1.1-3ubuntu5'
+          INSTALLED=""
+          if [ "$CACHE_HIT" = "true" ] && ls "$HOME"/.apt-ffmpeg-archives/*.deb >/dev/null 2>&1; then
+            if sudo dpkg -i "$HOME"/.apt-ffmpeg-archives/*.deb > /tmp/ffmpeg-dpkg.log 2>&1 \
+                && [ "$(dpkg-query -W -f='${Version}' ffmpeg 2>/dev/null)" = "7:6.1.1-3ubuntu5" ] \
+                && ffmpeg -version > /dev/null 2>&1; then
+              INSTALLED=cache
+              echo "ffmpeg 7:6.1.1-3ubuntu5 installed from the cached .debs (dpkg -i, no apt-get update)"
+            else
+              cat /tmp/ffmpeg-dpkg.log
+              echo "::warning::the cached ffmpeg .debs did not install the pin cleanly — falling back to the pinned apt path"
+            fi
+          fi
+          if [ -z "$INSTALLED" ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq -o Dir::Cache::archives="$HOME/.apt-ffmpeg-archives" 'ffmpeg=7:6.1.1-3ubuntu5'
+          fi
           sudo chown -R "$(id -u):$(id -g)" "$HOME/.apt-ffmpeg-archives"
       - name: Download render inputs
+        # Phase 2 (2026-12-26): the dispatcher can start the
+        # run while the prerelease's asset upload is still
+        # landing; the job polls the release's asset list
+        # (up to 3 min) for render-inputs*.zip before the
+        # download, then downloads exactly as before — and
+        # fails loudly if the asset never appears.
         env:
           GH_TOKEN: ${{ github.token }}
           INPUTS_TAG: ${{ inputs.inputs_tag }}
-        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
+        run: |
+          for i in $(seq 1 36); do
+            n="$(gh release view "$INPUTS_TAG" --json assets --jq '[.assets[].name | select(startswith("render-inputs") and endswith(".zip"))] | length' 2>/dev/null || echo 0)"
+            if [ "${n:-0}" -gt 0 ]; then
+              echo "render inputs asset present on $INPUTS_TAG (poll $i)"
+              break
+            fi
+            if [ "$i" -eq 36 ]; then
+              echo "::error::no render-inputs*.zip asset on release $INPUTS_TAG after 3 min of polling"
+              exit 1
+            fi
+            sleep 5
+          done
+          gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
       - name: Verify inputs hash
         env:
           EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
@@ -369,7 +459,12 @@ jobs:
           cache-dependency-path: inputs/project/package-lock.json
       - name: Install project dependencies
         working-directory: inputs/project
-        run: npm ci --no-audit --no-fund
+        run: |
+          npm ci --no-audit --no-fund
+          if [ ! -x node_modules/.bin/remotion ]; then
+            echo "::error::npm ci finished but node_modules/.bin/remotion is missing — the project cannot render"
+            exit 1
+          fi
       - name: Render this batch of chunks
         # Each chunk of the batch is its own render_chunks.py
         # --chunk process pinned (taskset) to its own vCPU, so
@@ -435,6 +530,7 @@ jobs:
         with:
           python-version: "3.13.9"
       - name: Cache pinned ffmpeg packages
+        id: ffmpeg-cache
         uses: actions/cache@v4
         with:
           path: ~/.apt-ffmpeg-archives
@@ -456,17 +552,59 @@ jobs:
         # no-fallback rule are unchanged: apt still resolves
         # exactly 'ffmpeg=7:6.1.1-3ubuntu5' from the live
         # archive index, and fails loudly if it is gone.
+        # Phase 2 (2026-12-26): on a cache HIT the cached
+        # .debs are installed directly with dpkg -i — no live
+        # apt-get update — and the result must be exactly the
+        # pin (dpkg-query version check) with a working
+        # ffmpeg; anything else falls back to the pinned apt
+        # path below, which is also the MISS path (unchanged,
+        # no unpinned fallback).
+        env:
+          CACHE_HIT: ${{ steps.ffmpeg-cache.outputs.cache-hit }}
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list
           mkdir -p "$HOME/.apt-ffmpeg-archives/partial"
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq -o Dir::Cache::archives="$HOME/.apt-ffmpeg-archives" 'ffmpeg=7:6.1.1-3ubuntu5'
+          INSTALLED=""
+          if [ "$CACHE_HIT" = "true" ] && ls "$HOME"/.apt-ffmpeg-archives/*.deb >/dev/null 2>&1; then
+            if sudo dpkg -i "$HOME"/.apt-ffmpeg-archives/*.deb > /tmp/ffmpeg-dpkg.log 2>&1 \
+                && [ "$(dpkg-query -W -f='${Version}' ffmpeg 2>/dev/null)" = "7:6.1.1-3ubuntu5" ] \
+                && ffmpeg -version > /dev/null 2>&1; then
+              INSTALLED=cache
+              echo "ffmpeg 7:6.1.1-3ubuntu5 installed from the cached .debs (dpkg -i, no apt-get update)"
+            else
+              cat /tmp/ffmpeg-dpkg.log
+              echo "::warning::the cached ffmpeg .debs did not install the pin cleanly — falling back to the pinned apt path"
+            fi
+          fi
+          if [ -z "$INSTALLED" ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq -o Dir::Cache::archives="$HOME/.apt-ffmpeg-archives" 'ffmpeg=7:6.1.1-3ubuntu5'
+          fi
           sudo chown -R "$(id -u):$(id -g)" "$HOME/.apt-ffmpeg-archives"
       - name: Download render inputs
+        # Phase 2 (2026-12-26): the dispatcher can start the
+        # run while the prerelease's asset upload is still
+        # landing; the job polls the release's asset list
+        # (up to 3 min) for render-inputs*.zip before the
+        # download, then downloads exactly as before — and
+        # fails loudly if the asset never appears.
         env:
           GH_TOKEN: ${{ github.token }}
           INPUTS_TAG: ${{ inputs.inputs_tag }}
-        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
+        run: |
+          for i in $(seq 1 36); do
+            n="$(gh release view "$INPUTS_TAG" --json assets --jq '[.assets[].name | select(startswith("render-inputs") and endswith(".zip"))] | length' 2>/dev/null || echo 0)"
+            if [ "${n:-0}" -gt 0 ]; then
+              echo "render inputs asset present on $INPUTS_TAG (poll $i)"
+              break
+            fi
+            if [ "$i" -eq 36 ]; then
+              echo "::error::no render-inputs*.zip asset on release $INPUTS_TAG after 3 min of polling"
+              exit 1
+            fi
+            sleep 5
+          done
+          gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
       - name: Verify inputs hash
         env:
           EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
@@ -559,7 +697,12 @@ jobs:
           cache-dependency-path: inputs/project/package-lock.json
       - name: Install project dependencies
         working-directory: inputs/project
-        run: npm ci --no-audit --no-fund
+        run: |
+          npm ci --no-audit --no-fund
+          if [ ! -x node_modules/.bin/remotion ]; then
+            echo "::error::npm ci finished but node_modules/.bin/remotion is missing — the project cannot render"
+            exit 1
+          fi
       - name: Install gate dependencies
         # Round 2: final_gates' blocking counter_film_check
         # and unexpected_text_scan OCR via the tesseract
@@ -568,7 +711,10 @@ jobs:
         # exactly as ci.yml does.
         run: |
           sudo apt-get install -y -qq tesseract-ocr
-          pip install --quiet numpy pillow opencv-python-headless
+          # Phase 2: pinned (the face detector and the OCR
+          # pre-processing run on these; an unpinned install
+          # let two joins judge with different libraries).
+          pip install --quiet numpy==2.5.5 pillow==13.0.0 opencv-python-headless==5.1.0.95
       - name: Download all chunks
         uses: actions/download-artifact@v4
         with:
@@ -703,6 +849,21 @@ jobs:
             exit 1
           fi
           echo "negative probe OK: zero-chunk carry-only join refused (exit $rc), no segment produced"
+      - name: Restore the check_render outcomes cache
+        # Phase 2 (2026-12-26): check_render's per-shot
+        # outcome cache (--outcomes-cache-in/-out, keyed by
+        # each shot's chunk-byte digest and a header that
+        # binds the checker and its inputs; a header mismatch
+        # or a changed digest re-measures) carries across fix
+        # rounds: a carried chunk's shots replay instead of
+        # being re-measured. A stale or foreign cache can
+        # only cost a re-measure, never a verdict.
+        uses: actions/cache/restore@v4
+        with:
+          path: out/check_render-outcomes-cache.json
+          key: check-render-outcomes-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            check-render-outcomes-${{ github.ref_name }}-
       - name: Join, verify and gate
         env:
           CHUNK_FRAMES: ${{ inputs.chunk_frames }}
@@ -750,6 +911,12 @@ jobs:
           fi
           python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
             "${ARGS[@]}"
+      - name: Save the check_render outcomes cache
+        if: always() && hashFiles('out/check_render-outcomes-cache.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: out/check_render-outcomes-cache.json
+          key: check-render-outcomes-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify the join rendered nothing
         # v2.12 item 3: the run record is the proof — every
         # render phase must be a carry (carried, 0 seconds).
@@ -758,8 +925,18 @@ jobs:
         if: always()
         run: |
           python3 - <<'EOF'
-          import json, sys
-          rec = json.load(open("out/run-record.json"))
+          import json, os, sys
+          if not os.path.exists("out/run-record.json"):
+              print("::error::out/run-record.json does not exist — the "
+                    "join wrote no run record (it refused or crashed "
+                    "before its first phase), so nothing proves the "
+                    "join rendered zero chunks; see the join step's log")
+              sys.exit(1)
+          try:
+              rec = json.load(open("out/run-record.json"))
+          except ValueError as exc:
+              print(f"::error::out/run-record.json is not readable JSON ({exc})")
+              sys.exit(1)
           renders = [p for p in rec.get("phases", [])
                      if str(p.get("name", "")).startswith("render:")]
           if not renders:
@@ -818,6 +995,7 @@ jobs:
           EOF
           cat out/timings.md >> "$GITHUB_STEP_SUMMARY"
       - name: Verify the final film's gate verdict
+        if: always()
         # v2.11 Batch 15 (item A; Hark C1): the publish path
         # consumes the deliverable gate's verdict. When the
         # join assembled out/final.mp4, the run record must
@@ -889,6 +1067,8 @@ jobs:
             out/run-record.json
             out/run-record.timings.json
             out/timings.md
+            out/final-gates-receipt.json
+            out/logs/**
           retention-days: 1
       - name: Upload final film
         # Parity round (2026-12-07) — supersedes the Batch

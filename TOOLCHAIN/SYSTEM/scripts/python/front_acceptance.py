@@ -35,6 +35,9 @@ ACCEPTED = {
     'tests/test_discovery_route.py': (9, '75bde83b8e13d506771d90628af27bb0611bfb0dd9c62e58da10dcbf430dee9f'),
     'tests/test_front_numeric_semantics.py': (14, '835dd0cabce3a552c2e499821431fc6578124b106c06d260a6facc5969341754'),
     'tests/test_voice_dispatch.py': (7, '817ae8461c0481c078498ad16b3ce6f6a4ea0fa1b5cc1d7a9ff14771fb21f5ef'),
+    # Phase 2 section 5 (audio, TTS & EndCard hygiene): TTS delivery door + post-TTS hygiene.
+    'tests/test_tts_delivery.py': (15, '908869f4aa24bedd5d167d68c6609912a3f7cf97eca6f470bec2eede0582f05f'),
+    'tests/test_voice_hygiene.py': (13, '6ba0292224370676e753ec6dfabf5d7aafe91e0ccf64b444930912dec8a1fd1d'),
 }
 RESEARCH_ROOT = 'tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests'
 RESEARCH_COUNT = 117

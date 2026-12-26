@@ -19,4 +19,5 @@ of its own. Daily Shorts run alongside the three weekly long
 videos. The repository is intentionally public (owner ruling; see HANDOFF.md), with the K09 never-list gating every release.
 ## Backlog
 - **Six gates:** only the six release gates' core evidence blocks release; every other check reports only (docs/RULES.md C03, owner approved 2026-12-19).
+- **Phase 2 section 5 — audio, TTS & EndCard hygiene (owner-ordered):** music-bed edges (fade-in/crossfade/fade-out, balance judged on the bed body), TTS delivery normalization + blocking pronounceability pre-dispatch door, post-TTS hygiene (prompt-leak trim, trailing DC/clipping strip, advisory Part 1/2 rate parity) — task ledger `docs/ledger/p2-audio.md`; the EndCard validator rules, master-audio bake and silencedetect items are separate tasks.
 - **Growth checkpoints:** the 30-day growth plan's day-7/14/30 measurements (docs/DECISIONS.md, 2026-12-10) decide topic order and Shorts form on evidence.

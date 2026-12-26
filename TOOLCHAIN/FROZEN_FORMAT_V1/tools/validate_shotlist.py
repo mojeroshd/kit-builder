@@ -104,6 +104,19 @@ synthesis decisions 5 and 8):
     BOUND to its identity-audit record — an unverified face_none
     fails like a missing one
 
+Phase 2 additions (2026-12-26; hard from Episode 29, closed
+episodes never re-judged):
+  * TEMPLATE DIVERSITY (check_template_diversity): PhotoCard/
+    PhotoFull at most 70% of non-EndCard shots; at least one
+    animated template; any single animated template at most 8
+    uses and at most 25% of non-photo shots; no back-to-back
+    KineticStatement; an episode carrying numeric/financial/
+    statistical claims (numeric_claim_evidence) uses at least 4
+    distinct animated templates
+  * SILENT ENDCARD (check_silent_endcard): the last shot is an
+    EndCard, no EndCard carries cue_ids, and it starts at least
+    0.8 s after the last spoken word (sealed alignment)
+
 Usage:
   python3 tools/validate_shotlist.py --shotlist S.json --pool P.json \
       --cues cue-timings.json [--assets-dir DIR] [--limits src/limits.json]
@@ -1867,6 +1880,280 @@ def check_motion_mix(v, shots, ep_num):
               f"over the {SLIDESHOW_CAP_PCT:.0f}% cap — "
               f"words need a real backing or a diagram",
               check_id='validator.template_contracts')
+
+# Template-diversity HARD gate (Phase 2 section 2, 2026-12-26;
+# docs/RULES.md S24, operational copy and the data-to-template
+# map in docs/STAGE_RULES.md, scene station). Demonstrated
+# defect, measured on the sealed shotlists at the archive tags
+# archive/e23-sealed .. archive/e28-sealed: KineticStatement was
+# used 17-33 times per film (E25: 33 of 46 non-photo shots, E27:
+# 26 of 30), NumberCard2 27 times in E24, TimelineChart2 17 times
+# in E28, back-to-back KineticStatement pairs 2-11 per film, and
+# E27 told a figure-heavy money story with only 2 animated
+# templates (KineticStatement, NumberCard2). The slideshow cap
+# (check_motion_mix) counts slideshow, not sameness, so one
+# template repeated all film long passed it. Era key: Episode 29
+# is the first episode opened after these rules; E1-E28 are
+# closed (archive/eNN-sealed tags; catalogue scheduled/published)
+# and closed packets are hash-only, never re-judged — the same
+# era pattern as MOTION_MIX_FROM_EPISODE. check_id
+# validator.template_contracts (core, design_framing) — the
+# motion mix's home, so a violation blocks (exit 1) under the
+# six-gate rule.
+TEMPLATE_DIVERSITY_FROM_EPISODE = 29
+#: Still-photo templates: a photo with a camera move, no
+#: animated data or text event of its own.
+PHOTO_TEMPLATES = frozenset({"PhotoCard", "PhotoFull"})
+PHOTO_SHARE_CAP_PCT = 70.0
+#: The animated Remotion templates of src/templates.tsx
+#: TEMPLATES that a new episode may use (verified against the
+#: registry by template_diversity_tests.py): every kept or
+#: successor template except the two photo templates and the
+#: EndCard. BarChart is registered but banned from E13
+#: (validator.barchart_ban_superseded) and the eight
+#: superseded originals are refused from E14, so none of them
+#: can count toward diversity. AnimatedLineChart is the
+#: animated single-series line; DualLineChart2 the two-series
+#: line (the Phase 2 brief's "AnimatedLineChart/
+#: DualLineChart2"). LineChart, AreaCompare and TimeBreakdown2
+#: are kept animated chart templates in the same registry and
+#: count too.
+ANIMATED_TEMPLATES = frozenset({
+    "AnimatedLineChart", "DualLineChart2", "LineChart",
+    "SlopeChart2", "ShareDonut2", "UnitGrid2", "MoneyFlow2",
+    "WaterfallChart2", "TimeBreakdown2", "AreaCompare",
+    "TimelineChart2", "NumberCard", "NumberCard2", "DocPage",
+    "QuoteCard", "MapShot", "KineticStatement"})
+MOTION_TEMPLATE_MAX_USES = 8
+MOTION_TEMPLATE_NONPHOTO_CAP_PCT = 25.0
+NUMERIC_MIN_DISTINCT_ANIMATED = 4
+
+#: Narration that states a figure: money, a percentage, or a
+#: scale word (million/billion/trillion) — read on the RAW cue
+#: text, where spelled-out TTS numbers keep their scale words
+#: ('sixty-three million'), and dollar/cent amounts read on the
+#: digit-normalised text (_numbers_to_digits: 'forty dollars'
+#: -> '40 dollars'). Bare years and counts alone are not
+#: financial/statistical claims here.
+_NUMERIC_NARRATION_RAW = re.compile(
+    r"\$\s?\d|\d\s?%|\bper\s?cent\b|\bpercent(?:age)?\b"
+    r"|\b(?:millions?|billions?|trillions?)\b", re.I)
+_NUMERIC_NARRATION_DIGITS = re.compile(
+    r"\b\d[\d,.]*\s+(?:dollars|cents)\b", re.I)
+
+
+def numeric_claim_evidence(shots, cues=None, designated=None,
+                           limit=6):
+    """Why an episode counts as carrying numeric / financial /
+    statistical claims, as short evidence strings ([] when it
+    carries none). Read from the data the validator already
+    holds, never from a declaration the author could omit:
+      * a shot on a number or chart template (the NumberCard
+        family, any CHART_TEMPLATES name);
+      * a shot whose props DISPLAY a figure (_figure_elements —
+        the claim-coverage walk: values, value texts, slope
+        pairs, $/count labels and card titles) or carry a claim
+        binding (_claim_bound_elements);
+      * a claim-ledger row that designates a binding value
+        (the claim_value column or the designations sidecar);
+      * a narration cue that speaks money, a percentage or a
+        million/billion/trillion scale.
+    At most `limit` strings are returned (the first found)."""
+    out = []
+
+    def note(text):
+        if len(out) < limit:
+            out.append(text)
+
+    for s in shots or []:
+        if not isinstance(s, dict):
+            continue
+        sid = s.get("shot_id") or "shot"
+        tpl = s.get("template")
+        if tpl in NUMBERCARD_TEMPLATES or tpl in CHART_TEMPLATES:
+            note(f"{sid}: {tpl} is a number/chart template")
+            continue
+        props = s.get("props")
+        if isinstance(props, dict) and _figure_elements(props):
+            note(f"{sid}: {tpl} displays a figure")
+        elif _claim_bound_elements(s):
+            note(f"{sid}: {tpl} binds a claim id")
+    for cid, vals in sorted((designated or {}).items()):
+        if vals:
+            note(f"claim ledger {cid} designates a value")
+    for cid, span in (cues or {}).items():
+        text = (span.get("text") if isinstance(span, dict)
+                else None) or ""
+        low = text.lower()
+        if _NUMERIC_NARRATION_RAW.search(low) or \
+                _NUMERIC_NARRATION_DIGITS.search(
+                    _numbers_to_digits(low)):
+            note(f"cue {cid} speaks a figure")
+    return out
+
+
+def check_template_diversity(v, shots, ep_num,
+                             numeric_evidence=None):
+    """Phase 2 section 2: template diversity is a HARD FAIL
+    from TEMPLATE_DIVERSITY_FROM_EPISODE (closed episodes are
+    never re-judged). Over the non-EndCard shots:
+      1. PhotoCard/PhotoFull shots are at most 70%;
+      2. at least one shot uses an animated template;
+      3. no single animated template is used more than 8 times
+         or by more than 25% of the non-photo shots;
+      4. no two KineticStatement shots stand back to back;
+      5. an episode with numeric/financial/statistical claims
+         (numeric_evidence non-empty — numeric_claim_evidence)
+         uses at least 4 distinct animated templates."""
+    if ep_num is None or ep_num < TEMPLATE_DIVERSITY_FROM_EPISODE:
+        return
+    cid = 'validator.template_contracts'
+    seq = [s for s in shots or [] if isinstance(s, dict)]
+    body = [s for s in seq if s.get("template") != "EndCard"]
+    n = len(body)
+    if not n:
+        return
+    era = (f"template diversity (Phase 2, from episode "
+           f"{TEMPLATE_DIVERSITY_FROM_EPISODE})")
+    photo = sum(1 for s in body
+                if s.get("template") in PHOTO_TEMPLATES)
+    photo_pct = 100.0 * photo / n
+    if photo_pct > PHOTO_SHARE_CAP_PCT + 1e-9:
+        v.add(f"{era}: PhotoCard/PhotoFull shots are {photo} of "
+              f"{n} non-EndCard shots ({photo_pct:.1f}%), over the "
+              f"{PHOTO_SHARE_CAP_PCT:.0f}% cap — rebuild lines that "
+              f"carry a number, a document, a place, a sequence or "
+              f"a quotation on their animated template",
+              check_id=cid)
+    counts = {}
+    for s in body:
+        tpl = s.get("template")
+        if tpl in ANIMATED_TEMPLATES:
+            counts[tpl] = counts.get(tpl, 0) + 1
+    if not counts:
+        v.add(f"{era}: the shotlist uses 0 animated templates — "
+              f"every one of its {n} non-EndCard shots is a "
+              f"photo/other template; at least one of "
+              f"{sorted(ANIMATED_TEMPLATES)} is required",
+              check_id=cid)
+    non_photo = n - photo
+    for tpl in sorted(counts):
+        c = counts[tpl]
+        if c > MOTION_TEMPLATE_MAX_USES:
+            v.add(f"{era}: {tpl} is used {c} times, over the "
+                  f"{MOTION_TEMPLATE_MAX_USES}-use cap per "
+                  f"episode for any single animated template",
+                  check_id=cid)
+        pct = 100.0 * c / non_photo if non_photo else 0.0
+        if pct > MOTION_TEMPLATE_NONPHOTO_CAP_PCT + 1e-9:
+            v.add(f"{era}: {tpl} is {c} of {non_photo} non-photo "
+                  f"shots ({pct:.1f}%), over the "
+                  f"{MOTION_TEMPLATE_NONPHOTO_CAP_PCT:.0f}% cap for "
+                  f"any single animated template", check_id=cid)
+    for a, b in zip(seq, seq[1:]):
+        if a.get("template") == "KineticStatement" \
+                and b.get("template") == "KineticStatement":
+            v.add(f"{era}: back-to-back KineticStatement shots "
+                  f"{a.get('shot_id')} -> {b.get('shot_id')} — "
+                  f"two statement cards in a row read as one "
+                  f"slide; put a photo, document, map or chart "
+                  f"event between them", check_id=cid)
+    if numeric_evidence:
+        distinct = sorted(counts)
+        if len(distinct) < NUMERIC_MIN_DISTINCT_ANIMATED:
+            v.add(f"{era}: the episode carries numeric/financial/"
+                  f"statistical claims ({'; '.join(numeric_evidence[:3])}"
+                  f"{'; ...' if len(numeric_evidence) > 3 else ''}) "
+                  f"but uses {len(distinct)} distinct animated "
+                  f"template(s) {distinct} — at least "
+                  f"{NUMERIC_MIN_DISTINCT_ANIMATED} are required "
+                  f"(map each figure to its data template: "
+                  f"docs/STAGE_RULES.md)", check_id=cid)
+
+
+# Silent EndCard HARD gate (Phase 2 section 5, EndCard part,
+# 2026-12-26; docs/RULES.md S24). v2.7 Group F made a silent
+# EndCard representable but optional; measured on the sealed
+# shotlists, E27 starts its EndCard at 591.12 s while the last
+# word 'owed.' ends at 591.54 s and E28 at 569.29 s against
+# 'camp.' ending 569.67 s — the card covers the final word. From
+# TEMPLATE_DIVERSITY_FROM_EPISODE (same era key): the last shot
+# MUST be an EndCard, NO EndCard may carry cue_ids, and the
+# EndCard starts at least ENDCARD_SILENCE_GAP_S after the last
+# spoken word ends, read from the sealed narration alignment
+# (token 'end', the ASR atoms' 'end'). Unmeasurable (no usable
+# alignment, or its final token untimed) is INCOMPLETE, never a
+# pass. check_id validator.narration_coverage_tiling (core,
+# word_sync) — the coverage loop's silent-EndCard home.
+SILENT_ENDCARD_FROM_EPISODE = TEMPLATE_DIVERSITY_FROM_EPISODE
+ENDCARD_SILENCE_GAP_S = 0.8
+
+
+def _last_word_end(alignment):
+    """(end seconds of the last spoken word, None) from the
+    narration alignment, or (None, why) when it cannot be
+    measured."""
+    toks = _alignment_tokens(alignment)
+    if not toks:
+        return None, "no usable narration alignment (tokens)"
+
+    def _num(x):
+        return x if isinstance(x, (int, float)) \
+            and not isinstance(x, bool) else None
+
+    last = toks[-1]
+    if _num(last.get("end")) is None:
+        return None, (f"the alignment's final token "
+                      f"{last.get('token')!r} is untimed, so the "
+                      f"last word's end is not measured")
+    ends = [_num(t.get("end")) for t in toks]
+    atoms = alignment.get("atoms") if isinstance(alignment, dict) \
+        else None
+    if isinstance(atoms, list):
+        ends += [_num(a.get("end")) for a in atoms
+                 if isinstance(a, dict)]
+    return max(e for e in ends if e is not None), None
+
+
+def check_silent_endcard(v, shots, ep_num, alignment=None):
+    if ep_num is None or ep_num < SILENT_ENDCARD_FROM_EPISODE:
+        return
+    seq = [s for s in shots or [] if isinstance(s, dict)]
+    if not seq:
+        return
+    cid = 'validator.narration_coverage_tiling'
+    era = (f"silent EndCard (Phase 2, from episode "
+           f"{SILENT_ENDCARD_FROM_EPISODE})")
+    for s in seq:
+        if s.get("template") == "EndCard" and _shot_cue_ids(s):
+            v.add(f"{s.get('shot_id')}: {era}: the EndCard carries "
+                  f"cue_ids {_shot_cue_ids(s)} — the card is "
+                  f"silent; end the final cue on the last "
+                  f"narrated shot", check_id=cid)
+    last = seq[-1]
+    if last.get("template") != "EndCard":
+        v.add(f"{era}: the last shot {last.get('shot_id')} is "
+              f"{last.get('template')}, not a silent EndCard — "
+              f"every episode ends on one", check_id=cid)
+        return
+    end, why = _last_word_end(alignment)
+    if end is None:
+        v.add_incomplete(
+            f"{last.get('shot_id')}: {era}: the EndCard's "
+            f"{ENDCARD_SILENCE_GAP_S}s silence after the last word "
+            f"cannot be verified — {why}", check_id=cid)
+        return
+    start = last.get("start")
+    if not isinstance(start, (int, float)) or \
+            start < end + ENDCARD_SILENCE_GAP_S - 1e-6:
+        v.add(f"{last.get('shot_id')}: {era}: the EndCard starts at "
+              f"{start} s but the last spoken word ends at "
+              f"{end:.3f} s — it must start at least "
+              f"{ENDCARD_SILENCE_GAP_S} s later (>= "
+              f"{end + ENDCARD_SILENCE_GAP_S:.3f} s): pad the "
+              f"final cue's span with the trailing silence",
+              check_id=cid)
+
 
 # Owner-viewing root gates (correction round 2, 2026-12-15).
 # The statement cap's ONE home is word_sync_audit
@@ -7016,6 +7303,12 @@ def _main_inner(v: Violations) -> int:
         check_superseded(v, shots, _ep_num, SUPERSEDED_TEMPLATES)
     with v.check('validator.template_contracts'):
         check_motion_mix(v, shots, _ep_num)
+        # Phase 2 section 2: template diversity, hard from
+        # episode 29 (closed episodes never re-judged).
+        check_template_diversity(
+            v, shots, _ep_num,
+            numeric_evidence=numeric_claim_evidence(
+                shots, cues, _claims_designated))
     with v.check('validator.motion_checklist'):
         _director = shotlist.get("director_pass")
         if _director is None:
@@ -7361,6 +7654,12 @@ def _main_inner(v: Violations) -> int:
         if not tiles:
             v.add(f"narration coverage broken: cue {cue_id} segments {segs} do not tile "
                   f"[{cue['span_start']}, {cue['span_end']}) exactly", check_id='validator.narration_coverage_tiling')
+
+    # Phase 2 section 5 (EndCard part): from episode 29 the
+    # silent EndCard is MANDATORY — last shot, no cue_ids on
+    # any EndCard, starting >= 0.8 s after the last spoken
+    # word of the sealed alignment (check_silent_endcard).
+    check_silent_endcard(v, shots, _ep_num, alignment=_alignment)
 
     # ---- v2.7 A3: build-time text fidelity (statements/quotes
     # vs the locked narration; see check_text_fidelity) ----

@@ -25,6 +25,18 @@ cap while leaving closed episodes (<=E20) untouched. The
 same suite carries the deliberate-violation proofs for the
 painted-text law (64px margin, phone floors), the counter
 law (no fake intermediates) and the empty-opening law.
+
+Phase 2 half (2026-12-26, hard from Episode 29; closed
+episodes never re-judged): check_template_diversity blocks
+a photo share over 70%, zero animated templates, any single
+animated template over 8 uses or 25% of non-photo shots,
+back-to-back KineticStatement, and a numeric episode with
+fewer than 4 distinct animated templates; the animated set
+equals the registry's kept templates minus photo/EndCard;
+check_silent_endcard blocks a missing closing EndCard, cue_ids
+on an EndCard, and an EndCard starting less than 0.8 s after
+the last spoken word (unmeasurable = INCOMPLETE). Every
+finding rides a CORE check id, so the run exits 1.
 """
 import copy
 import json
@@ -558,6 +570,237 @@ check("identity: packet path declares the episode",
       vs._packet_episode(
           "docs/ledger/task/e21-petrodollar/shotlist.json") == 21
       and vs._packet_episode("/tmp/lab/shotlist.json") is None)
+
+# --- Phase 2 section 2: template-diversity HARD gate (from E29) ---
+# Deliberate violations, one rule each; the compliant list
+# passes; closed episodes (<=E28) are never re-judged; every
+# finding rides a CORE check id, so the run exits 1 (hard).
+import inspect  # noqa: E402
+import lean_contract as _lc  # noqa: E402
+
+_DIV_EP = vs.TEMPLATE_DIVERSITY_FROM_EPISODE
+
+
+def _dseq(tpls, start=0.0, dur=5.0):
+    out, t = [], start
+    for i, tpl in enumerate(tpls):
+        out.append({"shot_id": f"E29_{i + 1:02d}", "template": tpl,
+                    "start": round(t, 3), "end": round(t + dur, 3),
+                    "duration_s": dur, "props": {},
+                    "narration": ({"cue_ids": []} if tpl == "EndCard"
+                                  else {"cue_id": f"E29_C{i + 1}"})})
+        t += dur
+    return out
+
+
+def _div(shots, ep=_DIV_EP, numeric=None):
+    v = vs.Violations()
+    vs.check_template_diversity(v, shots, ep,
+                                numeric_evidence=numeric)
+    return v
+
+
+def _texts(v):
+    return [f["text"] for f in v.findings]
+
+
+_P, _K = "PhotoCard", "KineticStatement"
+_div_good = _dseq([_P, _K, "PhotoFull", "NumberCard2", _P, "MapShot",
+                   _P, "TimelineChart2", _P, "DocPage", _K,
+                   "MoneyFlow2", _P, "QuoteCard", "ShareDonut2", _P,
+                   "EndCard"])
+_ev_good = vs.numeric_claim_evidence(_div_good)
+check("diversity: compliant E29 list passes (numeric episode)",
+      bool(_ev_good) and not _div(_div_good, numeric=_ev_good).findings,
+      str(_div(_div_good, numeric=_ev_good).findings))
+check("diversity: era constant is episode 29 (E1-E28 sealed)",
+      _DIV_EP == 29 and vs.SILENT_ENDCARD_FROM_EPISODE == 29)
+
+# 1. photo share > 70% (non-photo kept at 4 distinct x 25%).
+_v = _div(_dseq([_P] * 11 + [_K, "NumberCard2", "MapShot",
+                              "TimelineChart2", "EndCard"]),
+          numeric=["x"])
+check("diversity: PhotoCard/PhotoFull over 70% blocks",
+      len(_v.findings) == 1 and "over the 70% cap" in _texts(_v)[0]
+      and "11 of 15" in _texts(_v)[0], str(_texts(_v)))
+_v = _div(_dseq([_P] * 7 + [_K, "NumberCard2", "MapShot",
+                             "TimelineChart2"]), numeric=["x"])
+check("diversity: photo share 7 of 11 (63.6%) passes",
+      not _v.findings, str(_texts(_v)))
+
+# 2. zero animated templates.
+_zero = _dseq([_P, "BarChart", _P, "TimelineChart", "MoneyFlow",
+               "EndCard"])
+_v = _div(_zero)
+check("diversity: 0 animated templates blocks",
+      any("0 animated templates" in x for x in _texts(_v)),
+      str(_texts(_v)))
+
+# 3. single template over 8 uses (at exactly 25% of non-photo).
+_cap = (["TimelineChart2", "MapShot", "DocPage", "MoneyFlow2"] * 8
+        + ["TimelineChart2", "ShareDonut2", "ShareDonut2",
+           "ShareDonut2"])
+_v = _div(_dseq(_cap), numeric=["x"])
+check("diversity: one template used 9 times blocks (8-use cap)",
+      _texts(_v) and all("TimelineChart2 is used 9 times" in x
+                         for x in _texts(_v)), str(_texts(_v)))
+_v = _div(_dseq(["TimelineChart2", "MapShot", "DocPage",
+                 "MoneyFlow2"] * 8), numeric=["x"])
+check("diversity: 8 uses at exactly 25% passes", not _v.findings,
+      str(_texts(_v)))
+
+# 4. single template over 25% of non-photo shots.
+_v = _div(_dseq(["TimelineChart2", "MapShot", "TimelineChart2",
+                 "DocPage", "TimelineChart2", "MoneyFlow2", _P, _P]),
+          numeric=["x"])
+check("diversity: one template over 25% of non-photo blocks",
+      _texts(_v) and all("TimelineChart2 is 3 of 6 non-photo" in x
+                         for x in _texts(_v)), str(_texts(_v)))
+
+# 5. back-to-back KineticStatement.
+_v = _div(_dseq([_K, _K, "MapShot", "DocPage", "TimelineChart2",
+                 "MoneyFlow2", "ShareDonut2", "NumberCard2"]),
+          numeric=["x"])
+check("diversity: back-to-back KineticStatement blocks",
+      len(_v.findings) == 1
+      and "back-to-back KineticStatement shots E29_01 -> E29_02"
+      in _texts(_v)[0], str(_texts(_v)))
+_v = _div(_dseq([_K, "MapShot", _K, "DocPage", "TimelineChart2",
+                 "MoneyFlow2", "ShareDonut2", "NumberCard2"]),
+          numeric=["x"])
+check("diversity: separated KineticStatements pass",
+      not _v.findings, str(_texts(_v)))
+
+# 6. numeric episode with fewer than 4 distinct animated.
+_three = _dseq([_P, "NumberCard2", _P, "MapShot", _P, "DocPage",
+                "EndCard"])
+_v_num = _div(_three, numeric=vs.numeric_claim_evidence(_three))
+_v_non = _div(_three, numeric=[])
+check("diversity: numeric episode with 3 distinct animated blocks",
+      any("numeric/financial/statistical claims" in x
+          and "uses 3 distinct" in x for x in _texts(_v_num))
+      and not any("numeric/financial" in x for x in _texts(_v_non)),
+      str(_texts(_v_num)))
+check("numeric evidence: narration money/percent/scale detected",
+      vs.numeric_claim_evidence(
+          [], {"C1": {"text": "The reserve fell to sixty-three "
+                              "million."}})
+      and vs.numeric_claim_evidence(
+          [], {"C1": {"text": "a tax of one percent"}})
+      and vs.numeric_claim_evidence(
+          [], {"C1": {"text": "It cost forty dollars."}})
+      and vs.numeric_claim_evidence(
+          [], {"C1": {"text": "It cost $40 then."}}))
+check("numeric evidence: ledger designation and displayed figure",
+      vs.numeric_claim_evidence([], None, {"C3": {65000000.0}})
+      and vs.numeric_claim_evidence(
+          [{"shot_id": "S", "template": "PhotoCard",
+            "props": {"card": {"title": "$65,000,000 IN GOLD"}}}]))
+check("numeric evidence: dates and plain narration are not claims",
+      vs.numeric_claim_evidence(
+          [{"shot_id": "S", "template": "PhotoCard", "props": {}}],
+          {"C1": {"text": "In 1913 the Senate voted, and the "
+                          "dollar changed."}},
+          {"C2": None}) == [])
+
+# 7. closed episodes never re-judged; every finding is core.
+_bad_all = _dseq([_P] * 12 + [_K, _K] + ["NumberCard2"] * 3)
+check("diversity: closed E28 / no identity not re-judged",
+      not _div(_bad_all, ep=28, numeric=["x"]).findings
+      and not _div(_bad_all, ep=None, numeric=["x"]).findings)
+_v = _div(_bad_all, numeric=["x"])
+check("diversity: violations ride a CORE check id (hard fail)",
+      _v.findings and all(
+          f["check_id"] == "validator.template_contracts"
+          and f["check_id"] in _lc.CORE_IDS for f in _v.findings),
+      str(_v.findings))
+
+# 8. the animated set is the real registry (templates.tsx).
+_kept_doc = {n for n, c in classes.items()
+             if c.startswith(("kept-", "successor-"))}
+check("diversity: animated set is registered in templates.tsx",
+      vs.ANIMATED_TEMPLATES <= tsx_names,
+      str(sorted(vs.ANIMATED_TEMPLATES - tsx_names)))
+check("diversity: animated set = kept templates minus photo/EndCard",
+      vs.ANIMATED_TEMPLATES
+      == _kept_doc - vs.PHOTO_TEMPLATES - {"EndCard"}
+      and not vs.ANIMATED_TEMPLATES & set(vs.SUPERSEDED_TEMPLATES)
+      and "BarChart" not in vs.ANIMATED_TEMPLATES,
+      str(sorted(vs.ANIMATED_TEMPLATES
+                 ^ (_kept_doc - vs.PHOTO_TEMPLATES - {"EndCard"}))))
+
+# --- Phase 2 section 5: silent EndCard HARD gate (from E29) ---
+def _ec(shots, ep=_DIV_EP, alignment=None):
+    v = vs.Violations()
+    vs.check_silent_endcard(v, shots, ep, alignment)
+    return v
+
+
+def _align(last_end, tail_untimed=False):
+    toks = [{"token": "the", "onset": last_end - 1.0,
+             "end": last_end - 0.6},
+            {"token": "camp", "onset": last_end - 0.5,
+             "end": last_end}]
+    if tail_untimed:
+        toks.append({"token": "owed", "onset": None, "end": None})
+    return {"tokens": toks,
+            "atoms": [{"start": last_end - 0.5, "end": last_end}]}
+
+
+_ec_shots = _dseq([_P, "MapShot", "EndCard"])  # EndCard at 10.0
+check("endcard: silent EndCard 0.8 s after the last word passes",
+      not _ec(_ec_shots, alignment=_align(9.2)).findings
+      and not _ec(_ec_shots, alignment=_align(9.2)
+                  ).incomplete_findings)
+_v = _ec(_ec_shots, alignment=_align(9.6))
+check("endcard: EndCard starting < last word end + 0.8 s blocks",
+      len(_v.findings) == 1 and "starts at 10.0 s" in _texts(_v)[0]
+      and "9.600" in _texts(_v)[0], str(_texts(_v)))
+_v = _ec(_ec_shots, alignment=_align(10.38))
+check("endcard: EndCard over the last word (E28 shape) blocks",
+      len(_v.findings) == 1, str(_texts(_v)))
+_cued = copy.deepcopy(_ec_shots)
+_cued[-1]["narration"] = {"cue_ids": ["E29_C3"]}
+_v = _ec(_cued, alignment=_align(9.0))
+check("endcard: cue_ids on the EndCard block",
+      len(_v.findings) == 1 and "carries cue_ids" in _texts(_v)[0],
+      str(_texts(_v)))
+_v = _ec(_dseq([_P, "MapShot"]), alignment=_align(5.0))
+check("endcard: no closing EndCard blocks (silent EndCard mandatory)",
+      len(_v.findings) == 1 and "not a silent EndCard"
+      in _texts(_v)[0], str(_texts(_v)))
+_mid = _dseq([_P, "EndCard", "MapShot"])
+_mid[1]["narration"] = {"cue_id": "E29_C2"}
+_v = _ec(_mid, alignment=_align(5.0))
+check("endcard: a cued EndCard anywhere blocks, and so does no "
+      "closing card",
+      len(_v.findings) == 2, str(_texts(_v)))
+_v = _ec(_ec_shots, alignment=_align(9.0, tail_untimed=True))
+check("endcard: untimed final token is INCOMPLETE, never a pass",
+      not _v.findings and _v.incomplete_findings
+      and "untimed" in _v.incomplete_findings[0]["text"],
+      str(_v.incomplete_findings))
+_v = _ec(_ec_shots, alignment=None)
+check("endcard: no alignment is INCOMPLETE, never a pass",
+      not _v.findings and len(_v.incomplete_findings) == 1)
+_v = _ec(_cued, alignment=_align(10.38))
+check("endcard: violations ride a CORE check id (hard fail)",
+      _v.findings and all(
+          f["check_id"] == "validator.narration_coverage_tiling"
+          and f["check_id"] in _lc.CORE_IDS for f in _v.findings),
+      str(_v.findings))
+check("endcard: closed E28 / no identity not re-judged",
+      not _ec(_cued, ep=28, alignment=_align(10.38)).findings
+      and not _ec(_cued, ep=None, alignment=None
+                  ).incomplete_findings)
+
+# Wiring: both gates run inside the validator's main path.
+_src = inspect.getsource(vs._main_inner)
+check("wiring: _main_inner runs the diversity and EndCard gates",
+      "check_template_diversity(" in _src
+      and "numeric_claim_evidence(" in _src
+      and "check_silent_endcard(v, shots, _ep_num, "
+          "alignment=_alignment)" in _src)
 
 print(f"\ntemplate_motion_tests: "
       f"{'ALL PASS' if not FAILS else 'FAIL ' + str(FAILS)} "

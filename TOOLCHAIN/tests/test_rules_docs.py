@@ -385,6 +385,10 @@ SUPERSEDED_PHRASES = (
     '50-check CORE_IDS',
     'local whole-frame decode never blocks scheduling',
     'actions_final_gates_evidence document among',
+    # Phase 2 packaging (2026-12-25): STAGE_RULES P4 and the
+    # production line said "query-first" while RULES K24 says
+    # story-first; one rule now, the query-led wording is gone.
+    'query-first title',
 )
 
 # Named-route mandates banned from the skills archive too
@@ -899,6 +903,45 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('`active wording replaced:`', decisions)
         self.assertIn('banned-string fixtures in `TOOLCHAIN/tests/test_rules_docs.py`',
                       decisions)
+        self._assert_phase2_packaging_one_title_rule()
+
+    def _assert_phase2_packaging_one_title_rule(self):
+        # Helper, not a test method: the acceptance registry
+        # pins this suite's method names (front-test-boundary,
+        # front_acceptance ACCEPTED), so the check rides on
+        # test_superseded_phrases_absent_from_active_prose.
+        # Phase 2 packaging (2026-12-25): STAGE_RULES P4 and the
+        # production line carry the K24 story-first rule (anchor
+        # + twist, <= 60 chars, no "Explained"/"What Was"), the
+        # Flow template is mobile-composed at 1 prompt x4, the
+        # CTR verdict feeds packaging, and the review protocol
+        # statement is untouched.
+        rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
+        k24 = next(l for l in rules.splitlines()
+                   if l.startswith('- [K24] '))
+        self.assertIn('story-first', k24)
+        stage = (ROOT / 'docs/STAGE_RULES.md').read_text(encoding='utf-8')
+        p4 = next(l for l in stage.splitlines() if l.startswith('- P4 '))
+        for needle in ('story-first', 'first ~40 characters',
+                       'at most 60 characters', '"Explained"',
+                       '"What Was ..."', 'at most 3 words',
+                       '320×180 and 160×90'):
+            self.assertIn(needle, p4)
+        line = (ROOT / 'docs/PRODUCTION-LINE.md').read_text(encoding='utf-8')
+        self.assertNotIn('query-first', line + stage)
+        self.assertIn('story-first title', line)
+        self.assertIn('`CTR verdict: <action>`', line)
+        taste = (ROOT / 'docs/skills/channel-taste/SKILL.md').read_text(
+            encoding='utf-8')
+        self.assertIn('1 prompt × x4', taste)
+        self.assertNotIn('3 prompts ×', taste)
+        for clause in ('ONE focal subject', 'LARGE',
+                       'Hard light/dark separation', 'EMPTY DARK ZONE',
+                       'No tiny props', 'no signage'):
+            self.assertIn(clause, taste)
+        handoff = (ROOT / 'HANDOFF.md').read_text(encoding='utf-8')
+        self.assertIn('Run the 4-account cold review on the final '
+                      'rendered film', handoff)
 
     def test_reversal_template_line_per_entry(self):
         # The real register passes under the documented scope

@@ -591,6 +591,46 @@ def report_outcomes(entries):
                   + (f" — {e['detail']}" if e.get("detail") else ""))
 
 
+_GATE_FAIL_LINE = re.compile(
+    r"\b(FAIL|FAILED|ERROR|BLOCKED|INCOMPLETE|TIMEOUT|"
+    r"ADJUDICATED)\b")
+
+
+def emit_gate_output(out, gate, r):
+    """A gate subprocess's output, never truncated (Phase 2
+    item 7, 2026-12-26 — the join used to print only the
+    last 1,500 characters, which cut the very lines that
+    named a failure). The full stdout + stderr is written
+    to out/logs/<gate>.log and printed whole; when the
+    gate exited non-zero or printed failing check lines,
+    those lines are printed again in full under one
+    ::error:: summary naming the log. Reporting only: no
+    verdict is read from here."""
+    stdout = r.stdout or ""
+    stderr = r.stderr or ""
+    log_path = Path(out) / "logs" / f"{gate}.log"
+    try:
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        log_path.write_text(
+            f"# {gate}: exit {r.returncode}\n" + stdout
+            + ("\n# --- stderr ---\n" + stderr if stderr else ""),
+            encoding="utf-8")
+    except OSError as exc:
+        print(f"{gate}: could not write {log_path}: {exc}")
+    if stdout:
+        print(stdout, end="" if stdout.endswith("\n") else "\n")
+    if stderr:
+        print(stderr, end="" if stderr.endswith("\n") else "\n")
+    failing = [ln for ln in (stdout + "\n" + stderr).splitlines()
+               if _GATE_FAIL_LINE.search(ln)]
+    if r.returncode != 0 or failing:
+        print(f"::error::{gate}: exit {r.returncode}, "
+              f"{len(failing)} failing line(s); full log at "
+              f"{log_path}")
+        for ln in failing:
+            print(f"{gate} failing line: {ln.rstrip()}")
+
+
 def parse_outcomes(data):
     """Tolerant reader for check_render's --outcomes-out JSON:
     a bare list of outcome objects, or an object carrying the
@@ -872,21 +912,44 @@ def _framemd5_lines(dest, bsf=None):
             if line and not line.startswith("#")]
 
 
-def _pts_order(dest):
-    """Packet pts values in storage order, or None."""
+_UNPROBED = object()
+
+
+def packet_table(dest):
+    """Every video packet of dest as {pts, size, flags,
+    duration} (ffprobe's strings) in STORAGE order, from ONE
+    ffprobe call, or None when ffprobe fails. Phase 2
+    (2026-12-26): the join proof used to probe each file
+    three times (packet=pts for the hash ordering,
+    pts,size,flags for the layout, pts,duration for the
+    timeline); each derived view below reads this one table
+    and applies exactly its old validity rule."""
     try:
         probe = run(["ffprobe", "-v", "error", "-select_streams",
-                     "v:0", "-show_entries", "packet=pts",
+                     "v:0", "-show_entries",
+                     "packet=pts,size,flags,duration",
                      "-of", "json", str(dest)])
-        packets = json.loads(probe.stdout).get("packets") or []
+        packets = json.loads(probe.stdout).get("packets")
+    except (OSError, ValueError, TypeError):
+        return None
+    if not isinstance(packets, list):
+        return [] if packets is None else None
+    return packets
+
+
+def _pts_order(dest, table=_UNPROBED):
+    """Packet pts values in storage order, or None."""
+    try:
+        packets = packet_table(dest) if table is _UNPROBED \
+            else table
         if not packets or any("pts" not in p for p in packets):
             return None
         return [int(p["pts"]) for p in packets]
-    except (OSError, ValueError, TypeError):
+    except (ValueError, TypeError):
         return None
 
 
-def packet_hashes(dest):
+def packet_hashes(dest, table=_UNPROBED):
     """The per-packet MD5 list of dest's video stream
     (framemd5 over a stream copy — packet bytes only, no
     decode), in PRESENTATION order (sorted by pts), or
@@ -901,14 +964,14 @@ def packet_hashes(dest):
     evidence, the join proof) indexes ONE packet per
     position."""
     lines = _framemd5_lines(dest)
-    pts = _pts_order(dest)
+    pts = _pts_order(dest, table)
     if lines is None or pts is None or len(lines) != len(pts):
         return None
     hashes = [line.rsplit(",", 1)[-1].strip() for line in lines]
     return [h for _pt, h in sorted(zip(pts, hashes))]
 
 
-def packet_hashes_normalised(dest):
+def packet_hashes_normalised(dest, table=_UNPROBED):
     """packet_hashes over a stream copy whose SPS/PPS
     NAL units (types 7, 8) are stripped by the
     filter_units bitstream filter — the parameter sets
@@ -921,7 +984,7 @@ def packet_hashes_normalised(dest):
     closed — the size-delta exemption is retired)."""
     lines = _framemd5_lines(
         dest, bsf="filter_units=remove_types=7|8")
-    pts = _pts_order(dest)
+    pts = _pts_order(dest, table)
     if lines is None or pts is None or len(lines) != len(pts):
         return None
     hashes = [line.rsplit(",", 1)[-1].strip() for line in lines]
@@ -952,62 +1015,78 @@ def parameter_sets(dest):
         data = r.stdout
     except OSError:
         return None
+    return _parameter_set_digests(data)
+
+
+def _next_start_code(data, pos):
+    """(position, header length) of the first Annex-B start
+    code at or after `pos` — 00 00 00 01 (4) or 00 00 01
+    (3) — or None. The byte-scan this replaces (Phase 2)
+    tested a 4-byte code before a 3-byte one at every
+    position, so the first match is the first 00 00 01 at
+    q, widened to the 4-byte code at q-1 when that byte
+    is a zero still at or after `pos` (any earlier match
+    would contain an earlier 00 00 01). bytes.find runs in
+    C; the result is identical."""
+    q = data.find(b"\x00\x00\x01", pos)
+    if q < 0:
+        return None
+    if q - 1 >= pos and data[q - 1] == 0:
+        return q - 1, 4
+    return q, 3
+
+
+def _parameter_set_digests(data):
+    """The SPS/PPS (NAL types 7, 8) payload digest set of
+    an Annex-B byte stream. Phase 2 (2026-12-26): the
+    per-byte Python loop is replaced by bytes.find over
+    the same start-code grammar — every NAL boundary, and
+    so every digest, is exactly the old loop's (pinned by
+    the parity test in gate5_speed_tests.py, which keeps
+    the old loop as its reference)."""
     out = set()
-    i = 0
     n = len(data)
-    while i < n:
-        if data[i:i + 4] == b"\x00\x00\x00\x01":
-            start, hdr = i + 4, 4
-        elif data[i:i + 3] == b"\x00\x00\x01":
-            start, hdr = i + 3, 3
-        else:
-            i += 1
-            continue
-        j = start
-        while j < n and not (
-                data[j:j + 4] == b"\x00\x00\x00\x01"
-                or data[j:j + 3] == b"\x00\x00\x01"):
-            j += 1
+    sc = _next_start_code(data, 0)
+    while sc is not None:
+        start = sc[0] + sc[1]
+        nxt = _next_start_code(data, start)
+        j = nxt[0] if nxt is not None else n
         nal = data[start:j]
         if nal and (nal[0] & 0x1F) in (7, 8):
             out.add(hashlib.sha256(nal).hexdigest())
-        i = j if j > i else i + hdr
+        sc = nxt
     return out
 
 
-def packet_layout(dest):
+def packet_layout(dest, table=_UNPROBED):
     """(size, is_keyframe) for every video packet of dest, in
     presentation order (sorted by pts), or None when ffprobe
     fails. Metadata only — no decode."""
     try:
-        probe = run(["ffprobe", "-v", "error", "-select_streams",
-                     "v:0", "-show_entries", "packet=pts,size,flags",
-                     "-of", "json", str(dest)])
-        packets = json.loads(probe.stdout).get("packets") or []
+        packets = packet_table(dest) if table is _UNPROBED \
+            else table
         if not packets or any("pts" not in p for p in packets):
             return None
-        packets.sort(key=lambda p: int(p["pts"]))
+        packets = sorted(packets, key=lambda p: int(p["pts"]))
         layout = [(int(p["size"]), "K" in (p.get("flags") or ""))
                   for p in packets]
-    except (OSError, ValueError, TypeError):
+    except (ValueError, TypeError):
         return None
     return layout or None
 
 
-def packet_timeline(dest):
+def packet_timeline(dest, table=_UNPROBED):
     """(pts, duration) for every video packet of dest, in
     presentation order (sorted by pts), or None when ffprobe
     fails or a packet carries no pts."""
     try:
-        probe = run(["ffprobe", "-v", "error", "-select_streams",
-                     "v:0", "-show_entries", "packet=pts,duration",
-                     "-of", "json", str(dest)])
-        packets = json.loads(probe.stdout).get("packets") or []
+        packets = packet_table(dest) if table is _UNPROBED \
+            else table
         if not packets or any("pts" not in p for p in packets):
             return None
         timeline = sorted((int(p["pts"]), int(p.get("duration") or 0))
                           for p in packets)
-    except (OSError, ValueError, TypeError):
+    except (ValueError, TypeError):
         return None
     return timeline or None
 
@@ -1149,12 +1228,11 @@ def sha256_file(path):
 FLOOR_REENCODE_TARGETS_KBPS = (10000, 12000, 14000)
 
 
-def measure_avg_video_bitrate_kbps(dest):
-    """A file's average video bitrate in kbps, measured
-    exactly as final_gates measures the deliverable
-    (sum of video packet sizes over the video stream's
-    duration). None when the file cannot be probed —
-    callers fail closed on None."""
+def measure_video_bytes_seconds(dest):
+    """(sum of video packet bytes, video stream duration in
+    seconds) of a file — the two terms final_gates divides
+    for the deliverable's average bitrate — or None when
+    the file cannot be probed (callers fail closed)."""
     dest = Path(dest)
     pk = run(["ffprobe", "-v", "error", "-select_streams",
               "v:0", "-show_entries", "packet=size",
@@ -1172,7 +1250,40 @@ def measure_avg_video_bitrate_kbps(dest):
         return None
     if vdur <= 0:
         return None
+    return total, vdur
+
+
+def measure_avg_video_bitrate_kbps(dest):
+    """A file's average video bitrate in kbps, measured
+    exactly as final_gates measures the deliverable
+    (sum of video packet sizes over the video stream's
+    duration). None when the file cannot be probed —
+    callers fail closed on None."""
+    m = measure_video_bytes_seconds(dest)
+    if m is None:
+        return None
+    total, vdur = m
     return total * 8 / vdur / 1000.0
+
+
+def segment_weighted_kbps(measures, frames, fps):
+    """The segment-level average a joined segment carries:
+    the chunks' summed video bytes over their summed
+    duration — the same packet-bytes-over-duration
+    quantity final_gates judges on the film, at segment
+    scope. Phase 2 (2026-12-26). The duration term is the
+    LARGER of the chunks' summed stream durations and the
+    segment's plan duration (frames / fps), so the
+    estimate can only err LOW (towards a re-encode),
+    never high. Because the film is the duration-weighted
+    mean of its segments, every segment at or above the
+    floor puts the film at or above it."""
+    total_bytes = sum(b for b, _d in measures)
+    total_s = max(sum(d for _b, d in measures),
+                  frames / float(fps))
+    if total_s <= 0:
+        return None
+    return total_bytes * 8 / total_s / 1000.0
 
 
 def filler_reencode_command(src, dest, target_kbps, fps,
@@ -1273,38 +1384,83 @@ def _pmap(fn, seq):
 def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
                          seg_dims, spec=None):
     """The floor guarantee, applied per segment over the
-    plan's chunk files at `dest_for(item)`. Returns a list
-    of phase dicts (one per segment that needed the pass,
-    plus one summary phase when none did is NOT emitted —
-    silence means every segment already held the floor).
-    Raises SystemExit (failing the run closed) when a
-    chunk cannot be measured, a re-encode fails, a
-    re-encoded chunk's frames/dimensions move, or the
-    floor still does not hold at the top target."""
+    plan's chunk files at `dest_for(item)`. Returns one
+    phase dict PER SEGMENT, in segment order — the floor
+    decision is recorded even when it is a no-op
+    (decision "held": the segment's bytes are untouched)
+    as well as when the segment was re-encoded (decision
+    "reencoded"). Raises SystemExit (failing the run
+    closed) when a chunk cannot be measured, a re-encode
+    fails, a re-encoded chunk's frames/dimensions move, or
+    the floor still does not hold at the top target.
+
+    Phase 2 (2026-12-26): the floor is judged on the
+    SEGMENT-LEVEL weighted average (segment_weighted_kbps
+    — summed packet bytes over summed duration, the
+    quantity final_gates measures on the joined film),
+    not on every chunk's own average. A dark chunk inside
+    a segment whose joined average clears the floor no
+    longer triggers a whole-segment re-encode (the 685 s
+    encode floor of run 51785354102); a segment whose
+    joined average is under the floor is re-encoded
+    exactly as before (whole segment, one uniform filler
+    profile, -threads 1, bit-deterministic), and the
+    result is re-judged at segment level. The decision is
+    a pure function of the chunk bytes, so it is the same
+    on every run over the same chunks."""
     phases = []
     by_segment = {}
     for item in plan:
         by_segment.setdefault(item["segment"], []).append(item)
-    for seg_id, items in sorted(by_segment.items()):
-        # Perf (2026-12-25): the per-chunk bitrate probes
-        # and the -threads 1 re-encodes below are
-        # independent per chunk and run on a pool; every
-        # verdict and failure is identical to the serial
-        # loop (results consumed in plan order).
-        measured = {}
-        _avgs = _pmap(lambda it: measure_avg_video_bitrate_kbps(
-            Path(dest_for(it))), items)
-        for item, avg in zip(items, _avgs):
-            dest = Path(dest_for(item))
-            if avg is None:
-                raise SystemExit(
-                    f"encode floor: chunk {dest.name} cannot "
-                    f"be measured — the floor cannot be "
-                    f"guaranteed, failing closed")
-            measured[item["start"]] = avg
-        if all(a >= floor_kbps for a in measured.values()):
-            continue
+    order = sorted(by_segment)
+    # Every chunk of every segment is measured on one pool
+    # (independent probes); verdicts are consumed in plan
+    # order below, and the first unmeasurable chunk in that
+    # order refuses, exactly as the serial loop did.
+    _flat = [it for seg_id in order for it in by_segment[seg_id]]
+    _t_measure = time.perf_counter()
+    _all = _pmap(lambda it: measure_video_bytes_seconds(
+        Path(dest_for(it))), _flat)
+    _measure_s = round(time.perf_counter() - _t_measure, 3)
+    _meas_of = {}
+    for item, m in zip(_flat, _all):
+        dest = Path(dest_for(item))
+        if m is None:
+            raise SystemExit(
+                f"encode floor: chunk {dest.name} cannot "
+                f"be measured — the floor cannot be "
+                f"guaranteed, failing closed")
+        _meas_of[(item["segment"], item["start"])] = m
+    for seg_id in order:
+        items = by_segment[seg_id]
+        seg_frames = sum(it["frames"] for it in items)
+        measures = [_meas_of[(seg_id, it["start"])]
+                    for it in items]
+        measured = {it["start"]: m[0] * 8 / m[1] / 1000.0
+                    for it, m in zip(items, measures)}
+        seg_avg = segment_weighted_kbps(measures, seg_frames, fps)
+        if seg_avg is None:
+            raise SystemExit(
+                f"encode floor: segment {seg_id} has no "
+                f"measurable duration — the floor cannot be "
+                f"guaranteed, failing closed")
         before_min = min(measured.values())
+        if seg_avg >= floor_kbps:
+            phases.append({
+                "name": f"encode-floor:{seg_id}",
+                "segment": seg_id,
+                "decision": "held",
+                "basis": "segment-weighted-average",
+                "seconds": 0.0,
+                "floor_kbps": floor_kbps,
+                "segment_avg_kbps": round(seg_avg, 1),
+                "min_chunk_kbps": round(before_min, 1),
+                "chunks": len(items)})
+            print(f"encode floor: segment {seg_id}: weighted "
+                  f"average {seg_avg:.0f} kbps holds the "
+                  f"{floor_kbps:.0f} kbps floor (minimum chunk "
+                  f"{before_min:.0f} kbps) — no re-encode")
+            continue
         _floor_t0 = time.perf_counter()
         # The buffer is sized from the shortest sub-floor
         # chunk (the chunk with the least time to catch up
@@ -1312,12 +1468,15 @@ def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
         # of rate: long segments keep the quality-safe 2 s
         # buffer; a sub-second black tail cannot hold the
         # whole segment's profile hostage beyond what its
-        # own stuffing needs.
-        shortest_sub_s = min(
-            item["frames"] / fps for item in items
-            if measured[item["start"]] < floor_kbps)
+        # own stuffing needs. (A sub-floor segment always
+        # has at least one sub-floor chunk: its weighted
+        # average is a mean of the chunks' averages.)
+        _sub = [item["frames"] / fps for item in items
+                if measured[item["start"]] < floor_kbps]
+        shortest_sub_s = min(_sub) if _sub else min(
+            item["frames"] / fps for item in items)
         # Re-encode the WHOLE segment at an escalating
-        # constant rate until every chunk holds the floor.
+        # constant rate until the segment holds the floor.
         landed = None
         for target in FLOOR_REENCODE_TARGETS_KBPS:
             bufsize = int(target * max(2.0 / fps,
@@ -1352,14 +1511,17 @@ def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
                         f"{item['frames']} frames at "
                         f"{seg_dims[seg_id]} — failing closed")
                 tmp.replace(dest)
-            _after = _pmap(lambda it: measure_avg_video_bitrate_kbps(
+            _after = _pmap(lambda it: measure_video_bytes_seconds(
                 Path(dest_for(it))), items)
-            after = {item["start"]: a
-                     for item, a in zip(items, _after)}
-            if all(a is not None and a >= floor_kbps
-                   for a in after.values()):
-                landed = (target, bufsize, min(after.values()))
-                break
+            if all(m is not None for m in _after):
+                after_avg = segment_weighted_kbps(
+                    _after, seg_frames, fps)
+                if after_avg is not None \
+                        and after_avg >= floor_kbps:
+                    landed = (target, bufsize, min(
+                        m[0] * 8 / m[1] / 1000.0
+                        for m in _after), after_avg)
+                    break
         if landed is None:
             raise SystemExit(
                 f"encode floor: segment {seg_id} still "
@@ -1381,25 +1543,31 @@ def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
         phases.append({
             "name": f"encode-floor:{seg_id}",
             "segment": seg_id,
-            # Parity round (2026-12-07): the phase now
-            # carries its seconds — these re-encodes are
-            # real join-side work and the record should
-            # show what they cost, not hide them inside
-            # the join's wall time.
+            "decision": "reencoded",
+            "basis": "segment-weighted-average",
+            # Parity round (2026-12-07): the phase carries
+            # its seconds — these re-encodes are real
+            # join-side work and the record shows what
+            # they cost.
             "seconds": round(time.perf_counter()
                              - _floor_t0, 3),
             "floor_kbps": floor_kbps,
+            "segment_avg_kbps": round(seg_avg, 1),
             "min_before_kbps": round(before_min, 1),
             "target_kbps": landed[0],
             "bufsize_kbps": landed[1],
             "min_after_kbps": round(landed[2], 1),
+            "segment_avg_after_kbps": round(landed[3], 1),
             "chunks": len(items)})
-        print(f"encode floor: segment {seg_id}: minimum "
-              f"chunk average {before_min:.0f} kbps was "
-              f"below the {floor_kbps:.0f} kbps floor — "
-              f"segment re-encoded with HRD filler at "
-              f"{landed[0]} kbps; minimum now "
-              f"{landed[2]:.0f} kbps")
+        print(f"encode floor: segment {seg_id}: weighted "
+              f"average {seg_avg:.0f} kbps was below the "
+              f"{floor_kbps:.0f} kbps floor — segment "
+              f"re-encoded with HRD filler at {landed[0]} "
+              f"kbps; weighted average now "
+              f"{landed[3]:.0f} kbps")
+    if phases:
+        # the shared measurement pass, attributed once
+        phases[0]["measure_seconds"] = _measure_s
     return phases
 
 
@@ -2624,16 +2792,64 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
 
     expected_hashes = [h for _rec, hs in evidence for h in hs]
     n_seams = len(evidence) - 1
-    actual_hashes = packet_hashes(dest)
+    # Phase 2 (2026-12-26): every extraction this proof
+    # set reads is independent of the others (one file,
+    # one ffmpeg/ffprobe call each), so they are fetched
+    # up front on a pool — wave 1 the packet tables (ONE
+    # ffprobe per file, replacing the three per-file
+    # probes), the parameter sets, the boundary-frame
+    # hashes and the stream probe; wave 2 the packet-hash
+    # lists that are ordered by those tables. The checks
+    # below consume the results in their original order
+    # with their original rules, so every entry, detail
+    # and refusal is the serial proof's.
+    bounds = []
+    acc_frames = 0
+    for part in parts[:-1]:
+        acc_frames += part["frames"]
+        bounds.append(acc_frames)
+    _w1 = {("table", None): (packet_table, dest),
+           ("ps", None): (parameter_sets, dest),
+           ("head1", None): (lambda d: head_frame_hashes(d, 1),
+                             dest),
+           ("head1", 0): (lambda d: head_frame_hashes(d, 1),
+                          files[0]),
+           ("stream", None): (probe_stream, dest)}
+    for k, f in enumerate(files):
+        _w1[("table", k)] = (packet_table, f)
+        _w1[("ps", k)] = (parameter_sets, f)
+    for k, s_frame in enumerate(bounds):
+        _w1[("tail2", k)] = (lambda d: tail_frame_hashes(d, 2),
+                             files[k])
+        _w1[("head2", k + 1)] = (lambda d: head_frame_hashes(d, 2),
+                                 files[k + 1])
+        if s_frame >= 2:
+            _w1[("win", k)] = (
+                lambda d, s_frame=s_frame: window_frame_hashes(
+                    d, s_frame - 2, 4, fps), dest)
+    _k1 = list(_w1)
+    _got = dict(zip(_k1, _pmap(lambda key: _w1[key][0](_w1[key][1]),
+                               _k1)))
+    _w2 = {("hash", None): (packet_hashes, dest,
+                            _got[("table", None)]),
+           ("norm", None): (packet_hashes_normalised, dest,
+                            _got[("table", None)])}
+    for k, f in enumerate(files):
+        _w2[("norm", k)] = (packet_hashes_normalised, f,
+                            _got[("table", k)])
+    _k2 = list(_w2)
+    _got.update(zip(_k2, _pmap(
+        lambda key: _w2[key][0](_w2[key][1], _w2[key][2]), _k2)))
+    actual_hashes = _got[("hash", None)]
     # §H (F3): keyframe PAYLOADS bind through the
     # normalised hashes — the joined file's computed
     # live, each chunk's computed live from its file.
-    actual_norm = packet_hashes_normalised(dest)
+    actual_norm = _got[("norm", None)]
     expected_norm = []
     norm_ok = actual_norm is not None
     if norm_ok:
-        for f in files:
-            nh = packet_hashes_normalised(f)
+        for k, f in enumerate(files):
+            nh = _got[("norm", k)]
             if nh is None:
                 norm_ok = False
                 break
@@ -2662,12 +2878,12 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
     # packets keep the exact evidence-hash comparison.
     # All three lists (hashes, normalised hashes, layout)
     # are in pts order — one packet per index.
-    joined_layout = packet_layout(dest)
+    joined_layout = packet_layout(dest, _got[("table", None)])
     chunk_layout = []
     layout_ok = joined_layout is not None
     if layout_ok:
-        for f in files:
-            lay = packet_layout(f)
+        for k, f in enumerate(files):
+            lay = packet_layout(f, _got[("table", k)])
             if lay is None:
                 layout_ok = False
                 break
@@ -2738,25 +2954,19 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
     seam_problems = []
     # The first chunk's head packet is exempted from packet
     # identity (above), so its frame is proven here, decoded:
-    first_joined = head_frame_hashes(dest, 1)
-    first_chunk = head_frame_hashes(files[0], 1)
+    first_joined = _got[("head1", None)]
+    first_chunk = _got[("head1", 0)]
     if first_joined is None or first_chunk is None:
         seam_problems.append("first frame unmeasurable")
     elif first_joined != first_chunk:
         seam_problems.append(
             "the joined file's first frame is not the first "
             "chunk's first frame")
-    timeline = packet_timeline(dest)
-    bounds = []
-    acc_frames = 0
-    for part in parts[:-1]:
-        acc_frames += part["frames"]
-        bounds.append(acc_frames)
+    timeline = packet_timeline(dest, _got[("table", None)])
     for k, s_frame in enumerate(bounds):
-        tail = tail_frame_hashes(files[k], 2)
-        head = head_frame_hashes(files[k + 1], 2)
-        win = window_frame_hashes(dest, s_frame - 2, 4, fps) \
-            if s_frame >= 2 else None
+        tail = _got[("tail2", k)]
+        head = _got[("head2", k + 1)]
+        win = _got.get(("win", k)) if s_frame >= 2 else None
         if tail is None or head is None or win is None:
             seam_problems.append(
                 f"seam at frame {s_frame}: boundary frames "
@@ -2848,12 +3058,12 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
     # still satisfied the union. Batch 17: every
     # chunk's measured set must EQUAL the first
     # chunk's, and the joined file must equal it too.
-    joined_ps = parameter_sets(dest)
+    joined_ps = _got[("ps", None)]
     chunk_ps = None
     ps_ok = joined_ps is not None
     if ps_ok:
-        for f in files:
-            one = parameter_sets(f)
+        for k, f in enumerate(files):
+            one = _got[("ps", k)]
             if one is None:
                 ps_ok = False
                 break
@@ -2881,7 +3091,7 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
               "joined file")
 
     # --- container ------------------------------------------
-    stream = probe_stream(dest)
+    stream = _got[("stream", None)]
     rec0 = evidence[0][0]["probe"]
     if stream is None:
         entry("container", "FAIL", "joined stream probe failed")
@@ -2972,7 +3182,46 @@ def _retime_video_start_zero(path):
     cover the same sample count, or an unknown box
     version, fails closed."""
     import struct as _struct
-    data = Path(path).read_bytes()
+    # Phase 2 (2026-12-26): only the moov box is read. The
+    # whole film used to be read into memory (read_bytes —
+    # a multi-GB spike on a full episode) although every
+    # box this rewrite touches lives inside moov; the top
+    # level is walked by header reads, and the patch
+    # offset is rebased onto the file.
+    try:
+        _fsize = os.path.getsize(path)
+        with open(path, "rb") as _fh:
+            _pos = 0
+            _moov = None
+            while _pos + 8 <= _fsize:
+                _fh.seek(_pos)
+                _h = _fh.read(16)
+                if len(_h) < 8:
+                    break
+                _size, _typ = _struct.unpack(">I4s", _h[:8])
+                _hdr = 8
+                if _size == 1:
+                    if len(_h) < 16:
+                        break
+                    _size = _struct.unpack(">Q", _h[8:16])[0]
+                    _hdr = 16
+                elif _size == 0:
+                    _size = _fsize - _pos
+                if _size < _hdr:
+                    break
+                if _typ == b"moov":
+                    _moov = (_pos, _size, _hdr)
+                    break
+                _pos += _size
+            if _moov is None:
+                return False, "no moov box"
+            _fh.seek(_moov[0])
+            data = _fh.read(_moov[1])
+    except OSError as exc:
+        return False, f"cannot read the film: {exc}"
+    if len(data) != _moov[1]:
+        return False, "the moov box is truncated"
+    base = _moov[0]
 
     def boxes(start, end):
         pos = start
@@ -3002,9 +3251,7 @@ def _retime_video_start_zero(path):
                     return got
         return None
 
-    moov = find(0, len(data), [b"moov"])
-    if moov is None:
-        return False, "no moov box"
+    moov = (0, len(data), _moov[2])
     video_trak = None
     for typ, pos, size, hdr in boxes(moov[0] + moov[2],
                                      moov[0] + moov[1]):
@@ -3094,7 +3341,7 @@ def _retime_video_start_zero(path):
                           o - shift)
         off += 8
     with open(path, "r+b") as fh:
-        fh.seek(pos)
+        fh.seek(base + pos)
         fh.write(bytes(patched))
     return True, (f"video presentation start re-timed "
                   f"to zero (shift {shift} in media "
@@ -3176,6 +3423,35 @@ def _adts_drop_first_frame(adts_path, out_path):
 BAKE_TOLERANCE_SAMPLES = 7200
 
 
+# The cut guard's silence line mirrors the deliverable
+# spec's silence.noise_db (-50 dBFS, the level final_gates'
+# silencedetect calls silence); a test pins the two equal.
+BAKE_CUT_SILENCE_DBFS = -50.0
+BAKE_CUT_WINDOW_SAMPLES = 480  # 10 ms at 48 kHz
+
+
+def _cut_tail_loudness(tail_bytes):
+    """None when the s16le mono PCM about to be cut is
+    silent — every 10 ms window's RMS at or under
+    BAKE_CUT_SILENCE_DBFS — else (offset_s, dBFS) of the
+    first window above the line."""
+    import array as _array
+    import math as _math
+    pcm = _array.array("h")
+    pcm.frombytes(tail_bytes[:len(tail_bytes) // 2 * 2])
+    if sys.byteorder == "big":
+        pcm.byteswap()
+    line = 32768.0 * (10 ** (BAKE_CUT_SILENCE_DBFS / 20.0))
+    win = BAKE_CUT_WINDOW_SAMPLES
+    for start in range(0, len(pcm), win):
+        chunk = pcm[start:start + win]
+        rms = _math.sqrt(sum(v * v for v in chunk) / len(chunk))
+        if rms > line:
+            return (start / 48000.0,
+                    20 * _math.log10(rms / 32768.0))
+    return None
+
+
 def bake_master_audio(audio_master, want_samples, work):
     """The R-B13-1 bake: decode the master honouring its
     edit list (the presented timeline — the head trim
@@ -3250,6 +3526,28 @@ def bake_master_audio(audio_master, want_samples, work):
                 "), refusing to cut or pad real audio "
                 "into place")
         if n > want_samples:
+            # Phase 2 (2026-12-26): a cut inside the
+            # tolerance is only for the silent residue of
+            # an honest master (AAC priming / gapless
+            # padding). Cutting real sound — narration
+            # running past the plan's end — is refused,
+            # never trimmed into place: the samples about
+            # to be dropped must be silent by the
+            # deliverable's own silence definition.
+            loud = _cut_tail_loudness(frames[want_samples * 2:])
+            if loud is not None:
+                at_s, level = loud
+                return None, (
+                    f"the audio master presents {n} samples "
+                    f"against the plan's {want_samples}; the "
+                    f"{(n - want_samples) / 48000.0:.3f}s it "
+                    f"would cut is not silent (a "
+                    f"{BAKE_CUT_WINDOW_SAMPLES}-sample window "
+                    f"at +{at_s:.3f}s past the plan's end "
+                    f"measures {level:.1f} dBFS RMS, above "
+                    f"the {BAKE_CUT_SILENCE_DBFS:.0f} dBFS "
+                    f"silence line) — refusing to truncate "
+                    f"real sound within the bake tolerance")
             frames = frames[:want_samples * 2]
         else:
             frames = frames + b"\x00" * ((want_samples - n) * 2)
@@ -3683,29 +3981,21 @@ def band_off_plan(manifest, data):
 
 def produce_band_off_references(project, out, manifest_path,
                                 data, remotion):
-    """The band-off production under the encode
-    determinism pin (2026-12-07): the reference renders
-    below are real encodes, so they run under a one-CPU
-    mask like every chunk render (the calling thread's
-    mask is pinned for the call and restored after —
-    this runs on the join's main thread, whose other
-    work keeps its original mask)."""
-    saved = None
-    if _RENDER_CPUS:
-        try:
-            saved = os.sched_getaffinity(0)
-            os.sched_setaffinity(0, {_RENDER_CPUS[0]})
-        except OSError:
-            saved = None
-    try:
-        return _produce_band_off_references_inner(
-            project, out, manifest_path, data, remotion)
-    finally:
-        if saved is not None:
-            try:
-                os.sched_setaffinity(0, saved)
-            except OSError:
-                pass
+    """The band-off production. Phase 2 (2026-12-26): the
+    outer one-CPU pin this wrapper used to put on the
+    calling thread for the whole call is REMOVED — it
+    pinned the variant's `remotion bundle` (JS bundling,
+    no encode; the main bundle has never been pinned) and
+    every thread spawned under it to one CPU. The encode
+    determinism pin (ENCODE_DETERMINISM) lives where the
+    encodes are: each reference render runs on a pool
+    worker that pins ITSELF to its own single CPU
+    (pin_render_thread) before its render subprocess
+    starts — including the one-reference case, which now
+    also runs on a worker so the join's main thread never
+    takes a one-CPU mask."""
+    return _produce_band_off_references_inner(
+        project, out, manifest_path, data, remotion)
 
 
 def _produce_band_off_references_inner(project, out,
@@ -3792,19 +4082,8 @@ def _produce_band_off_references_inner(project, out,
         return dest, r
 
     _workers = max(1, min(len(plan), len(_RENDER_CPUS) or 1))
-    if _workers > 1:
-        with ThreadPoolExecutor(max_workers=_workers) as ex:
-            _refs = list(ex.map(_render_ref, plan))
-    else:
-        _refs = []
-        for it in plan:
-            dest = bo_dir / f"{it['shot_id']}.mp4"
-            r = run(render_command(
-                remotion, str(bundle_dir),
-                {"segment": it["segment"],
-                 "start": it["frame"], "end": it["frame"]},
-                dest, 1), cwd=variant, env=renderer_env())
-            _refs.append((dest, r))
+    with ThreadPoolExecutor(max_workers=_workers) as ex:
+        _refs = list(ex.map(_render_ref, plan))
     for item, (dest, r) in zip(plan, _refs):
         if r.returncode != 0 or not dest.is_file():
             raise SystemExit(
@@ -3948,6 +4227,33 @@ def main() -> int:
                 f"segment {seg.get('id')}: data.json declares no w/h — every "
                 f"segment must carry its render dimensions (root-fix build)")
     seg_dims = {s["id"]: (s["w"], s["h"]) for s in segments}
+    # Phase 2 item 7 (2026-12-26): --plan-frames is checked
+    # against data.json at driver START — fail in seconds,
+    # not after the join and assembly (run 51768518197
+    # spent 40 min before final_gates refused --plan-frames
+    # 5790 against the data.json total of 17229). The
+    # derived plan is the sum of data.json's FULL segment
+    # list, the quantity the final_gates block below
+    # confirms against (which stays, as the in-record
+    # refusal). Mechanics modes that never gate a film
+    # (--plan, --chunk, --band-off, --clean-compare) are
+    # left to their own rules; a --segments subset is
+    # judged against the FULL list, exactly as the late
+    # check judges it.
+    if args.plan_frames is not None and args.audio_master \
+            and not (args.plan or args.chunk or args.band_off
+                     or args.clean_compare):
+        _total = sum(s["frames"] for s in data["segments"])
+        if args.plan_frames != _total:
+            print(f"::error::--plan-frames {args.plan_frames} does "
+                  f"not equal data.json's segment total {_total}")
+            raise SystemExit(
+                f"--plan-frames {args.plan_frames} does not "
+                f"confirm the plan derived from data.json's full "
+                f"segment list ({_total} frames = sum of "
+                f"segment.frames) — refusing at driver start "
+                f"instead of after the join (the deliverable "
+                f"gate would refuse the same plan)")
     if args.band_off:
         # Mechanics mode (like --plan/--chunk): produce the
         # highlight oracle's band-off references and exit.
@@ -4520,14 +4826,23 @@ def main() -> int:
         fps=fps, seg_dims=seg_dims, spec=args.spec)
     for _fp in _floor_phases:
         now_phase(record_path, _fp)
+    _reenc = [p["segment"] for p in _floor_phases
+              if p.get("decision") == "reencoded"]
     record_gate_outcomes(record_path, [{
         "gate": "encode_floor", "check_id": "encode_floor",
         "section": "", "outcome": "PASS",
-        "detail": f"every chunk measures at or above the "
+        "detail": f"every segment's weighted average video "
+                  f"bitrate measures at or above the "
                   f"{float(_floor_kbps):.0f} kbps floor "
-                  f"(spec {str(_floor_spec_sha)[:12]}…); "
-                  f"{len(_floor_phases)} segment(s) needed "
-                  f"the filler re-encode"}])
+                  f"(spec {str(_floor_spec_sha)[:12]}…; "
+                  f"basis: segment-weighted average, the "
+                  f"final_gates measurement); "
+                  f"{len(_reenc)} segment(s) needed the "
+                  f"filler re-encode"
+                  + (f" ({', '.join(_reenc)})" if _reenc
+                     else ""),
+        "decisions": {p["segment"]: p.get("decision")
+                      for p in _floor_phases}}])
 
     # Join each segment's chunks by stream copy. v2.11, W1:
     # the join first consumes every chunk's bound evidence
@@ -4713,6 +5028,431 @@ def main() -> int:
                   "FAIL(s) recorded — invocation fails; "
                   "no film is gated as new")
 
+
+    # Phase 2 item 4 (2026-12-26): the gates no longer wait
+    # on the determinism spot-check. final_gates (thread)
+    # and check_render (band-off + checker, this thread)
+    # start right after assembly while determinism_check
+    # keeps running in the background; determinism is
+    # awaited LAST. Every record write still lands in the
+    # original order — determinism entries, then
+    # check_render's phases and entries (held back in
+    # _cr_deferred until determinism is recorded), then
+    # final_gates — so gate_outcomes and phases read
+    # exactly as the serial join wrote them. The
+    # determinism command is pinned to the stills dir the
+    # background run was launched with (the final_gates
+    # block below may default args.stills_dir).
+    _det_stills_dir = args.stills_dir
+    _cr_deferred = []
+    _fg_refusal = None
+
+    # --- final_gates, launched beside check_render (item a) --
+    # The deliverable gate and the appearance checker judge
+    # different artefacts (final.mp4 vs the joined segments)
+    # and share no data — run serially they cost their SUM on
+    # every Gate 5 invocation (the synthesis measured the
+    # terminal checkers at 3–6.5 h/episode). The gate command
+    # is built ONCE here; when the final_gates block below
+    # will run its subprocess (audio master bound, plan
+    # confirmed against data.json, full join, final.mp4
+    # present), the gate is launched NOW in a thread and the
+    # block awaits it instead of starting it. Every record
+    # write stays in the main thread; only the subprocess
+    # runs beside check_render.
+    _fg_cmd = None
+    _fg_launch = None
+    # The gate's machine receipt (final_gates --receipt-out):
+    # written beside final.mp4, cleared before the gate runs
+    # so a stale receipt from an earlier run can never be
+    # bound to this run's verdict, and hash-bound into the
+    # final_gates entry below (with the checker hashes the
+    # receipt itself names) for the seal to re-verify.
+    _fg_receipt_path = out / "final-gates-receipt.json"
+    if args.audio_master:
+        _fg_full_total = sum(s["frames"]
+                             for s in data["segments"])
+        _fg_subset = [s["id"] for s in segments] != \
+            [s["id"] for s in data["segments"]]
+        clear_stale(_fg_receipt_path)
+        _fg_cmd = [sys.executable,
+                   str(TOOLS / "final_gates.py"),
+                   str(out / "final.mp4"),
+                   "--plan-frames", str(_fg_full_total),
+                   "--audio-master",
+                   str(Path(args.audio_master).expanduser()),
+                   "--spec", args.spec
+                   or str(DEFAULT_SPEC_PATH),
+                   "--receipt-out", str(_fg_receipt_path)]
+        # Advisory shadow inputs (2026-12-10 verifier item):
+        # forwarded when supplied; final_gates records
+        # NOT_RUN with the reason when they are absent, and
+        # an advisory FAIL never blocks the join.
+        if args.narration_stem and args.bed_stem:
+            _fg_cmd += ["--narration-stem",
+                        str(Path(args.narration_stem)
+                            .expanduser()),
+                        "--bed-stem",
+                        str(Path(args.bed_stem).expanduser())]
+        if not (args.pool and args.shotlist):
+            # Raised at its original position (after the
+            # determinism record), before any gate starts.
+            _fg_refusal = ('full join requires --pool and '
+                           '--shotlist for blocking '
+                           'eye-framing')
+        if args.pool and args.shotlist:
+            # BLOCKING eye-framing on final-film frames
+            # (E20_90): always forwarded on a full join.
+            _fg_cmd += ["--eye-shotlist",
+                        str(Path(args.shotlist).expanduser()),
+                        "--eye-pool",
+                        str(Path(args.pool).expanduser())]
+            if args.manifest:
+                # Final-film face occlusion (audit
+                # 2026-12-15): manifest occluders judged
+                # against eye/mouth landmarks on sampled
+                # final frames inside final_gates.
+                _fg_cmd += ["--eye-manifest",
+                            str(Path(args.manifest)
+                                .expanduser())]
+        # Correction round 2: the full join is the real
+        # render path — advisory NOT_RUN/INCOMPLETE blocks
+        # and the counter film check runs blocking on the
+        # joined film. Stills default to the packaged
+        # gates/stills beside the shotlist when the caller
+        # did not name a stills dir.
+        _fg_cmd += ["--require-film-checks",
+                    "--counter-shotlist",
+                    str(Path(args.shotlist).expanduser())]
+        if args.manifest:
+            _fg_cmd += ["--counter-manifest",
+                        str(Path(args.manifest).expanduser())]
+        if not args.stills_dir:
+            _cand = Path(args.shotlist).expanduser() \
+                .resolve().parent / "stills"
+            if _cand.is_dir():
+                args.stills_dir = str(_cand)
+        # Unexpected-text triage (audit 2026-12-15): the
+        # record beside the shotlist, bound to the film
+        # hash inside final_gates; absent record + flags =
+        # untriaged = blocking under --require-film-checks.
+        _triage = Path(args.shotlist).expanduser() \
+            .resolve().parent / "text-triage.json"
+        if _triage.is_file():
+            _fg_cmd += ["--text-scan-triage", str(_triage)]
+        if args.pool and args.shotlist and args.manifest \
+                and args.stills_dir:
+            _fg_cmd += ["--text-scan-manifest",
+                        str(Path(args.manifest).expanduser()),
+                        "--text-scan-shotlist",
+                        str(Path(args.shotlist).expanduser()),
+                        "--text-scan-pool",
+                        str(Path(args.pool).expanduser()),
+                        "--text-scan-stills-dir",
+                        str(Path(args.stills_dir)
+                            .expanduser())]
+        if _fg_refusal is None \
+                and (args.plan_frames is None
+                     or args.plan_frames == _fg_full_total) \
+                and not _fg_subset \
+                and not _assembly_failed \
+                and (out / "final.mp4").exists():
+            _fg_box = {}
+
+            def _fg_worker():
+                _t = time.perf_counter()
+                try:
+                    _fg_box["r"] = run(_fg_cmd)
+                except OSError as exc:
+                    _fg_box["error"] = exc
+                _fg_box["secs"] = round(
+                    time.perf_counter() - _t, 3)
+
+            _fg_thread = threading.Thread(
+                target=_fg_worker, daemon=True)
+            _fg_thread.start()
+            _fg_launch = (_fg_thread, _fg_box)
+
+    # --- check_render, decoupled (synthesis decision 2) --------
+    if args.shotlist and args.manifest and _fg_refusal is None:
+        checker = Path(args.check_render).expanduser() \
+            if args.check_render else TOOLS / "check_render.py"
+        # HARDENING fix 9 (red-team construction 2b): the
+        # checker is the canonical check_render.py or the
+        # invocation refuses — a stub or alternate checker
+        # pointed to by --check-render could mint PASS
+        # entries the seal had no way to distinguish. The
+        # one exception is the test harnesses' explicit
+        # stub env (TAL_CHECK_RENDER_TEST_STUB=1, set only
+        # by the negative-test suites): even then the
+        # identity entry below binds the ACTUAL checker's
+        # hash, so a stub-produced record can never seal
+        # (the seal demands the canonical hash).
+        if checker.resolve() != (TOOLS / "check_render.py").resolve() \
+                and os.environ.get(
+                    "TAL_CHECK_RENDER_TEST_STUB") != "1":
+            # Raised at its original position (after the
+            # determinism record); nothing below runs.
+            _fg_refusal = (
+                "--check-render must name the canonical "
+                "checker (" + str(TOOLS / "check_render.py")
+                + "); an alternate or stub checker is "
+                "refused (v2.12 item 6 hardening, fix 9)")
+    if args.shotlist and args.manifest and _fg_refusal is None:
+        outcomes_path = out / "check_render-outcomes.json"
+        clear_stale(outcomes_path)
+        t0 = time.perf_counter()
+        cr_cmd = [sys.executable, str(checker),
+                  "--shotlist", args.shotlist,
+                  "--manifest", args.manifest,
+                  "--segments", str(segfile),
+                  "--outcomes-out", str(outcomes_path)]
+        # v2.12 item 6 (remainder): the highlight oracle's
+        # band-off references are produced from the same
+        # project before the checker runs. A production
+        # failure is loud but not fatal to the invocation:
+        # the checker then runs WITHOUT references and
+        # every banded shot escalates as UNDETERMINED
+        # (INCOMPLETE blocks the seal) — the failure can
+        # never silently become a borrowed-frame verdict.
+        # Parity round (2026-12-07): the band-off
+        # production is timed and recorded as its own
+        # phase. These are real renders the join performs
+        # (a variant bundle + one reference render per
+        # banded shot); until now their cost hid inside
+        # the gates:check_render phase and the run record
+        # showed no trace of them.
+        _bo_t0 = time.perf_counter()
+        _bo_status = "NOT_APPLICABLE"
+        _bo_count = 0
+        try:
+            _bo = produce_band_off_references(
+                project, out, args.manifest, data, remotion)
+            if _bo is not None:
+                _bo_status = "PASS"
+                try:
+                    _bo_count = len(json.loads(
+                        Path(_bo).read_text())["segments"])
+                except (OSError, ValueError, KeyError):
+                    _bo_count = 0
+        except SystemExit as exc:
+            _bo = None
+            _bo_status = "FAILED"
+            print(f"band-off references NOT produced ({exc}) "
+                  f"— check_render runs without them; banded "
+                  f"shots will report UNDETERMINED")
+        _cr_deferred.append((now_phase, record_path, {
+            "name": "gates:band-off-references",
+            "seconds": round(time.perf_counter() - _bo_t0, 3),
+            "exit": 0 if _bo_status != "FAILED" else 1,
+            "outer": True, "outcome": _bo_status,
+            "references": _bo_count}))
+        if _bo is not None:
+            cr_cmd += ["--band-off-segments", str(_bo)]
+        # Batch 16 (Class A, C2): --spec reaches the
+        # checker too — it used to stop at this driver,
+        # so check_render judged against its default
+        # spec while the chunks and the deliverable
+        # gate bound another. Batch 17 (B17-7, A-5
+        # limb 1): the resolved spec is forwarded
+        # UNCONDITIONALLY (the shipped default when
+        # --spec is absent — the same file the checker
+        # would default to, now named and cross-checked
+        # below on every run, not only on --spec runs).
+        cr_cmd += ["--spec", args.spec
+                   or str(DEFAULT_SPEC_PATH)]
+        # Programme item a: the per-shot outcome cache. The
+        # driver computes each shot's render digest from the
+        # chunk files that fed THIS join (a carried chunk
+        # keeps its bytes, so its shots' digests are stable
+        # across a fix round; a re-rendered chunk's shots get
+        # new digests) and hands the checker the digests plus
+        # the previous run's cache file: shots whose digest
+        # is unchanged are replayed from the cache instead of
+        # re-measured, everything else is measured fresh.
+        # Full joins only — a subset join's segments are not
+        # the deliverable's evidence set.
+        if [s["id"] for s in segments] == \
+                [s["id"] for s in data["segments"]]:
+            _digests = {}
+            for _seg in segments:
+                _parts = [c for c in plan
+                          if c["segment"] == _seg["id"]]
+                for _sh in _seg["shots"]:
+                    _f0 = int(_sh.get("from", 0))
+                    _f1 = _f0 + int(
+                        _sh.get("durFrames", 0)) - 1
+                    _ov = [[chunk_name(c["segment"],
+                                       c["start"], c["end"]),
+                            sha256_file(chunk_dest(c))]
+                           for c in _parts
+                           if c["start"] <= _f1
+                           and c["end"] >= _f0]
+                    _digests[_sh["shot"]["shot_id"]] = \
+                        _canonical_sha(_ov)
+            _dig_path = out / "shot-digests.json"
+            _dig_path.write_bytes(
+                (json.dumps(_digests, indent=1)
+                 + "\n").encode("utf-8"))
+            cr_cmd += ["--shot-digests", str(_dig_path)]
+            _cache_path = out / \
+                "check_render-outcomes-cache.json"
+            if _cache_path.is_file():
+                cr_cmd += ["--outcomes-cache-in",
+                           str(_cache_path)]
+            cr_cmd += ["--outcomes-cache-out",
+                       str(_cache_path)]
+        r = run(cr_cmd)
+        outcomes_unreadable = None
+        try:
+            entries = load_outcomes_file(outcomes_path)
+        except OutcomesUnreadable as exc:
+            entries = None
+            outcomes_unreadable = str(exc)
+        if entries is None and outcomes_unreadable is None \
+                and r.returncode == 2:
+            # An older checker rejects --outcomes-out outright
+            # (argparse usage error): re-run without it and fall
+            # back to its exit code, the pre-outcomes contract.
+            fb_cmd = [sys.executable, str(checker),
+                      "--shotlist", args.shotlist,
+                      "--manifest", args.manifest,
+                      "--segments", str(segfile)]
+            fb_cmd += ["--spec", args.spec
+                       or str(DEFAULT_SPEC_PATH)]
+            r = run(fb_cmd)
+            try:
+                entries = load_outcomes_file(outcomes_path)
+            except OutcomesUnreadable as exc:
+                entries = None
+                outcomes_unreadable = str(exc)
+        secs = round(time.perf_counter() - t0, 3)
+        _cr_deferred.append((now_phase, record_path, {
+            "name": "gates:check_render", "seconds": secs,
+            "outer": True, "exit": r.returncode}))
+        emit_gate_output(out, "check_render", r)
+        # Batch 16 (Class A, C2): the checker must
+        # have judged against the spec this
+        # invocation bound — its printed spec hash
+        # is compared, and a mismatch (or silence)
+        # is an ERROR entry of its own. Batch 17
+        # (B17-7, A-5 limb 1): UNCONDITIONAL — the
+        # cross-check used to run only when --spec
+        # was passed, so a default-spec run's
+        # checker could judge against anything (or
+        # print nothing) unobserved.
+        _cr_out = r.stdout or ""
+        _sp = _cr_out.find("spec_sha256=")
+        _cr_spec = (_cr_out[_sp + 12:_sp + 76]
+                    if _sp >= 0 else None)
+        _bound = sha256_file(
+            Path(args.spec).expanduser()
+            if args.spec else DEFAULT_SPEC_PATH)
+        if _cr_spec != _bound:
+            entries = list(entries or []) + [{
+                "gate": "check_render",
+                "check_id": "check_render:spec",
+                "section": "", "outcome": "ERROR",
+                "detail": f"check_render judged "
+                          f"against spec "
+                          f"{(_cr_spec or 'none')[:12]}… "
+                          f"but this invocation bound "
+                          f"{_bound[:12]}… (--spec was "
+                          f"not honoured) (v2.11 "
+                          f"Batch 16, Class A, C2)"}]
+            fails += 1
+        if outcomes_unreadable is not None:
+            # v2.11 (Class M1, F-46): the outcomes file exists
+            # but could not be read — the gate's evidence is
+            # downgraded, and the record says so as an
+            # INCOMPLETE outcome instead of silently falling
+            # back to the exit code.
+            entries = [{"gate": "check_render",
+                        "check_id": "check_render:overall",
+                        "section": "", "outcome": "INCOMPLETE",
+                        "detail": "checker outcomes file "
+                                  "unreadable ("
+                                  + outcomes_unreadable
+                                  + ") — the outcomes evidence "
+                                  "could not be read, so the "
+                                  "gate did not complete "
+                                  "(v2.11, Class M1, F-46)"}]
+            fails += 1
+        elif entries is None:
+            # No outcomes file: the exit code is the whole
+            # verdict (older invocations). A code outside 0/1 is
+            # a checker malfunction — ERROR, not a content FAIL.
+            outcome = {0: "PASS", 1: "FAIL"}.get(r.returncode,
+                                                 "ERROR")
+            entries = [{"gate": "check_render",
+                        "check_id": "check_render:overall",
+                        "section": "", "outcome": outcome,
+                        "detail": f"no outcomes file; exit code "
+                                  f"{r.returncode} is the verdict"}]
+            if r.returncode != 0:
+                fails += 1
+        else:
+            if not entries and r.returncode not in (0, 1):
+                entries = [{"gate": "check_render",
+                            "check_id": "check_render:overall",
+                            "section": "", "outcome": "ERROR",
+                            "detail": f"checker wrote no outcomes "
+                                      f"and exited {r.returncode}"}]
+            # Only core sections B/C/F/G/H/I/J/K block (core
+            # ADJUDICATED like FAIL); unknown section
+            # fails closed. Advisory section outcomes
+            # stay in the record.
+            blocking = check_render_blocking_entries(
+                entries)
+            fails += len(blocking)
+            _core_secs = {e.get("section") for e in entries
+                          if e.get("section")
+                          in CHECK_RENDER_CORE_SECTIONS}
+            # Section outcomes are in the outcomes doc;
+            # entries only carry failures. A checker
+            # exit 1 with no core entry is unexplained
+            # and fails closed.
+            if r.returncode not in (0, 1):
+                fails += 1
+            print(f"check_render outcomes: "
+                  f"{len(entries)} lines, "
+                  f"{len(blocking)} blocking "
+                  f"(exit {r.returncode} superseded by the "
+                  f"outcomes file where they disagree)")
+        # HARDENING fix 9: the run record binds the
+        # checker's identity — the canonical checker
+        # file's hash and the film hash it judged beside —
+        # as its own gate entry, so the seal can require
+        # that check_render ran, with THIS checker, on
+        # THIS film (construction 2: a record with no
+        # check_render entry, or stub-shaped PASS entries,
+        # sealed clean).
+        entries = list(entries or []) + [{
+            "gate": "check_render",
+            "check_id": "check_render:checker",
+            "section": "", "outcome": "PASS",
+            "checker_sha256": sha256_file(checker),
+            # HARDENING fix 12: the band-off reference map
+            # the checker consumed is hash-bound here too
+            # — "same shot/frame" was asserted by a trusted
+            # JSON before; now the seal can verify the map
+            # in the packet is the map the checker used.
+            "band_off_sha256": sha256_file(_bo)
+            if _bo is not None and Path(_bo).is_file()
+            else None,
+            "film_sha256": sha256_file(out / "final.mp4")
+            if (out / "final.mp4").is_file() else None,
+            "detail": "checker identity bound by the "
+                      "driver: the canonical check_render.py "
+                      "and the film it judged (v2.12 item 6 "
+                      "hardening, fix 9)"}]
+        _cr_deferred.append((report_outcomes, entries))
+        _cr_deferred.append((record_gate_outcomes, record_path,
+                             entries))
+        print(f"check_render: {secs}s, segments preserved at "
+              f"{segfile} regardless of gate lines")
+
+    # --- awaited last (Phase 2 item 4), recorded in order --
     # --- determinism spot-check, as part of the join (R4-C) ----
     det_entries = []
     if args.preflight_record:
@@ -4762,9 +5502,9 @@ def main() -> int:
                        str(TOOLS / "determinism_check.py"),
                        "--segments", str(segfile),
                        "--preflight-record", str(rec_path)]
-            if args.stills_dir:
+            if _det_stills_dir:
                 det_cmd += ["--stills-dir",
-                            str(Path(args.stills_dir)
+                            str(Path(_det_stills_dir)
                                 .expanduser())]
             try:
                 if _det_bg is not None and _det_bg[0] == det_cmd:
@@ -4772,9 +5512,7 @@ def main() -> int:
                 else:
                     r = run(det_cmd)
                 det_rc = r.returncode
-                print(r.stdout[-1500:])
-                if r.stderr:
-                    print(r.stderr[-1500:])
+                emit_gate_output(out, "determinism_check", r)
             except OSError as exc:
                 det_rc, r = None, None
                 print(f"determinism_check could not run: {exc}")
@@ -4937,404 +5675,13 @@ def main() -> int:
         if _adv:
             print(f"determinism: {_adv} advisory "
                   "non-PASS recorded, not blocking")
-
-    # --- final_gates, launched beside check_render (item a) --
-    # The deliverable gate and the appearance checker judge
-    # different artefacts (final.mp4 vs the joined segments)
-    # and share no data — run serially they cost their SUM on
-    # every Gate 5 invocation (the synthesis measured the
-    # terminal checkers at 3–6.5 h/episode). The gate command
-    # is built ONCE here; when the final_gates block below
-    # will run its subprocess (audio master bound, plan
-    # confirmed against data.json, full join, final.mp4
-    # present), the gate is launched NOW in a thread and the
-    # block awaits it instead of starting it. Every record
-    # write stays in the main thread; only the subprocess
-    # runs beside check_render.
-    _fg_cmd = None
-    _fg_launch = None
-    # The gate's machine receipt (final_gates --receipt-out):
-    # written beside final.mp4, cleared before the gate runs
-    # so a stale receipt from an earlier run can never be
-    # bound to this run's verdict, and hash-bound into the
-    # final_gates entry below (with the checker hashes the
-    # receipt itself names) for the seal to re-verify.
-    _fg_receipt_path = out / "final-gates-receipt.json"
-    if args.audio_master:
-        _fg_full_total = sum(s["frames"]
-                             for s in data["segments"])
-        _fg_subset = [s["id"] for s in segments] != \
-            [s["id"] for s in data["segments"]]
-        clear_stale(_fg_receipt_path)
-        _fg_cmd = [sys.executable,
-                   str(TOOLS / "final_gates.py"),
-                   str(out / "final.mp4"),
-                   "--plan-frames", str(_fg_full_total),
-                   "--audio-master",
-                   str(Path(args.audio_master).expanduser()),
-                   "--spec", args.spec
-                   or str(DEFAULT_SPEC_PATH),
-                   "--receipt-out", str(_fg_receipt_path)]
-        # Advisory shadow inputs (2026-12-10 verifier item):
-        # forwarded when supplied; final_gates records
-        # NOT_RUN with the reason when they are absent, and
-        # an advisory FAIL never blocks the join.
-        if args.narration_stem and args.bed_stem:
-            _fg_cmd += ["--narration-stem",
-                        str(Path(args.narration_stem)
-                            .expanduser()),
-                        "--bed-stem",
-                        str(Path(args.bed_stem).expanduser())]
-        if not (args.pool and args.shotlist):
-            raise SystemExit('full join requires --pool and --shotlist for blocking eye-framing')
-        if args.pool and args.shotlist:
-            # BLOCKING eye-framing on final-film frames
-            # (E20_90): always forwarded on a full join.
-            _fg_cmd += ["--eye-shotlist",
-                        str(Path(args.shotlist).expanduser()),
-                        "--eye-pool",
-                        str(Path(args.pool).expanduser())]
-            if args.manifest:
-                # Final-film face occlusion (audit
-                # 2026-12-15): manifest occluders judged
-                # against eye/mouth landmarks on sampled
-                # final frames inside final_gates.
-                _fg_cmd += ["--eye-manifest",
-                            str(Path(args.manifest)
-                                .expanduser())]
-        # Correction round 2: the full join is the real
-        # render path — advisory NOT_RUN/INCOMPLETE blocks
-        # and the counter film check runs blocking on the
-        # joined film. Stills default to the packaged
-        # gates/stills beside the shotlist when the caller
-        # did not name a stills dir.
-        _fg_cmd += ["--require-film-checks",
-                    "--counter-shotlist",
-                    str(Path(args.shotlist).expanduser())]
-        if args.manifest:
-            _fg_cmd += ["--counter-manifest",
-                        str(Path(args.manifest).expanduser())]
-        if not args.stills_dir:
-            _cand = Path(args.shotlist).expanduser() \
-                .resolve().parent / "stills"
-            if _cand.is_dir():
-                args.stills_dir = str(_cand)
-        # Unexpected-text triage (audit 2026-12-15): the
-        # record beside the shotlist, bound to the film
-        # hash inside final_gates; absent record + flags =
-        # untriaged = blocking under --require-film-checks.
-        _triage = Path(args.shotlist).expanduser() \
-            .resolve().parent / "text-triage.json"
-        if _triage.is_file():
-            _fg_cmd += ["--text-scan-triage", str(_triage)]
-        if args.pool and args.shotlist and args.manifest \
-                and args.stills_dir:
-            _fg_cmd += ["--text-scan-manifest",
-                        str(Path(args.manifest).expanduser()),
-                        "--text-scan-shotlist",
-                        str(Path(args.shotlist).expanduser()),
-                        "--text-scan-pool",
-                        str(Path(args.pool).expanduser()),
-                        "--text-scan-stills-dir",
-                        str(Path(args.stills_dir)
-                            .expanduser())]
-        if (args.plan_frames is None
-                or args.plan_frames == _fg_full_total) \
-                and not _fg_subset \
-                and not _assembly_failed \
-                and (out / "final.mp4").exists():
-            _fg_box = {}
-
-            def _fg_worker():
-                _t = time.perf_counter()
-                try:
-                    _fg_box["r"] = run(_fg_cmd)
-                except OSError as exc:
-                    _fg_box["error"] = exc
-                _fg_box["secs"] = round(
-                    time.perf_counter() - _t, 3)
-
-            _fg_thread = threading.Thread(
-                target=_fg_worker, daemon=True)
-            _fg_thread.start()
-            _fg_launch = (_fg_thread, _fg_box)
-
-    # --- check_render, decoupled (synthesis decision 2) --------
-    if args.shotlist and args.manifest:
-        checker = Path(args.check_render).expanduser() \
-            if args.check_render else TOOLS / "check_render.py"
-        # HARDENING fix 9 (red-team construction 2b): the
-        # checker is the canonical check_render.py or the
-        # invocation refuses — a stub or alternate checker
-        # pointed to by --check-render could mint PASS
-        # entries the seal had no way to distinguish. The
-        # one exception is the test harnesses' explicit
-        # stub env (TAL_CHECK_RENDER_TEST_STUB=1, set only
-        # by the negative-test suites): even then the
-        # identity entry below binds the ACTUAL checker's
-        # hash, so a stub-produced record can never seal
-        # (the seal demands the canonical hash).
-        if checker.resolve() != (TOOLS / "check_render.py").resolve() \
-                and os.environ.get(
-                    "TAL_CHECK_RENDER_TEST_STUB") != "1":
-            raise SystemExit(
-                "--check-render must name the canonical "
-                "checker (" + str(TOOLS / "check_render.py")
-                + "); an alternate or stub checker is "
-                "refused (v2.12 item 6 hardening, fix 9)")
-        outcomes_path = out / "check_render-outcomes.json"
-        clear_stale(outcomes_path)
-        t0 = time.perf_counter()
-        cr_cmd = [sys.executable, str(checker),
-                  "--shotlist", args.shotlist,
-                  "--manifest", args.manifest,
-                  "--segments", str(segfile),
-                  "--outcomes-out", str(outcomes_path)]
-        # v2.12 item 6 (remainder): the highlight oracle's
-        # band-off references are produced from the same
-        # project before the checker runs. A production
-        # failure is loud but not fatal to the invocation:
-        # the checker then runs WITHOUT references and
-        # every banded shot escalates as UNDETERMINED
-        # (INCOMPLETE blocks the seal) — the failure can
-        # never silently become a borrowed-frame verdict.
-        # Parity round (2026-12-07): the band-off
-        # production is timed and recorded as its own
-        # phase. These are real renders the join performs
-        # (a variant bundle + one reference render per
-        # banded shot); until now their cost hid inside
-        # the gates:check_render phase and the run record
-        # showed no trace of them.
-        _bo_t0 = time.perf_counter()
-        _bo_status = "NOT_APPLICABLE"
-        _bo_count = 0
-        try:
-            _bo = produce_band_off_references(
-                project, out, args.manifest, data, remotion)
-            if _bo is not None:
-                _bo_status = "PASS"
-                try:
-                    _bo_count = len(json.loads(
-                        Path(_bo).read_text())["segments"])
-                except (OSError, ValueError, KeyError):
-                    _bo_count = 0
-        except SystemExit as exc:
-            _bo = None
-            _bo_status = "FAILED"
-            print(f"band-off references NOT produced ({exc}) "
-                  f"— check_render runs without them; banded "
-                  f"shots will report UNDETERMINED")
-        now_phase(record_path, {
-            "name": "gates:band-off-references",
-            "seconds": round(time.perf_counter() - _bo_t0, 3),
-            "exit": 0 if _bo_status != "FAILED" else 1,
-            "outer": True, "outcome": _bo_status,
-            "references": _bo_count})
-        if _bo is not None:
-            cr_cmd += ["--band-off-segments", str(_bo)]
-        # Batch 16 (Class A, C2): --spec reaches the
-        # checker too — it used to stop at this driver,
-        # so check_render judged against its default
-        # spec while the chunks and the deliverable
-        # gate bound another. Batch 17 (B17-7, A-5
-        # limb 1): the resolved spec is forwarded
-        # UNCONDITIONALLY (the shipped default when
-        # --spec is absent — the same file the checker
-        # would default to, now named and cross-checked
-        # below on every run, not only on --spec runs).
-        cr_cmd += ["--spec", args.spec
-                   or str(DEFAULT_SPEC_PATH)]
-        # Programme item a: the per-shot outcome cache. The
-        # driver computes each shot's render digest from the
-        # chunk files that fed THIS join (a carried chunk
-        # keeps its bytes, so its shots' digests are stable
-        # across a fix round; a re-rendered chunk's shots get
-        # new digests) and hands the checker the digests plus
-        # the previous run's cache file: shots whose digest
-        # is unchanged are replayed from the cache instead of
-        # re-measured, everything else is measured fresh.
-        # Full joins only — a subset join's segments are not
-        # the deliverable's evidence set.
-        if [s["id"] for s in segments] == \
-                [s["id"] for s in data["segments"]]:
-            _digests = {}
-            for _seg in segments:
-                _parts = [c for c in plan
-                          if c["segment"] == _seg["id"]]
-                for _sh in _seg["shots"]:
-                    _f0 = int(_sh.get("from", 0))
-                    _f1 = _f0 + int(
-                        _sh.get("durFrames", 0)) - 1
-                    _ov = [[chunk_name(c["segment"],
-                                       c["start"], c["end"]),
-                            sha256_file(chunk_dest(c))]
-                           for c in _parts
-                           if c["start"] <= _f1
-                           and c["end"] >= _f0]
-                    _digests[_sh["shot"]["shot_id"]] = \
-                        _canonical_sha(_ov)
-            _dig_path = out / "shot-digests.json"
-            _dig_path.write_bytes(
-                (json.dumps(_digests, indent=1)
-                 + "\n").encode("utf-8"))
-            cr_cmd += ["--shot-digests", str(_dig_path)]
-            _cache_path = out / \
-                "check_render-outcomes-cache.json"
-            if _cache_path.is_file():
-                cr_cmd += ["--outcomes-cache-in",
-                           str(_cache_path)]
-            cr_cmd += ["--outcomes-cache-out",
-                       str(_cache_path)]
-        r = run(cr_cmd)
-        outcomes_unreadable = None
-        try:
-            entries = load_outcomes_file(outcomes_path)
-        except OutcomesUnreadable as exc:
-            entries = None
-            outcomes_unreadable = str(exc)
-        if entries is None and outcomes_unreadable is None \
-                and r.returncode == 2:
-            # An older checker rejects --outcomes-out outright
-            # (argparse usage error): re-run without it and fall
-            # back to its exit code, the pre-outcomes contract.
-            fb_cmd = [sys.executable, str(checker),
-                      "--shotlist", args.shotlist,
-                      "--manifest", args.manifest,
-                      "--segments", str(segfile)]
-            fb_cmd += ["--spec", args.spec
-                       or str(DEFAULT_SPEC_PATH)]
-            r = run(fb_cmd)
-            try:
-                entries = load_outcomes_file(outcomes_path)
-            except OutcomesUnreadable as exc:
-                entries = None
-                outcomes_unreadable = str(exc)
-        secs = round(time.perf_counter() - t0, 3)
-        now_phase(record_path, {"name": "gates:check_render",
-                                "seconds": secs, "outer": True,
-                                "exit": r.returncode})
-        print(r.stdout[-1500:])
-        if r.returncode != 0:
-            print(r.stderr[-1500:])
-        # Batch 16 (Class A, C2): the checker must
-        # have judged against the spec this
-        # invocation bound — its printed spec hash
-        # is compared, and a mismatch (or silence)
-        # is an ERROR entry of its own. Batch 17
-        # (B17-7, A-5 limb 1): UNCONDITIONAL — the
-        # cross-check used to run only when --spec
-        # was passed, so a default-spec run's
-        # checker could judge against anything (or
-        # print nothing) unobserved.
-        _cr_out = r.stdout or ""
-        _sp = _cr_out.find("spec_sha256=")
-        _cr_spec = (_cr_out[_sp + 12:_sp + 76]
-                    if _sp >= 0 else None)
-        _bound = sha256_file(
-            Path(args.spec).expanduser()
-            if args.spec else DEFAULT_SPEC_PATH)
-        if _cr_spec != _bound:
-            entries = list(entries or []) + [{
-                "gate": "check_render",
-                "check_id": "check_render:spec",
-                "section": "", "outcome": "ERROR",
-                "detail": f"check_render judged "
-                          f"against spec "
-                          f"{(_cr_spec or 'none')[:12]}… "
-                          f"but this invocation bound "
-                          f"{_bound[:12]}… (--spec was "
-                          f"not honoured) (v2.11 "
-                          f"Batch 16, Class A, C2)"}]
-            fails += 1
-        if outcomes_unreadable is not None:
-            # v2.11 (Class M1, F-46): the outcomes file exists
-            # but could not be read — the gate's evidence is
-            # downgraded, and the record says so as an
-            # INCOMPLETE outcome instead of silently falling
-            # back to the exit code.
-            entries = [{"gate": "check_render",
-                        "check_id": "check_render:overall",
-                        "section": "", "outcome": "INCOMPLETE",
-                        "detail": "checker outcomes file "
-                                  "unreadable ("
-                                  + outcomes_unreadable
-                                  + ") — the outcomes evidence "
-                                  "could not be read, so the "
-                                  "gate did not complete "
-                                  "(v2.11, Class M1, F-46)"}]
-            fails += 1
-        elif entries is None:
-            # No outcomes file: the exit code is the whole
-            # verdict (older invocations). A code outside 0/1 is
-            # a checker malfunction — ERROR, not a content FAIL.
-            outcome = {0: "PASS", 1: "FAIL"}.get(r.returncode,
-                                                 "ERROR")
-            entries = [{"gate": "check_render",
-                        "check_id": "check_render:overall",
-                        "section": "", "outcome": outcome,
-                        "detail": f"no outcomes file; exit code "
-                                  f"{r.returncode} is the verdict"}]
-            if r.returncode != 0:
-                fails += 1
-        else:
-            if not entries and r.returncode not in (0, 1):
-                entries = [{"gate": "check_render",
-                            "check_id": "check_render:overall",
-                            "section": "", "outcome": "ERROR",
-                            "detail": f"checker wrote no outcomes "
-                                      f"and exited {r.returncode}"}]
-            # Only core sections B/C/F/G/H/I/J/K block (core
-            # ADJUDICATED like FAIL); unknown section
-            # fails closed. Advisory section outcomes
-            # stay in the record.
-            blocking = check_render_blocking_entries(
-                entries)
-            fails += len(blocking)
-            _core_secs = {e.get("section") for e in entries
-                          if e.get("section")
-                          in CHECK_RENDER_CORE_SECTIONS}
-            # Section outcomes are in the outcomes doc;
-            # entries only carry failures. A checker
-            # exit 1 with no core entry is unexplained
-            # and fails closed.
-            if r.returncode not in (0, 1):
-                fails += 1
-            print(f"check_render outcomes: "
-                  f"{len(entries)} lines, "
-                  f"{len(blocking)} blocking "
-                  f"(exit {r.returncode} superseded by the "
-                  f"outcomes file where they disagree)")
-        # HARDENING fix 9: the run record binds the
-        # checker's identity — the canonical checker
-        # file's hash and the film hash it judged beside —
-        # as its own gate entry, so the seal can require
-        # that check_render ran, with THIS checker, on
-        # THIS film (construction 2: a record with no
-        # check_render entry, or stub-shaped PASS entries,
-        # sealed clean).
-        entries = list(entries or []) + [{
-            "gate": "check_render",
-            "check_id": "check_render:checker",
-            "section": "", "outcome": "PASS",
-            "checker_sha256": sha256_file(checker),
-            # HARDENING fix 12: the band-off reference map
-            # the checker consumed is hash-bound here too
-            # — "same shot/frame" was asserted by a trusted
-            # JSON before; now the seal can verify the map
-            # in the packet is the map the checker used.
-            "band_off_sha256": sha256_file(_bo)
-            if _bo is not None and Path(_bo).is_file()
-            else None,
-            "film_sha256": sha256_file(out / "final.mp4")
-            if (out / "final.mp4").is_file() else None,
-            "detail": "checker identity bound by the "
-                      "driver: the canonical check_render.py "
-                      "and the film it judged (v2.12 item 6 "
-                      "hardening, fix 9)"}]
-        report_outcomes(entries)
-        record_gate_outcomes(record_path, entries)
-        print(f"check_render: {secs}s, segments preserved at "
-              f"{segfile} regardless of gate lines")
+    if _fg_refusal is not None:
+        raise SystemExit(_fg_refusal)
+    # check_render's phases and entries, recorded after the
+    # determinism entries exactly where the serial join
+    # wrote them.
+    for _call in _cr_deferred:
+        _call[0](*_call[1:])
     if args.audio_master:
         # v2.11 Batch 15 (item A; Hark C1 + R-B13-1): the
         # deliverable gate runs on out/final.mp4 after
@@ -5462,9 +5809,8 @@ def main() -> int:
                 "name": "gates:final_gates",
                 "seconds": secs, "outer": True,
                 "exit": r.returncode})
-            print(r.stdout[-1500:])
+            emit_gate_output(out, "final_gates", r)
             if r.returncode != 0:
-                print(r.stderr[-1500:])
                 fails += 1
             fg_outcome = {0: "PASS", 1: "FAIL"}.get(
                 r.returncode, "ERROR")

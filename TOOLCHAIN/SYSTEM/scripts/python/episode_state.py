@@ -1259,6 +1259,13 @@ _CLOSED_PROOF_CACHE = {}
 
 
 
+# Question-frame words of a search query: never required in a
+# story-first title (RULES K24); the remaining words are the
+# query subject — the recognizable anchor the title carries.
+_QUERY_FRAME_WORDS = ('what', 'were', 'was', 'the', 'a', 'an',
+                      'is', 'did', 'how', 'why', 'who')
+
+
 def _cross_stage_identity_errors(record, base):
     """One episode, one identity (red-team round 2).
 
@@ -1267,8 +1274,10 @@ def _cross_stage_identity_errors(record, base):
     (query rebound, chain re-sealed) passed while the
     topic stage still said Greenbacks. The exact target
     query from the topic stage must appear in the
-    comparison stage's titles file (its stated query and
-    every numbered title is query-first), and the
+    comparison stage's titles file (its stated query, and
+    every numbered title carries a query subject word — the
+    recognizable anchor of the RULES K24 story-first title),
+    and the
     final_package studio read-back title, when present,
     must be one of those titles or carry the query's
     subject words. Absent artifacts are other checks'
@@ -1314,9 +1323,7 @@ def _cross_stage_identity_errors(record, base):
                 titles.append(m.group(2).strip())
         subject = [w for w in re.findall(
             r'[a-z0-9]+', query)
-            if w not in ('what', 'were', 'was', 'the',
-                         'a', 'an', 'is', 'did', 'how',
-                         'why', 'who')]
+            if w not in _QUERY_FRAME_WORDS]
         for title in titles:
             low = title.lower()
             if subject and not any(
@@ -4488,12 +4495,19 @@ def _producer_problems(item, evidences, entry, base,
                     images[0][0], images[0][1]))
             if len(proofs) == 1:
                 pdoc = _line_json(proofs[0][1])
+                # The real 320x180/160x90 previews sit
+                # beside the proof (thumbnail_contract.py
+                # proof writes them there); verify the
+                # files, not only their record.
+                _pfile = _packet_file(base, proofs[0][0])
                 problems.extend(
                     'thumbnail proof: ' + p for p in
                     _tc.validate_proof(
                         pdoc,
                         image_raw=images[0][1]
-                        if len(images) == 1 else None))
+                        if len(images) == 1 else None,
+                        preview_dir=_pfile.parent
+                        if _pfile is not None else None))
             return problems
         need(len(evidences) == 1,
              'thumbnail binds ' + str(len(evidences))
@@ -4646,8 +4660,18 @@ def _producer_problems(item, evidences, entry, base,
         for ln in text.splitlines():
             _m = re.match(r'\s*Query\s*:\s*(.+)', ln, re.I)
             if _m: _q = _m.group(1).strip().strip('"')
-        need(bool(_q) and all(w in title.lower() for w in re.findall(r'[a-z0-9]+', _q.lower())),
-             'packaging.md Title must contain the target Query: terms')
+        # RULES K24 story-first (Phase 2 packaging, 2026-12-25):
+        # the title must carry the query's SUBJECT terms (the
+        # recognizable anchor), never its question frame — the
+        # old all-terms check forced "What Was ..." titles that
+        # K24 bans. Same stop list as the cross-stage identity.
+        _subject = [w for w in re.findall(r'[a-z0-9]+', _q.lower())
+                    if w not in _QUERY_FRAME_WORDS]
+        need(bool(_q) and all(w in title.lower() for w in _subject),
+             'packaging.md Title must contain the target Query: '
+             'subject terms (the recognizable anchor; question '
+             'words such as "what was" are not required — '
+             'RULES K24 story-first)')
         _brief_q = ''
         if isinstance(entry, dict):
             _brief_q = ((entry.get('demand_evidence') or {}).get('query') or '')
@@ -5878,6 +5902,35 @@ def _line_checklist_errors(stage, entry, base=None,
             'angle-hook.md Hook disagrees with '
             'packaging.md Hook — packaging is the hook '
             'single home')
+    # CTR -> packaging (Phase 2 packaging order, 2026-12-25):
+    # when the previous episode's 48h row carries a packaging
+    # recommendation (scripts/distribution_record.py), the
+    # packaging decided at this topic station answers it —
+    # packaging.md carries `CTR verdict: <action>` equal to
+    # that row's action. Rows without the field (older
+    # producer) leave the check vacuous, never re-judged.
+    if packaging_text is not None:
+        _dist_text = _tick_text('topic', 'previous_distribution')
+        try:
+            _dist = json.loads(_dist_text) if _dist_text else None
+        except ValueError:
+            _dist = None
+        _rec = (_dist or {}).get('packaging_recommendation') \
+            if isinstance(_dist, dict) else None
+        if isinstance(_rec, dict) and _rec.get('action'):
+            _answer = _field(packaging_text, 'CTR verdict')
+            _want = str(_rec['action']).strip()
+            _got = (_answer or '').split()[:1]
+            if not _got or _got[0].strip('.,;:').casefold() \
+                    != _want.casefold():
+                problems.append(
+                    'packaging.md CTR verdict: line '
+                    + repr(_answer) + ' does not answer the '
+                    'previous episode 48h packaging '
+                    'recommendation ' + repr(_want)
+                    + ' — the CTR verdict feeds this '
+                    "episode's title/thumbnail "
+                    '(docs/PRODUCTION-LINE.md packaging)')
     titles_text = _tick_text('comparison', 'title')
     if pack_title and titles_text:
         found = re.findall(r'"(.+?)"', titles_text)
