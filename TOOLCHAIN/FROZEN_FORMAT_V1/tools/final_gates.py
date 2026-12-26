@@ -79,6 +79,7 @@ import os
 import re
 import struct
 import subprocess
+import threading
 import sys
 import time
 from pathlib import Path
@@ -168,16 +169,33 @@ def print_advisory_check_details(checks, check_ids):
                       f"report-only, does not block): {x}")
 
 
+ADVISORY_TIMEOUT_RC = -1
+
+
 def _advisory_run(cmd, timeout=ADVISORY_TIMEOUT_S):
     """One advisory subprocess: (returncode, stdout+stderr).
     A timeout or spawn failure is (-1, reason) — the caller
-    records INCOMPLETE, never a crash of the blocking gate."""
+    records INCOMPLETE, never a crash of the blocking gate.
+    Phase 2 item 5: a timeout's reason starts with the
+    explicit token TIMEOUT (with the bound), so the verdict
+    detail says it timed out instead of a bare exit -1."""
     try:
-        r = subprocess.run(cmd, capture_output=True,
-                           text=True, timeout=timeout)
-    except (OSError, subprocess.TimeoutExpired) as e:
-        return -1, f"{type(e).__name__}: {e}"
+        with _PROC_SLOTS:
+            r = subprocess.run(cmd, capture_output=True,
+                               text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        return ADVISORY_TIMEOUT_RC, (
+            f"TIMEOUT after {timeout}s (advisory bound "
+            f"ADVISORY_TIMEOUT_S): {e}")
+    except OSError as e:
+        return ADVISORY_TIMEOUT_RC, f"{type(e).__name__}: {e}"
     return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
+def _timed_out(rc, out):
+    """True when an advisory run ended on its timeout."""
+    return rc == ADVISORY_TIMEOUT_RC and (out or "").startswith(
+        "TIMEOUT")
 
 
 def _sample_stills_map(manifest_path, stills_dir, max_stills):
@@ -244,7 +262,9 @@ def run_advisory_checks(args, spec_path, runner=None,
         tail = [ln for ln in out.splitlines() if ln.strip()]
         results.append({
             "id": "small_speaker_check", "verdict": verdict,
-            "detail": (tail[-1][:300] if tail
+            "detail": (out.splitlines()[0][:300]
+                       if _timed_out(rc, out)
+                       else tail[-1][:300] if tail
                        else f"exit {rc}, no output")})
     else:
         missing = [n for n, v in (("--narration-stem", narration),
@@ -343,6 +363,10 @@ def run_advisory_checks(args, spec_path, runner=None,
             verdict, detail = "INCOMPLETE", (
                 f"scan inspected nothing or input broken; "
                 f"{bound}")
+        elif _timed_out(rc, out):
+            verdict, detail = "INCOMPLETE", (
+                f"TIMEOUT: the scan did not finish inside "
+                f"{ADVISORY_TIMEOUT_S}s; {bound}")
         else:
             verdict, detail = "INCOMPLETE", (
                 f"scan exited {rc}; {bound}")
@@ -408,6 +432,13 @@ def run_counter_film_check(film, shotlist, manifest,
     detail = tail[-1][:300] if tail else f"exit {rc}"
     if rc == 0:
         return [], detail
+    if _timed_out(rc, out):
+        # Still a blocking failure (unproven reveals on
+        # film); only the label is explicit.
+        return ([f"counter_film_check TIMEOUT after "
+                 f"{ADVISORY_TIMEOUT_S}s — number reveals/"
+                 f"counts unproven on film"]), \
+            f"TIMEOUT after {ADVISORY_TIMEOUT_S}s"
     fails = [ln.strip()[5:] for ln in out.splitlines()
              if ln.strip().startswith("FAIL ")]
     return (fails or [f"counter_film_check exited {rc}: "
@@ -609,8 +640,19 @@ def black_event_fails(events, fail_event_s):
     return [f"black events >= {fail_event_s} s: {bad}"]
 
 
+# Phase 2 item 5 (2026-12-26): the gate's legs run
+# concurrently, and every subprocess the gate starts takes
+# one of os.cpu_count() slots first — the TOTAL concurrent
+# subprocess count is capped at the CPU count however many
+# legs (and eye-framing grab workers) are in flight. A slot
+# is held only for the subprocess itself (no task holds one
+# while waiting on another), so the cap cannot deadlock.
+_PROC_SLOTS = threading.BoundedSemaphore(max(1, os.cpu_count() or 1))
+
+
 def run(cmd):
-    return subprocess.run(cmd, capture_output=True, text=True)
+    with _PROC_SLOTS:
+        return subprocess.run(cmd, capture_output=True, text=True)
 
 
 def _probe_json(result, fails, label):
@@ -1762,103 +1804,137 @@ def eye_framing_check(film, shotlist_path, pool_path,
         except Exception as e:
             return [f"eye_framing: face detector unavailable ({e})"], ""
     import tempfile
+    from concurrent.futures import ThreadPoolExecutor as _TPE
     fails, judged, notes = [], 0, []
     _film_wh = None  # (width, height), probed once on first use
+    # Phase 2 item 5 (2026-12-26): scope + parallel grabs.
+    # SCOPE: only photo-backed shots are sampled — a shot
+    # that carries a photo asset (asset_id; every template
+    # paints shot.asset when present, PhotoBg behind
+    # NumberCard/QuoteCard/KineticStatement/charts included,
+    # templates.tsx) or declared face boxes. A shot with
+    # neither renders no photograph, so no real face can
+    # be in its frames; template name is still NOT the
+    # test (E21_58: a TimelineChart2 over a photo is
+    # judged). GRABS: every sampled frame is extracted by
+    # frame-accurate decode (-vsync 0 passthrough, no
+    # duplicated/dropped output frame) and detected on a
+    # pool; the detector is shared, so its calls are
+    # serialised under a lock (each frame's detections are
+    # exactly the serial call's). Verdicts are judged below
+    # in shot order, label order — the serial order.
+    samples = []
+    for shot in shotlist.get("shots", []):
+        props = shot.get("props") or {}
+        if not shot.get("asset_id") and not (
+                (props.get("faces") or {}).get("boxes")):
+            continue
+        for label, t in (("start", shot["start"] + 0.2),
+                         ("mid", (shot["start"]+shot["end"])/2),
+                         ("end", shot["end"] - 0.2)):
+            samples.append((shot, label, t))
+    _det_lock = threading.Lock()
     with tempfile.TemporaryDirectory(prefix="eye-framing-") as td:
-        for shot in shotlist.get("shots", []):
-            # Judge faces in EVERY template (PhotoCollage and
-            # any future template included): a clipped face
-            # does not become acceptable by template name.
-            # No-detection fails for declared portraits below.
+        def _grab(sample):
+            shot, label, t = sample
+            frame = str(Path(td) / f"{shot['shot_id']}_{label}.png")
+            r = run(["ffmpeg", "-v", "error", "-y", "-ss", str(t),
+                     "-i", str(film), "-frames:v", "1",
+                     "-vsync", "0", frame])
+            if r.returncode != 0 or not Path(frame).exists():
+                return frame, None
+            with _det_lock:
+                return frame, detector(frame)
+        _workers = max(1, min(len(samples), os.cpu_count() or 1))
+        if samples:
+            with _TPE(max_workers=_workers) as _ex:
+                grabbed = list(_ex.map(_grab, samples))
+        else:
+            grabbed = []
+        for (shot, label, t), (frame, faces_all) in zip(
+                samples, grabbed):
             entry = assets.get(shot.get("asset_id")) or {}
             portrait = _declared_portrait_subject(
                 shot, entry)
-            for label, t in (("start", shot["start"] + 0.2),
-                             ("mid", (shot["start"]+shot["end"])/2),
-                             ("end", shot["end"] - 0.2)):
-                frame = str(Path(td) / f"{shot['shot_id']}_{label}.png")
-                r = run(["ffmpeg", "-v", "error", "-y", "-ss", str(t),
-                         "-i", str(film), "-frames:v", "1", frame])
-                if r.returncode != 0 or not Path(frame).exists():
-                    fails.append(f"eye_framing {shot['shot_id']} {label}: "
-                                 "frame extraction failed")
-                    continue
-                judged += 1
-                # Confident faces only for clipping judgement:
-                # low-score detections (0.5-0.7) on emblems/signs/
-                # incidental background are the review band, not
-                # a portrait subject (E21_06/29/41). Recorded-
-                # subject absence below still fails portrait shots.
-                faces_all = detector(frame)
-                faces = [f for f in faces_all
-                         if f.get("score", 1.0) >= 0.70]
-                if not faces:
-                    # No-detection fails only where recorded
-                    # evidence declares a portrait subject
-                    # (_declared_portrait_subject): template
-                    # name alone made every building/
-                    # document PhotoCard fail as a portrait
-                    # (round 3 #7), while a face_none record
-                    # must never excuse a DECLARED portrait
-                    # (round 2 — forged/stale face_none).
-                    # Scope stays the photo templates: a
-                    # recorded face behind a chart plate
-                    # (E21_58 TimelineChart2) is judged
-                    # when detected (clipping/occlusion),
-                    # not for absence — the plate may
-                    # legitimately cover it.
-                    if portrait and shot.get("template") in (
-                            "PhotoCard", "PhotoFull",
-                            "PhotoCollage"):
-                        notes.append(f"advisory: eye_framing {shot['shot_id']} {label}: "
-                                     "no face detected on declared portrait "
-                                     "(face_none advisory, owner ruling 2026-12-20)")
-                    continue
-                # frame size: probed ONCE per film (perf
-                # 2026-12-25 — the probe used to run per
-                # sampled frame; the film cannot change
-                # mid-check), same fallback as before.
-                if _film_wh is None:
-                    pr = run(["ffprobe", "-v", "error", "-select_streams",
-                              "v:0", "-show_entries",
-                              "stream=width,height",
-                              "-of", "csv=p=0", str(film)])
-                    _wh = [x for x in pr.stdout.strip().split(",")
-                           if x]
-                    _film_wh = (
-                        float(_wh[0]) if len(_wh) > 1 else 1920,
-                        float(_wh[1]) if len(_wh) > 1 else 1080)
-                width, height = _film_wh
-                # Occluders visible at this sampled frame
-                # (manifest frames are shot-relative at env fps).
-                occluders = []
-                if manifest is not None:
-                    fps = float((manifest.get("env") or {})
-                                .get("fps") or 30)
-                    occluders = _manifest_occluders(
-                        manifest, shot["shot_id"],
-                        round((t - shot["start"]) * fps),
-                        width, height)
-                # EVERY detected face, not only the largest:
-                # a second, smaller clipped face still clips.
-                for f0 in faces:
-                    top = f0["y"] / height
-                    eyes = [lm[1] / height for lm in f0.get("landmarks", [])[:2]]
-                    if top < EYE_TOP_MARGIN_FRAC or (eyes and min(eyes) < EYE_LINE_MARGIN_FRAC):
-                        fails.append(
-                            f"eye_framing {shot['shot_id']} {label}: face top "
-                            f"{top:.3f}, eye line {min(eyes) if eyes else -1:.3f} "
-                            f"of frame height on FINAL film — eyes/forehead "
-                            f"clipped at top edge (margins "
-                            f"{EYE_TOP_MARGIN_FRAC}/{EYE_LINE_MARGIN_FRAC})")
-                    for what, occ_id in face_occlusion_hits(
-                            f0, occluders, width):
-                        fails.append(
-                            f"face_occlusion {shot['shot_id']} "
-                            f"{label}: occluder {occ_id} covers "
-                            f"the {what} on the FINAL film "
-                            f"frame — plate/text over eyes or "
-                            f"mouth never ships")
+            if faces_all is None:
+                fails.append(f"eye_framing {shot['shot_id']} {label}: "
+                             "frame extraction failed")
+                continue
+            judged += 1
+            # Confident faces only for clipping judgement:
+            # low-score detections (0.5-0.7) on emblems/signs/
+            # incidental background are the review band, not
+            # a portrait subject (E21_06/29/41). Recorded-
+            # subject absence below still fails portrait shots.
+            faces = [f for f in faces_all
+                     if f.get("score", 1.0) >= 0.70]
+            if not faces:
+                # No-detection fails only where recorded
+                # evidence declares a portrait subject
+                # (_declared_portrait_subject): template
+                # name alone made every building/
+                # document PhotoCard fail as a portrait
+                # (round 3 #7), while a face_none record
+                # must never excuse a DECLARED portrait
+                # (round 2 — forged/stale face_none).
+                # Scope stays the photo templates: a
+                # recorded face behind a chart plate
+                # (E21_58 TimelineChart2) is judged
+                # when detected (clipping/occlusion),
+                # not for absence — the plate may
+                # legitimately cover it.
+                if portrait and shot.get("template") in (
+                        "PhotoCard", "PhotoFull",
+                        "PhotoCollage"):
+                    notes.append(f"advisory: eye_framing {shot['shot_id']} {label}: "
+                                 "no face detected on declared portrait "
+                                 "(face_none advisory, owner ruling 2026-12-20)")
+                continue
+            # frame size: probed ONCE per film (perf
+            # 2026-12-25 — the probe used to run per
+            # sampled frame; the film cannot change
+            # mid-check), same fallback as before.
+            if _film_wh is None:
+                pr = run(["ffprobe", "-v", "error", "-select_streams",
+                          "v:0", "-show_entries",
+                          "stream=width,height",
+                          "-of", "csv=p=0", str(film)])
+                _wh = [x for x in pr.stdout.strip().split(",")
+                       if x]
+                _film_wh = (
+                    float(_wh[0]) if len(_wh) > 1 else 1920,
+                    float(_wh[1]) if len(_wh) > 1 else 1080)
+            width, height = _film_wh
+            # Occluders visible at this sampled frame
+            # (manifest frames are shot-relative at env fps).
+            occluders = []
+            if manifest is not None:
+                fps = float((manifest.get("env") or {})
+                            .get("fps") or 30)
+                occluders = _manifest_occluders(
+                    manifest, shot["shot_id"],
+                    round((t - shot["start"]) * fps),
+                    width, height)
+            # EVERY detected face, not only the largest:
+            # a second, smaller clipped face still clips.
+            for f0 in faces:
+                top = f0["y"] / height
+                eyes = [lm[1] / height for lm in f0.get("landmarks", [])[:2]]
+                if top < EYE_TOP_MARGIN_FRAC or (eyes and min(eyes) < EYE_LINE_MARGIN_FRAC):
+                    fails.append(
+                        f"eye_framing {shot['shot_id']} {label}: face top "
+                        f"{top:.3f}, eye line {min(eyes) if eyes else -1:.3f} "
+                        f"of frame height on FINAL film — eyes/forehead "
+                        f"clipped at top edge (margins "
+                        f"{EYE_TOP_MARGIN_FRAC}/{EYE_LINE_MARGIN_FRAC})")
+                for what, occ_id in face_occlusion_hits(
+                        f0, occluders, width):
+                    fails.append(
+                        f"face_occlusion {shot['shot_id']} "
+                        f"{label}: occluder {occ_id} covers "
+                        f"the {what} on the FINAL film "
+                        f"frame — plate/text over eyes or "
+                        f"mouth never ships")
     if judged == 0:
         # Absence is never a pass (six-gate fix round
         # 2): an empty shotlist / no extracted frame
@@ -2011,21 +2087,32 @@ def main() -> int:
     # on ONE immutable snapshot: the hashed bytes are
     # copied to a private temp file and every leg
     # judges the snapshot.
+    # Phase 2 item 5 (2026-12-26): the hash and the snapshot
+    # are produced in ONE streamed pass of 4 MB blocks — each
+    # block is hashed and written to the snapshot before the
+    # next is read, so the snapshot holds exactly the bytes
+    # the printed hash describes, without ever holding the
+    # whole film in memory (the old read_bytes() spiked by
+    # the film's size).
+    import atexit
+    import tempfile
+    _snap = None
     try:
-        _raw = Path(f).read_bytes()
-        file_sha = hashlib.sha256(_raw).hexdigest()
-    except OSError:
-        _raw = None
-        file_sha = "unreadable"
-    print(f"file_sha256={file_sha}")
-    if _raw is not None:
-        import atexit
-        import tempfile
+        _h = hashlib.sha256()
         _fd, _snap = tempfile.mkstemp(
             prefix="final-gates-", suffix=".mp4")
-        with os.fdopen(_fd, "wb") as _fh:
-            _fh.write(_raw)
-        del _raw
+        with open(f, "rb") as _src, os.fdopen(_fd, "wb") as _fh:
+            for _blk in iter(lambda: _src.read(4 << 20), b""):
+                _h.update(_blk)
+                _fh.write(_blk)
+        file_sha = _h.hexdigest()
+    except OSError:
+        file_sha = "unreadable"
+        if _snap is not None and os.path.exists(_snap):
+            os.unlink(_snap)
+        _snap = None
+    print(f"file_sha256={file_sha}")
+    if _snap is not None:
         atexit.register(
             lambda: os.path.exists(_snap)
             and os.unlink(_snap))
@@ -2057,10 +2144,98 @@ def main() -> int:
         return "timing: " + " ".join(
             f"{k}={v:.1f}s" for k, v in phases.items())
 
-    probe = run(["ffprobe", "-v", "error", "-count_frames",
-                 "-select_streams", "v:0", "-show_entries",
-                 "stream=nb_read_frames,duration",
-                 "-of", "json", f])
+    ss = spec["silence"]
+    bs = spec["black"]
+    parity_max = AV_PARITY_MAX_ABS_S
+    # Phase 2 item 5 (2026-12-26): every leg of the gate is
+    # read-only and independent, so all of them start at
+    # once — the decoded-count probe (-count_frames, the
+    # full decode, now inside the pool instead of before
+    # it), the audio probe, the audio pass, blackdetect,
+    # the media/box-walk leg, the sync-offset leg, AND the
+    # three long legs that used to run one after another at
+    # the end: eye_framing, the advisory checks and the
+    # counter film check. Total subprocess concurrency is
+    # capped at os.cpu_count() (_PROC_SLOTS). Each verdict
+    # is judged below in the original order with the
+    # original fail-closed messages; only the wall time
+    # changes.
+    #
+    # Item (b): silencedetect judges the NARRATION STEM when
+    # --narration-stem is supplied — music bed and room tone
+    # in the mixed film fill a narration gap, so the film
+    # could not show a dead-air run in the voice; without a
+    # stem the mixed film stays the measured source
+    # (fallback unchanged). loudnorm always measures the
+    # delivered film.
+    from concurrent.futures import ThreadPoolExecutor as _TPE
+    _narr = getattr(args, "narration_stem", None)
+    _silence_source = "narration-stem" if _narr else "film"
+    _sil_filter = (f"silencedetect=noise={ss['noise_db']}dB"
+                   f":d={ss['detect_min_s']}")
+    _probe_cmd = ["ffprobe", "-v", "error", "-count_frames",
+                  "-select_streams", "v:0", "-show_entries",
+                  "stream=nb_read_frames,duration",
+                  "-of", "json", f]
+    _aprobe_cmd = ["ffprobe", "-v", "error",
+                   "-select_streams", "a:0", "-show_entries",
+                   "stream=duration", "-of", "json", f]
+    if _narr:
+        _sil_cmd = ["ffmpeg", "-v", "info", "-i", str(_narr),
+                    "-vn", "-af", _sil_filter, "-f", "null", "-"]
+        _loud_cmd = ["ffmpeg", "-v", "info", "-i", f, "-vn",
+                     "-af", "loudnorm=print_format=json",
+                     "-f", "null", "-"]
+    else:
+        # silencedetect and loudnorm read the SAME decoded
+        # film audio, so they run as one -vn filter chain
+        # (silencedetect passes the samples through
+        # unmodified; loudnorm measures its input).
+        _sil_cmd = ["ffmpeg", "-v", "info", "-i", f, "-vn", "-af",
+                    _sil_filter + ",loudnorm=print_format=json",
+                    "-f", "null", "-"]
+        _loud_cmd = None
+    _black_cmd = ["ffmpeg", "-v", "info", "-i", f, "-vf",
+                  f"blackdetect=d={bs['detect_min_s']}"
+                  f":pix_th={bs['pix_th']}",
+                  "-an", "-f", "null", "-"]
+    _eye_mode = None
+    if "eye_framing" in check_ids:
+        if not (args.eye_shotlist and args.eye_pool):
+            _eye_mode = "missing"
+        elif getattr(args, "require_film_checks", False) \
+                and not getattr(args, "eye_manifest", None):
+            _eye_mode = "no-manifest"
+        else:
+            _eye_mode = "run"
+    _legs = _TPE(max_workers=12)
+    _fut = {
+        "probe": _legs.submit(run, _probe_cmd),
+        "aprobe": _legs.submit(run, _aprobe_cmd),
+        "sil": _legs.submit(run, _sil_cmd),
+        "black": _legs.submit(run, _black_cmd),
+        "media": _legs.submit(media_check, f, spec["media"],
+                              parity_max),
+        "advisory": _legs.submit(run_advisory_checks, args,
+                                 args.spec, film=f,
+                                 film_sha256=file_sha)}
+    if _loud_cmd:
+        _fut["loud"] = _legs.submit(run, _loud_cmd)
+    if args.audio_master:
+        _fut["sync"] = _legs.submit(sync_offset_check, f,
+                                    args.audio_master, parity_max)
+    if _eye_mode == "run":
+        _fut["eye"] = _legs.submit(
+            eye_framing_check, f, args.eye_shotlist,
+            args.eye_pool,
+            manifest_path=getattr(args, "eye_manifest", None))
+    if "counter_film" in check_ids:
+        _fut["counter"] = _legs.submit(
+            run_counter_film_check, f,
+            getattr(args, "counter_shotlist", None),
+            getattr(args, "counter_manifest", None))
+
+    probe = _fut["probe"].result()
     pdata = _probe_json(probe, checks["frame_count"],
                         "video probe")
     vstream = (pdata or {}).get("streams") or []
@@ -2072,8 +2247,7 @@ def main() -> int:
         # still judges a stream-less file — a crafted
         # box size must refuse here, not pass unseen
         # behind the probe's early return.
-        _mf, _ = media_check(
-            f, spec["media"], AV_PARITY_MAX_ABS_S)
+        _mf, _ = _fut["media"].result()
         checks["media"].extend(_mf)
         print(f"file={f} frames=?/{args.plan_frames}")
         print(checks_line(checks, check_ids))
@@ -2085,8 +2259,7 @@ def main() -> int:
         # Advisory shadow checks record even on this early
         # blocking failure — the shadow evidence is the
         # point, and it never changes the verdict above.
-        _adv = run_advisory_checks(args, args.spec, film=f,
-                            film_sha256=file_sha)
+        _adv = _fut["advisory"].result()
         print_advisory(_adv)
         _adv_fails = advisory_blocking_fails(
             _adv, getattr(args, "require_film_checks",
@@ -2095,6 +2268,9 @@ def main() -> int:
             print(f"  - {_f}")
         phase("probe")
         print(timing_line())
+        # The legs not judged on this path are not
+        # waited for (their results are never read).
+        _legs.shutdown(wait=False, cancel_futures=True)
         # Only frame_count and media were judged on this
         # path; the receipt names exactly those verdicts
         # (plus advisory), never PASSes for legs that
@@ -2114,9 +2290,7 @@ def main() -> int:
         checks["frame_count"].append(
             f"frame_count {frames} != plan "
             f"{args.plan_frames}")
-    aprobe = run(["ffprobe", "-v", "error",
-                  "-select_streams", "a:0", "-show_entries",
-                  "stream=duration", "-of", "json", f])
+    aprobe = _fut["aprobe"].result()
     adata = _probe_json(aprobe, checks["av_parity"],
                         "audio probe")
     astream = (adata or {}).get("streams") or []
@@ -2125,7 +2299,6 @@ def main() -> int:
         adur = 0.0
     else:
         adur = float(astream[0]["duration"])
-    parity_max = AV_PARITY_MAX_ABS_S
     if abs(adur - vdur) > parity_max:
         checks["av_parity"].append(
             f"audio/video duration parity "
@@ -2133,44 +2306,16 @@ def main() -> int:
             f"(a={adur:.2f} v={vdur:.2f})")
     phase("probe")
 
-    ss = spec["silence"]
-    bs = spec["black"]
-    # Perf (2026-12-25): silencedetect and loudnorm read the
-    # SAME decoded audio, so they run as one -vn filter
-    # chain (silencedetect passes the samples through
-    # unmodified; loudnorm measures its input), and the
-    # read-only legs — that audio pass, blackdetect (-an),
-    # the media/box-walk leg and the sync-offset leg — run
-    # concurrently. Each verdict is then judged below in
-    # the original order with the original fail-closed
-    # messages; only the wall time changes.
-    from concurrent.futures import ThreadPoolExecutor as _TPE
-    _audio_cmd = ["ffmpeg", "-v", "info", "-i", f, "-vn", "-af",
-                  f"silencedetect=noise={ss['noise_db']}dB"
-                  f":d={ss['detect_min_s']},"
-                  "loudnorm=print_format=json",
-                  "-f", "null", "-"]
-    _black_cmd = ["ffmpeg", "-v", "info", "-i", f, "-vf",
-                  f"blackdetect=d={bs['detect_min_s']}"
-                  f":pix_th={bs['pix_th']}",
-                  "-an", "-f", "null", "-"]
-    with _TPE(max_workers=4) as _legs:
-        _fut_audio = _legs.submit(run, _audio_cmd)
-        _fut_black = _legs.submit(run, _black_cmd)
-        _fut_media = _legs.submit(media_check, f, spec["media"],
-                                  parity_max)
-        _fut_sync = (_legs.submit(sync_offset_check, f,
-                                  args.audio_master, parity_max)
-                     if args.audio_master else None)
-        sil = _fut_audio.result()
-        blk_res = _fut_black.result()
-        _media_res = _fut_media.result()
-        _sync_res = _fut_sync.result() if _fut_sync else None
+    sil = _fut["sil"].result()
+    blk_res = _fut["black"].result()
+    _media_res = _fut["media"].result()
+    _sync_res = _fut["sync"].result() if "sync" in _fut else None
     if sil.returncode != 0:
         checks["silence"].append(
             f"silencedetect: ffmpeg exited "
-            f"{sil.returncode}; silence unmeasured, "
-            f"failing closed")
+            f"{sil.returncode}"
+            + (" on the narration stem" if _narr else "")
+            + "; silence unmeasured, failing closed")
         sil_events = []
     else:
         sil_events = re.findall(
@@ -2179,8 +2324,9 @@ def main() -> int:
                if float(x) >= float(ss["fail_run_s"])]
     if bad_sil:
         checks["silence"].append(
-            f"silence runs >= {ss['fail_run_s']} s: "
-            f"{bad_sil}")
+            f"silence runs >= {ss['fail_run_s']} s"
+            + (" in the narration stem" if _narr else "")
+            + f": {bad_sil}")
     phase("silence")
 
     blk = blk_res
@@ -2197,7 +2343,9 @@ def main() -> int:
         blk_events, bs["fail_event_s"]))
     phase("black")
 
-    loud = sil  # the same combined audio pass
+    # the combined audio pass, or the film's own loudnorm
+    # pass when silence judged the narration stem
+    loud = _fut["loud"].result() if "loud" in _fut else sil
     m = None
     if loud.returncode != 0:
         # Unmeasured loudness is catastrophic-shape:
@@ -2264,22 +2412,18 @@ def main() -> int:
         phase("sync_offset")
 
     if "eye_framing" in check_ids:
-        if not (args.eye_shotlist and args.eye_pool):
+        if _eye_mode == "missing":
             checks["eye_framing"].append(
                 "eye_framing: --eye-shotlist and --eye-pool are "
                 "both required; absence is not a pass")
-        elif getattr(args, "require_film_checks", False) \
-                and not getattr(args, "eye_manifest", None):
+        elif _eye_mode == "no-manifest":
             checks["eye_framing"].append(
                 "face_occlusion: --eye-manifest required on "
                 "the render path — eye/mouth occlusion on "
                 "the final film unproven; absence is not "
                 "a pass")
         else:
-            efails, edetail = eye_framing_check(
-                f, args.eye_shotlist, args.eye_pool,
-                manifest_path=getattr(args, "eye_manifest",
-                                      None))
+            efails, edetail = _fut["eye"].result()
             checks["eye_framing"].extend(efails)
             if edetail:
                 print(edetail)
@@ -2289,6 +2433,7 @@ def main() -> int:
     print(f"file={f} frames={frames}/{args.plan_frames} "
           f"vdur={vdur:.2f} adur={adur:.2f} "
           f"silence_events={len(sil_events)} "
+          f"silence_source={_silence_source} "
           f"black_events={len(blk_events)} LUFS={lufs} "
           f"TP={tp} "
           f"vbitrate={mmeas.get('video_bitrate_kbps')}kbps")
@@ -2299,17 +2444,15 @@ def main() -> int:
     # advisory; a blocking-class FAIL (undeclared
     # overlay text) is core and blocks
     # (advisory_blocking_fails).
-    advisory = run_advisory_checks(args, args.spec, film=f,
-                            film_sha256=file_sha)
+    advisory = _fut["advisory"].result()
     phase("advisory")
     print_advisory(advisory)
     if "counter_film" in check_ids:
-        _cf_fails, _cf_detail = run_counter_film_check(
-            f, getattr(args, "counter_shotlist", None),
-            getattr(args, "counter_manifest", None))
+        _cf_fails, _cf_detail = _fut["counter"].result()
         checks["counter_film"].extend(_cf_fails)
         print(f"counter_film: {_cf_detail}")
         phase("counter_film")
+    _legs.shutdown(wait=True)
     # checks line AFTER the counter leg ran, so its
     # PASS/FAIL token is the measured verdict.
     print(checks_line(checks, check_ids))
