@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""E29 delivery spec from narration.md. Respellings delivery-only."""
+import json, re
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[5]
+PKT = ROOT / "docs/ledger/task/e29-bonus-army"
+text = (PKT / "narration.md").read_text()
+p1, p2 = text.split("#[SEAM")
+def clean(s):
+    s = re.sub(r"^#.*$", "", s, flags=re.M)
+    return re.sub(r"\s+", " ", s).strip()
+parts = [clean(p1), clean(p2.split("]", 1)[1])]
+RESPELL = [("Anacostia", "An-a-cost-ee-a"), ("Hushka", "Hoosh-ka"),
+           ("Pelham Glassford", "Pel-am Glass-ford"), ("Wright Patman", "Wright Pat-man"),
+           ("MacArthur", "Mac-Arthur"), ("tear-gas", "tear gas")]
+spec = {"parts": []}
+for i, part in enumerate(parts, 1):
+    d = part
+    for a, b in RESPELL: d = d.replace(a, b)
+    spec["parts"].append({"part": i, "delivery": d, "words": len(part.split())})
+    print(i, len(part.split()), "words", len(d), "chars")
+out = ROOT / "runtime/e29/voice/spec.json"
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(json.dumps(spec, indent=1) + "\n")
+print(out)

@@ -1,0 +1,3943 @@
+{
+ "episode": "E29",
+ "fps": 30,
+ "director_pass": {
+  "chapters": [
+   {
+    "title": "The hook",
+    "question": "Why did the Army attack veterans?",
+    "hero_shot": "E29_01"
+   },
+   {
+    "title": "The tombstone bonus",
+    "question": "What was owed and when?",
+    "hero_shot": "E29_04"
+   },
+   {
+    "title": "The march",
+    "question": "Who came to Washington?",
+    "hero_shot": "E29_30"
+   },
+   {
+    "title": "July 28",
+    "question": "How was the camp cleared?",
+    "hero_shot": "E29_54"
+   },
+   {
+    "title": "Paid nine years early",
+    "question": "When did the money arrive?",
+    "hero_shot": "E29_68"
+   }
+  ],
+  "seam": {
+   "shot_id": "E29_27",
+   "hold_s": 1.62
+  }
+ },
+ "timing_status": "from narration-alignment.json master 551.70s; seam 1.62s; silent EndCard after 1.19s pad",
+ "shots": [
+  {
+   "shot_id": "E29_01",
+   "start": 0.0,
+   "end": 7.9,
+   "duration_s": 7.9,
+   "narration": {
+    "cue_id": "E29_001",
+    "cue_ids": [
+     "E29_001"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 1,
+     "txTo": -1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "TANKS AND TEAR GAS",
+     "subline": "JULY 1932 \u00b7 THE CAMP",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.9
+    }
+   },
+   "asset_id": "e29-c050",
+   "asset": {
+    "file": "c050.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_02",
+   "start": 7.9,
+   "end": 16.28,
+   "duration_s": 8.38,
+   "narration": {
+    "cue_id": "E29_002",
+    "cue_ids": [
+     "E29_002",
+     "E29_003"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "ONE CORRECTION FIRST",
+     "groups": [
+      {
+       "text": "ONE CORRECTION FIRST",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      7.98
+     ],
+     "out": 8.38,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE RECORD, PRECISELY",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "ONE CORRECTION",
+       "sub": "BEFORE IT CAN STAND",
+       "icon": "bank"
+      },
+      {
+       "text": "THE TANKS",
+       "sub": "DID NOT RIDE ALONE",
+       "icon": "bank"
+      },
+      {
+       "text": "TEAR GAS",
+       "sub": "WAS THROWN",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.9,
+      3.02,
+      5.94
+     ],
+     "step_anchors": [
+      {
+       "cue": "E29_002",
+       "word": "correction",
+       "onset_s": 0.9
+      },
+      {
+       "cue": "E29_003",
+       "word": "tanks",
+       "onset_s": 3.02
+      },
+      {
+       "cue": "E29_003",
+       "word": "thrown",
+       "onset_s": 5.94
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.02
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 5.94
+      }
+     ],
+     "out": 8.38
+    }
+   }
+  },
+  {
+   "shot_id": "E29_03",
+   "start": 16.28,
+   "end": 21.64,
+   "duration_s": 5.36,
+   "narration": {
+    "cue_id": "E29_004",
+    "cue_ids": [
+     "E29_004"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "CAVALRY AND INFANTRY",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.36
+    }
+   },
+   "asset_id": "e29-c020",
+   "asset": {
+    "file": "c020.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_04",
+   "start": 21.64,
+   "end": 27.82,
+   "duration_s": 6.18,
+   "narration": {
+    "cue_id": "E29_005",
+    "cue_ids": [
+     "E29_005",
+     "E29_006"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "CERTIFICATES \u00b7 PAYMENT 1945",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.18
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 0.7767,
+    "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
+   },
+   "asset_id": "e29-c007",
+   "asset": {
+    "file": "c007.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_05",
+   "start": 27.82,
+   "end": 33.02,
+   "duration_s": 5.2,
+   "narration": {
+    "cue_id": "E29_007",
+    "cue_ids": [
+     "E29_007"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": 2,
+     "txTo": -1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "THIRTEEN YEARS EARLY",
+     "subline": "WASHINGTON \u00b7 1932",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.2
+    }
+   },
+   "asset_id": "e29-c027",
+   "asset": {
+    "file": "c027.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_06",
+   "start": 33.02,
+   "end": 46.0,
+   "duration_s": 12.98,
+   "narration": {
+    "cue_id": "E29_008",
+    "cue_ids": [
+     "E29_008",
+     "E29_009"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1924",
+      "to": "1945"
+     },
+     "events": [
+      {
+       "from": "1924",
+       "to": "1932",
+       "label": "DEBT ADMITTED",
+       "cue": "E29_008",
+       "anchor": "debt the government admitted",
+       "anchor_onset_s": 0.64,
+       "sync": {
+        "cue": "E29_008",
+        "word": "debt",
+        "onset_s": 0.64
+       },
+       "reveal": [
+        0.64,
+        1.34
+       ]
+      },
+      {
+       "from": "1932",
+       "to": "1932",
+       "label": "BAYONETS AND BURNING",
+       "cue": "E29_008",
+       "anchor": "bayonets, gas, and a burning camp",
+       "anchor_onset_s": 2.54,
+       "sync": {
+        "cue": "E29_008",
+        "word": "bayonets",
+        "onset_s": 2.54
+       },
+       "reveal": [
+        2.54,
+        3.24
+       ]
+      },
+      {
+       "from": "1932",
+       "to": "1932",
+       "label": "BURNING CAMP",
+       "cue": "E29_008",
+       "anchor": "burning camp",
+       "anchor_onset_s": 4.38,
+       "sync": {
+        "cue": "E29_008",
+        "word": "burning",
+        "onset_s": 4.38
+       },
+       "reveal": [
+        4.38,
+        5.08
+       ]
+      },
+      {
+       "from": "1936",
+       "to": "1936",
+       "label": "PAID NINE YEARS EARLY",
+       "cue": "E29_009",
+       "anchor": "paid nine years early",
+       "anchor_onset_s": 8.14,
+       "sync": {
+        "cue": "E29_009",
+        "word": "paid",
+        "onset_s": 8.14
+       },
+       "reveal": [
+        8.14,
+        8.84
+       ]
+      },
+      {
+       "from": "1932",
+       "to": "1932",
+       "label": "GOVERNMENT ADMITTED",
+       "cue": "E29_008",
+       "anchor": "government admitted it owed",
+       "anchor_onset_s": 0.92,
+       "sync": {
+        "cue": "E29_008",
+        "word": "government",
+        "onset_s": 0.92
+       },
+       "reveal": [
+        0.92,
+        1.62
+       ]
+      },
+      {
+       "from": "1936",
+       "to": "1936",
+       "label": "FINALLY PAID",
+       "cue": "E29_009",
+       "anchor": "finally paid",
+       "anchor_onset_s": 7.76,
+       "sync": {
+        "cue": "E29_009",
+        "word": "finally",
+        "onset_s": 7.76
+       },
+       "reveal": [
+        7.76,
+        8.46
+       ]
+      },
+      {
+       "from": "1936",
+       "to": "1936",
+       "label": "ANOTHER VETO",
+       "cue": "E29_009",
+       "anchor": "another president's veto",
+       "anchor_onset_s": 11.04,
+       "sync": {
+        "cue": "E29_009",
+        "word": "veto",
+        "onset_s": 11.04
+       },
+       "reveal": [
+        11.04,
+        11.74
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 12.98
+    },
+    "source": "Adjusted Compensation Acts 1924 \u00b7 1936",
+    "title": {
+     "text": "DEBT ADMITTED \u00b7 PAID 1936",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.98
+    }
+   }
+  },
+  {
+   "shot_id": "E29_07",
+   "start": 46.0,
+   "end": 52.52,
+   "duration_s": 6.52,
+   "narration": {
+    "cue_id": "E29_010",
+    "cue_ids": [
+     "E29_010",
+     "E29_011"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -2,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "THE FIRST WORLD WAR",
+     "subline": "SERVED OVERSEAS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.52
+    }
+   },
+   "asset_id": "e29-c075",
+   "asset": {
+    "file": "c075.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_08",
+   "start": 52.52,
+   "end": 63.9,
+   "duration_s": 11.38,
+   "narration": {
+    "cue_id": "E29_012",
+    "cue_ids": [
+     "E29_012",
+     "E29_013"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "$30 A MONTH \u00b7 PRIVATE'S PAY",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.38
+    },
+    "value": {
+     "text": "$30",
+     "claim": "C21",
+     "reveal": [
+      1.82,
+      2.02
+     ],
+     "out": 11.38,
+     "sync": {
+      "cue": "E29_012",
+      "word": "month"
+     }
+    },
+    "label": {
+     "text": "$30 A MONTH \u00b7 PRIVATE'S PAY",
+     "reveal": [
+      1.82,
+      2.02
+     ],
+     "out": 11.38
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -2,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E29_09",
+   "start": 63.9,
+   "end": 71.82,
+   "duration_s": 7.92,
+   "narration": {
+    "cue_id": "E29_014",
+    "cue_ids": [
+     "E29_014",
+     "E29_015"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 1,
+     "txTo": -1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "CONGRESS LISTENED \u00b7 1924",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.92
+    }
+   },
+   "asset_id": "e29-c028",
+   "asset": {
+    "file": "c028.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_10",
+   "start": 71.82,
+   "end": 76.44,
+   "duration_s": 4.62,
+   "narration": {
+    "cue_id": "E29_016",
+    "cue_ids": [
+     "E29_016"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.08
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 2,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "COOLIDGE VETOED IT",
+     "subline": "A BURDEN ON TAXPAYERS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.62
+    }
+   },
+   "asset_id": "e29-c073",
+   "asset": {
+    "file": "c073.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_11",
+   "start": 76.44,
+   "end": 81.88,
+   "duration_s": 5.44,
+   "narration": {
+    "cue_id": "E29_017",
+    "cue_ids": [
+     "E29_017"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "CONGRESS OVERRRODE HIM",
+     "subline": "LAW \u00b7 19 MAY 1924",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.44
+    }
+   },
+   "asset_id": "e29-c070",
+   "asset": {
+    "file": "c070.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_12",
+   "start": 81.88,
+   "end": 91.96,
+   "duration_s": 10.08,
+   "narration": {
+    "cue_id": "E29_018",
+    "cue_ids": [
+     "E29_018",
+     "E29_019",
+     "E29_020"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "HOME $1/DAY",
+      "value": 1,
+      "valueText": "$1",
+      "claim": "C03"
+     },
+     "after": {
+      "label": "OVERSEAS $1.25/DAY",
+      "value": 1.25,
+      "valueText": "$1.25",
+      "claim": "C03"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.08
+    },
+    "source": "World War Adjusted Compensation Act 1924",
+    "title": {
+     "text": "CREDIT PER DAY OF SERVICE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.08
+    }
+   }
+  },
+  {
+   "shot_id": "E29_13",
+   "start": 91.96,
+   "end": 98.6,
+   "duration_s": 6.64,
+   "narration": {
+    "cue_id": "E29_021",
+    "cue_ids": [
+     "E29_021",
+     "E29_022"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "HOME CAP",
+      "value": 500,
+      "valueText": "$500",
+      "claim": "C03"
+     },
+     "after": {
+      "label": "OVERSEAS CAP",
+      "value": 625,
+      "valueText": "$625",
+      "claim": "C03"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.64
+    },
+    "source": "Adjusted Compensation Act 1924",
+    "title": {
+     "text": "CREDIT CAPS \u00b7 HOME VS OVERSEAS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.64
+    }
+   }
+  },
+  {
+   "shot_id": "E29_14",
+   "start": 98.6,
+   "end": 106.14,
+   "duration_s": 7.54,
+   "narration": {
+    "cue_id": "E29_023",
+    "cue_ids": [
+     "E29_023",
+     "E29_024"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "$50 OR LESS \u00b7 CASH",
+     "subline": "EVERYONE ELSE \u00b7 CERTIFICATE",
+     "claim": "C03",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.54
+    }
+   },
+   "asset_id": "e29-c068",
+   "asset": {
+    "file": "c068.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_15",
+   "start": 106.14,
+   "end": 114.2,
+   "duration_s": 8.06,
+   "narration": {
+    "cue_id": "E29_025",
+    "cue_ids": [
+     "E29_025",
+     "E29_026"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1924",
+      "to": "1945"
+     },
+     "events": [
+      {
+       "from": "1924",
+       "to": "1945",
+       "label": "REDEEMED UNTIL 1945",
+       "cue": "E29_025",
+       "anchor": "redeemed until nineteen forty-five",
+       "anchor_onset_s": 2.217,
+       "sync": {
+        "cue": "E29_025",
+        "word": "redeemed",
+        "onset_s": 2.217
+       },
+       "reveal": [
+        2.217,
+        2.92
+       ]
+      },
+      {
+       "from": "1945",
+       "to": "1945",
+       "label": "BORE INTEREST",
+       "cue": "E29_025",
+       "anchor": "certificate bore interest",
+       "anchor_onset_s": 0.077,
+       "sync": {
+        "cue": "E29_025",
+        "word": "certificate",
+        "onset_s": 0.077
+       },
+       "reveal": [
+        0.077,
+        0.78
+       ]
+      },
+      {
+       "from": "1945",
+       "to": "1945",
+       "label": "DIED FIRST",
+       "cue": "E29_026",
+       "anchor": "veteran died first",
+       "anchor_onset_s": 4.757,
+       "sync": {
+        "cue": "E29_026",
+        "word": "died",
+        "onset_s": 4.757
+       },
+       "reveal": [
+        4.757,
+        5.46
+       ]
+      },
+      {
+       "from": "1945",
+       "to": "1945",
+       "label": "MONEY TO FAMILY",
+       "cue": "E29_026",
+       "anchor": "money went to his family",
+       "anchor_onset_s": 6.097,
+       "sync": {
+        "cue": "E29_026",
+        "word": "money",
+        "onset_s": 6.097
+       },
+       "reveal": [
+        6.097,
+        6.8
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 8.06
+    },
+    "source": "Adjusted service certificates",
+    "title": {
+     "text": "CERTIFICATE DUE 1945",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.06
+    }
+   }
+  },
+  {
+   "shot_id": "E29_16",
+   "start": 114.2,
+   "end": 121.6,
+   "duration_s": 7.4,
+   "narration": {
+    "cue_id": "E29_027",
+    "cue_ids": [
+     "E29_027",
+     "E29_028"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE TOMBSTONE BONUS",
+     "groups": [
+      {
+       "text": "THE TOMBSTONE BONUS",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      7.0
+     ],
+     "out": 7.4,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "WHAT VETERANS CALLED IT",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "BITTER NAME",
+       "sub": "TOMBSTONE BONUS",
+       "icon": "bank"
+      },
+      {
+       "text": "TOMBSTONE BONUS",
+       "sub": "VETERANS CALLED IT",
+       "icon": "bank"
+      },
+      {
+       "text": "DEAD BEFORE PAID",
+       "sub": "MANY SAID SO",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      1.397,
+      2.777,
+      5.177
+     ],
+     "step_anchors": [
+      {
+       "cue": "E29_027",
+       "word": "bitter",
+       "onset_s": 1.397
+      },
+      {
+       "cue": "E29_027",
+       "word": "tombstone",
+       "onset_s": 2.777
+      },
+      {
+       "cue": "E29_028",
+       "word": "dead",
+       "onset_s": 5.177
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.777
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 5.177
+      }
+     ],
+     "out": 7.4
+    }
+   }
+  },
+  {
+   "shot_id": "E29_17",
+   "start": 121.6,
+   "end": 129.24,
+   "duration_s": 7.64,
+   "narration": {
+    "cue_id": "E29_029",
+    "cue_ids": [
+     "E29_029",
+     "E29_030"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "FACE VALUE \u00b7 3.5M CERTIFICATES",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.64
+    },
+    "value": {
+     "text": "$3.6B",
+     "claim": "C05",
+     "reveal": [
+      4.337,
+      4.54
+     ],
+     "out": 7.64,
+     "sync": {
+      "cue": "E29_030",
+      "word": "face"
+     }
+    },
+    "label": {
+     "text": "FACE VALUE \u00b7 3.5M CERTIFICATES",
+     "reveal": [
+      4.337,
+      4.54
+     ],
+     "out": 7.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 1,
+     "txTo": -1,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E29_18",
+   "start": 129.24,
+   "end": 135.98,
+   "duration_s": 6.74,
+   "narration": {
+    "cue_id": "E29_031",
+    "cue_ids": [
+     "E29_031",
+     "E29_032"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 2,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "LOCKED IN A DRAWER",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.74
+    }
+   },
+   "asset_id": "e29-c021",
+   "asset": {
+    "file": "c021.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_19",
+   "start": 135.98,
+   "end": 143.68,
+   "duration_s": 7.7,
+   "narration": {
+    "cue_id": "E29_033",
+    "cue_ids": [
+     "E29_033",
+     "E29_034"
+    ]
+   },
+   "template": "AnimatedLineChart",
+   "props": {
+    "chart": {
+     "reveal": [
+      0.1,
+      5.4
+     ],
+     "out": 7.7,
+     "unit": "%",
+     "points": [
+      {
+       "x": 1929,
+       "label": "1929",
+       "value": 3.2,
+       "valueText": "3.2%",
+       "claim": "C06"
+      },
+      {
+       "x": 1930,
+       "label": "1930",
+       "value": 8.7,
+       "valueText": "8.7%",
+       "claim": "C06"
+      },
+      {
+       "x": 1931,
+       "label": "1931",
+       "value": 15.9,
+       "valueText": "15.9%",
+       "claim": "C06"
+      },
+      {
+       "x": 1932,
+       "label": "1932",
+       "value": 23.6,
+       "valueText": "23.6%",
+       "claim": "C06"
+      }
+     ]
+    },
+    "source": "Bureau of Labor Statistics",
+    "title": {
+     "text": "UNEMPLOYMENT \u00b7 1929 TO 1932",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.7
+    }
+   }
+  },
+  {
+   "shot_id": "E29_20",
+   "start": 143.68,
+   "end": 151.54,
+   "duration_s": 7.86,
+   "narration": {
+    "cue_id": "E29_035",
+    "cue_ids": [
+     "E29_035",
+     "E29_036"
+    ]
+   },
+   "template": "ShareDonut2",
+   "props": {
+    "chart": {
+     "segments": [
+      {
+       "label": "NO JOB",
+       "value": 23.6,
+       "valueText": "23.6%",
+       "claim": "C06"
+      },
+      {
+       "label": "WITH WORK",
+       "value": 76.4,
+       "valueText": "76.4%",
+       "claim": "C06"
+      }
+     ],
+     "total": {
+      "label": "WORKERS 1932",
+      "value": 100,
+      "valueText": "100.0%",
+      "claim": "C06"
+     },
+     "highlight": "NO JOB",
+     "reveal": [
+      0.0,
+      1.5
+     ],
+     "out": 7.86
+    },
+    "source": "BLS unemployment 1932",
+    "title": {
+     "text": "ONE WORKER IN FOUR \u00b7 NO JOB",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.86
+    }
+   }
+  },
+  {
+   "shot_id": "E29_21",
+   "start": 151.54,
+   "end": 159.58,
+   "duration_s": 8.04,
+   "narration": {
+    "cue_id": "E29_037",
+    "cue_ids": [
+     "E29_037",
+     "E29_038"
+    ]
+   },
+   "template": "ShareDonut2",
+   "props": {
+    "chart": {
+     "segments": [
+      {
+       "label": "BORROWABLE",
+       "value": 50,
+       "valueText": "50%",
+       "claim": "C07"
+      },
+      {
+       "label": "STILL LOCKED",
+       "value": 50,
+       "valueText": "50%",
+       "claim": "C07"
+      }
+     ],
+     "total": {
+      "label": "FACE VALUE",
+      "value": 100,
+      "valueText": "100.0%",
+      "claim": "C07"
+     },
+     "highlight": "BORROWABLE",
+     "reveal": [
+      0.0,
+      1.5
+     ],
+     "out": 8.04
+    },
+    "source": "Emergency Adjusted Compensation Act 1931",
+    "title": {
+     "text": "BORROW UP TO 50% \u00b7 1931",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.04
+    }
+   }
+  },
+  {
+   "shot_id": "E29_22",
+   "start": 159.58,
+   "end": 165.94,
+   "duration_s": 6.36,
+   "narration": {
+    "cue_id": "E29_039",
+    "cue_ids": [
+     "E29_039",
+     "E29_040"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "HOOVER VETOED IT TOO",
+     "subline": "OVERRIDDEN NEXT DAY",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.36
+    }
+   },
+   "asset_id": "e29-c039",
+   "asset": {
+    "file": "c039.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_23",
+   "start": 165.94,
+   "end": 175.66,
+   "duration_s": 9.72,
+   "narration": {
+    "cue_id": "E29_041",
+    "cue_ids": [
+     "E29_041",
+     "E29_042",
+     "E29_043"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A LOAN AGAINST YOUR OWN MONEY",
+     "groups": [
+      {
+       "text": "A LOAN AGAINST YOUR OWN MONEY",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      9.32
+     ],
+     "out": 9.72,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "HALF NOW, HALF LOCKED",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "HALF THE BONUS",
+       "sub": "MONTHS OF RENT",
+       "icon": "bank"
+      },
+      {
+       "text": "LOAN AGAINST MONEY",
+       "sub": "STILL A LOAN",
+       "icon": "bank"
+      },
+      {
+       "text": "OTHER HALF LOCKED",
+       "sub": "UNTIL 1945",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.957,
+      3.797,
+      7.337
+     ],
+     "step_anchors": [
+      {
+       "cue": "E29_041",
+       "word": "half",
+       "onset_s": 0.957
+      },
+      {
+       "cue": "E29_042",
+       "word": "loan",
+       "onset_s": 3.797
+      },
+      {
+       "cue": "E29_043",
+       "word": "locked",
+       "onset_s": 7.337
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.797
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 7.337
+      }
+     ],
+     "out": 9.72
+    }
+   }
+  },
+  {
+   "shot_id": "E29_24",
+   "start": 175.66,
+   "end": 183.24,
+   "duration_s": 7.58,
+   "narration": {
+    "cue_id": "E29_044",
+    "cue_ids": [
+     "E29_044",
+     "E29_045"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -2,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "PATMAN WANTED IT NOW",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.58
+    }
+   },
+   "asset_id": "e29-c054",
+   "asset": {
+    "file": "c054.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_25",
+   "start": 183.24,
+   "end": 192.26,
+   "duration_s": 9.02,
+   "narration": {
+    "cue_id": "E29_046",
+    "cue_ids": [
+     "E29_046",
+     "E29_047"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 1,
+     "txTo": -1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "HOOVER'S ANSWER WAS FISCAL",
+     "subline": "NO SPARE BILLIONS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.02
+    }
+   },
+   "asset_id": "e29-c003",
+   "asset": {
+    "file": "c003.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_26",
+   "start": 192.26,
+   "end": 198.54,
+   "duration_s": 6.28,
+   "narration": {
+    "cue_id": "E29_048",
+    "cue_ids": [
+     "E29_048"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "faces": {
+     "aspect": 1.5,
+     "boxes": [
+      {
+       "x0": 0.78,
+       "y0": 0.25,
+       "x1": 0.9,
+       "y1": 0.55
+      }
+     ]
+    },
+    "quote": {
+     "text": "hunger does not wait",
+     "zone": "lower",
+     "reveal": [
+      3.977,
+      4.38
+     ],
+     "out": 6.28
+    },
+    "attribution": {
+     "text": "THE VETERANS' ANSWER \u00b7 1932",
+     "reveal": [
+      3.977,
+      4.38
+     ],
+     "out": 6.28
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 2,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   },
+   "asset_id": "e29-c011",
+   "asset": {
+    "file": "c011.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_27",
+   "start": 198.54,
+   "end": 203.42,
+   "duration_s": 4.88,
+   "narration": {
+    "cue_id": "E29_049",
+    "cue_ids": [
+     "E29_049"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "THIRTEEN MORE YEARS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.88
+    }
+   },
+   "asset_id": "e29-c031",
+   "asset": {
+    "file": "c031.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_28",
+   "start": 203.42,
+   "end": 214.5,
+   "duration_s": 11.08,
+   "narration": {
+    "cue_id": "E29_050",
+    "cue_ids": [
+     "E29_050",
+     "E29_051"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "label": {
+     "text": "PORTLAND TO WASHINGTON",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 11.08
+    },
+    "path": {
+     "points": [
+      [
+       0.14,
+       0.72
+      ],
+      [
+       0.39,
+       0.47
+      ],
+      [
+       0.64,
+       0.58
+      ],
+      [
+       0.86,
+       0.33
+      ]
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 11.08
+    },
+    "pathWindow": {
+     "reveal": [
+      0.05,
+      7.76
+     ],
+     "out": 11.08
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -1,
+     "txTo": 1,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   },
+   "asset_id": "e29-map-route",
+   "asset": {
+    "file": "map-route.jpg"
+   },
+   "credit": "Time and Ledger graphic"
+  },
+  {
+   "shot_id": "E29_29",
+   "start": 214.5,
+   "end": 217.32,
+   "duration_s": 2.82,
+   "narration": {
+    "cue_id": "E29_052",
+    "cue_ids": [
+     "E29_052"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": 2,
+     "txTo": -1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "CONTINGENT AFTER CONTINGENT",
+     "subline": "RIDING FREIGHT EAST",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 2.82
+    }
+   },
+   "asset_id": "e29-c018",
+   "asset": {
+    "file": "c018.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_30",
+   "start": 217.32,
+   "end": 224.06,
+   "duration_s": 6.74,
+   "narration": {
+    "cue_id": "E29_053",
+    "cue_ids": [
+     "E29_053",
+     "E29_054"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "BONUS EXPEDITIONARY FORCE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.74
+    }
+   },
+   "asset_id": "e29-c005",
+   "asset": {
+    "file": "c005.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_31",
+   "start": 224.06,
+   "end": 228.06,
+   "duration_s": 4.0,
+   "narration": {
+    "cue_id": "E29_055",
+    "cue_ids": [
+     "E29_055"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -2,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "SEVENTEEN THOUSAND VETERANS",
+     "subline": "COUNT MOST OFTEN CITED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.0
+    }
+   },
+   "asset_id": "e29-c012",
+   "asset": {
+    "file": "c012.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_32",
+   "start": 228.06,
+   "end": 236.84,
+   "duration_s": 8.78,
+   "narration": {
+    "cue_id": "E29_056",
+    "cue_ids": [
+     "E29_056",
+     "E29_057"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "43,000 PEOPLE \u00b7 17,000 VETERANS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.78
+    },
+    "value": {
+     "text": "43K",
+     "claim": "C09",
+     "reveal": [
+      3.16,
+      3.36
+     ],
+     "out": 8.78,
+     "sync": {
+      "cue": "E29_056",
+      "word": "forty-three"
+     }
+    },
+    "label": {
+     "text": "43,000 PEOPLE \u00b7 17,000 VETERANS",
+     "reveal": [
+      4.0,
+      4.2
+     ],
+     "out": 8.78
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -2,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E29_33",
+   "start": 236.84,
+   "end": 243.12,
+   "duration_s": 6.28,
+   "narration": {
+    "cue_id": "E29_058",
+    "cue_ids": [
+     "E29_058"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 1,
+     "txTo": -1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "TENS OF THOUSANDS CAMPED",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.28
+    }
+   },
+   "asset_id": "e29-c014",
+   "asset": {
+    "file": "c014.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_34",
+   "start": 243.12,
+   "end": 247.7,
+   "duration_s": 4.58,
+   "narration": {
+    "cue_id": "E29_059",
+    "cue_ids": [
+     "E29_059"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "label": {
+     "text": "ANACOSTIA FLATS CAMP",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.58
+    },
+    "path": {
+     "points": [
+      [
+       0.14,
+       0.72
+      ],
+      [
+       0.39,
+       0.47
+      ],
+      [
+       0.64,
+       0.58
+      ],
+      [
+       0.86,
+       0.33
+      ]
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 4.58
+    },
+    "pathWindow": {
+     "reveal": [
+      0.05,
+      3.21
+     ],
+     "out": 4.58
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 2,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   },
+   "asset_id": "e29-map-anacostia",
+   "asset": {
+    "file": "map-anacostia.jpg"
+   },
+   "credit": "Time and Ledger graphic"
+  },
+  {
+   "shot_id": "E29_35",
+   "start": 247.7,
+   "end": 255.46,
+   "duration_s": 7.76,
+   "narration": {
+    "cue_id": "E29_060",
+    "cue_ids": [
+     "E29_060",
+     "E29_061"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "SCRAP LUMBER AND TIN",
+     "subline": "STREETS \u00b7 KITCHENS \u00b7 PARADES",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.76
+    }
+   },
+   "asset_id": "e29-c016",
+   "asset": {
+    "file": "c016.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_36",
+   "start": 255.46,
+   "end": 263.3,
+   "duration_s": 7.84,
+   "narration": {
+    "cue_id": "E29_062",
+    "cue_ids": [
+     "E29_062",
+     "E29_063"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -1,
+     "txTo": 1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "LIVED AND ORGANIZED TOGETHER",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.84
+    }
+   },
+   "asset_id": "e29-c040",
+   "asset": {
+    "file": "c040.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_37",
+   "start": 263.3,
+   "end": 268.02,
+   "duration_s": 4.72,
+   "narration": {
+    "cue_id": "E29_064",
+    "cue_ids": [
+     "E29_064"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": 2,
+     "txTo": -1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "EMPTY BUILDINGS DOWNTOWN",
+     "subline": "SLATED FOR DEMOLITION",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.72
+    }
+   },
+   "asset_id": "e29-c030",
+   "asset": {
+    "file": "c030.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_38",
+   "start": 268.02,
+   "end": 274.4,
+   "duration_s": 6.38,
+   "narration": {
+    "cue_id": "E29_065",
+    "cue_ids": [
+     "E29_065",
+     "E29_066"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "CHIEF PELHAM GLASSFORD",
+     "subline": "UNUSUAL PATIENCE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.38
+    }
+   },
+   "asset_id": "e29-c048",
+   "asset": {
+    "file": "c048.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_39",
+   "start": 274.4,
+   "end": 285.68,
+   "duration_s": 11.28,
+   "narration": {
+    "cue_id": "E29_067",
+    "cue_ids": [
+     "E29_067",
+     "E29_068"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -2,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "DISCIPLINED CAMPS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 11.28
+    }
+   },
+   "asset_id": "e29-c010",
+   "asset": {
+    "file": "c010.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_40",
+   "start": 285.68,
+   "end": 289.92,
+   "duration_s": 4.24,
+   "narration": {
+    "cue_id": "E29_069",
+    "cue_ids": [
+     "E29_069"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -2,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "WAITING FOR CONGRESS",
+     "subline": "CAPITAL HELD ITS BREATH",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.24
+    }
+   },
+   "asset_id": "e29-c024",
+   "asset": {
+    "file": "c024.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_41",
+   "start": 289.92,
+   "end": 297.66,
+   "duration_s": 7.74,
+   "narration": {
+    "cue_id": "E29_070",
+    "cue_ids": [
+     "E29_070",
+     "E29_071"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1932-06",
+      "to": "1932-07"
+     },
+     "events": [
+      {
+       "from": "1932-06",
+       "to": "1932-06",
+       "label": "HOUSE PASSED IT",
+       "cue": "E29_070",
+       "anchor": "house passed",
+       "anchor_onset_s": 2.358,
+       "sync": {
+        "cue": "E29_070",
+        "word": "house",
+        "onset_s": 2.358
+       },
+       "reveal": [
+        2.358,
+        3.06
+       ]
+      },
+      {
+       "from": "1932-06",
+       "to": "1932-06",
+       "label": "VOTE TWO HUNDRED",
+       "cue": "E29_071",
+       "anchor": "vote was two hundred eleven",
+       "anchor_onset_s": 4.218,
+       "sync": {
+        "cue": "E29_071",
+        "word": "vote",
+        "onset_s": 4.218
+       },
+       "reveal": [
+        4.218,
+        4.92
+       ]
+      },
+      {
+       "from": "1932-06",
+       "to": "1932-06",
+       "label": "PATMAN BILL PASSED",
+       "cue": "E29_070",
+       "anchor": "house passed patman's bill",
+       "anchor_onset_s": 2.558,
+       "sync": {
+        "cue": "E29_070",
+        "word": "passed",
+        "onset_s": 2.558
+       },
+       "reveal": [
+        2.558,
+        3.26
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 7.74
+    },
+    "source": "House vote 15 June 1932",
+    "title": {
+     "text": "HOUSE PASSED \u00b7 211 TO 176",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.74
+    }
+   }
+  },
+  {
+   "shot_id": "E29_42",
+   "start": 297.66,
+   "end": 304.22,
+   "duration_s": 6.56,
+   "narration": {
+    "cue_id": "E29_072",
+    "cue_ids": [
+     "E29_072",
+     "E29_073"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 2,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "THOUSANDS OUTSIDE THE CAPITOL",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.56
+    }
+   },
+   "asset_id": "e29-c033",
+   "asset": {
+    "file": "c033.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_43",
+   "start": 304.22,
+   "end": 308.3,
+   "duration_s": 4.08,
+   "narration": {
+    "cue_id": "E29_074",
+    "cue_ids": [
+     "E29_074"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "HOOVER PROMISED A VETO",
+     "subline": "FINANCE COMMITTEE URGED DEFEAT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.08
+    }
+   },
+   "asset_id": "e29-c044",
+   "asset": {
+    "file": "c044.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_44",
+   "start": 308.3,
+   "end": 316.12,
+   "duration_s": 7.82,
+   "narration": {
+    "cue_id": "E29_075",
+    "cue_ids": [
+     "E29_075",
+     "E29_076"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "BILL FAILED 62 TO 18",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.82
+    },
+    "value": {
+     "text": "62",
+     "claim": "C12",
+     "reveal": [
+      1.078,
+      1.28
+     ],
+     "out": 7.82,
+     "sync": {
+      "cue": "E29_075",
+      "word": "failed"
+     }
+    },
+    "label": {
+     "text": "BILL FAILED 62 TO 18",
+     "reveal": [
+      1.078,
+      1.28
+     ],
+     "out": 7.82
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -1,
+     "txTo": 1,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E29_45",
+   "start": 316.12,
+   "end": 319.98,
+   "duration_s": 3.86,
+   "narration": {
+    "cue_id": "E29_077",
+    "cue_ids": [
+     "E29_077"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": 2,
+     "txTo": -1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "WATERS ASKED THEM TO SING",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.86
+    }
+   },
+   "asset_id": "e29-c032",
+   "asset": {
+    "file": "c032.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_46",
+   "start": 319.98,
+   "end": 327.6,
+   "duration_s": 7.62,
+   "narration": {
+    "cue_id": "E29_078",
+    "cue_ids": [
+     "E29_078",
+     "E29_079"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "MANY DRIFTED HOME",
+     "subline": "THOUSANDS STAYED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.62
+    }
+   },
+   "asset_id": "e29-c043",
+   "asset": {
+    "file": "c043.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_47",
+   "start": 327.6,
+   "end": 335.42,
+   "duration_s": 7.82,
+   "narration": {
+    "cue_id": "E29_080",
+    "cue_ids": [
+     "E29_080",
+     "E29_081"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -2,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "PRESSING THEM TO LEAVE",
+     "subline": "DEADLINE EXPIRED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.82
+    }
+   },
+   "asset_id": "e29-c062",
+   "asset": {
+    "file": "c062.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_48",
+   "start": 335.42,
+   "end": 349.84,
+   "duration_s": 14.42,
+   "narration": {
+    "cue_id": "E29_082",
+    "cue_ids": [
+     "E29_082",
+     "E29_083",
+     "E29_084"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "AN ARGUMENT OVER GROUND",
+     "groups": [
+      {
+       "text": "AN ARGUMENT OVER GROUND",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      14.02
+     ],
+     "out": 14.42,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "MONEY, THEN GROUND",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "MONEY TO GROUND",
+       "sub": "ARGUMENT CHANGED",
+       "icon": "bank"
+      },
+      {
+       "text": "BUILDINGS UNSAFE",
+       "sub": "OFFICIALS WARNED",
+       "icon": "bank"
+      },
+      {
+       "text": "WANTED INVISIBLE",
+       "sub": "BEFORE WANTED PAID",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      1.518,
+      6.438,
+      11.638
+     ],
+     "step_anchors": [
+      {
+       "cue": "E29_082",
+       "word": "money",
+       "onset_s": 1.518
+      },
+      {
+       "cue": "E29_083",
+       "word": "unsafe",
+       "onset_s": 6.438
+      },
+      {
+       "cue": "E29_084",
+       "word": "invisible",
+       "onset_s": 11.638
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 6.438
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 11.638
+      }
+     ],
+     "out": 14.42
+    }
+   }
+  },
+  {
+   "shot_id": "E29_49",
+   "start": 349.84,
+   "end": 354.38,
+   "duration_s": 4.54,
+   "narration": {
+    "cue_id": "E29_085",
+    "cue_ids": [
+     "E29_085"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 1,
+     "txTo": -1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "CLEARED BY FORCE",
+     "subline": "UNLIKE A CERTIFICATE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.54
+    }
+   },
+   "asset_id": "e29-c006",
+   "asset": {
+    "file": "c006.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_50",
+   "start": 354.38,
+   "end": 364.5,
+   "duration_s": 10.12,
+   "narration": {
+    "cue_id": "E29_086",
+    "cue_ids": [
+     "E29_086",
+     "E29_087"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 2,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "28 JULY 1932 \u00b7 EVICTION",
+     "subline": "OFFICERS OPENED FIRE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.12
+    }
+   },
+   "asset_id": "e29-c061",
+   "asset": {
+    "file": "c061.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_51",
+   "start": 364.5,
+   "end": 374.88,
+   "duration_s": 10.38,
+   "narration": {
+    "cue_id": "E29_088",
+    "cue_ids": [
+     "E29_088",
+     "E29_089",
+     "E29_090"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "HUSHKA AND CARLSON",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.38
+    }
+   },
+   "asset_id": "e29-c059",
+   "asset": {
+    "file": "c059.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_52",
+   "start": 374.88,
+   "end": 378.9,
+   "duration_s": 4.02,
+   "narration": {
+    "cue_id": "E29_091",
+    "cue_ids": [
+     "E29_091"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -1,
+     "txTo": 1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "HOOVER ORDERED THE ARMY",
+     "subline": "CLEAR THE AREA",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.02
+    }
+   },
+   "asset_id": "e29-c049",
+   "asset": {
+    "file": "c049.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_53",
+   "start": 378.9,
+   "end": 386.56,
+   "duration_s": 7.66,
+   "narration": {
+    "cue_id": "E29_092",
+    "cue_ids": [
+     "E29_092",
+     "E29_093"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": 2,
+     "txTo": -1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "MacARTHUR TOOK COMMAND",
+     "subline": "AIDE \u00b7 DWIGHT EISENHOWER",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.66
+    }
+   },
+   "asset_id": "e29-c038",
+   "asset": {
+    "file": "c038.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_54",
+   "start": 386.56,
+   "end": 394.8,
+   "duration_s": 8.24,
+   "narration": {
+    "cue_id": "E29_094",
+    "cue_ids": [
+     "E29_094",
+     "E29_095"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1932-07-28",
+      "to": "1932-07-29"
+     },
+     "events": [
+      {
+       "from": "1932-07-28",
+       "to": "1932-07-28",
+       "label": "CAVALRY PATTON LED",
+       "cue": "E29_094",
+       "anchor": "cavalry under major george patton led",
+       "anchor_onset_s": 0.05,
+       "sync": {
+        "cue": "E29_094",
+        "word": "cavalry",
+        "onset_s": 0.05
+       },
+       "reveal": [
+        0.05,
+        0.75
+       ]
+      },
+      {
+       "from": "1932-07-28",
+       "to": "1932-07-28",
+       "label": "FIXED BAYONETS",
+       "cue": "E29_095",
+       "anchor": "infantry followed with fixed bayonets",
+       "anchor_onset_s": 4.117,
+       "sync": {
+        "cue": "E29_095",
+        "word": "infantry",
+        "onset_s": 4.117
+       },
+       "reveal": [
+        4.117,
+        4.82
+       ]
+      },
+      {
+       "from": "1932-07-28",
+       "to": "1932-07-28",
+       "label": "GEORGE PATTON",
+       "cue": "E29_094",
+       "anchor": "major george patton",
+       "anchor_onset_s": 0.977,
+       "sync": {
+        "cue": "E29_094",
+        "word": "george",
+        "onset_s": 0.977
+       },
+       "reveal": [
+        0.977,
+        1.68
+       ]
+      },
+      {
+       "from": "1932-07-28",
+       "to": "1932-07-28",
+       "label": "TANKS BROUGHT REAR",
+       "cue": "E29_095",
+       "anchor": "tanks brought up the rear",
+       "anchor_onset_s": 6.217,
+       "sync": {
+        "cue": "E29_095",
+        "word": "tanks",
+        "onset_s": 6.217
+       },
+       "reveal": [
+        6.217,
+        6.92
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 8.24
+    },
+    "source": "National Archives \u00b7 28 July 1932",
+    "title": {
+     "text": "CAVALRY \u00b7 INFANTRY \u00b7 TANKS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.24
+    }
+   }
+  },
+  {
+   "shot_id": "E29_55",
+   "start": 394.8,
+   "end": 402.66,
+   "duration_s": 7.86,
+   "narration": {
+    "cue_id": "E29_096",
+    "cue_ids": [
+     "E29_096",
+     "E29_097"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -2,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "GAS MASKS \u00b7 TEAR GAS",
+     "subline": "FLED THE FUMES",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.86
+    }
+   },
+   "asset_id": "e29-c076",
+   "asset": {
+    "file": "c076.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_56",
+   "start": 402.66,
+   "end": 406.22,
+   "duration_s": 3.56,
+   "narration": {
+    "cue_id": "E29_098",
+    "cue_ids": [
+     "E29_098"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -2,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "SHANTIES SET ON FIRE",
+     "subline": "AS THEY ADVANCED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 3.56
+    }
+   },
+   "asset_id": "e29-c035",
+   "asset": {
+    "file": "c035.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_57",
+   "start": 406.22,
+   "end": 413.28,
+   "duration_s": 7.06,
+   "narration": {
+    "cue_id": "E29_099",
+    "cue_ids": [
+     "E29_099",
+     "E29_100"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "CROSSED ANYWAY AFTER NINE",
+     "groups": [
+      {
+       "text": "CROSSED ANYWAY AFTER NINE",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      6.66
+     ],
+     "out": 7.06,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE BRIDGE ORDER",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "HOOVER SENT WORD",
+       "sub": "DO NOT PURSUE",
+       "icon": "bank"
+      },
+      {
+       "text": "DO NOT PURSUE",
+       "sub": "ACROSS BRIDGE",
+       "icon": "bank"
+      },
+      {
+       "text": "CROSSED ANYWAY",
+       "sub": "AFTER NINE",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.05,
+      3.057,
+      4.397
+     ],
+     "step_anchors": [
+      {
+       "cue": "E29_099",
+       "word": "hoover",
+       "onset_s": 0.05
+      },
+      {
+       "cue": "E29_099",
+       "word": "bridge",
+       "onset_s": 3.057
+      },
+      {
+       "cue": "E29_100",
+       "word": "crossed",
+       "onset_s": 4.397
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.057
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.397
+      }
+     ],
+     "out": 7.06
+    }
+   }
+  },
+  {
+   "shot_id": "E29_58",
+   "start": 413.28,
+   "end": 420.8,
+   "duration_s": 7.52,
+   "narration": {
+    "cue_id": "E29_101",
+    "cue_ids": [
+     "E29_101",
+     "E29_102"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "STILL ARGUED \u00b7 JULY 1932",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.52
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 0.7438,
+    "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
+   },
+   "asset_id": "e29-c046",
+   "asset": {
+    "file": "c046.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_59",
+   "start": 420.8,
+   "end": 424.66,
+   "duration_s": 3.86,
+   "narration": {
+    "cue_id": "E29_103",
+    "cue_ids": [
+     "E29_103"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "CAMP CLEARED AND BURNED",
+     "subline": "ANACOSTIA FLATS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 3.86
+    }
+   },
+   "asset_id": "e29-c051",
+   "asset": {
+    "file": "c051.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_60",
+   "start": 424.66,
+   "end": 431.3,
+   "duration_s": 6.64,
+   "narration": {
+    "cue_id": "E29_104",
+    "cue_ids": [
+     "E29_104",
+     "E29_105"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -1,
+     "txTo": 1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "FAMILIES FLED TO MARYLAND",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.64
+    }
+   },
+   "asset_id": "e29-c034",
+   "asset": {
+    "file": "c034.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_61",
+   "start": 431.3,
+   "end": 440.04,
+   "duration_s": 8.74,
+   "narration": {
+    "cue_id": "E29_106",
+    "cue_ids": [
+     "E29_106",
+     "E29_107"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": 2,
+     "txTo": -1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "BURNING WITHIN SIGHT",
+     "subline": "HOOVER LOST IN NOVEMBER",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.74
+    }
+   },
+   "asset_id": "e29-c058",
+   "asset": {
+    "file": "c058.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_62",
+   "start": 440.04,
+   "end": 455.32,
+   "duration_s": 15.28,
+   "narration": {
+    "cue_id": "E29_108",
+    "cue_ids": [
+     "E29_108",
+     "E29_109",
+     "E29_110"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "WORK AND FOOD OFFERED",
+     "subline": "NOT THE BONUS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 15.28
+    }
+   },
+   "asset_id": "e29-c009",
+   "asset": {
+    "file": "c009.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_63",
+   "start": 455.32,
+   "end": 463.72,
+   "duration_s": 8.4,
+   "narration": {
+    "cue_id": "E29_111",
+    "cue_ids": [
+     "E29_111",
+     "E29_112"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -2,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "MARCHED AGAIN \u00b7 1933",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.4
+    }
+   },
+   "asset_id": "e29-c053",
+   "asset": {
+    "file": "c053.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_64",
+   "start": 463.72,
+   "end": 471.25,
+   "duration_s": 7.53,
+   "narration": {
+    "cue_id": "E29_113",
+    "cue_ids": [
+     "E29_113",
+     "E29_114"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1933",
+      "to": "1936"
+     },
+     "events": [
+      {
+       "from": "1935",
+       "to": "1935",
+       "label": "VETOED BILL 1935",
+       "cue": "E29_113",
+       "anchor": "vetoed a bonus bill",
+       "anchor_onset_s": 0.097,
+       "sync": {
+        "cue": "E29_113",
+        "word": "vetoed",
+        "onset_s": 0.097
+       },
+       "reveal": [
+        0.097,
+        0.8
+       ]
+      },
+      {
+       "from": "1936",
+       "to": "1936",
+       "label": "LEDGER NOT GONE",
+       "cue": "E29_114",
+       "anchor": "ledger had not gone",
+       "anchor_onset_s": 5.455,
+       "sync": {
+        "cue": "E29_114",
+        "word": "ledger",
+        "onset_s": 5.455
+       },
+       "reveal": [
+        5.455,
+        6.16
+       ]
+      },
+      {
+       "from": "1935",
+       "to": "1935",
+       "label": "CONGRESS LET STAND",
+       "cue": "E29_113",
+       "anchor": "congress let that veto stand",
+       "anchor_onset_s": 2.815,
+       "sync": {
+        "cue": "E29_113",
+        "word": "congress",
+        "onset_s": 2.815
+       },
+       "reveal": [
+        2.815,
+        3.51
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 7.53
+    },
+    "source": "Adjusted Compensation Payment Act",
+    "title": {
+     "text": "VETO 1935 \u00b7 LEDGER REMAINED",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.53
+    }
+   }
+  },
+  {
+   "shot_id": "E29_65",
+   "start": 471.25,
+   "end": 479.48,
+   "duration_s": 8.23,
+   "narration": {
+    "cue_id": "E29_115",
+    "cue_ids": [
+     "E29_115",
+     "E29_116"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "PAYMENT ACT \u00b7 JANUARY 1936",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.23
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 1.3632,
+    "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
+   },
+   "asset_id": "e29-c065",
+   "asset": {
+    "file": "c065.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_66",
+   "start": 479.48,
+   "end": 488.98,
+   "duration_s": 9.5,
+   "narration": {
+    "cue_id": "E29_117",
+    "cue_ids": [
+     "E29_117",
+     "E29_118"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "SENATE OVERRIDE 76-19 \u00b7 LAW 1936",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 9.5
+    },
+    "value": {
+     "text": "76",
+     "claim": "C19",
+     "reveal": [
+      2.755,
+      2.96
+     ],
+     "out": 9.5,
+     "sync": {
+      "cue": "E29_117",
+      "word": "seventy-six"
+     }
+    },
+    "label": {
+     "text": "SENATE OVERRIDE 76-19 \u00b7 LAW 1936",
+     "reveal": [
+      5.615,
+      5.82
+     ],
+     "out": 9.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 2,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E29_67",
+   "start": 488.98,
+   "end": 497.38,
+   "duration_s": 8.4,
+   "narration": {
+    "cue_id": "E29_119",
+    "cue_ids": [
+     "E29_119",
+     "E29_120"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "AVERAGE PAID",
+      "value": 580,
+      "valueText": "$580",
+      "claim": "C20"
+     },
+     "after": {
+      "label": "HOME CAP 1924",
+      "value": 500,
+      "valueText": "$500",
+      "claim": "C03"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.4
+    },
+    "source": "Smithsonian \u00b7 June 1936 payments",
+    "title": {
+     "text": "AVERAGE PAYMENT PER MAN",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.4
+    }
+   }
+  },
+  {
+   "shot_id": "E29_68",
+   "start": 497.38,
+   "end": 506.54,
+   "duration_s": 9.16,
+   "narration": {
+    "cue_id": "E29_121",
+    "cue_ids": [
+     "E29_121",
+     "E29_122"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "NEARLY $2B \u00b7 3M VETERANS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 9.16
+    },
+    "value": {
+     "text": "$2B",
+     "claim": "C20",
+     "reveal": [
+      0.915,
+      1.11
+     ],
+     "out": 9.16,
+     "sync": {
+      "cue": "E29_121",
+      "word": "nearly"
+     }
+    },
+    "label": {
+     "text": "NEARLY $2B \u00b7 3M VETERANS",
+     "reveal": [
+      0.915,
+      1.11
+     ],
+     "out": 9.16
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -1,
+     "txTo": 1,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E29_69",
+   "start": 506.54,
+   "end": 516.98,
+   "duration_s": 10.44,
+   "narration": {
+    "cue_id": "E29_123",
+    "cue_ids": [
+     "E29_123",
+     "E29_124"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.15,
+     "scaleTo": 1.02,
+     "txFrom": 2,
+     "txTo": -1,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "FOUR YEARS AFTER THEY DIED",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.44
+    }
+   },
+   "asset_id": "e29-c013",
+   "asset": {
+    "file": "c013.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_70",
+   "start": 516.98,
+   "end": 524.51,
+   "duration_s": 7.53,
+   "narration": {
+    "cue_id": "E29_125",
+    "cue_ids": [
+     "E29_125"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "PAID OVER A PRESIDENT'S VETO",
+     "groups": [
+      {
+       "text": "PAID OVER A PRESIDENT'S VETO",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      7.13
+     ],
+     "out": 7.53,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "TWO VETOES, ONE DEBT",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "PAID IN THE END",
+       "sub": "OVER A VETO",
+       "icon": "bank"
+      },
+      {
+       "text": "PROMISED AT START",
+       "sub": "OVER A VETO",
+       "icon": "bank"
+      },
+      {
+       "text": "BEGINNING PROMISE",
+       "sub": "OVER A VETO",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.375,
+      3.635,
+      4.355
+     ],
+     "step_anchors": [
+      {
+       "cue": "E29_125",
+       "word": "paid",
+       "onset_s": 0.375
+      },
+      {
+       "cue": "E29_125",
+       "word": "promised",
+       "onset_s": 3.635
+      },
+      {
+       "cue": "E29_125",
+       "word": "beginning",
+       "onset_s": 4.355
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.635
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.355
+      }
+     ],
+     "out": 7.53
+    }
+   }
+  },
+  {
+   "shot_id": "E29_71",
+   "start": 524.51,
+   "end": 537.7,
+   "duration_s": 13.19,
+   "narration": {
+    "cue_id": "E29_126",
+    "cue_ids": [
+     "E29_126",
+     "E29_127"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "faces": {
+     "aspect": 1.5,
+     "boxes": [
+      {
+       "x0": 0.78,
+       "y0": 0.25,
+       "x1": 0.9,
+       "y1": 0.55
+      }
+     ]
+    },
+    "quote": {
+     "text": "benefits would be written to start at once",
+     "zone": "lower",
+     "reveal": [
+      4.185,
+      4.58
+     ],
+     "out": 13.19
+    },
+    "attribution": {
+     "text": "THE LESSON \u00b7 NEXT WAR",
+     "reveal": [
+      4.185,
+      4.58
+     ],
+     "out": 13.19
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -2,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   },
+   "asset_id": "e29-c015",
+   "asset": {
+    "file": "c015.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_72",
+   "start": 537.7,
+   "end": 551.7,
+   "duration_s": 14.0,
+   "narration": {
+    "cue_id": "E29_128",
+    "cue_ids": [
+     "E29_128",
+     "E29_129"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -2,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "NEXT \u00b7 CHARLES PONZI",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 14.0
+    }
+   },
+   "asset_id": "e29-c066",
+   "asset": {
+    "file": "c066.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E29_73",
+   "start": 551.7,
+   "end": 556.7,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "PONZI",
+     "subline": "The returns that could not be earned",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.0
+    }
+   },
+   "asset_id": null
+  }
+ ]
+}
