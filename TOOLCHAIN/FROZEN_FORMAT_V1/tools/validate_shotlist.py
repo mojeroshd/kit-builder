@@ -109,7 +109,8 @@ episodes never re-judged):
   * TEMPLATE DIVERSITY (check_template_diversity): PhotoCard/
     PhotoFull at most 70% of non-EndCard shots; at least one
     animated template; any single animated template at most 8
-    uses and at most 25% of non-photo shots; no back-to-back
+    uses (KineticStatement and TimelineChart2 at most 3 each from
+    Episode 30) and at most 25% of non-photo shots; no back-to-back
     KineticStatement; an episode carrying numeric/financial/
     statistical claims (numeric_claim_evidence) uses at least 4
     distinct animated templates
@@ -1925,6 +1926,13 @@ ANIMATED_TEMPLATES = frozenset({
     "TimelineChart2", "NumberCard", "NumberCard2", "DocPage",
     "QuoteCard", "MapShot", "KineticStatement"})
 MOTION_TEMPLATE_MAX_USES = 8
+#: Lowered repetition cap (owner order 2026-12-26): from Episode
+#: 30 KineticStatement and TimelineChart2 are each used at most 3
+#: times per episode. Episode 29 is sealed and keeps the 8-use cap
+#: it was judged under (closed episodes are never re-judged).
+CAPPED_TEMPLATES = ("KineticStatement", "TimelineChart2")
+CAPPED_TEMPLATE_MAX_USES = 3
+CAPPED_TEMPLATE_FROM_EPISODE = 30
 MOTION_TEMPLATE_NONPHOTO_CAP_PCT = 25.0
 NUMERIC_MIN_DISTINCT_ANIMATED = 4
 
@@ -2000,7 +2008,9 @@ def check_template_diversity(v, shots, ep_num,
       1. PhotoCard/PhotoFull shots are at most 70%;
       2. at least one shot uses an animated template;
       3. no single animated template is used more than 8 times
-         or by more than 25% of the non-photo shots;
+         (KineticStatement and TimelineChart2: 3 times from
+         CAPPED_TEMPLATE_FROM_EPISODE) or by more than 25% of the
+         non-photo shots;
       4. no two KineticStatement shots stand back to back;
       5. an episode with numeric/financial/statistical claims
          (numeric_evidence non-empty — numeric_claim_evidence)
@@ -2039,7 +2049,15 @@ def check_template_diversity(v, shots, ep_num,
     non_photo = n - photo
     for tpl in sorted(counts):
         c = counts[tpl]
-        if c > MOTION_TEMPLATE_MAX_USES:
+        if tpl in CAPPED_TEMPLATES \
+                and ep_num >= CAPPED_TEMPLATE_FROM_EPISODE:
+            if c > CAPPED_TEMPLATE_MAX_USES:
+                v.add(f"{era}: {tpl} is used {c} times, over the "
+                      f"{CAPPED_TEMPLATE_MAX_USES}-use cap per "
+                      f"episode for {tpl} (from episode "
+                      f"{CAPPED_TEMPLATE_FROM_EPISODE})",
+                      check_id=cid)
+        elif c > MOTION_TEMPLATE_MAX_USES:
             v.add(f"{era}: {tpl} is used {c} times, over the "
                   f"{MOTION_TEMPLATE_MAX_USES}-use cap per "
                   f"episode for any single animated template",

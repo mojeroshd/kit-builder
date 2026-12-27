@@ -649,6 +649,33 @@ _v = _div(_dseq(["TimelineChart2", "MapShot", "DocPage",
 check("diversity: 8 uses at exactly 25% passes", not _v.findings,
       str(_texts(_v)))
 
+# 3b. lowered cap from Episode 30: KineticStatement and
+# TimelineChart2 at most 3 uses each (E29 sealed keeps 8).
+check("diversity: lowered-cap constants (3 uses from E30)",
+      vs.CAPPED_TEMPLATE_MAX_USES == 3
+      and vs.CAPPED_TEMPLATE_FROM_EPISODE == 30
+      and tuple(vs.CAPPED_TEMPLATES) == (_K, "TimelineChart2"))
+_four30 = ["MapShot", "DocPage", "MoneyFlow2", "ShareDonut2"]
+for _tpl in (_K, "TimelineChart2"):
+    _seq = []
+    for i in range(4):
+        _seq += [_tpl] + _four30 + [_P]
+    _v = _div(_dseq(_seq), ep=30, numeric=["x"])
+    check(f"diversity E30: {_tpl} used 4 times blocks (3-use cap)",
+          any(f"{_tpl} is used 4 times, over the 3-use cap" in x
+              for x in _texts(_v)), str(_texts(_v)))
+    _v = _div(_dseq(_seq[:-6]), ep=30, numeric=["x"])
+    check(f"diversity E30: {_tpl} used 3 times passes",
+          not _v.findings, str(_texts(_v)))
+    _v = _div(_dseq(_seq), ep=29, numeric=["x"])
+    check(f"diversity E29 (sealed): {_tpl} used 4 times keeps 8-use cap",
+          not any("-use cap" in x for x in _texts(_v)),
+          str(_texts(_v)))
+_v = _div(_dseq((["MapShot", "DocPage", "MoneyFlow2", "ShareDonut2"]
+                 * 4)), ep=30, numeric=["x"])
+check("diversity E30: other animated templates keep the 8-use cap",
+      not _v.findings, str(_texts(_v)))
+
 # 4. single template over 25% of non-photo shots.
 _v = _div(_dseq(["TimelineChart2", "MapShot", "TimelineChart2",
                  "DocPage", "TimelineChart2", "MoneyFlow2", _P, _P]),

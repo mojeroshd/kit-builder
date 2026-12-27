@@ -158,7 +158,8 @@ do not touch the music balance.
 
 - Template diversity — over the non-EndCard shots:
   PhotoCard/PhotoFull at most 70%; at least one animated template;
-  any single animated template at most 8 uses per episode and at
+  any single animated template at most 8 uses per episode
+  (KineticStatement and TimelineChart2 at most 3 each from Episode 30) and at
   most 25% of the non-photo shots; never two KineticStatement shots
   back to back; an episode carrying numeric, financial or
   statistical claims uses at least 4 distinct animated templates.
@@ -174,6 +175,21 @@ do not touch the music balance.
   TimelineChart2, NumberCard, NumberCard2, DocPage, QuoteCard,
   MapShot, KineticStatement. BarChart (banned from Episode 13) and
   the superseded originals (refused from Episode 14) never count.
+- Visual plan (owner order 2026-12-26, from Episode 30) — the scene
+  plan draws actively from docs/SCENE-AS-EVENT.md and the full active
+  template library instead of defaulting to flat zooms, hard cuts and
+  3-box chains. Pick by the line's job: the underused animated charts
+  (WaterfallChart2, SlopeChart2, DualLineChart2, MoneyFlow2,
+  TimeBreakdown2, UnitGrid2; also AnimatedLineChart, ShareDonut2,
+  MapShot on a real basemap, QuoteCard); 2.5D depth via
+  `props.parallax` (`tools/prep_parallax.py`) on key hero photos
+  whose mask cleanly separates the subject; `props.diagram` with
+  `layout: 'loop'` or `'web'` (`fray: true` on a broken link or
+  failure) synced to narration beats, not only `chain`;
+  `shot.transition_in` (dissolve/push/wipe) at chapter and section
+  shifts, and a multi-keyframe `props.camera_path` where one photo
+  carries several focal beats; `DocPage` with a `props.passage`
+  highlight band and auto-zoom on real, legible archival documents.
 - Silent EndCard — every episode ends on a silent EndCard: the last
   shot is an EndCard, no EndCard carries cue_ids, and the EndCard
   starts at least 0.8 s after the last spoken word ends in the
