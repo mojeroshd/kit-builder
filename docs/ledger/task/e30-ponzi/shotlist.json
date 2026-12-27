@@ -44,13 +44,13 @@
    "hold_s": 1.62
   }
  },
- "timing_status": "master 514.28s; seam 197.33-198.95s; silent EndCard after last spoken word",
+ "timing_status": "master 528.51s; seam 204.81-206.43s; silent EndCard after last spoken word",
  "shots": [
   {
    "shot_id": "E30_01",
    "start": 0.0,
-   "end": 11.62,
-   "duration_s": 11.62,
+   "end": 11.46,
+   "duration_s": 11.46,
    "narration": {
     "cue_id": "E30_001",
     "cue_ids": [
@@ -79,7 +79,7 @@
       0.1,
       0.8
      ],
-     "out": 11.62
+     "out": 11.46
     }
    },
    "asset_id": "e30-c002",
@@ -90,9 +90,9 @@
   },
   {
    "shot_id": "E30_02",
-   "start": 11.62,
-   "end": 22.52,
-   "duration_s": 10.9,
+   "start": 11.46,
+   "end": 22.74,
+   "duration_s": 11.28,
    "narration": {
     "cue_id": "E30_002",
     "cue_ids": [
@@ -114,9 +114,9 @@
      "zone": "center",
      "reveal": [
       0.05,
-      10.5
+      10.88
      ],
-     "out": 10.9,
+     "out": 11.28,
      "headline": true
     },
     "focal": {
@@ -146,48 +146,48 @@
       }
      ],
      "steps": [
-      1.0,
-      4.0,
-      5.18
+      0.9,
+      3.84,
+      5.06
      ],
      "step_anchors": [
       {
        "cue": "E30_002",
        "word": "corrections",
-       "onset_s": 1.0
+       "onset_s": 0.9
       },
       {
        "cue": "E30_003",
        "word": "headline",
-       "onset_s": 4.0
+       "onset_s": 3.84
       },
       {
        "cue": "E30_003",
        "word": "court",
-       "onset_s": 5.18
+       "onset_s": 5.06
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 4.0
+       "at": 3.84
       },
       {
        "from": 1,
        "to": 2,
-       "at": 5.18
+       "at": 5.06
       }
      ],
-     "out": 10.9
+     "out": 11.28
     }
    }
   },
   {
    "shot_id": "E30_03",
-   "start": 22.52,
-   "end": 27.8,
-   "duration_s": 5.28,
+   "start": 22.74,
+   "end": 28.16,
+   "duration_s": 5.42,
    "narration": {
     "cue_id": "E30_005",
     "cue_ids": [
@@ -202,16 +202,16 @@
       0.1,
       0.4
      ],
-     "out": 5.28
+     "out": 5.42
     },
     "value": {
      "text": "$14.37M",
      "claim": "C01",
      "reveal": [
-      0.72,
-      0.92
+      0.62,
+      0.82
      ],
-     "out": 5.28,
+     "out": 5.42,
      "sync": {
       "cue": "E30_005",
       "word": "notes"
@@ -220,10 +220,10 @@
     "label": {
      "text": "$14.37M NOTES PROMISED",
      "reveal": [
-      0.72,
-      0.92
+      0.62,
+      0.82
      ],
-     "out": 5.28
+     "out": 5.42
     },
     "focal": {
      "x": 0.5,
@@ -241,9 +241,9 @@
   },
   {
    "shot_id": "E30_04",
-   "start": 27.8,
-   "end": 32.64,
-   "duration_s": 4.84,
+   "start": 28.16,
+   "end": 32.96,
+   "duration_s": 4.8,
    "narration": {
     "cue_id": "E30_006",
     "cue_ids": [
@@ -271,7 +271,7 @@
       0.1,
       0.8
      ],
-     "out": 4.84
+     "out": 4.8
     }
    },
    "asset_id": "e30-c074",
@@ -282,9 +282,9 @@
   },
   {
    "shot_id": "E30_05",
-   "start": 32.64,
-   "end": 40.66,
-   "duration_s": 8.02,
+   "start": 32.96,
+   "end": 40.8,
+   "duration_s": 7.84,
    "narration": {
     "cue_id": "E30_007",
     "cue_ids": [
@@ -317,9 +317,9 @@
      },
      "reveal": [
       0.1,
-      6.52
+      6.34
      ],
-     "out": 8.02
+     "out": 7.84
     },
     "source": "Cunningham v. Brown, 265 U.S. 1",
     "title": {
@@ -328,15 +328,15 @@
       0.1,
       0.4
      ],
-     "out": 8.02
+     "out": 7.84
     }
    }
   },
   {
    "shot_id": "E30_06",
-   "start": 40.66,
-   "end": 45.36,
-   "duration_s": 4.7,
+   "start": 40.8,
+   "end": 45.64,
+   "duration_s": 4.84,
    "narration": {
     "cue_id": "E30_009",
     "cue_ids": [
@@ -351,7 +351,7 @@
       0.1,
       0.5
      ],
-     "out": 4.7
+     "out": 4.84
     },
     "camera_move": "push-in",
     "focus": {
@@ -377,8 +377,8 @@
   },
   {
    "shot_id": "E30_07",
-   "start": 45.36,
-   "end": 53.8,
+   "start": 45.64,
+   "end": 54.08,
    "duration_s": 8.44,
    "narration": {
     "cue_id": "E30_010",
@@ -419,9 +419,9 @@
   },
   {
    "shot_id": "E30_08",
-   "start": 53.8,
-   "end": 57.12,
-   "duration_s": 3.32,
+   "start": 54.08,
+   "end": 57.7,
+   "duration_s": 3.62,
    "narration": {
     "cue_id": "E30_012",
     "cue_ids": [
@@ -449,7 +449,7 @@
       0.1,
       0.8
      ],
-     "out": 3.32
+     "out": 3.62
     }
    },
    "asset_id": "e30-c058",
@@ -460,9 +460,9 @@
   },
   {
    "shot_id": "E30_09",
-   "start": 57.12,
-   "end": 61.04,
-   "duration_s": 3.92,
+   "start": 57.7,
+   "end": 61.72,
+   "duration_s": 4.02,
    "narration": {
     "cue_id": "E30_013",
     "cue_ids": [
@@ -489,7 +489,7 @@
       0.1,
       0.5
      ],
-     "out": 3.92
+     "out": 4.02
     }
    },
    "asset_id": "e30-c121",
@@ -500,9 +500,9 @@
   },
   {
    "shot_id": "E30_10",
-   "start": 61.04,
-   "end": 66.5,
-   "duration_s": 5.46,
+   "start": 61.72,
+   "end": 67.86,
+   "duration_s": 6.14,
    "narration": {
     "cue_id": "E30_014",
     "cue_ids": [
@@ -518,16 +518,16 @@
       0.1,
       0.4
      ],
-     "out": 5.46
+     "out": 6.14
     },
     "value": {
      "text": "$2.50",
      "claim": "C02",
      "reveal": [
-      0.82,
-      1.02
+      0.88,
+      1.08
      ],
-     "out": 5.46,
+     "out": 6.14,
      "sync": {
       "cue": "E30_014",
       "word": "landed"
@@ -536,10 +536,10 @@
     "label": {
      "text": "$2.50 LANDED WITH",
      "reveal": [
-      0.82,
-      1.02
+      0.88,
+      1.08
      ],
-     "out": 5.46
+     "out": 6.14
     },
     "focal": {
      "x": 0.5,
@@ -557,9 +557,9 @@
   },
   {
    "shot_id": "E30_11",
-   "start": 66.5,
-   "end": 71.66,
-   "duration_s": 5.16,
+   "start": 67.86,
+   "end": 72.8,
+   "duration_s": 4.94,
    "narration": {
     "cue_id": "E30_016",
     "cue_ids": [
@@ -574,7 +574,7 @@
       0.3,
       1.0
      ],
-     "out": 5.16
+     "out": 4.94
     },
     "path": {
      "points": [
@@ -595,14 +595,14 @@
       0.04,
       0.9
      ],
-     "out": 5.16
+     "out": 4.94
     },
     "pathWindow": {
      "reveal": [
       0.05,
-      3.61
+      3.46
      ],
-     "out": 5.16
+     "out": 4.94
     },
     "camera": {
      "scaleFrom": 1.04,
@@ -621,9 +621,9 @@
   },
   {
    "shot_id": "E30_12",
-   "start": 71.66,
-   "end": 75.52,
-   "duration_s": 3.86,
+   "start": 72.8,
+   "end": 78.42,
+   "duration_s": 5.62,
    "narration": {
     "cue_id": "E30_017",
     "cue_ids": [
@@ -649,7 +649,7 @@
       0.1,
       0.8
      ],
-     "out": 3.86
+     "out": 5.62
     },
     "source": "Smithsonian, In Ponzi We Trust",
     "title": {
@@ -658,15 +658,15 @@
       0.1,
       0.4
      ],
-     "out": 3.86
+     "out": 5.62
     }
    }
   },
   {
    "shot_id": "E30_13",
-   "start": 75.52,
-   "end": 81.48,
-   "duration_s": 5.96,
+   "start": 78.42,
+   "end": 84.62,
+   "duration_s": 6.2,
    "narration": {
     "cue_id": "E30_018",
     "cue_ids": [
@@ -695,7 +695,7 @@
       0.1,
       0.8
      ],
-     "out": 5.96
+     "out": 6.2
     }
    },
    "asset_id": "e30-c081",
@@ -706,9 +706,9 @@
   },
   {
    "shot_id": "E30_14",
-   "start": 81.48,
-   "end": 84.98,
-   "duration_s": 3.5,
+   "start": 84.62,
+   "end": 88.2,
+   "duration_s": 3.58,
    "narration": {
     "cue_id": "E30_020",
     "cue_ids": [
@@ -736,7 +736,7 @@
       0.1,
       0.8
      ],
-     "out": 3.5
+     "out": 3.58
     }
    },
    "asset_id": "e30-c124",
@@ -747,9 +747,9 @@
   },
   {
    "shot_id": "E30_15",
-   "start": 84.98,
-   "end": 88.3,
-   "duration_s": 3.32,
+   "start": 88.2,
+   "end": 91.5,
+   "duration_s": 3.3,
    "narration": {
     "cue_id": "E30_021",
     "cue_ids": [
@@ -776,7 +776,7 @@
       0.1,
       0.5
      ],
-     "out": 3.32
+     "out": 3.3
     }
    },
    "asset_id": "e30-c145",
@@ -787,9 +787,9 @@
   },
   {
    "shot_id": "E30_16",
-   "start": 88.3,
-   "end": 96.92,
-   "duration_s": 8.62,
+   "start": 91.5,
+   "end": 100.96,
+   "duration_s": 9.46,
    "narration": {
     "cue_id": "E30_022",
     "cue_ids": [
@@ -818,7 +818,7 @@
       0.1,
       0.8
      ],
-     "out": 8.62
+     "out": 9.46
     }
    },
    "asset_id": "e30-c020",
@@ -829,9 +829,9 @@
   },
   {
    "shot_id": "E30_17",
-   "start": 96.92,
-   "end": 106.34,
-   "duration_s": 9.42,
+   "start": 100.96,
+   "end": 110.1,
+   "duration_s": 9.14,
    "narration": {
     "cue_id": "E30_024",
     "cue_ids": [
@@ -860,7 +860,7 @@
       0.1,
       0.8
      ],
-     "out": 9.42
+     "out": 9.14
     }
    },
    "asset_id": "e30-c122",
@@ -871,9 +871,9 @@
   },
   {
    "shot_id": "E30_18",
-   "start": 106.34,
-   "end": 114.78,
-   "duration_s": 8.44,
+   "start": 110.1,
+   "end": 118.62,
+   "duration_s": 8.52,
    "narration": {
     "cue_id": "E30_026",
     "cue_ids": [
@@ -901,7 +901,7 @@
       0.1,
       0.5
      ],
-     "out": 8.44
+     "out": 8.52
     }
    },
    "asset_id": "e30-c005",
@@ -912,9 +912,9 @@
   },
   {
    "shot_id": "E30_19",
-   "start": 114.78,
-   "end": 124.1,
-   "duration_s": 9.32,
+   "start": 118.62,
+   "end": 128.0,
+   "duration_s": 9.38,
    "narration": {
     "cue_id": "E30_028",
     "cue_ids": [
@@ -930,7 +930,7 @@
       0.3,
       1.0
      ],
-     "out": 9.32
+     "out": 9.38
     },
     "path": {
      "points": [
@@ -947,14 +947,14 @@
       0.04,
       0.9
      ],
-     "out": 9.32
+     "out": 9.38
     },
     "pathWindow": {
      "reveal": [
       0.05,
-      6.52
+      6.57
      ],
-     "out": 9.32
+     "out": 9.38
     },
     "camera": {
      "scaleFrom": 1.04,
@@ -973,9 +973,9 @@
   },
   {
    "shot_id": "E30_20",
-   "start": 124.1,
-   "end": 132.2,
-   "duration_s": 8.1,
+   "start": 128.0,
+   "end": 136.9,
+   "duration_s": 8.9,
    "narration": {
     "cue_id": "E30_030",
     "cue_ids": [
@@ -1004,7 +1004,7 @@
       0.1,
       0.8
      ],
-     "out": 8.1
+     "out": 8.9
     }
    },
    "asset_id": "e30-c144",
@@ -1015,9 +1015,9 @@
   },
   {
    "shot_id": "E30_21",
-   "start": 132.2,
-   "end": 138.8,
-   "duration_s": 6.6,
+   "start": 136.9,
+   "end": 143.44,
+   "duration_s": 6.54,
    "narration": {
     "cue_id": "E30_032",
     "cue_ids": [
@@ -1033,7 +1033,7 @@
       0.3,
       1.0
      ],
-     "out": 6.6
+     "out": 6.54
     },
     "path": {
      "points": [
@@ -1054,14 +1054,14 @@
       0.04,
       0.9
      ],
-     "out": 6.6
+     "out": 6.54
     },
     "pathWindow": {
      "reveal": [
       0.05,
-      4.62
+      4.58
      ],
-     "out": 6.6
+     "out": 6.54
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -1080,9 +1080,9 @@
   },
   {
    "shot_id": "E30_22",
-   "start": 138.8,
-   "end": 150.82,
-   "duration_s": 12.02,
+   "start": 143.44,
+   "end": 156.2,
+   "duration_s": 12.76,
    "narration": {
     "cue_id": "E30_034",
     "cue_ids": [
@@ -1099,7 +1099,7 @@
       0.3,
       1.0
      ],
-     "out": 12.02
+     "out": 12.76
     },
     "path": {
      "points": [
@@ -1116,14 +1116,14 @@
       0.04,
       0.9
      ],
-     "out": 12.02
+     "out": 12.76
     },
     "pathWindow": {
      "reveal": [
       0.05,
-      8.41
+      8.93
      ],
-     "out": 12.02
+     "out": 12.76
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1142,9 +1142,9 @@
   },
   {
    "shot_id": "E30_23",
-   "start": 150.82,
-   "end": 157.74,
-   "duration_s": 6.92,
+   "start": 156.2,
+   "end": 163.9,
+   "duration_s": 7.7,
    "narration": {
     "cue_id": "E30_037",
     "cue_ids": [
@@ -1165,9 +1165,9 @@
      "zone": "center",
      "reveal": [
       0.05,
-      6.52
+      7.3
      ],
-     "out": 6.92,
+     "out": 7.7,
      "headline": true
     },
     "focal": {
@@ -1197,48 +1197,48 @@
       }
      ],
      "steps": [
-      1.802,
-      3.322,
-      5.002
+      1.582,
+      3.502,
+      5.542
      ],
      "step_anchors": [
       {
        "cue": "E30_037",
        "word": "arbitrage",
-       "onset_s": 1.802
+       "onset_s": 1.582
       },
       {
        "cue": "E30_038",
        "word": "buy",
-       "onset_s": 3.322
+       "onset_s": 3.502
       },
       {
        "cue": "E30_038",
        "word": "redeem",
-       "onset_s": 5.002
+       "onset_s": 5.542
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 3.322
+       "at": 3.502
       },
       {
        "from": 1,
        "to": 2,
-       "at": 5.002
+       "at": 5.542
       }
      ],
-     "out": 6.92
+     "out": 7.7
     }
    }
   },
   {
    "shot_id": "E30_24",
-   "start": 157.74,
-   "end": 164.4,
-   "duration_s": 6.66,
+   "start": 163.9,
+   "end": 170.7,
+   "duration_s": 6.8,
    "narration": {
     "cue_id": "E30_039",
     "cue_ids": [
@@ -1254,16 +1254,16 @@
       0.1,
       0.4
      ],
-     "out": 6.66
+     "out": 6.8
     },
     "value": {
      "text": "$0.06",
      "claim": "C04",
      "reveal": [
-      4.322,
-      4.52
+      4.122,
+      4.32
      ],
-     "out": 6.66,
+     "out": 6.8,
      "sync": {
       "cue": "E30_040",
       "word": "sold"
@@ -1272,10 +1272,10 @@
     "label": {
      "text": "SOLD ONE AT A TIME",
      "reveal": [
-      4.322,
-      4.52
+      4.122,
+      4.32
      ],
-     "out": 6.66
+     "out": 6.8
     },
     "focal": {
      "x": 0.5,
@@ -1293,9 +1293,9 @@
   },
   {
    "shot_id": "E30_25",
-   "start": 164.4,
-   "end": 172.64,
-   "duration_s": 8.24,
+   "start": 170.7,
+   "end": 179.38,
+   "duration_s": 8.68,
    "narration": {
     "cue_id": "E30_041",
     "cue_ids": [
@@ -1316,9 +1316,9 @@
      "zone": "center",
      "reveal": [
       0.05,
-      7.84
+      8.28
      ],
-     "out": 8.24,
+     "out": 8.68,
      "headline": true
     },
     "focal": {
@@ -1348,48 +1348,48 @@
       }
      ],
      "steps": [
-      0.742,
-      3.922,
-      5.622
+      0.782,
+      3.942,
+      5.702
      ],
      "step_anchors": [
       {
        "cue": "E30_041",
        "word": "stamps",
-       "onset_s": 0.742
+       "onset_s": 0.782
       },
       {
        "cue": "E30_041",
        "word": "banknotes",
-       "onset_s": 3.922
+       "onset_s": 3.942
       },
       {
        "cue": "E30_042",
        "word": "world",
-       "onset_s": 5.622
+       "onset_s": 5.702
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 3.922
+       "at": 3.942
       },
       {
        "from": 1,
        "to": 2,
-       "at": 5.622
+       "at": 5.702
       }
      ],
-     "out": 8.24
+     "out": 8.68
     }
    }
   },
   {
    "shot_id": "E30_26",
-   "start": 172.64,
-   "end": 179.6,
-   "duration_s": 6.96,
+   "start": 179.38,
+   "end": 186.9,
+   "duration_s": 7.52,
    "narration": {
     "cue_id": "E30_043",
     "cue_ids": [
@@ -1418,7 +1418,7 @@
       0.1,
       0.8
      ],
-     "out": 6.96
+     "out": 7.52
     }
    },
    "asset_id": "e30-c138",
@@ -1429,9 +1429,9 @@
   },
   {
    "shot_id": "E30_27",
-   "start": 179.6,
-   "end": 187.02,
-   "duration_s": 7.42,
+   "start": 186.9,
+   "end": 194.96,
+   "duration_s": 8.06,
    "narration": {
     "cue_id": "E30_045",
     "cue_ids": [
@@ -1447,16 +1447,16 @@
       0.1,
       0.4
      ],
-     "out": 7.42
+     "out": 8.06
     },
     "value": {
      "text": "$150",
      "claim": "C05",
      "reveal": [
-      1.222,
-      1.42
+      1.282,
+      1.48
      ],
-     "out": 7.42,
+     "out": 8.06,
      "sync": {
       "cue": "E30_045",
       "word": "capital"
@@ -1465,10 +1465,10 @@
     "label": {
      "text": "$150 STARTING CAPITAL",
      "reveal": [
-      1.222,
-      1.42
+      1.282,
+      1.48
      ],
-     "out": 7.42
+     "out": 8.06
     },
     "focal": {
      "x": 0.5,
@@ -1486,9 +1486,9 @@
   },
   {
    "shot_id": "E30_28",
-   "start": 187.02,
-   "end": 194.72,
-   "duration_s": 7.7,
+   "start": 194.96,
+   "end": 202.28,
+   "duration_s": 7.32,
    "narration": {
     "cue_id": "E30_047",
     "cue_ids": [
@@ -1524,7 +1524,7 @@
       0.0,
       1.5
      ],
-     "out": 7.7
+     "out": 7.32
     },
     "source": "Cunningham v. Brown, 265 U.S. 1",
     "title": {
@@ -1533,15 +1533,15 @@
       0.1,
       0.4
      ],
-     "out": 7.7
+     "out": 7.32
     }
    }
   },
   {
    "shot_id": "E30_29",
-   "start": 194.72,
-   "end": 198.95,
-   "duration_s": 4.23,
+   "start": 202.28,
+   "end": 206.43,
+   "duration_s": 4.15,
    "narration": {
     "cue_id": "E30_049",
     "cue_ids": [
@@ -1569,7 +1569,7 @@
       0.1,
       0.8
      ],
-     "out": 4.23
+     "out": 4.15
     }
    },
    "asset_id": "e30-c108",
@@ -1580,9 +1580,9 @@
   },
   {
    "shot_id": "E30_30",
-   "start": 198.95,
-   "end": 205.79,
-   "duration_s": 6.84,
+   "start": 206.43,
+   "end": 212.71,
+   "duration_s": 6.28,
    "narration": {
     "cue_id": "E30_050",
     "cue_ids": [
@@ -1610,7 +1610,7 @@
       0.1,
       0.5
      ],
-     "out": 6.84
+     "out": 6.28
     }
    },
    "asset_id": "e30-c075",
@@ -1621,9 +1621,9 @@
   },
   {
    "shot_id": "E30_31",
-   "start": 205.79,
-   "end": 211.61,
-   "duration_s": 5.82,
+   "start": 212.71,
+   "end": 217.77,
+   "duration_s": 5.06,
    "narration": {
     "cue_id": "E30_052",
     "cue_ids": [
@@ -1651,7 +1651,7 @@
       0.1,
       0.8
      ],
-     "out": 5.82
+     "out": 5.06
     }
    },
    "asset_id": "e30-c043",
@@ -1662,9 +1662,9 @@
   },
   {
    "shot_id": "E30_32",
-   "start": 211.61,
-   "end": 219.61,
-   "duration_s": 8.0,
+   "start": 217.77,
+   "end": 225.69,
+   "duration_s": 7.92,
    "narration": {
     "cue_id": "E30_053",
     "cue_ids": [
@@ -1693,7 +1693,7 @@
       0.1,
       0.8
      ],
-     "out": 8.0
+     "out": 7.92
     }
    },
    "asset_id": "e30-c045",
@@ -1704,9 +1704,9 @@
   },
   {
    "shot_id": "E30_33",
-   "start": 219.61,
-   "end": 227.27,
-   "duration_s": 7.66,
+   "start": 225.69,
+   "end": 233.05,
+   "duration_s": 7.36,
    "narration": {
     "cue_id": "E30_055",
     "cue_ids": [
@@ -1733,7 +1733,7 @@
       0.1,
       0.8
      ],
-     "out": 7.66
+     "out": 7.36
     },
     "source": "Cunningham v. Brown, 265 U.S. 1",
     "title": {
@@ -1742,15 +1742,15 @@
       0.1,
       0.4
      ],
-     "out": 7.66
+     "out": 7.36
     }
    }
   },
   {
    "shot_id": "E30_34",
-   "start": 227.27,
-   "end": 231.17,
-   "duration_s": 3.9,
+   "start": 233.05,
+   "end": 236.83,
+   "duration_s": 3.78,
    "narration": {
     "cue_id": "E30_057",
     "cue_ids": [
@@ -1762,9 +1762,9 @@
     "chart": {
      "reveal": [
       0.1,
-      1.6
+      1.48
      ],
-     "out": 3.9,
+     "out": 3.78,
      "unit": "",
      "points": [
       {
@@ -1797,15 +1797,15 @@
       0.1,
       0.4
      ],
-     "out": 3.9
+     "out": 3.78
     }
    }
   },
   {
    "shot_id": "E30_35",
-   "start": 231.17,
-   "end": 235.17,
-   "duration_s": 4.0,
+   "start": 236.83,
+   "end": 240.85,
+   "duration_s": 4.02,
    "narration": {
     "cue_id": "E30_058",
     "cue_ids": [
@@ -1834,7 +1834,7 @@
       0.1,
       0.8
      ],
-     "out": 4.0
+     "out": 4.02
     }
    },
    "asset_id": "e30-c092",
@@ -1845,9 +1845,9 @@
   },
   {
    "shot_id": "E30_36",
-   "start": 235.17,
-   "end": 241.85,
-   "duration_s": 6.68,
+   "start": 240.85,
+   "end": 247.63,
+   "duration_s": 6.78,
    "narration": {
     "cue_id": "E30_059",
     "cue_ids": [
@@ -1874,7 +1874,7 @@
       0.1,
       0.5
      ],
-     "out": 6.68
+     "out": 6.78
     }
    },
    "asset_id": "e30-c139",
@@ -1885,9 +1885,9 @@
   },
   {
    "shot_id": "E30_37",
-   "start": 241.85,
-   "end": 245.67,
-   "duration_s": 3.82,
+   "start": 247.63,
+   "end": 251.33,
+   "duration_s": 3.7,
    "narration": {
     "cue_id": "E30_060",
     "cue_ids": [
@@ -1902,7 +1902,7 @@
       0.3,
       1.0
      ],
-     "out": 3.82
+     "out": 3.7
     },
     "path": {
      "points": [
@@ -1919,14 +1919,14 @@
       0.04,
       0.9
      ],
-     "out": 3.82
+     "out": 3.7
     },
     "pathWindow": {
      "reveal": [
       0.05,
-      2.67
+      2.59
      ],
-     "out": 3.82
+     "out": 3.7
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -1945,9 +1945,9 @@
   },
   {
    "shot_id": "E30_38",
-   "start": 245.67,
-   "end": 249.43,
-   "duration_s": 3.76,
+   "start": 251.33,
+   "end": 254.85,
+   "duration_s": 3.52,
    "narration": {
     "cue_id": "E30_061",
     "cue_ids": [
@@ -1975,7 +1975,7 @@
       0.1,
       0.8
      ],
-     "out": 3.76
+     "out": 3.52
     }
    },
    "asset_id": "e30-c004",
@@ -1986,9 +1986,9 @@
   },
   {
    "shot_id": "E30_39",
-   "start": 249.43,
-   "end": 252.45,
-   "duration_s": 3.02,
+   "start": 254.85,
+   "end": 258.13,
+   "duration_s": 3.28,
    "narration": {
     "cue_id": "E30_062",
     "cue_ids": [
@@ -2015,7 +2015,7 @@
       0.1,
       0.5
      ],
-     "out": 3.02
+     "out": 3.28
     }
    },
    "asset_id": "e30-c099",
@@ -2026,9 +2026,9 @@
   },
   {
    "shot_id": "E30_40",
-   "start": 252.45,
-   "end": 259.25,
-   "duration_s": 6.8,
+   "start": 258.13,
+   "end": 265.43,
+   "duration_s": 7.3,
    "narration": {
     "cue_id": "E30_063",
     "cue_ids": [
@@ -2046,18 +2046,18 @@
      "text": "he doubled money within three months",
      "zone": "lower",
      "reveal": [
-      2.5,
-      2.9
+      2.56,
+      2.96
      ],
-     "out": 6.8
+     "out": 7.3
     },
     "attribution": {
      "text": "BOSTON POST \u00b7 24 JULY 1920",
      "reveal": [
-      2.5,
-      2.9
+      2.56,
+      2.96
      ],
-     "out": 6.8
+     "out": 7.3
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2076,9 +2076,9 @@
   },
   {
    "shot_id": "E30_41",
-   "start": 259.25,
-   "end": 266.31,
-   "duration_s": 7.06,
+   "start": 265.43,
+   "end": 272.35,
+   "duration_s": 6.92,
    "narration": {
     "cue_id": "E30_065",
     "cue_ids": [
@@ -2108,7 +2108,7 @@
       0.1,
       0.8
      ],
-     "out": 7.06
+     "out": 6.92
     }
    },
    "asset_id": "e30-c102",
@@ -2119,9 +2119,9 @@
   },
   {
    "shot_id": "E30_42",
-   "start": 266.31,
-   "end": 274.57,
-   "duration_s": 8.26,
+   "start": 272.35,
+   "end": 281.47,
+   "duration_s": 9.12,
    "narration": {
     "cue_id": "E30_067",
     "cue_ids": [
@@ -2149,7 +2149,7 @@
       0.1,
       0.5
      ],
-     "out": 8.26
+     "out": 9.12
     }
    },
    "asset_id": "e30-c069",
@@ -2160,9 +2160,9 @@
   },
   {
    "shot_id": "E30_43",
-   "start": 274.57,
-   "end": 281.94,
-   "duration_s": 7.37,
+   "start": 281.47,
+   "end": 287.51,
+   "duration_s": 6.04,
    "narration": {
     "cue_id": "E30_069",
     "cue_ids": [
@@ -2191,7 +2191,7 @@
       0.1,
       0.8
      ],
-     "out": 7.37
+     "out": 6.04
     }
    },
    "asset_id": "e30-c068",
@@ -2202,9 +2202,9 @@
   },
   {
    "shot_id": "E30_44",
-   "start": 281.94,
-   "end": 289.18,
-   "duration_s": 7.24,
+   "start": 287.51,
+   "end": 295.01,
+   "duration_s": 7.5,
    "narration": {
     "cue_id": "E30_071",
     "cue_ids": [
@@ -2233,7 +2233,7 @@
       0.1,
       0.8
      ],
-     "out": 7.24
+     "out": 7.5
     }
    },
    "asset_id": "e30-c147",
@@ -2244,9 +2244,9 @@
   },
   {
    "shot_id": "E30_45",
-   "start": 289.18,
-   "end": 296.16,
-   "duration_s": 6.98,
+   "start": 295.01,
+   "end": 302.19,
+   "duration_s": 7.18,
    "narration": {
     "cue_id": "E30_073",
     "cue_ids": [
@@ -2274,7 +2274,7 @@
       0.1,
       0.5
      ],
-     "out": 6.98
+     "out": 7.18
     }
    },
    "asset_id": "e30-c120",
@@ -2285,9 +2285,9 @@
   },
   {
    "shot_id": "E30_46",
-   "start": 296.16,
-   "end": 304.04,
-   "duration_s": 7.88,
+   "start": 302.19,
+   "end": 309.83,
+   "duration_s": 7.64,
    "narration": {
     "cue_id": "E30_075",
     "cue_ids": [
@@ -2303,16 +2303,16 @@
       0.1,
       0.4
      ],
-     "out": 7.88
+     "out": 7.64
     },
     "value": {
      "text": "160M",
      "claim": "C11",
      "reveal": [
-      4.761,
-      4.96
+      4.358,
+      4.56
      ],
-     "out": 7.88,
+     "out": 7.64,
      "sync": {
       "cue": "E30_076",
       "word": "one"
@@ -2321,10 +2321,10 @@
     "label": {
      "text": "160M COUPONS REQUIRED",
      "reveal": [
-      5.961,
-      6.16
+      5.678,
+      5.88
      ],
-     "out": 7.88
+     "out": 7.64
     },
     "focal": {
      "x": 0.5,
@@ -2342,9 +2342,9 @@
   },
   {
    "shot_id": "E30_47",
-   "start": 304.04,
-   "end": 311.48,
-   "duration_s": 7.44,
+   "start": 309.83,
+   "end": 317.57,
+   "duration_s": 7.74,
    "narration": {
     "cue_id": "E30_077",
     "cue_ids": [
@@ -2360,28 +2360,28 @@
       0.1,
       0.4
      ],
-     "out": 7.44
+     "out": 7.74
     },
     "value": {
      "text": "27K",
      "claim": "C11",
      "reveal": [
-      1.221,
-      1.42
+      2.238,
+      2.44
      ],
-     "out": 7.44,
+     "out": 7.74,
      "sync": {
       "cue": "E30_077",
-      "word": "twenty-seven"
+      "word": "actually"
      }
     },
     "label": {
      "text": "27K COUPONS EXISTED",
      "reveal": [
-      2.621,
-      2.82
+      2.678,
+      2.88
      ],
-     "out": 7.44
+     "out": 7.74
     },
     "focal": {
      "x": 0.5,
@@ -2399,9 +2399,9 @@
   },
   {
    "shot_id": "E30_48",
-   "start": 311.48,
-   "end": 321.34,
-   "duration_s": 9.86,
+   "start": 317.57,
+   "end": 327.35,
+   "duration_s": 9.78,
    "narration": {
     "cue_id": "E30_079",
     "cue_ids": [
@@ -2429,7 +2429,7 @@
       0.1,
       0.5
      ],
-     "out": 9.86
+     "out": 9.78
     }
    },
    "asset_id": "e30-c107",
@@ -2440,9 +2440,9 @@
   },
   {
    "shot_id": "E30_49",
-   "start": 321.34,
-   "end": 328.62,
-   "duration_s": 7.28,
+   "start": 327.35,
+   "end": 334.57,
+   "duration_s": 7.22,
    "narration": {
     "cue_id": "E30_081",
     "cue_ids": [
@@ -2464,15 +2464,15 @@
        "label": "STOP TAKING MONEY",
        "cue": "E30_081",
        "anchor": "stop taking new money",
-       "anchor_onset_s": 2.161,
+       "anchor_onset_s": 2.198,
        "sync": {
         "cue": "E30_081",
         "word": "stop",
-        "onset_s": 2.161
+        "onset_s": 2.198
        },
        "reveal": [
-        2.161,
-        2.86
+        2.198,
+        2.9
        ]
       },
       {
@@ -2481,15 +2481,15 @@
        "label": "BOOKS TO AUDITOR",
        "cue": "E30_082",
        "anchor": "opened his books to a government auditor",
-       "anchor_onset_s": 4.461,
+       "anchor_onset_s": 4.278,
        "sync": {
         "cue": "E30_082",
         "word": "books",
-        "onset_s": 4.461
+        "onset_s": 4.278
        },
        "reveal": [
-        4.461,
-        5.16
+        4.278,
+        4.98
        ]
       }
      ],
@@ -2497,7 +2497,7 @@
       0.1,
       3.0
      ],
-     "out": 7.28
+     "out": 7.22
     },
     "source": "Boston Post, July 1920",
     "title": {
@@ -2506,15 +2506,15 @@
       0.1,
       0.4
      ],
-     "out": 7.28
+     "out": 7.22
     }
    }
   },
   {
    "shot_id": "E30_50",
-   "start": 328.62,
-   "end": 335.48,
-   "duration_s": 6.86,
+   "start": 334.57,
+   "end": 342.07,
+   "duration_s": 7.5,
    "narration": {
     "cue_id": "E30_083",
     "cue_ids": [
@@ -2530,16 +2530,16 @@
       0.1,
       0.4
      ],
-     "out": 6.86
+     "out": 7.5
     },
     "value": {
      "text": "$2M",
      "claim": "C12",
      "reveal": [
-      0.301,
+      0.298,
       0.5
      ],
-     "out": 6.86,
+     "out": 7.5,
      "sync": {
       "cue": "E30_083",
       "word": "paying"
@@ -2548,10 +2548,10 @@
     "label": {
      "text": "PAID IN THREE DAYS",
      "reveal": [
-      3.761,
-      3.96
+      3.858,
+      4.06
      ],
-     "out": 6.86
+     "out": 7.5
     },
     "focal": {
      "x": 0.5,
@@ -2569,9 +2569,9 @@
   },
   {
    "shot_id": "E30_51",
-   "start": 335.48,
-   "end": 340.9,
-   "duration_s": 5.42,
+   "start": 342.07,
+   "end": 347.43,
+   "duration_s": 5.36,
    "narration": {
     "cue_id": "E30_085",
     "cue_ids": [
@@ -2599,7 +2599,7 @@
       0.1,
       0.8
      ],
-     "out": 5.42
+     "out": 5.36
     }
    },
    "asset_id": "e30-c103",
@@ -2610,9 +2610,9 @@
   },
   {
    "shot_id": "E30_52",
-   "start": 340.9,
-   "end": 353.08,
-   "duration_s": 12.18,
+   "start": 347.43,
+   "end": 360.27,
+   "duration_s": 12.84,
    "narration": {
     "cue_id": "E30_086",
     "cue_ids": [
@@ -2629,7 +2629,7 @@
       0.1,
       0.5
      ],
-     "out": 12.18
+     "out": 12.84
     },
     "camera_move": "push-in",
     "focus": {
@@ -2655,9 +2655,9 @@
   },
   {
    "shot_id": "E30_53",
-   "start": 353.08,
-   "end": 359.65,
-   "duration_s": 6.57,
+   "start": 360.27,
+   "end": 366.73,
+   "duration_s": 6.46,
    "narration": {
     "cue_id": "E30_089",
     "cue_ids": [
@@ -2686,7 +2686,7 @@
       0.1,
       0.8
      ],
-     "out": 6.57
+     "out": 6.46
     }
    },
    "asset_id": "e30-c148",
@@ -2697,9 +2697,9 @@
   },
   {
    "shot_id": "E30_54",
-   "start": 359.65,
-   "end": 367.25,
-   "duration_s": 7.6,
+   "start": 366.73,
+   "end": 374.45,
+   "duration_s": 7.72,
    "narration": {
     "cue_id": "E30_091",
     "cue_ids": [
@@ -2727,7 +2727,7 @@
       0.1,
       0.5
      ],
-     "out": 7.6
+     "out": 7.72
     }
    },
    "asset_id": "e30-c076",
@@ -2738,9 +2738,9 @@
   },
   {
    "shot_id": "E30_55",
-   "start": 367.25,
-   "end": 374.73,
-   "duration_s": 7.48,
+   "start": 374.45,
+   "end": 382.01,
+   "duration_s": 7.56,
    "narration": {
     "cue_id": "E30_093",
     "cue_ids": [
@@ -2762,15 +2762,15 @@
        "label": "RECORD PRINTED",
        "cue": "E30_093",
        "anchor": "printed his Montreal prison record",
-       "anchor_onset_s": 1.282,
+       "anchor_onset_s": 1.377,
        "sync": {
         "cue": "E30_093",
         "word": "printed",
-        "onset_s": 1.282
+        "onset_s": 1.377
        },
        "reveal": [
-        1.282,
-        1.98
+        1.377,
+        2.08
        ]
       },
       {
@@ -2779,15 +2779,15 @@
        "label": "COMMISSIONER SEIZED",
        "cue": "E30_094",
        "anchor": "commissioner seized the Hanover Trust",
-       "anchor_onset_s": 4.642,
+       "anchor_onset_s": 4.517,
        "sync": {
         "cue": "E30_094",
         "word": "commissioner",
-        "onset_s": 4.642
+        "onset_s": 4.517
        },
        "reveal": [
-        4.642,
-        5.34
+        4.517,
+        5.22
        ]
       },
       {
@@ -2796,15 +2796,15 @@
        "label": "HANOVER TRUST SEIZED",
        "cue": "E30_094",
        "anchor": "seized the Hanover Trust Company",
-       "anchor_onset_s": 5.022,
+       "anchor_onset_s": 4.857,
        "sync": {
         "cue": "E30_094",
         "word": "seized",
-        "onset_s": 5.022
+        "onset_s": 4.857
        },
        "reveal": [
-        5.022,
-        5.72
+        4.857,
+        5.56
        ]
       }
      ],
@@ -2812,7 +2812,7 @@
       0.1,
       3.0
      ],
-     "out": 7.48
+     "out": 7.56
     },
     "source": "Boston Post / Smithsonian",
     "title": {
@@ -2821,15 +2821,15 @@
       0.1,
       0.4
      ],
-     "out": 7.48
+     "out": 7.56
     }
    }
   },
   {
    "shot_id": "E30_56",
-   "start": 374.73,
-   "end": 386.13,
-   "duration_s": 11.4,
+   "start": 382.01,
+   "end": 394.87,
+   "duration_s": 12.86,
    "narration": {
     "cue_id": "E30_095",
     "cue_ids": [
@@ -2846,16 +2846,16 @@
       0.1,
       0.4
      ],
-     "out": 11.4
+     "out": 12.86
     },
     "value": {
      "text": "$61",
      "claim": "C15",
      "reveal": [
-      0.882,
-      1.08
+      0.957,
+      1.16
      ],
-     "out": 11.4,
+     "out": 12.86,
      "sync": {
       "cue": "E30_095",
       "word": "debts"
@@ -2864,10 +2864,10 @@
     "label": {
      "text": "COUPONS FOUND",
      "reveal": [
-      4.042,
-      4.24
+      4.577,
+      4.78
      ],
-     "out": 11.4
+     "out": 12.86
     },
     "focal": {
      "x": 0.5,
@@ -2885,9 +2885,9 @@
   },
   {
    "shot_id": "E30_57",
-   "start": 386.13,
-   "end": 393.91,
-   "duration_s": 7.78,
+   "start": 394.87,
+   "end": 403.07,
+   "duration_s": 8.2,
    "narration": {
     "cue_id": "E30_098",
     "cue_ids": [
@@ -2915,7 +2915,7 @@
       0.1,
       0.5
      ],
-     "out": 7.78
+     "out": 8.2
     }
    },
    "asset_id": "e30-c000",
@@ -2926,9 +2926,9 @@
   },
   {
    "shot_id": "E30_58",
-   "start": 393.91,
-   "end": 400.43,
-   "duration_s": 6.52,
+   "start": 403.07,
+   "end": 409.87,
+   "duration_s": 6.8,
    "narration": {
     "cue_id": "E30_100",
     "cue_ids": [
@@ -2964,7 +2964,7 @@
       0.0,
       1.5
      ],
-     "out": 6.52
+     "out": 6.8
     },
     "source": "Smithsonian, In Ponzi We Trust",
     "title": {
@@ -2973,15 +2973,15 @@
       0.1,
       0.4
      ],
-     "out": 6.52
+     "out": 6.8
     }
    }
   },
   {
    "shot_id": "E30_59",
-   "start": 400.43,
-   "end": 405.71,
-   "duration_s": 5.28,
+   "start": 409.87,
+   "end": 415.51,
+   "duration_s": 5.64,
    "narration": {
     "cue_id": "E30_102",
     "cue_ids": [
@@ -3009,7 +3009,7 @@
       0.1,
       0.8
      ],
-     "out": 5.28
+     "out": 5.64
     }
    },
    "asset_id": "e30-c071",
@@ -3020,9 +3020,9 @@
   },
   {
    "shot_id": "E30_60",
-   "start": 405.71,
-   "end": 415.23,
-   "duration_s": 9.52,
+   "start": 415.51,
+   "end": 425.21,
+   "duration_s": 9.7,
    "narration": {
     "cue_id": "E30_103",
     "cue_ids": [
@@ -3049,7 +3049,7 @@
       0.1,
       0.8
      ],
-     "out": 9.52
+     "out": 9.7
     },
     "source": "Cunningham v. Brown, 265 U.S. 1",
     "title": {
@@ -3058,15 +3058,15 @@
       0.1,
       0.4
      ],
-     "out": 9.52
+     "out": 9.7
     }
    }
   },
   {
    "shot_id": "E30_61",
-   "start": 415.23,
-   "end": 422.51,
-   "duration_s": 7.28,
+   "start": 425.21,
+   "end": 435.97,
+   "duration_s": 10.76,
    "narration": {
     "cue_id": "E30_105",
     "cue_ids": [
@@ -3095,7 +3095,7 @@
       0.1,
       0.8
      ],
-     "out": 7.28
+     "out": 10.76
     }
    },
    "asset_id": "e30-c084",
@@ -3106,9 +3106,9 @@
   },
   {
    "shot_id": "E30_62",
-   "start": 422.51,
-   "end": 430.07,
-   "duration_s": 7.56,
+   "start": 435.97,
+   "end": 441.81,
+   "duration_s": 5.84,
    "narration": {
     "cue_id": "E30_107",
     "cue_ids": [
@@ -3137,18 +3137,18 @@
      "text": "Equality is equity,",
      "zone": "lower",
      "reveal": [
-      3.122,
-      3.52
+      2.937,
+      3.34
      ],
-     "out": 7.56
+     "out": 5.84
     },
     "attribution": {
      "text": "TAFT \u00b7 1924",
      "reveal": [
-      3.122,
-      3.52
+      2.937,
+      3.34
      ],
-     "out": 7.56
+     "out": 5.84
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -3167,9 +3167,9 @@
   },
   {
    "shot_id": "E30_63",
-   "start": 430.07,
-   "end": 437.98,
-   "duration_s": 7.91,
+   "start": 441.81,
+   "end": 451.06,
+   "duration_s": 9.25,
    "narration": {
     "cue_id": "E30_109",
     "cue_ids": [
@@ -3191,15 +3191,15 @@
        "label": "PULITZER PRIZE",
        "cue": "E30_109",
        "anchor": "won the nineteen twenty-one Pulitzer Prize",
-       "anchor_onset_s": 0.702,
+       "anchor_onset_s": 1.977,
        "sync": {
         "cue": "E30_109",
         "word": "won",
-        "onset_s": 0.702
+        "onset_s": 1.977
        },
        "reveal": [
-        0.702,
-        1.4
+        1.977,
+        2.68
        ]
       },
       {
@@ -3208,15 +3208,15 @@
        "label": "PUBLIC SERVICE",
        "cue": "E30_109",
        "anchor": "Pulitzer Prize for Public Service",
-       "anchor_onset_s": 2.782,
+       "anchor_onset_s": 4.377,
        "sync": {
         "cue": "E30_109",
         "word": "public",
-        "onset_s": 2.782
+        "onset_s": 4.377
        },
        "reveal": [
-        2.782,
-        3.48
+        4.377,
+        5.08
        ]
       },
       {
@@ -3225,15 +3225,15 @@
        "label": "EXPOSING OPERATION",
        "cue": "E30_110",
        "anchor": "exposing the operation",
-       "anchor_onset_s": 4.592,
+       "anchor_onset_s": 5.895,
        "sync": {
         "cue": "E30_110",
         "word": "exposing",
-        "onset_s": 4.592
+        "onset_s": 5.895
        },
        "reveal": [
-        4.592,
-        5.29
+        5.895,
+        6.59
        ]
       }
      ],
@@ -3241,7 +3241,7 @@
       0.1,
       3.0
      ],
-     "out": 7.91
+     "out": 9.25
     },
     "source": "Pulitzer Prizes, Boston Post 1921",
     "title": {
@@ -3250,15 +3250,15 @@
       0.1,
       0.4
      ],
-     "out": 7.91
+     "out": 9.25
     }
    }
   },
   {
    "shot_id": "E30_64",
-   "start": 437.98,
-   "end": 443.9,
-   "duration_s": 5.92,
+   "start": 451.06,
+   "end": 457.23,
+   "duration_s": 6.17,
    "narration": {
     "cue_id": "E30_111",
     "cue_ids": [
@@ -3287,7 +3287,7 @@
       0.1,
       0.8
      ],
-     "out": 5.92
+     "out": 6.17
     }
    },
    "asset_id": "e30-c013",
@@ -3298,9 +3298,9 @@
   },
   {
    "shot_id": "E30_65",
-   "start": 443.9,
-   "end": 457.26,
-   "duration_s": 13.36,
+   "start": 457.23,
+   "end": 470.44,
+   "duration_s": 13.21,
    "narration": {
     "cue_id": "E30_113",
     "cue_ids": [
@@ -3331,7 +3331,7 @@
       0.1,
       0.8
      ],
-     "out": 13.36
+     "out": 13.21
     }
    },
    "asset_id": "e30-c082",
@@ -3342,9 +3342,9 @@
   },
   {
    "shot_id": "E30_66",
-   "start": 457.26,
-   "end": 461.48,
-   "duration_s": 4.22,
+   "start": 470.44,
+   "end": 474.44,
+   "duration_s": 4.0,
    "narration": {
     "cue_id": "E30_117",
     "cue_ids": [
@@ -3371,7 +3371,7 @@
       0.1,
       0.5
      ],
-     "out": 4.22
+     "out": 4.0
     }
    },
    "asset_id": "e30-c027",
@@ -3382,9 +3382,9 @@
   },
   {
    "shot_id": "E30_67",
-   "start": 461.48,
-   "end": 464.46,
-   "duration_s": 2.98,
+   "start": 474.44,
+   "end": 478.17,
+   "duration_s": 3.73,
    "narration": {
     "cue_id": "E30_118",
     "cue_ids": [
@@ -3412,7 +3412,7 @@
       0.1,
       0.8
      ],
-     "out": 2.98
+     "out": 3.73
     }
    },
    "asset_id": "e30-c150",
@@ -3423,9 +3423,9 @@
   },
   {
    "shot_id": "E30_68",
-   "start": 464.46,
-   "end": 473.26,
-   "duration_s": 8.8,
+   "start": 478.17,
+   "end": 486.82,
+   "duration_s": 8.65,
    "narration": {
     "cue_id": "E30_119",
     "cue_ids": [
@@ -3454,7 +3454,7 @@
       0.1,
       0.8
      ],
-     "out": 8.8
+     "out": 8.65
     }
    },
    "asset_id": "e30-c030",
@@ -3465,9 +3465,9 @@
   },
   {
    "shot_id": "E30_69",
-   "start": 473.26,
-   "end": 480.5,
-   "duration_s": 7.24,
+   "start": 486.82,
+   "end": 494.35,
+   "duration_s": 7.53,
    "narration": {
     "cue_id": "E30_121",
     "cue_ids": [
@@ -3495,7 +3495,7 @@
       0.1,
       0.5
      ],
-     "out": 7.24
+     "out": 7.53
     }
    },
    "asset_id": "e30-c130",
@@ -3506,9 +3506,9 @@
   },
   {
    "shot_id": "E30_70",
-   "start": 480.5,
-   "end": 493.58,
-   "duration_s": 13.08,
+   "start": 494.35,
+   "end": 507.93,
+   "duration_s": 13.58,
    "narration": {
     "cue_id": "E30_123",
     "cue_ids": [
@@ -3536,7 +3536,7 @@
       0.1,
       0.8
      ],
-     "out": 13.08
+     "out": 13.58
     },
     "source": "Smithsonian, In Ponzi We Trust",
     "title": {
@@ -3545,15 +3545,15 @@
       0.1,
       0.4
      ],
-     "out": 13.08
+     "out": 13.58
     }
    }
   },
   {
    "shot_id": "E30_71",
-   "start": 493.58,
-   "end": 502.28,
-   "duration_s": 8.7,
+   "start": 507.93,
+   "end": 517.5,
+   "duration_s": 9.57,
    "narration": {
     "cue_id": "E30_126",
     "cue_ids": [
@@ -3566,9 +3566,9 @@
     "chart": {
      "reveal": [
       0.1,
-      6.4
+      7.27
      ],
-     "out": 8.7,
+     "out": 9.57,
      "unit": "",
      "points": [
       {
@@ -3601,15 +3601,15 @@
       0.1,
       0.4
      ],
-     "out": 8.7
+     "out": 9.57
     }
    }
   },
   {
    "shot_id": "E30_72",
-   "start": 502.28,
-   "end": 514.28,
-   "duration_s": 12.0,
+   "start": 517.5,
+   "end": 528.51,
+   "duration_s": 11.01,
    "narration": {
     "cue_id": "E30_128",
     "cue_ids": [
@@ -3637,7 +3637,7 @@
       0.1,
       0.5
      ],
-     "out": 12.0
+     "out": 11.01
     }
    },
    "asset_id": "e30-c077",
@@ -3648,8 +3648,8 @@
   },
   {
    "shot_id": "E30_73",
-   "start": 514.28,
-   "end": 519.28,
+   "start": 528.51,
+   "end": 533.51,
    "duration_s": 5.0,
    "narration": {
     "cue_ids": []

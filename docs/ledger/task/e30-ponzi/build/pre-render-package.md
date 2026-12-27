@@ -128,3 +128,8 @@ on all72 sheets; fix round may need plate/camera tweaks before render.
   caption + resolution-limited E30_15/48/53); zoom-framing core FAIL
   (E30_01/32/36/53/57/62/67/69); endcard NOT_NEXT_IN_QUEUE advisory E30_72;
   first_reveal advisory. Exit 1, no record written. NO render, NO upload.
+
+## Quota-reset resume (2026-12-27)
+- Narration pairs completed after 429 reset: P2A 319.88s, P1B 204.81s, P2B 333.53s (journal). Chosen closest pair P1B+P2A; P1A rejected (ASR heard '50 million returns'), P2B rejected (pace/LUFS + stutter).
+- Master 528.51s sha256 a9f41beb41fb79d8dbac482e041804374539f1665a5f4d566a6cfe087111dc6a; MP3 c2c0e12d7edf33a35e3013d294ca2dd50d177ed1dc832d0446a4d61101164a47; seam 204.81-206.43s; last word 526.23s. ASR zero prompt-leak, alignment/captions resealed, shotlist timing rebuilt, stills 219 re-rendered, all72 sheets regenerated+viewed.
+- Preflight production: PASS asr-binding, validator, layout 1080+540, geometry, word-sync, assembly, window-gates, chart-plate-margin, photo-motion, spec-parity, stills-pack, audio-denylist. OPEN: face-overlap 13 (E30_67 caption + resolution-limited E30_15/48/53), zoom-framing core (E30_01/32/36/53/57/62/69), endcard NOT_NEXT_IN_QUEUE advisory E30_72, first_reveal advisory. Exit 1, no record. STOP for 4-account pre-render re-review; NO render/upload.

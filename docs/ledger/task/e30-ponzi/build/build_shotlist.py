@@ -158,7 +158,7 @@ add(69,70,"PhotoCard","c068.jpg",title="BUYING A MAN'S WORD",sub="NOT POSTAL COU
 add(71,72,"PhotoCard","c147.jpg",title="THE POST TURNED",sub="ACTING PUBLISHER GROZIER")
 add(73,74,"PhotoCard","c120.jpg",title="CLARENCE BARRON",sub="FINANCIAL WRITER · CONSULTED")
 add(75,76,"NumberCard2",None,value="160M",claim="C11",label="160M COUPONS REQUIRED",sync=(76,"one"))
-add(77,78,"NumberCard2",None,value="27K",claim="C11",label="27K COUPONS EXISTED",sync=(77,"twenty-seven"))
+add(77,78,"NumberCard2",None,value="27K",claim="C11",label="27K COUPONS EXISTED",sync=(77,"actually"))  # twenty-seven token is an untimed alignment hole in the resealed master
 add(79,80,"PhotoCard","c005.jpg",title="HIS OWN MONEY IN A BANK",sub="ORDINARY BANK INTEREST")
 add(81,82,"TimelineChart2",None,title="JULY 1920 · THE CHECK",source="Boston Post, July 1920",
     axis=("1920-07","1920-09"),events=[("1920-07","1920-08","STOP TAKING MONEY",81,"stop","stop taking new money"),("1920-07","1920-09","BOOKS TO AUDITOR",82,"books","opened his books to a government auditor")])
@@ -312,7 +312,10 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
                    "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
     elif template=="NumberCard2":
         cue_n,word=spec["sync"]; o=onset(f"E30_{cue_n:03d}",word,start) or 0.35
-        lab_words=[w.lower() for w in re.findall(r"[A-Za-z]+",spec["label"])]
+        # label reveal binds a content word, never a stopword (E30_50:
+        # 'in' onset pulled PAID IN THREE DAYS 0.78s before 'paid')
+        lab_words=[w.lower() for w in re.findall(r"[A-Za-z]+",spec["label"])
+                   if w.lower() not in ("in","at","a","the","of","per","on","to","with")]
         lab_onsets=[x for k in range(a,b+1) for w in lab_words if (x:=onset(f"E30_{k:03d}",w,start)) is not None]
         lab_reveal=min([x for x in lab_onsets if x>=o],default=o)
         pr.update({"caption":{"text":spec["label"],"reveal":[0.1,0.4],"out":dur},
@@ -371,7 +374,8 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
                    "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
     shots.append(shot)
 
-total=json.load(open(PKT/"build/alignment-cues.json"))["master_duration_s"]
+_align_doc=json.load(open(PKT/"build/alignment-cues.json"))
+total=_align_doc["master_duration_s"]; seam=_align_doc["seam_s"]
 shots.append({"shot_id":f"E30_{len(shots)+1:02d}","start":total,"end":round(total+5.0,2),
               "duration_s":5.0,"narration":{"cue_ids":[]},"template":"EndCard",
               "props":{"card":{"kicker":"NEXT","title":"PLAZA ACCORD",
@@ -387,7 +391,7 @@ doc={"episode":"E30","fps":30,
          {"title":"August","question":"How fast did it collapse?","hero_shot":"E30_55"},
          {"title":"Prison, deportation, a name","question":"What remained?","hero_shot":"E30_68"}],
          "seam":{"shot_id":"E30_29","hold_s":1.62}},
-     "timing_status":f"master {total}s; seam 197.33-198.95s; silent EndCard after last spoken word",
+     "timing_status":f"master {total}s; seam {seam[0]}-{seam[1]}s; silent EndCard after last spoken word",
      "shots":shots}
 (PKT/"shotlist.json").write_text(json.dumps(doc,indent=1)+"\n")
 (PKT/"pool.json").write_text(json.dumps({"assets":pool},indent=1)+"\n")
