@@ -32,15 +32,15 @@ assets_dir = RT / "assets"; assets_dir.mkdir(parents=True, exist_ok=True)
 CROPS = {  # viewed on pool contact sheets
  "c002.jpg": (0.06, 0.03, 0.94, 0.97), "c074.jpg": (0.04, 0.03, 0.96, 0.97),
  "c119.jpg": (0.05, 0.03, 0.95, 0.97), "c120.jpg": (0.05, 0.03, 0.95, 0.97),
- "c083.jpg": (0.03, 0.03, 0.97, 0.97), "c084.jpg": (0.03, 0.03, 0.97, 0.97),
+ "c083.jpg": (0.03, 0.03, 0.97, 0.97), "c084.jpg": (0.42, 0.28, 0.58, 0.72), "c139.jpg": (0.0, 0.0, 0.55, 1.0),
  "c085.jpg": (0.03, 0.03, 0.97, 0.97), "c077.jpg": (0.03, 0.03, 0.97, 0.97),
  "c081.jpg": (0.04, 0.03, 0.96, 0.97), "c123.jpg": (0.03, 0.06, 0.97, 0.94),
  "c124.jpg": (0.03, 0.06, 0.97, 0.94), "c046.jpg": (0.03, 0.02, 0.97, 0.98),
  "c047.jpg": (0.03, 0.02, 0.97, 0.98), "c017.jpg": (0.03, 0.02, 0.97, 0.98),
  "c114.jpg": (0.05, 0.03, 0.95, 0.97), "c036.jpg": (0.02, 0.02, 0.98, 0.98),
- "c020.jpg": (0.03, 0.02, 0.97, 0.98), "c130.jpg": (0.02, 0.02, 0.98, 0.98), "c107.jpg": (0.35,0.02,0.92,0.98), "c149.jpg": (0.0,0.0,1.0,0.88), "c150.jpg": (0.0,0.0,1.0,0.45), "c145.jpg": (0.0,0.04,1.0,0.96), "c048.jpg": (0.05,0.03,0.95,0.45), "c151.jpg": (0.0,0.0,1.0,0.50), "c147.jpg": (0.0,0.18,1.0,0.82), "c116.jpg": (0.05,0.03,0.95,0.55), "c066.jpg": (0.03,0.03,0.97,0.97), "c003.jpg": (0.03,0.03,0.97,0.97),
+ "c020.jpg": (0.03, 0.02, 0.97, 0.98), "c130.jpg": (0.02, 0.38, 0.98, 0.98), "c107.jpg": (0.35,0.02,0.92,0.98), "c149.jpg": (0.0,0.0,1.0,0.88), "c150.jpg": (0.0,0.0,1.0,0.45), "c145.jpg": (0.0,0.04,1.0,0.96), "c048.jpg": (0.05,0.03,0.95,0.45), "c151.jpg": (0.0,0.0,1.0,0.50), "c147.jpg": (0.0,0.18,1.0,0.82), "c116.jpg": (0.05,0.03,0.95,0.55), "c066.jpg": (0.03,0.03,0.97,0.97), "c003.jpg": (0.03,0.03,0.97,0.97), "c045.jpg": (0.25,0.0,0.85,0.70), "c024.jpg": (0.03,0.02,0.97,0.98), "c148.jpg": (0.25,0.0,0.85,0.75),
 }
-PAD = {"c144.jpg","c002.jpg","c074.jpg","c119.jpg","c120.jpg","c024.jpg","c017.jpg",
+PAD = {"c144.jpg","c074.jpg","c119.jpg","c120.jpg","c017.jpg",
        "c046.jpg","c047.jpg","c114.jpg","c020.jpg","c044.jpg","c043.jpg",
        "c081.jpg","c009.jpg","c058.jpg","c128.jpg"}
 def prep(local):
@@ -49,12 +49,17 @@ def prep(local):
     if local in CROPS:
         x0,y0,x1,y1 = CROPS[local]
         im = im.crop((int(im.width*x0), int(im.height*y0), int(im.width*x1), int(im.height*y1)))
+    if local in ("c002.jpg","c024.jpg"):
+        fg_h = 1100; scale = fg_h / im.height
+        fg = im.resize((int(im.width*scale), fg_h))
+        bg = Image.new("RGB", (1600, 1200), (26,23,18))
+        bg.paste(fg, ((1600-fg.width)//2, (1200-fg_h)//2)); im = bg
     if local in PAD and im.width / im.height < 1.5:
         fg_h = 820; scale = fg_h / im.height
         fg = im.resize((int(im.width*scale), fg_h))
         bg = Image.new("RGB", (1600, 900), (26,23,18))
         bg.paste(fg, ((1600-fg.width)//2, (900-fg_h)//2)); im = bg
-    if local in ("c145.jpg","c148.jpg","c107.jpg") and im.width < 1400:
+    if local in ("c145.jpg","c148.jpg","c107.jpg","c084.jpg") and im.width < 1400:
         im = im.resize((1400, int(im.height*1400/im.width)), Image.LANCZOS)
     if im.width > 1600:
         im = im.resize((1600, int(im.height*1600/im.width)))
@@ -194,7 +199,7 @@ add(102,102,"PhotoCard","c017.jpg",title="WORTHLESS NOTES KEPT",sub="STILL HOPIN
 add(103,104,"AreaCompare",None,title="WITHDRAWN BEFORE COLLAPSE",source="Cunningham v. Brown, 265 U.S. 1",
     before=("TAKEN IN",9.582,"$9.58M","C01"),after=("WITHDRAWN JULY-AUG",6.692,"$6.69M","C17"))
 add(105,106,"PhotoCard","c084.jpg",title="TAFT · 1924",sub="CHIEF JUSTICE TAFT")
-add(107,108,"QuoteCard","c024.jpg",quote="Equality is equity,",attribution="TAFT · 1924",sync=(108,"equality"))
+add(107,108,"PhotoCard","c024.jpg",title="TAFT · 1924",sub="EQUALITY IS EQUITY")
 add(109,110,"NumberCard2",None,value="1921",claim="C18",label="PULITZER · PUBLIC SERVICE",sync=(109,"Pulitzer"))
 # Prison, deportation, a name
 add(111,112,"PhotoCard","c013.jpg",title="PLEADED GUILTY · 1920",sub="MAIL FRAUD · FIVE YEARS")
@@ -263,9 +268,13 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     shot={"shot_id":f"E30_{i:02d}","start":start,"end":end,"duration_s":dur,
           "narration":{"cue_id":cue_ids[0],"cue_ids":cue_ids},"template":template,"props":{}}
     sf,st,txf,txt=CAM[i%len(CAM)]
+    FOCAL={1:(0.5,0.0),32:(0.35,0.05),36:(0.5,0.4),62:(0.5,0.2),53:(0.53,0.20),58:(0.5,0.25),63:(0.5,0.0)}
+    fx,fy=FOCAL.get(i,(0.5,0.4))
     if i in (15,44,53,57): sf,st,txf,txt=1.0,1.11,-3,3
-    if i==62: sf,st,txf,txt=1.12,1.02,4,-4
-    camera={"scaleFrom":sf,"scaleTo":st,"txFrom":txf,"txTo":txt,"tyFrom":0,"tyTo":0}
+    if i==62: sf,st,txf,txt=1.0,1.11,-3,3
+    if i in (1,53,63): sf,st,txf,txt=1.0,1.11,-3,3
+    if i==32: sf,st,txf,txt=1.11,1.0,4,-4
+    camera={"scaleFrom":sf,"scaleTo":st,"txFrom":txf,"txTo":txt,"tyFrom":0,"tyTo":10 if i in (1,63) else (5 if i==62 else 0)}
     if asset and asset.startswith("map-"):
         dst=assets_dir/asset; aid="e30-"+asset[:-4]
         pool[aid]={"file":asset,"verdict":"PASS","audit_verdict":"PASS",
@@ -289,16 +298,14 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
             "license_provenance":"original source page","source_page_url":src_url,
             "subject":subj,"sha256":hashlib.sha256(dst.read_bytes()).hexdigest(),
             **({"face_none":{"identity_audit_ref":aid,"checked_by":"e30 fix round visual inspection","checked_on":"2026-12-26","note":"printing press engraving, no person in frame"}} if asset=="c149.jpg" else {}),
-            **({"face":{"x0":0.35,"y0":0.2,"x1":0.65,"y1":0.6},
-                "faces":[{"x0":0.35,"y0":0.2,"x1":0.65,"y1":0.6,"score":0.9,
-                "landmarks":{"right_eye":[0.44,0.36],"left_eye":[0.56,0.36],"nose":[0.5,0.44],"right_mouth":[0.45,0.52],"left_mouth":[0.55,0.52]}}]} if asset=="c024.jpg" else {})}
+            }
         shot["asset_id"]=aid; shot["asset"]={"file":asset}; shot["credit"]="Public domain"
     pr=shot["props"]
     if template=="PhotoFull":
-        pr.update({"focal":{"x":0.5,"y":0.4},"camera":camera,
+        pr.update({"focal":{"x":fx,"y":fy},"camera":camera,
                    "caption":{"text":spec["title"],"reveal":[0.1,0.5],"out":dur}})
     elif template=="PhotoCard":
-        pr.update({"focal":{"x":0.5,"y":0.4},"camera":camera,
+        pr.update({"focal":{"x":fx,"y":fy},"camera":camera,
                    "card":{"title":spec["title"],"subline":spec["sub"],**({"claim":spec["claim"]} if spec.get("claim") else {}),"reveal":[0.1,0.8],"out":dur}})
     elif template=="KineticStatement":
         nodes=[{"text":t,"sub":s,"icon":"bank"} for t,s in spec["nodes"]]
@@ -311,7 +318,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
         for k in range(1,len(steps)): steps[k]=max(steps[k],round(steps[k-1]+0.45,3))
         pr.update({"statement":{"text":spec["statement"],"groups":[{"text":spec["statement"],"at":0.35}],
                    "zone":"center","reveal":[0.05,round(dur-0.4,2)],"out":dur,"headline":True},
-                   "focal":{"x":0.5,"y":0.4},
+                   "focal":{"x":fx,"y":fy},
                    "diagram":{"layout":"chain","title":spec["title"],"titleAt":0.1,"purpose":"flow",
                               "nodes":nodes,"steps":steps,"step_anchors":anchors[:len(nodes)],
                               "edges":[{"from":k,"to":k+1,"at":steps[k+1]} for k in range(len(nodes)-1)],"out":dur}})
@@ -339,7 +346,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
                    "value":{"text":spec["value"],"claim":spec["claim"],"reveal":[o,round(o+0.2,2)],"out":dur,
                             "sync":{"cue":f"E30_{cue_n:03d}","word":word}},
                    "label":{"text":spec["label"],"reveal":[lab_reveal,round(lab_reveal+0.2,2)],"out":dur},
-                   "focal":{"x":0.5,"y":0.4},"camera":camera})
+                   "focal":{"x":fx,"y":fy},"camera":camera})
     elif template=="DocPage":
         im=Image.open(assets_dir/asset)
         pr.update({"caption":{"text":spec["caption"],"reveal":[0.1,0.5],"out":dur},
@@ -348,7 +355,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
                    "band_none":"whole document page shown; spoken claim is its subject, no single printed line is read"})
     elif template=="QuoteCard":
         cue_n,word=spec["sync"]; o=onset(f"E30_{cue_n:03d}",word,start) or 0.35
-        pr.update({"focal":{"x":0.5,"y":0.2},**({"faces":{"aspect":1.5,"boxes":[{"x0":0.78,"y0":0.25,"x1":0.9,"y1":0.55}]}} if asset=="c024.jpg" else {}),
+        pr.update({"focal":{"x":fx,"y":fy},**({"faces":{"aspect":1.5,"boxes":[{"x0":0.78,"y0":0.25,"x1":0.9,"y1":0.55}]}} if asset=="c024.jpg" else {}),
                    "quote":{"text":spec["quote"],"zone":"lower","reveal":[o,round(o+0.4,2)],"out":dur},
                    "attribution":{"text":spec["attribution"],"reveal":[o,round(o+0.4,2)],"out":dur},"camera":camera})
     elif template=="MapShot":

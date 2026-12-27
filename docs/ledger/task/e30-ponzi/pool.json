@@ -12,7 +12,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Chas._Ponzi_LCCN2014711137.jpg",
    "subject": "Chas. Ponzi LCCN2014711137",
-   "sha256": "6ed918fc503c71258f5ae8b20b59bf7c40b317b640553d64a4b65aa7a68b2de2"
+   "sha256": "d8e7fc06fd9a60e39a3f9b8670cf3b2cc27a7b1518436454d7ba02122d526fa3"
   },
   "e30-c074": {
    "file": "c074.jpg",
@@ -306,7 +306,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Climbing_into_the_Promised_Land_Ellis_Island_-_Lewis_Wickes_Hine.jpg",
    "subject": "Brooklyn Museum - Climbing into the Promised Land Ellis Island - Lewis Wickes Hine",
-   "sha256": "4e5887a920a6e94f0256550f156d221fac510d69475bd356475efae187ad9dd8"
+   "sha256": "206dda5e2547deebebafcbaeba2cf46a76945db3f9deae0c95710a478f724902"
   },
   "e30-c092": {
    "file": "c092.jpg",
@@ -334,7 +334,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Thirty-six_File_U._S._Document_Cabinet,_with_sliding_shelf_in_center.jpg",
    "subject": "Thirty-six File U. S. Document Cabinet, with sliding shelf in center",
-   "sha256": "af61d367a0b0295b64efe1273cce6b186c550a808b72a26c346f603273dd5b88"
+   "sha256": "55f59f9d0049f2e8429e67de4a6de311063371a056355937f974b852b338e29a"
   },
   "e30-map-lexington": {
    "file": "map-lexington.jpg",
@@ -522,7 +522,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Charles_Ponzi.jpg",
    "subject": "Charles Ponzi",
-   "sha256": "b5ffa5b874e30701034c1940ed2b72a17ba643e0dad7c6a2bd947dc2478d8b3b"
+   "sha256": "fab7ddb7dd0c36429039e465ee2deefd29a602f6c848c835e33c7a22c71bbc24"
   },
   "e30-c076": {
    "file": "c076.jpg",
@@ -592,7 +592,7 @@
    "license_provenance": "original source page",
    "source_page_url": "http://www.loc.gov/item/2016861486/",
    "subject": "SUPREME COURT, U.S. TAFT COURT",
-   "sha256": "f35af6eb0b706023b028415d2443f903e3ddedc811a952899f33aa1874b46ff4"
+   "sha256": "dbbe9a7a070924061e5ad25657b2e2236902027b5672c9d829ef53472d55bb39"
   },
   "e30-c024": {
    "file": "c024.jpg",
@@ -606,44 +606,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:William_Howard_Taft_as_Chief_Justice_SCOTUS.jpg",
    "subject": "William Howard Taft as Chief Justice SCOTUS",
-   "sha256": "d60de34b16aeba1c11d78cff9afeb6c413c723237d6027db40d0e4f9d0b6c76a",
-   "face": {
-    "x0": 0.35,
-    "y0": 0.2,
-    "x1": 0.65,
-    "y1": 0.6
-   },
-   "faces": [
-    {
-     "x0": 0.35,
-     "y0": 0.2,
-     "x1": 0.65,
-     "y1": 0.6,
-     "score": 0.9,
-     "landmarks": {
-      "right_eye": [
-       0.44,
-       0.36
-      ],
-      "left_eye": [
-       0.56,
-       0.36
-      ],
-      "nose": [
-       0.5,
-       0.44
-      ],
-      "right_mouth": [
-       0.45,
-       0.52
-      ],
-      "left_mouth": [
-       0.55,
-       0.52
-      ]
-     }
-    }
-   ]
+   "sha256": "c0598845647762b05a0abfa3dfa2e1b17f78835748372ef495b45a8f2240b81f"
   },
   "e30-c013": {
    "file": "c013.jpg",
@@ -727,7 +690,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Interior_view_of_the_Men%E2%80%99s_Ward_in_the_1899_Victoria_Hospital_.png",
    "subject": "Interior view of the Men\u2019s Ward in the 1899 Victoria Hospital ",
-   "sha256": "1545e900e73d8291e4f9fee595154528bcc4015bfd9c698f799c5b5b287bb018"
+   "sha256": "492bb01ffcd26fb5e01e17b5043bc3868a1e9c0145ae6d4fcae1d8d79d305dbb"
   },
   "e30-c077": {
    "file": "c077.jpg",

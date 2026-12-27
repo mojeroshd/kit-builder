@@ -61,15 +61,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.0
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 10
     },
     "card": {
      "title": "50% IN 45 DAYS",
@@ -1638,14 +1638,14 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.35,
+     "y": 0.05
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleFrom": 1.11,
+     "scaleTo": 1.0,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1991,7 +1991,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.2
+     "y": 0.4
     },
     "quote": {
      "text": "he doubled money within three months",
@@ -2621,8 +2621,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.53,
+     "y": 0.2
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2859,7 +2859,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.25
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -3038,15 +3038,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.2
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 5
     },
     "card": {
      "title": "TAFT \u00b7 1924",
@@ -3076,47 +3076,27 @@
      "E30_108"
     ]
    },
-   "template": "QuoteCard",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.2
-    },
-    "faces": {
-     "aspect": 1.5,
-     "boxes": [
-      {
-       "x0": 0.78,
-       "y0": 0.25,
-       "x1": 0.9,
-       "y1": 0.55
-      }
-     ]
-    },
-    "quote": {
-     "text": "Equality is equity,",
-     "zone": "lower",
-     "reveal": [
-      3.077,
-      3.48
-     ],
-     "out": 5.84
-    },
-    "attribution": {
-     "text": "TAFT \u00b7 1924",
-     "reveal": [
-      3.077,
-      3.48
-     ],
-     "out": 5.84
+     "y": 0.0
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 10
+    },
+    "caption": {
+     "text": "TAFT \u00b7 1924",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.84
     }
    },
    "asset_id": "e30-c024",

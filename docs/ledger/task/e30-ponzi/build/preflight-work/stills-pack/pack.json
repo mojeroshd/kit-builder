@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "a27769082e9095af38cec46c547581cd9b187cd099e557f278e001c1c478e3da",
-  "shotlist_sha256": "fddd30434b34a5709aee52ff64515bb432e5fef6d577c527982edecae81e3c20",
+  "manifest_sha256": "75faf505c1016a4d53d09a7009404fe317a4296a64cd2fb233070a2cb0aad415",
+  "shotlist_sha256": "51c814a494cbc7f24102a869918271849696f4718cb9ae29749b95e833c47e0a",
   "cues_sha256": "937630d3afaceaea46066a915cbc6d8fa903d087f32417357fd58c0fa0c18ebc",
   "film_sha256": null
  },
@@ -692,7 +692,7 @@
   },
   {
    "shot_id": "E30_63",
-   "template": "QuoteCard",
+   "template": "PhotoFull",
    "span": "442.9s\u2013448.7s",
    "says": "The money had to come back and be shared with everyone else. Equality is equity, the Court said, in bankruptcy.",
    "stills": [
@@ -826,7 +826,7 @@
  "sheets": [
   {
    "file": "sheet-00.jpg",
-   "sha256": "d8ebe2ae2f24b8e5e298a432c55393cc0b26d8a448f2bf3620227946bae70e32"
+   "sha256": "5bba1ee60a0dc086fbabdf36206bcc21c3bc48a862087c42772deaaa9ebbbf81"
   },
   {
    "file": "sheet-01.jpg",
@@ -866,11 +866,11 @@
   },
   {
    "file": "sheet-10.jpg",
-   "sha256": "7120817e7cfb215dfa4df2c40fbc0058a2dd443f36bd1c97a0c503eff3659e7b"
+   "sha256": "b6cf66325430815fa94c55bbb211d514d1146b6d711e04488e68892ebea67c3e"
   },
   {
    "file": "sheet-11.jpg",
-   "sha256": "0c072eb752bbe65a2a1f9f2fc6fda484eb5af6272b0346d984a26e2b15db636d"
+   "sha256": "e7a802c62251a94be23b7c1ac34e23c708a540738d28468088b37df9645f62eb"
   },
   {
    "file": "sheet-12.jpg",
@@ -894,7 +894,7 @@
   },
   {
    "file": "sheet-17.jpg",
-   "sha256": "9555412c4c8d7b427a6b2a5942916e2fb7927f65f3f33d409e78f779f0160957"
+   "sha256": "8313f865dee8722f8eafb66adf1d8826a4463591a3c3e3ec524ad76c1733c32b"
   },
   {
    "file": "sheet-18.jpg",
@@ -902,11 +902,11 @@
   },
   {
    "file": "sheet-19.jpg",
-   "sha256": "a6032aef73a97508928a8205bd7b599dd8b80071c1cb08f5dcc8eed3fa799634"
+   "sha256": "00fbc76f4c157ebcc743b24b9c23d22e14b615255983c6458e7d122a8a49738a"
   },
   {
    "file": "sheet-20.jpg",
-   "sha256": "9e6ffaa82c9dfbd5dd396e2fcb54c296fe7e158748961aa175e69c20a93e204d"
+   "sha256": "6071a0d5c4d491cd742e5ca25ff23bf6969773bb709db56b071d613eaa1cebbd"
   },
   {
    "file": "sheet-21.jpg",
@@ -918,7 +918,7 @@
   },
   {
    "file": "sheet-23.jpg",
-   "sha256": "581b32562e27e4e209f0e1748481395f58363f8ceb2f6960c9d44b44f8189811"
+   "sha256": "b6a048e81eb313ccbb27036da4922ae070c5320b91ec4b15f9a522530d127e8a"
   },
   {
    "file": "sheet-24.jpg",

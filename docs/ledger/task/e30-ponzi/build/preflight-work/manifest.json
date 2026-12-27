@@ -53,16 +53,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.1,
-      "scaleTo": 1,
-      "txFrom": 3,
-      "txTo": -3,
+      "scaleFrom": 1,
+      "scaleTo": 1.11,
+      "txFrom": -3,
+      "txTo": 3,
       "tyFrom": 0,
-      "tyTo": 0
+      "tyTo": 10
      },
      "focal": {
       "x": 0.5,
-      "y": 0.4
+      "y": 0
      }
     },
     {
@@ -9527,16 +9527,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.1,
-      "txFrom": -4,
-      "txTo": 4,
+      "scaleFrom": 1.11,
+      "scaleTo": 1,
+      "txFrom": 4,
+      "txTo": -4,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.35,
+      "y": 0.05
      }
     },
     {
@@ -11481,7 +11481,7 @@
      },
      "focal": {
       "x": 0.5,
-      "y": 0.2
+      "y": 0.4
      }
     },
     {
@@ -14228,8 +14228,8 @@
       "tyTo": 0
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.53,
+      "y": 0.2
      }
     },
     {
@@ -17764,7 +17764,7 @@
      },
      "focal": {
       "x": 0.5,
-      "y": 0.4
+      "y": 0.25
      }
     },
     {
@@ -18938,16 +18938,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.12,
-      "scaleTo": 1.02,
-      "txFrom": 4,
-      "txTo": -4,
+      "scaleFrom": 1,
+      "scaleTo": 1.11,
+      "txFrom": -3,
+      "txTo": 3,
       "tyFrom": 0,
-      "tyTo": 0
+      "tyTo": 5
      },
      "focal": {
       "x": 0.5,
-      "y": 0.4
+      "y": 0.2
      }
     },
     {
@@ -19108,7 +19108,7 @@
   },
   {
    "shot_id": "E30_63",
-   "template": "QuoteCard",
+   "template": "PhotoFull",
    "elements": [
     {
      "id": "E30_63:credit",
@@ -19154,87 +19154,52 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.1,
-      "scaleTo": 1,
-      "txFrom": -5,
-      "txTo": 0,
+      "scaleFrom": 1,
+      "scaleTo": 1.11,
+      "txFrom": -3,
+      "txTo": 3,
       "tyFrom": 0,
-      "tyTo": 0
+      "tyTo": 10
      },
      "focal": {
       "x": 0.5,
-      "y": 0.2
+      "y": 0
      }
     },
     {
-     "id": "E30_63:quote-plate",
+     "id": "E30_63:caption-plate",
      "shot_id": "E30_63",
      "kind": "plate",
      "plate": true,
+     "frosted": true,
      "bbox": {
-      "x": 783.51,
-      "y": 638.12,
-      "w": 352.98,
-      "h": 98.81
+      "x": 821.13,
+      "y": 951.02,
+      "w": 277.74,
+      "h": 64.98
      },
      "frames": {
-      "from": 88,
+      "from": 0,
       "to": 175
      }
     },
     {
-     "id": "E30_63:quote",
+     "id": "E30_63:caption",
      "shot_id": "E30_63",
      "kind": "text",
-     "role": "quote",
-     "text": "Equality is equity,",
-     "fontKey": "garamond400i",
-     "fontSize": 42,
-     "plate": true,
-     "bbox": {
-      "x": 809.51,
-      "y": 660.12,
-      "w": 300.98,
-      "h": 54.81
-     },
-     "frames": {
-      "from": 92,
-      "to": 175
-     }
-    },
-    {
-     "id": "E30_63:attribution-plate",
-     "shot_id": "E30_63",
-     "kind": "plate",
-     "plate": true,
-     "bbox": {
-      "x": 872.78,
-      "y": 744.93,
-      "w": 263.71,
-      "h": 85.76
-     },
-     "frames": {
-      "from": 88,
-      "to": 175
-     }
-    },
-    {
-     "id": "E30_63:attribution",
-     "shot_id": "E30_63",
-     "kind": "text",
-     "role": "attribution",
+     "role": "caption",
      "text": "TAFT · 1924",
      "fontKey": "garamond700",
-     "fontSize": 32,
+     "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 898.78,
-      "y": 766.93,
-      "w": 211.71,
-      "h": 41.76
+      "x": 837.13,
+      "y": 960.02,
+      "w": 245.74,
+      "h": 46.98
      },
      "frames": {
-      "from": 92,
+      "from": 3,
       "to": 175
      }
     }
@@ -19278,76 +19243,38 @@
      "basis": "element"
     },
     {
-     "id": "E30_63:quote-plate",
+     "id": "E30_63:caption-plate",
      "shot_id": "E30_63",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 783.51,
-      "y": 638.12,
-      "w": 352.98,
-      "h": 98.81
+      "x": 821.13,
+      "y": 951.02,
+      "w": 277.74,
+      "h": 64.98
      },
      "frames": {
-      "from": 88,
+      "from": 0,
       "to": 175
      },
      "basis": "element",
      "plate": true
     },
     {
-     "id": "E30_63:quote",
+     "id": "E30_63:caption",
      "shot_id": "E30_63",
      "kind": "text",
-     "role": "quote",
+     "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 809.51,
-      "y": 660.12,
-      "w": 300.98,
-      "h": 54.81
+      "x": 837.13,
+      "y": 960.02,
+      "w": 245.74,
+      "h": 46.98
      },
      "frames": {
-      "from": 92,
-      "to": 175
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E30_63:attribution-plate",
-     "shot_id": "E30_63",
-     "kind": "plate",
-     "role": "occluder",
-     "space": "frame",
-     "bbox": {
-      "x": 872.78,
-      "y": 744.93,
-      "w": 263.71,
-      "h": 85.76
-     },
-     "frames": {
-      "from": 88,
-      "to": 175
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E30_63:attribution",
-     "shot_id": "E30_63",
-     "kind": "text",
-     "role": "attribution",
-     "space": "frame",
-     "bbox": {
-      "x": 898.78,
-      "y": 766.93,
-      "w": 211.71,
-      "h": 41.76
-     },
-     "frames": {
-      "from": 92,
+      "from": 3,
       "to": 175
      },
      "basis": "element",
