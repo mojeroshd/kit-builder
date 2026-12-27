@@ -1,12 +1,12 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "75faf505c1016a4d53d09a7009404fe317a4296a64cd2fb233070a2cb0aad415",
-  "shotlist_sha256": "51c814a494cbc7f24102a869918271849696f4718cb9ae29749b95e833c47e0a",
+  "manifest_sha256": "a3453802dd37ef987a4b85e20e227552be1c0bfe3e8fbf30e2d17386a5250be3",
+  "shotlist_sha256": "742436c82ea65e6974f69f7c2741a65e1c95d46d9fd3754cbc27ec17445536e4",
   "cues_sha256": "937630d3afaceaea46066a915cbc6d8fa903d087f32417357fd58c0fa0c18ebc",
   "film_sha256": null
  },
- "shots": 74,
+ "shots": 75,
  "shots_detail": [
   {
    "shot_id": "E30_01",
@@ -32,7 +32,7 @@
   },
   {
    "shot_id": "E30_03",
-   "template": "NumberCard2",
+   "template": "SlopeChart2",
    "span": "24.8s\u201330.6s",
    "says": "Against it stood notes promising fourteen million three hundred seventy-four thousand dollars back.",
    "stills": [
@@ -54,7 +54,7 @@
   },
   {
    "shot_id": "E30_05",
-   "template": "WaterfallChart2",
+   "template": "SlopeChart2",
    "span": "35.8s\u201344.7s",
    "says": "What they found was not a coupon business at all. It was new money paying old promises, at fifty percent every forty-five days.",
    "stills": [
@@ -131,7 +131,7 @@
   },
   {
    "shot_id": "E30_12",
-   "template": "AreaCompare",
+   "template": "SlopeChart2",
    "span": "79.9s\u201385.8s",
    "says": "In Montreal he worked at Banco Zarossi, a bank that paid old depositors with new deposits.",
    "stills": [
@@ -307,7 +307,7 @@
   },
   {
    "shot_id": "E30_28",
-   "template": "ShareDonut2",
+   "template": "AreaCompare",
    "span": "199.5s\u2013206.2s",
    "says": "The term was ninety days, but he paid in full at forty-five. That made the offer fifty percent profit in forty-five days.",
    "stills": [
@@ -483,7 +483,7 @@
   },
   {
    "shot_id": "E30_44",
-   "template": "DocPage",
+   "template": "PhotoCard",
    "span": "292.3s\u2013299.8s",
    "says": "The Post then turned on the man it had just celebrated. Its acting publisher, Richard Grozier, sent reporters to test the story.",
    "stills": [
@@ -505,9 +505,9 @@
   },
   {
    "shot_id": "E30_46",
-   "template": "NumberCard2",
-   "span": "307.2s\u2013314.3s",
-   "says": "How many coupons would this business actually require? His answer was about one hundred sixty million coupons in circulation.",
+   "template": "PhotoCard",
+   "span": "307.2s\u2013310.8s",
+   "says": "How many coupons would this business actually require?",
    "stills": [
     "E30_46__start.jpg",
     "E30_46__mid.jpg",
@@ -517,8 +517,8 @@
   {
    "shot_id": "E30_47",
    "template": "NumberCard2",
-   "span": "314.3s\u2013322.2s",
-   "says": "The Post Office said only about twenty-seven thousand actually existed. Coupons were not being bought in quantity at home or abroad.",
+   "span": "310.8s\u2013314.3s",
+   "says": "His answer was about one hundred sixty million coupons in circulation.",
    "stills": [
     "E30_47__start.jpg",
     "E30_47__mid.jpg",
@@ -527,9 +527,9 @@
   },
   {
    "shot_id": "E30_48",
-   "template": "PhotoFull",
-   "span": "322.2s\u2013332.4s",
-   "says": "Barron also noted Ponzi kept his own money in ordinary bank deposits. A man earning fifty percent in forty-five days does not settle for bank interest.",
+   "template": "NumberCard2",
+   "span": "314.3s\u2013322.2s",
+   "says": "The Post Office said only about twenty-seven thousand actually existed. Coupons were not being bought in quantity at home or abroad.",
    "stills": [
     "E30_48__start.jpg",
     "E30_48__mid.jpg",
@@ -538,9 +538,9 @@
   },
   {
    "shot_id": "E30_49",
-   "template": "TimelineChart2",
-   "span": "332.4s\u2013339.1s",
-   "says": "On July twenty-sixth Ponzi agreed to stop taking new money. He opened his books to a government auditor, Edwin Pride.",
+   "template": "PhotoCard",
+   "span": "322.2s\u2013332.4s",
+   "says": "Barron also noted Ponzi kept his own money in ordinary bank deposits. A man earning fifty percent in forty-five days does not settle for bank interest.",
    "stills": [
     "E30_49__start.jpg",
     "E30_49__mid.jpg",
@@ -549,9 +549,9 @@
   },
   {
    "shot_id": "E30_50",
-   "template": "NumberCard2",
-   "span": "339.1s\u2013346.8s",
-   "says": "He kept paying notes presented at the window, and the run began. In three days he paid out about two million dollars.",
+   "template": "TimelineChart2",
+   "span": "332.4s\u2013339.1s",
+   "says": "On July twenty-sixth Ponzi agreed to stop taking new money. He opened his books to a government auditor, Edwin Pride.",
    "stills": [
     "E30_50__start.jpg",
     "E30_50__mid.jpg",
@@ -560,9 +560,9 @@
   },
   {
    "shot_id": "E30_51",
-   "template": "PhotoCard",
-   "span": "346.8s\u2013353.1s",
-   "says": "Every payment calmed one frightened lender and emptied the cash drawer a little more for the next.",
+   "template": "SlopeChart2",
+   "span": "339.1s\u2013346.8s",
+   "says": "He kept paying notes presented at the window, and the run began. In three days he paid out about two million dollars.",
    "stills": [
     "E30_51__start.jpg",
     "E30_51__mid.jpg",
@@ -571,9 +571,9 @@
   },
   {
    "shot_id": "E30_52",
-   "template": "DocPage",
-   "span": "353.1s\u2013365.9s",
-   "says": "His own publicity man, William McMasters, looked at the books. On August second McMasters told the Post Ponzi was hopelessly insolvent. He put the debt at more than two million dollars even without interest.",
+   "template": "PhotoCard",
+   "span": "346.8s\u2013353.1s",
+   "says": "Every payment calmed one frightened lender and emptied the cash drawer a little more for the next.",
    "stills": [
     "E30_52__start.jpg",
     "E30_52__mid.jpg",
@@ -582,9 +582,9 @@
   },
   {
    "shot_id": "E30_53",
-   "template": "PhotoCard",
-   "span": "365.9s\u2013373.4s",
-   "says": "Ponzi denied it and kept smiling for the cameras. But the arithmetic had already surrendered, even if he had not.",
+   "template": "DocPage",
+   "span": "353.1s\u2013365.9s",
+   "says": "His own publicity man, William McMasters, looked at the books. On August second McMasters told the Post Ponzi was hopelessly insolvent. He put the debt at more than two million dollars even without interest.",
    "stills": [
     "E30_53__start.jpg",
     "E30_53__mid.jpg",
@@ -594,8 +594,8 @@
   {
    "shot_id": "E30_54",
    "template": "PhotoFull",
-   "span": "373.4s\u2013380.5s",
-   "says": "On August ninth bank examiners found his Hanover Trust account overdrawn. The state banking commissioner stopped his checks from clearing.",
+   "span": "365.9s\u2013373.4s",
+   "says": "Ponzi denied it and kept smiling for the cameras. But the arithmetic had already surrendered, even if he had not.",
    "stills": [
     "E30_54__start.jpg",
     "E30_54__mid.jpg",
@@ -604,9 +604,9 @@
   },
   {
    "shot_id": "E30_55",
-   "template": "NumberCard2",
-   "span": "380.5s\u2013388.2s",
-   "says": "On August eleventh the Post printed his Montreal prison record. That same day the commissioner seized the Hanover Trust Company.",
+   "template": "PhotoCard",
+   "span": "373.4s\u2013380.5s",
+   "says": "On August ninth bank examiners found his Hanover Trust account overdrawn. The state banking commissioner stopped his checks from clearing.",
    "stills": [
     "E30_55__start.jpg",
     "E30_55__mid.jpg",
@@ -615,9 +615,9 @@
   },
   {
    "shot_id": "E30_56",
-   "template": "UnitGrid2",
-   "span": "388.2s\u2013396.4s",
-   "says": "Auditors now put his debts at seven million dollars or more. The final audit found about sixty-one dollars' worth of postal coupons.",
+   "template": "NumberCard2",
+   "span": "380.5s\u2013388.2s",
+   "says": "On August eleventh the Post printed his Montreal prison record. That same day the commissioner seized the Hanover Trust Company.",
    "stills": [
     "E30_56__start.jpg",
     "E30_56__mid.jpg",
@@ -626,9 +626,9 @@
   },
   {
    "shot_id": "E30_57",
-   "template": "PhotoFull",
-   "span": "396.4s\u2013401.0s",
-   "says": "Sixty-one dollars of coupons, against millions in promises.",
+   "template": "NumberCard2",
+   "span": "388.2s\u2013396.4s",
+   "says": "Auditors now put his debts at seven million dollars or more. The final audit found about sixty-one dollars' worth of postal coupons.",
    "stills": [
     "E30_57__start.jpg",
     "E30_57__mid.jpg",
@@ -638,8 +638,8 @@
   {
    "shot_id": "E30_58",
    "template": "PhotoCard",
-   "span": "401.0s\u2013409.0s",
-   "says": "On August twelfth, nineteen twenty, Ponzi surrendered to federal authorities. He was charged with mail fraud for the letters announcing matured notes.",
+   "span": "396.4s\u2013401.0s",
+   "says": "Sixty-one dollars of coupons, against millions in promises.",
    "stills": [
     "E30_58__start.jpg",
     "E30_58__mid.jpg",
@@ -648,9 +648,9 @@
   },
   {
    "shot_id": "E30_59",
-   "template": "ShareDonut2",
-   "span": "409.0s\u2013416.0s",
-   "says": "Several Boston banks failed in the wreckage around him. Note holders eventually received less than thirty cents on the dollar.",
+   "template": "PhotoCard",
+   "span": "401.0s\u2013409.0s",
+   "says": "On August twelfth, nineteen twenty, Ponzi surrendered to federal authorities. He was charged with mail fraud for the letters announcing matured notes.",
    "stills": [
     "E30_59__start.jpg",
     "E30_59__mid.jpg",
@@ -659,9 +659,9 @@
   },
   {
    "shot_id": "E30_60",
-   "template": "PhotoFull",
-   "span": "416.0s\u2013421.8s",
-   "says": "Many kept their worthless notes for years afterward, still hoping somehow that he would come through.",
+   "template": "AreaCompare",
+   "span": "409.0s\u2013416.0s",
+   "says": "Several Boston banks failed in the wreckage around him. Note holders eventually received less than thirty cents on the dollar.",
    "stills": [
     "E30_60__start.jpg",
     "E30_60__mid.jpg",
@@ -670,9 +670,9 @@
   },
   {
    "shot_id": "E30_61",
-   "template": "AreaCompare",
-   "span": "421.8s\u2013431.8s",
-   "says": "Between July nineteenth and August tenth, withdrawals totaled six million six hundred ninety-two thousand dollars. But the Supreme Court case was narrower than that whole escape.",
+   "template": "PhotoCard",
+   "span": "416.0s\u2013421.8s",
+   "says": "Many kept their worthless notes for years afterward, still hoping somehow that he would come through.",
    "stills": [
     "E30_61__start.jpg",
     "E30_61__mid.jpg",
@@ -681,9 +681,9 @@
   },
   {
    "shot_id": "E30_62",
-   "template": "PhotoCard",
-   "span": "431.8s\u2013442.9s",
-   "says": "In nineteen twenty-four, it ruled on lenders paid on or after August second, once insolvency was public. Chief Justice Taft wrote that those payments were unlawful preferences.",
+   "template": "AreaCompare",
+   "span": "421.8s\u2013431.8s",
+   "says": "Between July nineteenth and August tenth, withdrawals totaled six million six hundred ninety-two thousand dollars. But the Supreme Court case was narrower than that whole escape.",
    "stills": [
     "E30_62__start.jpg",
     "E30_62__mid.jpg",
@@ -693,8 +693,8 @@
   {
    "shot_id": "E30_63",
    "template": "PhotoFull",
-   "span": "442.9s\u2013448.7s",
-   "says": "The money had to come back and be shared with everyone else. Equality is equity, the Court said, in bankruptcy.",
+   "span": "431.8s\u2013442.9s",
+   "says": "In nineteen twenty-four, it ruled on lenders paid on or after August second, once insolvency was public. Chief Justice Taft wrote that those payments were unlawful preferences.",
    "stills": [
     "E30_63__start.jpg",
     "E30_63__mid.jpg",
@@ -703,9 +703,9 @@
   },
   {
    "shot_id": "E30_64",
-   "template": "NumberCard2",
-   "span": "448.7s\u2013458.4s",
-   "says": "The Boston Post won the nineteen twenty-one Pulitzer Prize for Public Service. It won for exposing the operation it had helped make famous.",
+   "template": "PhotoCard",
+   "span": "442.9s\u2013448.7s",
+   "says": "The money had to come back and be shared with everyone else. Equality is equity, the Court said, in bankruptcy.",
    "stills": [
     "E30_64__start.jpg",
     "E30_64__mid.jpg",
@@ -714,9 +714,9 @@
   },
   {
    "shot_id": "E30_65",
-   "template": "PhotoCard",
-   "span": "458.4s\u2013464.9s",
-   "says": "In November nineteen twenty Ponzi pleaded guilty to mail fraud. The federal sentence was five years in prison.",
+   "template": "NumberCard2",
+   "span": "448.7s\u2013458.4s",
+   "says": "The Boston Post won the nineteen twenty-one Pulitzer Prize for Public Service. It won for exposing the operation it had helped make famous.",
    "stills": [
     "E30_65__start.jpg",
     "E30_65__mid.jpg",
@@ -726,8 +726,8 @@
   {
    "shot_id": "E30_66",
    "template": "PhotoFull",
-   "span": "464.9s\u2013478.3s",
-   "says": "He served about three and a half years before facing Massachusetts charges. Two state trials ended without a conviction. A third jury convicted him of larceny in nineteen twenty-five. That sentence added seven to nine more years.",
+   "span": "458.4s\u2013464.9s",
+   "says": "In November nineteen twenty Ponzi pleaded guilty to mail fraud. The federal sentence was five years in prison.",
    "stills": [
     "E30_66__start.jpg",
     "E30_66__mid.jpg",
@@ -737,8 +737,8 @@
   {
    "shot_id": "E30_67",
    "template": "PhotoCard",
-   "span": "478.3s\u2013484.0s",
-   "says": "Out on bail, he tried selling Florida real estate, promising two hundred percent in sixty days.",
+   "span": "464.9s\u2013478.3s",
+   "says": "He served about three and a half years before facing Massachusetts charges. Two state trials ended without a conviction. A third jury convicted him of larceny in nineteen twenty-five. That sentence added seven to nine more years.",
    "stills": [
     "E30_67__start.jpg",
     "E30_67__mid.jpg",
@@ -747,9 +747,9 @@
   },
   {
    "shot_id": "E30_68",
-   "template": "MapShot",
-   "span": "484.0s\u2013487.7s",
-   "says": "He was caught leaving the country disguised as a ship's crewman.",
+   "template": "PhotoCard",
+   "span": "478.3s\u2013484.0s",
+   "says": "Out on bail, he tried selling Florida real estate, promising two hundred percent in sixty days.",
    "stills": [
     "E30_68__start.jpg",
     "E30_68__mid.jpg",
@@ -758,9 +758,9 @@
   },
   {
    "shot_id": "E30_69",
-   "template": "PhotoFull",
-   "span": "487.7s\u2013496.8s",
-   "says": "In nineteen thirty-four Massachusetts released him, and America deported him to Italy. He had never become an American citizen in thirty years of living there.",
+   "template": "MapShot",
+   "span": "484.0s\u2013487.7s",
+   "says": "He was caught leaving the country disguised as a ship's crewman.",
    "stills": [
     "E30_69__start.jpg",
     "E30_69__mid.jpg",
@@ -770,8 +770,8 @@
   {
    "shot_id": "E30_70",
    "template": "PhotoCard",
-   "span": "496.8s\u2013504.6s",
-   "says": "He drifted to Brazil and died in a Rio charity hospital in nineteen forty-nine. He left seventy-five dollars for his burial.",
+   "span": "487.7s\u2013496.8s",
+   "says": "In nineteen thirty-four Massachusetts released him, and America deported him to Italy. He had never become an American citizen in thirty years of living there.",
    "stills": [
     "E30_70__start.jpg",
     "E30_70__mid.jpg",
@@ -780,9 +780,9 @@
   },
   {
    "shot_id": "E30_71",
-   "template": "WaterfallChart2",
-   "span": "504.6s\u2013518.6s",
-   "says": "Ponzi did not invent borrowing from Peter to pay Paul. That trick was far older than he was, and it has comfortably outlived him and every imitator since. His name stuck because the promise was so clean and the check so simple.",
+   "template": "PhotoCard",
+   "span": "496.8s\u2013504.6s",
+   "says": "He drifted to Brazil and died in a Rio charity hospital in nineteen forty-nine. He left seventy-five dollars for his burial.",
    "stills": [
     "E30_71__start.jpg",
     "E30_71__mid.jpg",
@@ -791,9 +791,9 @@
   },
   {
    "shot_id": "E30_72",
-   "template": "AreaCompare",
-   "span": "518.6s\u2013528.3s",
-   "says": "Count the coupons the story requires, then count the coupons that exist. If the second number cannot carry the first, the profit is somebody else's deposit.",
+   "template": "SlopeChart2",
+   "span": "504.6s\u2013518.6s",
+   "says": "Ponzi did not invent borrowing from Peter to pay Paul. That trick was far older than he was, and it has comfortably outlived him and every imitator since. His name stuck because the promise was so clean and the check so simple.",
    "stills": [
     "E30_72__start.jpg",
     "E30_72__mid.jpg",
@@ -802,9 +802,9 @@
   },
   {
    "shot_id": "E30_73",
-   "template": "PhotoCard",
-   "span": "528.3s\u2013539.3s",
-   "says": "Next time, governments tried to move the dollar itself, in a single weekend at the Plaza Hotel. The ledger there was written by finance ministers, and it moved the world.",
+   "template": "AreaCompare",
+   "span": "518.6s\u2013528.3s",
+   "says": "Count the coupons the story requires, then count the coupons that exist. If the second number cannot carry the first, the profit is somebody else's deposit.",
    "stills": [
     "E30_73__start.jpg",
     "E30_73__mid.jpg",
@@ -813,119 +813,130 @@
   },
   {
    "shot_id": "E30_74",
-   "template": "EndCard",
-   "span": "539.3s\u2013544.3s",
-   "says": "",
+   "template": "PhotoCard",
+   "span": "528.3s\u2013539.3s",
+   "says": "Next time, governments tried to move the dollar itself, in a single weekend at the Plaza Hotel. The ledger there was written by finance ministers, and it moved the world.",
    "stills": [
     "E30_74__start.jpg",
     "E30_74__mid.jpg",
     "E30_74__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_75",
+   "template": "EndCard",
+   "span": "539.3s\u2013544.3s",
+   "says": "",
+   "stills": [
+    "E30_75__start.jpg",
+    "E30_75__mid.jpg",
+    "E30_75__final.jpg"
    ]
   }
  ],
  "sheets": [
   {
    "file": "sheet-00.jpg",
-   "sha256": "5bba1ee60a0dc086fbabdf36206bcc21c3bc48a862087c42772deaaa9ebbbf81"
+   "sha256": "413fdd13db496fa2ab3f8c21818a7193cf3681863b71886da0f67123ee0f0ef9"
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "f1ccc93a71bd63639f5ca5ee08ea30b94f1fc84214dff972b4f304e8200aa9a4"
+   "sha256": "30a3834f21f2afec29464d843b3dde97d9aa77f5890c7980e8e9e0376bb76107"
   },
   {
    "file": "sheet-02.jpg",
-   "sha256": "5d732a5eb04c1880b44a7f3e59c1921de59d7195ecd90a3a78f3113edcc242d6"
+   "sha256": "d097e57e4ea2ae03aab1ca203080bc95d9a6dc13ef937d3c98bda6c17730b823"
   },
   {
    "file": "sheet-03.jpg",
-   "sha256": "b7d6bdea4134138c65331b8ace1f4617fefd2805b589bd6d871a54e683ce9131"
+   "sha256": "d7f3cb3e87a2adaf65ab38693e5f9dcd6aaff8c7ec0312b69b1a2df64c6fcfce"
   },
   {
    "file": "sheet-04.jpg",
-   "sha256": "ed63a103310b98b2fdf4654c0e2a2b764754fae8679be7d6589ab0c3d79ef4cd"
+   "sha256": "2b63f77d020b071072ac68fe6d2e8164da978da403095f09fe696fb3d554300e"
   },
   {
    "file": "sheet-05.jpg",
-   "sha256": "a1611eb212e648cf95e356db41de61dd9b165f7940e3005c6672912f0253a43b"
+   "sha256": "23cc54f53d154065932b836e8a96d19b3ccc73cb786e8af6542abafd6b314a04"
   },
   {
    "file": "sheet-06.jpg",
-   "sha256": "19a0f00c20bd19da0c95c3b16cc43591291739ac6450adeb30d112f7e237f7cc"
+   "sha256": "956f26da8850f44bbe22e1b5fcbdbc63f76cc6c0198917681fe6bc90ef2fb01a"
   },
   {
    "file": "sheet-07.jpg",
-   "sha256": "1c09292a0e275ff20a9f9a9bf5ed2cf07fecbe8d726e3d07a048dc4dc584c222"
+   "sha256": "dee01586eaa8c36f870c35a3f4a6687eb483b99365cc4571424c321ccb73f94f"
   },
   {
    "file": "sheet-08.jpg",
-   "sha256": "dfbfa4e56d68d820c5230c322c91c2fc46795ffb69d61ba3f3f406c549452e7d"
+   "sha256": "03e2267b93203a1fbc6bdb7ce8fd301d7f33757a070c6f4b7f18823e370238ca"
   },
   {
    "file": "sheet-09.jpg",
-   "sha256": "044a6c5cb6afa1bf719872fa6208833ab94590800548345c3311277fe6f883d1"
+   "sha256": "b25d84761817e131c486cfc44767b4b62daa838a0c1a7e379fa4018e405cb030"
   },
   {
    "file": "sheet-10.jpg",
-   "sha256": "b6cf66325430815fa94c55bbb211d514d1146b6d711e04488e68892ebea67c3e"
+   "sha256": "69b05ba3ee7275e61becd20db91cf392dd8d497ad932729385de383b556486af"
   },
   {
    "file": "sheet-11.jpg",
-   "sha256": "e7a802c62251a94be23b7c1ac34e23c708a540738d28468088b37df9645f62eb"
+   "sha256": "6120be569b57557299c32366aa0f62b0733d454b9ae34620d0062b3c6d4fd6a9"
   },
   {
    "file": "sheet-12.jpg",
-   "sha256": "b158d34fc8966bc054aea6057aac6af65bcb302898985a5349001c1f464a8c6d"
+   "sha256": "87e86c772f25b46a71a9c0b5bc79fc3c43a4ac32a41c104139cf659a9839d697"
   },
   {
    "file": "sheet-13.jpg",
-   "sha256": "373ecd2ec2a91d42d08f067e7708a165e9dd87433914f7160d9bc9c5ae7afb3a"
+   "sha256": "2db52c79ac9e5289fb0bca5b2fe07f339dde0386356e039dac70a2086371b3f5"
   },
   {
    "file": "sheet-14.jpg",
-   "sha256": "9fc1976089f4149108975bf6cae09a264aaa631441fa9702313d9a66065602b8"
+   "sha256": "b532240cb31811ea1589c5d1d30bd6a58d4abd0a915d7759abba4dce1608dfa2"
   },
   {
    "file": "sheet-15.jpg",
-   "sha256": "0fbf99a7a114bafab545ace4b7f543004cac896fe01dd5b3dabca88bbd83ff9f"
+   "sha256": "d79b3f8ed49068e7c9c1bb82e61cedf3db789f964ec28516ca57447cb0a6da84"
   },
   {
    "file": "sheet-16.jpg",
-   "sha256": "d81d6298de855280c7e7f36269dc88349a6d7437e2d1fbf0bbfcd3d320bc3513"
+   "sha256": "1cf53f7204bda0c2360daa3702de132e4622c4a9b53bdb59d00ae2ec47dfeedd"
   },
   {
    "file": "sheet-17.jpg",
-   "sha256": "8313f865dee8722f8eafb66adf1d8826a4463591a3c3e3ec524ad76c1733c32b"
+   "sha256": "d45aea2a5e4bf668c7a1796b6c6bdfc3d9008b0decdc14c984f6119c8273b083"
   },
   {
    "file": "sheet-18.jpg",
-   "sha256": "c446d74c8ec024582806d6137aab013ca6d5b87b8db53a1053278493a68fe785"
+   "sha256": "ab6b9feecab209ba7334829132aaddf3e71722fde41b4e011f342208e635c3ba"
   },
   {
    "file": "sheet-19.jpg",
-   "sha256": "00fbc76f4c157ebcc743b24b9c23d22e14b615255983c6458e7d122a8a49738a"
+   "sha256": "c9fe436d1b6ce939937123748b938a7f200f5c1d2b99aac47f10f43a2e301950"
   },
   {
    "file": "sheet-20.jpg",
-   "sha256": "6071a0d5c4d491cd742e5ca25ff23bf6969773bb709db56b071d613eaa1cebbd"
+   "sha256": "340b6ce4a0ef5001db7694b2d13d4982ead3df431d9c398197788022188751e5"
   },
   {
    "file": "sheet-21.jpg",
-   "sha256": "fff8bf50d19d331ec4bb2a534ef379ccbf98c7750811fb9bdee99bf9beddd68c"
+   "sha256": "d59f19df6567d0bdcf867af5c2f80c53c37fcc8a6e096efa58ef1c009fab2b6b"
   },
   {
    "file": "sheet-22.jpg",
-   "sha256": "ebab643964e15602e2e98a519d567f3e4b4a47c56807f098f0c31b7033652784"
+   "sha256": "02976d34f806ca17f2355437d3500ce50442c2aed2fc45b6a90a218c5af7ceed"
   },
   {
    "file": "sheet-23.jpg",
-   "sha256": "b6a048e81eb313ccbb27036da4922ae070c5320b91ec4b15f9a522530d127e8a"
+   "sha256": "ecf90a7b2bc621293fdde798a9741e13a763fdabb7f139c0eb7e9c71b80bc73a"
   },
   {
    "file": "sheet-24.jpg",
-   "sha256": "926fe46b15bc09222735c3485ecf787dbdc572cfa175439772472131887fa0f3"
+   "sha256": "146fa89baa198694ed419ead2d7f74c8030e3070d8a73d9b88308d624d393348"
   }
  ],
  "questions_file": "questions.json",
- "questions_sha256": "156353c70d8102b2611f56a7e6f43210a7f3e8d93f7f2e5720472b811a1c5d1c",
+ "questions_sha256": "24818657e129f5bf1218f5cade55af2b0f6e1f56cc0c1f2eb7218c1ea8f40186",
  "questions": 19
 }

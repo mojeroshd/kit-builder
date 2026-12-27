@@ -194,48 +194,48 @@
      "E30_005"
     ]
    },
-   "template": "NumberCard2",
+   "template": "SlopeChart2",
    "props": {
-    "caption": {
-     "text": "$14.37M NOTES PROMISED",
+    "chart": {
+     "beforeLabel": "TAKEN IN",
+     "afterLabel": "NOTES DUE",
+     "highlight": "TAKEN IN",
+     "lines": [
+      {
+       "label": "TAKEN IN",
+       "before": 9.582,
+       "beforeText": "$9.58M",
+       "after": 9.582,
+       "afterText": "$9.58M",
+       "value": 9.582,
+       "valueText": "$9.58M",
+       "claim": "C01"
+      },
+      {
+       "label": "NOTES DUE",
+       "before": 14.374,
+       "beforeText": "$14.37M",
+       "after": 14.374,
+       "afterText": "$14.37M",
+       "value": 14.374,
+       "valueText": "$14.37M",
+       "claim": "C01"
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.48
+     ],
+     "out": 5.78
+    },
+    "source": "Cunningham v. Brown",
+    "title": {
+     "text": "NOTES PROMISED BACK",
      "reveal": [
       0.1,
       0.4
      ],
      "out": 5.78
-    },
-    "value": {
-     "text": "$14.37M",
-     "claim": "C01",
-     "reveal": [
-      0.76,
-      0.96
-     ],
-     "out": 5.78,
-     "sync": {
-      "cue": "E30_005",
-      "word": "notes"
-     }
-    },
-    "label": {
-     "text": "$14.37M NOTES PROMISED",
-     "reveal": [
-      0.76,
-      0.96
-     ],
-     "out": 5.78
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 0
     }
    }
   },
@@ -292,32 +292,37 @@
      "E30_008"
     ]
    },
-   "template": "WaterfallChart2",
+   "template": "SlopeChart2",
    "props": {
     "chart": {
-     "start": {
-      "label": "PRINCIPAL",
-      "value": 100,
-      "valueText": "$100",
-      "claim": "C05"
-     },
-     "steps": [
+     "beforeLabel": "PRINCIPAL",
+     "afterLabel": "PAID OUT",
+     "highlight": "PRINCIPAL",
+     "lines": [
       {
-       "label": "NEW MONEY",
-       "value": 50,
-       "valueText": "+$50",
+       "label": "PRINCIPAL",
+       "before": 100,
+       "beforeText": "$100",
+       "after": 100,
+       "afterText": "$100",
+       "value": 100,
+       "valueText": "$100",
+       "claim": "C05"
+      },
+      {
+       "label": "PAID OUT",
+       "before": 0,
+       "beforeText": "$0",
+       "after": 150,
+       "afterText": "$150",
+       "value": 150,
+       "valueText": "$150",
        "claim": "C05"
       }
      ],
-     "total": {
-      "label": "PAID OUT",
-      "value": 150,
-      "valueText": "$150",
-      "claim": "C05"
-     },
      "reveal": [
       0.1,
-      7.44
+      6.64
      ],
      "out": 8.94
     },
@@ -605,10 +610,10 @@
      "out": 5.38
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -630,24 +635,37 @@
      "E30_017"
     ]
    },
-   "template": "AreaCompare",
+   "template": "SlopeChart2",
    "props": {
     "chart": {
-     "before": {
-      "label": "GOING RATE",
-      "value": 3,
-      "valueText": "3%",
-      "claim": "C03"
-     },
-     "after": {
-      "label": "ZAROSSI PAID",
-      "value": 6,
-      "valueText": "6%",
-      "claim": "C03"
-     },
+     "beforeLabel": "GOING RATE",
+     "afterLabel": "ZAROSSI",
+     "highlight": "GOING RATE",
+     "lines": [
+      {
+       "label": "GOING RATE",
+       "before": 3,
+       "beforeText": "3%",
+       "after": 3,
+       "afterText": "3%",
+       "value": 3,
+       "valueText": "3%",
+       "claim": "C03"
+      },
+      {
+       "label": "ZAROSSI",
+       "before": 0,
+       "beforeText": "0%",
+       "after": 6,
+       "afterText": "6%",
+       "value": 6,
+       "valueText": "6%",
+       "claim": "C03"
+      }
+     ],
      "reveal": [
       0.1,
-      0.8
+      3.54
      ],
      "out": 5.84
     },
@@ -957,10 +975,10 @@
      "out": 8.44
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -1080,12 +1098,12 @@
     "path": {
      "points": [
       [
-       0.9286,
-       0.4167
+       0.9087,
+       0.4219
       ],
       [
-       0.1328,
-       0.4213
+       0.1052,
+       0.4263
       ]
      ],
      "reveal": [
@@ -1103,9 +1121,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.0,
      "txFrom": 0,
-     "txTo": 5,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -1459,33 +1477,24 @@
      "E30_048"
     ]
    },
-   "template": "ShareDonut2",
+   "template": "AreaCompare",
    "props": {
     "chart": {
-     "segments": [
-      {
-       "label": "PROFIT",
-       "value": 50,
-       "valueText": "50%",
-       "claim": "C05"
-      },
-      {
-       "label": "PRINCIPAL",
-       "value": 100,
-       "valueText": "100%",
-       "claim": "C05"
-      }
-     ],
-     "total": {
+     "before": {
+      "label": "PRINCIPAL",
+      "value": 100,
+      "valueText": "100%",
+      "claim": "C05"
+     },
+     "after": {
       "label": "PAID BACK",
       "value": 150,
       "valueText": "150%",
       "claim": "C05"
      },
-     "highlight": "PROFIT",
      "reveal": [
-      0.0,
-      1.5
+      0.1,
+      0.8
      ],
      "out": 6.74
     },
@@ -1880,10 +1889,10 @@
      "out": 3.82
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -2052,7 +2061,7 @@
      "tyTo": 0
     },
     "card": {
-     "title": "$8.5M WORTH PEG",
+     "title": "POST PEGS $8.5M",
      "subline": "BOSTON POST \u00b7 JULY 1920",
      "claim": "C10",
      "reveal": [
@@ -2163,35 +2172,33 @@
      "E30_072"
     ]
    },
-   "template": "DocPage",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "THE POST TURNED \u00b7 GROZIER",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "THE POST TURNED",
+     "subline": "GROZIER SENT REPORTERS",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 7.46
-    },
-    "camera_move": "push-in",
-    "focus": {
-     "x0": 0.1,
-     "y0": 0.1,
-     "x1": 0.9,
-     "y1": 0.9
-    },
-    "crop": {
-     "x0": 0,
-     "y0": 0,
-     "x1": 1,
-     "y1": 1
-    },
-    "docAspect": 1.7778,
-    "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
+    }
    },
-   "asset_id": "e30-c046",
+   "asset_id": "e30-c015",
    "asset": {
-    "file": "c046.jpg"
+    "file": "c015.jpg"
    },
    "credit": "Public domain"
   },
@@ -2239,46 +2246,16 @@
   {
    "shot_id": "E30_46",
    "start": 307.21,
-   "end": 314.31,
-   "duration_s": 7.1,
+   "end": 310.81,
+   "duration_s": 3.6,
    "narration": {
     "cue_id": "E30_075",
     "cue_ids": [
-     "E30_075",
-     "E30_076"
+     "E30_075"
     ]
    },
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "160M COUPONS REQUIRED",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 7.1
-    },
-    "value": {
-     "text": "160M",
-     "claim": "C11",
-     "reveal": [
-      4.298,
-      4.5
-     ],
-     "out": 7.1,
-     "sync": {
-      "cue": "E30_076",
-      "word": "one"
-     }
-    },
-    "label": {
-     "text": "160M COUPONS REQUIRED",
-     "reveal": [
-      5.178,
-      5.38
-     ],
-     "out": 7.1
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
@@ -2290,11 +2267,81 @@
      "txTo": 5,
      "tyFrom": 0,
      "tyTo": 0
+    },
+    "card": {
+     "title": "HOW MANY COUPONS?",
+     "subline": "BARRON ASKED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 3.6
+    }
+   },
+   "asset_id": "e30-c119",
+   "asset": {
+    "file": "c119.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_47",
+   "start": 310.81,
+   "end": 314.31,
+   "duration_s": 3.5,
+   "narration": {
+    "cue_id": "E30_076",
+    "cue_ids": [
+     "E30_076"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "160M COUPONS REQUIRED",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 3.5
+    },
+    "value": {
+     "text": "160M",
+     "claim": "C11",
+     "reveal": [
+      0.698,
+      0.9
+     ],
+     "out": 3.5,
+     "sync": {
+      "cue": "E30_076",
+      "word": "one"
+     }
+    },
+    "label": {
+     "text": "160M COUPONS REQUIRED",
+     "reveal": [
+      1.578,
+      1.78
+     ],
+     "out": 3.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     }
    }
   },
   {
-   "shot_id": "E30_47",
+   "shot_id": "E30_48",
    "start": 314.31,
    "end": 322.19,
    "duration_s": 7.88,
@@ -2341,17 +2388,17 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     }
    }
   },
   {
-   "shot_id": "E30_48",
+   "shot_id": "E30_49",
    "start": 322.19,
    "end": 332.39,
    "duration_s": 10.2,
@@ -2362,25 +2409,26 @@
      "E30_080"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "caption": {
-     "text": "HIS OWN MONEY IN A BANK",
+    "card": {
+     "title": "HIS OWN MONEY IN A BANK",
+     "subline": "ORDINARY BANK INTEREST",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 10.2
     }
@@ -2392,7 +2440,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_49",
+   "shot_id": "E30_50",
    "start": 332.39,
    "end": 339.11,
    "duration_s": 6.72,
@@ -2464,7 +2512,7 @@
    }
   },
   {
-   "shot_id": "E30_50",
+   "shot_id": "E30_51",
    "start": 339.11,
    "end": 346.75,
    "duration_s": 7.64,
@@ -2475,53 +2523,53 @@
      "E30_084"
     ]
    },
-   "template": "NumberCard2",
+   "template": "SlopeChart2",
    "props": {
-    "caption": {
+    "chart": {
+     "beforeLabel": "PAID OUT",
+     "afterLabel": "DEBT LEFT",
+     "highlight": "PAID OUT",
+     "lines": [
+      {
+       "label": "PAID OUT",
+       "before": 0,
+       "beforeText": "$0",
+       "after": 2,
+       "afterText": "$2M",
+       "value": 2,
+       "valueText": "$2M",
+       "claim": "C12"
+      },
+      {
+       "label": "DEBT LEFT",
+       "before": 7,
+       "beforeText": "$7M",
+       "after": 7,
+       "afterText": "$7M",
+       "value": 7,
+       "valueText": "$7M",
+       "claim": "C15"
+      }
+     ],
+     "reveal": [
+      0.1,
+      5.34
+     ],
+     "out": 7.64
+    },
+    "source": "Smithsonian, In Ponzi We Trust",
+    "title": {
      "text": "PAID IN THREE DAYS",
      "reveal": [
       0.1,
       0.4
      ],
      "out": 7.64
-    },
-    "value": {
-     "text": "$2M",
-     "claim": "C12",
-     "reveal": [
-      0.258,
-      0.46
-     ],
-     "out": 7.64,
-     "sync": {
-      "cue": "E30_083",
-      "word": "paying"
-     }
-    },
-    "label": {
-     "text": "PAID IN THREE DAYS",
-     "reveal": [
-      4.338,
-      4.54
-     ],
-     "out": 7.64
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 0
     }
    }
   },
   {
-   "shot_id": "E30_51",
+   "shot_id": "E30_52",
    "start": 346.75,
    "end": 353.05,
    "duration_s": 6.3,
@@ -2538,8 +2586,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
@@ -2562,7 +2610,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_52",
+   "shot_id": "E30_53",
    "start": 353.05,
    "end": 365.85,
    "duration_s": 12.8,
@@ -2607,7 +2655,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_53",
+   "shot_id": "E30_54",
    "start": 365.85,
    "end": 373.43,
    "duration_s": 7.58,
@@ -2618,7 +2666,7 @@
      "E30_090"
     ]
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.53,
@@ -2632,12 +2680,11 @@
      "tyFrom": 0,
      "tyTo": 0
     },
-    "card": {
-     "title": "SMILING FOR CAMERAS",
-     "subline": "ARITHMETIC HAD SURRENDERED",
+    "caption": {
+     "text": "SMILING FOR CAMERAS",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
      "out": 7.58
     }
@@ -2649,7 +2696,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_54",
+   "shot_id": "E30_55",
    "start": 373.43,
    "end": 380.54,
    "duration_s": 7.11,
@@ -2660,25 +2707,26 @@
      "E30_092"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "caption": {
-     "text": "ACCOUNT OVERDRAWN",
+    "card": {
+     "title": "ACCOUNT OVERDRAWN",
+     "subline": "9 AUGUST \u00b7 CHECKS STOPPED",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 7.11
     }
@@ -2690,7 +2738,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_55",
+   "shot_id": "E30_56",
    "start": 380.54,
    "end": 388.22,
    "duration_s": 7.68,
@@ -2737,17 +2785,17 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     }
    }
   },
   {
-   "shot_id": "E30_56",
+   "shot_id": "E30_57",
    "start": 388.22,
    "end": 396.44,
    "duration_s": 8.22,
@@ -2758,53 +2806,53 @@
      "E30_096"
     ]
    },
-   "template": "UnitGrid2",
+   "template": "NumberCard2",
    "props": {
-    "chart": {
-     "total": 100,
-     "valueText": "$61",
-     "states": [
-      {
-       "highlighted": 61,
-       "countText": "$61",
-       "valueText": "$61",
-       "claim": "C15",
-       "cue": "E30_096",
-       "anchor": "sixty-one dollars' worth",
-       "anchor_onset_s": 5.22,
-       "reveal": [
-        5.22,
-        6.22
-       ]
-      }
-     ],
-     "reveal": [
-      0.1,
-      6.72
-     ],
-     "out": 8.22
-    },
-    "source": "Smithsonian, In Ponzi We Trust",
     "caption": {
-     "text": "AGAINST MILLIONS IN PROMISES",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 8.22
-    },
-    "title": {
-     "text": "$61 OF COUPONS FOUND",
+     "text": "COUPONS FOUND",
      "reveal": [
       0.1,
       0.4
      ],
      "out": 8.22
+    },
+    "value": {
+     "text": "$61",
+     "claim": "C15",
+     "reveal": [
+      4.517,
+      4.72
+     ],
+     "out": 8.22,
+     "sync": {
+      "cue": "E30_096",
+      "word": "found"
+     }
+    },
+    "label": {
+     "text": "COUPONS FOUND",
+     "reveal": [
+      4.517,
+      4.72
+     ],
+     "out": 8.22
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
     }
    }
   },
   {
-   "shot_id": "E30_57",
+   "shot_id": "E30_58",
    "start": 396.44,
    "end": 401.04,
    "duration_s": 4.6,
@@ -2814,7 +2862,7 @@
      "E30_097"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
@@ -2828,11 +2876,12 @@
      "tyFrom": 0,
      "tyTo": 0
     },
-    "caption": {
-     "text": "AGAINST MILLIONS",
+    "card": {
+     "title": "AGAINST MILLIONS",
+     "subline": "IN PROMISES",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 4.6
     }
@@ -2844,7 +2893,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_58",
+   "shot_id": "E30_59",
    "start": 401.04,
    "end": 408.96,
    "duration_s": 7.92,
@@ -2862,10 +2911,10 @@
      "y": 0.25
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2886,7 +2935,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_59",
+   "shot_id": "E30_60",
    "start": 408.96,
    "end": 416.02,
    "duration_s": 7.06,
@@ -2897,33 +2946,24 @@
      "E30_101"
     ]
    },
-   "template": "ShareDonut2",
+   "template": "AreaCompare",
    "props": {
     "chart": {
-     "segments": [
-      {
-       "label": "RETURNED UNDER",
-       "value": 30,
-       "valueText": "30%",
-       "claim": "C16"
-      },
-      {
-       "label": "LOST OVER",
-       "value": 70,
-       "valueText": "70%",
-       "claim": "C16"
-      }
-     ],
-     "total": {
-      "label": "PER DOLLAR",
-      "value": 100,
-      "valueText": "100%",
+     "before": {
+      "label": "RETURNED UNDER",
+      "value": 30,
+      "valueText": "30%",
       "claim": "C16"
      },
-     "highlight": "RETURNED UNDER",
+     "after": {
+      "label": "LOST OVER",
+      "value": 70,
+      "valueText": "70%",
+      "claim": "C16"
+     },
      "reveal": [
-      0.0,
-      1.5
+      0.1,
+      0.8
      ],
      "out": 7.06
     },
@@ -2939,7 +2979,7 @@
    }
   },
   {
-   "shot_id": "E30_60",
+   "shot_id": "E30_61",
    "start": 416.02,
    "end": 421.84,
    "duration_s": 5.82,
@@ -2949,25 +2989,26 @@
      "E30_102"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "caption": {
-     "text": "WORTHLESS NOTES KEPT",
+    "card": {
+     "title": "WORTHLESS NOTES KEPT",
+     "subline": "STILL HOPING HE WOULD PAY",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 5.82
     }
@@ -2979,7 +3020,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_61",
+   "shot_id": "E30_62",
    "start": 421.84,
    "end": 431.84,
    "duration_s": 10.0,
@@ -3023,7 +3064,7 @@
    }
   },
   {
-   "shot_id": "E30_62",
+   "shot_id": "E30_63",
    "start": 431.84,
    "end": 442.86,
    "duration_s": 11.02,
@@ -3034,26 +3075,25 @@
      "E30_106"
     ]
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.2
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 5
+     "tyTo": 0
     },
-    "card": {
-     "title": "TAFT \u00b7 1924",
-     "subline": "CHIEF JUSTICE TAFT",
+    "caption": {
+     "text": "TAFT \u00b7 1924",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
      "out": 11.02
     }
@@ -3065,7 +3105,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_63",
+   "shot_id": "E30_64",
    "start": 442.86,
    "end": 448.7,
    "duration_s": 5.84,
@@ -3076,11 +3116,11 @@
      "E30_108"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.0
+     "x": 0.53,
+     "y": 0.2
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -3090,11 +3130,12 @@
      "tyFrom": 0,
      "tyTo": 10
     },
-    "caption": {
-     "text": "TAFT \u00b7 1924",
+    "card": {
+     "title": "TAFT \u00b7 1924",
+     "subline": "EQUALITY IS EQUITY",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 5.84
     }
@@ -3106,7 +3147,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_64",
+   "shot_id": "E30_65",
    "start": 448.7,
    "end": 458.43,
    "duration_s": 9.73,
@@ -3153,17 +3194,17 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
      "tyTo": 0
     }
    }
   },
   {
-   "shot_id": "E30_65",
+   "shot_id": "E30_66",
    "start": 458.43,
    "end": 464.85,
    "duration_s": 6.42,
@@ -3174,26 +3215,25 @@
      "E30_112"
     ]
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.61
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "card": {
-     "title": "PLEADED GUILTY \u00b7 1920",
-     "subline": "MAIL FRAUD \u00b7 FIVE YEARS",
+    "caption": {
+     "text": "PLEADED GUILTY \u00b7 1920",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
      "out": 6.42
     }
@@ -3205,7 +3245,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_66",
+   "shot_id": "E30_67",
    "start": 464.85,
    "end": 478.26,
    "duration_s": 13.41,
@@ -3218,25 +3258,26 @@
      "E30_116"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "caption": {
-     "text": "MAIL FRAUD \u00b7 3.5 YEARS SERVED",
+    "card": {
+     "title": "MAIL FRAUD \u00b7 3.5 YEARS SERVED",
+     "subline": "THEN LARCENY 1925 \u00b7 7-9 YEARS",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 13.41
     }
@@ -3248,7 +3289,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_67",
+   "shot_id": "E30_68",
    "start": 478.26,
    "end": 484.02,
    "duration_s": 5.76,
@@ -3265,8 +3306,8 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
@@ -3290,7 +3331,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_68",
+   "shot_id": "E30_69",
    "start": 484.02,
    "end": 487.67,
    "duration_s": 3.65,
@@ -3336,9 +3377,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleTo": 1.0,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     }
@@ -3350,7 +3391,7 @@
    "credit": "Time and Ledger graphic"
   },
   {
-   "shot_id": "E30_69",
+   "shot_id": "E30_70",
    "start": 487.67,
    "end": 496.81,
    "duration_s": 9.14,
@@ -3361,25 +3402,26 @@
      "E30_120"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "caption": {
-     "text": "DEPORTED TO ITALY \u00b7 1934",
+    "card": {
+     "title": "DEPORTED TO ITALY \u00b7 1934",
+     "subline": "NEVER BECAME A CITIZEN",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 9.14
     }
@@ -3391,7 +3433,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_70",
+   "shot_id": "E30_71",
    "start": 496.81,
    "end": 504.55,
    "duration_s": 7.74,
@@ -3409,10 +3451,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3434,7 +3476,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_71",
+   "shot_id": "E30_72",
    "start": 504.55,
    "end": 518.61,
    "duration_s": 14.06,
@@ -3446,32 +3488,37 @@
      "E30_125"
     ]
    },
-   "template": "WaterfallChart2",
+   "template": "SlopeChart2",
    "props": {
     "chart": {
-     "start": {
-      "label": "PETER IN",
-      "value": 100,
-      "valueText": "$100",
-      "claim": "C21"
-     },
-     "steps": [
+     "beforeLabel": "PETER IN",
+     "afterLabel": "PAUL PAID",
+     "highlight": "PETER",
+     "lines": [
       {
-       "label": "PAUL PAID",
-       "value": -100,
-       "valueText": "-$100",
+       "label": "PETER",
+       "before": 100,
+       "beforeText": "$100",
+       "after": 0,
+       "afterText": "$0",
+       "value": 0,
+       "valueText": "$0",
+       "claim": "C21"
+      },
+      {
+       "label": "PAUL",
+       "before": 0,
+       "beforeText": "$0",
+       "after": 100,
+       "afterText": "$100",
+       "value": 100,
+       "valueText": "$100",
        "claim": "C21"
       }
      ],
-     "total": {
-      "label": "LEFT",
-      "value": 0,
-      "valueText": "$0",
-      "claim": "C21"
-     },
      "reveal": [
       0.1,
-      12.56
+      11.76
      ],
      "out": 14.06
     },
@@ -3487,7 +3534,7 @@
    }
   },
   {
-   "shot_id": "E30_72",
+   "shot_id": "E30_73",
    "start": 518.61,
    "end": 528.3,
    "duration_s": 9.69,
@@ -3521,7 +3568,7 @@
     },
     "source": "Clarence Barron, Boston Post 1920",
     "title": {
-     "text": "COUNT THE COUPONS \u00b7 1920",
+     "text": "COUPONS \u00b7 NOT TO SCALE",
      "reveal": [
       0.1,
       0.4
@@ -3531,7 +3578,7 @@
    }
   },
   {
-   "shot_id": "E30_73",
+   "shot_id": "E30_74",
    "start": 528.3,
    "end": 539.3,
    "duration_s": 11.0,
@@ -3549,10 +3596,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3573,7 +3620,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E30_74",
+   "shot_id": "E30_75",
    "start": 539.3,
    "end": 544.3,
    "duration_s": 5.0,

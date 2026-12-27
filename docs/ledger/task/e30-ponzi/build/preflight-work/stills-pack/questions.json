@@ -1,17 +1,6 @@
 {
  "questions": [
   {
-   "qid": "Q-E30_03",
-   "shot_id": "E30_03",
-   "template": "NumberCard2",
-   "key_still": "E30_03__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
-   "expected": {
-    "amount": "$14.37M",
-    "line": "$14.37M NOTES PROMISED"
-   }
-  },
-  {
    "qid": "Q-E30_10",
    "shot_id": "E30_10",
    "template": "NumberCard2",
@@ -33,17 +22,6 @@
     "narration": [
      "He washed dishes, waited tables, and clerked in shops and offices where he could find the work."
     ]
-   }
-  },
-  {
-   "qid": "Q-E30_12",
-   "shot_id": "E30_12",
-   "template": "AreaCompare",
-   "key_still": "E30_12__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
-   "expected": {
-    "title": "BANCO ZAROSSI · MONTREAL",
-    "values": []
    }
   },
   {
@@ -98,6 +76,17 @@
    }
   },
   {
+   "qid": "Q-E30_28",
+   "shot_id": "E30_28",
+   "template": "AreaCompare",
+   "key_still": "E30_28__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "50% PROFIT IN 45 DAYS",
+    "values": []
+   }
+  },
+  {
    "qid": "Q-E30_33",
    "shot_id": "E30_33",
    "template": "AreaCompare",
@@ -133,10 +122,10 @@
    }
   },
   {
-   "qid": "Q-E30_46",
-   "shot_id": "E30_46",
+   "qid": "Q-E30_47",
+   "shot_id": "E30_47",
    "template": "NumberCard2",
-   "key_still": "E30_46__final.jpg",
+   "key_still": "E30_47__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "160M",
@@ -144,10 +133,10 @@
    }
   },
   {
-   "qid": "Q-E30_47",
-   "shot_id": "E30_47",
+   "qid": "Q-E30_48",
+   "shot_id": "E30_48",
    "template": "NumberCard2",
-   "key_still": "E30_47__final.jpg",
+   "key_still": "E30_48__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "27K",
@@ -155,21 +144,10 @@
    }
   },
   {
-   "qid": "Q-E30_50",
-   "shot_id": "E30_50",
+   "qid": "Q-E30_56",
+   "shot_id": "E30_56",
    "template": "NumberCard2",
-   "key_still": "E30_50__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
-   "expected": {
-    "amount": "$2M",
-    "line": "PAID IN THREE DAYS"
-   }
-  },
-  {
-   "qid": "Q-E30_55",
-   "shot_id": "E30_55",
-   "template": "NumberCard2",
-   "key_still": "E30_55__final.jpg",
+   "key_still": "E30_56__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "11",
@@ -177,10 +155,32 @@
    }
   },
   {
-   "qid": "Q-E30_61",
-   "shot_id": "E30_61",
+   "qid": "Q-E30_57",
+   "shot_id": "E30_57",
+   "template": "NumberCard2",
+   "key_still": "E30_57__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$61",
+    "line": "COUPONS FOUND"
+   }
+  },
+  {
+   "qid": "Q-E30_60",
+   "shot_id": "E30_60",
    "template": "AreaCompare",
-   "key_still": "E30_61__final.jpg",
+   "key_still": "E30_60__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "UNDER 30 CENTS ON THE DOLLAR",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E30_62",
+   "shot_id": "E30_62",
+   "template": "AreaCompare",
+   "key_still": "E30_62__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "WITHDRAWN BEFORE COLLAPSE",
@@ -188,10 +188,10 @@
    }
   },
   {
-   "qid": "Q-E30_64",
-   "shot_id": "E30_64",
+   "qid": "Q-E30_65",
+   "shot_id": "E30_65",
    "template": "NumberCard2",
-   "key_still": "E30_64__final.jpg",
+   "key_still": "E30_65__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "1921",
@@ -199,10 +199,10 @@
    }
   },
   {
-   "qid": "Q-E30_68",
-   "shot_id": "E30_68",
+   "qid": "Q-E30_69",
+   "shot_id": "E30_69",
    "template": "MapShot",
-   "key_still": "E30_68__final.jpg",
+   "key_still": "E30_69__final.jpg",
    "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
    "expected": {
     "title": "CAUGHT AT NEW ORLEANS",
@@ -212,13 +212,13 @@
    }
   },
   {
-   "qid": "Q-E30_72",
-   "shot_id": "E30_72",
+   "qid": "Q-E30_73",
+   "shot_id": "E30_73",
    "template": "AreaCompare",
-   "key_still": "E30_72__final.jpg",
+   "key_still": "E30_73__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "title": "COUNT THE COUPONS · 1920",
+    "title": "COUPONS · NOT TO SCALE",
     "values": []
    }
   }

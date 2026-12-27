@@ -130,6 +130,15 @@
    "pool_face_record": null,
    "review_band": 0
   },
+  "c015.jpg": {
+   "asset_sha256": "9e829d6958fd56011ac1a31c792840d214ec3e00117ade86f5b324fa129ab487",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "c015.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
   "c016.jpg": {
    "asset_sha256": "114152fe661648f61ffbef5682d91f1941da013bf0dec7af4487fbacf96ab8da",
    "detector": "face_overlap/2.11",
@@ -256,30 +265,6 @@
     }
    ],
    "file": "c045.jpg",
-   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
-   "pool_face_record": null,
-   "review_band": 1
-  },
-  "c046.jpg": {
-   "asset_sha256": "b289fd8e2fc5941739190dd925e105f5dc93c7d3554ce2bef17598f6756d9df5",
-   "detector": "face_overlap/2.11",
-   "faces": [
-    {
-     "score": 0.6114,
-     "x0": 0.41822,
-     "x1": 0.4242,
-     "y0": 0.67703,
-     "y1": 0.69004
-    },
-    {
-     "score": 0.5385,
-     "x0": 0.40311,
-     "x1": 0.40926,
-     "y0": 0.6762,
-     "y1": 0.68985
-    }
-   ],
-   "file": "c046.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": null,
    "review_band": 1
@@ -640,6 +625,23 @@
    "pool_face_record": null,
    "review_band": 0
   },
+  "c119.jpg": {
+   "asset_sha256": "6c247aae2f45f68383822fd1d5ab230b04ee2bede7d52959ca7292a049023f73",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9051,
+     "x0": 0.47651,
+     "x1": 0.51206,
+     "y0": 0.28816,
+     "y1": 0.36949
+    }
+   ],
+   "file": "c119.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
   "c120.jpg": {
    "asset_sha256": "09aad51b06af637c801ed10769021e9d9b9d0b28b087361ad49688c70997f3c9",
    "detector": "face_overlap/2.11",
@@ -994,7 +996,7 @@
    "review_band": 0
   },
   "map-italy.jpg": {
-   "asset_sha256": "c56f98611e84e5ceb4fe4ce2195505530b153db77429433fc0e51dc81d13f5ac",
+   "asset_sha256": "158b1fb1a3f220b4f598cb306625f8793762381f1055ff75b55d0b2498b19901",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "map-italy.jpg",
@@ -1012,7 +1014,7 @@
    "review_band": 0
   },
   "map-neworleans.jpg": {
-   "asset_sha256": "0be8aaa6616281502f7ff96a2d0e346efe92518fa60670a252ad69deb0c440c4",
+   "asset_sha256": "7291e406c1e3a786388cd6abec8eb219a70d0302d6a0e14181ad8e47b4dc1c9a",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "map-neworleans.jpg",
@@ -1021,7 +1023,7 @@
    "review_band": 0
   },
   "map-route.jpg": {
-   "asset_sha256": "d5fd4f79fd683d6755d18709bf2db5bbdb284aaa0944cd166d23fd04f5a2905e",
+   "asset_sha256": "decab3d49a59d39a32a0fba629c88a76f46e9ea03287080be0b7c2a8b058bc0f",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "map-route.jpg",
@@ -1030,7 +1032,7 @@
    "review_band": 0
   },
   "map-spain.jpg": {
-   "asset_sha256": "0d3a421fef04bf0a88ecdbeb7cbdb4efc923231bb252b4c44c5e11b39fa9f8d0",
+   "asset_sha256": "5829e998a74e6d0330fe6cc85ccb31dd6eba6a5a71411fb39e96f0c5ff794e50",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "map-spain.jpg",
