@@ -1,0 +1,915 @@
+{
+ "episode": "E30",
+ "master_duration_s": 514.28,
+ "master_sha256": "ff09fd1b3fe816d1db853cdc5d4faa97c9e866bfc9e0e2828dcbe514a3c60047",
+ "last_word_end_s": 512.06,
+ "seam_s": [
+  197.33,
+  198.95
+ ],
+ "cues": [
+  {
+   "cue_id": "E30_001",
+   "text": "In 1920, a broke immigrant in Boston promised 50% returns in 45 days using postage coupons \u2014 and took in $20 million before anyone checked.",
+   "part": 1,
+   "start": 0.0,
+   "end": 11.62
+  },
+  {
+   "cue_id": "E30_002",
+   "text": "That sentence needs two corrections before it can stand.",
+   "part": 1,
+   "start": 11.62,
+   "end": 14.62
+  },
+  {
+   "cue_id": "E30_003",
+   "text": "The twenty million is the headline number, not the court count.",
+   "part": 1,
+   "start": 14.62,
+   "end": 17.8
+  },
+  {
+   "cue_id": "E30_004",
+   "text": "The Supreme Court later counted nine million five hundred eighty-two thousand dollars taken in.",
+   "part": 1,
+   "start": 17.8,
+   "end": 22.52
+  },
+  {
+   "cue_id": "E30_005",
+   "text": "Against it stood notes promising fourteen million three hundred seventy-four thousand dollars back.",
+   "part": 1,
+   "start": 22.52,
+   "end": 27.8
+  },
+  {
+   "cue_id": "E30_006",
+   "text": "And people did check, in July, while the line still stretched down School Street.",
+   "part": 1,
+   "start": 27.8,
+   "end": 32.64
+  },
+  {
+   "cue_id": "E30_007",
+   "text": "What they found was not a coupon business at all.",
+   "part": 1,
+   "start": 32.64,
+   "end": 35.48
+  },
+  {
+   "cue_id": "E30_008",
+   "text": "It was new money paying old promises, at fifty percent every forty-five days.",
+   "part": 1,
+   "start": 35.48,
+   "end": 40.66
+  },
+  {
+   "cue_id": "E30_009",
+   "text": "This is how a postage coupon became the name for a fraud that never dies.",
+   "part": 1,
+   "start": 40.66,
+   "end": 45.36
+  },
+  {
+   "cue_id": "E30_010",
+   "text": "Carlo Ponzi was born in Lugo, Italy, in eighteen eighty-two.",
+   "part": 1,
+   "start": 45.36,
+   "end": 48.9
+  },
+  {
+   "cue_id": "E30_011",
+   "text": "His family had once had money and standing, and by his youth had lost most of both.",
+   "part": 1,
+   "start": 48.9,
+   "end": 53.8
+  },
+  {
+   "cue_id": "E30_012",
+   "text": "He studied in Rome without finishing, then sailed for America.",
+   "part": 1,
+   "start": 53.8,
+   "end": 57.12
+  },
+  {
+   "cue_id": "E30_013",
+   "text": "He reached Boston in November nineteen oh three, aged twenty-one.",
+   "part": 1,
+   "start": 57.12,
+   "end": 61.04
+  },
+  {
+   "cue_id": "E30_014",
+   "text": "By his own account he landed with two dollars and fifty cents.",
+   "part": 1,
+   "start": 61.04,
+   "end": 63.92
+  },
+  {
+   "cue_id": "E30_015",
+   "text": "He said the rest had been gambled away on the crossing.",
+   "part": 1,
+   "start": 63.92,
+   "end": 66.5
+  },
+  {
+   "cue_id": "E30_016",
+   "text": "He washed dishes, waited tables, and clerked in shops and offices where he could find the work.",
+   "part": 1,
+   "start": 66.5,
+   "end": 71.66
+  },
+  {
+   "cue_id": "E30_017",
+   "text": "In Montreal he worked at a bank that paid old depositors with new deposits.",
+   "part": 1,
+   "start": 71.66,
+   "end": 75.52
+  },
+  {
+   "cue_id": "E30_018",
+   "text": "That bank collapsed, and Ponzi was caught forging a check.",
+   "part": 1,
+   "start": 75.52,
+   "end": 78.94
+  },
+  {
+   "cue_id": "E30_019",
+   "text": "Canada sent him to prison for three years.",
+   "part": 1,
+   "start": 78.94,
+   "end": 81.48
+  },
+  {
+   "cue_id": "E30_020",
+   "text": "Released, he tried to smuggle five Italian immigrants across the border.",
+   "part": 1,
+   "start": 81.48,
+   "end": 84.98
+  },
+  {
+   "cue_id": "E30_021",
+   "text": "An American court sent him to Atlanta for two more years.",
+   "part": 1,
+   "start": 84.98,
+   "end": 88.3
+  },
+  {
+   "cue_id": "E30_022",
+   "text": "By nineteen eighteen he was back in Boston, married and short of money.",
+   "part": 1,
+   "start": 88.3,
+   "end": 92.2
+  },
+  {
+   "cue_id": "E30_023",
+   "text": "He sold advertising, chased schemes, and kept failing at ordinary business.",
+   "part": 1,
+   "start": 92.2,
+   "end": 96.92
+  },
+  {
+   "cue_id": "E30_024",
+   "text": "Nothing in that long record of failure suggested a financial wizard with a secret formula.",
+   "part": 1,
+   "start": 96.92,
+   "end": 102.16
+  },
+  {
+   "cue_id": "E30_025",
+   "text": "It suggested a man who had watched two kinds of collapse from inside.",
+   "part": 1,
+   "start": 102.16,
+   "end": 106.34
+  },
+  {
+   "cue_id": "E30_026",
+   "text": "One was a bank paying yesterday's promises with today's deposits.",
+   "part": 1,
+   "start": 106.34,
+   "end": 110.16
+  },
+  {
+   "cue_id": "E30_027",
+   "text": "The other was his own life, always one payment behind.",
+   "part": 1,
+   "start": 110.16,
+   "end": 114.78
+  },
+  {
+   "cue_id": "E30_028",
+   "text": "In nineteen nineteen he was trying to launch an international trade journal.",
+   "part": 1,
+   "start": 114.78,
+   "end": 118.9
+  },
+  {
+   "cue_id": "E30_029",
+   "text": "Then a letter arrived from Spain, and inside it was a small slip of paper.",
+   "part": 1,
+   "start": 118.9,
+   "end": 124.1
+  },
+  {
+   "cue_id": "E30_030",
+   "text": "The slip was an international reply coupon.",
+   "part": 1,
+   "start": 124.1,
+   "end": 127.1
+  },
+  {
+   "cue_id": "E30_031",
+   "text": "It let a sender in one country prepay the postage on an answer coming back from another country.",
+   "part": 1,
+   "start": 127.1,
+   "end": 132.2
+  },
+  {
+   "cue_id": "E30_032",
+   "text": "You bought the coupon at home and mailed it with your letter.",
+   "part": 1,
+   "start": 132.2,
+   "end": 134.98
+  },
+  {
+   "cue_id": "E30_033",
+   "text": "The person abroad exchanged it at a post office for local stamps.",
+   "part": 1,
+   "start": 134.98,
+   "end": 138.8
+  },
+  {
+   "cue_id": "E30_034",
+   "text": "The price was fixed by treaty, not by the currency market.",
+   "part": 1,
+   "start": 138.8,
+   "end": 142.3
+  },
+  {
+   "cue_id": "E30_035",
+   "text": "After the war, European currencies had fallen hard against the dollar.",
+   "part": 1,
+   "start": 142.3,
+   "end": 146.2
+  },
+  {
+   "cue_id": "E30_036",
+   "text": "A coupon bought cheaply in Italy could still claim full postage in America.",
+   "part": 1,
+   "start": 146.2,
+   "end": 150.82
+  },
+  {
+   "cue_id": "E30_037",
+   "text": "Ponzi saw the gap and called it arbitrage.",
+   "part": 1,
+   "start": 150.82,
+   "end": 154.14
+  },
+  {
+   "cue_id": "E30_038",
+   "text": "Buy coupons where money was weak, redeem them where money was strong.",
+   "part": 1,
+   "start": 154.14,
+   "end": 157.74
+  },
+  {
+   "cue_id": "E30_039",
+   "text": "On paper, the margin looked enormous.",
+   "part": 1,
+   "start": 157.74,
+   "end": 160.68
+  },
+  {
+   "cue_id": "E30_040",
+   "text": "In practice, coupons were sold one at a time, for pennies.",
+   "part": 1,
+   "start": 160.68,
+   "end": 164.4
+  },
+  {
+   "cue_id": "E30_041",
+   "text": "They could be exchanged for stamps at a post office window, not simply cashed in bulk like banknotes.",
+   "part": 1,
+   "start": 164.4,
+   "end": 169.32
+  },
+  {
+   "cue_id": "E30_042",
+   "text": "And the whole world did not use very many of them.",
+   "part": 1,
+   "start": 169.32,
+   "end": 172.64
+  },
+  {
+   "cue_id": "E30_043",
+   "text": "None of that stopped Ponzi from selling the story.",
+   "part": 1,
+   "start": 172.64,
+   "end": 175.3
+  },
+  {
+   "cue_id": "E30_044",
+   "text": "In December nineteen nineteen he began borrowing on his own promissory notes.",
+   "part": 1,
+   "start": 175.3,
+   "end": 179.6
+  },
+  {
+   "cue_id": "E30_045",
+   "text": "The Supreme Court put his starting capital at one hundred fifty dollars.",
+   "part": 1,
+   "start": 179.6,
+   "end": 183.18
+  },
+  {
+   "cue_id": "E30_046",
+   "text": "His notes promised one hundred fifty dollars back for every one hundred lent.",
+   "part": 1,
+   "start": 183.18,
+   "end": 187.02
+  },
+  {
+   "cue_id": "E30_047",
+   "text": "The term was ninety days, but he paid in full at forty-five.",
+   "part": 1,
+   "start": 187.02,
+   "end": 190.9
+  },
+  {
+   "cue_id": "E30_048",
+   "text": "That made the offer fifty percent profit in forty-five days.",
+   "part": 1,
+   "start": 190.9,
+   "end": 194.72
+  },
+  {
+   "cue_id": "E30_049",
+   "text": "A savings bank paid about five percent in a whole year.",
+   "part": 1,
+   "start": 194.72,
+   "end": 198.95
+  },
+  {
+   "cue_id": "E30_050",
+   "text": "He called the business the Securities Exchange Company.",
+   "part": 2,
+   "start": 198.95,
+   "end": 202.45
+  },
+  {
+   "cue_id": "E30_051",
+   "text": "Its office sat at twenty-seven School Street in Boston.",
+   "part": 2,
+   "start": 202.45,
+   "end": 205.79
+  },
+  {
+   "cue_id": "E30_052",
+   "text": "The first lenders were neighbors, shopkeepers, and fellow Italian immigrants from the streets around him.",
+   "part": 2,
+   "start": 205.79,
+   "end": 211.61
+  },
+  {
+   "cue_id": "E30_053",
+   "text": "They were paid on time, in cash, with the profit.",
+   "part": 2,
+   "start": 211.61,
+   "end": 215.07
+  },
+  {
+   "cue_id": "E30_054",
+   "text": "Paid lenders became his advertisement, and they brought their friends.",
+   "part": 2,
+   "start": 215.07,
+   "end": 219.61
+  },
+  {
+   "cue_id": "E30_055",
+   "text": "Agents earned ten percent commission for bringing in new money.",
+   "part": 2,
+   "start": 219.61,
+   "end": 222.83
+  },
+  {
+   "cue_id": "E30_056",
+   "text": "With the promised profit, every loan repaid cost him sixty percent.",
+   "part": 2,
+   "start": 222.83,
+   "end": 227.27
+  },
+  {
+   "cue_id": "E30_057",
+   "text": "So the line outside had to grow faster than the notes came due.",
+   "part": 2,
+   "start": 227.27,
+   "end": 231.17
+  },
+  {
+   "cue_id": "E30_058",
+   "text": "By July first he was taking in about a million dollars a week.",
+   "part": 2,
+   "start": 231.17,
+   "end": 235.17
+  },
+  {
+   "cue_id": "E30_059",
+   "text": "Cash overflowed desk drawers, closets, filing cabinets, and wastebaskets in the little School Street office.",
+   "part": 2,
+   "start": 235.17,
+   "end": 241.85
+  },
+  {
+   "cue_id": "E30_060",
+   "text": "Ponzi bought a mansion in Lexington and a limousine with a chauffeur.",
+   "part": 2,
+   "start": 241.85,
+   "end": 245.67
+  },
+  {
+   "cue_id": "E30_061",
+   "text": "He bought control of the Hanover Trust Company, a Boston bank.",
+   "part": 2,
+   "start": 245.67,
+   "end": 249.43
+  },
+  {
+   "cue_id": "E30_062",
+   "text": "He brought his mother from Italy in first class.",
+   "part": 2,
+   "start": 249.43,
+   "end": 252.45
+  },
+  {
+   "cue_id": "E30_063",
+   "text": "On July twenty-fourth the Boston Post put him on its front page.",
+   "part": 2,
+   "start": 252.45,
+   "end": 255.59
+  },
+  {
+   "cue_id": "E30_064",
+   "text": "The headline said he doubled money within three months.",
+   "part": 2,
+   "start": 255.59,
+   "end": 259.25
+  },
+  {
+   "cue_id": "E30_065",
+   "text": "The paper pegged his worth at eight and a half million dollars.",
+   "part": 2,
+   "start": 259.25,
+   "end": 263.01
+  },
+  {
+   "cue_id": "E30_066",
+   "text": "That story sent another wave of savers to School Street.",
+   "part": 2,
+   "start": 263.01,
+   "end": 266.31
+  },
+  {
+   "cue_id": "E30_067",
+   "text": "Police officers, politicians, clerks, and working families all stood in the same hopeful line together.",
+   "part": 2,
+   "start": 266.31,
+   "end": 271.77
+  },
+  {
+   "cue_id": "E30_068",
+   "text": "Some borrowed against their homes to lend him more.",
+   "part": 2,
+   "start": 271.77,
+   "end": 274.57
+  },
+  {
+   "cue_id": "E30_069",
+   "text": "Nobody in that line was buying postal coupons.",
+   "part": 2,
+   "start": 274.57,
+   "end": 278.12
+  },
+  {
+   "cue_id": "E30_070",
+   "text": "They were buying the word of the man ahead of them who had been paid.",
+   "part": 2,
+   "start": 278.12,
+   "end": 281.94
+  },
+  {
+   "cue_id": "E30_071",
+   "text": "The Post then turned on the man it had just celebrated.",
+   "part": 2,
+   "start": 281.94,
+   "end": 285.08
+  },
+  {
+   "cue_id": "E30_072",
+   "text": "Its publisher, Richard Grozier, sent reporters to test the story.",
+   "part": 2,
+   "start": 285.08,
+   "end": 289.18
+  },
+  {
+   "cue_id": "E30_073",
+   "text": "The paper consulted Clarence Barron, the country's best-known financial writer.",
+   "part": 2,
+   "start": 289.18,
+   "end": 293.58
+  },
+  {
+   "cue_id": "E30_074",
+   "text": "Barron asked the question nobody in line had asked.",
+   "part": 2,
+   "start": 293.58,
+   "end": 296.16
+  },
+  {
+   "cue_id": "E30_075",
+   "text": "How many coupons would this business actually require?",
+   "part": 2,
+   "start": 296.16,
+   "end": 299.56
+  },
+  {
+   "cue_id": "E30_076",
+   "text": "His answer was about one hundred sixty million coupons in circulation.",
+   "part": 2,
+   "start": 299.56,
+   "end": 304.04
+  },
+  {
+   "cue_id": "E30_077",
+   "text": "The Post Office said only about twenty-seven thousand actually existed.",
+   "part": 2,
+   "start": 304.04,
+   "end": 307.92
+  },
+  {
+   "cue_id": "E30_078",
+   "text": "Coupons were not being bought in quantity at home or abroad.",
+   "part": 2,
+   "start": 307.92,
+   "end": 311.48
+  },
+  {
+   "cue_id": "E30_079",
+   "text": "Barron also noted Ponzi kept his own money in ordinary bank deposits.",
+   "part": 2,
+   "start": 311.48,
+   "end": 315.56
+  },
+  {
+   "cue_id": "E30_080",
+   "text": "A man earning fifty percent in forty-five days does not settle for bank interest.",
+   "part": 2,
+   "start": 315.56,
+   "end": 321.34
+  },
+  {
+   "cue_id": "E30_081",
+   "text": "On July twenty-sixth Ponzi agreed to stop taking new money.",
+   "part": 2,
+   "start": 321.34,
+   "end": 325.24
+  },
+  {
+   "cue_id": "E30_082",
+   "text": "He opened his books to a government auditor, Edwin Pride.",
+   "part": 2,
+   "start": 325.24,
+   "end": 328.62
+  },
+  {
+   "cue_id": "E30_083",
+   "text": "He kept paying notes presented at the window, and the run began.",
+   "part": 2,
+   "start": 328.62,
+   "end": 332.38
+  },
+  {
+   "cue_id": "E30_084",
+   "text": "In three days he paid out about two million dollars.",
+   "part": 2,
+   "start": 332.38,
+   "end": 335.48
+  },
+  {
+   "cue_id": "E30_085",
+   "text": "Every payment calmed one frightened lender and emptied the cash drawer a little more for the next.",
+   "part": 2,
+   "start": 335.48,
+   "end": 340.9
+  },
+  {
+   "cue_id": "E30_086",
+   "text": "His own publicity man, William McMasters, looked at the books.",
+   "part": 2,
+   "start": 340.9,
+   "end": 344.28
+  },
+  {
+   "cue_id": "E30_087",
+   "text": "On August second McMasters told the Post Ponzi was hopelessly insolvent.",
+   "part": 2,
+   "start": 344.28,
+   "end": 349.08
+  },
+  {
+   "cue_id": "E30_088",
+   "text": "He put the debt at more than two million dollars even without interest.",
+   "part": 2,
+   "start": 349.08,
+   "end": 353.08
+  },
+  {
+   "cue_id": "E30_089",
+   "text": "Ponzi denied it and kept smiling for the cameras.",
+   "part": 2,
+   "start": 353.08,
+   "end": 355.93
+  },
+  {
+   "cue_id": "E30_090",
+   "text": "But the arithmetic had already surrendered, even if he had not.",
+   "part": 2,
+   "start": 355.93,
+   "end": 359.65
+  },
+  {
+   "cue_id": "E30_091",
+   "text": "On August ninth bank examiners found his Hanover Trust account overdrawn.",
+   "part": 2,
+   "start": 359.65,
+   "end": 364.09
+  },
+  {
+   "cue_id": "E30_092",
+   "text": "The state banking commissioner stopped his checks from clearing.",
+   "part": 2,
+   "start": 364.09,
+   "end": 367.25
+  },
+  {
+   "cue_id": "E30_093",
+   "text": "On August eleventh the Post printed his Montreal prison record.",
+   "part": 2,
+   "start": 367.25,
+   "end": 370.89
+  },
+  {
+   "cue_id": "E30_094",
+   "text": "That same day the commissioner seized the Hanover Trust Company.",
+   "part": 2,
+   "start": 370.89,
+   "end": 374.73
+  },
+  {
+   "cue_id": "E30_095",
+   "text": "Auditors now put his debts at seven million dollars or more.",
+   "part": 2,
+   "start": 374.73,
+   "end": 378.09
+  },
+  {
+   "cue_id": "E30_096",
+   "text": "The final audit found about sixty-one dollars' worth of postal coupons.",
+   "part": 2,
+   "start": 378.09,
+   "end": 380.91
+  },
+  {
+   "cue_id": "E30_097",
+   "text": "Sixty-one dollars of coupons, against millions in promises.",
+   "part": 2,
+   "start": 380.91,
+   "end": 386.13
+  },
+  {
+   "cue_id": "E30_098",
+   "text": "On August twelfth, nineteen twenty, Ponzi surrendered to federal authorities.",
+   "part": 2,
+   "start": 386.13,
+   "end": 390.25
+  },
+  {
+   "cue_id": "E30_099",
+   "text": "He was charged with mail fraud for the letters announcing matured notes.",
+   "part": 2,
+   "start": 390.25,
+   "end": 393.91
+  },
+  {
+   "cue_id": "E30_100",
+   "text": "Several Boston banks failed in the wreckage around him.",
+   "part": 2,
+   "start": 393.91,
+   "end": 396.93
+  },
+  {
+   "cue_id": "E30_101",
+   "text": "Note holders eventually received less than thirty cents on the dollar.",
+   "part": 2,
+   "start": 396.93,
+   "end": 400.43
+  },
+  {
+   "cue_id": "E30_102",
+   "text": "Many kept their worthless notes for years afterward, still hoping somehow that he would come through.",
+   "part": 2,
+   "start": 400.43,
+   "end": 405.71
+  },
+  {
+   "cue_id": "E30_103",
+   "text": "Between July nineteenth and August tenth, withdrawals totaled six million six hundred ninety-two thousand dollars.",
+   "part": 2,
+   "start": 405.71,
+   "end": 411.83
+  },
+  {
+   "cue_id": "E30_104",
+   "text": "Those who escaped early had been paid with other people's savings.",
+   "part": 2,
+   "start": 411.83,
+   "end": 415.23
+  },
+  {
+   "cue_id": "E30_105",
+   "text": "In nineteen twenty-four the Supreme Court ruled on that escape.",
+   "part": 2,
+   "start": 415.23,
+   "end": 418.57
+  },
+  {
+   "cue_id": "E30_106",
+   "text": "Chief Justice Taft wrote that the early payments were unlawful preferences.",
+   "part": 2,
+   "start": 418.57,
+   "end": 422.51
+  },
+  {
+   "cue_id": "E30_107",
+   "text": "The money had to come back and be shared with everyone else.",
+   "part": 2,
+   "start": 422.51,
+   "end": 425.63
+  },
+  {
+   "cue_id": "E30_108",
+   "text": "Equality is equity, the Court said, in bankruptcy.",
+   "part": 2,
+   "start": 425.63,
+   "end": 430.07
+  },
+  {
+   "cue_id": "E30_109",
+   "text": "The Boston Post won the nineteen twenty-one Pulitzer Prize for Public Service.",
+   "part": 2,
+   "start": 430.07,
+   "end": 434.11
+  },
+  {
+   "cue_id": "E30_110",
+   "text": "It won for exposing the operation it had helped make famous.",
+   "part": 2,
+   "start": 434.11,
+   "end": 437.98
+  },
+  {
+   "cue_id": "E30_111",
+   "text": "In November nineteen twenty Ponzi pleaded guilty to mail fraud.",
+   "part": 2,
+   "start": 437.98,
+   "end": 441.6
+  },
+  {
+   "cue_id": "E30_112",
+   "text": "The federal sentence was five years in prison.",
+   "part": 2,
+   "start": 441.6,
+   "end": 443.9
+  },
+  {
+   "cue_id": "E30_113",
+   "text": "He served about three and a half years before facing Massachusetts charges.",
+   "part": 2,
+   "start": 443.9,
+   "end": 448.08
+  },
+  {
+   "cue_id": "E30_114",
+   "text": "Two state trials ended without a conviction.",
+   "part": 2,
+   "start": 448.08,
+   "end": 450.62
+  },
+  {
+   "cue_id": "E30_115",
+   "text": "A third jury convicted him of larceny in nineteen twenty-five.",
+   "part": 2,
+   "start": 450.62,
+   "end": 454.36
+  },
+  {
+   "cue_id": "E30_116",
+   "text": "That sentence added seven to nine more years.",
+   "part": 2,
+   "start": 454.36,
+   "end": 457.26
+  },
+  {
+   "cue_id": "E30_117",
+   "text": "Out on bail, he tried selling Florida real estate on the same promise.",
+   "part": 2,
+   "start": 457.26,
+   "end": 461.48
+  },
+  {
+   "cue_id": "E30_118",
+   "text": "He was caught leaving the country disguised as a ship's crewman.",
+   "part": 2,
+   "start": 461.48,
+   "end": 464.46
+  },
+  {
+   "cue_id": "E30_119",
+   "text": "In nineteen thirty-four Massachusetts released him, and America deported him to Italy.",
+   "part": 2,
+   "start": 464.46,
+   "end": 469.42
+  },
+  {
+   "cue_id": "E30_120",
+   "text": "He had never become an American citizen in thirty years of living there.",
+   "part": 2,
+   "start": 469.42,
+   "end": 473.26
+  },
+  {
+   "cue_id": "E30_121",
+   "text": "He drifted to Brazil and died in a Rio charity hospital in nineteen forty-nine.",
+   "part": 2,
+   "start": 473.26,
+   "end": 477.92
+  },
+  {
+   "cue_id": "E30_122",
+   "text": "He left seventy-five dollars for his burial.",
+   "part": 2,
+   "start": 477.92,
+   "end": 480.5
+  },
+  {
+   "cue_id": "E30_123",
+   "text": "Ponzi did not invent borrowing from Peter to pay Paul.",
+   "part": 2,
+   "start": 480.5,
+   "end": 483.06
+  },
+  {
+   "cue_id": "E30_124",
+   "text": "That trick was far older than he was, and it has comfortably outlived him and every imitator since.",
+   "part": 2,
+   "start": 483.06,
+   "end": 489.16
+  },
+  {
+   "cue_id": "E30_125",
+   "text": "His name stuck because the promise was so clean and the check so simple.",
+   "part": 2,
+   "start": 489.16,
+   "end": 493.58
+  },
+  {
+   "cue_id": "E30_126",
+   "text": "Count the coupons the story requires, then count the coupons that exist.",
+   "part": 2,
+   "start": 493.58,
+   "end": 497.5
+  },
+  {
+   "cue_id": "E30_127",
+   "text": "If the second number cannot carry the first, the profit is somebody else's deposit.",
+   "part": 2,
+   "start": 497.5,
+   "end": 502.28
+  },
+  {
+   "cue_id": "E30_128",
+   "text": "Next time, governments tried to move the dollar itself, in a single weekend at the Plaza Hotel.",
+   "part": 2,
+   "start": 502.28,
+   "end": 508.04
+  },
+  {
+   "cue_id": "E30_129",
+   "text": "The ledger there was written by finance ministers, and it moved the world.",
+   "part": 2,
+   "start": 508.04,
+   "end": 514.28
+  }
+ ]
+}

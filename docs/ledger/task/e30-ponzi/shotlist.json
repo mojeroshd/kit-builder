@@ -1,0 +1,3636 @@
+{
+ "episode": "E30",
+ "fps": 30,
+ "director_pass": {
+  "chapters": [
+   {
+    "title": "The hook",
+    "question": "How did coupons take millions?",
+    "hero_shot": "E30_01"
+   },
+   {
+    "title": "The broke immigrant",
+    "question": "Who was Ponzi before 1920?",
+    "hero_shot": "E30_10"
+   },
+   {
+    "title": "The coupon loophole",
+    "question": "Why could it never work?",
+    "hero_shot": "E30_20"
+   },
+   {
+    "title": "The money arrives",
+    "question": "Why did Boston line up?",
+    "hero_shot": "E30_35"
+   },
+   {
+    "title": "Somebody checks",
+    "question": "Who counted the coupons?",
+    "hero_shot": "E30_45"
+   },
+   {
+    "title": "August",
+    "question": "How fast did it collapse?",
+    "hero_shot": "E30_55"
+   },
+   {
+    "title": "Prison, deportation, a name",
+    "question": "What remained?",
+    "hero_shot": "E30_68"
+   }
+  ],
+  "seam": {
+   "shot_id": "E30_34",
+   "hold_s": 1.62
+  }
+ },
+ "timing_status": "master 514.28s; seam 197.33-198.95s; silent EndCard after last spoken word",
+ "shots": [
+  {
+   "shot_id": "E30_01",
+   "start": 0.0,
+   "end": 11.62,
+   "duration_s": 11.62,
+   "narration": {
+    "cue_id": "E30_001",
+    "cue_ids": [
+     "E30_001"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "50% IN 45 DAYS",
+     "subline": "BOSTON \u00b7 1920",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.62
+    }
+   },
+   "asset_id": "e30-c002",
+   "asset": {
+    "file": "c002.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_02",
+   "start": 11.62,
+   "end": 17.8,
+   "duration_s": 6.18,
+   "narration": {
+    "cue_id": "E30_002",
+    "cue_ids": [
+     "E30_002",
+     "E30_003"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "TWO CORRECTIONS FIRST",
+     "groups": [
+      {
+       "text": "TWO CORRECTIONS FIRST",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      5.78
+     ],
+     "out": 6.18,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE RECORD, PRECISELY",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "TWO CORRECTIONS",
+       "sub": "BEFORE IT STANDS",
+       "icon": "bank"
+      },
+      {
+       "text": "HEADLINE NUMBER",
+       "sub": "NOT COURT COUNT",
+       "icon": "bank"
+      },
+      {
+       "text": "PEOPLE DID CHECK",
+       "sub": "IN JULY 1920",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      1.0,
+      4.0,
+      4.45
+     ],
+     "step_anchors": [
+      {
+       "cue": "E30_002",
+       "word": "corrections",
+       "onset_s": 1.0
+      },
+      {
+       "cue": "E30_003",
+       "word": "headline",
+       "onset_s": 4.0
+      },
+      {
+       "cue": "E30_003",
+       "word": "twenty",
+       "onset_s": 0.35
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.0
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.45
+      }
+     ],
+     "out": 6.18
+    }
+   }
+  },
+  {
+   "shot_id": "E30_03",
+   "start": 17.8,
+   "end": 27.8,
+   "duration_s": 10.0,
+   "narration": {
+    "cue_id": "E30_004",
+    "cue_ids": [
+     "E30_004",
+     "E30_005"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "$9.58M TAKEN IN \u00b7 COURT COUNT",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.0
+    },
+    "value": {
+     "text": "$9.58M",
+     "claim": "C01",
+     "reveal": [
+      0.35,
+      0.55
+     ],
+     "out": 10.0,
+     "sync": {
+      "cue": "E30_004",
+      "word": "nine"
+     }
+    },
+    "label": {
+     "text": "$9.58M TAKEN IN \u00b7 COURT COUNT",
+     "reveal": [
+      0.65,
+      0.85
+     ],
+     "out": 10.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E30_04",
+   "start": 27.8,
+   "end": 32.64,
+   "duration_s": 4.84,
+   "narration": {
+    "cue_id": "E30_006",
+    "cue_ids": [
+     "E30_006"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "THE LINE ON SCHOOL STREET",
+     "subline": "JULY 1920 \u00b7 THEY CHECKED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.84
+    }
+   },
+   "asset_id": "e30-c074",
+   "asset": {
+    "file": "c074.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_05",
+   "start": 32.64,
+   "end": 40.66,
+   "duration_s": 8.02,
+   "narration": {
+    "cue_id": "E30_007",
+    "cue_ids": [
+     "E30_007",
+     "E30_008"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NEW MONEY, OLD PROMISES",
+     "groups": [
+      {
+       "text": "NEW MONEY, OLD PROMISES",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      7.62
+     ],
+     "out": 8.02,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "WHAT THEY FOUND",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "NOT COUPONS",
+       "sub": "NO SUCH BUSINESS",
+       "icon": "bank"
+      },
+      {
+       "text": "NEW MONEY IN",
+       "sub": "OLD PROMISES PAID",
+       "icon": "bank"
+      },
+      {
+       "text": "50% EVERY",
+       "sub": "45 DAYS",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.94,
+      3.04,
+      3.49
+     ],
+     "step_anchors": [
+      {
+       "cue": "E30_007",
+       "word": "not",
+       "onset_s": 0.94
+      },
+      {
+       "cue": "E30_008",
+       "word": "new",
+       "onset_s": 3.04
+      },
+      {
+       "cue": "E30_008",
+       "word": "fifty",
+       "onset_s": 0.35
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.04
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.49
+      }
+     ],
+     "out": 8.02
+    }
+   }
+  },
+  {
+   "shot_id": "E30_06",
+   "start": 40.66,
+   "end": 45.36,
+   "duration_s": 4.7,
+   "narration": {
+    "cue_id": "E30_009",
+    "cue_ids": [
+     "E30_009"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "INTERNATIONAL REPLY COUPON",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.7
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 1.5591,
+    "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
+   },
+   "asset_id": "e30-c016",
+   "asset": {
+    "file": "c016.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_07",
+   "start": 45.36,
+   "end": 53.8,
+   "duration_s": 8.44,
+   "narration": {
+    "cue_id": "E30_010",
+    "cue_ids": [
+     "E30_010",
+     "E30_011"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "LUGO, ITALY \u00b7 1882",
+     "subline": "FAMILY MONEY LOST",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.44
+    }
+   },
+   "asset_id": "e30-c009",
+   "asset": {
+    "file": "c009.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_08",
+   "start": 53.8,
+   "end": 57.12,
+   "duration_s": 3.32,
+   "narration": {
+    "cue_id": "E30_012",
+    "cue_ids": [
+     "E30_012"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "ROME, WITHOUT FINISHING",
+     "subline": "THEN SAILED FOR AMERICA",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 3.32
+    }
+   },
+   "asset_id": "e30-c058",
+   "asset": {
+    "file": "c058.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_09",
+   "start": 57.12,
+   "end": 61.04,
+   "duration_s": 3.92,
+   "narration": {
+    "cue_id": "E30_013",
+    "cue_ids": [
+     "E30_013"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "AGED TWENTY-ONE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.92
+    }
+   },
+   "asset_id": "e30-c121",
+   "asset": {
+    "file": "c121.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_10",
+   "start": 61.04,
+   "end": 66.5,
+   "duration_s": 5.46,
+   "narration": {
+    "cue_id": "E30_014",
+    "cue_ids": [
+     "E30_014",
+     "E30_015"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "$2.50 LEFT \u00b7 BY HIS ACCOUNT",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 5.46
+    },
+    "value": {
+     "text": "$2.50",
+     "claim": "C02",
+     "reveal": [
+      0.35,
+      0.55
+     ],
+     "out": 5.46,
+     "sync": {
+      "cue": "E30_014",
+      "word": "two"
+     }
+    },
+    "label": {
+     "text": "$2.50 LEFT \u00b7 BY HIS ACCOUNT",
+     "reveal": [
+      0.65,
+      0.85
+     ],
+     "out": 5.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E30_11",
+   "start": 66.5,
+   "end": 71.66,
+   "duration_s": 5.16,
+   "narration": {
+    "cue_id": "E30_016",
+    "cue_ids": [
+     "E30_016"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "label": {
+     "text": "BOSTON \u00b7 MONTREAL \u00b7 ATLANTA",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.16
+    },
+    "path": {
+     "points": [
+      [
+       0.697,
+       0.382
+      ],
+      [
+       0.5715,
+       0.225
+      ],
+      [
+       0.0305,
+       0.8125
+      ]
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 5.16
+    },
+    "pathWindow": {
+     "reveal": [
+      0.05,
+      3.61
+     ],
+     "out": 5.16
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   },
+   "asset_id": "e30-map-route",
+   "asset": {
+    "file": "map-route.jpg"
+   },
+   "credit": "Time and Ledger graphic"
+  },
+  {
+   "shot_id": "E30_12",
+   "start": 71.66,
+   "end": 75.52,
+   "duration_s": 3.86,
+   "narration": {
+    "cue_id": "E30_017",
+    "cue_ids": [
+     "E30_017"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "MONTREAL BANK",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.86
+    }
+   },
+   "asset_id": "e30-c003",
+   "asset": {
+    "file": "c003.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_13",
+   "start": 75.52,
+   "end": 81.48,
+   "duration_s": 5.96,
+   "narration": {
+    "cue_id": "E30_018",
+    "cue_ids": [
+     "E30_018",
+     "E30_019"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "FORGED A CHECK",
+     "subline": "CANADA \u00b7 THREE YEARS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.96
+    }
+   },
+   "asset_id": "e30-c081",
+   "asset": {
+    "file": "c081.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_14",
+   "start": 81.48,
+   "end": 84.98,
+   "duration_s": 3.5,
+   "narration": {
+    "cue_id": "E30_020",
+    "cue_ids": [
+     "E30_020"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "FIVE IMMIGRANTS SMUGGLED",
+     "subline": "ACROSS THE BORDER",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 3.5
+    }
+   },
+   "asset_id": "e30-c124",
+   "asset": {
+    "file": "c124.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_15",
+   "start": 84.98,
+   "end": 88.3,
+   "duration_s": 3.32,
+   "narration": {
+    "cue_id": "E30_021",
+    "cue_ids": [
+     "E30_021"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "ATLANTA PENITENTIARY",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.32
+    }
+   },
+   "asset_id": "e30-c006",
+   "asset": {
+    "file": "c006.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_16",
+   "start": 88.3,
+   "end": 96.92,
+   "duration_s": 8.62,
+   "narration": {
+    "cue_id": "E30_022",
+    "cue_ids": [
+     "E30_022",
+     "E30_023"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "BACK IN BOSTON \u00b7 1918",
+     "subline": "MARRIED AND SHORT OF MONEY",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.62
+    }
+   },
+   "asset_id": "e30-c020",
+   "asset": {
+    "file": "c020.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_17",
+   "start": 96.92,
+   "end": 106.34,
+   "duration_s": 9.42,
+   "narration": {
+    "cue_id": "E30_024",
+    "cue_ids": [
+     "E30_024",
+     "E30_025"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "NO FINANCIAL WIZARD",
+     "subline": "TWO COLLAPSES FROM INSIDE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.42
+    }
+   },
+   "asset_id": "e30-c122",
+   "asset": {
+    "file": "c122.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_18",
+   "start": 106.34,
+   "end": 114.78,
+   "duration_s": 8.44,
+   "narration": {
+    "cue_id": "E30_026",
+    "cue_ids": [
+     "E30_026",
+     "E30_027"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "ONE PAYMENT BEHIND",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.44
+    }
+   },
+   "asset_id": "e30-c005",
+   "asset": {
+    "file": "c005.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_19",
+   "start": 114.78,
+   "end": 124.1,
+   "duration_s": 9.32,
+   "narration": {
+    "cue_id": "E30_028",
+    "cue_ids": [
+     "E30_028",
+     "E30_029"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "A LETTER FROM SPAIN \u00b7 1919",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.32
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 1.7658,
+    "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
+   },
+   "asset_id": "e30-c036",
+   "asset": {
+    "file": "c036.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_20",
+   "start": 124.1,
+   "end": 132.2,
+   "duration_s": 8.1,
+   "narration": {
+    "cue_id": "E30_030",
+    "cue_ids": [
+     "E30_030",
+     "E30_031"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "INTERNATIONAL REPLY COUPON",
+     "subline": "PREPAID RETURN POSTAGE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.1
+    }
+   },
+   "asset_id": "e30-c114",
+   "asset": {
+    "file": "c114.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_21",
+   "start": 132.2,
+   "end": 138.8,
+   "duration_s": 6.6,
+   "narration": {
+    "cue_id": "E30_032",
+    "cue_ids": [
+     "E30_032",
+     "E30_033"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "label": {
+     "text": "SCHOOL STREET \u00b7 BOSTON",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 6.6
+    },
+    "path": {
+     "points": [
+      [
+       0.485,
+       0.48
+      ],
+      [
+       0.4917,
+       0.485
+      ],
+      [
+       0.4733,
+       0.4875
+      ]
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 6.6
+    },
+    "pathWindow": {
+     "reveal": [
+      0.05,
+      4.62
+     ],
+     "out": 6.6
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   },
+   "asset_id": "e30-map-boston",
+   "asset": {
+    "file": "map-boston.jpg"
+   },
+   "credit": "Time and Ledger graphic"
+  },
+  {
+   "shot_id": "E30_22",
+   "start": 138.8,
+   "end": 150.82,
+   "duration_s": 12.02,
+   "narration": {
+    "cue_id": "E30_034",
+    "cue_ids": [
+     "E30_034",
+     "E30_035",
+     "E30_036"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "PRICE FIXED BY TREATY",
+     "groups": [
+      {
+       "text": "PRICE FIXED BY TREATY",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      11.62
+     ],
+     "out": 12.02,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE GAP",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "TREATY PRICE",
+       "sub": "NOT THE MARKET",
+       "icon": "bank"
+      },
+      {
+       "text": "EUROPE CURRENCIES",
+       "sub": "FELL VS DOLLAR",
+       "icon": "bank"
+      },
+      {
+       "text": "CHEAP IN ITALY",
+       "sub": "FULL POSTAGE",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.062,
+      4.862,
+      8.102
+     ],
+     "step_anchors": [
+      {
+       "cue": "E30_034",
+       "word": "price",
+       "onset_s": 0.062
+      },
+      {
+       "cue": "E30_035",
+       "word": "currencies",
+       "onset_s": 4.862
+      },
+      {
+       "cue": "E30_036",
+       "word": "cheap",
+       "onset_s": 8.102
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.862
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 8.102
+      }
+     ],
+     "out": 12.02
+    }
+   }
+  },
+  {
+   "shot_id": "E30_23",
+   "start": 150.82,
+   "end": 157.74,
+   "duration_s": 6.92,
+   "narration": {
+    "cue_id": "E30_037",
+    "cue_ids": [
+     "E30_037",
+     "E30_038"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "CHEAP IN ITALY",
+      "value": 1,
+      "valueText": "1x",
+      "claim": "C04"
+     },
+     "after": {
+      "label": "FULL POSTAGE HERE",
+      "value": 4,
+      "valueText": "4x",
+      "claim": "C04"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.92
+    },
+    "source": "International reply coupon arbitrage claim",
+    "title": {
+     "text": "CHEAP THERE \u00b7 FULL POSTAGE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.92
+    }
+   }
+  },
+  {
+   "shot_id": "E30_24",
+   "start": 157.74,
+   "end": 164.4,
+   "duration_s": 6.66,
+   "narration": {
+    "cue_id": "E30_039",
+    "cue_ids": [
+     "E30_039",
+     "E30_040"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "ON PAPER, ENORMOUS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.66
+    }
+   },
+   "asset_id": "e30-c017",
+   "asset": {
+    "file": "c017.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_25",
+   "start": 164.4,
+   "end": 172.64,
+   "duration_s": 8.24,
+   "narration": {
+    "cue_id": "E30_041",
+    "cue_ids": [
+     "E30_041",
+     "E30_042"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "STAMPS, NOT BANKNOTES",
+     "groups": [
+      {
+       "text": "STAMPS, NOT BANKNOTES",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      7.84
+     ],
+     "out": 8.24,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE PRACTICAL PROBLEM",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "STAMPS ONLY",
+       "sub": "AT THE WINDOW",
+       "icon": "bank"
+      },
+      {
+       "text": "NOT BULK CASH",
+       "sub": "LIKE BANKNOTES",
+       "icon": "bank"
+      },
+      {
+       "text": "FEW IN THE WORLD",
+       "sub": "VERY FEW USED",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.242,
+      2.422,
+      5.462
+     ],
+     "step_anchors": [
+      {
+       "cue": "E30_041",
+       "word": "exchanged",
+       "onset_s": 0.242
+      },
+      {
+       "cue": "E30_041",
+       "word": "not",
+       "onset_s": 2.422
+      },
+      {
+       "cue": "E30_042",
+       "word": "whole",
+       "onset_s": 5.462
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.422
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 5.462
+      }
+     ],
+     "out": 8.24
+    }
+   }
+  },
+  {
+   "shot_id": "E30_26",
+   "start": 172.64,
+   "end": 179.6,
+   "duration_s": 6.96,
+   "narration": {
+    "cue_id": "E30_043",
+    "cue_ids": [
+     "E30_043",
+     "E30_044"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "SELLING THE STORY",
+     "subline": "DECEMBER 1919 \u00b7 BORROWING",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.96
+    }
+   },
+   "asset_id": "e30-c138",
+   "asset": {
+    "file": "c138.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_27",
+   "start": 179.6,
+   "end": 187.02,
+   "duration_s": 7.42,
+   "narration": {
+    "cue_id": "E30_045",
+    "cue_ids": [
+     "E30_045",
+     "E30_046"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "$150 STARTING CAPITAL",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.42
+    },
+    "value": {
+     "text": "$150",
+     "claim": "C05",
+     "reveal": [
+      0.35,
+      0.55
+     ],
+     "out": 7.42,
+     "sync": {
+      "cue": "E30_045",
+      "word": "one"
+     }
+    },
+    "label": {
+     "text": "$150 STARTING CAPITAL",
+     "reveal": [
+      0.65,
+      0.85
+     ],
+     "out": 7.42
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E30_28",
+   "start": 187.02,
+   "end": 194.72,
+   "duration_s": 7.7,
+   "narration": {
+    "cue_id": "E30_047",
+    "cue_ids": [
+     "E30_047",
+     "E30_048"
+    ]
+   },
+   "template": "ShareDonut2",
+   "props": {
+    "chart": {
+     "segments": [
+      {
+       "label": "PROFIT 50%",
+       "value": 50,
+       "valueText": "50%",
+       "claim": "C05"
+      },
+      {
+       "label": "PRINCIPAL 100%",
+       "value": 100,
+       "valueText": "100%",
+       "claim": "C05"
+      }
+     ],
+     "total": {
+      "label": "PAID BACK $150",
+      "value": 150,
+      "valueText": "$150",
+      "claim": "C05"
+     },
+     "highlight": "PROFIT 50%",
+     "reveal": [
+      0.0,
+      1.5
+     ],
+     "out": 7.7
+    },
+    "source": "Cunningham v. Brown, 265 U.S. 1",
+    "title": {
+     "text": "50% PROFIT IN 45 DAYS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.7
+    }
+   }
+  },
+  {
+   "shot_id": "E30_29",
+   "start": 194.72,
+   "end": 198.95,
+   "duration_s": 4.23,
+   "narration": {
+    "cue_id": "E30_049",
+    "cue_ids": [
+     "E30_049"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "SAVINGS BANK \u00b7 5% A YEAR",
+     "subline": "PONZI \u00b7 50% IN 45 DAYS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.23
+    }
+   },
+   "asset_id": "e30-c108",
+   "asset": {
+    "file": "c108.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_30",
+   "start": 198.95,
+   "end": 205.79,
+   "duration_s": 6.84,
+   "narration": {
+    "cue_id": "E30_050",
+    "cue_ids": [
+     "E30_050",
+     "E30_051"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "SECURITIES EXCHANGE COMPANY",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.84
+    }
+   },
+   "asset_id": "e30-c075",
+   "asset": {
+    "file": "c075.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_31",
+   "start": 205.79,
+   "end": 211.61,
+   "duration_s": 5.82,
+   "narration": {
+    "cue_id": "E30_052",
+    "cue_ids": [
+     "E30_052"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "NEIGHBORS AND SHOPKEEPERS",
+     "subline": "FELLOW ITALIAN IMMIGRANTS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.82
+    }
+   },
+   "asset_id": "e30-c043",
+   "asset": {
+    "file": "c043.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_32",
+   "start": 211.61,
+   "end": 219.61,
+   "duration_s": 8.0,
+   "narration": {
+    "cue_id": "E30_053",
+    "cue_ids": [
+     "E30_053",
+     "E30_054"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "PAID ON TIME, IN CASH",
+     "subline": "PAID LENDERS ADVERTISED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.0
+    }
+   },
+   "asset_id": "e30-c045",
+   "asset": {
+    "file": "c045.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_33",
+   "start": 219.61,
+   "end": 227.27,
+   "duration_s": 7.66,
+   "narration": {
+    "cue_id": "E30_055",
+    "cue_ids": [
+     "E30_055",
+     "E30_056"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "AGENT COMMISSION",
+      "value": 10,
+      "valueText": "10%",
+      "claim": "C07"
+     },
+     "after": {
+      "label": "TOTAL COST TO PONZI",
+      "value": 60,
+      "valueText": "60%",
+      "claim": "C07"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.66
+    },
+    "source": "Cunningham v. Brown, 265 U.S. 1",
+    "title": {
+     "text": "EVERY LOAN REPAID COST 60%",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.66
+    }
+   }
+  },
+  {
+   "shot_id": "E30_34",
+   "start": 227.27,
+   "end": 231.17,
+   "duration_s": 3.9,
+   "narration": {
+    "cue_id": "E30_057",
+    "cue_ids": [
+     "E30_057"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "THE LINE HAD TO GROW",
+     "subline": "FASTER THAN NOTES CAME DUE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 3.9
+    }
+   },
+   "asset_id": "e30-c098",
+   "asset": {
+    "file": "c098.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_35",
+   "start": 231.17,
+   "end": 235.17,
+   "duration_s": 4.0,
+   "narration": {
+    "cue_id": "E30_058",
+    "cue_ids": [
+     "E30_058"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "$1M A WEEK",
+     "subline": "BY 1 JULY 1920",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.0
+    }
+   },
+   "asset_id": "e30-c092",
+   "asset": {
+    "file": "c092.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_36",
+   "start": 235.17,
+   "end": 241.85,
+   "duration_s": 6.68,
+   "narration": {
+    "cue_id": "E30_059",
+    "cue_ids": [
+     "E30_059"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "CASH IN EVERY DRAWER",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.68
+    }
+   },
+   "asset_id": "e30-c139",
+   "asset": {
+    "file": "c139.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_37",
+   "start": 241.85,
+   "end": 245.67,
+   "duration_s": 3.82,
+   "narration": {
+    "cue_id": "E30_060",
+    "cue_ids": [
+     "E30_060"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "MANSION AND LIMOUSINE",
+     "subline": "LEXINGTON \u00b7 CHAUFFEUR",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 3.82
+    }
+   },
+   "asset_id": "e30-c118",
+   "asset": {
+    "file": "c118.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_38",
+   "start": 245.67,
+   "end": 249.43,
+   "duration_s": 3.76,
+   "narration": {
+    "cue_id": "E30_061",
+    "cue_ids": [
+     "E30_061"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "HANOVER TRUST COMPANY",
+     "subline": "HE BOUGHT CONTROL",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 3.76
+    }
+   },
+   "asset_id": "e30-c004",
+   "asset": {
+    "file": "c004.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_39",
+   "start": 249.43,
+   "end": 252.45,
+   "duration_s": 3.02,
+   "narration": {
+    "cue_id": "E30_062",
+    "cue_ids": [
+     "E30_062"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "MOTHER IN FIRST CLASS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.02
+    }
+   },
+   "asset_id": "e30-c099",
+   "asset": {
+    "file": "c099.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_40",
+   "start": 252.45,
+   "end": 259.25,
+   "duration_s": 6.8,
+   "narration": {
+    "cue_id": "E30_063",
+    "cue_ids": [
+     "E30_063",
+     "E30_064"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "BOSTON POST \u00b7 24 JULY 1920",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.8
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 1.7778,
+    "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
+   },
+   "asset_id": "e30-c047",
+   "asset": {
+    "file": "c047.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_41",
+   "start": 259.25,
+   "end": 266.31,
+   "duration_s": 7.06,
+   "narration": {
+    "cue_id": "E30_065",
+    "cue_ids": [
+     "E30_065",
+     "E30_066"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "$8.5M \u00b7 PAPER'S WORTH PEG",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.06
+    },
+    "value": {
+     "text": "$8.5M",
+     "claim": "C10",
+     "reveal": [
+      0.35,
+      0.55
+     ],
+     "out": 7.06,
+     "sync": {
+      "cue": "E30_065",
+      "word": "eight"
+     }
+    },
+    "label": {
+     "text": "$8.5M \u00b7 PAPER'S WORTH PEG",
+     "reveal": [
+      0.65,
+      0.85
+     ],
+     "out": 7.06
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E30_42",
+   "start": 266.31,
+   "end": 274.57,
+   "duration_s": 8.26,
+   "narration": {
+    "cue_id": "E30_067",
+    "cue_ids": [
+     "E30_067",
+     "E30_068"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "ALL IN THE SAME LINE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.26
+    }
+   },
+   "asset_id": "e30-c066",
+   "asset": {
+    "file": "c066.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_43",
+   "start": 274.57,
+   "end": 281.94,
+   "duration_s": 7.37,
+   "narration": {
+    "cue_id": "E30_069",
+    "cue_ids": [
+     "E30_069",
+     "E30_070"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "BUYING A MAN'S WORD",
+     "subline": "NOT POSTAL COUPONS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.37
+    }
+   },
+   "asset_id": "e30-c123",
+   "asset": {
+    "file": "c123.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_44",
+   "start": 281.94,
+   "end": 289.18,
+   "duration_s": 7.24,
+   "narration": {
+    "cue_id": "E30_071",
+    "cue_ids": [
+     "E30_071",
+     "E30_072"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "THE POST TURNED",
+     "subline": "REPORTERS SENT TO TEST IT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.24
+    }
+   },
+   "asset_id": "e30-c046",
+   "asset": {
+    "file": "c046.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_45",
+   "start": 289.18,
+   "end": 296.16,
+   "duration_s": 6.98,
+   "narration": {
+    "cue_id": "E30_073",
+    "cue_ids": [
+     "E30_073",
+     "E30_074"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "CLARENCE BARRON",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.98
+    }
+   },
+   "asset_id": "e30-c120",
+   "asset": {
+    "file": "c120.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_46",
+   "start": 296.16,
+   "end": 304.04,
+   "duration_s": 7.88,
+   "narration": {
+    "cue_id": "E30_075",
+    "cue_ids": [
+     "E30_075",
+     "E30_076"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "160M COUPONS REQUIRED",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.88
+    },
+    "value": {
+     "text": "160M",
+     "claim": "C11",
+     "reveal": [
+      0.35,
+      0.55
+     ],
+     "out": 7.88,
+     "sync": {
+      "cue": "E30_076",
+      "word": "one"
+     }
+    },
+    "label": {
+     "text": "160M COUPONS REQUIRED",
+     "reveal": [
+      0.65,
+      0.85
+     ],
+     "out": 7.88
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E30_47",
+   "start": 304.04,
+   "end": 311.48,
+   "duration_s": 7.44,
+   "narration": {
+    "cue_id": "E30_077",
+    "cue_ids": [
+     "E30_077",
+     "E30_078"
+    ]
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "REQUIRED",
+       "value": 160,
+       "valueText": "160M",
+       "claim": "C11"
+      },
+      {
+       "label": "EXISTING",
+       "value": 0.027,
+       "valueText": "27K",
+       "claim": "C11"
+      }
+     ],
+     "highlight": "REQUIRED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.44
+    },
+    "source": "Boston Post / Clarence Barron, July 1920",
+    "title": {
+     "text": "COUPONS REQUIRED VS EXISTING",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.44
+    }
+   }
+  },
+  {
+   "shot_id": "E30_48",
+   "start": 311.48,
+   "end": 321.34,
+   "duration_s": 9.86,
+   "narration": {
+    "cue_id": "E30_079",
+    "cue_ids": [
+     "E30_079",
+     "E30_080"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "HIS OWN MONEY IN A BANK",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.86
+    }
+   },
+   "asset_id": "e30-c107",
+   "asset": {
+    "file": "c107.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_49",
+   "start": 321.34,
+   "end": 328.62,
+   "duration_s": 7.28,
+   "narration": {
+    "cue_id": "E30_081",
+    "cue_ids": [
+     "E30_081",
+     "E30_082"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1920-07",
+      "to": "1920-08"
+     },
+     "events": [
+      {
+       "from": "1920-07",
+       "to": "1920-08",
+       "label": "POST FRONT PAGE",
+       "cue": "E30_081",
+       "anchor": "july",
+       "anchor_onset_s": 0.101,
+       "sync": {
+        "cue": "E30_081",
+        "word": "july",
+        "onset_s": 0.101
+       },
+       "reveal": [
+        0.101,
+        0.8
+       ]
+      },
+      {
+       "from": "1920-07",
+       "to": "1920-08",
+       "label": "NEW MONEY STOPPED",
+       "cue": "E30_081",
+       "anchor": "stopped",
+       "anchor_onset_s": 0.35,
+       "sync": {
+        "cue": "E30_081",
+        "word": "stopped",
+        "onset_s": 0.35
+       },
+       "reveal": [
+        0.35,
+        1.05
+       ]
+      },
+      {
+       "from": "1920-07",
+       "to": "1920-08",
+       "label": "BOOKS TO AUDITOR",
+       "cue": "E30_082",
+       "anchor": "books",
+       "anchor_onset_s": 4.461,
+       "sync": {
+        "cue": "E30_082",
+        "word": "books",
+        "onset_s": 4.461
+       },
+       "reveal": [
+        4.461,
+        5.16
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 7.28
+    },
+    "source": "Boston Post, July 1920",
+    "title": {
+     "text": "JULY 1920 \u00b7 THE CHECK",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.28
+    }
+   }
+  },
+  {
+   "shot_id": "E30_50",
+   "start": 328.62,
+   "end": 335.48,
+   "duration_s": 6.86,
+   "narration": {
+    "cue_id": "E30_083",
+    "cue_ids": [
+     "E30_083",
+     "E30_084"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "THE RUN BEGAN",
+     "subline": "$2M PAID IN THREE DAYS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.86
+    }
+   },
+   "asset_id": "e30-c011",
+   "asset": {
+    "file": "c011.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_51",
+   "start": 335.48,
+   "end": 340.9,
+   "duration_s": 5.42,
+   "narration": {
+    "cue_id": "E30_085",
+    "cue_ids": [
+     "E30_085"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "EMPTYING THE DRAWER",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.42
+    }
+   },
+   "asset_id": "e30-c103",
+   "asset": {
+    "file": "c103.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_52",
+   "start": 340.9,
+   "end": 353.08,
+   "duration_s": 12.18,
+   "narration": {
+    "cue_id": "E30_086",
+    "cue_ids": [
+     "E30_086",
+     "E30_087",
+     "E30_088"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "HOPELESSLY INSOLVENT",
+     "subline": "McMASTERS \u00b7 2 AUGUST 1920",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 12.18
+    }
+   },
+   "asset_id": "e30-c085",
+   "asset": {
+    "file": "c085.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_53",
+   "start": 353.08,
+   "end": 359.65,
+   "duration_s": 6.57,
+   "narration": {
+    "cue_id": "E30_089",
+    "cue_ids": [
+     "E30_089",
+     "E30_090"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "SMILING FOR CAMERAS",
+     "subline": "ARITHMETIC HAD SURRENDERED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.57
+    }
+   },
+   "asset_id": "e30-c119",
+   "asset": {
+    "file": "c119.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_54",
+   "start": 359.65,
+   "end": 367.25,
+   "duration_s": 7.6,
+   "narration": {
+    "cue_id": "E30_091",
+    "cue_ids": [
+     "E30_091",
+     "E30_092"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "ACCOUNT OVERDRAWN",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.6
+    }
+   },
+   "asset_id": "e30-c076",
+   "asset": {
+    "file": "c076.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_55",
+   "start": 367.25,
+   "end": 374.73,
+   "duration_s": 7.48,
+   "narration": {
+    "cue_id": "E30_093",
+    "cue_ids": [
+     "E30_093",
+     "E30_094"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1920-08",
+      "to": "1920-09"
+     },
+     "events": [
+      {
+       "from": "1920-08",
+       "to": "1920-09",
+       "label": "PRISON RECORD PRINTED",
+       "cue": "E30_093",
+       "anchor": "august",
+       "anchor_onset_s": 0.122,
+       "sync": {
+        "cue": "E30_093",
+        "word": "august",
+        "onset_s": 0.122
+       },
+       "reveal": [
+        0.122,
+        0.82
+       ]
+      },
+      {
+       "from": "1920-08",
+       "to": "1920-09",
+       "label": "HANOVER TRUST SEIZED",
+       "cue": "E30_094",
+       "anchor": "seized",
+       "anchor_onset_s": 5.022,
+       "sync": {
+        "cue": "E30_094",
+        "word": "seized",
+        "onset_s": 5.022
+       },
+       "reveal": [
+        5.022,
+        5.72
+       ]
+      },
+      {
+       "from": "1920-08",
+       "to": "1920-09",
+       "label": "SURRENDERED",
+       "cue": "E30_093",
+       "anchor": "eleventh",
+       "anchor_onset_s": 0.35,
+       "sync": {
+        "cue": "E30_093",
+        "word": "eleventh",
+        "onset_s": 0.35
+       },
+       "reveal": [
+        0.35,
+        1.05
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 7.48
+    },
+    "source": "Boston Post / Smithsonian",
+    "title": {
+     "text": "AUGUST 1920 \u00b7 COLLAPSE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.48
+    }
+   }
+  },
+  {
+   "shot_id": "E30_56",
+   "start": 374.73,
+   "end": 386.13,
+   "duration_s": 11.4,
+   "narration": {
+    "cue_id": "E30_095",
+    "cue_ids": [
+     "E30_095",
+     "E30_096",
+     "E30_097"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "$61 OF COUPONS FOUND",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.4
+    },
+    "value": {
+     "text": "$61",
+     "claim": "C15",
+     "reveal": [
+      0.35,
+      0.55
+     ],
+     "out": 11.4,
+     "sync": {
+      "cue": "E30_096",
+      "word": "sixty-one"
+     }
+    },
+    "label": {
+     "text": "$61 OF COUPONS FOUND",
+     "reveal": [
+      0.65,
+      0.85
+     ],
+     "out": 11.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E30_57",
+   "start": 386.13,
+   "end": 393.91,
+   "duration_s": 7.78,
+   "narration": {
+    "cue_id": "E30_098",
+    "cue_ids": [
+     "E30_098",
+     "E30_099"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "SURRENDERED \u00b7 12 AUGUST 1920",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.78
+    }
+   },
+   "asset_id": "e30-c000",
+   "asset": {
+    "file": "c000.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_58",
+   "start": 393.91,
+   "end": 400.43,
+   "duration_s": 6.52,
+   "narration": {
+    "cue_id": "E30_100",
+    "cue_ids": [
+     "E30_100",
+     "E30_101"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "BOSTON BANKS FAILED",
+     "subline": "UNDER 30 CENTS ON THE DOLLAR",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.52
+    }
+   },
+   "asset_id": "e30-c116",
+   "asset": {
+    "file": "c116.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_59",
+   "start": 400.43,
+   "end": 405.71,
+   "duration_s": 5.28,
+   "narration": {
+    "cue_id": "E30_102",
+    "cue_ids": [
+     "E30_102"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "WORTHLESS NOTES KEPT",
+     "subline": "STILL HOPING HE WOULD PAY",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.28
+    }
+   },
+   "asset_id": "e30-c071",
+   "asset": {
+    "file": "c071.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_60",
+   "start": 405.71,
+   "end": 415.23,
+   "duration_s": 9.52,
+   "narration": {
+    "cue_id": "E30_103",
+    "cue_ids": [
+     "E30_103",
+     "E30_104"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "TAKEN IN",
+      "value": 9.582,
+      "valueText": "$9.58M",
+      "claim": "C01"
+     },
+     "after": {
+      "label": "WITHDRAWN JULY-AUG",
+      "value": 6.692,
+      "valueText": "$6.69M",
+      "claim": "C17"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.52
+    },
+    "source": "Cunningham v. Brown, 265 U.S. 1",
+    "title": {
+     "text": "WITHDRAWN BEFORE COLLAPSE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 9.52
+    }
+   }
+  },
+  {
+   "shot_id": "E30_61",
+   "start": 415.23,
+   "end": 422.51,
+   "duration_s": 7.28,
+   "narration": {
+    "cue_id": "E30_105",
+    "cue_ids": [
+     "E30_105",
+     "E30_106"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "TAFT \u00b7 1924",
+     "subline": "CHIEF JUSTICE TAFT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.28
+    }
+   },
+   "asset_id": "e30-c084",
+   "asset": {
+    "file": "c084.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_62",
+   "start": 422.51,
+   "end": 430.07,
+   "duration_s": 7.56,
+   "narration": {
+    "cue_id": "E30_107",
+    "cue_ids": [
+     "E30_107",
+     "E30_108"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.2
+    },
+    "faces": {
+     "aspect": 1.5,
+     "boxes": [
+      {
+       "x0": 0.78,
+       "y0": 0.25,
+       "x1": 0.9,
+       "y1": 0.55
+      }
+     ]
+    },
+    "quote": {
+     "text": "Equality is equity.",
+     "zone": "lower",
+     "reveal": [
+      3.122,
+      3.52
+     ],
+     "out": 7.56
+    },
+    "attribution": {
+     "text": "TAFT \u00b7 1924",
+     "reveal": [
+      3.122,
+      3.52
+     ],
+     "out": 7.56
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   },
+   "asset_id": "e30-c024",
+   "asset": {
+    "file": "c024.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_63",
+   "start": 430.07,
+   "end": 437.98,
+   "duration_s": 7.91,
+   "narration": {
+    "cue_id": "E30_109",
+    "cue_ids": [
+     "E30_109",
+     "E30_110"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "PULITZER PRIZE \u00b7 1921",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.91
+    }
+   },
+   "asset_id": "e30-c048",
+   "asset": {
+    "file": "c048.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_64",
+   "start": 437.98,
+   "end": 450.62,
+   "duration_s": 12.64,
+   "narration": {
+    "cue_id": "E30_111",
+    "cue_ids": [
+     "E30_111",
+     "E30_112",
+     "E30_113",
+     "E30_114"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "PLEADED GUILTY \u00b7 1920",
+     "subline": "MAIL FRAUD \u00b7 FIVE YEARS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 12.64
+    }
+   },
+   "asset_id": "e30-c013",
+   "asset": {
+    "file": "c013.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_65",
+   "start": 450.62,
+   "end": 457.26,
+   "duration_s": 6.64,
+   "narration": {
+    "cue_id": "E30_115",
+    "cue_ids": [
+     "E30_115",
+     "E30_116"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1918",
+      "to": "1937"
+     },
+     "events": [
+      {
+       "from": "1920-11",
+       "to": "1925-01",
+       "label": "FEDERAL PRISON",
+       "cue": "E30_115",
+       "anchor": "third",
+       "anchor_onset_s": 0.062,
+       "sync": {
+        "cue": "E30_115",
+        "word": "third",
+        "onset_s": 0.062
+       },
+       "reveal": [
+        0.062,
+        0.76
+       ]
+      },
+      {
+       "from": "1925-01",
+       "to": "1934-01",
+       "label": "LARCENY 7-9 YRS",
+       "cue": "E30_116",
+       "anchor": "seven",
+       "anchor_onset_s": 0.35,
+       "sync": {
+        "cue": "E30_116",
+        "word": "seven",
+        "onset_s": 0.35
+       },
+       "reveal": [
+        0.35,
+        1.05
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 6.64
+    },
+    "source": "Court records / Smithsonian",
+    "title": {
+     "text": "PRISON YEARS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.64
+    }
+   }
+  },
+  {
+   "shot_id": "E30_66",
+   "start": 457.26,
+   "end": 461.48,
+   "duration_s": 4.22,
+   "narration": {
+    "cue_id": "E30_117",
+    "cue_ids": [
+     "E30_117"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "FLORIDA REAL ESTATE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.22
+    }
+   },
+   "asset_id": "e30-c027",
+   "asset": {
+    "file": "c027.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_67",
+   "start": 461.48,
+   "end": 464.46,
+   "duration_s": 2.98,
+   "narration": {
+    "cue_id": "E30_118",
+    "cue_ids": [
+     "E30_118"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "DISGUISED AS CREWMAN",
+     "subline": "CAUGHT LEAVING THE COUNTRY",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 2.98
+    }
+   },
+   "asset_id": "e30-c142",
+   "asset": {
+    "file": "c142.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_68",
+   "start": 464.46,
+   "end": 473.26,
+   "duration_s": 8.8,
+   "narration": {
+    "cue_id": "E30_119",
+    "cue_ids": [
+     "E30_119",
+     "E30_120"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "DEPORTED TO ITALY \u00b7 1934",
+     "subline": "NEVER BECAME A CITIZEN",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.8
+    }
+   },
+   "asset_id": "e30-c030",
+   "asset": {
+    "file": "c030.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_69",
+   "start": 473.26,
+   "end": 480.5,
+   "duration_s": 7.24,
+   "narration": {
+    "cue_id": "E30_121",
+    "cue_ids": [
+     "E30_121",
+     "E30_122"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "RIO CHARITY HOSPITAL \u00b7 1949",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.24
+    }
+   },
+   "asset_id": "e30-c130",
+   "asset": {
+    "file": "c130.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_70",
+   "start": 480.5,
+   "end": 489.16,
+   "duration_s": 8.66,
+   "narration": {
+    "cue_id": "E30_123",
+    "cue_ids": [
+     "E30_123",
+     "E30_124"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "PETER TO PAY PAUL",
+     "groups": [
+      {
+       "text": "PETER TO PAY PAUL",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      8.26
+     ],
+     "out": 8.66,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE NAME",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "NOT HIS IDEA",
+       "sub": "FAR OLDER TRICK",
+       "icon": "bank"
+      },
+      {
+       "text": "OUTLIVED HIM",
+       "sub": "EVERY IMITATOR",
+       "icon": "bank"
+      },
+      {
+       "text": "HIS NAME STUCK",
+       "sub": "PROMISE WAS CLEAN",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.502,
+      3.302,
+      6.442
+     ],
+     "step_anchors": [
+      {
+       "cue": "E30_123",
+       "word": "not",
+       "onset_s": 0.502
+      },
+      {
+       "cue": "E30_124",
+       "word": "trick",
+       "onset_s": 3.302
+      },
+      {
+       "cue": "E30_124",
+       "word": "outlived",
+       "onset_s": 6.442
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.302
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.442
+      }
+     ],
+     "out": 8.66
+    }
+   }
+  },
+  {
+   "shot_id": "E30_71",
+   "start": 489.16,
+   "end": 502.28,
+   "duration_s": 13.12,
+   "narration": {
+    "cue_id": "E30_125",
+    "cue_ids": [
+     "E30_125",
+     "E30_126",
+     "E30_127"
+    ]
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "REQUIRED",
+       "value": 160,
+       "valueText": "160M",
+       "claim": "C11"
+      },
+      {
+       "label": "EXISTED",
+       "value": 0.027,
+       "valueText": "27K",
+       "claim": "C11"
+      }
+     ],
+     "highlight": "REQUIRED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.12
+    },
+    "source": "Boston Post / Clarence Barron, July 1920",
+    "title": {
+     "text": "COUNT THE COUPONS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 13.12
+    }
+   }
+  },
+  {
+   "shot_id": "E30_72",
+   "start": 502.28,
+   "end": 514.28,
+   "duration_s": 12.0,
+   "narration": {
+    "cue_id": "E30_128",
+    "cue_ids": [
+     "E30_128",
+     "E30_129"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "NEXT \u00b7 THE PLAZA HOTEL",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 12.0
+    }
+   },
+   "asset_id": "e30-c077",
+   "asset": {
+    "file": "c077.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_73",
+   "start": 514.28,
+   "end": 519.28,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "PLAZA ACCORD",
+     "subline": "Governments move the dollar",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.0
+    }
+   },
+   "asset_id": null
+  }
+ ]
+}

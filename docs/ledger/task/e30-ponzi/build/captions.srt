@@ -1,0 +1,515 @@
+1
+00:00:00,000 --> 00:00:11,620
+In 1920, a broke immigrant in Boston promised 50% returns in 45 days using postage coupons — and took in $20 million before anyone checked.
+
+2
+00:00:11,620 --> 00:00:14,620
+That sentence needs two corrections before it can stand.
+
+3
+00:00:14,620 --> 00:00:17,800
+The twenty million is the headline number, not the court count.
+
+4
+00:00:17,800 --> 00:00:22,520
+The Supreme Court later counted nine million five hundred eighty-two thousand dollars taken in.
+
+5
+00:00:22,520 --> 00:00:27,800
+Against it stood notes promising fourteen million three hundred seventy-four thousand dollars back.
+
+6
+00:00:27,800 --> 00:00:32,640
+And people did check, in July, while the line still stretched down School Street.
+
+7
+00:00:32,640 --> 00:00:35,480
+What they found was not a coupon business at all.
+
+8
+00:00:35,480 --> 00:00:40,660
+It was new money paying old promises, at fifty percent every forty-five days.
+
+9
+00:00:40,660 --> 00:00:45,360
+This is how a postage coupon became the name for a fraud that never dies.
+
+10
+00:00:45,360 --> 00:00:48,900
+Carlo Ponzi was born in Lugo, Italy, in eighteen eighty-two.
+
+11
+00:00:48,900 --> 00:00:53,800
+His family had once had money and standing, and by his youth had lost most of both.
+
+12
+00:00:53,800 --> 00:00:57,120
+He studied in Rome without finishing, then sailed for America.
+
+13
+00:00:57,120 --> 00:01:01,040
+He reached Boston in November nineteen oh three, aged twenty-one.
+
+14
+00:01:01,040 --> 00:01:03,920
+By his own account he landed with two dollars and fifty cents.
+
+15
+00:01:03,920 --> 00:01:06,500
+He said the rest had been gambled away on the crossing.
+
+16
+00:01:06,500 --> 00:01:11,660
+He washed dishes, waited tables, and clerked in shops and offices where he could find the work.
+
+17
+00:01:11,660 --> 00:01:15,520
+In Montreal he worked at a bank that paid old depositors with new deposits.
+
+18
+00:01:15,520 --> 00:01:18,940
+That bank collapsed, and Ponzi was caught forging a check.
+
+19
+00:01:18,940 --> 00:01:21,480
+Canada sent him to prison for three years.
+
+20
+00:01:21,480 --> 00:01:24,980
+Released, he tried to smuggle five Italian immigrants across the border.
+
+21
+00:01:24,980 --> 00:01:28,300
+An American court sent him to Atlanta for two more years.
+
+22
+00:01:28,300 --> 00:01:32,200
+By nineteen eighteen he was back in Boston, married and short of money.
+
+23
+00:01:32,200 --> 00:01:36,920
+He sold advertising, chased schemes, and kept failing at ordinary business.
+
+24
+00:01:36,920 --> 00:01:42,160
+Nothing in that long record of failure suggested a financial wizard with a secret formula.
+
+25
+00:01:42,160 --> 00:01:46,340
+It suggested a man who had watched two kinds of collapse from inside.
+
+26
+00:01:46,340 --> 00:01:50,160
+One was a bank paying yesterday's promises with today's deposits.
+
+27
+00:01:50,160 --> 00:01:54,780
+The other was his own life, always one payment behind.
+
+28
+00:01:54,780 --> 00:01:58,900
+In nineteen nineteen he was trying to launch an international trade journal.
+
+29
+00:01:58,900 --> 00:02:04,100
+Then a letter arrived from Spain, and inside it was a small slip of paper.
+
+30
+00:02:04,100 --> 00:02:07,100
+The slip was an international reply coupon.
+
+31
+00:02:07,100 --> 00:02:12,200
+It let a sender in one country prepay the postage on an answer coming back from another country.
+
+32
+00:02:12,200 --> 00:02:14,980
+You bought the coupon at home and mailed it with your letter.
+
+33
+00:02:14,980 --> 00:02:18,800
+The person abroad exchanged it at a post office for local stamps.
+
+34
+00:02:18,800 --> 00:02:22,300
+The price was fixed by treaty, not by the currency market.
+
+35
+00:02:22,300 --> 00:02:26,200
+After the war, European currencies had fallen hard against the dollar.
+
+36
+00:02:26,200 --> 00:02:30,820
+A coupon bought cheaply in Italy could still claim full postage in America.
+
+37
+00:02:30,820 --> 00:02:34,140
+Ponzi saw the gap and called it arbitrage.
+
+38
+00:02:34,140 --> 00:02:37,740
+Buy coupons where money was weak, redeem them where money was strong.
+
+39
+00:02:37,740 --> 00:02:40,680
+On paper, the margin looked enormous.
+
+40
+00:02:40,680 --> 00:02:44,400
+In practice, coupons were sold one at a time, for pennies.
+
+41
+00:02:44,400 --> 00:02:49,320
+They could be exchanged for stamps at a post office window, not simply cashed in bulk like banknotes.
+
+42
+00:02:49,320 --> 00:02:52,640
+And the whole world did not use very many of them.
+
+43
+00:02:52,640 --> 00:02:55,300
+None of that stopped Ponzi from selling the story.
+
+44
+00:02:55,300 --> 00:02:59,600
+In December nineteen nineteen he began borrowing on his own promissory notes.
+
+45
+00:02:59,600 --> 00:03:03,180
+The Supreme Court put his starting capital at one hundred fifty dollars.
+
+46
+00:03:03,180 --> 00:03:07,020
+His notes promised one hundred fifty dollars back for every one hundred lent.
+
+47
+00:03:07,020 --> 00:03:10,900
+The term was ninety days, but he paid in full at forty-five.
+
+48
+00:03:10,900 --> 00:03:14,720
+That made the offer fifty percent profit in forty-five days.
+
+49
+00:03:14,720 --> 00:03:18,950
+A savings bank paid about five percent in a whole year.
+
+50
+00:03:18,950 --> 00:03:22,450
+He called the business the Securities Exchange Company.
+
+51
+00:03:22,450 --> 00:03:25,790
+Its office sat at twenty-seven School Street in Boston.
+
+52
+00:03:25,790 --> 00:03:31,610
+The first lenders were neighbors, shopkeepers, and fellow Italian immigrants from the streets around him.
+
+53
+00:03:31,610 --> 00:03:35,070
+They were paid on time, in cash, with the profit.
+
+54
+00:03:35,070 --> 00:03:39,610
+Paid lenders became his advertisement, and they brought their friends.
+
+55
+00:03:39,610 --> 00:03:42,830
+Agents earned ten percent commission for bringing in new money.
+
+56
+00:03:42,830 --> 00:03:47,270
+With the promised profit, every loan repaid cost him sixty percent.
+
+57
+00:03:47,270 --> 00:03:51,170
+So the line outside had to grow faster than the notes came due.
+
+58
+00:03:51,170 --> 00:03:55,170
+By July first he was taking in about a million dollars a week.
+
+59
+00:03:55,170 --> 00:04:01,850
+Cash overflowed desk drawers, closets, filing cabinets, and wastebaskets in the little School Street office.
+
+60
+00:04:01,850 --> 00:04:05,670
+Ponzi bought a mansion in Lexington and a limousine with a chauffeur.
+
+61
+00:04:05,670 --> 00:04:09,430
+He bought control of the Hanover Trust Company, a Boston bank.
+
+62
+00:04:09,430 --> 00:04:12,450
+He brought his mother from Italy in first class.
+
+63
+00:04:12,450 --> 00:04:15,590
+On July twenty-fourth the Boston Post put him on its front page.
+
+64
+00:04:15,590 --> 00:04:19,250
+The headline said he doubled money within three months.
+
+65
+00:04:19,250 --> 00:04:23,010
+The paper pegged his worth at eight and a half million dollars.
+
+66
+00:04:23,010 --> 00:04:26,310
+That story sent another wave of savers to School Street.
+
+67
+00:04:26,310 --> 00:04:31,770
+Police officers, politicians, clerks, and working families all stood in the same hopeful line together.
+
+68
+00:04:31,770 --> 00:04:34,570
+Some borrowed against their homes to lend him more.
+
+69
+00:04:34,570 --> 00:04:38,120
+Nobody in that line was buying postal coupons.
+
+70
+00:04:38,120 --> 00:04:41,940
+They were buying the word of the man ahead of them who had been paid.
+
+71
+00:04:41,940 --> 00:04:45,080
+The Post then turned on the man it had just celebrated.
+
+72
+00:04:45,080 --> 00:04:49,180
+Its publisher, Richard Grozier, sent reporters to test the story.
+
+73
+00:04:49,180 --> 00:04:53,580
+The paper consulted Clarence Barron, the country's best-known financial writer.
+
+74
+00:04:53,580 --> 00:04:56,160
+Barron asked the question nobody in line had asked.
+
+75
+00:04:56,160 --> 00:04:59,560
+How many coupons would this business actually require?
+
+76
+00:04:59,560 --> 00:05:04,040
+His answer was about one hundred sixty million coupons in circulation.
+
+77
+00:05:04,040 --> 00:05:07,920
+The Post Office said only about twenty-seven thousand actually existed.
+
+78
+00:05:07,920 --> 00:05:11,480
+Coupons were not being bought in quantity at home or abroad.
+
+79
+00:05:11,480 --> 00:05:15,560
+Barron also noted Ponzi kept his own money in ordinary bank deposits.
+
+80
+00:05:15,560 --> 00:05:21,340
+A man earning fifty percent in forty-five days does not settle for bank interest.
+
+81
+00:05:21,340 --> 00:05:25,240
+On July twenty-sixth Ponzi agreed to stop taking new money.
+
+82
+00:05:25,240 --> 00:05:28,620
+He opened his books to a government auditor, Edwin Pride.
+
+83
+00:05:28,620 --> 00:05:32,380
+He kept paying notes presented at the window, and the run began.
+
+84
+00:05:32,380 --> 00:05:35,480
+In three days he paid out about two million dollars.
+
+85
+00:05:35,480 --> 00:05:40,900
+Every payment calmed one frightened lender and emptied the cash drawer a little more for the next.
+
+86
+00:05:40,900 --> 00:05:44,280
+His own publicity man, William McMasters, looked at the books.
+
+87
+00:05:44,280 --> 00:05:49,080
+On August second McMasters told the Post Ponzi was hopelessly insolvent.
+
+88
+00:05:49,080 --> 00:05:53,080
+He put the debt at more than two million dollars even without interest.
+
+89
+00:05:53,080 --> 00:05:55,930
+Ponzi denied it and kept smiling for the cameras.
+
+90
+00:05:55,930 --> 00:05:59,650
+But the arithmetic had already surrendered, even if he had not.
+
+91
+00:05:59,650 --> 00:06:04,090
+On August ninth bank examiners found his Hanover Trust account overdrawn.
+
+92
+00:06:04,090 --> 00:06:07,250
+The state banking commissioner stopped his checks from clearing.
+
+93
+00:06:07,250 --> 00:06:10,890
+On August eleventh the Post printed his Montreal prison record.
+
+94
+00:06:10,890 --> 00:06:14,730
+That same day the commissioner seized the Hanover Trust Company.
+
+95
+00:06:14,730 --> 00:06:18,090
+Auditors now put his debts at seven million dollars or more.
+
+96
+00:06:18,090 --> 00:06:20,910
+The final audit found about sixty-one dollars' worth of postal coupons.
+
+97
+00:06:20,910 --> 00:06:26,130
+Sixty-one dollars of coupons, against millions in promises.
+
+98
+00:06:26,130 --> 00:06:30,250
+On August twelfth, nineteen twenty, Ponzi surrendered to federal authorities.
+
+99
+00:06:30,250 --> 00:06:33,910
+He was charged with mail fraud for the letters announcing matured notes.
+
+100
+00:06:33,910 --> 00:06:36,930
+Several Boston banks failed in the wreckage around him.
+
+101
+00:06:36,930 --> 00:06:40,430
+Note holders eventually received less than thirty cents on the dollar.
+
+102
+00:06:40,430 --> 00:06:45,710
+Many kept their worthless notes for years afterward, still hoping somehow that he would come through.
+
+103
+00:06:45,710 --> 00:06:51,830
+Between July nineteenth and August tenth, withdrawals totaled six million six hundred ninety-two thousand dollars.
+
+104
+00:06:51,830 --> 00:06:55,230
+Those who escaped early had been paid with other people's savings.
+
+105
+00:06:55,230 --> 00:06:58,570
+In nineteen twenty-four the Supreme Court ruled on that escape.
+
+106
+00:06:58,570 --> 00:07:02,510
+Chief Justice Taft wrote that the early payments were unlawful preferences.
+
+107
+00:07:02,510 --> 00:07:05,630
+The money had to come back and be shared with everyone else.
+
+108
+00:07:05,630 --> 00:07:10,070
+Equality is equity, the Court said, in bankruptcy.
+
+109
+00:07:10,070 --> 00:07:14,110
+The Boston Post won the nineteen twenty-one Pulitzer Prize for Public Service.
+
+110
+00:07:14,110 --> 00:07:17,980
+It won for exposing the operation it had helped make famous.
+
+111
+00:07:17,980 --> 00:07:21,600
+In November nineteen twenty Ponzi pleaded guilty to mail fraud.
+
+112
+00:07:21,600 --> 00:07:23,900
+The federal sentence was five years in prison.
+
+113
+00:07:23,900 --> 00:07:28,080
+He served about three and a half years before facing Massachusetts charges.
+
+114
+00:07:28,080 --> 00:07:30,620
+Two state trials ended without a conviction.
+
+115
+00:07:30,620 --> 00:07:34,360
+A third jury convicted him of larceny in nineteen twenty-five.
+
+116
+00:07:34,360 --> 00:07:37,260
+That sentence added seven to nine more years.
+
+117
+00:07:37,260 --> 00:07:41,480
+Out on bail, he tried selling Florida real estate on the same promise.
+
+118
+00:07:41,480 --> 00:07:44,460
+He was caught leaving the country disguised as a ship's crewman.
+
+119
+00:07:44,460 --> 00:07:49,420
+In nineteen thirty-four Massachusetts released him, and America deported him to Italy.
+
+120
+00:07:49,420 --> 00:07:53,260
+He had never become an American citizen in thirty years of living there.
+
+121
+00:07:53,260 --> 00:07:57,920
+He drifted to Brazil and died in a Rio charity hospital in nineteen forty-nine.
+
+122
+00:07:57,920 --> 00:08:00,500
+He left seventy-five dollars for his burial.
+
+123
+00:08:00,500 --> 00:08:03,060
+Ponzi did not invent borrowing from Peter to pay Paul.
+
+124
+00:08:03,060 --> 00:08:09,160
+That trick was far older than he was, and it has comfortably outlived him and every imitator since.
+
+125
+00:08:09,160 --> 00:08:13,580
+His name stuck because the promise was so clean and the check so simple.
+
+126
+00:08:13,580 --> 00:08:17,500
+Count the coupons the story requires, then count the coupons that exist.
+
+127
+00:08:17,500 --> 00:08:22,280
+If the second number cannot carry the first, the profit is somebody else's deposit.
+
+128
+00:08:22,280 --> 00:08:28,040
+Next time, governments tried to move the dollar itself, in a single weekend at the Plaza Hotel.
+
+129
+00:08:28,040 --> 00:08:34,280
+The ledger there was written by finance ministers, and it moved the world.
