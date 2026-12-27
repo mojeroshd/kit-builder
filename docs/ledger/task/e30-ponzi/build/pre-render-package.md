@@ -27,7 +27,7 @@
 - `build/captions.srt` (129 cues); `narration-alignment.json` sha256 `1350c0ff2d23b8a91c838402c118f433b43f5f346dd437f9aae87c29e1742f24`.
 
 ## Image pool
-- `pool.json` sha256 `c6911b7ec3209e77a893d203ab42a23826cbecb6ba30fe9d6dd9ea5ea931a53d`
+- `pool.json` sha256 `11674f326d915df841ccd77c4af9a84a95b03b04fd8a9dfadab94db5903536a7`
   57 pool assets, 57 assigned unique, every image visually inspected on labelled pool contact sheets (`runtime/e30/sheets/pool-sheet-0..6.jpg`) vs narration line/year; licence bound to original Commons/LOC source page: 53 public domain, 1 CC0, 3 own-work schematic maps ("generated in house").
 - dHash no-repeat: min Hamming distance 2 (c074 School Street / c024 Taft padded portrait — different subjects, dark padding drives similarity); no duplicates, no similar-image repeats by eye.
 - Assets: `runtime/e30/assets/` (57 prepared jpgs); candidates/metadata `runtime/e30/pool/` (144 candidates fetched, licence-filtered).
