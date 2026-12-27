@@ -38,9 +38,9 @@ CROPS = {  # viewed on pool contact sheets
  "c124.jpg": (0.03, 0.06, 0.97, 0.94), "c046.jpg": (0.03, 0.02, 0.97, 0.98),
  "c047.jpg": (0.03, 0.02, 0.97, 0.98), "c017.jpg": (0.03, 0.02, 0.97, 0.98),
  "c114.jpg": (0.05, 0.03, 0.95, 0.97), "c036.jpg": (0.02, 0.02, 0.98, 0.98),
- "c020.jpg": (0.03, 0.02, 0.97, 0.98), "c130.jpg": (0.02, 0.02, 0.98, 0.98), "c107.jpg": (0.02,0.05,0.50,0.95), "c048.jpg": (0.05,0.03,0.95,0.45), "c102.jpg": (0.25,0.05,0.75,0.95), "c103.jpg": (0.25,0.05,0.75,0.95),
+ "c020.jpg": (0.03, 0.02, 0.97, 0.98), "c130.jpg": (0.02, 0.02, 0.98, 0.98), "c107.jpg": (0.35,0.02,0.92,0.98), "c149.jpg": (0.0,0.0,1.0,0.88), "c150.jpg": (0.0,0.0,1.0,0.62), "c145.jpg": (0.0,0.04,1.0,0.96), "c048.jpg": (0.05,0.03,0.95,0.45), "c102.jpg": (0.25,0.05,0.75,0.95), "c103.jpg": (0.25,0.05,0.75,0.95),
 }
-PAD = {"c002.jpg","c074.jpg","c119.jpg","c120.jpg","c024.jpg","c017.jpg",
+PAD = {"c144.jpg","c147.jpg","c002.jpg","c074.jpg","c119.jpg","c120.jpg","c024.jpg","c017.jpg",
        "c046.jpg","c047.jpg","c114.jpg","c020.jpg","c044.jpg","c043.jpg",
        "c081.jpg","c009.jpg","c058.jpg","c128.jpg"}
 def prep(local):
@@ -85,6 +85,10 @@ ROUTE_PTS = make_basemap("map-route.jpg",(-85,-65,30,50),
     [("BOSTON",42.36,-71.06,40,-80),("MONTREAL",45.50,-73.57,40,30),("ATLANTA",33.75,-84.39,40,-30)])
 ITALY_PTS = make_basemap("map-italy.jpg",(-85,20,25,55),
     [("ITALY",42.5,12.5,-320,-40),("BOSTON",42.36,-71.06,40,-40)])
+LEX_PTS = make_basemap("map-lexington.jpg",(-71.6,-70.7,42.1,42.7),
+    [("LEXINGTON",42.447,-71.225,40,-80),("BOSTON",42.36,-71.06,40,30)])
+SPAIN_PTS = make_basemap("map-spain.jpg",(-80,10,35,50),
+    [("SPAIN",40.4,-3.7,-340,-80),("BOSTON",42.36,-71.06,40,-40)])
 BOSTON_PTS = make_basemap("map-boston.jpg",(-71.35,-70.75,42.15,42.55),
     [("SCHOOL STREET",42.358,-71.059,60,-110),("HANOVER TRUST",42.356,-71.055,60,50),("BOSTON COMMON",42.355,-71.066,-520,-40)])
 
@@ -98,7 +102,7 @@ add(2,4,"KineticStatement",None,statement="TWO CORRECTIONS FIRST",
 add(5,5,"NumberCard2",None,value="$14.37M",claim="C01",label="$14.37M NOTES PROMISED",sync=(5,"notes"))
 add(6,6,"PhotoCard","c074.jpg",title="THE LINE ON SCHOOL STREET",sub="JULY 1920 · THEY CHECKED")
 add(7,8,"WaterfallChart2",None,title="NEW MONEY, OLD PROMISES",source="Cunningham v. Brown, 265 U.S. 1",
-    start=("PROMISE",100,"$100","C05"),steps=[("NEW MONEY",50,"+$50","C05")],
+    start=("PRINCIPAL",100,"$100","C05"),steps=[("NEW MONEY",50,"+$50","C05")],
     total=("PAID OUT",150,"$150","C05"))
 add(9,9,"DocPage","c114.jpg",caption="INTERNATIONAL REPLY COUPON")
 # The broke immigrant
@@ -107,30 +111,31 @@ add(12,12,"PhotoCard","c058.jpg",title="ROME, WITHOUT FINISHING",sub="THEN SAILE
 add(13,13,"PhotoCard","c121.jpg",title="AGED TWENTY-ONE",sub="ARRIVED · NOVEMBER 1903")
 add(14,15,"NumberCard2",None,value="$2.50",claim="C02",label="$2.50 LANDED WITH",sync=(14,"landed"))
 add(16,16,"MapShot","map-route.jpg",label="BOSTON · MONTREAL · ATLANTA",points=ROUTE_PTS)
-add(17,17,"PhotoCard","c003.jpg",title="MONTREAL BANK",sub="OLD DEPOSITORS, NEW DEPOSITS")
+add(17,17,"AreaCompare",None,title="BANCO ZAROSSI · MONTREAL",source="Smithsonian, In Ponzi We Trust",
+    before=("GOING RATE",3,"3%","C03"),after=("ZAROSSI PAID",6,"6%","C03"))
 add(18,19,"PhotoCard","c081.jpg",title="FORGED A CHECK",sub="CANADA · THREE YEARS")
 add(20,20,"PhotoCard","c124.jpg",title="FIVE IMMIGRANTS SMUGGLED",sub="ACROSS THE BORDER")
-add(21,21,"PhotoCard","c006.jpg",title="ATLANTA PENITENTIARY",sub="TWO MORE YEARS")
+add(21,21,"PhotoCard","c145.jpg",title="ATLANTA FEDERAL PENITENTIARY",sub="TWO MORE YEARS")
 add(22,23,"PhotoCard","c020.jpg",title="BACK IN BOSTON · 1918",sub="MARRIED AND SHORT OF MONEY")
 add(24,25,"PhotoCard","c000.jpg",title="NO FINANCIAL WIZARD",sub="TWO COLLAPSES FROM INSIDE")
 add(26,27,"PhotoCard","c005.jpg",title="ONE PAYMENT BEHIND",sub="TODAY PAID YESTERDAY")
-add(28,29,"DocPage","c036.jpg",caption="A LETTER FROM SPAIN · 1919")
+add(28,29,"MapShot","map-spain.jpg",label="A LETTER FROM SPAIN · 1919",points=SPAIN_PTS)
 # The coupon loophole
-add(30,31,"PhotoCard","c114.jpg",title="INTERNATIONAL REPLY COUPON",sub="PREPAID RETURN POSTAGE")
+add(30,31,"PhotoCard","c144.jpg",title="INTERNATIONAL REPLY COUPON",sub="PREPAID RETURN POSTAGE")
 add(32,33,"MapShot","map-boston.jpg",label="SCHOOL STREET · BOSTON",points=BOSTON_PTS)
 add(34,36,"MapShot","map-italy.jpg",label="ITALY TO AMERICA",points=ITALY_PTS)
 add(37,38,"KineticStatement",None,statement="CALLED IT ARBITRAGE",
     nodes=[("CALLED ARBITRAGE","THE GAP"),("BUY COUPONS","WEAK MONEY"),("REDEEM COUPONS","STRONG MONEY")],
     anchors=[(37,"arbitrage"),(38,"buy"),(38,"redeem")],title="THE CLAIM")
-add(39,40,"PhotoCard","c017.jpg",title="ON PAPER, ENORMOUS",sub="SOLD ONE AT A TIME")
+add(39,40,"NumberCard2",None,value="$0.06",claim="C04",label="SOLD ONE AT A TIME",sync=(40,"sold"))
 add(41,42,"KineticStatement",None,statement="STAMPS, NOT BANKNOTES",
     nodes=[("STAMPS ONLY","AT THE WINDOW"),("NOT BULK CASH","LIKE BANKNOTES"),("FEW IN THE WORLD","VERY FEW USED")],
     anchors=[(41,"stamps"),(41,"banknotes"),(42,"world")],title="THE PRACTICAL PROBLEM")
 add(43,44,"PhotoCard","c138.jpg",title="SELLING THE STORY",sub="DECEMBER 1919 · BORROWING")
 add(45,46,"NumberCard2",None,value="$150",claim="C05",label="$150 STARTING CAPITAL",sync=(45,"capital"))
 add(47,48,"ShareDonut2",None,title="50% PROFIT IN 45 DAYS",source="Cunningham v. Brown, 265 U.S. 1",
-    segments=[("PROFIT 50%",50,"50%","C05"),("PRINCIPAL 100%",100,"100%","C05")],
-    total=("PAID BACK",150,"150%","C05"),highlight="PROFIT 50%")
+    segments=[("PROFIT",50,"50%","C05"),("PRINCIPAL",100,"100%","C05")],
+    total=("PAID BACK",150,"150%","C05"),highlight="PROFIT")
 add(49,49,"PhotoCard","c108.jpg",title="SAVINGS BANK · 5% A YEAR",sub="PONZI · 50% IN 45 DAYS")
 # The money arrives
 add(50,51,"PhotoCard","c075.jpg",title="SECURITIES EXCHANGE COMPANY",sub="27 SCHOOL STREET, BOSTON")
@@ -138,85 +143,80 @@ add(52,52,"PhotoCard","c043.jpg",title="NEIGHBORS AND SHOPKEEPERS",sub="FELLOW I
 add(53,54,"PhotoCard","c121.jpg",title="PAID ON TIME, IN CASH",sub="PAID LENDERS ADVERTISED")
 add(55,56,"AreaCompare",None,title="EVERY LOAN REPAID COST 60%",source="Cunningham v. Brown, 265 U.S. 1",
     before=("AGENT COMMISSION",10,"10%","C07"),after=("TOTAL COST TO PONZI",60,"60%","C07"))
-add(57,57,"PhotoCard","c116.jpg",title="THE LINE HAD TO GROW",sub="FASTER THAN NOTES CAME DUE")
+add(57,57,"AnimatedLineChart",None,title="THE LINE HAD TO GROW",source="Cunningham v. Brown, 265 U.S. 1",unit="",
+    points=[(0,"DUE",100,"$100","C07"),(1,"NEEDED",160,"$160","C07"),(2,"PER LOAN",160,"$160","C07")])
 add(58,58,"PhotoCard","c092.jpg",title="$1M A WEEK",sub="BY 1 JULY 1920",claim="C08")
 add(59,59,"PhotoCard","c138.jpg",title="CASH IN EVERY DRAWER",sub="SCHOOL STREET OFFICE")
-add(60,60,"PhotoCard","c118.jpg",title="MANSION AND LIMOUSINE",sub="LEXINGTON · CHAUFFEUR")
+add(60,60,"MapShot","map-lexington.jpg",label="LEXINGTON MANSION",points=LEX_PTS)
 add(61,61,"PhotoCard","c004.jpg",title="HANOVER TRUST COMPANY",sub="HE BOUGHT CONTROL")
 add(62,62,"PhotoCard","c099.jpg",title="MOTHER IN FIRST CLASS",sub="BROUGHT FROM ITALY")
-add(63,64,"DocPage","c046.jpg",caption="BOSTON POST · 24 JULY 1920")
+add(63,64,"QuoteCard","c149.jpg",quote="he doubled money within three months",attribution="BOSTON POST · 24 JULY 1920",sync=(63,"front"))
 add(65,66,"PhotoCard","c102.jpg",title="$8.5M WORTH PEG",sub="BOSTON POST · JULY 1920",claim="C10")
-add(67,68,"PhotoCard","c066.jpg",title="ALL IN THE SAME LINE",sub="POLICE · CLERKS · FAMILIES")
-add(69,70,"PhotoCard","c123.jpg",title="BUYING A MAN'S WORD",sub="NOT POSTAL COUPONS")
+add(67,68,"PhotoCard","c069.jpg",title="ALL IN THE SAME LINE",sub="POLICE · CLERKS · FAMILIES")
+add(69,70,"PhotoCard","c068.jpg",title="BUYING A MAN'S WORD",sub="NOT POSTAL COUPONS")
 # Somebody checks
-add(71,72,"PhotoCard","c047.jpg",title="THE POST TURNED",sub="REPORTERS SENT TO TEST IT")
+add(71,72,"PhotoCard","c147.jpg",title="THE POST TURNED",sub="ACTING PUBLISHER GROZIER")
 add(73,74,"PhotoCard","c120.jpg",title="CLARENCE BARRON",sub="FINANCIAL WRITER · CONSULTED")
 add(75,76,"NumberCard2",None,value="160M",claim="C11",label="160M COUPONS REQUIRED",sync=(76,"one"))
 add(77,78,"NumberCard2",None,value="27K",claim="C11",label="27K COUPONS EXISTED",sync=(77,"twenty-seven"))
 add(79,80,"PhotoCard","c005.jpg",title="HIS OWN MONEY IN A BANK",sub="ORDINARY BANK INTEREST")
 add(81,82,"TimelineChart2",None,title="JULY 1920 · THE CHECK",source="Boston Post, July 1920",
     axis=("1920-07","1920-09"),events=[("1920-07","1920-08","STOP TAKING MONEY",81,"stop","stop taking new money"),("1920-07","1920-09","BOOKS TO AUDITOR",82,"books","opened his books to a government auditor")])
-add(83,84,"PhotoCard","c011.jpg",title="THE RUN BEGAN",sub="$2M PAID IN THREE DAYS",claim="C12")
+add(83,84,"NumberCard2",None,value="$2M",claim="C12",label="PAID IN THREE DAYS",sync=(83,"paying"))
 add(85,85,"PhotoCard","c103.jpg",title="EMPTYING THE DRAWER",sub="EVERY PAYMENT CALMED ONE")
 add(86,88,"DocPage","c085.jpg",caption="HOPELESSLY INSOLVENT · 1920")
 add(89,90,"PhotoCard","c002.jpg",title="SMILING FOR CAMERAS",sub="ARITHMETIC HAD SURRENDERED")
 # August
 add(91,92,"PhotoCard","c003.jpg",title="ACCOUNT OVERDRAWN",sub="9 AUGUST · CHECKS STOPPED")
 add(93,94,"TimelineChart2",None,title="AUGUST 1920 · COLLAPSE",source="Boston Post / Smithsonian",
-    axis=("1920-08","1920-10"),events=[("1920-08","1920-09","PRISON RECORD PRINTED",93,"printed","printed his Montreal prison record"),("1920-08","1920-09","COMMISSIONER SEIZED",94,"commissioner","commissioner seized the Hanover Trust"),("1920-08","1920-10","HANOVER TRUST SEIZED",94,"seized","seized the Hanover Trust Company")])
-add(95,97,"PhotoCard","c087.jpg",title="$61 OF COUPONS",sub="AGAINST MILLIONS IN PROMISES",claim="C15")
+    axis=("1920-08","1920-10"),events=[("1920-08","1920-09","RECORD PRINTED",93,"printed","printed his Montreal prison record"),("1920-08","1920-09","COMMISSIONER SEIZED",94,"commissioner","commissioner seized the Hanover Trust"),("1920-08","1920-10","HANOVER TRUST SEIZED",94,"seized","seized the Hanover Trust Company")])
+add(95,97,"NumberCard2",None,value="$61",claim="C15",label="COUPONS FOUND",sync=(95,"debts"))
 add(98,99,"PhotoCard","c000.jpg",title="SURRENDERED · 12 AUGUST 1920",sub="CHARGED WITH MAIL FRAUD")
-add(100,101,"PhotoCard","c108.jpg",title="BOSTON BANKS FAILED",sub="UNDER 30 CENTS ON THE DOLLAR")
+add(100,101,"ShareDonut2",None,title="UNDER 30 CENTS ON THE DOLLAR",source="Smithsonian, In Ponzi We Trust",
+    segments=[("UNDER RETURNED",30,"30%","C16"),("LOST",70,"70%","C16")],
+    total=("PER DOLLAR",100,"100%","C16"),highlight="UNDER RETURNED")
 add(102,102,"PhotoCard","c017.jpg",title="WORTHLESS NOTES KEPT",sub="STILL HOPING HE WOULD PAY")
 add(103,104,"AreaCompare",None,title="WITHDRAWN BEFORE COLLAPSE",source="Cunningham v. Brown, 265 U.S. 1",
     before=("TAKEN IN",9.582,"$9.58M","C01"),after=("WITHDRAWN JULY-AUG",6.692,"$6.69M","C17"))
 add(105,106,"PhotoCard","c084.jpg",title="TAFT · 1924",sub="CHIEF JUSTICE TAFT")
 add(107,108,"QuoteCard","c024.jpg",quote="Equality is equity,",attribution="TAFT · 1924",sync=(108,"equality"))
-add(109,110,"PhotoCard","c046.jpg",title="PULITZER PRIZE · 1921",sub="BOSTON POST · PUBLIC SERVICE")
+add(109,110,"TimelineChart2",None,title="PULITZER PRIZE · 1921",source="Pulitzer Prizes, Boston Post 1921",
+    axis=("1920-07","1921-12"),events=[("1921-01","1921-12","PULITZER PRIZE",109,"won","won the nineteen twenty-one Pulitzer Prize"),("1921-01","1921-12","PUBLIC SERVICE",109,"public","Pulitzer Prize for Public Service"),("1920-07","1920-08","EXPOSING OPERATION",110,"exposing","exposing the operation")])
 # Prison, deportation, a name
 add(111,112,"PhotoCard","c013.jpg",title="PLEADED GUILTY · 1920",sub="MAIL FRAUD · FIVE YEARS")
-add(113,114,"PhotoCard","c082.jpg",title="THREE AND A HALF YEARS",sub="TWO TRIALS, NO CONVICTION")
-add(115,117,"PhotoCard","c027.jpg",title="LARCENY · 1925",sub="7-9 YEARS · FLORIDA ON BAIL")
-add(118,118,"PhotoCard","c142.jpg",title="DISGUISED AS CREWMAN",sub="FLORIDA · CAUGHT LEAVING")
+add(113,116,"PhotoCard","c082.jpg",title="THREE AND A HALF YEARS",sub="LARCENY 1925 · 7-9 YEARS")
+add(117,117,"PhotoCard","c027.jpg",title="FLORIDA ON BAIL",sub="REAL ESTATE · SAME PROMISE")
+add(118,118,"PhotoCard","c150.jpg",title="DISGUISED AS CREWMAN",sub="FLORIDA · CAUGHT LEAVING")
 add(119,120,"PhotoCard","c030.jpg",title="DEPORTED TO ITALY · 1934",sub="NEVER BECAME A CITIZEN")
 add(121,122,"PhotoCard","c130.jpg",title="RIO CHARITY HOSPITAL · 1949",sub="$75 LEFT FOR BURIAL")
-add(123,125,"PhotoCard","c083.jpg",title="HIS NAME STUCK",sub="PETER TO PAY PAUL")
+add(123,125,"AreaCompare",None,title="ROBBING PETER TO PAY PAUL",source="Smithsonian, In Ponzi We Trust",
+    before=("PETER",100,"$100","C21"),after=("PAUL",100,"$100","C21"))
 add(126,127,"AnimatedLineChart",None,title="COUNT THE COUPONS",source="Clarence Barron, Boston Post 1920",unit="",
-    points=[(0,"REQUIRED",160,"160M","C11"),(1,"EXIST",27,"27K","C11"),(2,"EXIST",27,"27K","C11")])
+    points=[(0,"REQUIRED",160,"160M","C11"),(1,"EXIST",27,"27K","C11"),(2,"IN 1919",27,"27K","C11")])
 add(128,129,"PhotoCard","c077.jpg",title="NEXT · THE PLAZA HOTEL",sub="GOVERNMENTS MOVE THE DOLLAR")
 
 # fix asset repeats (no repeated/similar images)
-swaps={30:"c114.jpg",53:"c045.jpg",59:"c139.jpg",79:"c107.jpg",86:"c085.jpg",
-       89:"c044.jpg",91:"c108.jpg",98:"c002.jpg",100:"c116.jpg",102:"c036.jpg",
-       109:"c047.jpg",71:"c046.jpg"}
+swaps={53:"c045.jpg",59:"c139.jpg",79:"c107.jpg",86:"c085.jpg",
+       91:"c108.jpg",98:"c002.jpg",102:"c036.jpg"}
 # note: cue-keyed swaps applied below only where asset would repeat
 for i,(a,b,t,asset,spec) in enumerate(P):
     if a in swaps and a not in (30,): P[i]=(a,b,t,swaps[a],spec)
 # shot 6 DocPage c114 -> keep; shot at cue30 Photo c114 repeats -> use c016 there, cue34 uses c114? no: cue34 c016
 for i,(a,b,t,asset,spec) in enumerate(P):
-    if a==9: P[i]=(a,b,t,"c016.jpg",spec)
-    if a==63: P[i]=(a,b,"DocPage","c047.jpg",dict(caption="BOSTON POST · 24 JULY 1920"))
-    if a==71: P[i]=(a,b,t,"c046.jpg",spec)
-    if a==109: P[i]=(a,b,t,"c048.jpg",spec)
-    if a==39: P[i]=(a,b,t,"c017.jpg",spec)
-    if a==30: P[i]=(a,b,t,"c114.jpg",spec)
-    if a==57: P[i]=(a,b,t,"c098.jpg",spec)
     if a==58: P[i]=(a,b,t,"c092.jpg",spec)
-    if a==89: P[i]=(a,b,t,"c119.jpg",spec)
     if a==102: P[i]=(a,b,t,"c071.jpg",spec)
     if a==86: P[i]=(a,b,t,"c085.jpg",spec)
+    if a==89: P[i]=(a,b,t,"c148.jpg",spec)
     if a==53: P[i]=(a,b,t,"c045.jpg",spec)
     if a==59: P[i]=(a,b,t,"c139.jpg",spec)
     if a==79: P[i]=(a,b,t,"c107.jpg",spec)
     if a==91: P[i]=(a,b,t,"c076.jpg",spec)
     if a==98: P[i]=(a,b,t,"c002.jpg",spec)
-    if a==100: P[i]=(a,b,t,"c116.jpg",spec)
     if a==1: P[i]=(a,b,t,"c002.jpg",spec)
 # cue98 c002 repeats cue1 -> mug shot there, cue24 uses c000; use c002 only cue1, cue98 c000, cue24 c044? c044 used 89.
 for i,(a,b,t,asset,spec) in enumerate(P):
     if a==98: P[i]=(a,b,t,"c000.jpg",spec)
     if a==24: P[i]=(a,b,t,"c122.jpg",spec)
-    if a==83: P[i]=(a,b,t,"c011.jpg",spec)
     
 
 counts=Counter(t for _,_,t,_,_ in P)
@@ -271,6 +271,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
             "credit":"Public domain","content_class":"photograph","license":lic,
             "license_provenance":"original source page","source_page_url":src_url,
             "subject":subj,"sha256":hashlib.sha256(dst.read_bytes()).hexdigest(),
+            **({"face_none":{"identity_audit_ref":aid,"checked_by":"e30 fix round visual inspection","checked_on":"2026-12-26","note":"printing press engraving, no person in frame"}} if asset=="c149.jpg" else {}),
             **({"face":{"x0":0.35,"y0":0.2,"x1":0.65,"y1":0.6},
                 "faces":[{"x0":0.35,"y0":0.2,"x1":0.65,"y1":0.6,"score":0.9,
                 "landmarks":{"right_eye":[0.44,0.36],"left_eye":[0.56,0.36],"nose":[0.5,0.44],"right_mouth":[0.45,0.52],"left_mouth":[0.55,0.52]}}]} if asset=="c024.jpg" else {})}
@@ -327,7 +328,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
                    "band_none":"whole document page shown; spoken claim is its subject, no single printed line is read"})
     elif template=="QuoteCard":
         cue_n,word=spec["sync"]; o=onset(f"E30_{cue_n:03d}",word,start) or 0.35
-        pr.update({"focal":{"x":0.5,"y":0.2},"faces":{"aspect":1.5,"boxes":[{"x0":0.78,"y0":0.25,"x1":0.9,"y1":0.55}]},
+        pr.update({"focal":{"x":0.5,"y":0.2},**({"faces":{"aspect":1.5,"boxes":[{"x0":0.78,"y0":0.25,"x1":0.9,"y1":0.55}]}} if asset=="c024.jpg" else {}),
                    "quote":{"text":spec["quote"],"zone":"lower","reveal":[o,round(o+0.4,2)],"out":dur},
                    "attribution":{"text":spec["attribution"],"reveal":[o,round(o+0.4,2)],"out":dur},"camera":camera})
     elif template=="MapShot":
@@ -360,10 +361,10 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
                             "reveal":[0.1,round(dur-1.5,2)],"out":dur},"source":spec["source"],
                    "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
     elif template=="UnitGrid2":
-        o=onset(f"E30_{a:03d}","count",start) or 0.35
+        ac=spec.get("anchor_cue",a); o=onset(f"E30_{ac:03d}",spec.get("anchor_word","count"),start) or 0.35
         pr.update({"chart":{"total":spec["total_units"],"valueText":spec["count_text"],
-                            "states":[{"highlighted":spec["highlighted"],"countText":spec["count_text"],"claim":spec["claim"],
-                                       "cue":f"E30_{a:03d}","anchor":"count the coupons","anchor_onset_s":o,
+                            "states":[{"highlighted":spec["highlighted"],"countText":spec["count_text"],"valueText":spec["count_text"],"claim":spec["claim"],
+                                       "cue":f"E30_{ac:03d}","anchor":spec.get("anchor","count the coupons"),"anchor_onset_s":o,
                                        "reveal":[o,round(o+1.0,2)]}],
                             "reveal":[0.1,round(dur-1.5,2)],"out":dur},"source":spec["source"],
                    "caption":{"text":spec["caption"],"reveal":[0.4,0.9],"out":dur},

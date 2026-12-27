@@ -1,11 +1,42 @@
 {
  "episode": 30,
- "findings": [],
+ "findings": [
+  {
+   "check_id": "validator.narration_binding",
+   "kind": "blocking",
+   "text": "cues: span E30_017 text is not found, in order, in the sealed narration \u2014 the cues file is not a faithful copy of the narration it was authored from (v2.9, harvest-7 audit-5 A-F4)"
+  },
+  {
+   "check_id": "validator.narration_binding",
+   "kind": "blocking",
+   "text": "cues: span E30_072 text is not found, in order, in the sealed narration \u2014 the cues file is not a faithful copy of the narration it was authored from (v2.9, harvest-7 audit-5 A-F4)"
+  },
+  {
+   "check_id": "validator.narration_binding",
+   "kind": "blocking",
+   "text": "cues: span E30_104 text is not found, in order, in the sealed narration \u2014 the cues file is not a faithful copy of the narration it was authored from (v2.9, harvest-7 audit-5 A-F4)"
+  },
+  {
+   "check_id": "validator.narration_binding",
+   "kind": "blocking",
+   "text": "cues: span E30_105 text is not found, in order, in the sealed narration \u2014 the cues file is not a faithful copy of the narration it was authored from (v2.9, harvest-7 audit-5 A-F4)"
+  },
+  {
+   "check_id": "validator.narration_binding",
+   "kind": "blocking",
+   "text": "cues: span E30_106 text is not found, in order, in the sealed narration \u2014 the cues file is not a faithful copy of the narration it was authored from (v2.9, harvest-7 audit-5 A-F4)"
+  },
+  {
+   "check_id": "validator.motion_checklist",
+   "kind": "blocking",
+   "text": "director pass: derived narration seam {'split_s': 219.35, 'shot_id': 'E30_32', 'breath_s': 0.26, 'asset_backed': True} is not a chapter beat (asset-backed seam shot, measured breath 1.4-1.8s; 5s is dead air) \u2014 the split must read as a new chapter, never a splice"
+  }
+ ],
  "incomplete": [],
- "inputs_sha256": "b12e8f2ad30e6e73217685c82a889294006983a7e97bbba6baf188fc4787eb5a",
+ "inputs_sha256": "73a1c76bd6bf8191e0e059b46e3c60cd14a81a729960104ec1e87590c9fef455",
  "kind": "validator_verdicts",
  "schema": 1,
- "tool_commit": "d4a617188be7e0cbcacf487ec4f5da019a91f0ff",
+ "tool_commit": "5e86dac4cc7f44596137a4b57540cb3c2a019450",
  "unmapped": [],
  "verdicts": {
   "focal_face.contract_focal_required": "PASS",
@@ -41,8 +72,8 @@
   "validator.mandatory_by_condition": "PASS",
   "validator.mapshot_path_points": "PASS",
   "validator.mechanism_bindings": "PASS",
-  "validator.motion_checklist": "PASS",
-  "validator.narration_binding": "PASS",
+  "validator.motion_checklist": "FAIL",
+  "validator.narration_binding": "FAIL",
   "validator.narration_coverage_tiling": "PASS",
   "validator.real_backing_rule": "PASS",
   "validator.rendered_string_audit": "PASS",

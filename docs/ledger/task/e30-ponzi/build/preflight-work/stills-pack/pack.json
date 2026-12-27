@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "301d5f983c6f95a88d09110355656aca165ee2f4b85fbb680142d9479af17d4c",
-  "shotlist_sha256": "f55003e116c7b26fed12ed6cff32f2abd0240f4c663489f26e88582f74b895e7",
+  "manifest_sha256": "c376749addabad5fdda2fe274765f5bab1fb684cdb2ba5734a4bc4076fb97271",
+  "shotlist_sha256": "46baf624357f08200d676b840abafc7101ed3f20ed007f8c856f9e731437ad54",
   "cues_sha256": "3cbd67f027fec197139aeea04507f937a913755f0973dee941be0481b3dc10cc",
   "film_sha256": null
  },
@@ -131,7 +131,7 @@
   },
   {
    "shot_id": "E30_12",
-   "template": "PhotoFull",
+   "template": "AreaCompare",
    "span": "71.7s\u201375.5s",
    "says": "In Montreal he worked at a bank that paid old depositors with new deposits.",
    "stills": [
@@ -208,7 +208,7 @@
   },
   {
    "shot_id": "E30_19",
-   "template": "DocPage",
+   "template": "MapShot",
    "span": "114.8s\u2013124.1s",
    "says": "In nineteen nineteen he was trying to launch an international trade journal. Then a letter arrived from Spain, and inside it was a small slip of paper.",
    "stills": [
@@ -263,7 +263,7 @@
   },
   {
    "shot_id": "E30_24",
-   "template": "PhotoFull",
+   "template": "NumberCard2",
    "span": "157.7s\u2013164.4s",
    "says": "On paper, the margin looked enormous. In practice, coupons were sold one at a time, for pennies.",
    "stills": [
@@ -373,7 +373,7 @@
   },
   {
    "shot_id": "E30_34",
-   "template": "PhotoCard",
+   "template": "AnimatedLineChart",
    "span": "227.3s\u2013231.2s",
    "says": "So the line outside had to grow faster than the notes came due.",
    "stills": [
@@ -406,7 +406,7 @@
   },
   {
    "shot_id": "E30_37",
-   "template": "PhotoCard",
+   "template": "MapShot",
    "span": "241.8s\u2013245.7s",
    "says": "Ponzi bought a mansion in Lexington and a limousine with a chauffeur.",
    "stills": [
@@ -439,7 +439,7 @@
   },
   {
    "shot_id": "E30_40",
-   "template": "DocPage",
+   "template": "QuoteCard",
    "span": "252.4s\u2013259.2s",
    "says": "On July twenty-fourth the Boston Post put him on its front page. The headline said he doubled money within three months.",
    "stills": [
@@ -549,7 +549,7 @@
   },
   {
    "shot_id": "E30_50",
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "span": "328.6s\u2013335.5s",
    "says": "He kept paying notes presented at the window, and the run began. In three days he paid out about two million dollars.",
    "stills": [
@@ -615,7 +615,7 @@
   },
   {
    "shot_id": "E30_56",
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "span": "374.7s\u2013386.1s",
    "says": "Auditors now put his debts at seven million dollars or more. The final audit found about sixty-one dollars' worth of postal coupons. Sixty-one dollars of coupons, against millions in promises.",
    "stills": [
@@ -637,7 +637,7 @@
   },
   {
    "shot_id": "E30_58",
-   "template": "PhotoCard",
+   "template": "ShareDonut2",
    "span": "393.9s\u2013400.4s",
    "says": "Several Boston banks failed in the wreckage around him. Note holders eventually received less than thirty cents on the dollar.",
    "stills": [
@@ -692,7 +692,7 @@
   },
   {
    "shot_id": "E30_63",
-   "template": "PhotoFull",
+   "template": "TimelineChart2",
    "span": "430.1s\u2013438.0s",
    "says": "The Boston Post won the nineteen twenty-one Pulitzer Prize for Public Service. It won for exposing the operation it had helped make famous.",
    "stills": [
@@ -715,8 +715,8 @@
   {
    "shot_id": "E30_65",
    "template": "PhotoCard",
-   "span": "443.9s\u2013450.6s",
-   "says": "He served about three and a half years before facing Massachusetts charges. Two state trials ended without a conviction.",
+   "span": "443.9s\u2013457.3s",
+   "says": "He served about three and a half years before facing Massachusetts charges. Two state trials ended without a conviction. A third jury convicted him of larceny in nineteen twenty-five. That sentence added seven to nine more years.",
    "stills": [
     "E30_65__start.jpg",
     "E30_65__mid.jpg",
@@ -726,8 +726,8 @@
   {
    "shot_id": "E30_66",
    "template": "PhotoFull",
-   "span": "450.6s\u2013461.5s",
-   "says": "A third jury convicted him of larceny in nineteen twenty-five. That sentence added seven to nine more years. Out on bail, he tried selling Florida real estate on the same promise.",
+   "span": "457.3s\u2013461.5s",
+   "says": "Out on bail, he tried selling Florida real estate on the same promise.",
    "stills": [
     "E30_66__start.jpg",
     "E30_66__mid.jpg",
@@ -769,7 +769,7 @@
   },
   {
    "shot_id": "E30_70",
-   "template": "PhotoCard",
+   "template": "AreaCompare",
    "span": "480.5s\u2013493.6s",
    "says": "Ponzi did not invent borrowing from Peter to pay Paul. That trick was far older than he was, and it has comfortably outlived him and every imitator since. His name stuck because the promise was so clean and the check so simple.",
    "stills": [
@@ -819,7 +819,7 @@
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "2c5a8f6ce388be00fa9dfa247873af62aeaf166a341ca8cc4c589c2f22740011"
+   "sha256": "8c09ff8e2c0e80a4010939d22fe3e69684785c6087a2b2b457e0c13793a39645"
   },
   {
    "file": "sheet-02.jpg",
@@ -827,11 +827,11 @@
   },
   {
    "file": "sheet-03.jpg",
-   "sha256": "0b31fa7620b4fade67f8d4dd496015d0b9d571a1b4cbfa4d52931e70ff58ec72"
+   "sha256": "aa4fa14f77274a9e082e0b1fac6fcfc5a189b39a40fb6ba94fef0e830dfa8bd7"
   },
   {
    "file": "sheet-04.jpg",
-   "sha256": "24e0fdeaeab6cb3547c11df00a9a9438e7ae674168e8f940276d33bf831f3b54"
+   "sha256": "c902feb89a81e050fb4eb88211d1693e1a8ffbfcd34f8d7f1267e83324a78401"
   },
   {
    "file": "sheet-05.jpg",
@@ -839,11 +839,11 @@
   },
   {
    "file": "sheet-06.jpg",
-   "sha256": "ecff486a917a40c238dfd952d6ae01e3b383659efb1b0a302d1f24dfedc3c4aa"
+   "sha256": "0d3145808c97814cd7adf5a3e5bcaacd28bb1025ac1b2b4800bc211b767a1c0f"
   },
   {
    "file": "sheet-07.jpg",
-   "sha256": "ea1555020e40a1810bf6e3a91cf88c55c148787eabe5a510b2da362de3aeed0c"
+   "sha256": "802527312c6de53336954963fb036d7d7c21f19cf95aedfc026baf80d46321d5"
   },
   {
    "file": "sheet-08.jpg",
@@ -851,7 +851,7 @@
   },
   {
    "file": "sheet-09.jpg",
-   "sha256": "ae49caf2951e9be2aa0ac205ee6350dd0ae2b6a6d55694c69e6421ded0177bbb"
+   "sha256": "3dcfd9afa2a795bb4543fdae557881ffd9e181cb13b74693472210206d3f5780"
   },
   {
    "file": "sheet-10.jpg",
@@ -859,55 +859,55 @@
   },
   {
    "file": "sheet-11.jpg",
-   "sha256": "64b9ddbe2fa7535f0ab18c3ec4ae6e708cb6a8a640024ee19f1057dd64dc143b"
+   "sha256": "e2951b7c717b108731f6ba97a8cbb59d49b4050ae86406e8541d28f3add05cee"
   },
   {
    "file": "sheet-12.jpg",
-   "sha256": "e4a4177bb73d74d5195bba34aaec63229f2d30470b1b1ed402c33479d15d1da6"
+   "sha256": "8efae80f18d9c2ef484f1c81bfecac011af6b6c3ef46516c2159e20788ebd8d0"
   },
   {
    "file": "sheet-13.jpg",
-   "sha256": "f855b3a7faf5d8c12b87d99c056f381c66da99a632eeba3f0b70b6c72c77a2f1"
+   "sha256": "bd3a312c1c3391b6fb428a39f42a04a0996eb6d7639e2f0076c05f0afe6adf80"
   },
   {
    "file": "sheet-14.jpg",
-   "sha256": "0eaba5a25497a0a07118ec86911f77466395b34b9e95ad2113b1c18a8b753579"
+   "sha256": "ef372d9a1ba4b06a33410058a81037f390a6ae6521f28829509d9849d151b829"
   },
   {
    "file": "sheet-15.jpg",
-   "sha256": "59a7746b0b34dce094d964244d9fb5f4b5f70af3a7075334baa7be01f7ea3f05"
+   "sha256": "f0ece0bb14bde483b78b51fe00d547c52d667bfceb76a2eaa4864965ed216772"
   },
   {
    "file": "sheet-16.jpg",
-   "sha256": "e9eb8933a2e22d0daa43086f2e8c08f163f0bad89708340d063c0d499d81896a"
+   "sha256": "7be1b3d5e33fccd210439541742ef2f9bb5f293774f054e57a83a9402f5110e8"
   },
   {
    "file": "sheet-17.jpg",
-   "sha256": "4055bffdec2b7d6d427021acee584a6ee26cdd4185e2dd6f951ea7a5ca38078d"
+   "sha256": "a450816b3ca1e1191b2e39e2033f6f75747469ea0a7a2b43405a4f867a373c49"
   },
   {
    "file": "sheet-18.jpg",
-   "sha256": "96cbae5a9e973cbaa5d851d4a018e0b65e46ef4d1692ee52075d8e2eba192b2a"
+   "sha256": "920d0f1f305f426e3deb4ec8d8814379a64749a9078db9ec12968cc6fdfee5a5"
   },
   {
    "file": "sheet-19.jpg",
-   "sha256": "d9a8899801eaaeda069c26536fdbda1a3f6badb2db59d09815868117e284869a"
+   "sha256": "02d4a6eee749da289daac77a34c57a56fda15e8c6cf23a485811f8f9a4e2da03"
   },
   {
    "file": "sheet-20.jpg",
-   "sha256": "0238a0ac5b953e2fee26a69269f29fc6d8ef2f49786699bfa47aa8b9540b922f"
+   "sha256": "c44e80fe8dea94f438cc651b3f950ab4f30e9a4fba8122db9f5ddbf104c68383"
   },
   {
    "file": "sheet-21.jpg",
-   "sha256": "20fd87a5ecae9e9c878e1a5a61b674df9427187ec68728805c739cd25adb8350"
+   "sha256": "5c131cb62da052aeb6f1aa4a074fb84732712e0fb1eb8399d026f8597e2db04c"
   },
   {
    "file": "sheet-22.jpg",
-   "sha256": "ba67dd64875f2635b25c39b3fd1345ebe567bf7068afa2ee7fa61bc63ab7418e"
+   "sha256": "ced82fef531b932a4aae7d50ddd5d7ebab82c42426d47296a7109286981389a7"
   },
   {
    "file": "sheet-23.jpg",
-   "sha256": "8c6d05195418ab939c5969167f502d03db5075506b851f0e38d5233d92127953"
+   "sha256": "7c4e5fc213cc00616a9c3caa287a44e2b79b20e8ad04a7b3c05120738aa0fce8"
   },
   {
    "file": "sheet-24.jpg",
@@ -915,6 +915,6 @@
   }
  ],
  "questions_file": "questions.json",
- "questions_sha256": "6ecc11c5cbbbc2a9a617d974482a4e2337a2139b8f9f6e64ca93b7c4fd14cc2c",
- "questions": 11
+ "questions_sha256": "1d6e5c9a7fac9bd151449be3afc05033f18d92b7998d680dfada2e03ac15bb3b",
+ "questions": 19
 }

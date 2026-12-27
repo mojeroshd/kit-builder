@@ -296,7 +296,7 @@
    "props": {
     "chart": {
      "start": {
-      "label": "PROMISE",
+      "label": "PRINCIPAL",
       "value": 100,
       "valueText": "$100",
       "claim": "C05"
@@ -366,12 +366,12 @@
      "x1": 1,
      "y1": 1
     },
-    "docAspect": 1.5591,
+    "docAspect": 1.7778,
     "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
    },
-   "asset_id": "e30-c016",
+   "asset_id": "e30-c114",
    "asset": {
-    "file": "c016.jpg"
+    "file": "c114.jpg"
    },
    "credit": "Public domain"
   },
@@ -630,34 +630,37 @@
      "E30_017"
     ]
    },
-   "template": "PhotoFull",
+   "template": "AreaCompare",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "caption": {
-     "text": "MONTREAL BANK",
+    "chart": {
+     "before": {
+      "label": "GOING RATE",
+      "value": 3,
+      "valueText": "3%",
+      "claim": "C03"
+     },
+     "after": {
+      "label": "ZAROSSI PAID",
+      "value": 6,
+      "valueText": "6%",
+      "claim": "C03"
+     },
      "reveal": [
       0.1,
-      0.5
+      0.8
+     ],
+     "out": 3.86
+    },
+    "source": "Smithsonian, In Ponzi We Trust",
+    "title": {
+     "text": "BANCO ZAROSSI \u00b7 MONTREAL",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 3.86
     }
-   },
-   "asset_id": "e30-c003",
-   "asset": {
-    "file": "c003.jpg"
-   },
-   "credit": "Public domain"
+   }
   },
   {
    "shot_id": "E30_13",
@@ -768,7 +771,7 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "ATLANTA PENITENTIARY",
+     "text": "ATLANTA FEDERAL PENITENTIARY",
      "reveal": [
       0.1,
       0.5
@@ -776,9 +779,9 @@
      "out": 3.32
     }
    },
-   "asset_id": "e30-c006",
+   "asset_id": "e30-c145",
    "asset": {
-    "file": "c006.jpg"
+    "file": "c145.jpg"
    },
    "credit": "Public domain"
   },
@@ -919,37 +922,54 @@
      "E30_029"
     ]
    },
-   "template": "DocPage",
+   "template": "MapShot",
    "props": {
-    "caption": {
+    "label": {
      "text": "A LETTER FROM SPAIN \u00b7 1919",
      "reveal": [
-      0.1,
-      0.5
+      0.3,
+      1.0
      ],
      "out": 9.32
     },
-    "camera_move": "push-in",
-    "focus": {
-     "x0": 0.1,
-     "y0": 0.1,
-     "x1": 0.9,
-     "y1": 0.9
+    "path": {
+     "points": [
+      [
+       0.8478,
+       0.64
+      ],
+      [
+       0.0993,
+       0.5093
+      ]
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 9.32
     },
-    "crop": {
-     "x0": 0,
-     "y0": 0,
-     "x1": 1,
-     "y1": 1
+    "pathWindow": {
+     "reveal": [
+      0.05,
+      6.52
+     ],
+     "out": 9.32
     },
-    "docAspect": 1.7658,
-    "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
    },
-   "asset_id": "e30-c036",
+   "asset_id": "e30-map-spain",
    "asset": {
-    "file": "c036.jpg"
+    "file": "map-spain.jpg"
    },
-   "credit": "Public domain"
+   "credit": "Time and Ledger graphic"
   },
   {
    "shot_id": "E30_20",
@@ -987,9 +1007,9 @@
      "out": 8.1
     }
    },
-   "asset_id": "e30-c114",
+   "asset_id": "e30-c144",
    "asset": {
-    "file": "c114.jpg"
+    "file": "c144.jpg"
    },
    "credit": "Public domain"
   },
@@ -1226,8 +1246,37 @@
      "E30_040"
     ]
    },
-   "template": "PhotoFull",
+   "template": "NumberCard2",
    "props": {
+    "caption": {
+     "text": "SOLD ONE AT A TIME",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.66
+    },
+    "value": {
+     "text": "$0.06",
+     "claim": "C04",
+     "reveal": [
+      4.322,
+      4.52
+     ],
+     "out": 6.66,
+     "sync": {
+      "cue": "E30_040",
+      "word": "sold"
+     }
+    },
+    "label": {
+     "text": "SOLD ONE AT A TIME",
+     "reveal": [
+      4.322,
+      4.52
+     ],
+     "out": 6.66
+    },
     "focal": {
      "x": 0.5,
      "y": 0.4
@@ -1239,21 +1288,8 @@
      "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
-    },
-    "caption": {
-     "text": "ON PAPER, ENORMOUS",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 6.66
     }
-   },
-   "asset_id": "e30-c017",
-   "asset": {
-    "file": "c017.jpg"
-   },
-   "credit": "Public domain"
+   }
   },
   {
    "shot_id": "E30_25",
@@ -1465,13 +1501,13 @@
     "chart": {
      "segments": [
       {
-       "label": "PROFIT 50%",
+       "label": "PROFIT",
        "value": 50,
        "valueText": "50%",
        "claim": "C05"
       },
       {
-       "label": "PRINCIPAL 100%",
+       "label": "PRINCIPAL",
        "value": 100,
        "valueText": "100%",
        "claim": "C05"
@@ -1483,7 +1519,7 @@
       "valueText": "150%",
       "claim": "C05"
      },
-     "highlight": "PROFIT 50%",
+     "highlight": "PROFIT",
      "reveal": [
       0.0,
       1.5
@@ -1721,35 +1757,49 @@
      "E30_057"
     ]
    },
-   "template": "PhotoCard",
+   "template": "AnimatedLineChart",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "THE LINE HAD TO GROW",
-     "subline": "FASTER THAN NOTES CAME DUE",
+    "chart": {
      "reveal": [
       0.1,
-      0.8
+      1.6
+     ],
+     "out": 3.9,
+     "unit": "",
+     "points": [
+      {
+       "x": 0,
+       "label": "DUE",
+       "value": 100,
+       "valueText": "$100",
+       "claim": "C07"
+      },
+      {
+       "x": 1,
+       "label": "NEEDED",
+       "value": 160,
+       "valueText": "$160",
+       "claim": "C07"
+      },
+      {
+       "x": 2,
+       "label": "PER LOAN",
+       "value": 160,
+       "valueText": "$160",
+       "claim": "C07"
+      }
+     ]
+    },
+    "source": "Cunningham v. Brown, 265 U.S. 1",
+    "title": {
+     "text": "THE LINE HAD TO GROW",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 3.9
     }
-   },
-   "asset_id": "e30-c098",
-   "asset": {
-    "file": "c098.jpg"
-   },
-   "credit": "Public domain"
+   }
   },
   {
    "shot_id": "E30_35",
@@ -1844,11 +1894,39 @@
      "E30_060"
     ]
    },
-   "template": "PhotoCard",
+   "template": "MapShot",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "label": {
+     "text": "LEXINGTON MANSION",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.82
+    },
+    "path": {
+     "points": [
+      [
+       0.4167,
+       0.4217
+      ],
+      [
+       0.6,
+       0.5667
+      ]
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 3.82
+    },
+    "pathWindow": {
+     "reveal": [
+      0.05,
+      2.67
+     ],
+     "out": 3.82
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -1857,22 +1935,13 @@
      "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
-    },
-    "card": {
-     "title": "MANSION AND LIMOUSINE",
-     "subline": "LEXINGTON \u00b7 CHAUFFEUR",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 3.82
     }
    },
-   "asset_id": "e30-c118",
+   "asset_id": "e30-map-lexington",
    "asset": {
-    "file": "c118.jpg"
+    "file": "map-lexington.jpg"
    },
-   "credit": "Public domain"
+   "credit": "Time and Ledger graphic"
   },
   {
    "shot_id": "E30_38",
@@ -1967,35 +2036,41 @@
      "E30_064"
     ]
    },
-   "template": "DocPage",
+   "template": "QuoteCard",
    "props": {
-    "caption": {
-     "text": "BOSTON POST \u00b7 24 JULY 1920",
+    "focal": {
+     "x": 0.5,
+     "y": 0.2
+    },
+    "quote": {
+     "text": "he doubled money within three months",
+     "zone": "lower",
      "reveal": [
-      0.1,
-      0.5
+      2.5,
+      2.9
      ],
      "out": 6.8
     },
-    "camera_move": "push-in",
-    "focus": {
-     "x0": 0.1,
-     "y0": 0.1,
-     "x1": 0.9,
-     "y1": 0.9
+    "attribution": {
+     "text": "BOSTON POST \u00b7 24 JULY 1920",
+     "reveal": [
+      2.5,
+      2.9
+     ],
+     "out": 6.8
     },
-    "crop": {
-     "x0": 0,
-     "y0": 0,
-     "x1": 1,
-     "y1": 1
-    },
-    "docAspect": 1.7778,
-    "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
    },
-   "asset_id": "e30-c047",
+   "asset_id": "e30-c149",
    "asset": {
-    "file": "c047.jpg"
+    "file": "c149.jpg"
    },
    "credit": "Public domain"
   },
@@ -2077,9 +2152,9 @@
      "out": 8.26
     }
    },
-   "asset_id": "e30-c066",
+   "asset_id": "e30-c069",
    "asset": {
-    "file": "c066.jpg"
+    "file": "c069.jpg"
    },
    "credit": "Public domain"
   },
@@ -2119,9 +2194,9 @@
      "out": 7.37
     }
    },
-   "asset_id": "e30-c123",
+   "asset_id": "e30-c068",
    "asset": {
-    "file": "c123.jpg"
+    "file": "c068.jpg"
    },
    "credit": "Public domain"
   },
@@ -2153,7 +2228,7 @@
     },
     "card": {
      "title": "THE POST TURNED",
-     "subline": "REPORTERS SENT TO TEST IT",
+     "subline": "ACTING PUBLISHER GROZIER",
      "reveal": [
       0.1,
       0.8
@@ -2161,9 +2236,9 @@
      "out": 7.24
     }
    },
-   "asset_id": "e30-c046",
+   "asset_id": "e30-c147",
    "asset": {
-    "file": "c046.jpg"
+    "file": "c147.jpg"
    },
    "credit": "Public domain"
   },
@@ -2447,8 +2522,37 @@
      "E30_084"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
+    "caption": {
+     "text": "PAID IN THREE DAYS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.86
+    },
+    "value": {
+     "text": "$2M",
+     "claim": "C12",
+     "reveal": [
+      0.301,
+      0.5
+     ],
+     "out": 6.86,
+     "sync": {
+      "cue": "E30_083",
+      "word": "paying"
+     }
+    },
+    "label": {
+     "text": "PAID IN THREE DAYS",
+     "reveal": [
+      3.761,
+      3.96
+     ],
+     "out": 6.86
+    },
     "focal": {
      "x": 0.5,
      "y": 0.4
@@ -2460,23 +2564,8 @@
      "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
-    },
-    "card": {
-     "title": "THE RUN BEGAN",
-     "subline": "$2M PAID IN THREE DAYS",
-     "claim": "C12",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 6.86
     }
-   },
-   "asset_id": "e30-c011",
-   "asset": {
-    "file": "c011.jpg"
-   },
-   "credit": "Public domain"
+   }
   },
   {
    "shot_id": "E30_51",
@@ -2600,9 +2689,9 @@
      "out": 6.57
     }
    },
-   "asset_id": "e30-c119",
+   "asset_id": "e30-c148",
    "asset": {
-    "file": "c119.jpg"
+    "file": "c148.jpg"
    },
    "credit": "Public domain"
   },
@@ -2670,7 +2759,7 @@
       {
        "from": "1920-08",
        "to": "1920-09",
-       "label": "PRISON RECORD PRINTED",
+       "label": "RECORD PRINTED",
        "cue": "E30_093",
        "anchor": "printed his Montreal prison record",
        "anchor_onset_s": 1.282,
@@ -2749,8 +2838,37 @@
      "E30_097"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
+    "caption": {
+     "text": "COUPONS FOUND",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.4
+    },
+    "value": {
+     "text": "$61",
+     "claim": "C15",
+     "reveal": [
+      0.882,
+      1.08
+     ],
+     "out": 11.4,
+     "sync": {
+      "cue": "E30_095",
+      "word": "debts"
+     }
+    },
+    "label": {
+     "text": "COUPONS FOUND",
+     "reveal": [
+      4.042,
+      4.24
+     ],
+     "out": 11.4
+    },
     "focal": {
      "x": 0.5,
      "y": 0.4
@@ -2762,23 +2880,8 @@
      "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
-    },
-    "card": {
-     "title": "$61 OF COUPONS",
-     "subline": "AGAINST MILLIONS IN PROMISES",
-     "claim": "C15",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 11.4
     }
-   },
-   "asset_id": "e30-c087",
-   "asset": {
-    "file": "c087.jpg"
-   },
-   "credit": "Public domain"
+   }
   },
   {
    "shot_id": "E30_57",
@@ -2833,35 +2936,46 @@
      "E30_101"
     ]
    },
-   "template": "PhotoCard",
+   "template": "ShareDonut2",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "chart": {
+     "segments": [
+      {
+       "label": "UNDER RETURNED",
+       "value": 30,
+       "valueText": "30%",
+       "claim": "C16"
+      },
+      {
+       "label": "LOST",
+       "value": 70,
+       "valueText": "70%",
+       "claim": "C16"
+      }
+     ],
+     "total": {
+      "label": "PER DOLLAR",
+      "value": 100,
+      "valueText": "100%",
+      "claim": "C16"
+     },
+     "highlight": "UNDER RETURNED",
+     "reveal": [
+      0.0,
+      1.5
+     ],
+     "out": 6.52
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "BOSTON BANKS FAILED",
-     "subline": "UNDER 30 CENTS ON THE DOLLAR",
+    "source": "Smithsonian, In Ponzi We Trust",
+    "title": {
+     "text": "UNDER 30 CENTS ON THE DOLLAR",
      "reveal": [
       0.1,
-      0.8
+      0.4
      ],
      "out": 6.52
     }
-   },
-   "asset_id": "e30-c116",
-   "asset": {
-    "file": "c116.jpg"
-   },
-   "credit": "Public domain"
+   }
   },
   {
    "shot_id": "E30_59",
@@ -3063,34 +3177,82 @@
      "E30_110"
     ]
    },
-   "template": "PhotoFull",
+   "template": "TimelineChart2",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "chart": {
+     "axis": {
+      "from": "1920-07",
+      "to": "1921-12"
+     },
+     "events": [
+      {
+       "from": "1921-01",
+       "to": "1921-12",
+       "label": "PULITZER PRIZE",
+       "cue": "E30_109",
+       "anchor": "won the nineteen twenty-one Pulitzer Prize",
+       "anchor_onset_s": 0.702,
+       "sync": {
+        "cue": "E30_109",
+        "word": "won",
+        "onset_s": 0.702
+       },
+       "reveal": [
+        0.702,
+        1.4
+       ]
+      },
+      {
+       "from": "1921-01",
+       "to": "1921-12",
+       "label": "PUBLIC SERVICE",
+       "cue": "E30_109",
+       "anchor": "Pulitzer Prize for Public Service",
+       "anchor_onset_s": 2.782,
+       "sync": {
+        "cue": "E30_109",
+        "word": "public",
+        "onset_s": 2.782
+       },
+       "reveal": [
+        2.782,
+        3.48
+       ]
+      },
+      {
+       "from": "1920-07",
+       "to": "1920-08",
+       "label": "EXPOSING OPERATION",
+       "cue": "E30_110",
+       "anchor": "exposing the operation",
+       "anchor_onset_s": 4.592,
+       "sync": {
+        "cue": "E30_110",
+        "word": "exposing",
+        "onset_s": 4.592
+       },
+       "reveal": [
+        4.592,
+        5.29
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 7.91
     },
-    "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "caption": {
+    "source": "Pulitzer Prizes, Boston Post 1921",
+    "title": {
      "text": "PULITZER PRIZE \u00b7 1921",
      "reveal": [
       0.1,
-      0.5
+      0.4
      ],
      "out": 7.91
     }
-   },
-   "asset_id": "e30-c048",
-   "asset": {
-    "file": "c048.jpg"
-   },
-   "credit": "Public domain"
+   }
   },
   {
    "shot_id": "E30_64",
@@ -3137,13 +3299,15 @@
   {
    "shot_id": "E30_65",
    "start": 443.9,
-   "end": 450.62,
-   "duration_s": 6.72,
+   "end": 457.26,
+   "duration_s": 13.36,
    "narration": {
     "cue_id": "E30_113",
     "cue_ids": [
      "E30_113",
-     "E30_114"
+     "E30_114",
+     "E30_115",
+     "E30_116"
     ]
    },
    "template": "PhotoCard",
@@ -3162,12 +3326,12 @@
     },
     "card": {
      "title": "THREE AND A HALF YEARS",
-     "subline": "TWO TRIALS, NO CONVICTION",
+     "subline": "LARCENY 1925 \u00b7 7-9 YEARS",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 6.72
+     "out": 13.36
     }
    },
    "asset_id": "e30-c082",
@@ -3178,14 +3342,12 @@
   },
   {
    "shot_id": "E30_66",
-   "start": 450.62,
+   "start": 457.26,
    "end": 461.48,
-   "duration_s": 10.86,
+   "duration_s": 4.22,
    "narration": {
-    "cue_id": "E30_115",
+    "cue_id": "E30_117",
     "cue_ids": [
-     "E30_115",
-     "E30_116",
      "E30_117"
     ]
    },
@@ -3204,12 +3366,12 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "LARCENY \u00b7 1925",
+     "text": "FLORIDA ON BAIL",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 10.86
+     "out": 4.22
     }
    },
    "asset_id": "e30-c027",
@@ -3253,9 +3415,9 @@
      "out": 2.98
     }
    },
-   "asset_id": "e30-c142",
+   "asset_id": "e30-c150",
    "asset": {
-    "file": "c142.jpg"
+    "file": "c150.jpg"
    },
    "credit": "Public domain"
   },
@@ -3355,35 +3517,37 @@
      "E30_125"
     ]
    },
-   "template": "PhotoCard",
+   "template": "AreaCompare",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "HIS NAME STUCK",
-     "subline": "PETER TO PAY PAUL",
+    "chart": {
+     "before": {
+      "label": "PETER",
+      "value": 100,
+      "valueText": "$100",
+      "claim": "C21"
+     },
+     "after": {
+      "label": "PAUL",
+      "value": 100,
+      "valueText": "$100",
+      "claim": "C21"
+     },
      "reveal": [
       0.1,
       0.8
      ],
      "out": 13.08
+    },
+    "source": "Smithsonian, In Ponzi We Trust",
+    "title": {
+     "text": "ROBBING PETER TO PAY PAUL",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 13.08
     }
-   },
-   "asset_id": "e30-c083",
-   "asset": {
-    "file": "c083.jpg"
-   },
-   "credit": "Public domain"
+   }
   },
   {
    "shot_id": "E30_71",
@@ -3423,7 +3587,7 @@
       },
       {
        "x": 2,
-       "label": "EXIST",
+       "label": "IN 1919",
        "value": 27,
        "valueText": "27K",
        "claim": "C11"

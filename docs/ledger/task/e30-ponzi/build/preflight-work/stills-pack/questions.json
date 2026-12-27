@@ -36,6 +36,31 @@
    }
   },
   {
+   "qid": "Q-E30_12",
+   "shot_id": "E30_12",
+   "template": "AreaCompare",
+   "key_still": "E30_12__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "BANCO ZAROSSI · MONTREAL",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E30_19",
+   "shot_id": "E30_19",
+   "template": "MapShot",
+   "key_still": "E30_19__final.jpg",
+   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
+   "expected": {
+    "title": "A LETTER FROM SPAIN · 1919",
+    "narration": [
+     "In nineteen nineteen he was trying to launch an international trade journal.",
+     "Then a letter arrived from Spain, and inside it was a small slip of paper."
+    ]
+   }
+  },
+  {
    "qid": "Q-E30_21",
    "shot_id": "E30_21",
    "template": "MapShot",
@@ -65,6 +90,17 @@
    }
   },
   {
+   "qid": "Q-E30_24",
+   "shot_id": "E30_24",
+   "template": "NumberCard2",
+   "key_still": "E30_24__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$0.06",
+    "line": "SOLD ONE AT A TIME"
+   }
+  },
+  {
    "qid": "Q-E30_27",
    "shot_id": "E30_27",
    "template": "NumberCard2",
@@ -84,6 +120,30 @@
    "expected": {
     "title": "EVERY LOAN REPAID COST 60%",
     "values": []
+   }
+  },
+  {
+   "qid": "Q-E30_34",
+   "shot_id": "E30_34",
+   "template": "AnimatedLineChart",
+   "key_still": "E30_34__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "THE LINE HAD TO GROW",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E30_37",
+   "shot_id": "E30_37",
+   "template": "MapShot",
+   "key_still": "E30_37__final.jpg",
+   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
+   "expected": {
+    "title": "LEXINGTON MANSION",
+    "narration": [
+     "Ponzi bought a mansion in Lexington and a limousine with a chauffeur."
+    ]
    }
   },
   {
@@ -109,6 +169,28 @@
    }
   },
   {
+   "qid": "Q-E30_50",
+   "shot_id": "E30_50",
+   "template": "NumberCard2",
+   "key_still": "E30_50__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$2M",
+    "line": "PAID IN THREE DAYS"
+   }
+  },
+  {
+   "qid": "Q-E30_56",
+   "shot_id": "E30_56",
+   "template": "NumberCard2",
+   "key_still": "E30_56__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$61",
+    "line": "COUPONS FOUND"
+   }
+  },
+  {
    "qid": "Q-E30_60",
    "shot_id": "E30_60",
    "template": "AreaCompare",
@@ -116,6 +198,17 @@
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "WITHDRAWN BEFORE COLLAPSE",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E30_70",
+   "shot_id": "E30_70",
+   "template": "AreaCompare",
+   "key_still": "E30_70__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "ROBBING PETER TO PAY PAUL",
     "values": []
    }
   },

@@ -11,7 +11,7 @@ def clean(s):
     return re.sub(r"\s+", " ", s).strip()
 parts = [clean(p1), clean(p2.split("]", 1)[1])]
 RESPELL = [("In 1920,", "In nineteen twenty,"), ("50% returns in 45 days", "fifty percent returns in forty-five days"),
-           ("$20 million", "twenty million dollars"), ("Ponzi", "Pont-see"), ("Grozier", "Groh-zee-ay"),
+           ("$20 million", "twenty million dollars"), ("Ponzi", "Pont-see"), ("coupons", "koo-ponz"), ("Coupons", "Koo-ponz"), ("coupon", "koo-pon"), ("Zarossi", "Zah-ross-ee"), ("Grozier", "Groh-zee-ay"),
            ("McMasters", "Mc-Masters"), ("Lugo", "Loo-go"), ("arbitrage", "ar-bi-trahzh"),
            ("Hanover", "Han-o-ver"), ("Barron", "Bar-on")]
 # r3 audio fix: reviewers heard could->to / would->will (reduced vowels).

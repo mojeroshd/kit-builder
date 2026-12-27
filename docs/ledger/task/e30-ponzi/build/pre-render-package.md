@@ -80,3 +80,51 @@ on all72 sheets; fix round may need plate/camera tweaks before render.
 - Mix now: Photo 49/72, NumberCard2 5, DocPage 4, KineticStatement 3, MapShot 3, AreaCompare 2, TimelineChart2 2, WaterfallChart2 1, ShareDonut2 1, QuoteCard 1, AnimatedLineChart 1 — 10 distinct animated.
 - Validator PASS (73 shots, 129 cues, 57 assets); manifests rebuilt (365 elements); changed stills E30_05/E30_71 re-rendered + viewed; all72 sheets regenerated.
 - Preflight: same open face-overlap/zoom-framing/endcard-advisory as before, no new failures from changed shots.
+
+## Pre-render fix round (4 reviewers fix-first; NO render/upload)
+- Cap-3 already merged: origin/main 014cecc1 (PR #21) in branch at 5e86dac4; KineticStatement 3, TimelineChart2 3.
+- Script (narration.md sha256 0c2ecca9d2fa3b7ed93bfe3ab678cb9df343903b590528c68ad09d59859a506b, 129 cues preserved):
+  Richard Grozier = ACTING publisher (father Edwin incapacitated spring 1920);
+  clawback scope corrected to Cunningham v. Brown's actual holding — lenders paid
+  on/after 2 Aug 1920, after insolvency was public (265 U.S. 1, Cornell LII), not the
+  whole 19 July-10 Aug $6.692M withdrawal window; Banco Zarossi named (Smithsonian).
+- Visuals replaced class-wide, every replacement viewed itself, licence bound to
+  original Commons page, no repeats (49 assigned unique, dHash min 2):
+  06 real IRC (c114) / 20 British IRC (c144); 12 Zarossi 6% vs 3% AreaCompare (no fake
+  Royal Bank building); 15 Atlanta Federal Penitentiary 1920 postcard (c145, labelled
+  FEDERAL PRISON, ATLANTA, GA); 19 Spain->Boston MapShot (no 1868 Cuba letter);
+  24 $0.06 coupon NumberCard (no Don't Be Ponzied ad); 34 $100 due->$160 needed line
+  (no Panama steamship); 37 Lexington MapShot; 40 headline QuoteCard over 1908 press
+  (c149, no 1922 Collins page); 42 Boston Washington St 1920 crowd (c069);
+  43 Boston Common crowd (c068, no steerage/Canopic); 44 Boston Post Building Milk St
+  (c147, no 1919 Molasses front page); 48 Erie bank recropped to building (spine cut);
+  50 $2M/3-days NumberCard (no War of Wealth poster); 53 Ponzi at desk (c148, not Barron);
+  56 $61 NumberCard (no Wounded Knee dollar); 58 under-30% ShareDonut (no 1873 panic
+  engraving); 63 Pulitzer TimelineChart2 (no 1858 masthead); 65 cues 113-116 prison/
+  larceny, 66 cue 117 only Florida billboard (timing fix, 72 shots preserved);
+  67 ship's crew on deck c.1900 (c150); 70 Peter/Paul AreaCompare (no Supreme Court
+  group portrait).
+- Charts: 05 start label PRINCIPAL; 28 legend PROFIT/PRINCIPAL (no duplicated %);
+  55 labels shortened (RECORD PRINTED / COMMISSIONER SEIZED / HANOVER TRUST SEIZED);
+  71 duplicate EXIST removed (REQUIRED 160M -> EXIST 27K -> IN 1919 27K).
+- Mix: Photo 40/72, NumberCard2 8, MapShot 5, AreaCompare 4, KineticStatement 3,
+  TimelineChart2 3, DocPage 2, ShareDonut2 2, AnimatedLineChart 2, QuoteCard 2,
+  WaterfallChart2 1 (11 distinct animated). Manifests rebuilt: 73 shots, 363 elements.
+- Validator: 1 violation only — derived seam from the incomplete narration pair
+  (below); narration-fidelity INCOMPLETE until cues reseal against new narration.
+- NARRATION BLOCKED (429, stopped, no retry): pair A part 1 generated
+  (P1A.wav 219.35s sha256 e9312b9deb66ccf329e39704639502dc9ea88249881b91ef6992f395fb2e81be,
+  Charon, Pont-see/koo-ponz respellings), part 2 hit Gemini TTS 429
+  (10 requests/day free tier, retry in ~3h15m at dispatch). Old master
+  (514.28s, 8641b158...) does NOT contain the script corrections; alignment/captions
+  NOT resealed. Next: after quota reset generate pair A part 2 + pair B both parts,
+  pick closest pair (pace/LUFS), ASR zero prompt-leak, reseal alignment, rebuild
+  shotlist timing + sheets, re-validate, then 4-reviewer re-review. NO render yet.
+- Sheets regenerated and viewed: runtime/e30/sheets/all72-sheet-0/1/2.jpg (219 stills).
+- Preflight (still_preflight, production, cv2 venv): PASS asr-binding, layout 1080+540,
+  geometry, word-sync (old master), assembly, chart-plate-margin, photo-motion,
+  stills-pack, audio-denylist. OPEN: validator narration_binding (new script vs old
+  cues/master, 429 blocker above); face-overlap 12 findings (was 48; E30_67 crew
+  caption + resolution-limited E30_15/48/53); zoom-framing core FAIL
+  (E30_01/32/36/53/57/62/67/69); endcard NOT_NEXT_IN_QUEUE advisory E30_72;
+  first_reveal advisory. Exit 1, no record written. NO render, NO upload.
