@@ -28,19 +28,19 @@
    "subject": "School Street, Boston, Mass.",
    "sha256": "0a79c154c74fc5cc9b47ff54b06d27be33b4c1cbcb074a2bb6ef675c02d98e7c"
   },
-  "e30-c114": {
-   "file": "c114.jpg",
+  "e30-c151": {
+   "file": "c151.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "US Postal Service International Reply Coupon 1978 \u2014 viewed on labelled pool contact sheet 2026-12-26",
+   "identity_as_read": "IRC1907-1930Belgium \u2014 viewed on labelled pool contact sheet 2026-12-26",
    "narration_line": "E30_06 \u2014 This is how a postage coupon became the name for a fraud that never dies.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:US_Postal_Service_International_Reply_Coupon_1978.png",
-   "subject": "US Postal Service International Reply Coupon 1978",
-   "sha256": "ca3b40c57c9ce3aad029e927dce6599eda012742ebc3076888e1a0d5916defa9"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:IRC1907-1930Belgium.jpg",
+   "subject": "IRC1907-1930Belgium",
+   "sha256": "272a61fab44e7cc3ffcaad203131c2799cabe3d67d620e362daf862e4872cc43"
   },
   "e30-c009": {
    "file": "c009.jpg",
@@ -96,7 +96,7 @@
    "license_provenance": "own work",
    "source_page_url": "own-work",
    "subject": "BOSTON \u00b7 MONTREAL \u00b7 ATLANTA",
-   "sha256": "8be5cef9991526510451269f18bea7c5cff7fb132ca067211d05117746420384"
+   "sha256": "d5fd4f79fd683d6755d18709bf2db5bbdb284aaa0944cd166d23fd04f5a2905e"
   },
   "e30-c081": {
    "file": "c081.jpg",
@@ -138,7 +138,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Penitentiary_Atlanta_1920_postcard.jpg",
    "subject": "Federal Penitentiary Atlanta 1920 postcard",
-   "sha256": "b735f810924ac721298e1a46c3e5dda0ddcd4b57552acf12f9fcbfa848a124ca"
+   "sha256": "a38b98e7d556e69cb420ee1157c7e8ec051cff54cd391b92ea2882115ecf17f3"
   },
   "e30-c020": {
    "file": "c020.jpg",
@@ -194,7 +194,7 @@
    "license_provenance": "own work",
    "source_page_url": "own-work",
    "subject": "A LETTER FROM SPAIN \u00b7 1919",
-   "sha256": "30c7e52ad34e17e439ec9a10698911152852cd9245e5d11ced0d22301d3e4977"
+   "sha256": "0d3a421fef04bf0a88ecdbeb7cbdb4efc923231bb252b4c44c5e11b39fa9f8d0"
   },
   "e30-c144": {
    "file": "c144.jpg",
@@ -210,19 +210,19 @@
    "subject": "British-International-Reply-Coupon",
    "sha256": "f71b7254dc58ba3d397c3ef2cfdb4bd81f0730dbe655440d8c3f006027caf973"
   },
-  "e30-map-boston": {
-   "file": "map-boston.jpg",
+  "e30-c016": {
+   "file": "c016.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own-work schematic map SCHOOL STREET \u00b7 BOSTON viewed on contact sheet",
+   "identity_as_read": "Fiume 1920 MiNr0096 NSt mt B003c \u2014 viewed on labelled pool contact sheet 2026-12-26",
    "narration_line": "E30_21 \u2014 You bought the coupon at home and mailed it with your letter.",
-   "credit": "Time and Ledger graphic",
-   "content_class": "diagram",
-   "license": "generated in house",
-   "license_provenance": "own work",
-   "source_page_url": "own-work",
-   "subject": "SCHOOL STREET \u00b7 BOSTON",
-   "sha256": "c7b607045e522626b466f90b36c3dbd65086c5c83fce0f5c7632389757867c01"
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Fiume_1920_MiNr0096_NSt_mt_B003c.png",
+   "subject": "Fiume 1920 MiNr0096 NSt mt B003c",
+   "sha256": "114152fe661648f61ffbef5682d91f1941da013bf0dec7af4487fbacf96ab8da"
   },
   "e30-map-italy": {
    "file": "map-italy.jpg",
@@ -236,7 +236,7 @@
    "license_provenance": "own work",
    "source_page_url": "own-work",
    "subject": "ITALY TO AMERICA",
-   "sha256": "b3a5954c60ad80f23478038a275e3a915e762c73d415adcfd72d4221dbff0621"
+   "sha256": "c56f98611e84e5ceb4fe4ce2195505530b153db77429433fc0e51dc81d13f5ac"
   },
   "e30-c138": {
    "file": "c138.jpg",
@@ -348,7 +348,7 @@
    "license_provenance": "own work",
    "source_page_url": "own-work",
    "subject": "LEXINGTON MANSION",
-   "sha256": "a347361c6a0a4efd9788c391072562cb2e8d918f56191eea7db6ef2f5eb8854a"
+   "sha256": "ea8196d5fed1bf6e85b13f2fce14dd1c49fd032a3ac082ef625c95862845a99e"
   },
   "e30-c004": {
    "file": "c004.jpg",
@@ -398,19 +398,19 @@
     "note": "printing press engraving, no person in frame"
    }
   },
-  "e30-c102": {
-   "file": "c102.jpg",
+  "e30-c066": {
+   "file": "c066.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Boston Common #2, Boston, Mass. \u2014 viewed on labelled pool contact sheet 2026-12-26",
+   "identity_as_read": "Tremont St. and Boston Common, Boston, Mass., 1920, by Leon Abdalian, from the Digital Com \u2014 viewed on labelled pool contact sheet 2026-12-26",
    "narration_line": "E30_41 \u2014 The paper pegged his worth at eight and a half million dollars.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "http://www.loc.gov/item/2007661039/",
-   "subject": "Boston Common #2, Boston, Mass.",
-   "sha256": "27eb401107517c5cc92538928b430b56107600f7d8087e28973fade23bce6366"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Tremont_St._and_Boston_Common,_Boston,_Mass.,_1920,_by_Leon_Abdalian,_from_the_Digital_Commonwealth_-_commonwealth_fj236n10c.jpg",
+   "subject": "Tremont St. and Boston Common, Boston, Mass., 1920, by Leon Abdalian, from the Digital Com",
+   "sha256": "6141932f69dcb86d95e8cc84e0d67853457b9428f54adea024e59269bfc150e0"
   },
   "e30-c069": {
    "file": "c069.jpg",
@@ -440,19 +440,19 @@
    "subject": "Tremont St. and Boston Common, Boston, Mass. - DPLA - 97946141cc7b210a458940480f544884",
    "sha256": "2cd628045317094eca525203786288301649e588ddadeafb4e7916940109183f"
   },
-  "e30-c147": {
-   "file": "c147.jpg",
+  "e30-c046": {
+   "file": "c046.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "The Boston Post Building Milk Street \u2014 viewed on labelled pool contact sheet 2026-12-26",
+   "identity_as_read": "Boston post-January 16, 1919, \u2014 viewed on labelled pool contact sheet 2026-12-26",
    "narration_line": "E30_44 \u2014 The Post then turned on the man it had just celebrated.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Boston_Post_Building_Milk_Street.png",
-   "subject": "The Boston Post Building Milk Street",
-   "sha256": "69485b5184ebe507568ebea94ae832791418b3cf087003d5a6f012299faf90d8"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Boston_post-January_16,_1919,.jpg",
+   "subject": "Boston post-January 16, 1919,",
+   "sha256": "b289fd8e2fc5941739190dd925e105f5dc93c7d3554ce2bef17598f6756d9df5"
   },
   "e30-c120": {
    "file": "c120.jpg",
@@ -468,33 +468,33 @@
    "subject": "C.W. Barron, Editor, Wall St. Journal LOC npcc.05462",
    "sha256": "09aad51b06af637c801ed10769021e9d9b9d0b28b087361ad49688c70997f3c9"
   },
-  "e30-c107": {
-   "file": "c107.jpg",
+  "e30-c003": {
+   "file": "c003.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Erie County Savings Bank \u2014 viewed on labelled pool contact sheet 2026-12-26",
+   "identity_as_read": "Succursale de la Royal Bank of Canada \u00e0 Montr\u00e9al BAnQ P748S1P2670 \u2014 viewed on labelled pool contact sheet 2026-12-26",
    "narration_line": "E30_48 \u2014 Barron also noted Ponzi kept his own money in ordinary bank deposits.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "http://www.loc.gov/item/2017660509/",
-   "subject": "Erie County Savings Bank",
-   "sha256": "e1d0e42ad4ef16196c5de96906047378a0779b894255ce238a047708c6797e69"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Succursale_de_la_Royal_Bank_of_Canada_%C3%A0_Montr%C3%A9al_BAnQ_P748S1P2670.jpg",
+   "subject": "Succursale de la Royal Bank of Canada \u00e0 Montr\u00e9al BAnQ P748S1P2670",
+   "sha256": "7a50e1526f862719fd504c83ffd34295e2f3db4ed87518078122569cad72dfcb"
   },
-  "e30-c103": {
-   "file": "c103.jpg",
+  "e30-c116": {
+   "file": "c116.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Boston Common #1, Boston, Mass. \u2014 viewed on labelled pool contact sheet 2026-12-26",
+   "identity_as_read": "Panic of 1873 bank run \u2014 viewed on labelled pool contact sheet 2026-12-26",
    "narration_line": "E30_51 \u2014 Every payment calmed one frightened lender and emptied the cash drawer a little more for the next.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "http://www.loc.gov/item/2007661040/",
-   "subject": "Boston Common #1, Boston, Mass.",
-   "sha256": "97493981ec5b83e1a15060bbda51b0c9385724eb1bac628336b3c807c2b5b61a"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Panic_of_1873_bank_run.jpg",
+   "subject": "Panic of 1873 bank run",
+   "sha256": "7c671b211a8164fff904c989bfa9d027314f51655dc8a23a7d4d17e16bd733a4"
   },
   "e30-c085": {
    "file": "c085.jpg",
@@ -522,7 +522,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Charles_Ponzi.jpg",
    "subject": "Charles Ponzi",
-   "sha256": "319d2d1b02c2130a69b90dbd4d24eb645f7947ce421d986863398f57c2629b35"
+   "sha256": "b5ffa5b874e30701034c1940ed2b72a17ba643e0dad7c6a2bd947dc2478d8b3b"
   },
   "e30-c076": {
    "file": "c076.jpg",
@@ -538,12 +538,26 @@
    "subject": "Boston City Hall, 41-45 School Street, Boston, Suffolk County, MA",
    "sha256": "b60fdc76ef21d31dc88518b6ea8cf8fe2c49da9e3b3fa86812b50097bc124d87"
   },
+  "e30-c107": {
+   "file": "c107.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Erie County Savings Bank \u2014 viewed on labelled pool contact sheet 2026-12-26",
+   "narration_line": "E30_57 \u2014 Sixty-one dollars of coupons, against millions in promises.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "http://www.loc.gov/item/2017660509/",
+   "subject": "Erie County Savings Bank",
+   "sha256": "b4243dcd1c7d03a11046c7980c03d69d5715cb6db7270df92e77b190567f00c4"
+  },
   "e30-c000": {
    "file": "c000.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Charles Ponzi mug shot \u2014 viewed on labelled pool contact sheet 2026-12-26",
-   "narration_line": "E30_57 \u2014 On August twelfth, nineteen twenty, Ponzi surrendered to federal authorities.",
+   "narration_line": "E30_58 \u2014 On August twelfth, nineteen twenty, Ponzi surrendered to federal authorities.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
@@ -557,7 +571,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Frances (Appleton) Longfellow to Reverend Samuel Longfellow, 21 July 1854 (6d508278-285f-4 \u2014 viewed on labelled pool contact sheet 2026-12-26",
-   "narration_line": "E30_59 \u2014 Many kept their worthless notes for years afterward, still hoping somehow that he would come through.",
+   "narration_line": "E30_60 \u2014 Many kept their worthless notes for years afterward, still hoping somehow that he would come through.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
@@ -571,7 +585,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "SUPREME COURT, U.S. TAFT COURT \u2014 viewed on labelled pool contact sheet 2026-12-26",
-   "narration_line": "E30_61 \u2014 In nineteen twenty-four, it ruled on lenders paid on or after August second, once insolvency was public.",
+   "narration_line": "E30_62 \u2014 In nineteen twenty-four, it ruled on lenders paid on or after August second, once insolvency was public.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
@@ -585,7 +599,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "William Howard Taft as Chief Justice SCOTUS \u2014 viewed on labelled pool contact sheet 2026-12-26",
-   "narration_line": "E30_62 \u2014 The money had to come back and be shared with everyone else.",
+   "narration_line": "E30_63 \u2014 The money had to come back and be shared with everyone else.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
@@ -636,7 +650,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Portland, Oregon Communist Labor Party criminal syndicalism trial \u2014 viewed on labelled pool contact sheet 2026-12-26",
-   "narration_line": "E30_64 \u2014 In November nineteen twenty Ponzi pleaded guilty to mail fraud.",
+   "narration_line": "E30_65 \u2014 In November nineteen twenty Ponzi pleaded guilty to mail fraud.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
@@ -650,7 +664,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "[Old cell block, Sing Sing Prison where Richard Whitney is housed] \u2014 viewed on labelled pool contact sheet 2026-12-26",
-   "narration_line": "E30_65 \u2014 He served about three and a half years before facing Massachusetts charges.",
+   "narration_line": "E30_66 \u2014 He served about three and a half years before facing Massachusetts charges.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
@@ -664,7 +678,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Billboard for the Sale of Subdivision Real Estate Lots WDL4030 \u2014 viewed on labelled pool contact sheet 2026-12-26",
-   "narration_line": "E30_66 \u2014 Out on bail, he tried selling Florida real estate on the same promise.",
+   "narration_line": "E30_67 \u2014 Out on bail, he tried selling Florida real estate, promising two hundred percent in sixty days.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
@@ -673,26 +687,26 @@
    "subject": "Billboard for the Sale of Subdivision Real Estate Lots WDL4030",
    "sha256": "7d5caa0c0a0ac94a17916b200a1db585323d645569d80825fb33ae0ebfc34685"
   },
-  "e30-c150": {
-   "file": "c150.jpg",
+  "e30-map-neworleans": {
+   "file": "map-neworleans.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Crew on deck of unidentified ship, Washington, ca 1900 (HESTER 457) \u2014 viewed on labelled pool contact sheet 2026-12-26",
-   "narration_line": "E30_67 \u2014 He was caught leaving the country disguised as a ship's crewman.",
-   "credit": "Public domain",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Crew_on_deck_of_unidentified_ship,_Washington,_ca_1900_(HESTER_457).jpeg",
-   "subject": "Crew on deck of unidentified ship, Washington, ca 1900 (HESTER 457)",
-   "sha256": "8a1406ad601e97667fcd32ecbabf4521381606e2b386df1531887f66ae5eed4f"
+   "identity_as_read": "Own-work schematic map CAUGHT AT NEW ORLEANS viewed on contact sheet",
+   "narration_line": "E30_68 \u2014 He was caught leaving the country disguised as a ship's crewman.",
+   "credit": "Time and Ledger graphic",
+   "content_class": "diagram",
+   "license": "generated in house",
+   "license_provenance": "own work",
+   "source_page_url": "own-work",
+   "subject": "CAUGHT AT NEW ORLEANS",
+   "sha256": "0be8aaa6616281502f7ff96a2d0e346efe92518fa60670a252ad69deb0c440c4"
   },
   "e30-c030": {
    "file": "c030.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "SS City of South Haven (American Passenger Steamship, 1903) \u2014 viewed on labelled pool contact sheet 2026-12-26",
-   "narration_line": "E30_68 \u2014 In nineteen thirty-four Massachusetts released him, and America deported him to Italy.",
+   "narration_line": "E30_69 \u2014 In nineteen thirty-four Massachusetts released him, and America deported him to Italy.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
@@ -706,7 +720,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Interior view of the Men\u2019s Ward in the 1899 Victoria Hospital  \u2014 viewed on labelled pool contact sheet 2026-12-26",
-   "narration_line": "E30_69 \u2014 He drifted to Brazil and died in a Rio charity hospital in nineteen forty-nine.",
+   "narration_line": "E30_70 \u2014 He drifted to Brazil and died in a Rio charity hospital in nineteen forty-nine.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
@@ -720,7 +734,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Hotel Plaza [i.e. Plaza Hotel], New York, N.Y. \u2014 viewed on labelled pool contact sheet 2026-12-26",
-   "narration_line": "E30_72 \u2014 Next time, governments tried to move the dollar itself, in a single weekend at the Plaza Hotel.",
+   "narration_line": "E30_73 \u2014 Next time, governments tried to move the dollar itself, in a single weekend at the Plaza Hotel.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",

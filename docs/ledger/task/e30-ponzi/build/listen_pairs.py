@@ -7,7 +7,7 @@ for line in (pathlib.Path.home()/"workspace/studio-work/.kit-builder-secrets/api
     if "=" in line:
         k,v=line.split("=",1); os.environ.setdefault(k.strip(),v.strip())
 V=pathlib.Path.home()/"workspace/studio-work/kit-wt-e30/runtime/e30/voice"
-for name in ("P1A","P2A","P1B","P2B"):
+for name in ("P2D",):
     wav=V/"candidates"/f"{name}.wav"
     out=V/f"asr-{name}.json"
     if out.exists():

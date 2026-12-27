@@ -61,20 +61,6 @@
    }
   },
   {
-   "qid": "Q-E30_21",
-   "shot_id": "E30_21",
-   "template": "MapShot",
-   "key_still": "E30_21__final.jpg",
-   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
-   "expected": {
-    "title": "SCHOOL STREET · BOSTON",
-    "narration": [
-     "You bought the coupon at home and mailed it with your letter.",
-     "The person abroad exchanged it at a post office for local stamps."
-    ]
-   }
-  },
-  {
    "qid": "Q-E30_22",
    "shot_id": "E30_22",
    "template": "MapShot",
@@ -92,12 +78,12 @@
   {
    "qid": "Q-E30_24",
    "shot_id": "E30_24",
-   "template": "NumberCard2",
+   "template": "AreaCompare",
    "key_still": "E30_24__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "amount": "$0.06",
-    "line": "SOLD ONE AT A TIME"
+    "title": "SOLD ONE AT A TIME",
+    "values": []
    }
   },
   {
@@ -125,7 +111,7 @@
   {
    "qid": "Q-E30_34",
    "shot_id": "E30_34",
-   "template": "AnimatedLineChart",
+   "template": "AreaCompare",
    "key_still": "E30_34__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
@@ -180,21 +166,21 @@
    }
   },
   {
-   "qid": "Q-E30_56",
-   "shot_id": "E30_56",
+   "qid": "Q-E30_55",
+   "shot_id": "E30_55",
    "template": "NumberCard2",
-   "key_still": "E30_56__final.jpg",
+   "key_still": "E30_55__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
-    "amount": "$61",
-    "line": "COUPONS FOUND"
+    "amount": "11",
+    "line": "AUGUST · RECORD PRINTED"
    }
   },
   {
-   "qid": "Q-E30_60",
-   "shot_id": "E30_60",
+   "qid": "Q-E30_61",
+   "shot_id": "E30_61",
    "template": "AreaCompare",
-   "key_still": "E30_60__final.jpg",
+   "key_still": "E30_61__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "WITHDRAWN BEFORE COLLAPSE",
@@ -202,24 +188,37 @@
    }
   },
   {
-   "qid": "Q-E30_70",
-   "shot_id": "E30_70",
-   "template": "AreaCompare",
-   "key_still": "E30_70__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "qid": "Q-E30_64",
+   "shot_id": "E30_64",
+   "template": "NumberCard2",
+   "key_still": "E30_64__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
-    "title": "ROBBING PETER TO PAY PAUL",
-    "values": []
+    "amount": "1921",
+    "line": "PULITZER · PUBLIC SERVICE"
    }
   },
   {
-   "qid": "Q-E30_71",
-   "shot_id": "E30_71",
-   "template": "AnimatedLineChart",
-   "key_still": "E30_71__final.jpg",
+   "qid": "Q-E30_68",
+   "shot_id": "E30_68",
+   "template": "MapShot",
+   "key_still": "E30_68__final.jpg",
+   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
+   "expected": {
+    "title": "CAUGHT AT NEW ORLEANS",
+    "narration": [
+     "He was caught leaving the country disguised as a ship's crewman."
+    ]
+   }
+  },
+  {
+   "qid": "Q-E30_72",
+   "shot_id": "E30_72",
+   "template": "AreaCompare",
+   "key_still": "E30_72__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "title": "COUNT THE COUPONS",
+    "title": "COUNT THE COUPONS · 1920",
     "values": []
    }
   }
