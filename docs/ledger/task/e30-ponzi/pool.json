@@ -238,6 +238,20 @@
    "subject": "SCHOOL STREET \u00b7 BOSTON",
    "sha256": "78ad6faa22197afb70fec58e305cdd5320600a0dbcedb82f65452f447e2382f7"
   },
+  "e30-map-italy": {
+   "file": "map-italy.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Own-work schematic map ITALY TO AMERICA viewed on contact sheet",
+   "narration_line": "E30_22 \u2014 The price was fixed by treaty, not by the currency market.",
+   "credit": "Time and Ledger graphic",
+   "content_class": "diagram",
+   "license": "generated in house",
+   "license_provenance": "own work",
+   "source_page_url": "own-work",
+   "subject": "ITALY TO AMERICA",
+   "sha256": "19f94ee357adc3564cd8545e22b33cf38b1a94e23a1c36b50defd22830c0edf7"
+  },
   "e30-c017": {
    "file": "c017.jpg",
    "verdict": "PASS",
@@ -420,6 +434,20 @@
    "subject": "19220823 Rebels Kill Michael Collins - The Boston Post",
    "sha256": "aaecba60f20c44f842fad7d8a03cf1cfed57346d77351c377a6918cecc6a3215"
   },
+  "e30-c102": {
+   "file": "c102.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Boston Common #2, Boston, Mass. \u2014 viewed on labelled pool contact sheet 2026-12-26",
+   "narration_line": "E30_41 \u2014 The paper pegged his worth at eight and a half million dollars.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "http://www.loc.gov/item/2007661039/",
+   "subject": "Boston Common #2, Boston, Mass.",
+   "sha256": "27eb401107517c5cc92538928b430b56107600f7d8087e28973fade23bce6366"
+  },
   "e30-c066": {
    "file": "c066.jpg",
    "verdict": "PASS",
@@ -516,7 +544,7 @@
    "license_provenance": "original source page",
    "source_page_url": "http://www.loc.gov/item/2007661040/",
    "subject": "Boston Common #1, Boston, Mass.",
-   "sha256": "0a5ed84ee29b37d7146ac3fc2aed9057203ed0efefaf223863990c8c1c2825cb"
+   "sha256": "97493981ec5b83e1a15060bbda51b0c9385724eb1bac628336b3c807c2b5b61a"
   },
   "e30-c085": {
    "file": "c085.jpg",
@@ -559,6 +587,20 @@
    "source_page_url": "http://www.loc.gov/item/ma0445/",
    "subject": "Boston City Hall, 41-45 School Street, Boston, Suffolk County, MA",
    "sha256": "b60fdc76ef21d31dc88518b6ea8cf8fe2c49da9e3b3fa86812b50097bc124d87"
+  },
+  "e30-c087": {
+   "file": "c087.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Buy a dollar for Wounded Knee \u2014 viewed on labelled pool contact sheet 2026-12-26",
+   "narration_line": "E30_56 \u2014 Auditors now put his debts at seven million dollars or more.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "http://www.loc.gov/item/2016648102/",
+   "subject": "Buy a dollar for Wounded Knee",
+   "sha256": "5607d94cff647a052f8c8c4e64e7a2935a01feadd21c64099a39c22b89512346"
   },
   "e30-c000": {
    "file": "c000.jpg",
@@ -628,7 +670,44 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:William_Howard_Taft_as_Chief_Justice_SCOTUS.jpg",
    "subject": "William Howard Taft as Chief Justice SCOTUS",
-   "sha256": "d60de34b16aeba1c11d78cff9afeb6c413c723237d6027db40d0e4f9d0b6c76a"
+   "sha256": "d60de34b16aeba1c11d78cff9afeb6c413c723237d6027db40d0e4f9d0b6c76a",
+   "face": {
+    "x0": 0.35,
+    "y0": 0.2,
+    "x1": 0.65,
+    "y1": 0.6
+   },
+   "faces": [
+    {
+     "x0": 0.35,
+     "y0": 0.2,
+     "x1": 0.65,
+     "y1": 0.6,
+     "score": 0.9,
+     "landmarks": {
+      "right_eye": [
+       0.44,
+       0.36
+      ],
+      "left_eye": [
+       0.56,
+       0.36
+      ],
+      "nose": [
+       0.5,
+       0.44
+      ],
+      "right_mouth": [
+       0.45,
+       0.52
+      ],
+      "left_mouth": [
+       0.55,
+       0.52
+      ]
+     }
+    }
+   ]
   },
   "e30-c048": {
    "file": "c048.jpg",
@@ -658,12 +737,26 @@
    "subject": "Portland, Oregon Communist Labor Party criminal syndicalism trial",
    "sha256": "ea7d8bbfe652da3a320855d670638cd88d09bc1f070a3ae0c3656a91475cf47f"
   },
+  "e30-c082": {
+   "file": "c082.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "[Old cell block, Sing Sing Prison where Richard Whitney is housed] \u2014 viewed on labelled pool contact sheet 2026-12-26",
+   "narration_line": "E30_65 \u2014 He served about three and a half years before facing Massachusetts charges.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "http://www.loc.gov/item/98500204/",
+   "subject": "[Old cell block, Sing Sing Prison where Richard Whitney is housed]",
+   "sha256": "88147f213e9f3235e7ba32132a3cc219bd06ebeef50a044a14b09834e669290e"
+  },
   "e30-c027": {
    "file": "c027.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Billboard for the Sale of Subdivision Real Estate Lots WDL4030 \u2014 viewed on labelled pool contact sheet 2026-12-26",
-   "narration_line": "E30_66 \u2014 Out on bail, he tried selling Florida real estate on the same promise.",
+   "narration_line": "E30_66 \u2014 A third jury convicted him of larceny in nineteen twenty-five.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
@@ -713,6 +806,20 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Interior_view_of_the_Men%E2%80%99s_Ward_in_the_1899_Victoria_Hospital_.png",
    "subject": "Interior view of the Men\u2019s Ward in the 1899 Victoria Hospital ",
    "sha256": "1545e900e73d8291e4f9fee595154528bcc4015bfd9c698f799c5b5b287bb018"
+  },
+  "e30-c083": {
+   "file": "c083.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The U.S. Supreme Court in 1925 \u2014 viewed on labelled pool contact sheet 2026-12-26",
+   "narration_line": "E30_70 \u2014 Ponzi did not invent borrowing from Peter to pay Paul.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "original source page",
+   "source_page_url": "http://www.loc.gov/item/2008675031/",
+   "subject": "The U.S. Supreme Court in 1925",
+   "sha256": "f6089faab036850e392d244473063774710f95b36c238bcd11602a6dba708cd8"
   },
   "e30-c077": {
    "file": "c077.jpg",

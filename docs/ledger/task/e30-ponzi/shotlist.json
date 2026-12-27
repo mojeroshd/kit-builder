@@ -40,7 +40,7 @@
    }
   ],
   "seam": {
-   "shot_id": "E30_34",
+   "shot_id": "E30_29",
    "hold_s": 1.62
   }
  },
@@ -74,6 +74,7 @@
     "card": {
      "title": "50% IN 45 DAYS",
      "subline": "BOSTON \u00b7 1920",
+     "claim": "C05",
      "reveal": [
       0.1,
       0.8
@@ -90,13 +91,14 @@
   {
    "shot_id": "E30_02",
    "start": 11.62,
-   "end": 17.8,
-   "duration_s": 6.18,
+   "end": 22.52,
+   "duration_s": 10.9,
    "narration": {
     "cue_id": "E30_002",
     "cue_ids": [
      "E30_002",
-     "E30_003"
+     "E30_003",
+     "E30_004"
     ]
    },
    "template": "KineticStatement",
@@ -112,9 +114,9 @@
      "zone": "center",
      "reveal": [
       0.05,
-      5.78
+      10.5
      ],
-     "out": 6.18,
+     "out": 10.9,
      "headline": true
     },
     "focal": {
@@ -134,19 +136,19 @@
       },
       {
        "text": "HEADLINE NUMBER",
-       "sub": "NOT COURT COUNT",
+       "sub": "TWENTY MILLION",
        "icon": "bank"
       },
       {
-       "text": "PEOPLE DID CHECK",
-       "sub": "IN JULY 1920",
+       "text": "NOT COURT COUNT",
+       "sub": "COURT COUNTED LESS",
        "icon": "bank"
       }
      ],
      "steps": [
       1.0,
       4.0,
-      4.45
+      5.18
      ],
      "step_anchors": [
       {
@@ -161,8 +163,8 @@
       },
       {
        "cue": "E30_003",
-       "word": "twenty",
-       "onset_s": 0.35
+       "word": "court",
+       "onset_s": 5.18
       }
      ],
      "edges": [
@@ -174,55 +176,54 @@
       {
        "from": 1,
        "to": 2,
-       "at": 4.45
+       "at": 5.18
       }
      ],
-     "out": 6.18
+     "out": 10.9
     }
    }
   },
   {
    "shot_id": "E30_03",
-   "start": 17.8,
+   "start": 22.52,
    "end": 27.8,
-   "duration_s": 10.0,
+   "duration_s": 5.28,
    "narration": {
-    "cue_id": "E30_004",
+    "cue_id": "E30_005",
     "cue_ids": [
-     "E30_004",
      "E30_005"
     ]
    },
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "$9.58M TAKEN IN \u00b7 COURT COUNT",
+     "text": "$14.37M NOTES PROMISED",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 10.0
+     "out": 5.28
     },
     "value": {
-     "text": "$9.58M",
+     "text": "$14.37M",
      "claim": "C01",
      "reveal": [
-      0.35,
-      0.55
+      0.72,
+      0.92
      ],
-     "out": 10.0,
+     "out": 5.28,
      "sync": {
-      "cue": "E30_004",
-      "word": "nine"
+      "cue": "E30_005",
+      "word": "notes"
      }
     },
     "label": {
-     "text": "$9.58M TAKEN IN \u00b7 COURT COUNT",
+     "text": "$14.37M NOTES PROMISED",
      "reveal": [
-      0.65,
-      0.85
+      0.72,
+      0.92
      ],
-     "out": 10.0
+     "out": 5.28
     },
     "focal": {
      "x": 0.5,
@@ -330,21 +331,21 @@
        "icon": "bank"
       },
       {
-       "text": "50% EVERY",
-       "sub": "45 DAYS",
+       "text": "FIFTY PERCENT",
+       "sub": "EVERY 45 DAYS",
        "icon": "bank"
       }
      ],
      "steps": [
-      0.94,
+      1.24,
       3.04,
-      3.49
+      4.98
      ],
      "step_anchors": [
       {
        "cue": "E30_007",
-       "word": "not",
-       "onset_s": 0.94
+       "word": "coupon",
+       "onset_s": 1.24
       },
       {
        "cue": "E30_008",
@@ -354,7 +355,7 @@
       {
        "cue": "E30_008",
        "word": "fifty",
-       "onset_s": 0.35
+       "onset_s": 4.98
       }
      ],
      "edges": [
@@ -366,7 +367,7 @@
       {
        "from": 1,
        "to": 2,
-       "at": 3.49
+       "at": 4.98
       }
      ],
      "out": 8.02
@@ -554,7 +555,7 @@
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "$2.50 LEFT \u00b7 BY HIS ACCOUNT",
+     "text": "$2.50 LANDED WITH",
      "reveal": [
       0.1,
       0.4
@@ -565,20 +566,20 @@
      "text": "$2.50",
      "claim": "C02",
      "reveal": [
-      0.35,
-      0.55
+      0.82,
+      1.02
      ],
      "out": 5.46,
      "sync": {
       "cue": "E30_014",
-      "word": "two"
+      "word": "landed"
      }
     },
     "label": {
-     "text": "$2.50 LEFT \u00b7 BY HIS ACCOUNT",
+     "text": "$2.50 LANDED WITH",
      "reveal": [
-      0.65,
-      0.85
+      0.82,
+      1.02
      ],
      "out": 5.46
     },
@@ -1112,87 +1113,54 @@
      "E30_036"
     ]
    },
-   "template": "KineticStatement",
+   "template": "MapShot",
    "props": {
-    "statement": {
-     "text": "PRICE FIXED BY TREATY",
-     "groups": [
-      {
-       "text": "PRICE FIXED BY TREATY",
-       "at": 0.35
-      }
-     ],
-     "zone": "center",
+    "label": {
+     "text": "ITALY TO AMERICA",
      "reveal": [
-      0.05,
-      11.62
-     ],
-     "out": 12.02,
-     "headline": true
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE GAP",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "TREATY PRICE",
-       "sub": "NOT THE MARKET",
-       "icon": "bank"
-      },
-      {
-       "text": "EUROPE CURRENCIES",
-       "sub": "FELL VS DOLLAR",
-       "icon": "bank"
-      },
-      {
-       "text": "CHEAP IN ITALY",
-       "sub": "FULL POSTAGE",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.062,
-      4.862,
-      8.102
-     ],
-     "step_anchors": [
-      {
-       "cue": "E30_034",
-       "word": "price",
-       "onset_s": 0.062
-      },
-      {
-       "cue": "E30_035",
-       "word": "currencies",
-       "onset_s": 4.862
-      },
-      {
-       "cue": "E30_036",
-       "word": "cheap",
-       "onset_s": 8.102
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 4.862
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 8.102
-      }
+      0.3,
+      1.0
      ],
      "out": 12.02
+    },
+    "path": {
+     "points": [
+      [
+       0.9286,
+       0.4167
+      ],
+      [
+       0.1328,
+       0.4213
+      ]
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 12.02
+    },
+    "pathWindow": {
+     "reveal": [
+      0.05,
+      8.41
+     ],
+     "out": 12.02
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
     }
-   }
+   },
+   "asset_id": "e30-map-italy",
+   "asset": {
+    "file": "map-italy.jpg"
+   },
+   "credit": "Time and Ledger graphic"
   },
   {
    "shot_id": "E30_23",
@@ -1206,33 +1174,83 @@
      "E30_038"
     ]
    },
-   "template": "AreaCompare",
+   "template": "KineticStatement",
    "props": {
-    "chart": {
-     "before": {
-      "label": "CHEAP IN ITALY",
-      "value": 1,
-      "valueText": "1x",
-      "claim": "C04"
-     },
-     "after": {
-      "label": "FULL POSTAGE HERE",
-      "value": 4,
-      "valueText": "4x",
-      "claim": "C04"
-     },
-     "reveal": [
-      0.1,
-      0.8
+    "statement": {
+     "text": "CALLED IT ARBITRAGE",
+     "groups": [
+      {
+       "text": "CALLED IT ARBITRAGE",
+       "at": 0.35
+      }
      ],
-     "out": 6.92
-    },
-    "source": "International reply coupon arbitrage claim",
-    "title": {
-     "text": "CHEAP THERE \u00b7 FULL POSTAGE",
+     "zone": "center",
      "reveal": [
-      0.1,
-      0.4
+      0.05,
+      6.52
+     ],
+     "out": 6.92,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE CLAIM",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "CALLED ARBITRAGE",
+       "sub": "THE GAP",
+       "icon": "bank"
+      },
+      {
+       "text": "BUY COUPONS",
+       "sub": "WEAK MONEY",
+       "icon": "bank"
+      },
+      {
+       "text": "REDEEM COUPONS",
+       "sub": "STRONG MONEY",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      1.802,
+      3.322,
+      5.002
+     ],
+     "step_anchors": [
+      {
+       "cue": "E30_037",
+       "word": "arbitrage",
+       "onset_s": 1.802
+      },
+      {
+       "cue": "E30_038",
+       "word": "buy",
+       "onset_s": 3.322
+      },
+      {
+       "cue": "E30_038",
+       "word": "redeem",
+       "onset_s": 5.002
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.322
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 5.002
+      }
      ],
      "out": 6.92
     }
@@ -1336,37 +1354,37 @@
       }
      ],
      "steps": [
-      0.242,
-      2.422,
-      5.462
+      0.742,
+      3.922,
+      5.622
      ],
      "step_anchors": [
       {
        "cue": "E30_041",
-       "word": "exchanged",
-       "onset_s": 0.242
+       "word": "stamps",
+       "onset_s": 0.742
       },
       {
        "cue": "E30_041",
-       "word": "not",
-       "onset_s": 2.422
+       "word": "banknotes",
+       "onset_s": 3.922
       },
       {
        "cue": "E30_042",
-       "word": "whole",
-       "onset_s": 5.462
+       "word": "world",
+       "onset_s": 5.622
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 2.422
+       "at": 3.922
       },
       {
        "from": 1,
        "to": 2,
-       "at": 5.462
+       "at": 5.622
       }
      ],
      "out": 8.24
@@ -1441,20 +1459,20 @@
      "text": "$150",
      "claim": "C05",
      "reveal": [
-      0.35,
-      0.55
+      1.222,
+      1.42
      ],
      "out": 7.42,
      "sync": {
       "cue": "E30_045",
-      "word": "one"
+      "word": "capital"
      }
     },
     "label": {
      "text": "$150 STARTING CAPITAL",
      "reveal": [
-      0.65,
-      0.85
+      1.222,
+      1.42
      ],
      "out": 7.42
     },
@@ -1502,9 +1520,9 @@
       }
      ],
      "total": {
-      "label": "PAID BACK $150",
+      "label": "PAID BACK",
       "value": 150,
-      "valueText": "$150",
+      "valueText": "150%",
       "claim": "C05"
      },
      "highlight": "PROFIT 50%",
@@ -1803,6 +1821,7 @@
     "card": {
      "title": "$1M A WEEK",
      "subline": "BY 1 JULY 1920",
+     "claim": "C08",
      "reveal": [
       0.1,
       0.8
@@ -2034,37 +2053,8 @@
      "E30_066"
     ]
    },
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "$8.5M \u00b7 PAPER'S WORTH PEG",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 7.06
-    },
-    "value": {
-     "text": "$8.5M",
-     "claim": "C10",
-     "reveal": [
-      0.35,
-      0.55
-     ],
-     "out": 7.06,
-     "sync": {
-      "cue": "E30_065",
-      "word": "eight"
-     }
-    },
-    "label": {
-     "text": "$8.5M \u00b7 PAPER'S WORTH PEG",
-     "reveal": [
-      0.65,
-      0.85
-     ],
-     "out": 7.06
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
@@ -2076,8 +2066,23 @@
      "txTo": -3,
      "tyFrom": 0,
      "tyTo": 0
+    },
+    "card": {
+     "title": "$8.5M WORTH PEG",
+     "subline": "BOSTON POST \u00b7 JULY 1920",
+     "claim": "C10",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.06
     }
-   }
+   },
+   "asset_id": "e30-c102",
+   "asset": {
+    "file": "c102.jpg"
+   },
+   "credit": "Public domain"
   },
   {
    "shot_id": "E30_42",
@@ -2271,8 +2276,8 @@
      "text": "160M",
      "claim": "C11",
      "reveal": [
-      0.35,
-      0.55
+      4.761,
+      4.96
      ],
      "out": 7.88,
      "sync": {
@@ -2283,8 +2288,8 @@
     "label": {
      "text": "160M COUPONS REQUIRED",
      "reveal": [
-      0.65,
-      0.85
+      5.961,
+      6.16
      ],
      "out": 7.88
     },
@@ -2314,38 +2319,48 @@
      "E30_078"
     ]
    },
-   "template": "BarChart",
+   "template": "NumberCard2",
    "props": {
-    "chart": {
-     "bars": [
-      {
-       "label": "REQUIRED",
-       "value": 160,
-       "valueText": "160M",
-       "claim": "C11"
-      },
-      {
-       "label": "EXISTING",
-       "value": 0.027,
-       "valueText": "27K",
-       "claim": "C11"
-      }
-     ],
-     "highlight": "REQUIRED",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 7.44
-    },
-    "source": "Boston Post / Clarence Barron, July 1920",
-    "title": {
-     "text": "COUPONS REQUIRED VS EXISTING",
+    "caption": {
+     "text": "27K COUPONS EXISTED",
      "reveal": [
       0.1,
       0.4
      ],
      "out": 7.44
+    },
+    "value": {
+     "text": "27K",
+     "claim": "C11",
+     "reveal": [
+      1.221,
+      1.42
+     ],
+     "out": 7.44,
+     "sync": {
+      "cue": "E30_077",
+      "word": "twenty-seven"
+     }
+    },
+    "label": {
+     "text": "27K COUPONS EXISTED",
+     "reveal": [
+      2.621,
+      2.82
+     ],
+     "out": 7.44
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
     }
    }
   },
@@ -2407,49 +2422,32 @@
     "chart": {
      "axis": {
       "from": "1920-07",
-      "to": "1920-08"
+      "to": "1920-09"
      },
      "events": [
       {
        "from": "1920-07",
        "to": "1920-08",
-       "label": "POST FRONT PAGE",
+       "label": "STOP TAKING MONEY",
        "cue": "E30_081",
-       "anchor": "july",
-       "anchor_onset_s": 0.101,
+       "anchor": "stop taking new money",
+       "anchor_onset_s": 2.161,
        "sync": {
         "cue": "E30_081",
-        "word": "july",
-        "onset_s": 0.101
+        "word": "stop",
+        "onset_s": 2.161
        },
        "reveal": [
-        0.101,
-        0.8
+        2.161,
+        2.86
        ]
       },
       {
        "from": "1920-07",
-       "to": "1920-08",
-       "label": "NEW MONEY STOPPED",
-       "cue": "E30_081",
-       "anchor": "stopped",
-       "anchor_onset_s": 0.35,
-       "sync": {
-        "cue": "E30_081",
-        "word": "stopped",
-        "onset_s": 0.35
-       },
-       "reveal": [
-        0.35,
-        1.05
-       ]
-      },
-      {
-       "from": "1920-07",
-       "to": "1920-08",
+       "to": "1920-09",
        "label": "BOOKS TO AUDITOR",
        "cue": "E30_082",
-       "anchor": "books",
+       "anchor": "opened his books to a government auditor",
        "anchor_onset_s": 4.461,
        "sync": {
         "cue": "E30_082",
@@ -2508,6 +2506,7 @@
     "card": {
      "title": "THE RUN BEGAN",
      "subline": "$2M PAID IN THREE DAYS",
+     "claim": "C12",
      "reveal": [
       0.1,
       0.8
@@ -2532,7 +2531,7 @@
      "E30_085"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
@@ -2546,11 +2545,12 @@
      "tyFrom": 0,
      "tyTo": 0
     },
-    "caption": {
-     "text": "EMPTYING THE DRAWER",
+    "card": {
+     "title": "EMPTYING THE DRAWER",
+     "subline": "EVERY PAYMENT CALMED ONE",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 5.42
     }
@@ -2574,29 +2574,31 @@
      "E30_088"
     ]
    },
-   "template": "PhotoCard",
+   "template": "DocPage",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "HOPELESSLY INSOLVENT",
-     "subline": "McMASTERS \u00b7 2 AUGUST 1920",
+    "caption": {
+     "text": "HOPELESSLY INSOLVENT \u00b7 1920",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
      "out": 12.18
-    }
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 1.3896,
+    "band_none": "whole document page shown; spoken claim is its subject, no single printed line is read"
    },
    "asset_id": "e30-c085",
    "asset": {
@@ -2704,7 +2706,7 @@
     "chart": {
      "axis": {
       "from": "1920-08",
-      "to": "1920-09"
+      "to": "1920-10"
      },
      "events": [
       {
@@ -2712,24 +2714,41 @@
        "to": "1920-09",
        "label": "PRISON RECORD PRINTED",
        "cue": "E30_093",
-       "anchor": "august",
-       "anchor_onset_s": 0.122,
+       "anchor": "printed his Montreal prison record",
+       "anchor_onset_s": 1.282,
        "sync": {
         "cue": "E30_093",
-        "word": "august",
-        "onset_s": 0.122
+        "word": "printed",
+        "onset_s": 1.282
        },
        "reveal": [
-        0.122,
-        0.82
+        1.282,
+        1.98
        ]
       },
       {
        "from": "1920-08",
        "to": "1920-09",
+       "label": "COMMISSIONER SEIZED",
+       "cue": "E30_094",
+       "anchor": "commissioner seized the Hanover Trust",
+       "anchor_onset_s": 4.642,
+       "sync": {
+        "cue": "E30_094",
+        "word": "commissioner",
+        "onset_s": 4.642
+       },
+       "reveal": [
+        4.642,
+        5.34
+       ]
+      },
+      {
+       "from": "1920-08",
+       "to": "1920-10",
        "label": "HANOVER TRUST SEIZED",
        "cue": "E30_094",
-       "anchor": "seized",
+       "anchor": "seized the Hanover Trust Company",
        "anchor_onset_s": 5.022,
        "sync": {
         "cue": "E30_094",
@@ -2739,23 +2758,6 @@
        "reveal": [
         5.022,
         5.72
-       ]
-      },
-      {
-       "from": "1920-08",
-       "to": "1920-09",
-       "label": "SURRENDERED",
-       "cue": "E30_093",
-       "anchor": "eleventh",
-       "anchor_onset_s": 0.35,
-       "sync": {
-        "cue": "E30_093",
-        "word": "eleventh",
-        "onset_s": 0.35
-       },
-       "reveal": [
-        0.35,
-        1.05
        ]
       }
      ],
@@ -2789,37 +2791,8 @@
      "E30_097"
     ]
    },
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "$61 OF COUPONS FOUND",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 11.4
-    },
-    "value": {
-     "text": "$61",
-     "claim": "C15",
-     "reveal": [
-      0.35,
-      0.55
-     ],
-     "out": 11.4,
-     "sync": {
-      "cue": "E30_096",
-      "word": "sixty-one"
-     }
-    },
-    "label": {
-     "text": "$61 OF COUPONS FOUND",
-     "reveal": [
-      0.65,
-      0.85
-     ],
-     "out": 11.4
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
@@ -2831,8 +2804,23 @@
      "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
+    },
+    "card": {
+     "title": "$61 OF COUPONS",
+     "subline": "AGAINST MILLIONS IN PROMISES",
+     "claim": "C15",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.4
     }
-   }
+   },
+   "asset_id": "e30-c087",
+   "asset": {
+    "file": "c087.jpg"
+   },
+   "credit": "Public domain"
   },
   {
    "shot_id": "E30_57",
@@ -3074,7 +3062,7 @@
      ]
     },
     "quote": {
-     "text": "Equality is equity.",
+     "text": "Equality is equity,",
      "zone": "lower",
      "reveal": [
       3.122,
@@ -3149,15 +3137,13 @@
   {
    "shot_id": "E30_64",
    "start": 437.98,
-   "end": 450.62,
-   "duration_s": 12.64,
+   "end": 443.9,
+   "duration_s": 5.92,
    "narration": {
     "cue_id": "E30_111",
     "cue_ids": [
      "E30_111",
-     "E30_112",
-     "E30_113",
-     "E30_114"
+     "E30_112"
     ]
    },
    "template": "PhotoCard",
@@ -3181,7 +3167,7 @@
       0.1,
       0.8
      ],
-     "out": 12.64
+     "out": 5.92
     }
    },
    "asset_id": "e30-c013",
@@ -3192,84 +3178,56 @@
   },
   {
    "shot_id": "E30_65",
+   "start": 443.9,
+   "end": 450.62,
+   "duration_s": 6.72,
+   "narration": {
+    "cue_id": "E30_113",
+    "cue_ids": [
+     "E30_113",
+     "E30_114"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "THREE AND A HALF YEARS",
+     "subline": "TWO TRIALS, NO CONVICTION",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.72
+    }
+   },
+   "asset_id": "e30-c082",
+   "asset": {
+    "file": "c082.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_66",
    "start": 450.62,
-   "end": 457.26,
-   "duration_s": 6.64,
+   "end": 461.48,
+   "duration_s": 10.86,
    "narration": {
     "cue_id": "E30_115",
     "cue_ids": [
      "E30_115",
-     "E30_116"
-    ]
-   },
-   "template": "TimelineChart2",
-   "props": {
-    "chart": {
-     "axis": {
-      "from": "1918",
-      "to": "1937"
-     },
-     "events": [
-      {
-       "from": "1920-11",
-       "to": "1925-01",
-       "label": "FEDERAL PRISON",
-       "cue": "E30_115",
-       "anchor": "third",
-       "anchor_onset_s": 0.062,
-       "sync": {
-        "cue": "E30_115",
-        "word": "third",
-        "onset_s": 0.062
-       },
-       "reveal": [
-        0.062,
-        0.76
-       ]
-      },
-      {
-       "from": "1925-01",
-       "to": "1934-01",
-       "label": "LARCENY 7-9 YRS",
-       "cue": "E30_116",
-       "anchor": "seven",
-       "anchor_onset_s": 0.35,
-       "sync": {
-        "cue": "E30_116",
-        "word": "seven",
-        "onset_s": 0.35
-       },
-       "reveal": [
-        0.35,
-        1.05
-       ]
-      }
-     ],
-     "reveal": [
-      0.1,
-      3.0
-     ],
-     "out": 6.64
-    },
-    "source": "Court records / Smithsonian",
-    "title": {
-     "text": "PRISON YEARS",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 6.64
-    }
-   }
-  },
-  {
-   "shot_id": "E30_66",
-   "start": 457.26,
-   "end": 461.48,
-   "duration_s": 4.22,
-   "narration": {
-    "cue_id": "E30_117",
-    "cue_ids": [
+     "E30_116",
      "E30_117"
     ]
    },
@@ -3288,12 +3246,12 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "FLORIDA REAL ESTATE",
+     "text": "LARCENY \u00b7 1925",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 4.22
+     "out": 10.86
     }
    },
    "asset_id": "e30-c027",
@@ -3329,7 +3287,7 @@
     },
     "card": {
      "title": "DISGUISED AS CREWMAN",
-     "subline": "CAUGHT LEAVING THE COUNTRY",
+     "subline": "FLORIDA \u00b7 CAUGHT LEAVING",
      "reveal": [
       0.1,
       0.8
@@ -3429,31 +3387,74 @@
   {
    "shot_id": "E30_70",
    "start": 480.5,
-   "end": 489.16,
-   "duration_s": 8.66,
+   "end": 493.58,
+   "duration_s": 13.08,
    "narration": {
     "cue_id": "E30_123",
     "cue_ids": [
      "E30_123",
-     "E30_124"
+     "E30_124",
+     "E30_125"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "HIS NAME STUCK",
+     "subline": "PETER TO PAY PAUL",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.08
+    }
+   },
+   "asset_id": "e30-c083",
+   "asset": {
+    "file": "c083.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E30_71",
+   "start": 493.58,
+   "end": 502.28,
+   "duration_s": 8.7,
+   "narration": {
+    "cue_id": "E30_126",
+    "cue_ids": [
+     "E30_126",
+     "E30_127"
     ]
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "PETER TO PAY PAUL",
+     "text": "COUNT THE COUPONS",
      "groups": [
       {
-       "text": "PETER TO PAY PAUL",
+       "text": "COUNT THE COUPONS",
        "at": 0.35
       }
      ],
      "zone": "center",
      "reveal": [
       0.05,
-      8.26
+      8.3
      ],
-     "out": 8.66,
+     "out": 8.7,
      "headline": true
     },
     "focal": {
@@ -3462,109 +3463,61 @@
     },
     "diagram": {
      "layout": "chain",
-     "title": "THE NAME",
+     "title": "THE SIMPLE CHECK",
      "titleAt": 0.1,
      "purpose": "flow",
      "nodes": [
       {
-       "text": "NOT HIS IDEA",
-       "sub": "FAR OLDER TRICK",
+       "text": "COUNT REQUIRED",
+       "sub": "160M COUPONS",
        "icon": "bank"
       },
       {
-       "text": "OUTLIVED HIM",
-       "sub": "EVERY IMITATOR",
+       "text": "COUNT EXISTING",
+       "sub": "27K COUPONS",
        "icon": "bank"
       },
       {
-       "text": "HIS NAME STUCK",
-       "sub": "PROMISE WAS CLEAN",
+       "text": "PROFIT IS DEPOSIT",
+       "sub": "SOMEBODY ELSE'S",
        "icon": "bank"
       }
      ],
      "steps": [
-      0.502,
-      3.302,
-      6.442
+      0.05,
+      3.382,
+      6.502
      ],
      "step_anchors": [
       {
-       "cue": "E30_123",
-       "word": "not",
-       "onset_s": 0.502
+       "cue": "E30_126",
+       "word": "count",
+       "onset_s": 0.05
       },
       {
-       "cue": "E30_124",
-       "word": "trick",
-       "onset_s": 3.302
+       "cue": "E30_126",
+       "word": "exist",
+       "onset_s": 3.382
       },
       {
-       "cue": "E30_124",
-       "word": "outlived",
-       "onset_s": 6.442
+       "cue": "E30_127",
+       "word": "profit",
+       "onset_s": 6.502
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 3.302
+       "at": 3.382
       },
       {
        "from": 1,
        "to": 2,
-       "at": 6.442
+       "at": 6.502
       }
      ],
-     "out": 8.66
-    }
-   }
-  },
-  {
-   "shot_id": "E30_71",
-   "start": 489.16,
-   "end": 502.28,
-   "duration_s": 13.12,
-   "narration": {
-    "cue_id": "E30_125",
-    "cue_ids": [
-     "E30_125",
-     "E30_126",
-     "E30_127"
-    ]
-   },
-   "template": "BarChart",
-   "props": {
-    "chart": {
-     "bars": [
-      {
-       "label": "REQUIRED",
-       "value": 160,
-       "valueText": "160M",
-       "claim": "C11"
-      },
-      {
-       "label": "EXISTED",
-       "value": 0.027,
-       "valueText": "27K",
-       "claim": "C11"
-      }
-     ],
-     "highlight": "REQUIRED",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 13.12
-    },
-    "source": "Boston Post / Clarence Barron, July 1920",
-    "title": {
-     "text": "COUNT THE COUPONS",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 13.12
+     "out": 8.7
     }
    }
   },
