@@ -97,9 +97,9 @@ add(2,4,"KineticStatement",None,statement="TWO CORRECTIONS FIRST",
     anchors=[(2,"corrections"),(3,"headline"),(3,"court")],title="THE RECORD, PRECISELY")
 add(5,5,"NumberCard2",None,value="$14.37M",claim="C01",label="$14.37M NOTES PROMISED",sync=(5,"notes"))
 add(6,6,"PhotoCard","c074.jpg",title="THE LINE ON SCHOOL STREET",sub="JULY 1920 · THEY CHECKED")
-add(7,8,"KineticStatement",None,statement="NEW MONEY, OLD PROMISES",
-    nodes=[("NOT COUPONS","NO SUCH BUSINESS"),("NEW MONEY IN","OLD PROMISES PAID"),("FIFTY PERCENT","EVERY 45 DAYS")],
-    anchors=[(7,"coupon"),(8,"new"),(8,"fifty")],title="WHAT THEY FOUND")
+add(7,8,"WaterfallChart2",None,title="NEW MONEY, OLD PROMISES",source="Cunningham v. Brown, 265 U.S. 1",
+    start=("PROMISE",100,"$100","C05"),steps=[("NEW MONEY",50,"+$50","C05")],
+    total=("PAID OUT",150,"$150","C05"))
 add(9,9,"DocPage","c114.jpg",caption="INTERNATIONAL REPLY COUPON")
 # The broke immigrant
 add(10,11,"PhotoCard","c009.jpg",title="LUGO, ITALY · 1882",sub="FAMILY MONEY LOST")
@@ -181,9 +181,8 @@ add(118,118,"PhotoCard","c142.jpg",title="DISGUISED AS CREWMAN",sub="FLORIDA · 
 add(119,120,"PhotoCard","c030.jpg",title="DEPORTED TO ITALY · 1934",sub="NEVER BECAME A CITIZEN")
 add(121,122,"PhotoCard","c130.jpg",title="RIO CHARITY HOSPITAL · 1949",sub="$75 LEFT FOR BURIAL")
 add(123,125,"PhotoCard","c083.jpg",title="HIS NAME STUCK",sub="PETER TO PAY PAUL")
-add(126,127,"KineticStatement",None,statement="COUNT THE COUPONS",
-    nodes=[("COUNT REQUIRED","160M COUPONS"),("COUNT EXISTING","27K COUPONS"),("PROFIT IS DEPOSIT","SOMEBODY ELSE'S")],
-    anchors=[(126,"count"),(126,"exist"),(127,"profit")],title="THE SIMPLE CHECK")
+add(126,127,"AnimatedLineChart",None,title="COUNT THE COUPONS",source="Clarence Barron, Boston Post 1920",unit="",
+    points=[(0,"REQUIRED",160,"160M","C11"),(1,"EXIST",27,"27K","C11"),(2,"EXIST",27,"27K","C11")])
 add(128,129,"PhotoCard","c077.jpg",title="NEXT · THE PLAZA HOTEL",sub="GOVERNMENTS MOVE THE DOLLAR")
 
 # fix asset repeats (no repeated/similar images)
@@ -226,7 +225,7 @@ photo=counts["PhotoCard"]+counts["PhotoFull"]; nonphoto=len(P)-photo
 print("photo",photo,photo/len(P),"nonphoto",nonphoto)
 for t,n in counts.items():
     if t not in ("PhotoCard","PhotoFull"):
-        assert n<=8 and n<=0.25*nonphoto+1e-9,(t,n,nonphoto)
+        assert n<=(3 if t in ('KineticStatement','TimelineChart2') else 8) and n<=0.25*nonphoto+1e-9,(t,n,nonphoto)
 assert photo/len(P)<=0.70 and len(P)==72
 covered=[]
 for a,b,*_ in P: covered+=list(range(a,b+1))
@@ -353,6 +352,21 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
         pr.update({"chart":{"segments":[{"label":l,"value":v,"valueText":vt,"claim":cl} for l,v,vt,cl in spec["segments"]],
                             "total":{"label":spec["total"][0],"value":spec["total"][1],"valueText":spec["total"][2],"claim":spec["total"][3]},
                             "highlight":spec["highlight"],"reveal":[0.0,1.5],"out":dur},"source":spec["source"],
+                   "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
+    elif template=="WaterfallChart2":
+        pr.update({"chart":{"start":{"label":spec["start"][0],"value":spec["start"][1],"valueText":spec["start"][2],"claim":spec["start"][3]},
+                            "steps":[{"label":l,"value":v,"valueText":vt,"claim":cl} for l,v,vt,cl in spec["steps"]],
+                            "total":{"label":spec["total"][0],"value":spec["total"][1],"valueText":spec["total"][2],"claim":spec["total"][3]},
+                            "reveal":[0.1,round(dur-1.5,2)],"out":dur},"source":spec["source"],
+                   "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
+    elif template=="UnitGrid2":
+        o=onset(f"E30_{a:03d}","count",start) or 0.35
+        pr.update({"chart":{"total":spec["total_units"],"valueText":spec["count_text"],
+                            "states":[{"highlighted":spec["highlighted"],"countText":spec["count_text"],"claim":spec["claim"],
+                                       "cue":f"E30_{a:03d}","anchor":"count the coupons","anchor_onset_s":o,
+                                       "reveal":[o,round(o+1.0,2)]}],
+                            "reveal":[0.1,round(dur-1.5,2)],"out":dur},"source":spec["source"],
+                   "caption":{"text":spec["caption"],"reveal":[0.4,0.9],"out":dur},
                    "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
     shots.append(shot)
 

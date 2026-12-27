@@ -73,3 +73,10 @@ on all72 sheets; fix round may need plate/camera tweaks before render.
 - Schematic maps are own-work lat/lon plots (no coastline); labels/route only.
 - Some carriers are period-generic (Montreal bank buildings, hospital ward, steerage) where no Ponzi-specific photo exists; each matches the spoken line's subject/year class.
 - Interim thumbnail is typeset, not Flow-generated.
+
+## Cap-3 update (merged origin/main 014cecc1 PR #21)
+- Merge commit d4a61718 brings cap-3 (KineticStatement/TimelineChart2 ≤3) + SCENE-AS-EVENT docs.
+- KineticStatement 5→3: E30_05 (cues 7-8) → WaterfallChart2 ($100 promise + $50 new money = $150 paid out); E30_71 (cues 126-127) → AnimatedLineChart (160M required → 27K exist). TimelineChart2 stays 2.
+- Mix now: Photo 49/72, NumberCard2 5, DocPage 4, KineticStatement 3, MapShot 3, AreaCompare 2, TimelineChart2 2, WaterfallChart2 1, ShareDonut2 1, QuoteCard 1, AnimatedLineChart 1 — 10 distinct animated.
+- Validator PASS (73 shots, 129 cues, 57 assets); manifests rebuilt (365 elements); changed stills E30_05/E30_71 re-rendered + viewed; all72 sheets regenerated.
+- Preflight: same open face-overlap/zoom-framing/endcard-advisory as before, no new failures from changed shots.

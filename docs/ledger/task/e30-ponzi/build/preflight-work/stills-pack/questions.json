@@ -118,6 +118,17 @@
     "title": "WITHDRAWN BEFORE COLLAPSE",
     "values": []
    }
+  },
+  {
+   "qid": "Q-E30_71",
+   "shot_id": "E30_71",
+   "template": "AnimatedLineChart",
+   "key_still": "E30_71__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "COUNT THE COUPONS",
+    "values": []
+   }
   }
  ]
 }

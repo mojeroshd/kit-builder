@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "435458941d37e2427d65c958a201471bf73f3bac29ebe88145bbf4319a20d925",
-  "shotlist_sha256": "da8afbb06a43890f831de5cbf8d56526da2974a80af00071e008d8dd0dc4366c",
+  "manifest_sha256": "301d5f983c6f95a88d09110355656aca165ee2f4b85fbb680142d9479af17d4c",
+  "shotlist_sha256": "f55003e116c7b26fed12ed6cff32f2abd0240f4c663489f26e88582f74b895e7",
   "cues_sha256": "3cbd67f027fec197139aeea04507f937a913755f0973dee941be0481b3dc10cc",
   "film_sha256": null
  },
@@ -54,7 +54,7 @@
   },
   {
    "shot_id": "E30_05",
-   "template": "KineticStatement",
+   "template": "WaterfallChart2",
    "span": "32.6s\u201340.7s",
    "says": "What they found was not a coupon business at all. It was new money paying old promises, at fifty percent every forty-five days.",
    "stills": [
@@ -780,7 +780,7 @@
   },
   {
    "shot_id": "E30_71",
-   "template": "KineticStatement",
+   "template": "AnimatedLineChart",
    "span": "493.6s\u2013502.3s",
    "says": "Count the coupons the story requires, then count the coupons that exist. If the second number cannot carry the first, the profit is somebody else's deposit.",
    "stills": [
@@ -819,7 +819,7 @@
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "d5e5d5790bf792981c0d06281cd72f302eb81a1edad85e033368bc53ab7b1a38"
+   "sha256": "2c5a8f6ce388be00fa9dfa247873af62aeaf166a341ca8cc4c589c2f22740011"
   },
   {
    "file": "sheet-02.jpg",
@@ -907,7 +907,7 @@
   },
   {
    "file": "sheet-23.jpg",
-   "sha256": "4992af52355e0b432f5684dce0fb3e640a77bac8a380a6b1c956bee0924f3c0d"
+   "sha256": "8c6d05195418ab939c5969167f502d03db5075506b851f0e38d5233d92127953"
   },
   {
    "file": "sheet-24.jpg",
@@ -915,6 +915,6 @@
   }
  ],
  "questions_file": "questions.json",
- "questions_sha256": "e168e552eff14190ecd789de1b11e0f6dd930275d8942bc388ea447fc63c0c40",
- "questions": 10
+ "questions_sha256": "6ecc11c5cbbbc2a9a617d974482a4e2337a2139b8f9f6e64ca93b7c4fd14cc2c",
+ "questions": 11
 }

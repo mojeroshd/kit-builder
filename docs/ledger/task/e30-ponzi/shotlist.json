@@ -292,83 +292,41 @@
      "E30_008"
     ]
    },
-   "template": "KineticStatement",
+   "template": "WaterfallChart2",
    "props": {
-    "statement": {
-     "text": "NEW MONEY, OLD PROMISES",
-     "groups": [
-      {
-       "text": "NEW MONEY, OLD PROMISES",
-       "at": 0.35
-      }
-     ],
-     "zone": "center",
-     "reveal": [
-      0.05,
-      7.62
-     ],
-     "out": 8.02,
-     "headline": true
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "WHAT THEY FOUND",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "NOT COUPONS",
-       "sub": "NO SUCH BUSINESS",
-       "icon": "bank"
-      },
-      {
-       "text": "NEW MONEY IN",
-       "sub": "OLD PROMISES PAID",
-       "icon": "bank"
-      },
-      {
-       "text": "FIFTY PERCENT",
-       "sub": "EVERY 45 DAYS",
-       "icon": "bank"
-      }
-     ],
+    "chart": {
+     "start": {
+      "label": "PROMISE",
+      "value": 100,
+      "valueText": "$100",
+      "claim": "C05"
+     },
      "steps": [
-      1.24,
-      3.04,
-      4.98
-     ],
-     "step_anchors": [
       {
-       "cue": "E30_007",
-       "word": "coupon",
-       "onset_s": 1.24
-      },
-      {
-       "cue": "E30_008",
-       "word": "new",
-       "onset_s": 3.04
-      },
-      {
-       "cue": "E30_008",
-       "word": "fifty",
-       "onset_s": 4.98
+       "label": "NEW MONEY",
+       "value": 50,
+       "valueText": "+$50",
+       "claim": "C05"
       }
      ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 3.04
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 4.98
-      }
+     "total": {
+      "label": "PAID OUT",
+      "value": 150,
+      "valueText": "$150",
+      "claim": "C05"
+     },
+     "reveal": [
+      0.1,
+      6.52
+     ],
+     "out": 8.02
+    },
+    "source": "Cunningham v. Brown, 265 U.S. 1",
+    "title": {
+     "text": "NEW MONEY, OLD PROMISES",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 8.02
     }
@@ -3439,83 +3397,45 @@
      "E30_127"
     ]
    },
-   "template": "KineticStatement",
+   "template": "AnimatedLineChart",
    "props": {
-    "statement": {
-     "text": "COUNT THE COUPONS",
-     "groups": [
-      {
-       "text": "COUNT THE COUPONS",
-       "at": 0.35
-      }
-     ],
-     "zone": "center",
+    "chart": {
      "reveal": [
-      0.05,
-      8.3
+      0.1,
+      6.4
      ],
      "out": 8.7,
-     "headline": true
+     "unit": "",
+     "points": [
+      {
+       "x": 0,
+       "label": "REQUIRED",
+       "value": 160,
+       "valueText": "160M",
+       "claim": "C11"
+      },
+      {
+       "x": 1,
+       "label": "EXIST",
+       "value": 27,
+       "valueText": "27K",
+       "claim": "C11"
+      },
+      {
+       "x": 2,
+       "label": "EXIST",
+       "value": 27,
+       "valueText": "27K",
+       "claim": "C11"
+      }
+     ]
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE SIMPLE CHECK",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "COUNT REQUIRED",
-       "sub": "160M COUPONS",
-       "icon": "bank"
-      },
-      {
-       "text": "COUNT EXISTING",
-       "sub": "27K COUPONS",
-       "icon": "bank"
-      },
-      {
-       "text": "PROFIT IS DEPOSIT",
-       "sub": "SOMEBODY ELSE'S",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.05,
-      3.382,
-      6.502
-     ],
-     "step_anchors": [
-      {
-       "cue": "E30_126",
-       "word": "count",
-       "onset_s": 0.05
-      },
-      {
-       "cue": "E30_126",
-       "word": "exist",
-       "onset_s": 3.382
-      },
-      {
-       "cue": "E30_127",
-       "word": "profit",
-       "onset_s": 6.502
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 3.382
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 6.502
-      }
+    "source": "Clarence Barron, Boston Post 1920",
+    "title": {
+     "text": "COUNT THE COUPONS",
+     "reveal": [
+      0.1,
+      0.4
      ],
      "out": 8.7
     }
