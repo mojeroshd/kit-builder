@@ -84,9 +84,9 @@ def make_basemap(name, bbox, places):
 ROUTE_PTS = make_basemap("map-route.jpg",(-85,-65,30,50),
     [("BOSTON",42.36,-71.06,40,-80),("MONTREAL",45.50,-73.57,40,30),("ATLANTA",33.75,-84.39,40,-30)])
 ITALY_PTS = make_basemap("map-italy.jpg",(-85,20,25,55),
-    [("ITALY",42.5,12.5,40,-40),("BOSTON",42.36,-71.06,40,-40)])
+    [("ITALY",42.5,12.5,-320,-40),("BOSTON",42.36,-71.06,40,-40)])
 BOSTON_PTS = make_basemap("map-boston.jpg",(-71.35,-70.75,42.15,42.55),
-    [("SCHOOL STREET",42.358,-71.059,40,-80),("HANOVER TRUST",42.356,-71.055,-420,40),("BOSTON COMMON",42.355,-71.066,-460,-90)])
+    [("SCHOOL STREET",42.358,-71.059,60,-110),("HANOVER TRUST",42.356,-71.055,60,50),("BOSTON COMMON",42.355,-71.066,-520,-40)])
 
 P=[]
 def add(a,b,t,asset=None,**spec): P.append((a,b,t,asset,spec))

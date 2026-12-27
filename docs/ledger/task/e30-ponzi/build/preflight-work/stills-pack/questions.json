@@ -1,0 +1,123 @@
+{
+ "questions": [
+  {
+   "qid": "Q-E30_03",
+   "shot_id": "E30_03",
+   "template": "NumberCard2",
+   "key_still": "E30_03__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$14.37M",
+    "line": "$14.37M NOTES PROMISED"
+   }
+  },
+  {
+   "qid": "Q-E30_10",
+   "shot_id": "E30_10",
+   "template": "NumberCard2",
+   "key_still": "E30_10__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$2.50",
+    "line": "$2.50 LANDED WITH"
+   }
+  },
+  {
+   "qid": "Q-E30_11",
+   "shot_id": "E30_11",
+   "template": "MapShot",
+   "key_still": "E30_11__final.jpg",
+   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
+   "expected": {
+    "title": "BOSTON · MONTREAL · ATLANTA",
+    "narration": [
+     "He washed dishes, waited tables, and clerked in shops and offices where he could find the work."
+    ]
+   }
+  },
+  {
+   "qid": "Q-E30_21",
+   "shot_id": "E30_21",
+   "template": "MapShot",
+   "key_still": "E30_21__final.jpg",
+   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
+   "expected": {
+    "title": "SCHOOL STREET · BOSTON",
+    "narration": [
+     "You bought the coupon at home and mailed it with your letter.",
+     "The person abroad exchanged it at a post office for local stamps."
+    ]
+   }
+  },
+  {
+   "qid": "Q-E30_22",
+   "shot_id": "E30_22",
+   "template": "MapShot",
+   "key_still": "E30_22__final.jpg",
+   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
+   "expected": {
+    "title": "ITALY TO AMERICA",
+    "narration": [
+     "The price was fixed by treaty, not by the currency market.",
+     "After the war, European currencies had fallen hard against the dollar.",
+     "A coupon bought cheaply in Italy could still claim full postage in America."
+    ]
+   }
+  },
+  {
+   "qid": "Q-E30_27",
+   "shot_id": "E30_27",
+   "template": "NumberCard2",
+   "key_still": "E30_27__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$150",
+    "line": "$150 STARTING CAPITAL"
+   }
+  },
+  {
+   "qid": "Q-E30_33",
+   "shot_id": "E30_33",
+   "template": "AreaCompare",
+   "key_still": "E30_33__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "EVERY LOAN REPAID COST 60%",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E30_46",
+   "shot_id": "E30_46",
+   "template": "NumberCard2",
+   "key_still": "E30_46__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "160M",
+    "line": "160M COUPONS REQUIRED"
+   }
+  },
+  {
+   "qid": "Q-E30_47",
+   "shot_id": "E30_47",
+   "template": "NumberCard2",
+   "key_still": "E30_47__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "27K",
+    "line": "27K COUPONS EXISTED"
+   }
+  },
+  {
+   "qid": "Q-E30_60",
+   "shot_id": "E30_60",
+   "template": "AreaCompare",
+   "key_still": "E30_60__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "WITHDRAWN BEFORE COLLAPSE",
+    "values": []
+   }
+  }
+ ]
+}

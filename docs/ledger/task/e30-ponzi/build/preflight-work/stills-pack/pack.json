@@ -1,0 +1,920 @@
+{
+ "tool": "build_stills_pack.py",
+ "inputs": {
+  "manifest_sha256": "435458941d37e2427d65c958a201471bf73f3bac29ebe88145bbf4319a20d925",
+  "shotlist_sha256": "da8afbb06a43890f831de5cbf8d56526da2974a80af00071e008d8dd0dc4366c",
+  "cues_sha256": "3cbd67f027fec197139aeea04507f937a913755f0973dee941be0481b3dc10cc",
+  "film_sha256": null
+ },
+ "shots": 73,
+ "shots_detail": [
+  {
+   "shot_id": "E30_01",
+   "template": "PhotoCard",
+   "span": "0.0s\u201311.6s",
+   "says": "In 1920, a broke immigrant in Boston promised 50% returns in 45 days using postage coupons \u2014 and took in $20 million before anyone checked.",
+   "stills": [
+    "E30_01__start.jpg",
+    "E30_01__mid.jpg",
+    "E30_01__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_02",
+   "template": "KineticStatement",
+   "span": "11.6s\u201322.5s",
+   "says": "That sentence needs two corrections before it can stand. The twenty million is the headline number, not the court count. The Supreme Court later counted nine million five hundred eighty-two thousand dollars taken in.",
+   "stills": [
+    "E30_02__start.jpg",
+    "E30_02__mid.jpg",
+    "E30_02__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_03",
+   "template": "NumberCard2",
+   "span": "22.5s\u201327.8s",
+   "says": "Against it stood notes promising fourteen million three hundred seventy-four thousand dollars back.",
+   "stills": [
+    "E30_03__start.jpg",
+    "E30_03__mid.jpg",
+    "E30_03__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_04",
+   "template": "PhotoCard",
+   "span": "27.8s\u201332.6s",
+   "says": "And people did check, in July, while the line still stretched down School Street.",
+   "stills": [
+    "E30_04__start.jpg",
+    "E30_04__mid.jpg",
+    "E30_04__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_05",
+   "template": "KineticStatement",
+   "span": "32.6s\u201340.7s",
+   "says": "What they found was not a coupon business at all. It was new money paying old promises, at fifty percent every forty-five days.",
+   "stills": [
+    "E30_05__start.jpg",
+    "E30_05__mid.jpg",
+    "E30_05__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_06",
+   "template": "DocPage",
+   "span": "40.7s\u201345.4s",
+   "says": "This is how a postage coupon became the name for a fraud that never dies.",
+   "stills": [
+    "E30_06__start.jpg",
+    "E30_06__mid.jpg",
+    "E30_06__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_07",
+   "template": "PhotoCard",
+   "span": "45.4s\u201353.8s",
+   "says": "Carlo Ponzi was born in Lugo, Italy, in eighteen eighty-two. His family had once had money and standing, and by his youth had lost most of both.",
+   "stills": [
+    "E30_07__start.jpg",
+    "E30_07__mid.jpg",
+    "E30_07__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_08",
+   "template": "PhotoCard",
+   "span": "53.8s\u201357.1s",
+   "says": "He studied in Rome without finishing, then sailed for America.",
+   "stills": [
+    "E30_08__start.jpg",
+    "E30_08__mid.jpg",
+    "E30_08__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_09",
+   "template": "PhotoFull",
+   "span": "57.1s\u201361.0s",
+   "says": "He reached Boston in November nineteen oh three, aged twenty-one.",
+   "stills": [
+    "E30_09__start.jpg",
+    "E30_09__mid.jpg",
+    "E30_09__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_10",
+   "template": "NumberCard2",
+   "span": "61.0s\u201366.5s",
+   "says": "By his own account he landed with two dollars and fifty cents. He said the rest had been gambled away on the crossing.",
+   "stills": [
+    "E30_10__start.jpg",
+    "E30_10__mid.jpg",
+    "E30_10__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_11",
+   "template": "MapShot",
+   "span": "66.5s\u201371.7s",
+   "says": "He washed dishes, waited tables, and clerked in shops and offices where he could find the work.",
+   "stills": [
+    "E30_11__start.jpg",
+    "E30_11__mid.jpg",
+    "E30_11__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_12",
+   "template": "PhotoFull",
+   "span": "71.7s\u201375.5s",
+   "says": "In Montreal he worked at a bank that paid old depositors with new deposits.",
+   "stills": [
+    "E30_12__start.jpg",
+    "E30_12__mid.jpg",
+    "E30_12__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_13",
+   "template": "PhotoCard",
+   "span": "75.5s\u201381.5s",
+   "says": "That bank collapsed, and Ponzi was caught forging a check. Canada sent him to prison for three years.",
+   "stills": [
+    "E30_13__start.jpg",
+    "E30_13__mid.jpg",
+    "E30_13__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_14",
+   "template": "PhotoCard",
+   "span": "81.5s\u201385.0s",
+   "says": "Released, he tried to smuggle five Italian immigrants across the border.",
+   "stills": [
+    "E30_14__start.jpg",
+    "E30_14__mid.jpg",
+    "E30_14__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_15",
+   "template": "PhotoFull",
+   "span": "85.0s\u201388.3s",
+   "says": "An American court sent him to Atlanta for two more years.",
+   "stills": [
+    "E30_15__start.jpg",
+    "E30_15__mid.jpg",
+    "E30_15__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_16",
+   "template": "PhotoCard",
+   "span": "88.3s\u201396.9s",
+   "says": "By nineteen eighteen he was back in Boston, married and short of money. He sold advertising, chased schemes, and kept failing at ordinary business.",
+   "stills": [
+    "E30_16__start.jpg",
+    "E30_16__mid.jpg",
+    "E30_16__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_17",
+   "template": "PhotoCard",
+   "span": "96.9s\u2013106.3s",
+   "says": "Nothing in that long record of failure suggested a financial wizard with a secret formula. It suggested a man who had watched two kinds of collapse from inside.",
+   "stills": [
+    "E30_17__start.jpg",
+    "E30_17__mid.jpg",
+    "E30_17__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_18",
+   "template": "PhotoFull",
+   "span": "106.3s\u2013114.8s",
+   "says": "One was a bank paying yesterday's promises with today's deposits. The other was his own life, always one payment behind.",
+   "stills": [
+    "E30_18__start.jpg",
+    "E30_18__mid.jpg",
+    "E30_18__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_19",
+   "template": "DocPage",
+   "span": "114.8s\u2013124.1s",
+   "says": "In nineteen nineteen he was trying to launch an international trade journal. Then a letter arrived from Spain, and inside it was a small slip of paper.",
+   "stills": [
+    "E30_19__start.jpg",
+    "E30_19__mid.jpg",
+    "E30_19__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_20",
+   "template": "PhotoCard",
+   "span": "124.1s\u2013132.2s",
+   "says": "The slip was an international reply coupon. It let a sender in one country prepay the postage on an answer coming back from another country.",
+   "stills": [
+    "E30_20__start.jpg",
+    "E30_20__mid.jpg",
+    "E30_20__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_21",
+   "template": "MapShot",
+   "span": "132.2s\u2013138.8s",
+   "says": "You bought the coupon at home and mailed it with your letter. The person abroad exchanged it at a post office for local stamps.",
+   "stills": [
+    "E30_21__start.jpg",
+    "E30_21__mid.jpg",
+    "E30_21__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_22",
+   "template": "MapShot",
+   "span": "138.8s\u2013150.8s",
+   "says": "The price was fixed by treaty, not by the currency market. After the war, European currencies had fallen hard against the dollar. A coupon bought cheaply in Italy could still claim full postage in America.",
+   "stills": [
+    "E30_22__start.jpg",
+    "E30_22__mid.jpg",
+    "E30_22__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_23",
+   "template": "KineticStatement",
+   "span": "150.8s\u2013157.7s",
+   "says": "Ponzi saw the gap and called it arbitrage. Buy coupons where money was weak, redeem them where money was strong.",
+   "stills": [
+    "E30_23__start.jpg",
+    "E30_23__mid.jpg",
+    "E30_23__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_24",
+   "template": "PhotoFull",
+   "span": "157.7s\u2013164.4s",
+   "says": "On paper, the margin looked enormous. In practice, coupons were sold one at a time, for pennies.",
+   "stills": [
+    "E30_24__start.jpg",
+    "E30_24__mid.jpg",
+    "E30_24__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_25",
+   "template": "KineticStatement",
+   "span": "164.4s\u2013172.6s",
+   "says": "They could be exchanged for stamps at a post office window, not simply cashed in bulk like banknotes. And the whole world did not use very many of them.",
+   "stills": [
+    "E30_25__start.jpg",
+    "E30_25__mid.jpg",
+    "E30_25__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_26",
+   "template": "PhotoCard",
+   "span": "172.6s\u2013179.6s",
+   "says": "None of that stopped Ponzi from selling the story. In December nineteen nineteen he began borrowing on his own promissory notes.",
+   "stills": [
+    "E30_26__start.jpg",
+    "E30_26__mid.jpg",
+    "E30_26__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_27",
+   "template": "NumberCard2",
+   "span": "179.6s\u2013187.0s",
+   "says": "The Supreme Court put his starting capital at one hundred fifty dollars. His notes promised one hundred fifty dollars back for every one hundred lent.",
+   "stills": [
+    "E30_27__start.jpg",
+    "E30_27__mid.jpg",
+    "E30_27__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_28",
+   "template": "ShareDonut2",
+   "span": "187.0s\u2013194.7s",
+   "says": "The term was ninety days, but he paid in full at forty-five. That made the offer fifty percent profit in forty-five days.",
+   "stills": [
+    "E30_28__start.jpg",
+    "E30_28__mid.jpg",
+    "E30_28__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_29",
+   "template": "PhotoCard",
+   "span": "194.7s\u2013198.9s",
+   "says": "A savings bank paid about five percent in a whole year.",
+   "stills": [
+    "E30_29__start.jpg",
+    "E30_29__mid.jpg",
+    "E30_29__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_30",
+   "template": "PhotoFull",
+   "span": "198.9s\u2013205.8s",
+   "says": "He called the business the Securities Exchange Company. Its office sat at twenty-seven School Street in Boston.",
+   "stills": [
+    "E30_30__start.jpg",
+    "E30_30__mid.jpg",
+    "E30_30__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_31",
+   "template": "PhotoCard",
+   "span": "205.8s\u2013211.6s",
+   "says": "The first lenders were neighbors, shopkeepers, and fellow Italian immigrants from the streets around him.",
+   "stills": [
+    "E30_31__start.jpg",
+    "E30_31__mid.jpg",
+    "E30_31__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_32",
+   "template": "PhotoCard",
+   "span": "211.6s\u2013219.6s",
+   "says": "They were paid on time, in cash, with the profit. Paid lenders became his advertisement, and they brought their friends.",
+   "stills": [
+    "E30_32__start.jpg",
+    "E30_32__mid.jpg",
+    "E30_32__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_33",
+   "template": "AreaCompare",
+   "span": "219.6s\u2013227.3s",
+   "says": "Agents earned ten percent commission for bringing in new money. With the promised profit, every loan repaid cost him sixty percent.",
+   "stills": [
+    "E30_33__start.jpg",
+    "E30_33__mid.jpg",
+    "E30_33__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_34",
+   "template": "PhotoCard",
+   "span": "227.3s\u2013231.2s",
+   "says": "So the line outside had to grow faster than the notes came due.",
+   "stills": [
+    "E30_34__start.jpg",
+    "E30_34__mid.jpg",
+    "E30_34__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_35",
+   "template": "PhotoCard",
+   "span": "231.2s\u2013235.2s",
+   "says": "By July first he was taking in about a million dollars a week.",
+   "stills": [
+    "E30_35__start.jpg",
+    "E30_35__mid.jpg",
+    "E30_35__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_36",
+   "template": "PhotoFull",
+   "span": "235.2s\u2013241.8s",
+   "says": "Cash overflowed desk drawers, closets, filing cabinets, and wastebaskets in the little School Street office.",
+   "stills": [
+    "E30_36__start.jpg",
+    "E30_36__mid.jpg",
+    "E30_36__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_37",
+   "template": "PhotoCard",
+   "span": "241.8s\u2013245.7s",
+   "says": "Ponzi bought a mansion in Lexington and a limousine with a chauffeur.",
+   "stills": [
+    "E30_37__start.jpg",
+    "E30_37__mid.jpg",
+    "E30_37__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_38",
+   "template": "PhotoCard",
+   "span": "245.7s\u2013249.4s",
+   "says": "He bought control of the Hanover Trust Company, a Boston bank.",
+   "stills": [
+    "E30_38__start.jpg",
+    "E30_38__mid.jpg",
+    "E30_38__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_39",
+   "template": "PhotoFull",
+   "span": "249.4s\u2013252.4s",
+   "says": "He brought his mother from Italy in first class.",
+   "stills": [
+    "E30_39__start.jpg",
+    "E30_39__mid.jpg",
+    "E30_39__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_40",
+   "template": "DocPage",
+   "span": "252.4s\u2013259.2s",
+   "says": "On July twenty-fourth the Boston Post put him on its front page. The headline said he doubled money within three months.",
+   "stills": [
+    "E30_40__start.jpg",
+    "E30_40__mid.jpg",
+    "E30_40__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_41",
+   "template": "PhotoCard",
+   "span": "259.2s\u2013266.3s",
+   "says": "The paper pegged his worth at eight and a half million dollars. That story sent another wave of savers to School Street.",
+   "stills": [
+    "E30_41__start.jpg",
+    "E30_41__mid.jpg",
+    "E30_41__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_42",
+   "template": "PhotoFull",
+   "span": "266.3s\u2013274.6s",
+   "says": "Police officers, politicians, clerks, and working families all stood in the same hopeful line together. Some borrowed against their homes to lend him more.",
+   "stills": [
+    "E30_42__start.jpg",
+    "E30_42__mid.jpg",
+    "E30_42__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_43",
+   "template": "PhotoCard",
+   "span": "274.6s\u2013281.9s",
+   "says": "Nobody in that line was buying postal coupons. They were buying the word of the man ahead of them who had been paid.",
+   "stills": [
+    "E30_43__start.jpg",
+    "E30_43__mid.jpg",
+    "E30_43__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_44",
+   "template": "PhotoCard",
+   "span": "281.9s\u2013289.2s",
+   "says": "The Post then turned on the man it had just celebrated. Its publisher, Richard Grozier, sent reporters to test the story.",
+   "stills": [
+    "E30_44__start.jpg",
+    "E30_44__mid.jpg",
+    "E30_44__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_45",
+   "template": "PhotoFull",
+   "span": "289.2s\u2013296.2s",
+   "says": "The paper consulted Clarence Barron, the country's best-known financial writer. Barron asked the question nobody in line had asked.",
+   "stills": [
+    "E30_45__start.jpg",
+    "E30_45__mid.jpg",
+    "E30_45__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_46",
+   "template": "NumberCard2",
+   "span": "296.2s\u2013304.0s",
+   "says": "How many coupons would this business actually require? His answer was about one hundred sixty million coupons in circulation.",
+   "stills": [
+    "E30_46__start.jpg",
+    "E30_46__mid.jpg",
+    "E30_46__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_47",
+   "template": "NumberCard2",
+   "span": "304.0s\u2013311.5s",
+   "says": "The Post Office said only about twenty-seven thousand actually existed. Coupons were not being bought in quantity at home or abroad.",
+   "stills": [
+    "E30_47__start.jpg",
+    "E30_47__mid.jpg",
+    "E30_47__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_48",
+   "template": "PhotoFull",
+   "span": "311.5s\u2013321.3s",
+   "says": "Barron also noted Ponzi kept his own money in ordinary bank deposits. A man earning fifty percent in forty-five days does not settle for bank interest.",
+   "stills": [
+    "E30_48__start.jpg",
+    "E30_48__mid.jpg",
+    "E30_48__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_49",
+   "template": "TimelineChart2",
+   "span": "321.3s\u2013328.6s",
+   "says": "On July twenty-sixth Ponzi agreed to stop taking new money. He opened his books to a government auditor, Edwin Pride.",
+   "stills": [
+    "E30_49__start.jpg",
+    "E30_49__mid.jpg",
+    "E30_49__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_50",
+   "template": "PhotoCard",
+   "span": "328.6s\u2013335.5s",
+   "says": "He kept paying notes presented at the window, and the run began. In three days he paid out about two million dollars.",
+   "stills": [
+    "E30_50__start.jpg",
+    "E30_50__mid.jpg",
+    "E30_50__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_51",
+   "template": "PhotoCard",
+   "span": "335.5s\u2013340.9s",
+   "says": "Every payment calmed one frightened lender and emptied the cash drawer a little more for the next.",
+   "stills": [
+    "E30_51__start.jpg",
+    "E30_51__mid.jpg",
+    "E30_51__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_52",
+   "template": "DocPage",
+   "span": "340.9s\u2013353.1s",
+   "says": "His own publicity man, William McMasters, looked at the books. On August second McMasters told the Post Ponzi was hopelessly insolvent. He put the debt at more than two million dollars even without interest.",
+   "stills": [
+    "E30_52__start.jpg",
+    "E30_52__mid.jpg",
+    "E30_52__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_53",
+   "template": "PhotoCard",
+   "span": "353.1s\u2013359.6s",
+   "says": "Ponzi denied it and kept smiling for the cameras. But the arithmetic had already surrendered, even if he had not.",
+   "stills": [
+    "E30_53__start.jpg",
+    "E30_53__mid.jpg",
+    "E30_53__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_54",
+   "template": "PhotoFull",
+   "span": "359.6s\u2013367.2s",
+   "says": "On August ninth bank examiners found his Hanover Trust account overdrawn. The state banking commissioner stopped his checks from clearing.",
+   "stills": [
+    "E30_54__start.jpg",
+    "E30_54__mid.jpg",
+    "E30_54__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_55",
+   "template": "TimelineChart2",
+   "span": "367.2s\u2013374.7s",
+   "says": "On August eleventh the Post printed his Montreal prison record. That same day the commissioner seized the Hanover Trust Company.",
+   "stills": [
+    "E30_55__start.jpg",
+    "E30_55__mid.jpg",
+    "E30_55__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_56",
+   "template": "PhotoCard",
+   "span": "374.7s\u2013386.1s",
+   "says": "Auditors now put his debts at seven million dollars or more. The final audit found about sixty-one dollars' worth of postal coupons. Sixty-one dollars of coupons, against millions in promises.",
+   "stills": [
+    "E30_56__start.jpg",
+    "E30_56__mid.jpg",
+    "E30_56__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_57",
+   "template": "PhotoFull",
+   "span": "386.1s\u2013393.9s",
+   "says": "On August twelfth, nineteen twenty, Ponzi surrendered to federal authorities. He was charged with mail fraud for the letters announcing matured notes.",
+   "stills": [
+    "E30_57__start.jpg",
+    "E30_57__mid.jpg",
+    "E30_57__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_58",
+   "template": "PhotoCard",
+   "span": "393.9s\u2013400.4s",
+   "says": "Several Boston banks failed in the wreckage around him. Note holders eventually received less than thirty cents on the dollar.",
+   "stills": [
+    "E30_58__start.jpg",
+    "E30_58__mid.jpg",
+    "E30_58__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_59",
+   "template": "PhotoCard",
+   "span": "400.4s\u2013405.7s",
+   "says": "Many kept their worthless notes for years afterward, still hoping somehow that he would come through.",
+   "stills": [
+    "E30_59__start.jpg",
+    "E30_59__mid.jpg",
+    "E30_59__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_60",
+   "template": "AreaCompare",
+   "span": "405.7s\u2013415.2s",
+   "says": "Between July nineteenth and August tenth, withdrawals totaled six million six hundred ninety-two thousand dollars. Those who escaped early had been paid with other people's savings.",
+   "stills": [
+    "E30_60__start.jpg",
+    "E30_60__mid.jpg",
+    "E30_60__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_61",
+   "template": "PhotoCard",
+   "span": "415.2s\u2013422.5s",
+   "says": "In nineteen twenty-four the Supreme Court ruled on that escape. Chief Justice Taft wrote that the early payments were unlawful preferences.",
+   "stills": [
+    "E30_61__start.jpg",
+    "E30_61__mid.jpg",
+    "E30_61__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_62",
+   "template": "QuoteCard",
+   "span": "422.5s\u2013430.1s",
+   "says": "The money had to come back and be shared with everyone else. Equality is equity, the Court said, in bankruptcy.",
+   "stills": [
+    "E30_62__start.jpg",
+    "E30_62__mid.jpg",
+    "E30_62__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_63",
+   "template": "PhotoFull",
+   "span": "430.1s\u2013438.0s",
+   "says": "The Boston Post won the nineteen twenty-one Pulitzer Prize for Public Service. It won for exposing the operation it had helped make famous.",
+   "stills": [
+    "E30_63__start.jpg",
+    "E30_63__mid.jpg",
+    "E30_63__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_64",
+   "template": "PhotoCard",
+   "span": "438.0s\u2013443.9s",
+   "says": "In November nineteen twenty Ponzi pleaded guilty to mail fraud. The federal sentence was five years in prison.",
+   "stills": [
+    "E30_64__start.jpg",
+    "E30_64__mid.jpg",
+    "E30_64__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_65",
+   "template": "PhotoCard",
+   "span": "443.9s\u2013450.6s",
+   "says": "He served about three and a half years before facing Massachusetts charges. Two state trials ended without a conviction.",
+   "stills": [
+    "E30_65__start.jpg",
+    "E30_65__mid.jpg",
+    "E30_65__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_66",
+   "template": "PhotoFull",
+   "span": "450.6s\u2013461.5s",
+   "says": "A third jury convicted him of larceny in nineteen twenty-five. That sentence added seven to nine more years. Out on bail, he tried selling Florida real estate on the same promise.",
+   "stills": [
+    "E30_66__start.jpg",
+    "E30_66__mid.jpg",
+    "E30_66__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_67",
+   "template": "PhotoCard",
+   "span": "461.5s\u2013464.5s",
+   "says": "He was caught leaving the country disguised as a ship's crewman.",
+   "stills": [
+    "E30_67__start.jpg",
+    "E30_67__mid.jpg",
+    "E30_67__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_68",
+   "template": "PhotoCard",
+   "span": "464.5s\u2013473.3s",
+   "says": "In nineteen thirty-four Massachusetts released him, and America deported him to Italy. He had never become an American citizen in thirty years of living there.",
+   "stills": [
+    "E30_68__start.jpg",
+    "E30_68__mid.jpg",
+    "E30_68__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_69",
+   "template": "PhotoFull",
+   "span": "473.3s\u2013480.5s",
+   "says": "He drifted to Brazil and died in a Rio charity hospital in nineteen forty-nine. He left seventy-five dollars for his burial.",
+   "stills": [
+    "E30_69__start.jpg",
+    "E30_69__mid.jpg",
+    "E30_69__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_70",
+   "template": "PhotoCard",
+   "span": "480.5s\u2013493.6s",
+   "says": "Ponzi did not invent borrowing from Peter to pay Paul. That trick was far older than he was, and it has comfortably outlived him and every imitator since. His name stuck because the promise was so clean and the check so simple.",
+   "stills": [
+    "E30_70__start.jpg",
+    "E30_70__mid.jpg",
+    "E30_70__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_71",
+   "template": "KineticStatement",
+   "span": "493.6s\u2013502.3s",
+   "says": "Count the coupons the story requires, then count the coupons that exist. If the second number cannot carry the first, the profit is somebody else's deposit.",
+   "stills": [
+    "E30_71__start.jpg",
+    "E30_71__mid.jpg",
+    "E30_71__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_72",
+   "template": "PhotoFull",
+   "span": "502.3s\u2013514.3s",
+   "says": "Next time, governments tried to move the dollar itself, in a single weekend at the Plaza Hotel. The ledger there was written by finance ministers, and it moved the world.",
+   "stills": [
+    "E30_72__start.jpg",
+    "E30_72__mid.jpg",
+    "E30_72__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_73",
+   "template": "EndCard",
+   "span": "514.3s\u2013519.3s",
+   "says": "",
+   "stills": [
+    "E30_73__start.jpg",
+    "E30_73__mid.jpg",
+    "E30_73__final.jpg"
+   ]
+  }
+ ],
+ "sheets": [
+  {
+   "file": "sheet-00.jpg",
+   "sha256": "b1303fc01628a3ab9155bcda094f8d931e0c0836c2745fa11fd13f4754920552"
+  },
+  {
+   "file": "sheet-01.jpg",
+   "sha256": "d5e5d5790bf792981c0d06281cd72f302eb81a1edad85e033368bc53ab7b1a38"
+  },
+  {
+   "file": "sheet-02.jpg",
+   "sha256": "22ccaa01ae4048f4226a96b56948c18f24a4fdc501ce827d53e9e0b298783ece"
+  },
+  {
+   "file": "sheet-03.jpg",
+   "sha256": "0b31fa7620b4fade67f8d4dd496015d0b9d571a1b4cbfa4d52931e70ff58ec72"
+  },
+  {
+   "file": "sheet-04.jpg",
+   "sha256": "24e0fdeaeab6cb3547c11df00a9a9438e7ae674168e8f940276d33bf831f3b54"
+  },
+  {
+   "file": "sheet-05.jpg",
+   "sha256": "40fbd0daeb3982494d5ed6fb8d0c27d1e442e966d274dbab8ce95c805e70f481"
+  },
+  {
+   "file": "sheet-06.jpg",
+   "sha256": "ecff486a917a40c238dfd952d6ae01e3b383659efb1b0a302d1f24dfedc3c4aa"
+  },
+  {
+   "file": "sheet-07.jpg",
+   "sha256": "ea1555020e40a1810bf6e3a91cf88c55c148787eabe5a510b2da362de3aeed0c"
+  },
+  {
+   "file": "sheet-08.jpg",
+   "sha256": "d9daac7eae31a8c37d9816203460167330a1992ecaf2c6af64cb4d7429697fc4"
+  },
+  {
+   "file": "sheet-09.jpg",
+   "sha256": "ae49caf2951e9be2aa0ac205ee6350dd0ae2b6a6d55694c69e6421ded0177bbb"
+  },
+  {
+   "file": "sheet-10.jpg",
+   "sha256": "edc4b4e1fca5dc4feed6ff5b2c03929edb6f90b2d35ea1797f0b73f6d604fd16"
+  },
+  {
+   "file": "sheet-11.jpg",
+   "sha256": "64b9ddbe2fa7535f0ab18c3ec4ae6e708cb6a8a640024ee19f1057dd64dc143b"
+  },
+  {
+   "file": "sheet-12.jpg",
+   "sha256": "e4a4177bb73d74d5195bba34aaec63229f2d30470b1b1ed402c33479d15d1da6"
+  },
+  {
+   "file": "sheet-13.jpg",
+   "sha256": "f855b3a7faf5d8c12b87d99c056f381c66da99a632eeba3f0b70b6c72c77a2f1"
+  },
+  {
+   "file": "sheet-14.jpg",
+   "sha256": "0eaba5a25497a0a07118ec86911f77466395b34b9e95ad2113b1c18a8b753579"
+  },
+  {
+   "file": "sheet-15.jpg",
+   "sha256": "59a7746b0b34dce094d964244d9fb5f4b5f70af3a7075334baa7be01f7ea3f05"
+  },
+  {
+   "file": "sheet-16.jpg",
+   "sha256": "e9eb8933a2e22d0daa43086f2e8c08f163f0bad89708340d063c0d499d81896a"
+  },
+  {
+   "file": "sheet-17.jpg",
+   "sha256": "4055bffdec2b7d6d427021acee584a6ee26cdd4185e2dd6f951ea7a5ca38078d"
+  },
+  {
+   "file": "sheet-18.jpg",
+   "sha256": "96cbae5a9e973cbaa5d851d4a018e0b65e46ef4d1692ee52075d8e2eba192b2a"
+  },
+  {
+   "file": "sheet-19.jpg",
+   "sha256": "d9a8899801eaaeda069c26536fdbda1a3f6badb2db59d09815868117e284869a"
+  },
+  {
+   "file": "sheet-20.jpg",
+   "sha256": "0238a0ac5b953e2fee26a69269f29fc6d8ef2f49786699bfa47aa8b9540b922f"
+  },
+  {
+   "file": "sheet-21.jpg",
+   "sha256": "20fd87a5ecae9e9c878e1a5a61b674df9427187ec68728805c739cd25adb8350"
+  },
+  {
+   "file": "sheet-22.jpg",
+   "sha256": "ba67dd64875f2635b25c39b3fd1345ebe567bf7068afa2ee7fa61bc63ab7418e"
+  },
+  {
+   "file": "sheet-23.jpg",
+   "sha256": "4992af52355e0b432f5684dce0fb3e640a77bac8a380a6b1c956bee0924f3c0d"
+  },
+  {
+   "file": "sheet-24.jpg",
+   "sha256": "1a93542b21a0de72a525d49450ab96a919cf490d4850b5d697244131b21b0db6"
+  }
+ ],
+ "questions_file": "questions.json",
+ "questions_sha256": "e168e552eff14190ecd789de1b11e0f6dd930275d8942bc388ea447fc63c0c40",
+ "questions": 10
+}
