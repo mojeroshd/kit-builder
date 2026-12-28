@@ -1,9 +1,5 @@
 {
- "in_production": {
-  "n": 31,
-  "topic": "Plaza Accord, 1985",
-  "card_title": "PLAZA ACCORD"
- },
+ "in_production": null,
  "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed — that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the شورا 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
   {
@@ -138,10 +134,6 @@
   }
  ],
  "queue": [
-  {
-   "card_title": "PLAZA ACCORD",
-   "topic": "Plaza Accord, 1985"
-  },
   {
    "card_title": "BLACK MONDAY",
    "topic": "Black Monday, 1987"
@@ -321,8 +313,26 @@
    "scheduled": true,
    "topic": "Ponzi, 1920",
    "video_id": "RnC-pkEYpoU"
+  },
+  {
+   "current_film": {
+    "note": "Owner approved r3 2026-12-28; scheduled Sat 2027-01-16 16:00 America/New_York, API read-back verified. Episode closed.",
+    "owner_approved": true,
+    "publish_at": "2027-01-16T21:00:00Z",
+    "scheduled": true,
+    "sha256": "676b1cd5f04d6aedada9c7dc22af8e836bfe3b368eb2573d4794e0b47c090997",
+    "video_id": "MqOGW6HP9B0",
+    "visibility": "scheduled"
+   },
+   "n": 31,
+   "owner_approved": true,
+   "publish_at": "2027-01-16T21:00:00Z",
+   "publish_date": "2027-01-16",
+   "scheduled": true,
+   "topic": "Plaza Accord, 1985",
+   "video_id": "MqOGW6HP9B0"
   }
  ],
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "version": 1
 }

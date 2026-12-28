@@ -1,0 +1,19 @@
+{
+ "archive_tag": "archive/e31-sealed",
+ "captions_cues": 140,
+ "captions_sha256": "82d19b2e5d958753e51a043f1c911f7d60e012ba0fec16c3932e0a6dd16578db",
+ "duration_s": 603.67,
+ "episode": 31,
+ "film_sha256": "676b1cd5f04d6aedada9c7dc22af8e836bfe3b368eb2573d4794e0b47c090997",
+ "owner_order": "E31 r3 approved; schedule Sat 2027-01-16 and close (2026-12-28)",
+ "publish_at": "2027-01-16T21:00:00Z",
+ "publish_at_local": "Sat 2027-01-16 16:00 America/New_York",
+ "recording_date": "2027-01-16",
+ "status": "CLOSED (owner-approved + scheduled)",
+ "sweep": "Deleted old rejected r2 _2Hrc0z2WxM (204); read-back: zero non-public unscheduled uploads remain.",
+ "thumbnail_sha256": "f55fd7ba8e0903a8ff11090f07f695622762fd6c805c13d9a12beeb97e4cd42b",
+ "thumbnail_text": "THE PLAZA TRAP",
+ "title": "The Secret NYC Hotel Deal That Broke Japan's Economy",
+ "topic": "Plaza Accord, 1985",
+ "video_id": "MqOGW6HP9B0"
+}
