@@ -1,0 +1,19 @@
+{
+ "archive_tag": "archive/e30-sealed",
+ "captions_cues": 129,
+ "captions_sha256": "c390567b0a91695308e29353e1a0c60dff9fb9267e1a859b35a4fd8f7c5fb36a",
+ "duration_s": 544.32,
+ "episode": 30,
+ "film_sha256": "69dc01a2c4de0188a64b353097061670534348b303f0f6a184fa63a9e9e3afd1",
+ "owner_order": "E30 r3 approved as-is; schedule Thu 2027-01-14 and close (2026-12-27)",
+ "publish_at": "2027-01-14T21:00:00Z",
+ "publish_at_local": "Thu 2027-01-14 16:00 America/New_York",
+ "recording_date": "2027-01-14",
+ "status": "CLOSED (owner-approved + scheduled)",
+ "sweep": "Deleted stale r2 unlisted G_bDwvW-lVI and incomplete duplicate WS0KtaPdOzk (204); read-back: zero non-public unscheduled uploads remain.",
+ "thumbnail_sha256": "7f3734fc034025a5c566f866194c40a82e8b7b5a8d3d208cc40662d1529812bc",
+ "thumbnail_text": "50% IN 45 DAYS",
+ "title": "The $20 Million Postal Loophole That Fooled All of Boston",
+ "topic": "Ponzi, 1920",
+ "video_id": "RnC-pkEYpoU"
+}
