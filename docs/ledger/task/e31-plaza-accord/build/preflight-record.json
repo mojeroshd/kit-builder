@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-28T07:27:00.916077+00:00",
+ "created": "2026-12-28T09:48:43.166507+00:00",
  "episode": 31,
- "shotlist_sha256": "2c07450ccf70830fbe7ee5f5e6aa4db3604e15b24b9c76a676cb47c11d67624a",
- "data_sha256": "fd8e6a287dfe3661936db8853cfe06072ccc6537758cc1f4bf291bd3c3439d6f",
- "pool_sha256": "197cb260db73c3951c38ac1aac4c882da5afc2d0df27221088045bca27b1ceea",
+ "shotlist_sha256": "d9f4f6583382b8021ad584449c73b25bcd90f9f5507529ec54303214fcd2d7db",
+ "data_sha256": "1bd3038e5223eb96e4eb7cc9e94fb30fd78c57105875900e3e32f8877980bf76",
+ "pool_sha256": "ba4bb4b4a4eca0796830e21e16c149320bc9dd9ea308ca32f1f18c53eacbce1e",
  "cues_sha256": "e06fa39bf4cbb9925708d5757e9176c56217d24907754892e63c75327f336e19",
- "manifest_sha256": "4f536a062aa967bc3ea9587c5784e9212a504fccb2a7a28697535204b2fee670",
- "manifest_540p_sha256": "95dfa2fa2dae6c4d30b7678c86522b5f68e6ac39c6d1512b43d3c6f2cc6b1911",
- "pack_sha256": "b4aa6b292af7ba45f7bb5a4cf94d1ed8c67aca1093d8dc29bd42b478f5f560c9",
+ "manifest_sha256": "013a375b5852d6c3affaf2faddbfa0679267efa7377aeb7d5417239a07f7794a",
+ "manifest_540p_sha256": "11a9c70152a7fefe0c80f6b84d2964cbcde41d857b0d4cd65b43872977f2ebe3",
+ "pack_sha256": "706116c4e622f520caba584fda92eb84bc83aea6baf15ace234ed950eaf07acb",
  "pack_dir": "/home/hatch/workspace/studio-work/kit-wt-e31/docs/ledger/task/e31-plaza-accord/build/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/kit-wt-e31/runtime/e31/scenes/stills",
  "fps": 30,
@@ -3294,7 +3294,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "4c73fc5539a62c986b40617b81e7721c3c9c28ccffae99ffa72da3fdd75c439e",
+  "records_sha256": "9ef583fa5b4a05c8e1a40093b3c0fce7213aaf3fa8603c9804a4d70511928885",
   "assets": [
    "c001.jpg",
    "c002.jpg",
@@ -3405,7 +3405,7 @@
   {
    "shot_id": "E31_03",
    "key_still": "E31_03__final.jpg",
-   "key_still_sha256": "13fb9a35507d70336729059685313e41810762431bad99813ae1e602c1cfacd5",
+   "key_still_sha256": "d96bf62cef9bb0df37be6afefda9756e770a071856bc81b8f452a1185b11c83c",
    "frame_in_shot": 224,
    "fps": 30
   },
@@ -3441,14 +3441,14 @@
    "shot_id": "E31_08",
    "key_still": "E31_08__final.jpg",
    "key_still_sha256": "ef8059c9170a5cc16005ec2fde7f377a4157483385412043a1c2a098b7386d0b",
-   "frame_in_shot": 312,
+   "frame_in_shot": 149,
    "fps": 30
   },
   {
    "shot_id": "E31_09",
    "key_still": "E31_09__final.jpg",
    "key_still_sha256": "3238a97296e5746d2d749033e4acaa7d5d7e63b2d4caf806b7dd633240f16fa3",
-   "frame_in_shot": 100,
+   "frame_in_shot": 264,
    "fps": 30
   },
   {
@@ -3524,7 +3524,7 @@
   {
    "shot_id": "E31_20",
    "key_still": "E31_20__final.jpg",
-   "key_still_sha256": "2ad431d8f7c3bb1394a4ba8bc43a0314c6c057762f8ef68f91ce00ab3afeacb0",
+   "key_still_sha256": "286323467cd817176a37b64a64f282a4659a9364690d2c0c4140aaf1a881c40d",
    "frame_in_shot": 322,
    "fps": 30
   },
@@ -3862,38 +3862,38 @@
  "band_fit": {
   "E31_03": {
    "still": "E31_03__final.jpg",
-   "still_sha256": "13fb9a35507d70336729059685313e41810762431bad99813ae1e602c1cfacd5",
+   "still_sha256": "d96bf62cef9bb0df37be6afefda9756e770a071856bc81b8f452a1185b11c83c",
    "bbox": {
-    "x": 674.8,
-    "y": 555.38,
-    "w": 406.89,
-    "h": 86.49
+    "x": 685.12,
+    "y": 499.74,
+    "w": 396.56,
+    "h": 114.31
    },
    "crops": [
     {
      "side": "left",
      "file": "E31_03_edge-left.png",
-     "sha256": "4ab68e19cfa3c4996e3123acd79f75078e80d216e0cec66600e4ba976e6e6d0e"
+     "sha256": "fb902e3118713312b97e200b72c27cfc921824e92b3a00589e76bad1820dd6ee"
     },
     {
      "side": "right",
      "file": "E31_03_edge-right.png",
-     "sha256": "81930eccc0ecf9e26ca880b5700363a9d09e4dbab48f40df30ec6fcd9d25ea8b"
+     "sha256": "e392c9c82a9814b6638d223062744014532d133f5deb8b46df442d2bca33f829"
     },
     {
      "side": "top",
      "file": "E31_03_edge-top.png",
-     "sha256": "cf224aa066ce0d80a49cfb9bf39e84880ef67ba274dd276280d14119d299c7ee"
+     "sha256": "56f24bf1e2eec45738182993e747e81a74e3e65d21c2ae7c765ac27e52cfdc88"
     },
     {
      "side": "bottom",
      "file": "E31_03_edge-bottom.png",
-     "sha256": "ae19b5248f0a5801d2176ddd2e11630d935210ab4ffce8845c6e8f07093f022f"
+     "sha256": "405a554f5981137051ee6f4d5327ce8190472ef0de7685779dd4ed599cf22400"
     }
    ],
    "sheet": {
     "file": "E31_03_sheet.png",
-    "sha256": "1c2e6588c4479735506c1b37d0e4bad33bf1e8ecd5af234023707203784ee33a"
+    "sha256": "15fba7bf918f0278c14c0355923815f42785e4550276e5b6d2d9753850f25309"
    }
   }
  },
@@ -33062,7 +33062,7 @@
   "text_hold": {
    "status": "pass",
    "checked": 177,
-   "min_margin_s": 0.51,
+   "min_margin_s": 0.1,
    "skipped": [],
    "violations": []
   },
@@ -33202,7 +33202,7 @@
   "dir": "/home/hatch/workspace/studio-work/kit-wt-e31/runtime/e31/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 201,
-  "fingerprint": "57bb06cf8683594dea48c8e1e0eb3fa1a4166f37eb1ed8cc2fdb859188cd4c92",
+  "fingerprint": "34f82594cb22e39e613fc81b71afea0804c83ce9e7bd383d9d50ef30dd0fa62a",
   "files": [
    {
     "name": "E31_01__final.jpg",
@@ -33230,15 +33230,15 @@
    },
    {
     "name": "E31_03__final.jpg",
-    "sha256": "13fb9a35507d70336729059685313e41810762431bad99813ae1e602c1cfacd5"
+    "sha256": "d96bf62cef9bb0df37be6afefda9756e770a071856bc81b8f452a1185b11c83c"
    },
    {
     "name": "E31_03__mid.jpg",
-    "sha256": "13fb9a35507d70336729059685313e41810762431bad99813ae1e602c1cfacd5"
+    "sha256": "d96bf62cef9bb0df37be6afefda9756e770a071856bc81b8f452a1185b11c83c"
    },
    {
     "name": "E31_03__start.jpg",
-    "sha256": "8a16d1d55fe3786085cd8b5f4a6c05ca4e8541926586bc49e757bca757851f3c"
+    "sha256": "a2e9645a594931620c3121da60cc589e24f9aa41b7cc00e2d662f1b9f4ebf43a"
    },
    {
     "name": "E31_04__final.jpg",
@@ -33294,7 +33294,7 @@
    },
    {
     "name": "E31_08__mid.jpg",
-    "sha256": "ef8059c9170a5cc16005ec2fde7f377a4157483385412043a1c2a098b7386d0b"
+    "sha256": "a7b035fca6e8210683a584d2a86d0b1eff5f3b74b3b4e2d4477631b9cb95e73a"
    },
    {
     "name": "E31_08__start.jpg",
@@ -33306,11 +33306,11 @@
    },
    {
     "name": "E31_09__mid.jpg",
-    "sha256": "3238a97296e5746d2d749033e4acaa7d5d7e63b2d4caf806b7dd633240f16fa3"
+    "sha256": "eb462cdfaf653be429b8528f84847e3e1f7fd12df591086dee4a338f5e944526"
    },
    {
     "name": "E31_09__start.jpg",
-    "sha256": "3238a97296e5746d2d749033e4acaa7d5d7e63b2d4caf806b7dd633240f16fa3"
+    "sha256": "eb462cdfaf653be429b8528f84847e3e1f7fd12df591086dee4a338f5e944526"
    },
    {
     "name": "E31_10__final.jpg",
@@ -33434,15 +33434,15 @@
    },
    {
     "name": "E31_20__final.jpg",
-    "sha256": "2ad431d8f7c3bb1394a4ba8bc43a0314c6c057762f8ef68f91ce00ab3afeacb0"
+    "sha256": "286323467cd817176a37b64a64f282a4659a9364690d2c0c4140aaf1a881c40d"
    },
    {
     "name": "E31_20__mid.jpg",
-    "sha256": "4dcdb8899095617938150acf5b8498af328420a5b7abebcf183423f882347390"
+    "sha256": "83005dece156f850d7e0686713303a836169888395f1a01e83693995266c3a65"
    },
    {
     "name": "E31_20__start.jpg",
-    "sha256": "23d2314840c31fae0e82c8ea7ab6a75f5a6a75df67a26c259b41a25886737cb3"
+    "sha256": "1aa25a01b36d88d0109c045f2afe1e74315a7e91c15709d4080bb67cd51fbe7b"
    },
    {
     "name": "E31_21__final.jpg",
@@ -34011,7 +34011,7 @@
   ]
  },
  "receipt": {
-  "run_id": "77047736ad66e0a7",
+  "run_id": "703bf71f915a9ec0",
   "tools": {
    "still_preflight.py": "1729081a1d9068fac9d629e862256731627a664f945f2648b6deee23e450d2e6",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -34035,7 +34035,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "f39f88be356cfb94cf4e42015ddccec1c04f5066",
+   "commit": "984327cece766ca736b768b51bd55de7c085487c",
    "dirty": true
   },
   "exit_status": "complete"
@@ -34056,8 +34056,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "2108a864c1706eccebd0eea4bc1f7e555b99b6a74c2db5a8eec622c74a06a19e",
- "tool_commit": "f39f88be356cfb94cf4e42015ddccec1c04f5066",
+ "inputs_sha256": "0e646b2be81b6eaf7197a349b055000f8df151843ce61c48bd99106ea39c7dd9",
+ "tool_commit": "984327cece766ca736b768b51bd55de7c085487c",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -34124,5 +34124,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "6ec327dd0868a1605673d835a5650cec68cb971a2de439f31075f6448720d768"
+ "record_sha256": "93e2cdeaa1cfce65a5cb4676dddc85371e3507e5580de9baab79416d81db8378"
 }

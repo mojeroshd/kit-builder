@@ -26,13 +26,13 @@
    "license_provenance": "own work",
    "source_page_url": "own-work",
    "subject": "G5 COMMUNIQU\u00c9 \u00b7 PARAGRAPH 18",
-   "sha256": "c53fe25e90ea4db716b1bdb49f41b6d25fba56d152f1bd8cb595945423391b31",
+   "sha256": "59a7af1ebeadfdfbc5db411ce96cf72a87fd9e531feda42c38828298cebf87d5",
    "text_block": {
-    "x0": 0.0565,
+    "x0": 0.0718,
     "y0": 0.0667,
     "x1": 0.9839,
-    "y1": 0.6927,
-    "lines": 19,
+    "y1": 0.695,
+    "lines": 18,
     "line_pitch": 0.03307,
     "line_pitch_x": 0.04677,
     "line_boxes": [
@@ -109,57 +109,50 @@
       0.4966
      ],
      [
-      0.0565,
-      0.508,
-      0.6621,
-      0.5308
+      0.0734,
+      0.5103,
+      0.5992,
+      0.5296
      ],
      [
-      0.0565,
-      0.545,
-      0.6621,
-      0.5604
+      0.0734,
+      0.5433,
+      0.5952,
+      0.5627
      ],
      [
-      0.0565,
-      0.5753,
-      0.6621,
-      0.577
+      0.0734,
+      0.5764,
+      0.5298,
+      0.5958
      ],
      [
-      0.0565,
-      0.5792,
-      0.6621,
-      0.5924
-     ],
-     [
-      0.0565,
-      0.6072,
+      0.0734,
+      0.6095,
       0.6758,
-      0.6283
+      0.6288
      ],
      [
-      0.0565,
-      0.6397,
-      0.6621,
-      0.6608
+      0.0734,
+      0.6425,
+      0.6137,
+      0.6619
      ],
      [
-      0.0565,
-      0.675,
-      0.6621,
-      0.6927
+      0.0734,
+      0.6756,
+      0.45,
+      0.695
      ]
     ],
-    "source_sha256": "c53fe25e90ea4db716b1bdb49f41b6d25fba56d152f1bd8cb595945423391b31",
+    "source_sha256": "59a7af1ebeadfdfbc5db411ce96cf72a87fd9e531feda42c38828298cebf87d5",
     "region": [
      0.0,
      0.0,
      1.0,
      1.0
     ],
-    "tool": "measure_text_block/2.11",
-    "furniture_px": 188268
+    "tool": "measure_text_block/2.11"
    }
   },
   "e31-c051": {
@@ -332,7 +325,7 @@
    "license_provenance": "own work",
    "source_page_url": "own-work",
    "subject": "FIVE CAPITALS \u00b7 ONE HOTEL",
-   "sha256": "60b3426911977528685fc13e8b1db4e96c494531fe291d9945041906d8157e77"
+   "sha256": "bf5b9a5ab2543ecd61c1e2fadcd237c2d202236c79977e09fe6d91b02abac6df"
   },
   "e31-c100": {
    "file": "c100.jpg",

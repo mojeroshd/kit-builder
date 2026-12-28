@@ -95,7 +95,7 @@ AF=[(35,-6),(32,10),(30,32),(22,38),(12,44),(0,40),(-15,40),(-30,32),(-35,20),(-
 SA=[(10,-77),(0,-80),(-10,-75),(-20,-70),(-35,-72),(-50,-73),(-55,-68),(-45,-65),(-30,-52),(-15,-39),(-5,-35),(5,-52),(10,-77)]
 AU=[(-12,132),(-15,145),(-25,153),(-38,147),(-35,138),(-32,129),(-35,118),(-25,113),(-15,125),(-12,132)]
 G5_PTS = make_basemap("map-g5.jpg",(-130,155,-15,75),
-    [("NEW YORK · USA",40.76,-73.97,-620,-120),("LONDON · UK",51.5,-0.12,-520,-140),("PARIS · FRANCE",48.85,2.35,-640,80),("BONN · W. GERMANY",50.73,7.1,90,-140),("TOKYO · JAPAN",35.68,139.69,-560,-180)],land=[NA,EU,AS,AF,SA,AU])
+    [("NEW YORK · USA",40.76,-73.97,-560,70),("LONDON · UK",51.5,-0.12,-375,-150),("PARIS · FRANCE",48.85,2.35,-332,70),("BONN · W. GERMANY",50.73,7.1,46,-110),("TOKYO · JAPAN",35.68,139.69,-487,-170)],land=[NA,EU,AS,AF,SA,AU])
 # own-work communique page (typeset from public G5 text, para 18 highlighted lines 14-17)
 def make_doc():
     W,H=1240,1754; im=Image.new("RGB",(W,H),(242,236,220)); d=ImageDraw.Draw(im)
@@ -107,7 +107,6 @@ def make_doc():
     lines=["ANNOUNCEMENT OF THE MINISTERS OF FINANCE","AND CENTRAL BANK GOVERNORS OF FRANCE,","GERMANY, JAPAN, THE UNITED KINGDOM,","AND THE UNITED STATES","Plaza Hotel, New York — 22 September 1985","","18. ... exchange rates should better","reflect fundamental economic conditions","than has been the case. They believe","that agreed policy actions must be","implemented and reinforced to improve","the fundamentals further. In view of","the present and prospective changes in","fundamentals, some further orderly","appreciation of the main non-dollar","currencies against the dollar is","desirable. They stand ready to cooperate","more closely to encourage this when","to do so would be helpful."]
     y=110
     for i,ln in enumerate(lines):
-        if i>=13: d.rectangle((70,y-6,820,y+52),fill=(250,220,120))
         d.text((90,y),ln,font=f1 if i<4 else f2,fill=(25,22,18)); y+=64 if i<4 else 58
     im.save(assets_dir/"doc-communique.jpg",quality=92)
 make_doc()
@@ -118,14 +117,14 @@ add(1,1,"PhotoCard","c002.jpg",title="THE PLAZA HOTEL",sub="NEW YORK · 22 SEPT 
 add(2,4,"KineticStatement",None,statement="NOT A SECRET TREATY",layout="chain",
     nodes=[("18 PARAGRAPHS","PUBLIC TEXT"),("5 STATEMENTS","ONE PER COUNTRY"),("NO TARGET","NO NUMBER NAMED")],
     anchors=[(3,"paragraphs"),(3,"statements"),(4,"target")],title="THE PUBLIC DOCUMENT")
-add(5,5,"DocPage","doc-communique.jpg",caption="G5 COMMUNIQUÉ · PARAGRAPH 18",passage=[14,17])
+add(5,5,"DocPage","doc-communique.jpg",caption="G5 COMMUNIQUÉ · PARAGRAPH 18",passage=[12,15])
 add(6,7,"AreaCompare",None,title="YEN PER DOLLAR",source="Federal Reserve H.10 via FRED",
     before=("SEP 1985",240,"240","C10"),after=("DEC 1987",121,"121","C10"))
 add(8,9,"PhotoCard","c051.jpg",title="TOKYO · THE BUBBLE YEARS",sub="CHEAP MONEY, RISING LAND")
 add(10,11,"PhotoCard","c053.jpg",title="THREE NUMBERS",sub="NONE IN THE PUBLIC TEXT")
 add(12,12,"NumberCard2",None,value="240",claim="C10",label="240 YEN PER DOLLAR",sync=(12,"forty"))
-add(13,14,"NumberCard2",None,value="121",claim="C10",label="121 · TWO YEARS LATER",sync=(13,"second"))
-add(15,15,"NumberCard2",None,value="2.5%",claim="C14",label="HOLD THOSE NUMBERS",sync=(15,"hold"))
+add(13,13,"NumberCard2",None,value="121",claim="C10",label="121 · TWO YEARS LATER",sync=(13,"second"))
+add(14,15,"NumberCard2",None,value="2.5%",claim="C14",label="HOLD THOSE NUMBERS",sync=(14,"third"))
 add(16,17,"AnimatedLineChart",None,title="TRADE-WEIGHTED DOLLAR INDEX",source="Cleveland Fed · 1980-Feb 1985",unit="",
     points=[(1980,"1980",100,"100","C04"),(1982,"1982",118,None,"C04"),(1984,"1984",138,None,"C04"),(1985,"FEB 85",159,"159","C04")])
 add(18,19,"PhotoCard","c044.jpg",title="PAUL VOLCKER",sub="TIGHT MONEY AT THE FED")
