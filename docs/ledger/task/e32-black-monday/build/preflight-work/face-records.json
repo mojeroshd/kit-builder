@@ -1,0 +1,702 @@
+{
+ "dispositions": [],
+ "records": {
+  "doc-fed-statement.jpg": {
+   "asset_sha256": "e4a36cdf880359a1329bd5aca049d0dceabb5494251dcb403641c673069dc82c",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "doc-fed-statement.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-100-deutsche-mark-1980-front.jpg": {
+   "asset_sha256": "bc3ea15e0600501d3ae168c321c65f246ea475289302835b780342401d7a7b16",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.8743,
+     "x0": 0.58462,
+     "x1": 0.76244,
+     "y0": 0.24466,
+     "y1": 0.70889
+    }
+   ],
+   "file": "e32-100-deutsche-mark-1980-front.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-brady-commission-report-cover-1988.jpg": {
+   "asset_sha256": "955a011e783725e233a0babe570f4092bd0317a8e52a0587eba8840b6ab9cd39",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-brady-commission-report-cover-1988.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-brady-fig1-dow-one-minute-chart.jpg": {
+   "asset_sha256": "1d5d6720ec9262c58a796ac01dcedcd92aa806ea3931d4db14bcb91b81a7e334",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-brady-fig1-dow-one-minute-chart.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-brady-fig23-dow-oct19-1987-chart.jpg": {
+   "asset_sha256": "07da196a5a002a5d26a7666e943aad594e1a47f2aac4f85680e6b75d5315c61f",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-brady-fig23-dow-oct19-1987-chart.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-brady-recommendations-circuit-breaker.jpg": {
+   "asset_sha256": "264b2d430a680dabd49db89def3342eff71ced9993951c02f34664624cb60cd0",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-brady-recommendations-circuit-breaker.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-chicago-board-of-trade-pit-1970.jpg": {
+   "asset_sha256": "61bfcc36b6ca8b723a9478b442034e384f2f99045bf994af689ca900c00007dc",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.7736,
+     "x0": 0.61397,
+     "x1": 0.62081,
+     "y0": 0.71773,
+     "y1": 0.73036
+    },
+    {
+     "score": 0.6041,
+     "x0": 0.68641,
+     "x1": 0.69871,
+     "y0": 0.64198,
+     "y1": 0.66421
+    }
+   ],
+   "file": "e32-chicago-board-of-trade-pit-1970.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 11
+  },
+  "e32-chicago-skyline-dusk.jpg": {
+   "asset_sha256": "00e255b4493ca9a5c0e6f312001b9c103386b60e00ac72f46ecf7c32fd3ba2ef",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-chicago-skyline-dusk.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-chicago-skyline-lakefront.jpg": {
+   "asset_sha256": "80647e9fcf91c4abb8da2c3e5213cf68c4bb401c54bf561f44e4382f229b32e8",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.6285,
+     "x0": 0.43979,
+     "x1": 0.4454,
+     "y0": 0.4351,
+     "y1": 0.44336
+    }
+   ],
+   "file": "e32-chicago-skyline-lakefront.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 2
+  },
+  "e32-computer-terminals-room.jpg": {
+   "asset_sha256": "2b1def0bb3c4614cff85b9fbb4d3df1712b9ae4c1ae694b440cfa04b0adf87ae",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-computer-terminals-room.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 1
+  },
+  "e32-federal-reserve-bank-chicago.jpg": {
+   "asset_sha256": "6f19dcb74bc9a1c7e89b8486576cde923847098a8820a71b1d1b11be213a7b31",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-federal-reserve-bank-chicago.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-hamilton-statue-treasury.jpg": {
+   "asset_sha256": "ef8000b5ce95c9f48511cdaf6cbfde8c7272da5465839ebe3d893ebfbb7755df",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.868,
+     "x0": 0.40029,
+     "x1": 0.41993,
+     "y0": 0.46598,
+     "y1": 0.48575
+    }
+   ],
+   "file": "e32-hamilton-statue-treasury.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-lexis-terminal-1975.jpg": {
+   "asset_sha256": "e1e348e71c41e9ca81fa9721e6d5d4c5d7420019028376134f63051ea3b41b0c",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-lexis-terminal-1975.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 1
+  },
+  "e32-louvre-paris-1890.jpg": {
+   "asset_sha256": "6c701c634d37314420b93faca71f8f45bc37f13d2841f2e3e86c3134c0dd81ff",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.6246,
+     "x0": 0.64847,
+     "x1": 0.65599,
+     "y0": 0.72798,
+     "y1": 0.74054
+    },
+    {
+     "score": 0.6142,
+     "x0": 0.60791,
+     "x1": 0.61567,
+     "y0": 0.75419,
+     "y1": 0.76658
+    }
+   ],
+   "file": "e32-louvre-paris-1890.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": "face_none",
+   "review_band": 2
+  },
+  "e32-man-computer-terminal-1976.jpg": {
+   "asset_sha256": "656f0b7459de2e984a04227611cf009e3e1e9375f24e3cbfbbab9da8360c1834",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.756,
+     "x0": 0.49159,
+     "x1": 0.64397,
+     "y0": 0.2126,
+     "y1": 0.53442
+    }
+   ],
+   "file": "e32-man-computer-terminal-1976.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-manhattan-brooklyn-bridge-1983.jpg": {
+   "asset_sha256": "ee55704db3bff286ca594c8b6e6d48853b62228b0d2dad6ea83c2f9f27437dd9",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-manhattan-brooklyn-bridge-1983.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-manhattan-silhouette-1983.jpg": {
+   "asset_sha256": "cc754cc4f52890b416c5daa98091202779f7c3d08305bb227e4c1c03bdea3f3f",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-manhattan-silhouette-1983.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 1
+  },
+  "e32-nyse-telephone-operator-1928.jpg": {
+   "asset_sha256": "fa6889e22ed1b437b671fce63be4b185279a4ed51b2d55a4e7dd08702cb2fa89",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9009,
+     "x0": 0.37331,
+     "x1": 0.43256,
+     "y0": 0.37164,
+     "y1": 0.4372
+    }
+   ],
+   "file": "e32-nyse-telephone-operator-1928.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-nyse-trading-floor-modern.jpg": {
+   "asset_sha256": "029df6cc7a241bc9323eca03324cb26ca385ac1ebd0a3af194bad8f94e638ccb",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.7896,
+     "x0": 0.68822,
+     "x1": 0.69963,
+     "y0": 0.79247,
+     "y1": 0.81265
+    },
+    {
+     "score": 0.7326,
+     "x0": 0.52031,
+     "x1": 0.53112,
+     "y0": 0.84006,
+     "y1": 0.86611
+    },
+    {
+     "score": 0.7024,
+     "x0": 0.52924,
+     "x1": 0.54028,
+     "y0": 0.80895,
+     "y1": 0.8275
+    },
+    {
+     "score": 0.5947,
+     "x0": 0.53795,
+     "x1": 0.5502,
+     "y0": 0.83333,
+     "y1": 0.85432
+    },
+    {
+     "score": 0.5616,
+     "x0": 0.73043,
+     "x1": 0.74063,
+     "y0": 0.8194,
+     "y1": 0.83672
+    },
+    {
+     "score": 0.5534,
+     "x0": 0.55165,
+     "x1": 0.56333,
+     "y0": 0.84422,
+     "y1": 0.86584
+    },
+    {
+     "score": 0.504,
+     "x0": 0.64989,
+     "x1": 0.66505,
+     "y0": 0.84062,
+     "y1": 0.86721
+    },
+    {
+     "score": 0.5036,
+     "x0": 0.53303,
+     "x1": 0.53891,
+     "y0": 0.59696,
+     "y1": 0.60759
+    }
+   ],
+   "file": "e32-nyse-trading-floor-modern.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 37
+  },
+  "e32-reagan-economic-briefing-1988-02-10.jpg": {
+   "asset_sha256": "f11966ee0dad8e399435de70bcee50eca0ac649b86d82aa93c29fbbb2f43482b",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9295,
+     "x0": 0.58698,
+     "x1": 0.6123,
+     "y0": 0.28139,
+     "y1": 0.33175
+    },
+    {
+     "score": 0.8814,
+     "x0": 0.77599,
+     "x1": 0.80638,
+     "y0": 0.27124,
+     "y1": 0.32776
+    },
+    {
+     "score": 0.8613,
+     "x0": 0.07495,
+     "x1": 0.10827,
+     "y0": 0.40853,
+     "y1": 0.47451
+    },
+    {
+     "score": 0.85,
+     "x0": 0.21335,
+     "x1": 0.23199,
+     "y0": 0.13822,
+     "y1": 0.17543
+    },
+    {
+     "score": 0.841,
+     "x0": 0.28127,
+     "x1": 0.31119,
+     "y0": 0.36296,
+     "y1": 0.42029
+    },
+    {
+     "score": 0.7983,
+     "x0": 0.85865,
+     "x1": 0.8964,
+     "y0": 0.41664,
+     "y1": 0.48834
+    },
+    {
+     "score": 0.5858,
+     "x0": 0.70186,
+     "x1": 0.74951,
+     "y0": 0.52013,
+     "y1": 0.61187
+    },
+    {
+     "score": 0.5252,
+     "x0": 0.04198,
+     "x1": 0.06703,
+     "y0": 0.09998,
+     "y1": 0.14245
+    },
+    {
+     "score": 0.5146,
+     "x0": 0.93904,
+     "x1": 0.96854,
+     "y0": 0.29666,
+     "y1": 0.35915
+    }
+   ],
+   "file": "e32-reagan-economic-briefing-1988-02-10.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 10
+  },
+  "e32-reagan-economic-meeting-1987-10-20.jpg": {
+   "asset_sha256": "4b37926f7ae6ff839c5ea552e718819d82bc4248f965fa60647341fb56fa3d6d",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9057,
+     "x0": 0.54546,
+     "x1": 0.58515,
+     "y0": 0.39553,
+     "y1": 0.46754
+    },
+    {
+     "score": 0.8981,
+     "x0": 0.13128,
+     "x1": 0.17292,
+     "y0": 0.3882,
+     "y1": 0.46924
+    },
+    {
+     "score": 0.822,
+     "x0": 0.84848,
+     "x1": 0.89314,
+     "y0": 0.4611,
+     "y1": 0.54073
+    },
+    {
+     "score": 0.7083,
+     "x0": 0.30036,
+     "x1": 0.34571,
+     "y0": 0.1991,
+     "y1": 0.29141
+    },
+    {
+     "score": 0.5238,
+     "x0": 0.65515,
+     "x1": 0.66855,
+     "y0": 0.5182,
+     "y1": 0.54329
+    }
+   ],
+   "file": "e32-reagan-economic-meeting-1987-10-20.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 5
+  },
+  "e32-treasury-building-aerial.jpg": {
+   "asset_sha256": "a8b2cb11ae78ce987ac9d3e3e028b6ae5c7dd15c1ee24e8a23969f4af935f85c",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-treasury-building-aerial.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-us-capitol.jpg": {
+   "asset_sha256": "e10971d5566cb81c322f8618f573eff5eef50c96d85eaaf52babd00d86eca6bd",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-us-capitol.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-wall-street-federal-hall.jpg": {
+   "asset_sha256": "bf2fedc468afd5605ee573ab3a5f2a6cfeb5d27bb8931283a28f55f490b3721b",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.8603,
+     "x0": 0.62195,
+     "x1": 0.63495,
+     "y0": 0.89291,
+     "y1": 0.90395
+    },
+    {
+     "score": 0.7318,
+     "x0": 0.10231,
+     "x1": 0.11611,
+     "y0": 0.88551,
+     "y1": 0.89806
+    },
+    {
+     "score": 0.7292,
+     "x0": 0.55939,
+     "x1": 0.56421,
+     "y0": 0.89649,
+     "y1": 0.90119
+    },
+    {
+     "score": 0.7239,
+     "x0": 0.48285,
+     "x1": 0.49053,
+     "y0": 0.89603,
+     "y1": 0.90295
+    },
+    {
+     "score": 0.7173,
+     "x0": 0.59744,
+     "x1": 0.60288,
+     "y0": 0.90174,
+     "y1": 0.9073
+    },
+    {
+     "score": 0.713,
+     "x0": 0.31616,
+     "x1": 0.32283,
+     "y0": 0.89815,
+     "y1": 0.90453
+    },
+    {
+     "score": 0.7109,
+     "x0": 0.0586,
+     "x1": 0.07289,
+     "y0": 0.89886,
+     "y1": 0.91167
+    },
+    {
+     "score": 0.7047,
+     "x0": 0.58486,
+     "x1": 0.59045,
+     "y0": 0.90293,
+     "y1": 0.90865
+    },
+    {
+     "score": 0.7016,
+     "x0": 0.45393,
+     "x1": 0.45978,
+     "y0": 0.89477,
+     "y1": 0.90039
+    },
+    {
+     "score": 0.6845,
+     "x0": 0.60482,
+     "x1": 0.61007,
+     "y0": 0.89669,
+     "y1": 0.90184
+    },
+    {
+     "score": 0.6835,
+     "x0": 0.54887,
+     "x1": 0.55452,
+     "y0": 0.89986,
+     "y1": 0.90532
+    },
+    {
+     "score": 0.6819,
+     "x0": 0.36363,
+     "x1": 0.37083,
+     "y0": 0.89987,
+     "y1": 0.90659
+    },
+    {
+     "score": 0.6517,
+     "x0": 0.584,
+     "x1": 0.5883,
+     "y0": 0.89373,
+     "y1": 0.89784
+    },
+    {
+     "score": 0.6376,
+     "x0": 0.29165,
+     "x1": 0.30111,
+     "y0": 0.89511,
+     "y1": 0.90342
+    },
+    {
+     "score": 0.6251,
+     "x0": 0.59667,
+     "x1": 0.60114,
+     "y0": 0.89179,
+     "y1": 0.89602
+    },
+    {
+     "score": 0.6148,
+     "x0": 0.71549,
+     "x1": 0.72208,
+     "y0": 0.86714,
+     "y1": 0.87345
+    },
+    {
+     "score": 0.5944,
+     "x0": 0.5767,
+     "x1": 0.58118,
+     "y0": 0.89384,
+     "y1": 0.89827
+    },
+    {
+     "score": 0.5887,
+     "x0": 0.58075,
+     "x1": 0.58525,
+     "y0": 0.89361,
+     "y1": 0.8979
+    },
+    {
+     "score": 0.5672,
+     "x0": 0.67281,
+     "x1": 0.6773,
+     "y0": 0.90126,
+     "y1": 0.9059
+    },
+    {
+     "score": 0.5506,
+     "x0": 0.03547,
+     "x1": 0.04737,
+     "y0": 0.89988,
+     "y1": 0.91025
+    },
+    {
+     "score": 0.5492,
+     "x0": 0.60002,
+     "x1": 0.60557,
+     "y0": 0.89859,
+     "y1": 0.90409
+    },
+    {
+     "score": 0.5077,
+     "x0": 0.46967,
+     "x1": 0.47578,
+     "y0": 0.90019,
+     "y1": 0.90626
+    },
+    {
+     "score": 0.5067,
+     "x0": 0.51951,
+     "x1": 0.52604,
+     "y0": 0.8946,
+     "y1": 0.90272
+    },
+    {
+     "score": 0.5064,
+     "x0": 0.53312,
+     "x1": 0.53879,
+     "y0": 0.90327,
+     "y1": 0.90887
+    },
+    {
+     "score": 0.5009,
+     "x0": 0.62768,
+     "x1": 0.63243,
+     "y0": 0.89374,
+     "y1": 0.89864
+    }
+   ],
+   "file": "e32-wall-street-federal-hall.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 17
+  },
+  "e32-washington-statue-wall-street.jpg": {
+   "asset_sha256": "7477a33ccb1c5d27e57679bbd3d87c87e75af99b4a18070fc514b1988427feee",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.83,
+     "x0": 0.50552,
+     "x1": 0.56108,
+     "y0": 0.13249,
+     "y1": 0.19147
+    }
+   ],
+   "file": "e32-washington-statue-wall-street.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e32-white-house-dusk-aerial.jpg": {
+   "asset_sha256": "96c1c0758904e0c9c52166ae2ef0dce4337e295472916f7f2454af97a36eda3b",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.7165,
+     "x0": 0.122,
+     "x1": 0.12989,
+     "y0": 0.60441,
+     "y1": 0.61685
+    }
+   ],
+   "file": "e32-white-house-dusk-aerial.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 3
+  },
+  "e32-white-house-front.jpg": {
+   "asset_sha256": "21f5e09352f9a1ddcdcac00e16be8f7e0cd4da586523a12c5c998fdb4ffaf50f",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.6391,
+     "x0": 0.56891,
+     "x1": 0.59107,
+     "y0": 0.72092,
+     "y1": 0.76084
+    }
+   ],
+   "file": "e32-white-house-front.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 3
+  },
+  "e32-world-trade-center-aerial.jpg": {
+   "asset_sha256": "1e00488d325bf2045779de56bf70ca8b1234a2dd17accdfbc9d7cbeb07ba31b8",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-world-trade-center-aerial.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 1
+  },
+  "e32-world-trade-center-skyline.jpg": {
+   "asset_sha256": "eee5425c4feaa2346cc9c2ca5155a8b899e3379b2a0fb7007432127936f34faf",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e32-world-trade-center-skyline.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 1
+  },
+  "map-chi-ny.jpg": {
+   "asset_sha256": "4b65c89b0e13bbffbed0a0e5226ca3fcb121f5816535c68e610a58505c6869a9",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "map-chi-ny.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  }
+ }
+}

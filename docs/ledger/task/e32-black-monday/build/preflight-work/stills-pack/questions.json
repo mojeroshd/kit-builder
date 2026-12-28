@@ -1,0 +1,183 @@
+{
+ "questions": [
+  {
+   "qid": "Q-E32_02",
+   "shot_id": "E32_02",
+   "template": "AreaCompare",
+   "key_still": "E32_02__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "DOW JONES · ONE DAY",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E32_03",
+   "shot_id": "E32_03",
+   "template": "NumberCard2",
+   "key_still": "E32_03__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "-22.6%",
+    "line": "LOSS · ONE SESSION"
+   }
+  },
+  {
+   "qid": "Q-E32_08",
+   "shot_id": "E32_08",
+   "template": "AnimatedLineChart",
+   "key_still": "E32_08__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "DOW JONES · THE CLIMB",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E32_15",
+   "shot_id": "E32_15",
+   "template": "NumberCard2",
+   "key_still": "E32_15__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "0",
+    "line": "INSURER PROMISED NOTHING"
+   }
+  },
+  {
+   "qid": "Q-E32_16",
+   "shot_id": "E32_16",
+   "template": "AreaCompare",
+   "key_still": "E32_16__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "MORE THAN THE FALL",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E32_18",
+   "shot_id": "E32_18",
+   "template": "AreaCompare",
+   "key_still": "E32_18__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "UNDER THE STRATEGIES",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E32_19",
+   "shot_id": "E32_19",
+   "template": "NumberCard2",
+   "key_still": "E32_19__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "20%",
+    "line": "MORE THAN 20% SOLD"
+   }
+  },
+  {
+   "qid": "Q-E32_22",
+   "shot_id": "E32_22",
+   "template": "BarChart",
+   "key_still": "E32_22__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "TRADE DEFICIT · AUGUST",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E32_24",
+   "shot_id": "E32_24",
+   "template": "AnimatedLineChart",
+   "key_still": "E32_24__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "DOW · THREE DAYS",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E32_30",
+   "shot_id": "E32_30",
+   "template": "NumberCard2",
+   "key_still": "E32_30__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "95",
+    "line": "STOCKS NOT OPENED"
+   }
+  },
+  {
+   "qid": "Q-E32_32",
+   "shot_id": "E32_32",
+   "template": "MapShot",
+   "key_still": "E32_32__final.jpg",
+   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
+   "expected": {
+    "title": "CHICAGO · NEW YORK",
+    "narration": [
+     "That gap pulled in index arbitrageurs, traders who profit when two prices for the same thing disagree.",
+     "They bought the cheap futures in Chicago and sold the underlying shares in New York."
+    ]
+   }
+  },
+  {
+   "qid": "Q-E32_34",
+   "shot_id": "E32_34",
+   "template": "AreaCompare",
+   "key_still": "E32_34__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "INSURERS SOLD",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E32_35",
+   "shot_id": "E32_35",
+   "template": "NumberCard2",
+   "key_still": "E32_35__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "604M",
+    "line": "SHARES · RECORD VOLUME"
+   }
+  },
+  {
+   "qid": "Q-E32_37",
+   "shot_id": "E32_37",
+   "template": "BarChart",
+   "key_still": "E32_37__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "TUESDAY · CASH DUE",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E32_43",
+   "shot_id": "E32_43",
+   "template": "AnimatedLineChart",
+   "key_still": "E32_43__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "DOW · THE REBOUND",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E32_49",
+   "shot_id": "E32_49",
+   "template": "AreaCompare",
+   "key_still": "E32_49__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "EXPANSION CONTINUED",
+    "values": []
+   }
+  }
+ ]
+}

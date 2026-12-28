@@ -1,0 +1,2679 @@
+{
+ "episode": "E32",
+ "fps": 30,
+ "director_pass": {
+  "chapters": [
+   {
+    "title": "The hook",
+    "question": "Who would buy?",
+    "hero_shot": "E32_01"
+   },
+   {
+    "title": "The loop",
+    "question": "How did selling feed itself?",
+    "hero_shot": "E32_30"
+   },
+   {
+    "title": "The morning after",
+    "question": "Would payment hold?",
+    "hero_shot": "E32_40"
+   }
+  ],
+  "seam": {
+   "shot_id": "E32_21",
+   "hold_s": 1.62
+  }
+ },
+ "timing_status": "master 565.87s; seam 234.78-236.4s; silent EndCard after last spoken word",
+ "shots": [
+  {
+   "shot_id": "E32_01",
+   "start": 0.0,
+   "end": 11.32,
+   "duration_s": 11.32,
+   "narration": {
+    "cue_id": "E32_001",
+    "cue_ids": [
+     "E32_001",
+     "E32_002"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.0
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 10
+    },
+    "card": {
+     "title": "BLACK MONDAY",
+     "subline": "19 OCTOBER 1987",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.32
+    }
+   },
+   "asset_id": "e32-wall-street-highsmith",
+   "asset": {
+    "file": "e32-wall-street-federal-hall.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_02",
+   "start": 11.32,
+   "end": 23.02,
+   "duration_s": 11.7,
+   "narration": {
+    "cue_id": "E32_003",
+    "cue_ids": [
+     "E32_003"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "16 OCT",
+      "value": 2247,
+      "valueText": "2,247",
+      "claim": "C02"
+     },
+     "after": {
+      "label": "19 OCT",
+      "value": 1739,
+      "valueText": "1,739",
+      "claim": "C02"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.7
+    },
+    "source": "Federal Reserve History",
+    "title": {
+     "text": "DOW JONES \u00b7 ONE DAY",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.7
+    }
+   }
+  },
+  {
+   "shot_id": "E32_03",
+   "start": 23.02,
+   "end": 30.22,
+   "duration_s": 7.2,
+   "narration": {
+    "cue_id": "E32_004",
+    "cue_ids": [
+     "E32_004"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "LOSS \u00b7 ONE SESSION",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.2
+    },
+    "value": {
+     "text": "-22.6%",
+     "claim": "C01",
+     "reveal": [
+      0.38,
+      0.58
+     ],
+     "out": 7.2,
+     "sync": {
+      "cue": "E32_004",
+      "word": "loss"
+     }
+    },
+    "label": {
+     "text": "LOSS \u00b7 ONE SESSION",
+     "reveal": [
+      0.38,
+      0.58
+     ],
+     "out": 7.2
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E32_04",
+   "start": 30.22,
+   "end": 47.54,
+   "duration_s": 17.32,
+   "narration": {
+    "cue_id": "E32_005",
+    "cue_ids": [
+     "E32_005",
+     "E32_006",
+     "E32_007",
+     "E32_008"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "HUMAN-CODED RULES",
+     "groups": [
+      {
+       "text": "HUMAN-CODED RULES",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      16.92
+     ],
+     "out": 17.32,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "WHAT THE BOTS WERE",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "HUMAN-CODED",
+       "sub": "HUMAN RULES",
+       "icon": "bank"
+      },
+      {
+       "text": "RULE-BASED",
+       "sub": "INSURANCE MODELS",
+       "icon": "bank"
+      },
+      {
+       "text": "PEOPLE SOLD IT",
+       "sub": "APPROVED ORDERS",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      8.3,
+      9.38,
+      12.38
+     ],
+     "step_anchors": [
+      {
+       "cue": "E32_007",
+       "word": "human-coded",
+       "onset_s": 8.3
+      },
+      {
+       "cue": "E32_007",
+       "word": "rule-based",
+       "onset_s": 9.38
+      },
+      {
+       "cue": "E32_008",
+       "word": "People",
+       "onset_s": 12.38
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 9.38
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 12.38
+      }
+     ],
+     "out": 17.32
+    }
+   }
+  },
+  {
+   "shot_id": "E32_05",
+   "start": 47.54,
+   "end": 51.78,
+   "duration_s": 4.24,
+   "narration": {
+    "cue_id": "E32_009",
+    "cue_ids": [
+     "E32_009"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.15
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "THE MODELS",
+     "subline": "SELL MORE AS PRICES FELL",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.24
+    }
+   },
+   "asset_id": "e32-terminals-wssc-highsmith",
+   "asset": {
+    "file": "e32-computer-terminals-room.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_06",
+   "start": 51.78,
+   "end": 65.82,
+   "duration_s": 14.04,
+   "narration": {
+    "cue_id": "E32_010",
+    "cue_ids": [
+     "E32_010",
+     "E32_011",
+     "E32_012"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "band_none": "whole document/chart page shown as evidence, no passage highlight",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -7,
+     "txTo": 7,
+     "tyFrom": 0,
+     "tyTo": 10
+    },
+    "caption": {
+     "text": "THE HONEST LIMIT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 14.04
+    }
+   },
+   "asset_id": "e32-brady-fig1-dow-chart",
+   "asset": {
+    "file": "e32-brady-fig1-dow-one-minute-chart.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_07",
+   "start": 65.82,
+   "end": 81.86,
+   "duration_s": 16.04,
+   "narration": {
+    "cue_id": "E32_013",
+    "cue_ids": [
+     "E32_013",
+     "E32_014",
+     "E32_015"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "ALWAYS A BUYER?",
+     "subline": "PRICE \u00b7 RULES \u00b7 CASH",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 16.04
+    }
+   },
+   "asset_id": "e32-white-house-dusk-highsmith",
+   "asset": {
+    "file": "e32-white-house-dusk-aerial.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_08",
+   "start": 81.86,
+   "end": 89.22,
+   "duration_s": 7.36,
+   "narration": {
+    "cue_id": "E32_016",
+    "cue_ids": [
+     "E32_016",
+     "E32_017"
+    ]
+   },
+   "template": "AnimatedLineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "x": 1982,
+       "label": "1982",
+       "value": 800,
+       "valueText": "800",
+       "claim": "C06"
+      },
+      {
+       "x": 1985,
+       "label": "1985",
+       "value": 1546,
+       "claim": "C06"
+      },
+      {
+       "x": 1987,
+       "label": "AUG 87",
+       "value": 2722,
+       "valueText": "2,722",
+       "claim": "C07"
+      }
+     ],
+     "unit": "",
+     "reveal": [
+      0.1,
+      5.06
+     ],
+     "out": 7.36
+    },
+    "source": "Brady Report \u00b7 Dow close",
+    "title": {
+     "text": "DOW JONES \u00b7 THE CLIMB",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.36
+    }
+   }
+  },
+  {
+   "shot_id": "E32_09",
+   "start": 89.22,
+   "end": 100.38,
+   "duration_s": 11.16,
+   "narration": {
+    "cue_id": "E32_018",
+    "cue_ids": [
+     "E32_018",
+     "E32_019"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.52,
+     "y": 0.18
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "THE LONG EXPANSION",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 11.16
+    }
+   },
+   "asset_id": "e32-reagan-briefing-1988",
+   "asset": {
+    "file": "e32-reagan-economic-briefing-1988-02-10.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_10",
+   "start": 100.38,
+   "end": 114.48,
+   "duration_s": 14.1,
+   "narration": {
+    "cue_id": "E32_020",
+    "cue_ids": [
+     "E32_020",
+     "E32_021",
+     "E32_022"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "2,722 \u00b7 THE PEAK",
+     "subline": "25 AUGUST 1987",
+     "claim": "C07",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 14.1
+    }
+   },
+   "asset_id": "e32-wtc-skyline-highsmith",
+   "asset": {
+    "file": "e32-world-trade-center-skyline.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_11",
+   "start": 114.48,
+   "end": 129.99,
+   "duration_s": 15.51,
+   "narration": {
+    "cue_id": "E32_023",
+    "cue_ids": [
+     "E32_023",
+     "E32_024",
+     "E32_025"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.05
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -7,
+     "txTo": 7,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "GROUND SHIFTING",
+     "subline": "RATES UP \u00b7 DOLLAR WEAK",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 15.51
+    }
+   },
+   "asset_id": "e32-treasury-aerial-highsmith",
+   "asset": {
+    "file": "e32-treasury-building-aerial.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_12",
+   "start": 129.99,
+   "end": 139.25,
+   "duration_s": 9.26,
+   "narration": {
+    "cue_id": "E32_026",
+    "cue_ids": [
+     "E32_026",
+     "E32_027"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "FOREIGN MONEY",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.26
+    }
+   },
+   "asset_id": "e32-wtc-aerial-highsmith",
+   "asset": {
+    "file": "e32-world-trade-center-aerial.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_13",
+   "start": 139.25,
+   "end": 150.71,
+   "duration_s": 11.46,
+   "narration": {
+    "cue_id": "E32_028",
+    "cue_ids": [
+     "E32_028",
+     "E32_029",
+     "E32_030",
+     "E32_031"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.15
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "LESS ROOM",
+     "subline": "FOR BAD NEWS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.46
+    }
+   },
+   "asset_id": "e32-reagan-meeting-1987-10-20",
+   "asset": {
+    "file": "e32-reagan-economic-meeting-1987-10-20.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_14",
+   "start": 150.71,
+   "end": 162.11,
+   "duration_s": 11.4,
+   "narration": {
+    "cue_id": "E32_032",
+    "cue_ids": [
+     "E32_032",
+     "E32_033"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.62,
+     "y": 0.2
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "INSURANCE MODELS",
+     "subline": "LELAND \u00b7 RUBINSTEIN",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.4
+    }
+   },
+   "asset_id": "e32-terminal-man-1976",
+   "asset": {
+    "file": "e32-man-computer-terminal-1976.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_15",
+   "start": 162.11,
+   "end": 172.05,
+   "duration_s": 9.94,
+   "narration": {
+    "cue_id": "E32_034",
+    "cue_ids": [
+     "E32_034",
+     "E32_035",
+     "E32_036"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "INSURER PROMISED NOTHING",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 9.94
+    },
+    "value": {
+     "text": "0",
+     "claim": "C04",
+     "reveal": [
+      2.977,
+      3.18
+     ],
+     "out": 9.94,
+     "sync": {
+      "cue": "E32_035",
+      "word": "insurer"
+     }
+    },
+    "label": {
+     "text": "INSURER PROMISED NOTHING",
+     "reveal": [
+      2.977,
+      3.18
+     ],
+     "out": 9.94
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E32_16",
+   "start": 172.05,
+   "end": 178.63,
+   "duration_s": 6.58,
+   "narration": {
+    "cue_id": "E32_037",
+    "cue_ids": [
+     "E32_037",
+     "E32_038"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "MARKET FALL",
+      "value": 10,
+      "valueText": "10%",
+      "claim": "C11"
+     },
+     "after": {
+      "label": "MORE THAN 20% SOLD",
+      "value": 20,
+      "valueText": "20%",
+      "claim": "C11"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.58
+    },
+    "source": "Brady Report \u00b7 model rule",
+    "title": {
+     "text": "MORE THAN THE FALL",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.58
+    }
+   }
+  },
+  {
+   "shot_id": "E32_17",
+   "start": 178.63,
+   "end": 189.97,
+   "duration_s": 11.34,
+   "narration": {
+    "cue_id": "E32_039",
+    "cue_ids": [
+     "E32_039",
+     "E32_040"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "SOLD IN CHICAGO",
+     "subline": "INDEX FUTURES \u00b7 S&P 500",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.34
+    }
+   },
+   "asset_id": "e32-cbot-pit-1970-usda",
+   "asset": {
+    "file": "e32-chicago-board-of-trade-pit-1970.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_18",
+   "start": 189.97,
+   "end": 197.03,
+   "duration_s": 7.06,
+   "narration": {
+    "cue_id": "E32_041",
+    "cue_ids": [
+     "E32_041"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "LOW EST",
+      "value": 60,
+      "valueText": "$60B",
+      "claim": "C10"
+     },
+     "after": {
+      "label": "HIGH EST",
+      "value": 90,
+      "valueText": "$90B",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.06
+    },
+    "source": "Brady Report \u00b7 Oct 1987",
+    "title": {
+     "text": "UNDER THE STRATEGIES",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.06
+    }
+   }
+  },
+  {
+   "shot_id": "E32_19",
+   "start": 197.03,
+   "end": 207.19,
+   "duration_s": 10.16,
+   "narration": {
+    "cue_id": "E32_042",
+    "cue_ids": [
+     "E32_042",
+     "E32_043",
+     "E32_044"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "MORE THAN 20% SOLD",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.16
+    },
+    "value": {
+     "text": "20%",
+     "claim": "C11",
+     "reveal": [
+      1.557,
+      1.76
+     ],
+     "out": 10.16,
+     "sync": {
+      "cue": "E32_042",
+      "word": "more"
+     }
+    },
+    "label": {
+     "text": "MORE THAN 20% SOLD",
+     "reveal": [
+      1.557,
+      1.76
+     ],
+     "out": 10.16
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.3
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -7,
+     "txTo": 7,
+     "tyFrom": 0,
+     "tyTo": 10
+    }
+   }
+  },
+  {
+   "shot_id": "E32_20",
+   "start": 207.19,
+   "end": 218.29,
+   "duration_s": 11.1,
+   "narration": {
+    "cue_id": "E32_045",
+    "cue_ids": [
+     "E32_045",
+     "E32_046",
+     "E32_047"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "band_none": "whole document/chart page shown as evidence, no passage highlight",
+    "focal": {
+     "x": 0.5,
+     "y": 0.15
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "HIDDEN ASSUMPTION",
+     "subline": "SELL AT SCREEN PRICES",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.1
+    }
+   },
+   "asset_id": "e32-brady-oct19-chart",
+   "asset": {
+    "file": "e32-brady-fig23-dow-oct19-1987-chart.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_21",
+   "start": 218.29,
+   "end": 236.4,
+   "duration_s": 18.11,
+   "narration": {
+    "cue_id": "E32_048",
+    "cue_ids": [
+     "E32_048",
+     "E32_049",
+     "E32_050"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.25
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "SAME EXIT",
+     "reveal": [
+      5.2,
+      5.6
+     ],
+     "out": 18.11
+    }
+   },
+   "asset_id": "e32-nyse-telephone-booth-1928",
+   "asset": {
+    "file": "e32-nyse-telephone-operator-1928.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_22",
+   "start": 236.4,
+   "end": 249.36,
+   "duration_s": 12.96,
+   "narration": {
+    "cue_id": "E32_051",
+    "cue_ids": [
+     "E32_051",
+     "E32_052"
+    ]
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "DEFICIT",
+       "value": 15.7,
+       "valueText": "$15.7B",
+       "claim": "C13"
+      },
+      {
+       "label": "STRATEGIES",
+       "value": 90,
+       "valueText": "$90B",
+       "claim": "C10"
+      }
+     ],
+     "highlight": "DEFICIT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 12.96
+    },
+    "source": "Brady Report",
+    "title": {
+     "text": "TRADE DEFICIT \u00b7 AUGUST",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.96
+    }
+   }
+  },
+  {
+   "shot_id": "E32_23",
+   "start": 249.36,
+   "end": 257.6,
+   "duration_s": 8.24,
+   "narration": {
+    "cue_id": "E32_053",
+    "cue_ids": [
+     "E32_053"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "TAKEOVER TAX",
+     "subline": "CONGRESS \u00b7 14 OCTOBER",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.24
+    }
+   },
+   "asset_id": "e32-white-house-front-highsmith",
+   "asset": {
+    "file": "e32-white-house-front.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_24",
+   "start": 257.6,
+   "end": 270.88,
+   "duration_s": 13.28,
+   "narration": {
+    "cue_id": "E32_054",
+    "cue_ids": [
+     "E32_054",
+     "E32_055"
+    ]
+   },
+   "template": "AnimatedLineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "x": 0,
+       "label": "13 OCT",
+       "value": 2507,
+       "valueText": "2,507",
+       "claim": "C13"
+      },
+      {
+       "x": 1,
+       "label": "14 OCT",
+       "value": 2412,
+       "claim": "C13"
+      },
+      {
+       "x": 2,
+       "label": "15 OCT",
+       "value": 2354,
+       "claim": "C13"
+      },
+      {
+       "x": 3,
+       "label": "16 OCT",
+       "value": 2247,
+       "valueText": "2,247",
+       "claim": "C13"
+      }
+     ],
+     "unit": "",
+     "reveal": [
+      0.1,
+      10.98
+     ],
+     "out": 13.28
+    },
+    "source": "Brady Report \u00b7 points",
+    "title": {
+     "text": "DOW \u00b7 THREE DAYS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 13.28
+    }
+   }
+  },
+  {
+   "shot_id": "E32_25",
+   "start": 270.88,
+   "end": 280.08,
+   "duration_s": 9.2,
+   "narration": {
+    "cue_id": "E32_056",
+    "cue_ids": [
+     "E32_056",
+     "E32_057"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "band_none": "whole document/chart page shown as evidence, no passage highlight",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "BUNDESBANK",
+     "subline": "RAISING RATES",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.2
+    }
+   },
+   "asset_id": "e32-dm100-1980",
+   "asset": {
+    "file": "e32-100-deutsche-mark-1980-front.jpg"
+   },
+   "credit": "CC BY"
+  },
+  {
+   "shot_id": "E32_26",
+   "start": 280.08,
+   "end": 294.48,
+   "duration_s": 14.4,
+   "narration": {
+    "cue_id": "E32_058",
+    "cue_ids": [
+     "E32_058",
+     "E32_059"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "JAMES BAKER",
+     "subline": "TREASURY SECRETARY",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 14.4
+    }
+   },
+   "asset_id": "e32-hamilton-treasury-highsmith",
+   "asset": {
+    "file": "e32-hamilton-statue-treasury.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_27",
+   "start": 294.48,
+   "end": 305.04,
+   "duration_s": 10.56,
+   "narration": {
+    "cue_id": "E32_060",
+    "cue_ids": [
+     "E32_060",
+     "E32_061"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.22,
+     "y": 0.2
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "MORE SELLING",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.56
+    }
+   },
+   "asset_id": "e32-capitol-highsmith",
+   "asset": {
+    "file": "e32-us-capitol.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_28",
+   "start": 305.04,
+   "end": 313.4,
+   "duration_s": 8.36,
+   "narration": {
+    "cue_id": "E32_062",
+    "cue_ids": [
+     "E32_062",
+     "E32_063"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "THE WEEKEND",
+     "subline": "NO TRADING \u00b7 NO RELIEF",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.36
+    }
+   },
+   "asset_id": "e32-manhattan-silhouette-1983",
+   "asset": {
+    "file": "e32-manhattan-silhouette-1983.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_29",
+   "start": 313.4,
+   "end": 322.69,
+   "duration_s": 9.29,
+   "narration": {
+    "cue_id": "E32_064",
+    "cue_ids": [
+     "E32_064",
+     "E32_065",
+     "E32_066"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.76,
+     "y": 0.25
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "NEW YORK OPENED",
+     "subline": "SELL ORDERS OVERWHELMED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.29
+    }
+   },
+   "asset_id": "e32-nyse-floor-modern-highsmith",
+   "asset": {
+    "file": "e32-nyse-trading-floor-modern.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_30",
+   "start": 322.69,
+   "end": 331.01,
+   "duration_s": 8.32,
+   "narration": {
+    "cue_id": "E32_067",
+    "cue_ids": [
+     "E32_067"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "STOCKS NOT OPENED",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.32
+    },
+    "value": {
+     "text": "95",
+     "claim": "C16",
+     "reveal": [
+      1.456,
+      1.66
+     ],
+     "out": 8.32,
+     "sync": {
+      "cue": "E32_067",
+      "word": "stocks"
+     }
+    },
+    "label": {
+     "text": "STOCKS NOT OPENED",
+     "reveal": [
+      1.456,
+      1.66
+     ],
+     "out": 8.32
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E32_31",
+   "start": 331.01,
+   "end": 347.07,
+   "duration_s": 16.06,
+   "narration": {
+    "cue_id": "E32_068",
+    "cue_ids": [
+     "E32_068",
+     "E32_069",
+     "E32_070"
+    ]
+   },
+   "template": "DualLineChart2",
+   "props": {
+    "chart": {
+     "series": [
+      {
+       "name": "SHARES",
+       "points": [
+        {
+         "label": "OPEN",
+         "value": 100,
+         "valueText": "100",
+         "claim": "C17"
+        },
+        {
+         "label": "MIDDAY",
+         "value": 85,
+         "claim": "C17"
+        },
+        {
+         "label": "CLOSE",
+         "value": 77,
+         "valueText": "77",
+         "claim": "C17"
+        }
+       ]
+      },
+      {
+       "name": "FUTURES",
+       "points": [
+        {
+         "label": "OPEN",
+         "value": 100,
+         "valueText": "100",
+         "claim": "C17"
+        },
+        {
+         "label": "MIDDAY",
+         "value": 78,
+         "claim": "C17"
+        },
+        {
+         "label": "CLOSE",
+         "value": 71,
+         "valueText": "71",
+         "claim": "C17"
+        }
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      13.76
+     ],
+     "out": 16.06
+    },
+    "source": "Brady Report \u00b7 indexed",
+    "title": {
+     "text": "FUTURES VS SHARES \u00b7 19 OCT",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 16.06
+    }
+   }
+  },
+  {
+   "shot_id": "E32_32",
+   "start": 347.07,
+   "end": 358.55,
+   "duration_s": 11.48,
+   "narration": {
+    "cue_id": "E32_071",
+    "cue_ids": [
+     "E32_071",
+     "E32_072"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "label": {
+     "text": "CHICAGO \u00b7 NEW YORK",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 11.48
+    },
+    "path": {
+     "points": [
+      [
+       0.3093,
+       0.3123
+      ],
+      [
+       0.6497,
+       0.3573
+      ]
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 11.48
+    },
+    "pathWindow": {
+     "reveal": [
+      0.05,
+      8.04
+     ],
+     "out": 11.48
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   },
+   "asset_id": "e32-map-chi-ny",
+   "asset": {
+    "file": "map-chi-ny.jpg"
+   },
+   "credit": "Time and Ledger graphic"
+  },
+  {
+   "shot_id": "E32_33",
+   "start": 358.55,
+   "end": 375.37,
+   "duration_s": 16.82,
+   "narration": {
+    "cue_id": "E32_073",
+    "cue_ids": [
+     "E32_073",
+     "E32_074",
+     "E32_075",
+     "E32_076"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE LOOP FED ITSELF",
+     "groups": [
+      {
+       "text": "THE LOOP FED ITSELF",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      16.42
+     ],
+     "out": 16.82,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "loop",
+     "title": "CHICAGO\u2013NEW YORK LOOP",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "SELL PRESSURE",
+       "sub": "CHICAGO",
+       "icon": "bank"
+      },
+      {
+       "text": "LOWER PRICES",
+       "sub": "NEW YORK",
+       "icon": "bank"
+      },
+      {
+       "text": "SELL FUTURES",
+       "sub": "AGAIN",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      5.116,
+      8.976,
+      12.316
+     ],
+     "step_anchors": [
+      {
+       "cue": "E32_074",
+       "word": "selling",
+       "onset_s": 5.116
+      },
+      {
+       "cue": "E32_075",
+       "word": "Lower",
+       "onset_s": 8.976
+      },
+      {
+       "cue": "E32_075",
+       "word": "sell",
+       "onset_s": 12.316
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 8.976
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 12.316
+      },
+      {
+       "from": 2,
+       "to": 0,
+       "at": 12.316
+      }
+     ],
+     "out": 16.82
+    }
+   }
+  },
+  {
+   "shot_id": "E32_34",
+   "start": 375.37,
+   "end": 391.79,
+   "duration_s": 16.42,
+   "narration": {
+    "cue_id": "E32_077",
+    "cue_ids": [
+     "E32_077",
+     "E32_078"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "SOLD",
+      "value": 4,
+      "valueText": "$4B",
+      "claim": "C19"
+     },
+     "after": {
+      "label": "UNDER STRATEGY",
+      "value": 90,
+      "valueText": "$90B",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 16.42
+    },
+    "source": "Brady Report \u00b7 19 Oct",
+    "title": {
+     "text": "INSURERS SOLD",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 16.42
+    }
+   }
+  },
+  {
+   "shot_id": "E32_35",
+   "start": 391.79,
+   "end": 403.89,
+   "duration_s": 12.1,
+   "narration": {
+    "cue_id": "E32_079",
+    "cue_ids": [
+     "E32_079",
+     "E32_080"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "SHARES \u00b7 RECORD VOLUME",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.1
+    },
+    "value": {
+     "text": "604M",
+     "claim": "C20",
+     "reveal": [
+      2.436,
+      2.64
+     ],
+     "out": 12.1,
+     "sync": {
+      "cue": "E32_079",
+      "word": "shares"
+     }
+    },
+    "label": {
+     "text": "SHARES \u00b7 RECORD VOLUME",
+     "reveal": [
+      2.436,
+      2.64
+     ],
+     "out": 12.1
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E32_36",
+   "start": 403.89,
+   "end": 409.83,
+   "duration_s": 5.94,
+   "narration": {
+    "cue_id": "E32_081",
+    "cue_ids": [
+     "E32_081",
+     "E32_082"
+    ]
+   },
+   "template": "ShareDonut2",
+   "props": {
+    "chart": {
+     "segments": [
+      {
+       "label": "FALLEN",
+       "value": 22.6,
+       "valueText": "22.6%",
+       "claim": "C01"
+      },
+      {
+       "label": "REMAINING",
+       "value": 77.4,
+       "valueText": "77.4%",
+       "claim": "C01"
+      }
+     ],
+     "total": {
+      "label": "DOW VALUE",
+      "value": 100,
+      "valueText": "100.0%",
+      "claim": "C01"
+     },
+     "highlight": "FALLEN",
+     "reveal": [
+      0.0,
+      1.5
+     ],
+     "out": 5.94
+    },
+    "source": "Federal Reserve History",
+    "title": {
+     "text": "WHAT WAS LEFT",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 5.94
+    }
+   }
+  },
+  {
+   "shot_id": "E32_37",
+   "start": 409.83,
+   "end": 424.19,
+   "duration_s": 14.36,
+   "narration": {
+    "cue_id": "E32_083",
+    "cue_ids": [
+     "E32_083",
+     "E32_084",
+     "E32_085",
+     "E32_086"
+    ]
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "16 OCT",
+       "value": 2247,
+       "valueText": "2,247",
+       "claim": "C02"
+      },
+      {
+       "label": "19 OCT",
+       "value": 1739,
+       "valueText": "1,739",
+       "claim": "C02"
+      }
+     ],
+     "highlight": "16 OCT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 14.36
+    },
+    "source": "Federal Reserve History",
+    "title": {
+     "text": "TUESDAY \u00b7 CASH DUE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 14.36
+    }
+   }
+  },
+  {
+   "shot_id": "E32_38",
+   "start": 424.19,
+   "end": 437.71,
+   "duration_s": 13.52,
+   "narration": {
+    "cue_id": "E32_087",
+    "cue_ids": [
+     "E32_087",
+     "E32_088",
+     "E32_089"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.15
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "BANKS HESITATED",
+     "subline": "TRADING HALTED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.52
+    }
+   },
+   "asset_id": "e32-lexis-terminal-1975",
+   "asset": {
+    "file": "e32-lexis-terminal-1975.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_39",
+   "start": 437.71,
+   "end": 447.63,
+   "duration_s": 9.92,
+   "narration": {
+    "cue_id": "E32_090",
+    "cue_ids": [
+     "E32_090"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.15
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "ALAN GREENSPAN",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.92
+    }
+   },
+   "asset_id": "e32-chicago-aerial-highsmith",
+   "asset": {
+    "file": "e32-chicago-skyline-lakefront.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_40",
+   "start": 447.63,
+   "end": 455.35,
+   "duration_s": 7.72,
+   "narration": {
+    "cue_id": "E32_091",
+    "cue_ids": [
+     "E32_091"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "FED STATEMENT \u00b7 20 OCT 1987",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.72
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.0492,
+     "y0": 0.1562,
+     "x1": 0.6427,
+     "y1": 0.374
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 0.707,
+    "passage": {
+     "lines": [
+      2,
+      7
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "e4a36cdf880359a1329bd5aca049d0dceabb5494251dcb403641c673069dc82c",
+     "passage": [
+      2,
+      7
+     ],
+     "view": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "lines": [
+      [
+       0.0492,
+       0.1562,
+       0.6427,
+       0.1984
+      ],
+      [
+       0.05,
+       0.1984,
+       0.5944,
+       0.232
+      ],
+      [
+       0.05,
+       0.232,
+       0.5589,
+       0.2651
+      ],
+      [
+       0.05,
+       0.2651,
+       0.5798,
+       0.2962
+      ],
+      [
+       0.05,
+       0.2962,
+       0.5839,
+       0.3312
+      ],
+      [
+       0.05,
+       0.3312,
+       0.404,
+       0.374
+      ]
+     ],
+     "rect": [
+      0.0492,
+      0.1562,
+      0.6427,
+      0.374
+     ]
+    }
+   },
+   "asset_id": "e32-doc-fed-statement",
+   "asset": {
+    "file": "doc-fed-statement.jpg"
+   },
+   "credit": "Time and Ledger graphic"
+  },
+  {
+   "shot_id": "E32_41",
+   "start": 455.35,
+   "end": 465.35,
+   "duration_s": 10.0,
+   "narration": {
+    "cue_id": "E32_092",
+    "cue_ids": [
+     "E32_092",
+     "E32_093",
+     "E32_094"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.15
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "BEHIND THE SENTENCE",
+     "subline": "RESERVES \u00b7 BANK LENDING",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.0
+    }
+   },
+   "asset_id": "e32-fed-chicago-highsmith",
+   "asset": {
+    "file": "e32-federal-reserve-bank-chicago.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_42",
+   "start": 465.35,
+   "end": 476.05,
+   "duration_s": 10.7,
+   "narration": {
+    "cue_id": "E32_095",
+    "cue_ids": [
+     "E32_095"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "quote": {
+     "text": "the payment system would not be allowed to seize",
+     "zone": "lower",
+     "reveal": [
+      2.722,
+      3.12
+     ],
+     "out": 10.7
+    },
+    "attribution": {
+     "text": "FED \u00b7 20 OCT 1987",
+     "reveal": [
+      2.722,
+      3.12
+     ],
+     "out": 10.7
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   },
+   "asset_id": "e32-louvre-1890",
+   "asset": {
+    "file": "e32-louvre-paris-1890.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_43",
+   "start": 476.05,
+   "end": 487.66,
+   "duration_s": 11.61,
+   "narration": {
+    "cue_id": "E32_096",
+    "cue_ids": [
+     "E32_096",
+     "E32_097"
+    ]
+   },
+   "template": "AnimatedLineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "x": 0,
+       "label": "16 OCT",
+       "value": 2247,
+       "valueText": "2,247",
+       "claim": "C02"
+      },
+      {
+       "x": 1,
+       "label": "19 OCT",
+       "value": 1739,
+       "valueText": "1,739",
+       "claim": "C02"
+      },
+      {
+       "x": 2,
+       "label": "21 OCT",
+       "value": 2027,
+       "valueText": "2,027",
+       "claim": "C24"
+      }
+     ],
+     "unit": "",
+     "reveal": [
+      0.1,
+      9.31
+     ],
+     "out": 11.61
+    },
+    "source": "Federal Reserve History",
+    "title": {
+     "text": "DOW \u00b7 THE REBOUND",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.61
+    }
+   }
+  },
+  {
+   "shot_id": "E32_44",
+   "start": 487.66,
+   "end": 496.98,
+   "duration_s": 9.32,
+   "narration": {
+    "cue_id": "E32_098",
+    "cue_ids": [
+     "E32_098",
+     "E32_099"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "band_none": "whole document/chart page shown as evidence, no passage highlight",
+    "focal": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "BRADY REPORT",
+     "subline": "JANUARY 1988",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.32
+    }
+   },
+   "asset_id": "e32-brady-report-cover",
+   "asset": {
+    "file": "e32-brady-commission-report-cover-1988.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_45",
+   "start": 496.98,
+   "end": 505.44,
+   "duration_s": 8.46,
+   "narration": {
+    "cue_id": "E32_100",
+    "cue_ids": [
+     "E32_100"
+    ]
+   },
+   "template": "DualLineChart2",
+   "props": {
+    "chart": {
+     "series": [
+      {
+       "name": "SHARES",
+       "points": [
+        {
+         "label": "OPEN",
+         "value": 100,
+         "valueText": "100",
+         "claim": "C17"
+        },
+        {
+         "label": "MIDDAY",
+         "value": 85,
+         "claim": "C17"
+        },
+        {
+         "label": "CLOSE",
+         "value": 77,
+         "valueText": "77",
+         "claim": "C17"
+        }
+       ]
+      },
+      {
+       "name": "FUTURES",
+       "points": [
+        {
+         "label": "OPEN",
+         "value": 100,
+         "valueText": "100",
+         "claim": "C17"
+        },
+        {
+         "label": "MIDDAY",
+         "value": 78,
+         "claim": "C17"
+        },
+        {
+         "label": "CLOSE",
+         "value": 71,
+         "valueText": "71",
+         "claim": "C17"
+        }
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      6.16
+     ],
+     "out": 8.46
+    },
+    "source": "Brady Report \u00b7 indexed",
+    "title": {
+     "text": "ONE CONNECTED MARKET",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.46
+    }
+   }
+  },
+  {
+   "shot_id": "E32_46",
+   "start": 505.44,
+   "end": 514.4,
+   "duration_s": 8.96,
+   "narration": {
+    "cue_id": "E32_101",
+    "cue_ids": [
+     "E32_101"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "CHICAGO PUSHED BACK",
+     "subline": "NOT CHICAGO ALONE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.96
+    }
+   },
+   "asset_id": "e32-chicago-dusk-highsmith",
+   "asset": {
+    "file": "e32-chicago-skyline-dusk.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_47",
+   "start": 514.4,
+   "end": 525.52,
+   "duration_s": 11.12,
+   "narration": {
+    "cue_id": "E32_102",
+    "cue_ids": [
+     "E32_102",
+     "E32_103"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "AMPLIFIED \u00b7 TRANSMITTED \u00b7 FUELLED",
+     "groups": [
+      {
+       "text": "AMPLIFIED \u00b7 TRANSMITTED \u00b7 FUELLED",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      10.72
+     ],
+     "out": 11.12,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "web",
+     "title": "BOTH VIEWS STAND",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "INSURANCE",
+       "sub": "AMPLIFIED",
+       "icon": "bank"
+      },
+      {
+       "text": "ARBITRAGE",
+       "sub": "TRANSMITTED",
+       "icon": "bank"
+      },
+      {
+       "text": "RATES \u00b7 DOLLAR",
+       "sub": "SUPPLIED FUEL",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      2.417,
+      4.837,
+      7.597
+     ],
+     "step_anchors": [
+      {
+       "cue": "E32_103",
+       "word": "amplified",
+       "onset_s": 2.417
+      },
+      {
+       "cue": "E32_103",
+       "word": "transmitted",
+       "onset_s": 4.837
+      },
+      {
+       "cue": "E32_103",
+       "word": "rates",
+       "onset_s": 7.597
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.837
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 7.597
+      }
+     ],
+     "out": 11.12
+    }
+   }
+  },
+  {
+   "shot_id": "E32_48",
+   "start": 525.52,
+   "end": 535.74,
+   "duration_s": 10.22,
+   "narration": {
+    "cue_id": "E32_104",
+    "cue_ids": [
+     "E32_104"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "band_none": "whole document/chart page shown as evidence, no passage highlight",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "CIRCUIT BREAKERS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.22
+    }
+   },
+   "asset_id": "e32-brady-recommendations",
+   "asset": {
+    "file": "e32-brady-recommendations-circuit-breaker.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_49",
+   "start": 535.74,
+   "end": 547.36,
+   "duration_s": 11.62,
+   "narration": {
+    "cue_id": "E32_105",
+    "cue_ids": [
+     "E32_105",
+     "E32_106",
+     "E32_107"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "BEGAN",
+      "value": 1982,
+      "valueText": "1,982",
+      "claim": "C28"
+     },
+     "after": {
+      "label": "CONTINUED TO",
+      "value": 1990,
+      "valueText": "1,990",
+      "claim": "C28"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.62
+    },
+    "source": "NBER \u00b7 Federal Reserve History",
+    "title": {
+     "text": "EXPANSION CONTINUED",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.62
+    }
+   }
+  },
+  {
+   "shot_id": "E32_50",
+   "start": 547.36,
+   "end": 556.44,
+   "duration_s": 9.08,
+   "narration": {
+    "cue_id": "E32_108",
+    "cue_ids": [
+     "E32_108",
+     "E32_109"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.25
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "THE REAL LESSON",
+     "subline": "ONE RULE \u00b7 EVERYONE AT ONCE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.08
+    }
+   },
+   "asset_id": "e32-manhattan-gotfryd-1983",
+   "asset": {
+    "file": "e32-manhattan-brooklyn-bridge-1983.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_51",
+   "start": 556.44,
+   "end": 565.87,
+   "duration_s": 9.43,
+   "narration": {
+    "cue_id": "E32_110",
+    "cue_ids": [
+     "E32_110",
+     "E32_111"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.15
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "THEY OBEYED",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.43
+    }
+   },
+   "asset_id": "e32-washington-statue-wallst",
+   "asset": {
+    "file": "e32-washington-statue-wall-street.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E32_52",
+   "start": 565.87,
+   "end": 570.87,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "NIXON PRICE FREEZE",
+     "subline": "PRICE FREEZE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.0
+    }
+   },
+   "asset_id": null
+  }
+ ]
+}
