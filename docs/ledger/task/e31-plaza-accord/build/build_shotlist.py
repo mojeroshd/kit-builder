@@ -38,11 +38,9 @@ CROPS = {  # viewed on pool contact sheets
  "c124.jpg": (0.03, 0.06, 0.97, 0.94), "c046.jpg": (0.03, 0.02, 0.97, 0.98),
  "c047.jpg": (0.03, 0.02, 0.97, 0.98), "c017.jpg": (0.03, 0.02, 0.97, 0.98),
  "c114.jpg": (0.05, 0.03, 0.95, 0.97), "c036.jpg": (0.02, 0.02, 0.98, 0.98),
- "c020.jpg": (0.03, 0.02, 0.97, 0.98), "c130.jpg": (0.02, 0.38, 0.98, 0.98), "c107.jpg": (0.35,0.02,0.92,0.98), "c149.jpg": (0.0,0.0,1.0,0.88), "c150.jpg": (0.0,0.0,1.0,0.45), "c145.jpg": (0.0,0.04,1.0,0.96), "c048.jpg": (0.05,0.03,0.95,0.45), "c151.jpg": (0.0,0.0,1.0,0.50), "c147.jpg": (0.0,0.18,1.0,0.82), "c116.jpg": (0.05,0.03,0.95,0.55), "c066.jpg": (0.03,0.03,0.97,0.97), "c003.jpg": (0.03,0.03,0.97,0.97), "c045.jpg": (0.25,0.0,0.85,0.70), "c024.jpg": (0.03,0.02,0.97,0.98), "c148.jpg": (0.25,0.0,0.85,0.75), "c015.jpg": (0.02,0.02,0.96,0.98),
+ "c020.jpg": (0.03, 0.02, 0.97, 0.98), "c130.jpg": (0.02, 0.38, 0.98, 0.98), "c149.jpg": (0.0,0.0,1.0,0.88), "c150.jpg": (0.0,0.0,1.0,0.45), "c145.jpg": (0.0,0.04,1.0,0.96), "c048.jpg": (0.05,0.03,0.95,0.45), "c151.jpg": (0.0,0.0,1.0,0.50), "c147.jpg": (0.0,0.18,1.0,0.82), "c116.jpg": (0.05,0.03,0.95,0.55), "c066.jpg": (0.03,0.03,0.97,0.97), "c003.jpg": (0.03,0.03,0.97,0.97), "c045.jpg": (0.25,0.0,0.85,0.70), "c024.jpg": (0.03,0.02,0.97,0.98), "c148.jpg": (0.25,0.0,0.85,0.75), "c015.jpg": (0.02,0.02,0.96,0.98),
 }
-PAD = {"c144.jpg","c074.jpg","c119.jpg","c120.jpg","c017.jpg",
-       "c046.jpg","c047.jpg","c114.jpg","c020.jpg","c044.jpg","c043.jpg",
-       "c081.jpg","c009.jpg","c058.jpg","c128.jpg"}
+PAD = {"c100.jpg","c101.jpg","c104.jpg","c107.jpg","c008.jpg","c044.jpg","c002.jpg","c001.jpg","c009.jpg"}
 def prep(local):
     src = RT / "pool" / local; dst = assets_dir / local
     im = Image.open(src).convert("RGB")
@@ -55,7 +53,7 @@ def prep(local):
         bg = Image.new("RGB", (1600, 1200), (26,23,18))
         bg.paste(fg, ((1600-fg.width)//2, (1200-fg_h)//2)); im = bg
     if local in PAD and im.width / im.height < 1.5:
-        fg_h = 820; scale = fg_h / im.height
+        fg_h = 640; scale = fg_h / im.height
         fg = im.resize((int(im.width*scale), fg_h))
         bg = Image.new("RGB", (1600, 900), (26,23,18))
         bg.paste(fg, ((1600-fg.width)//2, (900-fg_h)//2)); im = bg
@@ -118,13 +116,13 @@ add(2,4,"KineticStatement",None,statement="NOT A SECRET TREATY",layout="chain",
 add(5,5,"DocPage","doc-communique.jpg",caption="G5 COMMUNIQUÉ · PARAGRAPH 18",passage=[14,17])
 add(6,7,"AreaCompare",None,title="YEN PER DOLLAR",source="Federal Reserve H.10 via FRED",
     before=("SEP 1985",240,"240","C10"),after=("DEC 1987",121,"121","C10"))
-add(8,9,"PhotoCard","c102.jpg",title="TOKYO · GINZA AT NIGHT",sub="THE BUBBLE YEARS")
+add(8,9,"PhotoCard","c077.jpg",title="TOKYO · THE BUBBLE YEARS",sub="CHEAP MONEY, RISING LAND")
 add(10,11,"PhotoCard","c053.jpg",title="THREE NUMBERS",sub="NONE IN THE PUBLIC TEXT")
 add(12,13,"NumberCard2",None,value="240",claim="C10",label="240 YEN PER DOLLAR",sync=(12,"forty"))
 add(14,15,"NumberCard2",None,value="2.5%",claim="C14",label="2.5% · JAPAN'S CHOICE",sync=(14,"half"))
 add(16,17,"AnimatedLineChart",None,title="THE DOLLAR'S LONG RISE",source="PIIE · dollar +50% 1980-85",unit="index",
     points=[(1980,"1980",100,"100","C04"),(1982,"1982",118,None,"C04"),(1984,"1984",138,None,"C04"),(1985,"1985",150,"150","C04")])
-add(18,19,"PhotoCard","c044.jpg",title="PAUL VOLCKER",sub="FEDERAL RESERVE CHAIR")
+add(18,19,"PhotoCard","c042.jpg",title="WASHINGTON, 1985",sub="VOLCKER AT THE FED")
 add(20,21,"PhotoCard","c110.jpg",title="CHEAP IMPORTS",sub="EXPENSIVE EXPORTS")
 add(22,23,"PhotoCard","c028.jpg",title="THE MIRROR IMAGE",sub="SURPLUS VS DEFICIT")
 add(24,25,"PhotoCard","c108.jpg",title="JAPANESE EXPORTS",sub="ORDERS MOVED OVERSEAS")
@@ -158,11 +156,11 @@ add(72,73,"PhotoCard","c024.jpg",title="THE LEDGER HELD",sub="NEW YORK · 1985")
 add(74,76,"PhotoCard","c022.jpg",title="THE J-CURVE DELAY",sub="NEW YORK · 1985")
 add(77,79,"PhotoCard","c029.jpg",title="PRESSURE SAT IN TOKYO",sub="EXPORTERS ABSORBED IT")
 add(80,81,"PhotoCard","c103.jpg",title="A YEN THAT DOUBLES",sub="EXPORT SHOCK")
-add(82,83,"SlopeChart2",None,title="FIVE CUTS IN 13 MONTHS",source="Bank of Japan discount rate",
-    before_label="1986",after_label="1987",lines=[("BOJ RATE",5,"5%",2.5,"2.5%","C14")])
+add(82,83,"AreaCompare",None,title="FIVE CUTS IN 13 MONTHS",source="Bank of Japan discount rate",
+    before=("1986",5,"5%","C14"),after=("1987",2.5,"2.5%","C14"))
 add(84,85,"NumberCard2",None,value="2.5%",claim="C14",label="2.5% RECORD LOW",sync=(84,"stayed"))
 add(86,87,"PhotoCard","c009.jpg",title="CHEAP MONEY FLOWS",sub="LAND, SHARES, LOANS")
-add(88,89,"KineticStatement",None,statement="THE LAND LOOP",layout="loop",
+add(88,89,"KineticStatement",None,statement="THE LAND LOOP",layout="web",
     nodes=[("BANKS LENT","AGAINST LAND"),("LAND ROSE","COLLATERAL UP"),("LOOP TURNED","EACH TIME")],
     anchors=[(88,"banks"),(88,"land"),(89,"loop")],title="FEEDBACK LOOP")
 add(90,92,"DualLineChart2",None,title="JAPAN VS GERMANY RATES",source="BOJ · Bundesbank",series=[
@@ -178,16 +176,16 @@ add(105,106,"NumberCard2",None,value="38,916",claim="C16",label="NIKKEI PEAK · 
 add(107,107,"AreaCompare",None,title="SIX-CITY LAND PRICE",source="BOJ IMES 2000-E-12",
     before=("1985",1,"1X","C17"),after=("1990",4,"4X","C17"))
 add(108,110,"PhotoCard","c019.jpg",title="IMPERIAL PALACE GROUNDS",sub="PRESS ARITHMETIC")
-add(111,112,"SlopeChart2",None,title="TIGHTENING CAME LATE",source="Bank of Japan discount rate",
-    before_label="1989",after_label="1990",lines=[("BOJ RATE",2.5,"2.5%",6,"6%","C19")])
+add(111,112,"AreaCompare",None,title="TIGHTENING CAME LATE",source="Bank of Japan discount rate",
+    before=("1989",2.5,"2.5%","C14"),after=("1990",6,"6%","C19"))
 add(113,114,"PhotoCard","c046.jpg",title="NIKKEI ROUGHLY HALVED",sub="TOKYO STOCK EXCHANGE")
 add(115,117,"AnimatedLineChart",None,title="34 YEARS TO RECOVER",source="Nikkei close · 1989-2024",unit="index",
     points=[(1985,"1985",12598,"12,598","C16"),(1989,"1989",38916,"38,916","C16"),(2024,"2024",39099,"39,099","C20")])
 add(118,119,"AreaCompare",None,title="LAND AFTER THE PEAK",source="BOJ IMES 2000-E-12",
     before=("PEAK",100,"100","C17"),after=("LATER",20,"20","C17"))
-add(120,121,"PhotoCard","c077.jpg",title="PAID SLOWLY",sub="WEAK GROWTH, A DECADE")
+add(120,121,"PhotoCard","c102.jpg",title="PAID SLOWLY",sub="WEAK GROWTH, A DECADE")
 add(122,123,"PhotoCard","c000.jpg",title="ONE SUNDAY",sub="A GENERATION'S BILL")
-add(124,125,"PhotoCard","c001.jpg",title="NARROWER, MORE USEFUL",sub="THE HONEST ANSWER")
+add(124,125,"PhotoCard","c011.jpg",title="NARROWER, MORE USEFUL",sub="THE HONEST ANSWER")
 add(126,127,"PhotoCard","c101.jpg",title="VOLUNTEERED MORE",sub="THAN EXPECTED")
 add(128,129,"PhotoCard","c049.jpg",title="RECORD LOW, HELD",sub="GERMANY REFUSED")
 add(130,131,"PhotoCard","c030.jpg",title="BUILT AT HOME",sub="BORROWED MONEY, RISING LAND")
@@ -234,6 +232,8 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     if i in (1,54,64): sf,st,txf,txt=1.0,1.11,-3,3
     if i==32: sf,st,txf,txt=1.11,1.0,4,-4
     camera={"scaleFrom":sf,"scaleTo":st,"txFrom":txf,"txTo":txt,"tyFrom":0,"tyTo":10 if i in (1,64) else (5 if i==62 else 0)}
+    if i==5: fx,fy=0.3,0.35
+    if i in (17,18,20,44,59): camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-4,"txTo":4,"tyFrom":0,"tyTo":0}; fx,fy=0.35,0.25
     if i==66: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
     if template=="MapShot": camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0,"txTo":0,"tyFrom":0,"tyTo":0}
     if asset and (asset.startswith("map-") or asset.startswith("doc-")):

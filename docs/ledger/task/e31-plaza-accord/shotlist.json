@@ -315,8 +315,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.3,
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -327,8 +327,8 @@
      "tyTo": 0
     },
     "card": {
-     "title": "TOKYO \u00b7 GINZA AT NIGHT",
-     "subline": "THE BUBBLE YEARS",
+     "title": "TOKYO \u00b7 THE BUBBLE YEARS",
+     "subline": "CHEAP MONEY, RISING LAND",
      "reveal": [
       0.1,
       0.8
@@ -336,11 +336,11 @@
      "out": 8.1
     }
    },
-   "asset_id": "e31-c102",
+   "asset_id": "e31-c077",
    "asset": {
-    "file": "c102.jpg"
+    "file": "c077.jpg"
    },
-   "credit": "CC BY 4.0"
+   "credit": "CC0"
   },
   {
    "shot_id": "E31_06",
@@ -585,8 +585,8 @@
      "tyTo": 0
     },
     "card": {
-     "title": "PAUL VOLCKER",
-     "subline": "FEDERAL RESERVE CHAIR",
+     "title": "WASHINGTON, 1985",
+     "subline": "VOLCKER AT THE FED",
      "reveal": [
       0.1,
       0.8
@@ -594,11 +594,11 @@
      "out": 8.88
     }
    },
-   "asset_id": "e31-c044",
+   "asset_id": "e31-c042",
    "asset": {
-    "file": "c044.jpg"
+    "file": "c042.jpg"
    },
-   "credit": "CC BY-SA 3.0"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E31_11",
@@ -891,14 +891,14 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.35,
+     "y": 0.25
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -933,14 +933,14 @@
    "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.35,
+     "y": 0.25
     },
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1046,14 +1046,14 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.35,
+     "y": 0.25
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleTo": 1.11,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1923,27 +1923,24 @@
      "E31_083"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "AreaCompare",
    "props": {
     "chart": {
-     "beforeLabel": "1986",
-     "afterLabel": "1987",
-     "highlight": "BOJ RATE",
-     "lines": [
-      {
-       "label": "BOJ RATE",
-       "before": 5,
-       "beforeText": "5%",
-       "after": 2.5,
-       "afterText": "2.5%",
-       "value": 2.5,
-       "valueText": "2.5%",
-       "claim": "C14"
-      }
-     ],
+     "before": {
+      "label": "1986",
+      "value": 5,
+      "valueText": "5%",
+      "claim": "C14"
+     },
+     "after": {
+      "label": "1987",
+      "value": 2.5,
+      "valueText": "2.5%",
+      "claim": "C14"
+     },
      "reveal": [
       0.1,
-      4.68
+      0.8
      ],
      "out": 6.98
     },
@@ -2092,7 +2089,7 @@
      "y": 0.4
     },
     "diagram": {
-     "layout": "loop",
+     "layout": "web",
      "title": "FEEDBACK LOOP",
      "titleAt": 0.1,
      "purpose": "flow",
@@ -2297,14 +2294,14 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.35,
+     "y": 0.25
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleTo": 1.11,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2644,27 +2641,24 @@
      "E31_112"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "AreaCompare",
    "props": {
     "chart": {
-     "beforeLabel": "1989",
-     "afterLabel": "1990",
-     "highlight": "BOJ RATE",
-     "lines": [
-      {
-       "label": "BOJ RATE",
-       "before": 2.5,
-       "beforeText": "2.5%",
-       "after": 6,
-       "afterText": "6%",
-       "value": 6,
-       "valueText": "6%",
-       "claim": "C19"
-      }
-     ],
+     "before": {
+      "label": "1989",
+      "value": 2.5,
+      "valueText": "2.5%",
+      "claim": "C14"
+     },
+     "after": {
+      "label": "1990",
+      "value": 6,
+      "valueText": "6%",
+      "claim": "C19"
+     },
      "reveal": [
       0.1,
-      4.32
+      0.8
      ],
      "out": 6.62
     },
@@ -2858,11 +2852,11 @@
      "out": 8.02
     }
    },
-   "asset_id": "e31-c077",
+   "asset_id": "e31-c102",
    "asset": {
-    "file": "c077.jpg"
+    "file": "c102.jpg"
    },
-   "credit": "CC0"
+   "credit": "CC BY 4.0"
   },
   {
    "shot_id": "E31_57",
@@ -2941,11 +2935,11 @@
      "out": 6.5
     }
    },
-   "asset_id": "e31-c001",
+   "asset_id": "e31-c011",
    "asset": {
-    "file": "c001.jpg"
+    "file": "c011.jpg"
    },
-   "credit": "CC BY-SA 4.0"
+   "credit": "CC0"
   },
   {
    "shot_id": "E31_59",
@@ -2962,14 +2956,14 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
+     "x": 0.35,
      "y": 0.25
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },

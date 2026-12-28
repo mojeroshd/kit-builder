@@ -12,7 +12,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:New_York_-_Manhattan_-_Plaza_Hotel.jpg",
    "subject": "New York - Manhattan - Plaza Hotel",
-   "sha256": "5bcd2269b693afc1bc6145da1ff54d90e746fda1128757955c4b37fa13ef14a8"
+   "sha256": "f330c75a94b10ab9ede21aff53b55e56091d0c545fe61a7b0ba1f5ff47b892ab"
   },
   "e31-doc-communique": {
    "file": "doc-communique.jpg",
@@ -162,19 +162,19 @@
     "furniture_px": 188268
    }
   },
-  "e31-c102": {
-   "file": "c102.jpg",
+  "e31-c077": {
+   "file": "c077.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Japan, Tokyo, Ginza at night \u2014 viewed on labelled pool contact sheet 2026-12-27",
+   "identity_as_read": "\u30af\u30ed\u30b9\u30bf\u30ef\u30fc\u524d\u3001\u65b0\u5165\u793e\u54e1\u305f\u3061\u306e\u30b0\u30eb\u30fc\u30d7 \u2014 viewed on labelled pool contact sheet 2026-12-27",
    "narration_line": "E31_05 \u2014 Japan then cut its interest rate to two and a half percent and held it there.",
-   "credit": "CC BY 4.0",
+   "credit": "CC0",
    "content_class": "photograph",
-   "license": "CC BY 4.0",
+   "license": "CC0",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Japan,_Tokyo,_Ginza_at_night.jpg",
-   "subject": "Japan, Tokyo, Ginza at night",
-   "sha256": "18bb1c35120e4ae327195f5fa920b43397924a5276210bfc7347282a66cb2ba4"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:%E3%82%AF%E3%83%AD%E3%82%B9%E3%82%BF%E3%83%AF%E3%83%BC%E5%89%8D%E3%80%81%E6%96%B0%E5%85%A5%E7%A4%BE%E5%93%A1%E3%81%9F%E3%81%A1%E3%81%AE%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97.jpg",
+   "subject": "\u30af\u30ed\u30b9\u30bf\u30ef\u30fc\u524d\u3001\u65b0\u5165\u793e\u54e1\u305f\u3061\u306e\u30b0\u30eb\u30fc\u30d7",
+   "sha256": "ed7860dc360fa236b8df941d3c580805ef29a0b8871a0b5cd6b350e5396c7251"
   },
   "e31-c053": {
    "file": "c053.jpg",
@@ -190,25 +190,19 @@
    "subject": "1000 Yen banknotes of Japan (Series D) - B",
    "sha256": "2db8b8f46b3715d75889704dc75908e9b6aed6bd6b07bd9a0c214cb9ccd0507d"
   },
-  "e31-c044": {
-   "file": "c044.jpg",
+  "e31-c042": {
+   "file": "c042.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Portrait of Paul A. Volcker by Luis Alvarez Roure \u2014 viewed on labelled pool contact sheet 2026-12-27",
+   "identity_as_read": "President Ronald Reagan Making a Statement to The Press Announcing The Nomination of James \u2014 viewed on labelled pool contact sheet 2026-12-27",
    "narration_line": "E31_10 \u2014 Paul Volcker's tight money had pulled capital toward America.",
-   "credit": "CC BY-SA 3.0",
+   "credit": "Public domain",
    "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
+   "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Paul_A._Volcker_by_Luis_Alvarez_Roure.jpg",
-   "subject": "Portrait of Paul A. Volcker by Luis Alvarez Roure",
-   "sha256": "183ecb4ca9797415c261522d95165f0c1d315e9dad7cbb5d8116bd2df681ced7",
-   "face": {
-    "x0": 0.38,
-    "y0": 0.08,
-    "x1": 0.62,
-    "y1": 0.38
-   }
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_Making_a_Statement_to_The_Press_Announcing_The_Nomination_of_James_Baker_to_Be_Secretary_of_The_Treasury_and_The_Appointment_of_Donald_Regan_As_Chief_of_Staf_-_DPLA_-_1cc6ef67012cc8c3278762dd03ba3288.jpg",
+   "subject": "President Ronald Reagan Making a Statement to The Press Announcing The Nomination of James",
+   "sha256": "99babe2994501e22dc411c71b4888ada4da08116ae0826663a52d8e715fa5553"
   },
   "e31-c110": {
    "file": "c110.jpg",
@@ -298,7 +292,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Gerhard_Stoltenberg.jpg",
    "subject": "Gerhard Stoltenberg",
-   "sha256": "efc188f4a871f53d06130351e35b0c64ac9c0b2b9fde8204967d251a84e4752d"
+   "sha256": "9f56e668439b54ce1fc9815940705e3d0511aee53526b2787cc2ac41bef4d46e"
   },
   "e31-c104": {
    "file": "c104.jpg",
@@ -312,7 +306,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:James_A._Baker_III,_U.S._Secretary_of_State_(2380044355)_(cropped).jpg",
    "subject": "James A. Baker III, U.S. Secretary of State (2380044355) (cropped)",
-   "sha256": "249364c8e2b8e3b56b1bf280223aa05580f7c7dcc838f5b38fa07ec214bb58fa"
+   "sha256": "1c62bdaf9aeb3938295a48cfac136210dac36f763699c7458aab077ec3c0a2c8"
   },
   "e31-map-g5": {
    "file": "map-g5.jpg",
@@ -340,7 +334,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Noboru_Takeshita_19871106.jpg",
    "subject": "Noboru Takeshita 19871106",
-   "sha256": "5eda48a399d366940aab3e6bae4957d6a7b29370e7d77ae1feabd8a77f6d3f15"
+   "sha256": "8fbdf9f4b83086e4f74536f6cccf65308211eeed2cc4268190369c9ba0a5a617"
   },
   "e31-c055": {
    "file": "c055.jpg",
@@ -508,7 +502,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Artefacts_at_Tokyo_Stock_Exchange_(45543).jpg",
    "subject": "Artefacts at Tokyo Stock Exchange (45543)",
-   "sha256": "c93ae975178b36cfc5f8d0724e6eafe1856943e1cac081c58236d72d26b79418"
+   "sha256": "03b310b1c6bbfe781b395a6d368d9a4dca9d43b9c0c414143740ce34b9fc0158"
   },
   "e31-c106": {
    "file": "c106.jpg",
@@ -536,7 +530,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Pierre-Beregovoy.webp",
    "subject": "Pierre-Beregovoy.webp",
-   "sha256": "4c82b8cdbf2eafe58671f35b821972e642018d658af8d10997819867f6bb0034"
+   "sha256": "1bca73b9d033b17c2ad5f45281e8e12c5ed9653a0f42b3c744371552ab104714"
   },
   "e31-c014": {
    "file": "c014.jpg",
@@ -620,21 +614,21 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Outside_Tokyo_Stock_Exchange_(59463).jpg",
    "subject": "Outside Tokyo Stock Exchange (59463)",
-   "sha256": "e07d067b25b4837597d187f3dea9e8299356c7d5bb7967c2a142d5fe20235596"
+   "sha256": "ab27daa3599014b798894a264d599dd8d20ccdf8f9c33d539fd67a79790fb493"
   },
-  "e31-c077": {
-   "file": "c077.jpg",
+  "e31-c102": {
+   "file": "c102.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "\u30af\u30ed\u30b9\u30bf\u30ef\u30fc\u524d\u3001\u65b0\u5165\u793e\u54e1\u305f\u3061\u306e\u30b0\u30eb\u30fc\u30d7 \u2014 viewed on labelled pool contact sheet 2026-12-27",
+   "identity_as_read": "Japan, Tokyo, Ginza at night \u2014 viewed on labelled pool contact sheet 2026-12-27",
    "narration_line": "E31_56 \u2014 The bubble's price was not paid in nineteen ninety, when it burst.",
-   "credit": "CC0",
+   "credit": "CC BY 4.0",
    "content_class": "photograph",
-   "license": "CC0",
+   "license": "CC BY 4.0",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:%E3%82%AF%E3%83%AD%E3%82%B9%E3%82%BF%E3%83%AF%E3%83%BC%E5%89%8D%E3%80%81%E6%96%B0%E5%85%A5%E7%A4%BE%E5%93%A1%E3%81%9F%E3%81%A1%E3%81%AE%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97.jpg",
-   "subject": "\u30af\u30ed\u30b9\u30bf\u30ef\u30fc\u524d\u3001\u65b0\u5165\u793e\u54e1\u305f\u3061\u306e\u30b0\u30eb\u30fc\u30d7",
-   "sha256": "ed7860dc360fa236b8df941d3c580805ef29a0b8871a0b5cd6b350e5396c7251"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Japan,_Tokyo,_Ginza_at_night.jpg",
+   "subject": "Japan, Tokyo, Ginza at night",
+   "sha256": "18bb1c35120e4ae327195f5fa920b43397924a5276210bfc7347282a66cb2ba4"
   },
   "e31-c000": {
    "file": "c000.jpg",
@@ -650,19 +644,19 @@
    "subject": "Plaza Hotel New York January 2016",
    "sha256": "96c946fb906e4e18615ed0a5fb671ee546da68b52dca042fc940e10d76eaf8ea"
   },
-  "e31-c001": {
-   "file": "c001.jpg",
+  "e31-c011": {
+   "file": "c011.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Plaza Hotel (New York City)-20090519-RM-122823 \u2014 viewed on labelled pool contact sheet 2026-12-27",
+   "identity_as_read": "Artefacts at Tokyo Stock Exchange (97128) \u2014 viewed on labelled pool contact sheet 2026-12-27",
    "narration_line": "E31_58 \u2014 So did a hotel meeting break Japan's economy?",
-   "credit": "CC BY-SA 4.0",
+   "credit": "CC0",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
+   "license": "CC0",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Plaza_Hotel_(New_York_City)-20090519-RM-122823.jpg",
-   "subject": "Plaza Hotel (New York City)-20090519-RM-122823",
-   "sha256": "11473acd357dc5b0590439027958d116236b84dd9b2633a85d19f6b0b1d6178c"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Artefacts_at_Tokyo_Stock_Exchange_(97128).jpg",
+   "subject": "Artefacts at Tokyo Stock Exchange (97128)",
+   "sha256": "bcadb7909f25fb57371ccd50a8335beb8bca5643edf9bd7bfea86e59d85be413"
   },
   "e31-c101": {
    "file": "c101.jpg",
@@ -676,7 +670,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Yasuhiro_Nakasone_19821127.jpg",
    "subject": "Yasuhiro Nakasone 19821127",
-   "sha256": "8ac747e8bcdbd328170c06c24ecb2e4455cdf32764ccc8950fa216106f04b2b1"
+   "sha256": "07362768d14d7d968f4b7acb199db2454ecbe924b0419828eb19e39c33a7ceb2"
   },
   "e31-c049": {
    "file": "c049.jpg",
