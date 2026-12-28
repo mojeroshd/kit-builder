@@ -62,9 +62,9 @@
      "out": 11.32
     }
    },
-   "asset_id": "e32-wall-street-highsmith",
+   "asset_id": "e32-washington-statue-wallst",
    "asset": {
-    "file": "e32-wall-street-federal-hall.jpg"
+    "file": "e32-washington-statue-wall-street.jpg"
    },
    "credit": "Public domain"
   },
@@ -298,9 +298,9 @@
      "out": 4.24
     }
    },
-   "asset_id": "e32-terminals-wssc-highsmith",
+   "asset_id": "e32-lexis-terminal-1975",
    "asset": {
-    "file": "e32-computer-terminals-room.jpg"
+    "file": "e32-lexis-terminal-1975.jpg"
    },
    "credit": "Public domain"
   },
@@ -384,9 +384,9 @@
      "out": 16.04
     }
    },
-   "asset_id": "e32-treasury-aerial-highsmith",
+   "asset_id": "e32-capitol-highsmith",
    "asset": {
-    "file": "e32-treasury-building-aerial.jpg"
+    "file": "e32-us-capitol.jpg"
    },
    "credit": "Public domain"
   },
@@ -545,6 +545,7 @@
    },
    "template": "PhotoCard",
    "props": {
+    "band_none": "whole document/chart page shown as evidence, no passage highlight",
     "focal": {
      "x": 0.5,
      "y": 0.05
@@ -567,11 +568,11 @@
      "out": 15.51
     }
    },
-   "asset_id": "e32-white-house-front-highsmith",
+   "asset_id": "e32-dm100-1980",
    "asset": {
-    "file": "e32-white-house-front.jpg"
+    "file": "e32-100-deutsche-mark-1980-front.jpg"
    },
-   "credit": "Public domain"
+   "credit": "CC BY"
   },
   {
    "shot_id": "E32_12",
@@ -694,9 +695,9 @@
      "out": 11.4
     }
    },
-   "asset_id": "e32-terminal-man-1976",
+   "asset_id": "e32-terminals-wssc-highsmith",
    "asset": {
-    "file": "e32-man-computer-terminal-1976.jpg"
+    "file": "e32-computer-terminals-room.jpg"
    },
    "credit": "Public domain"
   },
@@ -1157,9 +1158,9 @@
      "out": 8.36
     }
    },
-   "asset_id": "e32-capitol-highsmith",
+   "asset_id": "e32-white-house-front-highsmith",
    "asset": {
-    "file": "e32-us-capitol.jpg"
+    "file": "e32-white-house-front.jpg"
    },
    "credit": "Public domain"
   },
@@ -1238,22 +1239,21 @@
    },
    "template": "PhotoCard",
    "props": {
-    "band_none": "whole document/chart page shown as evidence, no passage highlight",
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.0
     },
     "camera": {
-     "scaleFrom": 1.1,
+     "scaleFrom": 1.11,
      "scaleTo": 1.0,
      "txFrom": 3,
      "txTo": -3,
-     "tyFrom": 0,
-     "tyTo": 0
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "card": {
-     "title": "BUNDESBANK",
-     "subline": "RAISING RATES",
+     "title": "RATES ROSE",
+     "subline": "BUNDESBANK \u00b7 RAISING RATES",
      "reveal": [
       0.1,
       0.8
@@ -1261,11 +1261,11 @@
      "out": 9.72
     }
    },
-   "asset_id": "e32-dm100-1980",
+   "asset_id": "e32-terminal-man-1976",
    "asset": {
-    "file": "e32-100-deutsche-mark-1980-front.jpg"
+    "file": "e32-man-computer-terminal-1976.jpg"
    },
-   "credit": "CC BY"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E32_26",
@@ -1303,9 +1303,9 @@
      "out": 15.12
     }
    },
-   "asset_id": "e32-hamilton-treasury-highsmith",
+   "asset_id": "e32-treasury-aerial-highsmith",
    "asset": {
-    "file": "e32-hamilton-statue-treasury.jpg"
+    "file": "e32-treasury-building-aerial.jpg"
    },
    "credit": "Public domain"
   },
@@ -1324,16 +1324,16 @@
    "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.22,
-     "y": 0.2
+     "x": 0.5,
+     "y": 0.0
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.12,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 6
+     "scaleFrom": 1.11,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "caption": {
      "text": "MORE SELLING",
@@ -1344,9 +1344,9 @@
      "out": 10.76
     }
    },
-   "asset_id": "e32-lexis-terminal-1975",
+   "asset_id": "e32-nyse-floor-1979",
    "asset": {
-    "file": "e32-lexis-terminal-1975.jpg"
+    "file": "e32-nyse-floor-intermarket-1979.jpg"
    },
    "credit": "Public domain"
   },
@@ -2188,10 +2188,10 @@
      "y": 0.3
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -7,
-     "txTo": 7,
+     "scaleFrom": 1.11,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 10,
      "tyTo": 10
     },
@@ -2205,9 +2205,9 @@
      "out": 9.64
     }
    },
-   "asset_id": "e32-greenspan-leffler-1981",
+   "asset_id": "e32-greenspan-swearing-1987",
    "asset": {
-    "file": "e32-alan-greenspan-1981-leffler.jpg"
+    "file": "e32-greenspan-sworn-in-1987-08-11.jpg"
    },
    "credit": "Public domain"
   },
@@ -2334,7 +2334,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.55
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.11,
@@ -2353,9 +2353,9 @@
      "out": 9.22
     }
    },
-   "asset_id": "e32-greenspan-swearing-1987",
+   "asset_id": "e32-greenspan-leffler-1981",
    "asset": {
-    "file": "e32-greenspan-sworn-in-1987-08-11.jpg"
+    "file": "e32-alan-greenspan-1981-leffler.jpg"
    },
    "credit": "Public domain"
   },
@@ -2521,7 +2521,7 @@
    "props": {
     "band_none": "whole document/chart page shown as evidence, no passage highlight",
     "focal": {
-     "x": 0.3,
+     "x": 0.7,
      "y": 0.0
     },
     "camera": {
@@ -2542,9 +2542,9 @@
      "out": 8.32
     }
    },
-   "asset_id": "e32-reagan-brady-1988",
+   "asset_id": "e32-brady-recommendations",
    "asset": {
-    "file": "e32-reagan-nicholas-brady-1988-09-21.jpg"
+    "file": "e32-brady-recommendations-circuit-breaker.jpg"
    },
    "credit": "Public domain"
   },
@@ -2696,7 +2696,6 @@
    },
    "template": "PhotoCard",
    "props": {
-    "band_none": "whole document/chart page shown as evidence, no passage highlight",
     "focal": {
      "x": 0.5,
      "y": 0.4
@@ -2719,9 +2718,9 @@
      "out": 9.07
     }
    },
-   "asset_id": "e32-brady-recommendations",
+   "asset_id": "e32-wall-street-highsmith",
    "asset": {
-    "file": "e32-brady-recommendations-circuit-breaker.jpg"
+    "file": "e32-wall-street-federal-hall.jpg"
    },
    "credit": "Public domain"
   },
@@ -2858,9 +2857,9 @@
      "out": 9.18
     }
    },
-   "asset_id": "e32-washington-statue-wallst",
+   "asset_id": "e32-hamilton-treasury-highsmith",
    "asset": {
-    "file": "e32-washington-statue-wall-street.jpg"
+    "file": "e32-hamilton-statue-treasury.jpg"
    },
    "credit": "Public domain"
   },

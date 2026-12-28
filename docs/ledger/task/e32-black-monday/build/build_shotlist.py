@@ -27,7 +27,7 @@ def onset(cue_id, word, shot_start):
 
 assets_dir = RT / "assets"; assets_dir.mkdir(parents=True, exist_ok=True)
 CROPS = {}
-PAD = set()
+PAD = {"e32-alan-greenspan-1981-leffler.jpg","e32-nyse-floor-intermarket-1979.jpg"}
 def prep(local):
     src = RT / "pool" / local; dst = assets_dir / local
     im = Image.open(src).convert("RGB")
@@ -93,7 +93,7 @@ P=[]
 def add(a,b,t,asset=None,**spec): P.append((a,b,t,asset,spec))
 # --- E31 authored rows ---
 # --- E32 authored rows ---
-W="e32-wall-street-federal-hall.jpg"; NYSE79="e32-nyse-floor-1957.jpg"
+W="e32-washington-statue-wall-street.jpg"; NYSE79="e32-nyse-floor-1957.jpg"
 add(1,2,"PhotoCard",W,title="BLACK MONDAY",sub="19 OCTOBER 1987")
 add(3,3,"AreaCompare",None,title="DOW JONES · ONE DAY",source="Federal Reserve History",
     before=("16 OCT",2247,"2,247","C02"),after=("19 OCT",1739,"1,739","C02"))
@@ -101,17 +101,17 @@ add(4,4,"NumberCard2",None,value="-22.6%",claim="C01",label="LOSS · ONE SESSION
 add(5,8,"KineticStatement",None,statement="HUMAN-CODED RULES",layout="chain",
     nodes=[("HUMAN-CODED","HUMAN RULES"),("RULE-BASED","INSURANCE MODELS"),("PEOPLE SOLD IT","APPROVED ORDERS")],
     anchors=[(7,"human-coded"),(7,"rule-based"),(8,"People")],title="WHAT THE BOTS WERE")
-add(9,9,"PhotoCard","e32-computer-terminals-room.jpg",title="THE MODELS",sub="SELL MORE AS PRICES FELL")
+add(9,9,"PhotoCard","e32-lexis-terminal-1975.jpg",title="THE MODELS",sub="SELL MORE AS PRICES FELL")
 add(10,12,"PhotoCard","e32-brady-fig1-dow-one-minute-chart.jpg",title="THE HONEST LIMIT",sub="EXACT SHARE UNKNOWN")
-add(13,15,"PhotoCard","e32-treasury-building-aerial.jpg",title="ALWAYS A BUYER?",sub="PRICE · RULES · CASH")
+add(13,15,"PhotoCard","e32-us-capitol.jpg",title="ALWAYS A BUYER?",sub="PRICE · RULES · CASH")
 add(16,17,"AnimatedLineChart",None,title="DOW JONES · THE CLIMB",source="Brady Report · Dow close",unit="",
     points=[(1982,"1982",800,"800","C06"),(1985,"1985",1546,None,"C06"),(1987,"AUG 87",2722,"2,722","C07")])
 add(18,19,"PhotoCard","e32-white-house-dusk-aerial.jpg",title="THE LONG EXPANSION",sub="TAKEOVERS · DEREGULATION")
 add(20,22,"PhotoCard","e32-world-trade-center-skyline.jpg",title="2,722 · THE PEAK",sub="25 AUGUST 1987",claim="C07")
-add(23,25,"PhotoCard","e32-white-house-front.jpg",title="GROUND SHIFTING",sub="RATES UP · DOLLAR WEAK")
+add(23,25,"PhotoCard","e32-100-deutsche-mark-1980-front.jpg",title="GROUND SHIFTING",sub="RATES UP · DOLLAR WEAK")
 add(26,27,"PhotoCard","e32-world-trade-center-aerial.jpg",title="FOREIGN MONEY",sub="HIGHER RATES TO STAY")
 add(28,31,"PhotoCard","e32-reagan-economic-meeting-1987-10-20.jpg",title="LESS ROOM",sub="FOR BAD NEWS")
-add(32,33,"PhotoCard","e32-man-computer-terminal-1976.jpg",title="INSURANCE MODELS",sub="LELAND · RUBINSTEIN")
+add(32,33,"PhotoCard","e32-computer-terminals-room.jpg",title="INSURANCE MODELS",sub="LELAND · RUBINSTEIN")
 add(34,36,"NumberCard2",None,value="0",claim="C04",label="INSURER PROMISED NOTHING",sync=(35,"insurer"))
 add(37,38,"AreaCompare",None,title="MORE THAN THE FALL",source="Brady Report · model rule",
     before=("MARKET FALL",10,"10%","C11"),after=("MORE THAN 20% SOLD",20,"20%","C11"))
@@ -123,12 +123,12 @@ add(45,47,"PhotoCard","e32-brady-fig23-dow-oct19-1987-chart.jpg",title="HIDDEN A
 add(48,50,"PhotoCard",NYSE79,title="SAME EXIT",sub="SAME MORNING · SAME RULE")
 # Part 2
 add(51,52,"TimelineChart2",None,title="AUGUST DEFICIT · $15.7B",source="Federal Reserve History",axis=("1987-08","1987-12"),events=[("1987-10","1987-11","WEDNESDAY FOURTEENTH",52,"Wednesday","Wednesday the fourteenth"),("1987-10","1987-11","GOVERNMENT REPORTED",52,"reported","government reported"),("1987-08","1987-09","AUGUST TRADE DEFICIT",52,"deficit","August trade deficit"),("1987-10","1987-11","WORSE THAN EXPECTED",52,"worse","worse than markets expected")])
-add(53,53,"PhotoCard","e32-us-capitol.jpg",title="TAKEOVER TAX",sub="CONGRESS · 14 OCTOBER")
+add(53,53,"PhotoCard","e32-white-house-front.jpg",title="TAKEOVER TAX",sub="CONGRESS · 14 OCTOBER")
 add(54,55,"AnimatedLineChart",None,title="DOW · THREE DAYS",source="Brady Report · points",unit="",
     points=[(0,"13 OCT",2508,"2,508","C13"),(1,"14 OCT",2413,None,"C13"),(2,"15 OCT",2355,None,"C13"),(3,"16 OCT",2247,"2,247","C13")])
-add(56,57,"PhotoCard","e32-100-deutsche-mark-1980-front.jpg",title="BUNDESBANK",sub="RAISING RATES")
-add(58,59,"PhotoCard","e32-hamilton-statue-treasury.jpg",title="THE TREASURY",sub="BAKER'S WARNING")
-add(60,61,"PhotoCard","e32-lexis-terminal-1975.jpg",title="MORE SELLING",sub="MODELS BEHIND THE FALL")
+add(56,57,"PhotoCard","e32-man-computer-terminal-1976.jpg",title="RATES ROSE",sub="BUNDESBANK · RAISING RATES")
+add(58,59,"PhotoCard","e32-treasury-building-aerial.jpg",title="THE TREASURY",sub="BAKER'S WARNING")
+add(60,61,"PhotoCard","e32-nyse-floor-intermarket-1979.jpg",title="MORE SELLING",sub="MODELS BEHIND THE FALL")
 add(62,63,"PhotoCard","e32-manhattan-brooklyn-bridge-1983.jpg",title="THE WEEKEND",sub="NO TRADING · NO RELIEF")
 add(64,66,"PhotoCard","e32-nyse-trading-floor-modern.jpg",title="NEW YORK OPENED",sub="SELL ORDERS OVERWHELMED")
 add(67,67,"NumberCard2",None,value="95",claim="C16",label="STOCKS NOT OPENED",sync=(67,"stocks"))
@@ -145,22 +145,22 @@ add(81,82,"ShareDonut2",None,title="WHAT WAS LEFT",source="Federal Reserve Histo
 add(83,84,"TimelineChart2",None,title="TUESDAY · CASH DUE",source="Federal Reserve History",axis=("1987-10","1987-11"),events=[("1987-10","1987-11","TUESDAY DANGER",83,"Tuesday","Tuesday brought a different danger"),("1987-10","1987-11","QUESTION NO LONGER",84,"question","question was no longer"),("1987-10","1987-11","SHARES WERE WORTH",84,"shares","shares were worth")])
 add(85,86,"TimelineChart2",None,title="PAYMENT · CASH DUE",source="Federal Reserve History",axis=("1987-10","1987-11"),events=[("1987-10","1987-11","WHETHER MACHINERY",85,"whether","whether the machinery"),("1987-10","1987-11","PAYMENT WOULD HOLD",85,"payment","machinery of payment would hold"),("1987-10","1987-11","HUGE LOSSES",86,"Huge","Huge losses"),("1987-10","1987-11","MARGIN CALLS",86,"margin","margin calls"),("1987-10","1987-11","DEMANDS FOR CASH",86,"cash","demands for cash"),("1987-10","1987-11","BET ON RISING PRICES",86,"bet","bet on rising prices")])
 add(87,89,"PhotoCard","e32-federal-reserve-bank-chicago.jpg",title="BANKS HESITATED",sub="TRADING HALTED")
-add(90,90,"PhotoCard","e32-alan-greenspan-1981-leffler.jpg",title="ALAN GREENSPAN",sub="TWO MONTHS INTO THE JOB")
+add(90,90,"PhotoCard","e32-greenspan-sworn-in-1987-08-11.jpg",title="ALAN GREENSPAN",sub="TWO MONTHS INTO THE JOB")
 add(91,91,"DocPage","doc-fed-statement.jpg",caption="FED STATEMENT · 20 OCT 1987",passage=[2,7])
-add(92,94,"PhotoCard","e32-greenspan-sworn-in-1987-08-11.jpg",title="BEHIND THE SENTENCE",sub="RESERVES · BANK LENDING")
+add(92,94,"PhotoCard","e32-alan-greenspan-1981-leffler.jpg",title="BEHIND THE SENTENCE",sub="RESERVES · BANK LENDING")
 add(95,95,"QuoteCard","e32-reagan-greenspan-nomination-1987-06-02.jpg",quote="the payment system would not be allowed to seize",attribution="FED · 20 OCT 1987",sync=(95,"cash"))
 add(96,97,"AnimatedLineChart",None,title="DOW · THE REBOUND",source="Federal Reserve History",unit="",
     points=[(0,"16 OCT",2247,"2,247","C02"),(1,"19 OCT",1739,"1,739","C02"),(2,"21 OCT",2028,"2,028","C24")])
 add(98,99,"PhotoCard","e32-brady-commission-report-cover-1988.jpg",title="BRADY REPORT",sub="JANUARY 1988")
-add(100,100,"PhotoCard","e32-reagan-nicholas-brady-1988-09-21.jpg",title="ONE CONNECTED MARKET",sub="REGULATED AS SEPARATE")
+add(100,100,"PhotoCard","e32-brady-recommendations-circuit-breaker.jpg",title="ONE CONNECTED MARKET",sub="REGULATED AS SEPARATE")
 add(101,101,"PhotoCard","e32-chicago-skyline-lakefront.jpg",title="CHICAGO PUSHED BACK",sub="NOT CHICAGO ALONE")
 add(102,103,"KineticStatement",None,statement="AMPLIFIED · TRANSMITTED · FUELLED",layout="web",
     nodes=[("INSURANCE","AMPLIFIED"),("ARBITRAGE","TRANSMITTED"),("RATES · DOLLAR","SUPPLIED FUEL")],
     anchors=[(103,"amplified"),(103,"transmitted"),(103,"rates")],title="BOTH VIEWS STAND")
-add(104,104,"PhotoCard","e32-brady-recommendations-circuit-breaker.jpg",title="CIRCUIT BREAKERS",sub="FROM 1988")
+add(104,104,"PhotoCard","e32-wall-street-federal-hall.jpg",title="CIRCUIT BREAKERS",sub="FROM 1988")
 add(105,107,"AnimatedLineChart",None,title="EXPANSION CONTINUED",source="NBER · Dow close",unit="",points=[(1982,"1982",800,"800","C06"),(1987,"1987",2247,None,"C02"),(1990,"1990",2633,"2,633","C28")])
 add(108,109,"PhotoCard","e32-manhattan-silhouette-1983.jpg",title="THE REAL LESSON",sub="ONE RULE · EVERYONE AT ONCE")
-add(110,111,"PhotoCard","e32-washington-statue-wall-street.jpg",title="THEY OBEYED",sub="CIRCUIT BREAKERS FOLLOWED")
+add(110,111,"PhotoCard","e32-hamilton-statue-treasury.jpg",title="THEY OBEYED",sub="CIRCUIT BREAKERS FOLLOWED")
 
 counts=Counter(t for _,_,t,_,_ in P)
 print(counts,"total",len(P))
@@ -191,7 +191,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     shot={"shot_id":f"E32_{i:02d}","start":start,"end":end,"duration_s":dur,
           "narration":{"cue_id":cue_ids[0],"cue_ids":cue_ids},"template":template,"props":{}}
     sf,st,txf,txt=CAM[i%len(CAM)]
-    FOCAL={9:(0.52,0.05),21:(0.5,0.0),43:(0.3,0.3),46:(0.3,0.0),1:(0.5,0.0),32:(0.35,0.05),36:(0.5,0.4),40:(0.5,0.3),42:(0.5,0.55),62:(0.5,0.2),54:(0.53,0.20),59:(0.5,0.25),63:(0.5,0.20),64:(0.53,0.20),66:(0.5,0.61)}
+    FOCAL={9:(0.52,0.05),21:(0.5,0.0),25:(0.5,0.0),27:(0.5,0.0),43:(0.3,0.3),46:(0.7,0.0),1:(0.5,0.0),32:(0.35,0.05),36:(0.5,0.4),40:(0.5,0.3),42:(0.5,0.35),62:(0.5,0.2),54:(0.53,0.20),59:(0.5,0.25),63:(0.5,0.20),64:(0.53,0.20),66:(0.5,0.61)}
     fx,fy=FOCAL.get(i,(0.5,0.4))
     if i in (15,54,58): sf,st,txf,txt=1.0,1.11,-3,3
     if i==62: sf,st,txf,txt=1.0,1.11,-3,3
@@ -207,8 +207,8 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     if i==66: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
     if template=="MapShot": camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":6}
     if i in FOCAL: fx,fy=FOCAL[i]
-    if i in (21,42,46): camera={"scaleFrom":1.11,"scaleTo":1.0,"txFrom":3,"txTo":-3,"tyFrom":10,"tyTo":10}
-    if i==40: camera={"scaleFrom":1.0,"scaleTo":1.1,"txFrom":-7,"txTo":7,"tyFrom":10,"tyTo":10}
+    if i in (21,25,27,42,46): camera={"scaleFrom":1.11,"scaleTo":1.0,"txFrom":3,"txTo":-3,"tyFrom":10,"tyTo":10}
+    if i==40: camera={"scaleFrom":1.11,"scaleTo":1.0,"txFrom":3,"txTo":-3,"tyFrom":10,"tyTo":10}
     if i==43: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
     if asset and (asset.startswith("map-") or asset.startswith("doc-")):
         dst=assets_dir/asset; aid="e32-"+asset[:-4]

@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "f30a1bd032e936f14a224ac9a3e474eb5d9ec0fe1679600c9316413e4f849108",
-  "shotlist_sha256": "4894415890c88aafc1fbc1b6f2609aba0f6ff56b261d36b05848e9d672f3b3de",
+  "manifest_sha256": "1b6e93d4145ed8ae705b9ff50049d22e295f885690df89acace74834c010b28b",
+  "shotlist_sha256": "f3ae873acb202a9452c7fef08d6bdf8710c6eca9bb2cace3063c73530181b485",
   "cues_sha256": "669aeecfc39cb233f1d377bb0ee1d5974b3bb989ef8d7657eff0142a6b47d18d",
   "film_sha256": null
  },
@@ -595,23 +595,23 @@
  "sheets": [
   {
    "file": "sheet-00.jpg",
-   "sha256": "f78741cc990b1edefa2c41c8d1914eef5ebb072ad328601b5aef414698fb39ed"
+   "sha256": "50292107107299da1364474e50aa4695e2201a1c33853355f6c372d73b88fc34"
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "1ff943edc18bab625840d7813f999b144fbf5a2c8928e96301005d000d12f9d1"
+   "sha256": "93ef792d269536dbcf4e1285f3cbf39f4598bce33026bab0cabfa54f9e859f01"
   },
   {
    "file": "sheet-02.jpg",
-   "sha256": "1172e9b8a3cef408053767e59303334097cc16f9000e558ed4c667895ad793b6"
+   "sha256": "eff42cebcea11056012a8d8b6904a5f87ce16d9257180745a8ede725ca6dbaaf"
   },
   {
    "file": "sheet-03.jpg",
-   "sha256": "94d1c0945fba137295b105ffc49a9e9b81169d443750efe63ad872f31e046b28"
+   "sha256": "25dc8378f4994602d596a2870aa61c6b085bf69b89be04e8f62bfa3c45c161cf"
   },
   {
    "file": "sheet-04.jpg",
-   "sha256": "366a91539c5d5f05e604923a8673e4304d1b8ba47a285394530f29274dd14230"
+   "sha256": "9ea0d59ee19c9212c301ccffa258b38fa4c7d13c0c9441c0fde3ec11200d0b56"
   },
   {
    "file": "sheet-05.jpg",
@@ -623,11 +623,11 @@
   },
   {
    "file": "sheet-07.jpg",
-   "sha256": "73b9b80203be603d489db3b4a6774f7eeb2856c78b159e75892f5ff62f39703a"
+   "sha256": "684f293192517248bc86a35c6e91b7a69c17ffe0f8359ed54be16539339206e0"
   },
   {
    "file": "sheet-08.jpg",
-   "sha256": "18ca989b56370bccecde559f41c7d321175a0cb60b4011a5e280bb94a6a6b0aa"
+   "sha256": "307061df90bf136e1376cddc973362d2d3101ba7d1224d63f48ed143679c8cd2"
   },
   {
    "file": "sheet-09.jpg",
@@ -647,7 +647,7 @@
   },
   {
    "file": "sheet-13.jpg",
-   "sha256": "f8fb00f7c16f9e22b6dfd569a3a7b5110fc40abe4edaa12b9f23886cc5353042"
+   "sha256": "045a9886d08a6e3657a5fd8ddf3572201a2c7fadc02e07020d75d26d78227547"
   },
   {
    "file": "sheet-14.jpg",
@@ -655,15 +655,15 @@
   },
   {
    "file": "sheet-15.jpg",
-   "sha256": "b04e2fb459aa3be8a1e20422ac523a08e6f94eb2630e4f2e109159676c5ed11f"
+   "sha256": "30f88781f056d05363e9a6eea5ee40a9b93647ddde552ee0c8e90d47f096a132"
   },
   {
    "file": "sheet-16.jpg",
-   "sha256": "04e0fea5e46a18a4f32f04fbb0946c399c7eeed79a34b94eb91cb1c35e77f8c0"
+   "sha256": "91a878b85a55399851debf72cc623afe42e8b9f3773a3db95db1b52a02b6f54f"
   },
   {
    "file": "sheet-17.jpg",
-   "sha256": "9bd1bc4e6f788e89a804e0fc3d67d78b1ff50ecdb1cad03aec5cc6c4ce5fc64b"
+   "sha256": "b49ed5899a744b5666a294d6276bae1ceca2e5ae343eaa50575b15b040ca28bb"
   }
  ],
  "questions_file": "questions.json",

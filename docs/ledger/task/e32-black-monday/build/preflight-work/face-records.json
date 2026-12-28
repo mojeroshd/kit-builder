@@ -28,15 +28,15 @@
    "review_band": 0
   },
   "e32-alan-greenspan-1981-leffler.jpg": {
-   "asset_sha256": "554be0a66f4eda11d984098b8882e7e2b5ce8c3736a6b4a1beacd33fa48952ec",
+   "asset_sha256": "4587008af4a9ebd054a17e66a1c11d3b4946dc4d7eaf7cea507fe9c33d88b9b1",
    "detector": "face_overlap/2.11",
    "faces": [
     {
-     "score": 0.9189,
-     "x0": 0.36914,
-     "x1": 0.66212,
-     "y0": 0.21503,
-     "y1": 0.47131
+     "score": 0.9041,
+     "x0": 0.46876,
+     "x1": 0.54715,
+     "y0": 0.30301,
+     "y1": 0.48368
     }
    ],
    "file": "e32-alan-greenspan-1981-leffler.jpg",
@@ -271,6 +271,37 @@
    "pool_face_record": "face_none",
    "review_band": 24
   },
+  "e32-nyse-floor-intermarket-1979.jpg": {
+   "asset_sha256": "1a8d1f5c0d5c3442b9d3c0876d9bafe48bcc2ce6fe0f398ae4b67292d29b7d6e",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.912,
+     "x0": 0.4836,
+     "x1": 0.50947,
+     "y0": 0.50046,
+     "y1": 0.56091
+    },
+    {
+     "score": 0.8235,
+     "x0": 0.60555,
+     "x1": 0.63321,
+     "y0": 0.5433,
+     "y1": 0.60656
+    },
+    {
+     "score": 0.7867,
+     "x0": 0.53592,
+     "x1": 0.56578,
+     "y0": 0.48797,
+     "y1": 0.54014
+    }
+   ],
+   "file": "e32-nyse-floor-intermarket-1979.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": "face_none",
+   "review_band": 3
+  },
   "e32-nyse-trading-floor-modern.jpg": {
    "asset_sha256": "029df6cc7a241bc9323eca03324cb26ca385ac1ebd0a3af194bad8f94e638ccb",
    "detector": "face_overlap/2.11",
@@ -419,30 +450,6 @@
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": null,
    "review_band": 1
-  },
-  "e32-reagan-nicholas-brady-1988-09-21.jpg": {
-   "asset_sha256": "92b44588703a1fb47169979d83f0a17a3ddc9066859f4c77de1c2d9e941f6cd6",
-   "detector": "face_overlap/2.11",
-   "faces": [
-    {
-     "score": 0.9357,
-     "x0": 0.2457,
-     "x1": 0.33357,
-     "y0": 0.20156,
-     "y1": 0.39764
-    },
-    {
-     "score": 0.9311,
-     "x0": 0.76517,
-     "x1": 0.86605,
-     "y0": 0.22377,
-     "y1": 0.4127
-    }
-   ],
-   "file": "e32-reagan-nicholas-brady-1988-09-21.jpg",
-   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
-   "pool_face_record": null,
-   "review_band": 0
   },
   "e32-treasury-building-aerial.jpg": {
    "asset_sha256": "a8b2cb11ae78ce987ac9d3e3e028b6ae5c7dd15c1ee24e8a23969f4af935f85c",

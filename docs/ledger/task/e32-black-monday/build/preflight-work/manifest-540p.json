@@ -3446,7 +3446,7 @@
      "id": "E32_11:credit",
      "shot_id": "E32_11",
      "kind": "credit",
-     "text": "Public domain",
+     "text": "CC BY",
      "fontKey": "garamond400",
      "fontSize": 15,
      "letterSpacing": 0.3,
@@ -3462,7 +3462,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 118.06,
+      "w": 70.62,
       "h": 28.58
      },
      "frames": {
@@ -3566,7 +3566,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 118.06,
+      "w": 70.62,
       "h": 28.58
      },
      "frames": {
@@ -7752,7 +7752,7 @@
      "id": "E32_25:credit",
      "shot_id": "E32_25",
      "kind": "credit",
-     "text": "CC BY",
+     "text": "Public domain",
      "fontKey": "garamond400",
      "fontSize": 15,
      "letterSpacing": 0.3,
@@ -7768,7 +7768,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 70.62,
+      "w": 118.06,
       "h": 28.58
      },
      "frames": {
@@ -7792,16 +7792,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.1,
+      "scaleFrom": 1.11,
       "scaleTo": 1,
       "txFrom": 3,
       "txTo": -3,
-      "tyFrom": 0,
-      "tyTo": 0
+      "tyFrom": 10,
+      "tyTo": 10
      },
      "focal": {
       "x": 0.5,
-      "y": 0.4
+      "y": 0
      }
     },
     {
@@ -7811,9 +7811,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 744.93,
+      "x": 642.92,
       "y": 429.68,
-      "w": 183.07,
+      "w": 285.08,
       "h": 78.32
      },
      "frames": {
@@ -7826,14 +7826,14 @@
      "shot_id": "E32_25",
      "kind": "text",
      "role": "card-title",
-     "text": "BUNDESBANK",
+     "text": "RATES ROSE",
      "fontKey": "playfair700",
      "fontSize": 23.5,
      "plate": true,
      "bbox": {
-      "x": 751.93,
+      "x": 649.92,
       "y": 443.18,
-      "w": 169.07,
+      "w": 152.52,
       "h": 31.33
      },
      "frames": {
@@ -7846,14 +7846,14 @@
      "shot_id": "E32_25",
      "kind": "text",
      "role": "card-subline",
-     "text": "RAISING RATES",
+     "text": "BUNDESBANK · RAISING RATES",
      "fontKey": "garamond400i",
      "fontSize": 18,
      "plate": true,
      "bbox": {
-      "x": 751.93,
+      "x": 649.92,
       "y": 477.51,
-      "w": 136.16,
+      "w": 271.08,
       "h": 23.49
      },
      "frames": {
@@ -7872,7 +7872,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 70.62,
+      "w": 118.06,
       "h": 28.58
      },
      "frames": {
@@ -7907,9 +7907,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 744.93,
+      "x": 642.92,
       "y": 429.68,
-      "w": 183.07,
+      "w": 285.08,
       "h": 78.32
      },
      "frames": {
@@ -7926,9 +7926,9 @@
      "role": "card-title",
      "space": "frame",
      "bbox": {
-      "x": 751.93,
+      "x": 649.92,
       "y": 443.18,
-      "w": 169.07,
+      "w": 152.52,
       "h": 31.33
      },
      "frames": {
@@ -7945,9 +7945,9 @@
      "role": "card-subline",
      "space": "frame",
      "bbox": {
-      "x": 751.93,
+      "x": 649.92,
       "y": 477.51,
-      "w": 136.16,
+      "w": 271.08,
       "h": 23.49
      },
      "frames": {
@@ -8224,16 +8224,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.12,
-      "txFrom": -3,
-      "txTo": 3,
-      "tyFrom": 0,
-      "tyTo": 6
+      "scaleFrom": 1.11,
+      "scaleTo": 1,
+      "txFrom": 3,
+      "txTo": -3,
+      "tyFrom": 10,
+      "tyTo": 10
      },
      "focal": {
-      "x": 0.22,
-      "y": 0.2
+      "x": 0.5,
+      "y": 0
      }
     },
     {
@@ -13446,10 +13446,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.1,
-      "txFrom": -7,
-      "txTo": 7,
+      "scaleFrom": 1.11,
+      "scaleTo": 1,
+      "txFrom": 3,
+      "txTo": -3,
       "tyFrom": 10,
       "tyTo": 10
      },
@@ -13945,7 +13945,7 @@
      },
      "focal": {
       "x": 0.5,
-      "y": 0.55
+      "y": 0.35
      }
     },
     {
@@ -15267,7 +15267,7 @@
       "tyTo": 10
      },
      "focal": {
-      "x": 0.3,
+      "x": 0.7,
       "y": 0
      }
     },
