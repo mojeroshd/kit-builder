@@ -1,0 +1,8 @@
+# E31 Render #3 record (owner-authorized surgical visual-only, no narration/music change)
+- Surgical commit 915ddfcf pushed before dispatch; validator PASS 67/140/43; still_preflight EXIT 0 (window_gates first_reveal advisory only)
+- Fixes only: E31_20 map labels repositioned next to dots (NY/London/Paris/Bonn/Tokyo); E31_08/E31_09 cut moved to 70.67s so 2.5% enters on "The third is two and a half percent" (label HOLD THOSE NUMBERS reveals on "hold" 76.11s); E31_03 DocPage baked highlight removed from own-work page, text_block re-measured, passage lines 12-15 band re-derived aligned over exact lines. 08:17 Nikkei and all other shots/audio untouched.
+- Inputs tag e31-r3-inputs-915ddfcf sha 78444316abaf4a427cd6f1d6773622667d129683eacd8d151e846923a788462a digest verified live; prerelease deleted by cleanup (verified not found); artifacts deleted verified 0
+- Run 52269730233 plan + 6 batches success; join final_gates FAIL (small_speaker PASS, unexpected_text_scan INCOMPLETE advisory — same class as r2); final-film artifact downloaded locally
+- Final runtime/e31/render/film-r3/final.mp4 sha256 676b1cd5f04d6aedada9c7dc22af8e836bfe3b368eb2573d4794e0b47c090997, 603.669s, 741109881 bytes; frames verified 28/69/71.5/180s (doc highlight clean, 2.5% at 71.5s, map labels next to dots)
+- Proxy runtime/e31/render/proxy-r3/proxy-half1.mp4 sha 39a85a93c39a6c95605c120a3c62c273e9a9fa2c0be9f53f60ed25eb3424f6cf (301.83s); proxy-half2.mp4 sha c5ae4549bcba86359cf6cc352850945551e741b9700b0dff24160bcd8e7ab1a1 (301.84s, offset +301.83s)
+- No upload (r2 _2Hrc0z2WxM untouched), no r4. r2 final deleted locally for disk quota (hash in r2 record).
