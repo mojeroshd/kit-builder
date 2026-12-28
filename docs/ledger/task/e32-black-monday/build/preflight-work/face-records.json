@@ -27,6 +27,23 @@
    "pool_face_record": null,
    "review_band": 0
   },
+  "e32-alan-greenspan-1981-leffler.jpg": {
+   "asset_sha256": "554be0a66f4eda11d984098b8882e7e2b5ce8c3736a6b4a1beacd33fa48952ec",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9189,
+     "x0": 0.36914,
+     "x1": 0.66212,
+     "y0": 0.21503,
+     "y1": 0.47131
+    }
+   ],
+   "file": "e32-alan-greenspan-1981-leffler.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
   "e32-brady-commission-report-cover-1988.jpg": {
    "asset_sha256": "955a011e783725e233a0babe570f4092bd0317a8e52a0587eba8840b6ab9cd39",
    "detector": "face_overlap/2.11",
@@ -131,6 +148,37 @@
    "pool_face_record": null,
    "review_band": 0
   },
+  "e32-greenspan-sworn-in-1987-08-11.jpg": {
+   "asset_sha256": "dbf67975b6ff615cd066a59b853ab9817cd6ab44fab3bc1791f804279940bd9c",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9214,
+     "x0": 0.51228,
+     "x1": 0.59033,
+     "y0": 0.21266,
+     "y1": 0.36337
+    },
+    {
+     "score": 0.9178,
+     "x0": 0.76544,
+     "x1": 0.83528,
+     "y0": 0.18074,
+     "y1": 0.30461
+    },
+    {
+     "score": 0.8664,
+     "x0": 0.29424,
+     "x1": 0.37687,
+     "y0": 0.17274,
+     "y1": 0.36349
+    }
+   ],
+   "file": "e32-greenspan-sworn-in-1987-08-11.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
   "e32-hamilton-statue-treasury.jpg": {
    "asset_sha256": "ef8000b5ce95c9f48511cdaf6cbfde8c7272da5465839ebe3d893ebfbb7755df",
    "detector": "face_overlap/2.11",
@@ -156,30 +204,6 @@
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": null,
    "review_band": 1
-  },
-  "e32-louvre-paris-1890.jpg": {
-   "asset_sha256": "6c701c634d37314420b93faca71f8f45bc37f13d2841f2e3e86c3134c0dd81ff",
-   "detector": "face_overlap/2.11",
-   "faces": [
-    {
-     "score": 0.6246,
-     "x0": 0.64847,
-     "x1": 0.65599,
-     "y0": 0.72798,
-     "y1": 0.74054
-    },
-    {
-     "score": 0.6142,
-     "x0": 0.60791,
-     "x1": 0.61567,
-     "y0": 0.75419,
-     "y1": 0.76658
-    }
-   ],
-   "file": "e32-louvre-paris-1890.jpg",
-   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
-   "pool_face_record": "face_none",
-   "review_band": 2
   },
   "e32-man-computer-terminal-1976.jpg": {
    "asset_sha256": "656f0b7459de2e984a04227611cf009e3e1e9375f24e3cbfbbab9da8360c1834",
@@ -216,22 +240,36 @@
    "pool_face_record": null,
    "review_band": 1
   },
-  "e32-nyse-telephone-operator-1928.jpg": {
-   "asset_sha256": "fa6889e22ed1b437b671fce63be4b185279a4ed51b2d55a4e7dd08702cb2fa89",
+  "e32-nyse-floor-1957.jpg": {
+   "asset_sha256": "a09d97044da04c78655c50d3791fc09802ff96a7549f0b37a04170b6fedd03da",
    "detector": "face_overlap/2.11",
    "faces": [
     {
-     "score": 0.9009,
-     "x0": 0.37331,
-     "x1": 0.43256,
-     "y0": 0.37164,
-     "y1": 0.4372
+     "score": 0.7906,
+     "x0": 0.16912,
+     "x1": 0.1811,
+     "y0": 0.80998,
+     "y1": 0.83239
+    },
+    {
+     "score": 0.6273,
+     "x0": 0.12352,
+     "x1": 0.13612,
+     "y0": 0.80318,
+     "y1": 0.82682
+    },
+    {
+     "score": 0.5351,
+     "x0": 0.7396,
+     "x1": 0.75071,
+     "y0": 0.65262,
+     "y1": 0.67347
     }
    ],
-   "file": "e32-nyse-telephone-operator-1928.jpg",
+   "file": "e32-nyse-floor-1957.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
-   "pool_face_record": null,
-   "review_band": 0
+   "pool_face_record": "face_none",
+   "review_band": 24
   },
   "e32-nyse-trading-floor-modern.jpg": {
    "asset_sha256": "029df6cc7a241bc9323eca03324cb26ca385ac1ebd0a3af194bad8f94e638ccb",
@@ -299,79 +337,6 @@
    "pool_face_record": null,
    "review_band": 37
   },
-  "e32-reagan-economic-briefing-1988-02-10.jpg": {
-   "asset_sha256": "f11966ee0dad8e399435de70bcee50eca0ac649b86d82aa93c29fbbb2f43482b",
-   "detector": "face_overlap/2.11",
-   "faces": [
-    {
-     "score": 0.9295,
-     "x0": 0.58698,
-     "x1": 0.6123,
-     "y0": 0.28139,
-     "y1": 0.33175
-    },
-    {
-     "score": 0.8814,
-     "x0": 0.77599,
-     "x1": 0.80638,
-     "y0": 0.27124,
-     "y1": 0.32776
-    },
-    {
-     "score": 0.8613,
-     "x0": 0.07495,
-     "x1": 0.10827,
-     "y0": 0.40853,
-     "y1": 0.47451
-    },
-    {
-     "score": 0.85,
-     "x0": 0.21335,
-     "x1": 0.23199,
-     "y0": 0.13822,
-     "y1": 0.17543
-    },
-    {
-     "score": 0.841,
-     "x0": 0.28127,
-     "x1": 0.31119,
-     "y0": 0.36296,
-     "y1": 0.42029
-    },
-    {
-     "score": 0.7983,
-     "x0": 0.85865,
-     "x1": 0.8964,
-     "y0": 0.41664,
-     "y1": 0.48834
-    },
-    {
-     "score": 0.5858,
-     "x0": 0.70186,
-     "x1": 0.74951,
-     "y0": 0.52013,
-     "y1": 0.61187
-    },
-    {
-     "score": 0.5252,
-     "x0": 0.04198,
-     "x1": 0.06703,
-     "y0": 0.09998,
-     "y1": 0.14245
-    },
-    {
-     "score": 0.5146,
-     "x0": 0.93904,
-     "x1": 0.96854,
-     "y0": 0.29666,
-     "y1": 0.35915
-    }
-   ],
-   "file": "e32-reagan-economic-briefing-1988-02-10.jpg",
-   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
-   "pool_face_record": null,
-   "review_band": 10
-  },
   "e32-reagan-economic-meeting-1987-10-20.jpg": {
    "asset_sha256": "4b37926f7ae6ff839c5ea552e718819d82bc4248f965fa60647341fb56fa3d6d",
    "detector": "face_overlap/2.11",
@@ -416,6 +381,68 @@
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": null,
    "review_band": 5
+  },
+  "e32-reagan-greenspan-nomination-1987-06-02.jpg": {
+   "asset_sha256": "8b9ea4f7376be927fddfaeba88d59280610fe65cf77ff7d180093ca3dda56594",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9381,
+     "x0": 0.46099,
+     "x1": 0.5499,
+     "y0": 0.37132,
+     "y1": 0.54733
+    },
+    {
+     "score": 0.9339,
+     "x0": 0.82069,
+     "x1": 0.90712,
+     "y0": 0.38475,
+     "y1": 0.56286
+    },
+    {
+     "score": 0.9289,
+     "x0": 0.38814,
+     "x1": 0.47713,
+     "y0": 0.27817,
+     "y1": 0.45395
+    },
+    {
+     "score": 0.9287,
+     "x0": 0.04768,
+     "x1": 0.13304,
+     "y0": 0.41093,
+     "y1": 0.58456
+    }
+   ],
+   "file": "e32-reagan-greenspan-nomination-1987-06-02.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 1
+  },
+  "e32-reagan-nicholas-brady-1988-09-21.jpg": {
+   "asset_sha256": "92b44588703a1fb47169979d83f0a17a3ddc9066859f4c77de1c2d9e941f6cd6",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9357,
+     "x0": 0.2457,
+     "x1": 0.33357,
+     "y0": 0.20156,
+     "y1": 0.39764
+    },
+    {
+     "score": 0.9311,
+     "x0": 0.76517,
+     "x1": 0.86605,
+     "y0": 0.22377,
+     "y1": 0.4127
+    }
+   ],
+   "file": "e32-reagan-nicholas-brady-1988-09-21.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
   },
   "e32-treasury-building-aerial.jpg": {
    "asset_sha256": "a8b2cb11ae78ce987ac9d3e3e028b6ae5c7dd15c1ee24e8a23969f4af935f85c",
@@ -690,7 +717,7 @@
    "review_band": 1
   },
   "map-chi-ny.jpg": {
-   "asset_sha256": "4b65c89b0e13bbffbed0a0e5226ca3fcb121f5816535c68e610a58505c6869a9",
+   "asset_sha256": "f7ba551f1f0fe336aac1580968859f0924fac3114847d672b6b766f2213ee90b",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "map-chi-ny.jpg",

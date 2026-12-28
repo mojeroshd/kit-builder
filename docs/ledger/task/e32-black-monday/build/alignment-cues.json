@@ -1,8 +1,8 @@
 {
  "episode": "E32",
- "master_duration_s": 565.87,
- "master_sha256": "4c68b6089abb58a540ab34da8d01585254cecd1130665c92fcb9b1f6789c8f49",
- "last_word_end_s": 564.1,
+ "master_duration_s": 567.92,
+ "master_sha256": "680aae2096d352848f5f856995e6b91125e2b8422a8427b13216e0a602311beb",
+ "last_word_end_s": 566.1,
  "seam_s": [
   234.78,
   236.4
@@ -363,427 +363,427 @@
    "text": "The break began the week before Black Monday.",
    "part": 2,
    "start": 236.4,
-   "end": 239.7
+   "end": 239.46
   },
   {
    "cue_id": "E32_052",
    "text": "On Wednesday, the fourteenth of October, the government reported an August trade deficit of fifteen point seven billion dollars, worse than markets expected.",
    "part": 2,
-   "start": 239.7,
-   "end": 249.36
+   "start": 239.46,
+   "end": 248.92
   },
   {
    "cue_id": "E32_053",
    "text": "The same day, a congressional tax proposal threatened the financing behind corporate takeovers, hitting shares that had risen on takeover hopes.",
    "part": 2,
-   "start": 249.36,
-   "end": 257.6
+   "start": 248.92,
+   "end": 257.28
   },
   {
    "cue_id": "E32_054",
    "text": "The Dow fell about ninety-five points that Wednesday, and about fifty-eight points on Thursday.",
    "part": 2,
-   "start": 257.6,
-   "end": 261.8
+   "start": 257.28,
+   "end": 262.6
   },
   {
    "cue_id": "E32_055",
    "text": "On Friday, the sixteenth, it fell one hundred eight points, or four point six percent, then the largest point drop in its history.",
    "part": 2,
-   "start": 261.8,
-   "end": 270.88
+   "start": 262.6,
+   "end": 270.92
   },
   {
    "cue_id": "E32_056",
    "text": "Behind those numbers sat an argument between governments.",
    "part": 2,
-   "start": 270.88,
-   "end": 274.16
+   "start": 270.92,
+   "end": 274.34
   },
   {
    "cue_id": "E32_057",
    "text": "West Germany's central bank, the Bundesbank, was raising short-term interest rates to guard against inflation.",
    "part": 2,
-   "start": 274.16,
-   "end": 280.08
+   "start": 274.34,
+   "end": 280.64
   },
   {
    "cue_id": "E32_058",
    "text": "Treasury Secretary James Baker warned that America would not simply follow Germany into tighter policy, and markets heard a threat to let the dollar fall further.",
    "part": 2,
-   "start": 280.08,
-   "end": 289.02
+   "start": 280.64,
+   "end": 290.04
   },
   {
    "cue_id": "E32_059",
-   "text": "Rising rates, a falling dollar, and a record trade deficit pointed the same way.",
+   "text": "Rising rates, a falling dollar, and a large trade deficit pointed the same way.",
    "part": 2,
-   "start": 289.02,
-   "end": 294.48
+   "start": 290.04,
+   "end": 295.76
   },
   {
    "cue_id": "E32_060",
    "text": "Meanwhile, the insurance models were already behind.",
    "part": 2,
-   "start": 294.48,
-   "end": 297.96
+   "start": 295.76,
+   "end": 299.24
   },
   {
    "cue_id": "E32_061",
    "text": "Prices had fallen faster than many clients had sold, so their formulas demanded still more selling when markets reopened.",
    "part": 2,
-   "start": 297.96,
-   "end": 305.04
+   "start": 299.24,
+   "end": 306.52
   },
   {
    "cue_id": "E32_062",
    "text": "Over the weekend, there was no trading, but there was no relief either.",
    "part": 2,
-   "start": 305.04,
-   "end": 309.16
+   "start": 306.52,
+   "end": 310.56
   },
   {
    "cue_id": "E32_063",
    "text": "Every portfolio insurer could read the same instruction for Monday morning.",
    "part": 2,
-   "start": 309.16,
-   "end": 313.4
+   "start": 310.56,
+   "end": 314.8
   },
   {
    "cue_id": "E32_064",
    "text": "Sell.",
    "part": 2,
-   "start": 313.4,
-   "end": 314.84
+   "start": 314.8,
+   "end": 316.44
   },
   {
    "cue_id": "E32_065",
    "text": "When New York opened on Monday, sell orders overwhelmed the specialists who were supposed to match buyers and sellers.",
    "part": 2,
-   "start": 314.84,
-   "end": 320.65
+   "start": 316.44,
+   "end": 321.96
   },
   {
    "cue_id": "E32_066",
    "text": "Many large stocks opened late.",
    "part": 2,
-   "start": 320.65,
-   "end": 322.69
+   "start": 321.96,
+   "end": 324.34
   },
   {
    "cue_id": "E32_067",
    "text": "By ten in the morning, ninety-five stocks in the Standard and Poor's five hundred, representing about thirty percent of that index's value, had still not traded.",
    "part": 2,
-   "start": 322.69,
-   "end": 331.01
+   "start": 324.34,
+   "end": 332.84
   },
   {
    "cue_id": "E32_068",
    "text": "Chicago told a clearer and uglier story.",
    "part": 2,
-   "start": 331.01,
-   "end": 333.97
+   "start": 332.84,
+   "end": 336.6
   },
   {
    "cue_id": "E32_069",
    "text": "Index futures there opened on time and fell hard, dropping about twenty-nine percent over the day, far more than the shares they were meant to track.",
    "part": 2,
-   "start": 333.97,
-   "end": 341.55
+   "start": 336.6,
+   "end": 344.92
   },
   {
    "cue_id": "E32_070",
    "text": "At times the futures traded at a discount of roughly twenty index points below the cash market.",
    "part": 2,
-   "start": 341.55,
-   "end": 347.07
+   "start": 344.92,
+   "end": 350.4
   },
   {
    "cue_id": "E32_071",
    "text": "That gap pulled in index arbitrageurs, traders who profit when two prices for the same thing disagree.",
    "part": 2,
-   "start": 347.07,
-   "end": 353.91
+   "start": 350.4,
+   "end": 357.98
   },
   {
    "cue_id": "E32_072",
    "text": "They bought the cheap futures in Chicago and sold the underlying shares in New York.",
    "part": 2,
-   "start": 353.91,
-   "end": 358.55
+   "start": 357.98,
+   "end": 363.18
   },
   {
    "cue_id": "E32_073",
    "text": "In calm times, that trade keeps the two markets aligned.",
    "part": 2,
-   "start": 358.55,
-   "end": 362.11
+   "start": 363.18,
+   "end": 366.72
   },
   {
    "cue_id": "E32_074",
    "text": "On Black Monday, it carried Chicago's selling pressure straight into New York share prices.",
    "part": 2,
-   "start": 362.11,
-   "end": 367.53
+   "start": 366.72,
+   "end": 373.04
   },
   {
    "cue_id": "E32_075",
    "text": "Lower share prices then told the portfolio insurance models to sell more futures in Chicago.",
    "part": 2,
-   "start": 367.53,
-   "end": 373.13
+   "start": 373.04,
+   "end": 378.54
   },
   {
    "cue_id": "E32_076",
    "text": "The loop fed itself.",
    "part": 2,
-   "start": 373.13,
-   "end": 375.37
+   "start": 378.54,
+   "end": 381.04
   },
   {
    "cue_id": "E32_077",
-   "text": "Portfolio insurers sold roughly four billion dollars of stock equivalent that day, even though their models called for far more.",
+   "text": "Portfolio insurers sold roughly four billion dollars worth of stock-index futures that day, even though their models called for far more.",
    "part": 2,
-   "start": 375.37,
-   "end": 382.95
+   "start": 381.04,
+   "end": 388.92
   },
   {
    "cue_id": "E32_078",
    "text": "Other institutions, mutual funds, and frightened individuals were selling too, which is why the exact share of blame cannot be assigned to one strategy.",
    "part": 2,
-   "start": 382.95,
-   "end": 391.79
+   "start": 388.92,
+   "end": 398.46
   },
   {
    "cue_id": "E32_079",
    "text": "By the close, six hundred four million shares had changed hands on the New York Stock Exchange, a record volume its systems struggled to report.",
    "part": 2,
-   "start": 391.79,
-   "end": 400.75
+   "start": 398.46,
+   "end": 407.24
   },
   {
    "cue_id": "E32_080",
    "text": "The Dow had lost its five hundred eight points.",
    "part": 2,
-   "start": 400.75,
-   "end": 403.89
+   "start": 407.24,
+   "end": 410.1
   },
   {
    "cue_id": "E32_081",
    "text": "The market had not merely fallen.",
    "part": 2,
-   "start": 403.89,
-   "end": 406.01
+   "start": 410.1,
+   "end": 412.36
   },
   {
    "cue_id": "E32_082",
    "text": "Its plumbing had failed to keep up with the fall.",
    "part": 2,
-   "start": 406.01,
-   "end": 409.83
+   "start": 412.36,
+   "end": 415.52
   },
   {
    "cue_id": "E32_083",
    "text": "Tuesday brought a different danger.",
    "part": 2,
-   "start": 409.83,
-   "end": 411.91
+   "start": 415.52,
+   "end": 417.54
   },
   {
    "cue_id": "E32_084",
    "text": "The question was no longer what shares were worth.",
    "part": 2,
-   "start": 411.91,
-   "end": 414.49
+   "start": 417.54,
+   "end": 420.0
   },
   {
    "cue_id": "E32_085",
    "text": "It was whether the machinery of payment would hold.",
    "part": 2,
-   "start": 414.49,
-   "end": 417.83
+   "start": 420.0,
+   "end": 423.62
   },
   {
    "cue_id": "E32_086",
    "text": "Huge losses meant huge margin calls, demands for cash from traders and firms that had bet on rising prices.",
    "part": 2,
-   "start": 417.83,
-   "end": 424.19
+   "start": 423.62,
+   "end": 430.92
   },
   {
    "cue_id": "E32_087",
    "text": "Clearing organizations needed payment on time.",
    "part": 2,
-   "start": 424.19,
-   "end": 427.21
+   "start": 430.92,
+   "end": 433.86
   },
   {
    "cue_id": "E32_088",
    "text": "Banks hesitated to lend to securities firms whose solvency suddenly looked uncertain.",
    "part": 2,
-   "start": 427.21,
-   "end": 431.79
+   "start": 433.86,
+   "end": 438.82
   },
   {
    "cue_id": "E32_089",
    "text": "For part of the day, futures and options trading halted, and many stocks again traded with difficulty.",
    "part": 2,
-   "start": 431.79,
-   "end": 437.71
+   "start": 438.82,
+   "end": 444.6
   },
   {
    "cue_id": "E32_090",
    "text": "Before markets opened that Tuesday, the twentieth of October, Federal Reserve Chairman Alan Greenspan, only about two months into the job, issued a single sentence.",
    "part": 2,
-   "start": 437.71,
-   "end": 447.63
+   "start": 444.6,
+   "end": 454.24
   },
   {
    "cue_id": "E32_091",
    "text": "The Federal Reserve affirmed its readiness to serve as a source of liquidity to support the economic and financial system.",
    "part": 2,
-   "start": 447.63,
-   "end": 455.35
+   "start": 454.24,
+   "end": 461.02
   },
   {
    "cue_id": "E32_092",
    "text": "Behind the sentence came action.",
    "part": 2,
-   "start": 455.35,
-   "end": 457.45
+   "start": 461.02,
+   "end": 462.9
   },
   {
    "cue_id": "E32_093",
    "text": "The Fed supplied reserves through open market operations and pressed banks to keep lending to securities firms.",
    "part": 2,
-   "start": 457.45,
-   "end": 463.13
+   "start": 462.9,
+   "end": 468.34
   },
   {
    "cue_id": "E32_094",
    "text": "That combination mattered.",
    "part": 2,
-   "start": 463.13,
-   "end": 465.35
+   "start": 468.34,
+   "end": 470.24
   },
   {
    "cue_id": "E32_095",
    "text": "A statement alone does not pay a margin call, but cash, credit, and a public promise together told firms that the payment system would not be allowed to seize.",
    "part": 2,
-   "start": 465.35,
-   "end": 476.05
+   "start": 470.24,
+   "end": 480.62
   },
   {
    "cue_id": "E32_096",
-   "text": "Over Tuesday and Wednesday, the Dow recovered two hundred eighty-eight points, more than half of Monday's point loss.",
+   "text": "Over Tuesday and Wednesday, the Dow recovered two hundred eighty-nine points, more than half of Monday's point loss.",
    "part": 2,
-   "start": 476.05,
-   "end": 482.35
+   "start": 480.62,
+   "end": 487.01
   },
   {
    "cue_id": "E32_097",
    "text": "The panic did not vanish, but the gridlock feared on Tuesday morning did not arrive.",
    "part": 2,
-   "start": 482.35,
-   "end": 487.66
+   "start": 487.01,
+   "end": 492.31
   },
   {
    "cue_id": "E32_098",
    "text": "In January nineteen eighty-eight, the Presidential Task Force on Market Mechanisms, chaired by Nicholas Brady, delivered its report.",
    "part": 2,
-   "start": 487.66,
-   "end": 494.68
+   "start": 492.31,
+   "end": 499.57
   },
   {
    "cue_id": "E32_099",
    "text": "Its central finding was simple.",
    "part": 2,
-   "start": 494.68,
-   "end": 496.98
+   "start": 499.57,
+   "end": 501.63
   },
   {
    "cue_id": "E32_100",
    "text": "Stocks, stock index futures, and options had become one connected market, but they were still regulated and halted as if they were separate.",
    "part": 2,
-   "start": 496.98,
-   "end": 505.44
+   "start": 501.63,
+   "end": 509.95
   },
   {
    "cue_id": "E32_101",
    "text": "The Chicago Mercantile Exchange's own inquiry pushed back on any story that blamed Chicago alone, noting that selling struck both markets together.",
    "part": 2,
-   "start": 505.44,
-   "end": 514.4
+   "start": 509.95,
+   "end": 518.22
   },
   {
    "cue_id": "E32_102",
    "text": "Both views can stand.",
    "part": 2,
-   "start": 514.4,
-   "end": 516.0
+   "start": 518.22,
+   "end": 519.89
   },
   {
    "cue_id": "E32_103",
    "text": "Portfolio insurance amplified the decline, index arbitrage transmitted it, and overvalued shares, rising rates, and a weak dollar supplied the fuel.",
    "part": 2,
-   "start": 516.0,
-   "end": 525.52
+   "start": 519.89,
+   "end": 529.25
   },
   {
    "cue_id": "E32_104",
    "text": "Afterward, exchanges adopted coordinated circuit breakers, beginning in nineteen eighty-eight, so that a severe fall would trigger trading halts across markets rather than in one market alone.",
    "part": 2,
-   "start": 525.52,
-   "end": 535.74
+   "start": 529.25,
+   "end": 538.32
   },
   {
    "cue_id": "E32_105",
    "text": "And the economy itself refused to follow the script of nineteen twenty-nine.",
    "part": 2,
-   "start": 535.74,
-   "end": 539.5
+   "start": 538.32,
+   "end": 543.13
   },
   {
    "cue_id": "E32_106",
    "text": "There was no banking crisis and no recession.",
    "part": 2,
-   "start": 539.5,
-   "end": 542.1
+   "start": 543.13,
+   "end": 545.93
   },
   {
    "cue_id": "E32_107",
    "text": "The expansion that had begun in nineteen eighty-two continued until nineteen ninety.",
    "part": 2,
-   "start": 542.1,
-   "end": 547.36
+   "start": 545.93,
+   "end": 550.65
   },
   {
    "cue_id": "E32_108",
    "text": "That is the real lesson of Black Monday.",
    "part": 2,
-   "start": 547.36,
-   "end": 549.84
+   "start": 550.65,
+   "end": 552.91
   },
   {
    "cue_id": "E32_109",
    "text": "A rule can be rational for one portfolio and dangerous for the whole market when everyone follows it at once.",
    "part": 2,
-   "start": 549.84,
-   "end": 556.44
+   "start": 552.91,
+   "end": 558.74
   },
   {
    "cue_id": "E32_110",
    "text": "The machines did not rebel.",
    "part": 2,
-   "start": 556.44,
-   "end": 558.3
+   "start": 558.74,
+   "end": 560.38
   },
   {
    "cue_id": "E32_111",
    "text": "They obeyed, exactly as humans had written them, in a market that had forgotten to ask who would buy.",
    "part": 2,
-   "start": 558.3,
-   "end": 565.87
+   "start": 560.38,
+   "end": 567.92
   }
  ]
 }

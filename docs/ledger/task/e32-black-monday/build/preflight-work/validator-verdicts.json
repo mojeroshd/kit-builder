@@ -2,21 +2,16 @@
  "episode": 32,
  "findings": [
   {
-   "check_id": "validator.barchart_ban_superseded",
+   "check_id": "validator.motion_checklist",
    "kind": "blocking",
-   "text": "E32_22: BarChart is banned from Episode 13 onward (this shotlist declares episode 'E32') \u2014 the frozen BarChart's flat slabs carry no comparison; use AnimatedLineChart, the documents themselves, or number cards (v2.12)"
-  },
-  {
-   "check_id": "validator.barchart_ban_superseded",
-   "kind": "blocking",
-   "text": "E32_37: BarChart is banned from Episode 13 onward (this shotlist declares episode 'E32') \u2014 the frozen BarChart's flat slabs carry no comparison; use AnimatedLineChart, the documents themselves, or number cards (v2.12)"
+   "text": "E32_43: QuoteCard zone='lower' cannot be validated \u2014 no face box (props.faces.boxes / pool face) and no face_none record; a zone label is not geometry"
   }
  ],
  "incomplete": [],
- "inputs_sha256": "afb74499097e02d4fbc109afcfb1b310cf76b6f13d5a9ad62f7a7cbea88d181e",
+ "inputs_sha256": "db3afc00330c2d14549dd0ceadce6d5e8c35425d192b1199fb82dfeae3ff0408",
  "kind": "validator_verdicts",
  "schema": 1,
- "tool_commit": "deba52dfaf850fe5c17323ff0a24515cded05779",
+ "tool_commit": "b185eae0f128b2049d9f8c421f7fb630ec13a6a7",
  "unmapped": [],
  "verdicts": {
   "focal_face.contract_focal_required": "PASS",
@@ -31,7 +26,7 @@
   "validator.asset_binding_audit": "PASS",
   "validator.asset_existence": "PASS",
   "validator.banned_claims_scan": "PASS",
-  "validator.barchart_ban_superseded": "FAIL",
+  "validator.barchart_ban_superseded": "PASS",
   "validator.camera_limits": "PASS",
   "validator.claim_coverage": "PASS",
   "validator.claim_value_binding": "PASS",
@@ -52,7 +47,7 @@
   "validator.mandatory_by_condition": "PASS",
   "validator.mapshot_path_points": "PASS",
   "validator.mechanism_bindings": "PASS",
-  "validator.motion_checklist": "PASS",
+  "validator.motion_checklist": "FAIL",
   "validator.narration_binding": "PASS",
   "validator.narration_coverage_tiling": "PASS",
   "validator.real_backing_rule": "PASS",

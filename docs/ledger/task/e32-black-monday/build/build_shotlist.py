@@ -75,7 +75,7 @@ def make_basemap(name, bbox, places, land=()):
     return fracs
 NA=[(72,-168),(70,-140),(60,-165),(58,-150),(50,-130),(40,-124),(32,-117),(23,-106),(16,-95),(9,-77),(15,-83),(20,-87),(26,-97),(30,-89),(25,-80),(35,-76),(45,-66),(52,-60),(60,-65),(66,-85),(72,-95),(72,-168)]
 MAP_PTS = make_basemap("map-chi-ny.jpg",(-100,-60,24,50),
-    [("CHICAGO · FUTURES",41.88,-87.63,-520,-40),("NEW YORK · SHARES",40.71,-74.01,60,-40)],land=[NA])
+    [("CHICAGO · FUTURES",41.88,-87.63,-640,-90),("NEW YORK · SHARES",40.71,-74.01,-540,45)],land=[NA])
 def make_doc():
     W,H=1240,1754; im=Image.new("RGB",(W,H),(242,236,220)); d=ImageDraw.Draw(im)
     try:
@@ -93,7 +93,7 @@ P=[]
 def add(a,b,t,asset=None,**spec): P.append((a,b,t,asset,spec))
 # --- E31 authored rows ---
 # --- E32 authored rows ---
-W="e32-wall-street-federal-hall.jpg"; NYSE79="e32-nyse-telephone-operator-1928.jpg"
+W="e32-wall-street-federal-hall.jpg"; NYSE79="e32-nyse-floor-1957.jpg"
 add(1,2,"PhotoCard",W,title="BLACK MONDAY",sub="19 OCTOBER 1987")
 add(3,3,"AreaCompare",None,title="DOW JONES · ONE DAY",source="Federal Reserve History",
     before=("16 OCT",2247,"2,247","C02"),after=("19 OCT",1739,"1,739","C02"))
@@ -103,12 +103,12 @@ add(5,8,"KineticStatement",None,statement="HUMAN-CODED RULES",layout="chain",
     anchors=[(7,"human-coded"),(7,"rule-based"),(8,"People")],title="WHAT THE BOTS WERE")
 add(9,9,"PhotoCard","e32-computer-terminals-room.jpg",title="THE MODELS",sub="SELL MORE AS PRICES FELL")
 add(10,12,"PhotoCard","e32-brady-fig1-dow-one-minute-chart.jpg",title="THE HONEST LIMIT",sub="EXACT SHARE UNKNOWN")
-add(13,15,"PhotoCard","e32-white-house-dusk-aerial.jpg",title="ALWAYS A BUYER?",sub="PRICE · RULES · CASH")
+add(13,15,"PhotoCard","e32-treasury-building-aerial.jpg",title="ALWAYS A BUYER?",sub="PRICE · RULES · CASH")
 add(16,17,"AnimatedLineChart",None,title="DOW JONES · THE CLIMB",source="Brady Report · Dow close",unit="",
     points=[(1982,"1982",800,"800","C06"),(1985,"1985",1546,None,"C06"),(1987,"AUG 87",2722,"2,722","C07")])
-add(18,19,"PhotoCard","e32-reagan-economic-briefing-1988-02-10.jpg",title="THE LONG EXPANSION",sub="TAKEOVERS · DEREGULATION")
+add(18,19,"PhotoCard","e32-white-house-dusk-aerial.jpg",title="THE LONG EXPANSION",sub="TAKEOVERS · DEREGULATION")
 add(20,22,"PhotoCard","e32-world-trade-center-skyline.jpg",title="2,722 · THE PEAK",sub="25 AUGUST 1987",claim="C07")
-add(23,25,"PhotoCard","e32-treasury-building-aerial.jpg",title="GROUND SHIFTING",sub="RATES UP · DOLLAR WEAK")
+add(23,25,"PhotoCard","e32-white-house-front.jpg",title="GROUND SHIFTING",sub="RATES UP · DOLLAR WEAK")
 add(26,27,"PhotoCard","e32-world-trade-center-aerial.jpg",title="FOREIGN MONEY",sub="HIGHER RATES TO STAY")
 add(28,31,"PhotoCard","e32-reagan-economic-meeting-1987-10-20.jpg",title="LESS ROOM",sub="FOR BAD NEWS")
 add(32,33,"PhotoCard","e32-man-computer-terminal-1976.jpg",title="INSURANCE MODELS",sub="LELAND · RUBINSTEIN")
@@ -118,18 +118,18 @@ add(37,38,"AreaCompare",None,title="MORE THAN THE FALL",source="Brady Report · 
 add(39,40,"PhotoCard","e32-chicago-board-of-trade-pit-1970.jpg",title="SOLD IN CHICAGO",sub="INDEX FUTURES · S&P 500")
 add(41,41,"AreaCompare",None,title="UNDER THE STRATEGIES",source="Brady Report · Oct 1987",
     before=("LOW EST",60,"$60B","C10"),after=("HIGH EST",90,"$90B","C10"))
-add(42,44,"NumberCard2",None,value="20%",claim="C11",label="MORE THAN 20% SOLD",sync=(42,"more"),label_at_value=True)
+add(42,44,"PhotoCard","e32-chicago-skyline-dusk.jpg",title="ONE FUND",sub="DISCIPLINE WITHOUT PANIC")
 add(45,47,"PhotoCard","e32-brady-fig23-dow-oct19-1987-chart.jpg",title="HIDDEN ASSUMPTION",sub="SELL AT SCREEN PRICES")
 add(48,50,"PhotoCard",NYSE79,title="SAME EXIT",sub="SAME MORNING · SAME RULE")
 # Part 2
-add(51,52,"BarChart",None,title="TRADE DEFICIT · AUGUST",source="Brady Report",before=("DEFICIT",15.7,"$15.7B","C13"),after=("STRATEGIES",90,"$90B","C10"))
-add(53,53,"PhotoCard","e32-white-house-front.jpg",title="TAKEOVER TAX",sub="CONGRESS · 14 OCTOBER")
+add(51,52,"TimelineChart2",None,title="AUGUST DEFICIT · $15.7B",source="Federal Reserve History",axis=("1987-08","1987-12"),events=[("1987-10","1987-11","WEDNESDAY FOURTEENTH",52,"Wednesday","Wednesday the fourteenth"),("1987-10","1987-11","GOVERNMENT REPORTED",52,"reported","government reported"),("1987-08","1987-09","AUGUST TRADE DEFICIT",52,"deficit","August trade deficit"),("1987-10","1987-11","WORSE THAN EXPECTED",52,"worse","worse than markets expected")])
+add(53,53,"PhotoCard","e32-us-capitol.jpg",title="TAKEOVER TAX",sub="CONGRESS · 14 OCTOBER")
 add(54,55,"AnimatedLineChart",None,title="DOW · THREE DAYS",source="Brady Report · points",unit="",
-    points=[(0,"13 OCT",2507,"2,507","C13"),(1,"14 OCT",2412,None,"C13"),(2,"15 OCT",2354,None,"C13"),(3,"16 OCT",2247,"2,247","C13")])
+    points=[(0,"13 OCT",2508,"2,508","C13"),(1,"14 OCT",2413,None,"C13"),(2,"15 OCT",2355,None,"C13"),(3,"16 OCT",2247,"2,247","C13")])
 add(56,57,"PhotoCard","e32-100-deutsche-mark-1980-front.jpg",title="BUNDESBANK",sub="RAISING RATES")
-add(58,59,"PhotoCard","e32-hamilton-statue-treasury.jpg",title="JAMES BAKER",sub="TREASURY SECRETARY")
-add(60,61,"PhotoCard","e32-us-capitol.jpg",title="MORE SELLING",sub="MODELS BEHIND THE FALL")
-add(62,63,"PhotoCard","e32-manhattan-silhouette-1983.jpg",title="THE WEEKEND",sub="NO TRADING · NO RELIEF")
+add(58,59,"PhotoCard","e32-hamilton-statue-treasury.jpg",title="THE TREASURY",sub="BAKER'S WARNING")
+add(60,61,"PhotoCard","e32-lexis-terminal-1975.jpg",title="MORE SELLING",sub="MODELS BEHIND THE FALL")
+add(62,63,"PhotoCard","e32-manhattan-brooklyn-bridge-1983.jpg",title="THE WEEKEND",sub="NO TRADING · NO RELIEF")
 add(64,66,"PhotoCard","e32-nyse-trading-floor-modern.jpg",title="NEW YORK OPENED",sub="SELL ORDERS OVERWHELMED")
 add(67,67,"NumberCard2",None,value="95",claim="C16",label="STOCKS NOT OPENED",sync=(67,"stocks"))
 add(68,70,"DualLineChart2",None,title="FUTURES VS SHARES · 19 OCT",source="Brady Report · indexed",series=[
@@ -139,29 +139,27 @@ add(71,72,"MapShot","map-chi-ny.jpg",label="CHICAGO · NEW YORK",points=MAP_PTS)
 add(73,76,"KineticStatement",None,statement="THE LOOP FED ITSELF",layout="loop",
     nodes=[("SELL PRESSURE","CHICAGO"),("LOWER PRICES","NEW YORK"),("SELL FUTURES","AGAIN")],
     anchors=[(74,"selling"),(75,"Lower"),(75,"sell")],title="CHICAGO–NEW YORK LOOP")
-add(77,78,"AreaCompare",None,title="INSURERS SOLD",source="Brady Report · 19 Oct",
-    before=("SOLD",4,"$4B","C19"),after=("UNDER STRATEGY",90,"$90B","C10"))
+add(77,78,"NumberCard2",None,value="$4B",claim="C19",label="FOUR BILLION FUTURES",sync=(77,"four"))
 add(79,80,"NumberCard2",None,value="604M",claim="C20",label="SHARES · RECORD VOLUME",sync=(79,"shares"))
 add(81,82,"ShareDonut2",None,title="WHAT WAS LEFT",source="Federal Reserve History",segments=[("FALLEN",22.6,"22.6%","C01"),("REMAINING",77.4,"77.4%","C01")],total=("DOW VALUE",100,"100.0%","C01"),highlight="FALLEN")
-add(83,86,"BarChart",None,title="TUESDAY · CASH DUE",source="Federal Reserve History",before=("16 OCT",2247,"2,247","C02"),after=("19 OCT",1739,"1,739","C02"))
-add(87,89,"PhotoCard","e32-lexis-terminal-1975.jpg",title="BANKS HESITATED",sub="TRADING HALTED")
-add(90,90,"PhotoCard","e32-chicago-skyline-lakefront.jpg",title="ALAN GREENSPAN",sub="TWO MONTHS INTO THE JOB")
+add(83,84,"TimelineChart2",None,title="TUESDAY · CASH DUE",source="Federal Reserve History",axis=("1987-10","1987-11"),events=[("1987-10","1987-11","TUESDAY DANGER",83,"Tuesday","Tuesday brought a different danger"),("1987-10","1987-11","QUESTION NO LONGER",84,"question","question was no longer"),("1987-10","1987-11","SHARES WERE WORTH",84,"shares","shares were worth")])
+add(85,86,"TimelineChart2",None,title="PAYMENT · CASH DUE",source="Federal Reserve History",axis=("1987-10","1987-11"),events=[("1987-10","1987-11","WHETHER MACHINERY",85,"whether","whether the machinery"),("1987-10","1987-11","PAYMENT WOULD HOLD",85,"payment","machinery of payment would hold"),("1987-10","1987-11","HUGE LOSSES",86,"Huge","Huge losses"),("1987-10","1987-11","MARGIN CALLS",86,"margin","margin calls"),("1987-10","1987-11","DEMANDS FOR CASH",86,"cash","demands for cash"),("1987-10","1987-11","BET ON RISING PRICES",86,"bet","bet on rising prices")])
+add(87,89,"PhotoCard","e32-federal-reserve-bank-chicago.jpg",title="BANKS HESITATED",sub="TRADING HALTED")
+add(90,90,"PhotoCard","e32-alan-greenspan-1981-leffler.jpg",title="ALAN GREENSPAN",sub="TWO MONTHS INTO THE JOB")
 add(91,91,"DocPage","doc-fed-statement.jpg",caption="FED STATEMENT · 20 OCT 1987",passage=[2,7])
-add(92,94,"PhotoCard","e32-federal-reserve-bank-chicago.jpg",title="BEHIND THE SENTENCE",sub="RESERVES · BANK LENDING")
-add(95,95,"QuoteCard","e32-louvre-paris-1890.jpg",quote="the payment system would not be allowed to seize",attribution="FED · 20 OCT 1987",sync=(95,"cash"))
+add(92,94,"PhotoCard","e32-greenspan-sworn-in-1987-08-11.jpg",title="BEHIND THE SENTENCE",sub="RESERVES · BANK LENDING")
+add(95,95,"QuoteCard","e32-reagan-greenspan-nomination-1987-06-02.jpg",quote="the payment system would not be allowed to seize",attribution="FED · 20 OCT 1987",sync=(95,"cash"))
 add(96,97,"AnimatedLineChart",None,title="DOW · THE REBOUND",source="Federal Reserve History",unit="",
-    points=[(0,"16 OCT",2247,"2,247","C02"),(1,"19 OCT",1739,"1,739","C02"),(2,"21 OCT",2027,"2,027","C24")])
+    points=[(0,"16 OCT",2247,"2,247","C02"),(1,"19 OCT",1739,"1,739","C02"),(2,"21 OCT",2028,"2,028","C24")])
 add(98,99,"PhotoCard","e32-brady-commission-report-cover-1988.jpg",title="BRADY REPORT",sub="JANUARY 1988")
-add(100,100,"DualLineChart2",None,title="ONE CONNECTED MARKET",source="Brady Report · indexed",series=[
-    ("SHARES",[("OPEN",100,"100","C17"),("MIDDAY",85,None,"C17"),("CLOSE",77,"77","C17")]),
-    ("FUTURES",[("OPEN",100,"100","C17"),("MIDDAY",78,None,"C17"),("CLOSE",71,"71","C17")])])
-add(101,101,"PhotoCard","e32-chicago-skyline-dusk.jpg",title="CHICAGO PUSHED BACK",sub="NOT CHICAGO ALONE")
+add(100,100,"PhotoCard","e32-reagan-nicholas-brady-1988-09-21.jpg",title="ONE CONNECTED MARKET",sub="REGULATED AS SEPARATE")
+add(101,101,"PhotoCard","e32-chicago-skyline-lakefront.jpg",title="CHICAGO PUSHED BACK",sub="NOT CHICAGO ALONE")
 add(102,103,"KineticStatement",None,statement="AMPLIFIED · TRANSMITTED · FUELLED",layout="web",
     nodes=[("INSURANCE","AMPLIFIED"),("ARBITRAGE","TRANSMITTED"),("RATES · DOLLAR","SUPPLIED FUEL")],
     anchors=[(103,"amplified"),(103,"transmitted"),(103,"rates")],title="BOTH VIEWS STAND")
 add(104,104,"PhotoCard","e32-brady-recommendations-circuit-breaker.jpg",title="CIRCUIT BREAKERS",sub="FROM 1988")
-add(105,107,"AreaCompare",None,title="EXPANSION CONTINUED",source="NBER · Federal Reserve History",before=("BEGAN",1982,"1,982","C28"),after=("CONTINUED TO",1990,"1,990","C28"))
-add(108,109,"PhotoCard","e32-manhattan-brooklyn-bridge-1983.jpg",title="THE REAL LESSON",sub="ONE RULE · EVERYONE AT ONCE")
+add(105,107,"AnimatedLineChart",None,title="EXPANSION CONTINUED",source="NBER · Dow close",unit="",points=[(1982,"1982",800,"800","C06"),(1987,"1987",2247,None,"C02"),(1990,"1990",2633,"2,633","C28")])
+add(108,109,"PhotoCard","e32-manhattan-silhouette-1983.jpg",title="THE REAL LESSON",sub="ONE RULE · EVERYONE AT ONCE")
 add(110,111,"PhotoCard","e32-washington-statue-wall-street.jpg",title="THEY OBEYED",sub="CIRCUIT BREAKERS FOLLOWED")
 
 counts=Counter(t for _,_,t,_,_ in P)
@@ -193,7 +191,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     shot={"shot_id":f"E32_{i:02d}","start":start,"end":end,"duration_s":dur,
           "narration":{"cue_id":cue_ids[0],"cue_ids":cue_ids},"template":template,"props":{}}
     sf,st,txf,txt=CAM[i%len(CAM)]
-    FOCAL={1:(0.5,0.0),32:(0.35,0.05),36:(0.5,0.4),62:(0.5,0.2),54:(0.53,0.20),59:(0.5,0.25),63:(0.5,0.20),64:(0.53,0.20),66:(0.5,0.61)}
+    FOCAL={9:(0.52,0.05),21:(0.5,0.0),43:(0.3,0.3),46:(0.3,0.0),1:(0.5,0.0),32:(0.35,0.05),36:(0.5,0.4),40:(0.5,0.3),42:(0.5,0.55),62:(0.5,0.2),54:(0.53,0.20),59:(0.5,0.25),63:(0.5,0.20),64:(0.53,0.20),66:(0.5,0.61)}
     fx,fy=FOCAL.get(i,(0.5,0.4))
     if i in (15,54,58): sf,st,txf,txt=1.0,1.11,-3,3
     if i==62: sf,st,txf,txt=1.0,1.11,-3,3
@@ -208,6 +206,10 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     if i in (5,9,13,14,20,21,22,27,29,37,38,39,41,42,45,50,51): camera={"scaleFrom":1.0,"scaleTo":1.12,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":6}; fx,fy={9:(0.52,0.18),14:(0.62,0.2),27:(0.22,0.2),29:(0.76,0.25),42:(0.5,0.35),5:(0.5,0.15),13:(0.5,0.15),20:(0.5,0.15),41:(0.5,0.15),45:(0.5,0.15),37:(0.5,0.1),38:(0.5,0.15),39:(0.5,0.15),50:(0.5,0.25),51:(0.5,0.15)}.get(i,(0.5,0.25))
     if i==66: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
     if template=="MapShot": camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":6}
+    if i in FOCAL: fx,fy=FOCAL[i]
+    if i in (21,42,46): camera={"scaleFrom":1.11,"scaleTo":1.0,"txFrom":3,"txTo":-3,"tyFrom":10,"tyTo":10}
+    if i==40: camera={"scaleFrom":1.0,"scaleTo":1.1,"txFrom":-7,"txTo":7,"tyFrom":10,"tyTo":10}
+    if i==43: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
     if asset and (asset.startswith("map-") or asset.startswith("doc-")):
         dst=assets_dir/asset; aid="e32-"+asset[:-4]
         pool[aid]={"file":asset,"verdict":"PASS","audit_verdict":"PASS",
@@ -222,7 +224,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
         dst=prep(asset); key,ii=by_local[asset]; aid="e32-"+key
         lic="Public domain" if "deutsche" not in asset else "CC BY"
         ii={**ii,"license_provenance":ii.get("license") or ii.get("license_provenance",""),"license":lic}
-        pool[aid]={**ii,"file":asset,**({"face_none":{"identity_audit_ref":aid,"checked_by":"e32 visual inspection","checked_on":"2026-12-28","note":"portrait plate clear of face"}} if "greenspan-1980" in asset or "louvre" in asset else {}),"verdict":"PASS","audit_verdict":"PASS",
+        pool[aid]={**ii,"file":asset,**({"face_none":{"identity_audit_ref":aid,"checked_by":"e32 visual inspection","checked_on":"2026-12-28","note":"portrait plate clear of face"}} if "greenspan-1979" in asset or "nyse-floor-1957" in asset or "intermarket" in asset else {}),"verdict":"PASS","audit_verdict":"PASS",
             "narration_line":f"{shot['shot_id']} — {max((by_id[c]['text'] for c in cue_ids),key=len)}",
             "credit":lic,"sha256":hashlib.sha256(dst.read_bytes()).hexdigest()}
         shot["asset_id"]=aid; shot["asset"]={"file":asset}; shot["credit"]=lic
@@ -271,7 +273,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
         lab_words=[w.lower() for w in re.findall(r"[A-Za-z]+",spec["label"])
                    if w.lower() not in ("in","at","a","the","of","per","on","to","with")]
         lab_onsets=[x for k in range(a,b+1) for w in lab_words if (x:=onset(f"E32_{k:03d}",w,start)) is not None]
-        lab_reveal=min(lab_onsets) if lab_onsets else o
+        lab_reveal=max(min(lab_onsets),o) if lab_onsets else o
         pr.update({"caption":{"text":spec["label"],"reveal":[0.1,0.4],"out":dur},
                    "value":{"text":spec["value"],"claim":spec["claim"],"reveal":[o,round(o+0.2,2)],"out":dur,
                             "sync":{"cue":f"E32_{cue_n:03d}","word":word}},

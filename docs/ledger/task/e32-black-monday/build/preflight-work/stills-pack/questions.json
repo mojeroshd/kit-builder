@@ -67,28 +67,6 @@
    }
   },
   {
-   "qid": "Q-E32_19",
-   "shot_id": "E32_19",
-   "template": "NumberCard2",
-   "key_still": "E32_19__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
-   "expected": {
-    "amount": "20%",
-    "line": "MORE THAN 20% SOLD"
-   }
-  },
-  {
-   "qid": "Q-E32_22",
-   "shot_id": "E32_22",
-   "template": "BarChart",
-   "key_still": "E32_22__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
-   "expected": {
-    "title": "TRADE DEFICIT · AUGUST",
-    "values": []
-   }
-  },
-  {
    "qid": "Q-E32_24",
    "shot_id": "E32_24",
    "template": "AnimatedLineChart",
@@ -127,12 +105,12 @@
   {
    "qid": "Q-E32_34",
    "shot_id": "E32_34",
-   "template": "AreaCompare",
+   "template": "NumberCard2",
    "key_still": "E32_34__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
-    "title": "INSURERS SOLD",
-    "values": []
+    "amount": "$4B",
+    "line": "FOUR BILLION FUTURES"
    }
   },
   {
@@ -147,21 +125,10 @@
    }
   },
   {
-   "qid": "Q-E32_37",
-   "shot_id": "E32_37",
-   "template": "BarChart",
-   "key_still": "E32_37__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
-   "expected": {
-    "title": "TUESDAY · CASH DUE",
-    "values": []
-   }
-  },
-  {
-   "qid": "Q-E32_43",
-   "shot_id": "E32_43",
+   "qid": "Q-E32_44",
+   "shot_id": "E32_44",
    "template": "AnimatedLineChart",
-   "key_still": "E32_43__final.jpg",
+   "key_still": "E32_44__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "DOW · THE REBOUND",
@@ -169,10 +136,10 @@
    }
   },
   {
-   "qid": "Q-E32_49",
-   "shot_id": "E32_49",
-   "template": "AreaCompare",
-   "key_still": "E32_49__final.jpg",
+   "qid": "Q-E32_50",
+   "shot_id": "E32_50",
+   "template": "AnimatedLineChart",
+   "key_still": "E32_50__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "EXPANSION CONTINUED",

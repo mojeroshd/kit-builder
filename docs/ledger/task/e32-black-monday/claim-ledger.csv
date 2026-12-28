@@ -11,19 +11,19 @@ C09,Hayne Leland and Mark Rubinstein helped design portfolio insurance and sold 
 C10,$60-90 billion of institutional equity under portfolio insurance by Oct 1987,https://test.sechistorical.org/collection/papers/1980/1988_0101_BradyReport.pdf,verified,60;90;$60B;$90B
 C11,Typical model called for selling over 20% of portfolio after a 10% market fall,https://test.sechistorical.org/collection/papers/1980/1988_0101_BradyReport.pdf,verified,20;10;20%;-10%
 C12,Most portfolio insurers sold S&P 500 index futures in Chicago rather than shares,http://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf,verified,500
-C13,14 Oct: August trade deficit $15.7B worse than expected; takeover-financing tax proposal; Dow -95 then -58 then -108.35 (4.6%) on 16 Oct,http://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf,verified,15.7;95;58;108;4.6;2507;2412;2354;2247;$15.7B
+C13,14 Oct: August trade deficit $15.7B worse than expected; takeover-financing tax proposal; Dow -95 then -58 then -108.35 (4.6%) on 16 Oct,http://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf,verified,15.7;95;58;108;4.6;2508;2413;2355;2247;2,508;$15.7B
 C14,Bundesbank raising short rates; Baker warned US would not follow / dollar could fall,https://www.federalreservehistory.org/-/media/Project/FedHistory/FedHistory/Documents/essaysPDFs/Stock-Market-Crash-of-1987-_-Federal-Reserve-History.pdf,verified,0
 C15,"Portfolio insurers behind their models after 14-16 Oct falls, facing further required selling Monday",https://test.sechistorical.org/collection/papers/1980/1988_0101_BradyReport.pdf,verified,0
 C16,"By 10am 19 Oct, 95 S&P 500 stocks (~30% of index value) had not opened",http://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf,verified,95;500;30;19%
 C17,"S&P 500 futures fell about 29% on 19 Oct, at a discount of roughly 20 index points to cash at times",https://test.sechistorical.org/collection/papers/1980/1988_0101_BradyReport.pdf,verified,29;20;100;85;77;78;71
 C18,Index arbitrage transmitted futures selling pressure into New York share prices (Chicago-New York loop),https://test.sechistorical.org/collection/papers/1980/1988_0101_BradyReport.pdf,verified,0
-C19,"Portfolio insurers sold roughly $4B stock equivalent on 19 Oct, far less than models called for",http://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf,verified,4;$4B
+C19,"Portfolio insurers sold roughly $4B of stock-index futures (stock equivalent) on 19 Oct, far less than models called for",http://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf,verified,4;$4B
 C20,"NYSE volume 604 million shares on 19 Oct 1987, then a record",https://www.nyse.com/history-of-nyse,verified,604;604M
 C21,"20 Oct: margin calls, clearing/liquidity strain, banks hesitant to lend to securities firms, futures/options halts",http://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf,verified,0
 C22,Greenspan/Fed statement before open 20 Oct 1987 affirming readiness to serve as source of liquidity,http://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf,verified,0
 C23,Fed supplied reserves via open market operations and encouraged banks to keep lending,https://fraser.stlouisfed.org/title/statements-speeches-alan-greenspan-452/testimony-committee-banking-housing-urban-affairs-united-states-senate-8372/fulltext,verified,0
-C24,Dow recovered 288 points over the two sessions after Black Monday,https://www.federalreservehistory.org/-/media/Project/FedHistory/FedHistory/Documents/essaysPDFs/Stock-Market-Crash-of-1987-_-Federal-Reserve-History.pdf,verified,288;2027
+C24,Dow recovered 289 points over the two sessions after Black Monday,https://www.federalreservehistory.org/-/media/Project/FedHistory/FedHistory/Documents/essaysPDFs/Stock-Market-Crash-of-1987-_-Federal-Reserve-History.pdf,verified,289;2028;2,028
 C25,"Brady Report Jan 1988: stocks, futures, options were one connected market regulated as separate",https://test.sechistorical.org/collection/papers/1980/1988_0101_BradyReport.pdf,verified,0
 C26,CME inquiry disputed Chicago-alone origin; selling hit both markets together,https://Docslib.Org/download/4113107/chicago-mercantile-exchange-to-examine-the-events-surrounding-october-19-1987,verified,0
 C27,Coordinated circuit breakers adopted from 1988 (NYSE Rule 80B pilot approved 1988),https://www.sec.gov/newsroom/speeches-statements/tsty0198-testimony-circuit-breakers,verified,1988
-C28,Expansion begun 1982 continued until 1990; no recession after crash,https://dev.nber.org/system/files/chapters/c6230/c6230.pdf,verified,"1990;1982;1987;1,982;1,990"
+C28,Expansion begun 1982 continued until 1990; no recession after crash,https://dev.nber.org/system/files/chapters/c6230/c6230.pdf,verified,"1990;1982;1987;2633;2,633"

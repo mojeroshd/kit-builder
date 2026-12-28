@@ -1,12 +1,12 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "8d662af62e456190d6d3a77560bd322ea4dd248d25879312e93185b3ef27f213",
-  "shotlist_sha256": "0c180061477b0f9a066b583fefcf66e13f3cb70247bd1166ae7a23bc2f552854",
-  "cues_sha256": "ad2a34abb39015932c26a24d40dfdac3315093c83fc70acf3ff301c0227dedc8",
+  "manifest_sha256": "f30a1bd032e936f14a224ac9a3e474eb5d9ec0fe1679600c9316413e4f849108",
+  "shotlist_sha256": "4894415890c88aafc1fbc1b6f2609aba0f6ff56b261d36b05848e9d672f3b3de",
+  "cues_sha256": "669aeecfc39cb233f1d377bb0ee1d5974b3bb989ef8d7657eff0142a6b47d18d",
   "film_sha256": null
  },
- "shots": 52,
+ "shots": 53,
  "shots_detail": [
   {
    "shot_id": "E32_01",
@@ -208,7 +208,7 @@
   },
   {
    "shot_id": "E32_19",
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "span": "197.0s\u2013207.2s",
    "says": "A typical model could call for selling more than twenty percent of a portfolio after a market fall of ten percent. For one fund, that rule looked prudent. It promised discipline without panic.",
    "stills": [
@@ -241,8 +241,8 @@
   },
   {
    "shot_id": "E32_22",
-   "template": "BarChart",
-   "span": "236.4s\u2013249.4s",
+   "template": "TimelineChart2",
+   "span": "236.4s\u2013248.9s",
    "says": "The break began the week before Black Monday. On Wednesday, the fourteenth of October, the government reported an August trade deficit of fifteen point seven billion dollars, worse than markets expected.",
    "stills": [
     "E32_22__start.jpg",
@@ -253,7 +253,7 @@
   {
    "shot_id": "E32_23",
    "template": "PhotoCard",
-   "span": "249.4s\u2013257.6s",
+   "span": "248.9s\u2013257.3s",
    "says": "The same day, a congressional tax proposal threatened the financing behind corporate takeovers, hitting shares that had risen on takeover hopes.",
    "stills": [
     "E32_23__start.jpg",
@@ -264,7 +264,7 @@
   {
    "shot_id": "E32_24",
    "template": "AnimatedLineChart",
-   "span": "257.6s\u2013270.9s",
+   "span": "257.3s\u2013270.9s",
    "says": "The Dow fell about ninety-five points that Wednesday, and about fifty-eight points on Thursday. On Friday, the sixteenth, it fell one hundred eight points, or four point six percent, then the largest point drop in its history.",
    "stills": [
     "E32_24__start.jpg",
@@ -275,7 +275,7 @@
   {
    "shot_id": "E32_25",
    "template": "PhotoCard",
-   "span": "270.9s\u2013280.1s",
+   "span": "270.9s\u2013280.6s",
    "says": "Behind those numbers sat an argument between governments. West Germany's central bank, the Bundesbank, was raising short-term interest rates to guard against inflation.",
    "stills": [
     "E32_25__start.jpg",
@@ -286,8 +286,8 @@
   {
    "shot_id": "E32_26",
    "template": "PhotoCard",
-   "span": "280.1s\u2013294.5s",
-   "says": "Treasury Secretary James Baker warned that America would not simply follow Germany into tighter policy, and markets heard a threat to let the dollar fall further. Rising rates, a falling dollar, and a record trade deficit pointed the same way.",
+   "span": "280.6s\u2013295.8s",
+   "says": "Treasury Secretary James Baker warned that America would not simply follow Germany into tighter policy, and markets heard a threat to let the dollar fall further. Rising rates, a falling dollar, and a large trade deficit pointed the same way.",
    "stills": [
     "E32_26__start.jpg",
     "E32_26__mid.jpg",
@@ -297,7 +297,7 @@
   {
    "shot_id": "E32_27",
    "template": "PhotoFull",
-   "span": "294.5s\u2013305.0s",
+   "span": "295.8s\u2013306.5s",
    "says": "Meanwhile, the insurance models were already behind. Prices had fallen faster than many clients had sold, so their formulas demanded still more selling when markets reopened.",
    "stills": [
     "E32_27__start.jpg",
@@ -308,7 +308,7 @@
   {
    "shot_id": "E32_28",
    "template": "PhotoCard",
-   "span": "305.0s\u2013313.4s",
+   "span": "306.5s\u2013314.8s",
    "says": "Over the weekend, there was no trading, but there was no relief either. Every portfolio insurer could read the same instruction for Monday morning.",
    "stills": [
     "E32_28__start.jpg",
@@ -319,7 +319,7 @@
   {
    "shot_id": "E32_29",
    "template": "PhotoCard",
-   "span": "313.4s\u2013322.7s",
+   "span": "314.8s\u2013324.3s",
    "says": "Sell. When New York opened on Monday, sell orders overwhelmed the specialists who were supposed to match buyers and sellers. Many large stocks opened late.",
    "stills": [
     "E32_29__start.jpg",
@@ -330,7 +330,7 @@
   {
    "shot_id": "E32_30",
    "template": "NumberCard2",
-   "span": "322.7s\u2013331.0s",
+   "span": "324.3s\u2013332.8s",
    "says": "By ten in the morning, ninety-five stocks in the Standard and Poor's five hundred, representing about thirty percent of that index's value, had still not traded.",
    "stills": [
     "E32_30__start.jpg",
@@ -341,7 +341,7 @@
   {
    "shot_id": "E32_31",
    "template": "DualLineChart2",
-   "span": "331.0s\u2013347.1s",
+   "span": "332.8s\u2013350.4s",
    "says": "Chicago told a clearer and uglier story. Index futures there opened on time and fell hard, dropping about twenty-nine percent over the day, far more than the shares they were meant to track. At times the futures traded at a discount of roughly twenty index points below the cash market.",
    "stills": [
     "E32_31__start.jpg",
@@ -352,7 +352,7 @@
   {
    "shot_id": "E32_32",
    "template": "MapShot",
-   "span": "347.1s\u2013358.6s",
+   "span": "350.4s\u2013363.2s",
    "says": "That gap pulled in index arbitrageurs, traders who profit when two prices for the same thing disagree. They bought the cheap futures in Chicago and sold the underlying shares in New York.",
    "stills": [
     "E32_32__start.jpg",
@@ -363,7 +363,7 @@
   {
    "shot_id": "E32_33",
    "template": "KineticStatement",
-   "span": "358.6s\u2013375.4s",
+   "span": "363.2s\u2013381.0s",
    "says": "In calm times, that trade keeps the two markets aligned. On Black Monday, it carried Chicago's selling pressure straight into New York share prices. Lower share prices then told the portfolio insurance models to sell more futures in Chicago. The loop fed itself.",
    "stills": [
     "E32_33__start.jpg",
@@ -373,9 +373,9 @@
   },
   {
    "shot_id": "E32_34",
-   "template": "AreaCompare",
-   "span": "375.4s\u2013391.8s",
-   "says": "Portfolio insurers sold roughly four billion dollars of stock equivalent that day, even though their models called for far more. Other institutions, mutual funds, and frightened individuals were selling too, which is why the exact share of blame cannot be assigned to one strategy.",
+   "template": "NumberCard2",
+   "span": "381.0s\u2013398.5s",
+   "says": "Portfolio insurers sold roughly four billion dollars worth of stock-index futures that day, even though their models called for far more. Other institutions, mutual funds, and frightened individuals were selling too, which is why the exact share of blame cannot be assigned to one strategy.",
    "stills": [
     "E32_34__start.jpg",
     "E32_34__mid.jpg",
@@ -385,7 +385,7 @@
   {
    "shot_id": "E32_35",
    "template": "NumberCard2",
-   "span": "391.8s\u2013403.9s",
+   "span": "398.5s\u2013410.1s",
    "says": "By the close, six hundred four million shares had changed hands on the New York Stock Exchange, a record volume its systems struggled to report. The Dow had lost its five hundred eight points.",
    "stills": [
     "E32_35__start.jpg",
@@ -396,7 +396,7 @@
   {
    "shot_id": "E32_36",
    "template": "ShareDonut2",
-   "span": "403.9s\u2013409.8s",
+   "span": "410.1s\u2013415.5s",
    "says": "The market had not merely fallen. Its plumbing had failed to keep up with the fall.",
    "stills": [
     "E32_36__start.jpg",
@@ -406,9 +406,9 @@
   },
   {
    "shot_id": "E32_37",
-   "template": "BarChart",
-   "span": "409.8s\u2013424.2s",
-   "says": "Tuesday brought a different danger. The question was no longer what shares were worth. It was whether the machinery of payment would hold. Huge losses meant huge margin calls, demands for cash from traders and firms that had bet on rising prices.",
+   "template": "TimelineChart2",
+   "span": "415.5s\u2013420.0s",
+   "says": "Tuesday brought a different danger. The question was no longer what shares were worth.",
    "stills": [
     "E32_37__start.jpg",
     "E32_37__mid.jpg",
@@ -417,9 +417,9 @@
   },
   {
    "shot_id": "E32_38",
-   "template": "PhotoCard",
-   "span": "424.2s\u2013437.7s",
-   "says": "Clearing organizations needed payment on time. Banks hesitated to lend to securities firms whose solvency suddenly looked uncertain. For part of the day, futures and options trading halted, and many stocks again traded with difficulty.",
+   "template": "TimelineChart2",
+   "span": "420.0s\u2013430.9s",
+   "says": "It was whether the machinery of payment would hold. Huge losses meant huge margin calls, demands for cash from traders and firms that had bet on rising prices.",
    "stills": [
     "E32_38__start.jpg",
     "E32_38__mid.jpg",
@@ -429,8 +429,8 @@
   {
    "shot_id": "E32_39",
    "template": "PhotoFull",
-   "span": "437.7s\u2013447.6s",
-   "says": "Before markets opened that Tuesday, the twentieth of October, Federal Reserve Chairman Alan Greenspan, only about two months into the job, issued a single sentence.",
+   "span": "430.9s\u2013444.6s",
+   "says": "Clearing organizations needed payment on time. Banks hesitated to lend to securities firms whose solvency suddenly looked uncertain. For part of the day, futures and options trading halted, and many stocks again traded with difficulty.",
    "stills": [
     "E32_39__start.jpg",
     "E32_39__mid.jpg",
@@ -439,9 +439,9 @@
   },
   {
    "shot_id": "E32_40",
-   "template": "DocPage",
-   "span": "447.6s\u2013455.4s",
-   "says": "The Federal Reserve affirmed its readiness to serve as a source of liquidity to support the economic and financial system.",
+   "template": "PhotoCard",
+   "span": "444.6s\u2013454.2s",
+   "says": "Before markets opened that Tuesday, the twentieth of October, Federal Reserve Chairman Alan Greenspan, only about two months into the job, issued a single sentence.",
    "stills": [
     "E32_40__start.jpg",
     "E32_40__mid.jpg",
@@ -450,9 +450,9 @@
   },
   {
    "shot_id": "E32_41",
-   "template": "PhotoCard",
-   "span": "455.4s\u2013465.4s",
-   "says": "Behind the sentence came action. The Fed supplied reserves through open market operations and pressed banks to keep lending to securities firms. That combination mattered.",
+   "template": "DocPage",
+   "span": "454.2s\u2013461.0s",
+   "says": "The Federal Reserve affirmed its readiness to serve as a source of liquidity to support the economic and financial system.",
    "stills": [
     "E32_41__start.jpg",
     "E32_41__mid.jpg",
@@ -461,9 +461,9 @@
   },
   {
    "shot_id": "E32_42",
-   "template": "QuoteCard",
-   "span": "465.4s\u2013476.1s",
-   "says": "A statement alone does not pay a margin call, but cash, credit, and a public promise together told firms that the payment system would not be allowed to seize.",
+   "template": "PhotoFull",
+   "span": "461.0s\u2013470.2s",
+   "says": "Behind the sentence came action. The Fed supplied reserves through open market operations and pressed banks to keep lending to securities firms. That combination mattered.",
    "stills": [
     "E32_42__start.jpg",
     "E32_42__mid.jpg",
@@ -472,9 +472,9 @@
   },
   {
    "shot_id": "E32_43",
-   "template": "AnimatedLineChart",
-   "span": "476.1s\u2013487.7s",
-   "says": "Over Tuesday and Wednesday, the Dow recovered two hundred eighty-eight points, more than half of Monday's point loss. The panic did not vanish, but the gridlock feared on Tuesday morning did not arrive.",
+   "template": "QuoteCard",
+   "span": "470.2s\u2013480.6s",
+   "says": "A statement alone does not pay a margin call, but cash, credit, and a public promise together told firms that the payment system would not be allowed to seize.",
    "stills": [
     "E32_43__start.jpg",
     "E32_43__mid.jpg",
@@ -483,9 +483,9 @@
   },
   {
    "shot_id": "E32_44",
-   "template": "PhotoCard",
-   "span": "487.7s\u2013497.0s",
-   "says": "In January nineteen eighty-eight, the Presidential Task Force on Market Mechanisms, chaired by Nicholas Brady, delivered its report. Its central finding was simple.",
+   "template": "AnimatedLineChart",
+   "span": "480.6s\u2013492.3s",
+   "says": "Over Tuesday and Wednesday, the Dow recovered two hundred eighty-nine points, more than half of Monday's point loss. The panic did not vanish, but the gridlock feared on Tuesday morning did not arrive.",
    "stills": [
     "E32_44__start.jpg",
     "E32_44__mid.jpg",
@@ -494,9 +494,9 @@
   },
   {
    "shot_id": "E32_45",
-   "template": "DualLineChart2",
-   "span": "497.0s\u2013505.4s",
-   "says": "Stocks, stock index futures, and options had become one connected market, but they were still regulated and halted as if they were separate.",
+   "template": "PhotoFull",
+   "span": "492.3s\u2013501.6s",
+   "says": "In January nineteen eighty-eight, the Presidential Task Force on Market Mechanisms, chaired by Nicholas Brady, delivered its report. Its central finding was simple.",
    "stills": [
     "E32_45__start.jpg",
     "E32_45__mid.jpg",
@@ -506,8 +506,8 @@
   {
    "shot_id": "E32_46",
    "template": "PhotoCard",
-   "span": "505.4s\u2013514.4s",
-   "says": "The Chicago Mercantile Exchange's own inquiry pushed back on any story that blamed Chicago alone, noting that selling struck both markets together.",
+   "span": "501.6s\u2013509.9s",
+   "says": "Stocks, stock index futures, and options had become one connected market, but they were still regulated and halted as if they were separate.",
    "stills": [
     "E32_46__start.jpg",
     "E32_46__mid.jpg",
@@ -516,9 +516,9 @@
   },
   {
    "shot_id": "E32_47",
-   "template": "KineticStatement",
-   "span": "514.4s\u2013525.5s",
-   "says": "Both views can stand. Portfolio insurance amplified the decline, index arbitrage transmitted it, and overvalued shares, rising rates, and a weak dollar supplied the fuel.",
+   "template": "PhotoCard",
+   "span": "509.9s\u2013518.2s",
+   "says": "The Chicago Mercantile Exchange's own inquiry pushed back on any story that blamed Chicago alone, noting that selling struck both markets together.",
    "stills": [
     "E32_47__start.jpg",
     "E32_47__mid.jpg",
@@ -527,9 +527,9 @@
   },
   {
    "shot_id": "E32_48",
-   "template": "PhotoFull",
-   "span": "525.5s\u2013535.7s",
-   "says": "Afterward, exchanges adopted coordinated circuit breakers, beginning in nineteen eighty-eight, so that a severe fall would trigger trading halts across markets rather than in one market alone.",
+   "template": "KineticStatement",
+   "span": "518.2s\u2013529.2s",
+   "says": "Both views can stand. Portfolio insurance amplified the decline, index arbitrage transmitted it, and overvalued shares, rising rates, and a weak dollar supplied the fuel.",
    "stills": [
     "E32_48__start.jpg",
     "E32_48__mid.jpg",
@@ -538,9 +538,9 @@
   },
   {
    "shot_id": "E32_49",
-   "template": "AreaCompare",
-   "span": "535.7s\u2013547.4s",
-   "says": "And the economy itself refused to follow the script of nineteen twenty-nine. There was no banking crisis and no recession. The expansion that had begun in nineteen eighty-two continued until nineteen ninety.",
+   "template": "PhotoCard",
+   "span": "529.2s\u2013538.3s",
+   "says": "Afterward, exchanges adopted coordinated circuit breakers, beginning in nineteen eighty-eight, so that a severe fall would trigger trading halts across markets rather than in one market alone.",
    "stills": [
     "E32_49__start.jpg",
     "E32_49__mid.jpg",
@@ -549,9 +549,9 @@
   },
   {
    "shot_id": "E32_50",
-   "template": "PhotoCard",
-   "span": "547.4s\u2013556.4s",
-   "says": "That is the real lesson of Black Monday. A rule can be rational for one portfolio and dangerous for the whole market when everyone follows it at once.",
+   "template": "AnimatedLineChart",
+   "span": "538.3s\u2013550.6s",
+   "says": "And the economy itself refused to follow the script of nineteen twenty-nine. There was no banking crisis and no recession. The expansion that had begun in nineteen eighty-two continued until nineteen ninety.",
    "stills": [
     "E32_50__start.jpg",
     "E32_50__mid.jpg",
@@ -561,8 +561,8 @@
   {
    "shot_id": "E32_51",
    "template": "PhotoFull",
-   "span": "556.4s\u2013565.9s",
-   "says": "The machines did not rebel. They obeyed, exactly as humans had written them, in a market that had forgotten to ask who would buy.",
+   "span": "550.6s\u2013558.7s",
+   "says": "That is the real lesson of Black Monday. A rule can be rational for one portfolio and dangerous for the whole market when everyone follows it at once.",
    "stills": [
     "E32_51__start.jpg",
     "E32_51__mid.jpg",
@@ -571,91 +571,102 @@
   },
   {
    "shot_id": "E32_52",
-   "template": "EndCard",
-   "span": "565.9s\u2013570.9s",
-   "says": "",
+   "template": "PhotoCard",
+   "span": "558.7s\u2013567.9s",
+   "says": "The machines did not rebel. They obeyed, exactly as humans had written them, in a market that had forgotten to ask who would buy.",
    "stills": [
     "E32_52__start.jpg",
     "E32_52__mid.jpg",
     "E32_52__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E32_53",
+   "template": "EndCard",
+   "span": "567.9s\u2013572.9s",
+   "says": "",
+   "stills": [
+    "E32_53__start.jpg",
+    "E32_53__mid.jpg",
+    "E32_53__final.jpg"
    ]
   }
  ],
  "sheets": [
   {
    "file": "sheet-00.jpg",
-   "sha256": "95974c56dd62d4bf7db797fd0529797447dc4ffaee267964154843190158d3c8"
+   "sha256": "f78741cc990b1edefa2c41c8d1914eef5ebb072ad328601b5aef414698fb39ed"
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "34d9280887c3a34b51ba187b0e765d480f354e98fdfae02481e9ad67682976a8"
+   "sha256": "1ff943edc18bab625840d7813f999b144fbf5a2c8928e96301005d000d12f9d1"
   },
   {
    "file": "sheet-02.jpg",
-   "sha256": "3b98c1dcf05df8974637aa144558d1a088debde6b41e71aa318e2fe616fddcf2"
+   "sha256": "1172e9b8a3cef408053767e59303334097cc16f9000e558ed4c667895ad793b6"
   },
   {
    "file": "sheet-03.jpg",
-   "sha256": "0465742559a56e71f1da5562db49835e699d5b7c683f0377d5c58435143b622d"
+   "sha256": "94d1c0945fba137295b105ffc49a9e9b81169d443750efe63ad872f31e046b28"
   },
   {
    "file": "sheet-04.jpg",
-   "sha256": "2c5ad6bc2fba41e229b84ea2ad64feea99cec4460f0055ee68123de1c3917be2"
+   "sha256": "366a91539c5d5f05e604923a8673e4304d1b8ba47a285394530f29274dd14230"
   },
   {
    "file": "sheet-05.jpg",
-   "sha256": "8a8089114135b1da77022bbe4e096b648ac7fb85d2f91b94613f8176b2c11c60"
+   "sha256": "45427ab4fa33e6d5b2fec2b1d5a8bacca344dca3d316b70969345d1810af3dd6"
   },
   {
    "file": "sheet-06.jpg",
-   "sha256": "ae84e55003abcc9d1377ad61005b04550736d6dd3b5d47d049f61c0dd4bc95e1"
+   "sha256": "bb277c8cef1a033a03e1009726cfdd3dd503f078791694b9cdc6f4d930f14f20"
   },
   {
    "file": "sheet-07.jpg",
-   "sha256": "dcd97d80615afd183d9745a72b2864d10f423a7914451a622fe48992ddcd397f"
+   "sha256": "73b9b80203be603d489db3b4a6774f7eeb2856c78b159e75892f5ff62f39703a"
   },
   {
    "file": "sheet-08.jpg",
-   "sha256": "97fd633397efd660ed70cccfdbeb5b20e611cfd3b020c1be39cb8595ab0bf044"
+   "sha256": "18ca989b56370bccecde559f41c7d321175a0cb60b4011a5e280bb94a6a6b0aa"
   },
   {
    "file": "sheet-09.jpg",
-   "sha256": "6dba617db41870fa4850241f466fb30b091e29fe0e0d79e6d39c3bc821fbb5ce"
+   "sha256": "26c7ebafd8f1eb9be75f180b4e87513922e8d484657fa5859571eb5048aa244d"
   },
   {
    "file": "sheet-10.jpg",
-   "sha256": "dde5d169e06579cf5f45ce65932fffab52f4fccb00f2ff3eb3e3bd6748a156c5"
+   "sha256": "2bc4affb56245bbff1238d2be849958d55f5717c0392a10e68c5d9becde723f0"
   },
   {
    "file": "sheet-11.jpg",
-   "sha256": "0c3fa8a2ffd98cbc0210b38ee5c28ca9cface2152fe8688a47396eebac97260e"
+   "sha256": "038cb784ab7b3c0ec3f45e47a178fc9062b9743e57c966655148bd6ceb4803dc"
   },
   {
    "file": "sheet-12.jpg",
-   "sha256": "65086a2db69442e58381dcd887097011c41a4a4796afa47464248c0d6676c0e6"
+   "sha256": "f034627d075eaa9c38db33fb9f05296ece19e905f3757a9a6ae68465d245a3e7"
   },
   {
    "file": "sheet-13.jpg",
-   "sha256": "56a0a93f771f3789c88450121dde9ab7805ecfe2c37cae127c8e1e281440b695"
+   "sha256": "f8fb00f7c16f9e22b6dfd569a3a7b5110fc40abe4edaa12b9f23886cc5353042"
   },
   {
    "file": "sheet-14.jpg",
-   "sha256": "1e534f6906084747c820344db80b9eb22d5839f5fd363f6be1d997398c575705"
+   "sha256": "9783075801be5251788144aa646673f3a20fc63b6a53b707e8da7ed8ff8937f1"
   },
   {
    "file": "sheet-15.jpg",
-   "sha256": "165077828b5124f4b9d68de1444bf14b09a45342a62d55db924dce0821d085ef"
+   "sha256": "b04e2fb459aa3be8a1e20422ac523a08e6f94eb2630e4f2e109159676c5ed11f"
   },
   {
    "file": "sheet-16.jpg",
-   "sha256": "285c2210bb9f530ca9db54b397f7c1d769937b184937280fe418ae465e50b1d9"
+   "sha256": "04e0fea5e46a18a4f32f04fbb0946c399c7eeed79a34b94eb91cb1c35e77f8c0"
   },
   {
    "file": "sheet-17.jpg",
-   "sha256": "5dcee163cb3273d73c5c24b04f4a10a18c250959e7fa260cb13e1cfa975381ba"
+   "sha256": "9bd1bc4e6f788e89a804e0fc3d67d78b1ff50ecdb1cad03aec5cc6c4ce5fc64b"
   }
  ],
  "questions_file": "questions.json",
- "questions_sha256": "0eae9791e7115edba4c057cd2376542c7e37cfecbbdb76594ee3e1d45ded12ed",
- "questions": 16
+ "questions_sha256": "1d04edfcc95f25c8d81031878a9c6aaf5d794329f55368e77041b42f33978c56",
+ "questions": 13
 }

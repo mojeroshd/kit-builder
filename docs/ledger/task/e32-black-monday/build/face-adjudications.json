@@ -77,13 +77,6 @@
   "expires": "2027-03-28"
  },
  {
-  "shot_id": "E32_46",
-  "kind": "no_face",
-  "by": "e32 visual inspection",
-  "note": "viewed still on all52 contact sheets: building/chart/document, no face",
-  "expires": "2027-03-28"
- },
- {
   "shot_id": "E32_48",
   "kind": "no_face",
   "by": "e32 visual inspection",
@@ -95,6 +88,20 @@
   "kind": "no_face",
   "by": "e32 visual inspection",
   "note": "viewed still on all52 contact sheets: building/chart/document, no face",
+  "expires": "2027-03-28"
+ },
+ {
+  "shot_id": "E32_19",
+  "kind": "no_face",
+  "by": "e32 visual inspection",
+  "note": "viewed still: wide NYSE floor crowd, no identifiable face under plate",
+  "expires": "2027-03-28"
+ },
+ {
+  "shot_id": "E32_29",
+  "kind": "no_face",
+  "by": "e32 visual inspection",
+  "note": "viewed still: intermarket boards, no face",
   "expires": "2027-03-28"
  }
 ]
