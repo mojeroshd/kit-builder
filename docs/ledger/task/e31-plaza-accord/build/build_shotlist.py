@@ -40,7 +40,7 @@ CROPS = {  # viewed on pool contact sheets
  "c114.jpg": (0.05, 0.03, 0.95, 0.97), "c036.jpg": (0.02, 0.02, 0.98, 0.98),
  "c020.jpg": (0.03, 0.02, 0.97, 0.98), "c130.jpg": (0.02, 0.38, 0.98, 0.98), "c149.jpg": (0.0,0.0,1.0,0.88), "c150.jpg": (0.0,0.0,1.0,0.45), "c145.jpg": (0.0,0.04,1.0,0.96), "c048.jpg": (0.05,0.03,0.95,0.45), "c151.jpg": (0.0,0.0,1.0,0.50), "c147.jpg": (0.0,0.18,1.0,0.82), "c116.jpg": (0.05,0.03,0.95,0.55), "c066.jpg": (0.03,0.03,0.97,0.97), "c003.jpg": (0.03,0.03,0.97,0.97), "c045.jpg": (0.25,0.0,0.85,0.70), "c024.jpg": (0.03,0.02,0.97,0.98), "c148.jpg": (0.25,0.0,0.85,0.75), "c015.jpg": (0.02,0.02,0.96,0.98),
 }
-PAD = {"c100.jpg","c101.jpg","c104.jpg","c107.jpg","c008.jpg","c044.jpg","c002.jpg","c001.jpg","c009.jpg"}
+PAD = {"c100.jpg","c101.jpg","c104.jpg","c107.jpg","c008.jpg","c044.jpg","c009.jpg"}
 def prep(local):
     src = RT / "pool" / local; dst = assets_dir / local
     im = Image.open(src).convert("RGB")
@@ -90,7 +90,7 @@ def make_basemap(name, bbox, places, land=()):
     return fracs
 WORLD=[(70,-170),(70,180),(55,180),(45,140),(35,140),(30,120),(20,110),(10,100),(0,100),(-10,140),(-35,150),(-40,175),(-45,-170),(-55,-70),(-40,-75),(-20,-70),(0,-80),(10,-85),(20,-105),(30,-115),(45,-125),(60,-150),(70,-170)]
 G5_PTS = make_basemap("map-g5.jpg",(-130,150,-10,70),
-    [("NEW YORK",40.76,-73.97,-420,-110),("LONDON",51.5,-0.12,-260,40),("PARIS",48.85,2.35,40,60),("BONN",50.73,7.1,60,-110),("TOKYO",35.68,139.69,-340,-110)],land=[WORLD])
+    [("NEW YORK · USA",40.76,-73.97,-560,-110),("LONDON · UK",51.5,-0.12,-420,-120),("PARIS · FRANCE",48.85,2.35,-80,80),("BONN · W. GERMANY",50.73,7.1,80,-130),("TOKYO · JAPAN",35.68,139.69,-520,-130)],land=[WORLD])
 # own-work communique page (typeset from public G5 text, para 18 highlighted lines 14-17)
 def make_doc():
     W,H=1240,1754; im=Image.new("RGB",(W,H),(242,236,220)); d=ImageDraw.Draw(im)
@@ -117,37 +117,38 @@ add(5,5,"DocPage","doc-communique.jpg",caption="G5 COMMUNIQUÉ · PARAGRAPH 18",
 add(6,7,"AreaCompare",None,title="YEN PER DOLLAR",source="Federal Reserve H.10 via FRED",
     before=("SEP 1985",240,"240","C10"),after=("DEC 1987",121,"121","C10"))
 add(8,9,"PhotoCard","c077.jpg",title="TOKYO · THE BUBBLE YEARS",sub="CHEAP MONEY, RISING LAND")
-add(10,11,"PhotoCard","c053.jpg",title="THREE NUMBERS",sub="NONE IN THE PUBLIC TEXT")
-add(12,13,"NumberCard2",None,value="240",claim="C10",label="240 YEN PER DOLLAR",sync=(12,"forty"))
-add(14,15,"NumberCard2",None,value="2.5%",claim="C14",label="2.5% · JAPAN'S CHOICE",sync=(14,"half"))
-add(16,17,"AnimatedLineChart",None,title="THE DOLLAR'S LONG RISE",source="PIIE · dollar +50% 1980-85",unit="index",
-    points=[(1980,"1980",100,"100","C04"),(1982,"1982",118,None,"C04"),(1984,"1984",138,None,"C04"),(1985,"1985",150,"150","C04")])
-add(18,19,"PhotoCard","c042.jpg",title="WASHINGTON, 1985",sub="VOLCKER AT THE FED")
+add(10,11,"PhotoCard","c103.jpg",title="THREE NUMBERS",sub="NONE IN THE PUBLIC TEXT")
+add(12,12,"NumberCard2",None,value="240",claim="C10",label="240 YEN PER DOLLAR",sync=(12,"forty"))
+add(13,14,"NumberCard2",None,value="121",claim="C10",label="121 · TWO YEARS LATER",sync=(13,"second"))
+add(15,15,"NumberCard2",None,value="2.5%",claim="C14",label="HOLD THOSE NUMBERS",sync=(15,"hold"))
+add(16,17,"AnimatedLineChart",None,title="TRADE-WEIGHTED DOLLAR",source="Cleveland Fed · 1980-Feb 1985",unit="index",
+    points=[(1980,"1980",100,"100","C04"),(1982,"1982",118,None,"C04"),(1984,"1984",138,None,"C04"),(1985,"FEB 85",159,"159","C04")])
+add(18,19,"PhotoCard","c044.jpg",title="PAUL VOLCKER",sub="TIGHT MONEY AT THE FED")
 add(20,21,"PhotoCard","c110.jpg",title="CHEAP IMPORTS",sub="EXPENSIVE EXPORTS")
 add(22,23,"PhotoCard","c028.jpg",title="THE MIRROR IMAGE",sub="SURPLUS VS DEFICIT")
 add(24,25,"PhotoCard","c108.jpg",title="JAPANESE EXPORTS",sub="ORDERS MOVED OVERSEAS")
 add(26,27,"PhotoCard","c039.jpg",title="TARIFF WAR THREAT",sub="ALLIES, NOT ENEMIES")
 add(28,29,"NumberCard2",None,value="1985",claim="C06",label="DOLLAR PEAK 1985",sync=(28,"dollar"))
-add(30,32,"QuoteCard","c036.jpg",quote="named the danger in plain language",attribution="G5 COMMUNIQUÉ · 1985",sync=(31,"named"))
-add(33,35,"PhotoCard","c008.jpg",title="GERHARD STOLTENBERG",sub="WEST GERMANY")
+add(30,32,"QuoteCard","c036.jpg",quote="protectionist pressures",attribution="G5 · ARE RISING",sync=(32,"protectionist"))
+add(33,35,"PhotoCard","c008.jpg",title="WEST GERMANY SURPLUS",sub="GERHARD STOLTENBERG")
 add(36,37,"PhotoCard","c104.jpg",title="JAMES BAKER",sub="TREASURY SECRETARY · 1985")
 add(38,38,"MapShot","map-g5.jpg",label="FIVE CAPITALS · ONE HOTEL",points=G5_PTS)
 add(39,40,"PhotoCard","c100.jpg",title="NOBORU TAKESHITA",sub="JAPAN'S FINANCE MINISTER")
 add(41,42,"NumberCard2",None,value="10%",claim="C08",label="MORE THAN TEN PERCENT · STARTLED",sync=(41,"startled"))
 add(43,44,"PhotoCard","c055.jpg",title="EXPORTERS FEARED TARIFFS",sub="MORE THAN A STRONG YEN")
 add(45,47,"WaterfallChart2",None,title="THE PRIVATE AIM",source="FEDS 2016-062",start=("AIM LOW",10,"10%","C09"),steps=[("AIM HIGH",2,"+2%","C09")],total=("AIM",12,"12%","C09"))
-add(48,49,"PhotoCard","c034.jpg",title="SOME FURTHER APPRECIATION",sub="THE PUBLIC SENTENCE")
-add(50,52,"PhotoCard","c063.jpg",title="TRADERS NEEDED NO NUMBER",sub="THEY NEEDED DIRECTION")
-add(53,54,"PhotoCard","c016.jpg",title="CENTRAL BANKS SELL",sub="DOLLARS, TOGETHER")
+add(48,49,"PhotoCard","c037.jpg",title="SOME FURTHER APPRECIATION",sub="THE PUBLIC SENTENCE")
+add(50,52,"PhotoCard","c064.jpg",title="TRADERS NEEDED NO NUMBER",sub="THEY NEEDED DIRECTION")
+add(53,54,"PhotoCard","c047.jpg",title="CENTRAL BANKS SELL",sub="DOLLARS, TOGETHER")
 add(55,56,"PhotoCard","c060.jpg",title="THE PUBLIC SENTENCE",sub="DID THE REST")
 # Part 2
 add(57,60,"AnimatedLineChart",None,title="YEN PER DOLLAR",source="Federal Reserve H.10 via FRED",unit="¥",
     points=[(1985,"SEP 85",240,"240","C10"),(1985.1,"MON",232,"232","C10"),(1986,"SEP 86",152,"152","C10"),(1987,"DEC 87",121,"121","C10")])
 add(61,62,"AreaCompare",None,title="AIM VS DELIVERED",source="FEDS 2016-062 · FRED",
     before=("PRIVATE AIM",12,"12%","C09"),after=("DELIVERED",50,"50%","C10"))
-add(63,63,"DualLineChart2",None,title="YEN AND MARK RISE",source="FRED · ERP 2006",series=[
-    ("YEN INDEX",[("1985",100,"100","C10"),("1986",70,None,"C10"),("1987",60,None,"C10"),("1988",53,"53","C10")]),
-    ("MARK INDEX",[("1985",100,"100","C11"),("1986",74,None,"C11"),("1987",61,None,"C11"),("1988",60,"60","C11")])])
+add(63,63,"DualLineChart2",None,title="DOLLAR INDEX FALLS",source="FRED · ERP 2006 · 1985=100",series=[
+    ("USD/YEN",[("1985",100,"100","C10"),("1986",63,None,"C10"),("1987",50,"50","C10")]),
+    ("USD/MARK",[("1985",100,"100","C11"),("1986",74,None,"C11"),("1987",61,"61","C11")])])
 add(64,66,"PhotoCard","c057.jpg",title="PARIS · LOUVRE ACCORD",sub="FEBRUARY 1987")
 add(67,68,"PhotoCard","c105.jpg",title="BANK OF JAPAN",sub="CUT TO 2.5%")
 add(69,71,"AnimatedLineChart",None,title="US CURRENT ACCOUNT",source="BEA · deficit, $B",unit="$B",
@@ -155,7 +156,7 @@ add(69,71,"AnimatedLineChart",None,title="US CURRENT ACCOUNT",source="BEA · def
 add(72,73,"PhotoCard","c024.jpg",title="THE LEDGER HELD",sub="NEW YORK · 1985")
 add(74,76,"PhotoCard","c022.jpg",title="THE J-CURVE DELAY",sub="NEW YORK · 1985")
 add(77,79,"PhotoCard","c029.jpg",title="PRESSURE SAT IN TOKYO",sub="EXPORTERS ABSORBED IT")
-add(80,81,"PhotoCard","c103.jpg",title="A YEN THAT DOUBLES",sub="EXPORT SHOCK")
+add(80,81,"PhotoCard","c053.jpg",title="YEN ROUGHLY DOUBLED",sub="OVER TWO YEARS")
 add(82,83,"AreaCompare",None,title="FIVE CUTS IN 13 MONTHS",source="Bank of Japan discount rate",
     before=("1986",5,"5%","C14"),after=("1987",2.5,"2.5%","C14"))
 add(84,85,"NumberCard2",None,value="2.5%",claim="C14",label="2.5% RECORD LOW",sync=(84,"stayed"))
@@ -163,37 +164,37 @@ add(86,87,"PhotoCard","c009.jpg",title="CHEAP MONEY FLOWS",sub="LAND, SHARES, LO
 add(88,89,"KineticStatement",None,statement="THE LAND LOOP",layout="web",
     nodes=[("BANKS LENT","AGAINST LAND"),("LAND ROSE","COLLATERAL UP"),("LOOP TURNED","EACH TIME")],
     anchors=[(88,"banks"),(88,"land"),(89,"loop")],title="FEEDBACK LOOP")
-add(90,92,"DualLineChart2",None,title="JAPAN VS GERMANY RATES",source="BOJ · Bundesbank",series=[
-    ("JAPAN %",[("1987",2.5,"2.5%","C14"),("1988",2.5,None,"C14"),("1989",2.5,None,"C14"),("1990",6,"6%","C19")]),
-    ("GERMANY %",[("1987",3,"3%","C15"),("1988",2.5,None,"C15"),("1989",2.5,None,"C15"),("1990",2.5,"2.5%","C15")])])
+add(90,92,"DualLineChart2",None,title="DISCOUNT RATES %",source="BOJ · Bundesbank",series=[
+    ("JAPAN %",[("1985",5,"5%","C14"),("1987",2.5,"2.5%","C14"),("1989",3.25,"3.25%","C14")]),
+    ("GERMANY %",[("1985",4,"4%","C15"),("1987",2.5,"2.5%","C15"),("1989",6,"6%","C15")])])
 add(93,94,"PhotoCard","c106.jpg",title="BUNDESBANK · FRANKFURT",sub="CUT LATER, CUT LESS")
-add(95,96,"PhotoCard","c107.jpg",title="PIERRE BÉRÉGOVOY",sub="FRANCE")
-add(97,98,"PhotoCard","c014.jpg",title="BOJ HISTORIANS",sub="THE INGREDIENTS")
+add(95,96,"PhotoCard","c013.jpg",title="MEETING SET CONDITIONS",sub="JAPAN CHOSE THE REST")
+add(97,98,"PhotoCard","c010.jpg",title="BOJ HISTORIANS",sub="THE INGREDIENTS")
 add(99,100,"PhotoCard","c025.jpg",title="LENDING AGAINST LAND",sub="EXPECTATIONS TURNED")
 add(101,102,"PhotoCard","c035.jpg",title="NOT WRITTEN AT PLAZA",sub="DOMESTIC CHOICES")
-add(103,104,"PhotoCard","c052.jpg",title="ABSORB OR FINANCE IT",sub="JAPAN FINANCED IT")
-add(105,106,"NumberCard2",None,value="38,916",claim="C16",label="NIKKEI PEAK · 1989",sync=(105,"nikkei"))
+add(103,104,"PhotoCard","c014.jpg",title="ABSORB OR FINANCE IT",sub="JAPAN FINANCED IT")
+add(105,106,"AnimatedLineChart",None,title="NIKKEI · PLAZA TO PEAK",source="Nikkei close",unit="index",points=[(1985,"1985",12598,"12,598","C16"),(1987,"1987",26118,"26,118","C16"),(1989,"1989",38916,"38,916","C16")])
 add(107,107,"AreaCompare",None,title="SIX-CITY LAND PRICE",source="BOJ IMES 2000-E-12",
     before=("1985",1,"1X","C17"),after=("1990",4,"4X","C17"))
 add(108,110,"PhotoCard","c019.jpg",title="IMPERIAL PALACE GROUNDS",sub="PRESS ARITHMETIC")
 add(111,112,"AreaCompare",None,title="TIGHTENING CAME LATE",source="Bank of Japan discount rate",
     before=("1989",2.5,"2.5%","C14"),after=("1990",6,"6%","C19"))
-add(113,114,"PhotoCard","c046.jpg",title="NIKKEI ROUGHLY HALVED",sub="TOKYO STOCK EXCHANGE")
+add(113,114,"PhotoCard","c046.jpg",title="NIKKEI FALLS",sub="TOKYO STOCK EXCHANGE")
 add(115,117,"AnimatedLineChart",None,title="34 YEARS TO RECOVER",source="Nikkei close · 1989-2024",unit="index",
-    points=[(1985,"1985",12598,"12,598","C16"),(1989,"1989",38916,"38,916","C16"),(2024,"2024",39099,"39,099","C20")])
+    points=[(1985,"1985",12598,"12,598","C16"),(1989,"1989",38916,"38,916","C16"),(1990,"1990",23849,"23,849","C16"),(1992,"1992",16925,"16,925","C16"),(2024,"2024",39099,"39,099","C20")])
 add(118,119,"AreaCompare",None,title="LAND AFTER THE PEAK",source="BOJ IMES 2000-E-12",
     before=("PEAK",100,"100","C17"),after=("LATER",20,"20","C17"))
 add(120,121,"PhotoCard","c102.jpg",title="PAID SLOWLY",sub="WEAK GROWTH, A DECADE")
-add(122,123,"PhotoCard","c000.jpg",title="ONE SUNDAY",sub="A GENERATION'S BILL")
+add(122,123,"PhotoCard","c001.jpg",title="ONE SUNDAY",sub="A GENERATION'S BILL")
 add(124,125,"PhotoCard","c011.jpg",title="NARROWER, MORE USEFUL",sub="THE HONEST ANSWER")
-add(126,127,"PhotoCard","c101.jpg",title="VOLUNTEERED MORE",sub="THAN EXPECTED")
+add(126,127,"PhotoCard","c034.jpg",title="VOLUNTEERED MORE",sub="THAN EXPECTED")
 add(128,129,"PhotoCard","c049.jpg",title="RECORD LOW, HELD",sub="GERMANY REFUSED")
 add(130,131,"PhotoCard","c030.jpg",title="BUILT AT HOME",sub="BORROWED MONEY, RISING LAND")
 add(132,134,"PhotoCard","c061.jpg",title="A DOOR OPENED",sub="POLICY WALKED THROUGH")
-add(135,136,"PhotoCard","c064.jpg",title="WALL STREET · 1987",sub="MACHINES, NOT MINISTERS")
-add(137,138,"PhotoCard","c065.jpg",title="HOTEL VS COMPUTERS",sub="PRICES OUTRAN MAKERS")
+add(135,136,"PhotoCard","c063.jpg",title="WALL STREET",sub="MACHINES, NOT MINISTERS")
+add(137,138,"PhotoCard","c048.jpg",title="HOTEL VS COMPUTERS",sub="PRICES OUTRAN MAKERS")
 add(139,140,"KineticStatement",None,statement="WHO PAYS THE DIFFERENCE?",layout="web",
-    nodes=[("QUESTION","THIS CHANNEL"),("PRICE MOVED","FARTHER"),("DIFFERENCE","WHO PAYS")],
+    nodes=[("QUESTION","THIS CHANNEL"),("PRICE OVERSHOT","THAN AIMED"),("DIFFERENCE","WHO PAYS?")],
     anchors=[(139,"question"),(140,"price"),(140,"difference")],title="THE LEDGER QUESTION")
 
 counts=Counter(t for _,_,t,_,_ in P)
@@ -233,7 +234,10 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     if i==32: sf,st,txf,txt=1.11,1.0,4,-4
     camera={"scaleFrom":sf,"scaleTo":st,"txFrom":txf,"txTo":txt,"tyFrom":0,"tyTo":10 if i in (1,64) else (5 if i==62 else 0)}
     if i==5: fx,fy=0.3,0.35
+    if i==11: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-7,"txTo":7,"tyFrom":0,"tyTo":0}; fx,fy=0.5,0.05
     if i in (17,18,20,44,59): camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-4,"txTo":4,"tyFrom":0,"tyTo":0}; fx,fy=0.35,0.25
+    if i==6: fx,fy=0.82,0.35
+    if i in (19,21): fx,fy=0.5,0.35
     if i==66: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
     if template=="MapShot": camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0,"txTo":0,"tyFrom":0,"tyTo":0}
     if asset and (asset.startswith("map-") or asset.startswith("doc-")):
@@ -395,7 +399,7 @@ shots.append({"shot_id":f"E31_{len(shots)+1:02d}","start":total,"end":round(tota
               "asset_id":None})
 doc={"episode":"E31","fps":30,
      "director_pass":{"chapters":[{"title":"The hook","question":"What did the paper say?","hero_shot":"E31_01"},{"title":"The overshoot","question":"How far did it fall?","hero_shot":"E31_30"},{"title":"The bubble","question":"Who chose cheap money?","hero_shot":"E31_45"}],
-         "seam":{"shot_id":"E31_27","hold_s":1.62}},
+         "seam":{"shot_id":"E31_28","hold_s":1.62}},
      "timing_status":f"master {total}s; seam {seam[0]}-{seam[1]}s; silent EndCard after last spoken word",
      "shots":shots}
 (PKT/"shotlist.json").write_text(json.dumps(doc,indent=1)+"\n")

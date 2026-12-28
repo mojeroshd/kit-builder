@@ -1,11 +1,11 @@
 {
  "episode": "E31",
- "master_duration_s": 571.32,
- "master_sha256": "2fc356b63ffd0adf09ef8afa9209ae037e6ddcbe9423e180216b01a9de53425e",
- "last_word_end_s": 569.51,
+ "master_duration_s": 598.66,
+ "master_sha256": "60bb557f7d6d1dbb87499ef5c29782ef85165bf43b0d45d7ace64a7af77cb9fb",
+ "last_word_end_s": 596.77,
  "seam_s": [
-  241.67,
-  243.29
+  257.03,
+  258.65
  ],
  "cues": [
   {
@@ -13,980 +13,980 @@
    "text": "On a quiet Sunday in nineteen eighty-five, five finance ministers slipped into Manhattan's Plaza Hotel and issued a short communiqu\u00e9.",
    "part": 1,
    "start": 0.0,
-   "end": 9.14
+   "end": 9.08
   },
   {
    "cue_id": "E31_002",
    "text": "That sentence needs care, because the public document was not a secret treaty.",
    "part": 1,
-   "start": 9.14,
-   "end": 13.74
+   "start": 9.08,
+   "end": 14.02
   },
   {
    "cue_id": "E31_003",
    "text": "It ran to eighteen numbered paragraphs, with five country statements attached.",
    "part": 1,
-   "start": 13.74,
-   "end": 18.22
+   "start": 14.02,
+   "end": 18.96
   },
   {
    "cue_id": "E31_004",
    "text": "It named no exchange-rate target, and it never used the word devalue.",
    "part": 1,
-   "start": 18.22,
-   "end": 22.6
+   "start": 18.96,
+   "end": 24.26
   },
   {
    "cue_id": "E31_005",
    "text": "Its key sentence asked only for some further orderly appreciation of the main non-dollar currencies.",
    "part": 1,
-   "start": 22.6,
-   "end": 29.02
+   "start": 24.26,
+   "end": 31.76
   },
   {
    "cue_id": "E31_006",
    "text": "Yet within two years, the dollar had fallen from two hundred forty yen to about one hundred twenty-one.",
    "part": 1,
-   "start": 29.02,
-   "end": 34.96
+   "start": 31.76,
+   "end": 38.02
   },
   {
    "cue_id": "E31_007",
    "text": "The dollar had roughly halved against the yen, far beyond the private aim.",
    "part": 1,
-   "start": 34.96,
-   "end": 39.62
+   "start": 38.02,
+   "end": 43.14
   },
   {
    "cue_id": "E31_008",
    "text": "Japan then cut its interest rate to two and a half percent and held it there.",
    "part": 1,
-   "start": 39.62,
-   "end": 43.82
+   "start": 43.14,
+   "end": 47.5
   },
   {
    "cue_id": "E31_009",
-   "text": "What followed was the biggest asset bubble in Japan's history.",
+   "text": "What followed was one of the largest asset bubbles in Japan's history.",
    "part": 1,
-   "start": 43.82,
-   "end": 47.72
+   "start": 47.5,
+   "end": 50.68
   },
   {
    "cue_id": "E31_010",
    "text": "This is the ledger of a hotel meeting, an overshoot, and a choice.",
    "part": 1,
-   "start": 47.72,
-   "end": 52.68
+   "start": 50.68,
+   "end": 56.66
   },
   {
    "cue_id": "E31_011",
    "text": "Three numbers carry the whole story, and none of them was in the public text.",
    "part": 1,
-   "start": 52.68,
-   "end": 56.82
+   "start": 56.66,
+   "end": 61.04
   },
   {
    "cue_id": "E31_012",
    "text": "The first is two hundred forty, the yen price of a dollar that Friday.",
    "part": 1,
-   "start": 56.82,
-   "end": 61.07
+   "start": 61.04,
+   "end": 65.67
   },
   {
    "cue_id": "E31_013",
    "text": "The second is one hundred twenty-one, where that price stood two years later.",
    "part": 1,
-   "start": 61.07,
-   "end": 65.61
+   "start": 65.67,
+   "end": 70.67
   },
   {
    "cue_id": "E31_014",
    "text": "The third is two and a half percent, the interest rate Japan chose in between.",
    "part": 1,
-   "start": 65.61,
-   "end": 70.47
+   "start": 70.67,
+   "end": 76.11
   },
   {
    "cue_id": "E31_015",
    "text": "Hold those three numbers, and the rest is explanation.",
    "part": 1,
-   "start": 70.47,
-   "end": 74.09
+   "start": 76.11,
+   "end": 79.49
   },
   {
    "cue_id": "E31_016",
    "text": "The story begins with a dollar that had become too strong.",
    "part": 1,
-   "start": 74.09,
-   "end": 77.51
+   "start": 79.49,
+   "end": 83.49
   },
   {
    "cue_id": "E31_017",
-   "text": "From nineteen eighty to early nineteen eighty-five, it rose about fifty percent against the yen, the mark, the franc, and the pound.",
+   "text": "On a trade-weighted basis, it rose nearly sixty percent from nineteen eighty to February nineteen eighty-five.",
    "part": 1,
-   "start": 77.51,
-   "end": 84.79
+   "start": 83.49,
+   "end": 89.81
   },
   {
    "cue_id": "E31_018",
    "text": "Paul Volcker's tight money had pulled capital toward America.",
    "part": 1,
-   "start": 84.79,
-   "end": 88.21
+   "start": 89.81,
+   "end": 93.37
   },
   {
    "cue_id": "E31_019",
    "text": "Large federal deficits kept American interest rates high, and foreign money followed those rates.",
    "part": 1,
-   "start": 88.21,
-   "end": 93.67
+   "start": 93.37,
+   "end": 98.59
   },
   {
    "cue_id": "E31_020",
    "text": "A strong dollar made imports cheap for Americans.",
    "part": 1,
-   "start": 93.67,
-   "end": 96.55
+   "start": 98.59,
+   "end": 101.51
   },
   {
    "cue_id": "E31_021",
    "text": "It also made American exports expensive for everyone else.",
    "part": 1,
-   "start": 96.55,
-   "end": 100.31
+   "start": 101.51,
+   "end": 105.27
   },
   {
    "cue_id": "E31_022",
    "text": "By nineteen eighty-five, the United States ran a large and growing current account deficit.",
    "part": 1,
-   "start": 100.31,
-   "end": 105.27
+   "start": 105.27,
+   "end": 110.15
   },
   {
    "cue_id": "E31_023",
    "text": "Japan ran a large and growing surplus, and Germany ran a smaller one.",
    "part": 1,
-   "start": 105.27,
-   "end": 109.79
+   "start": 110.15,
+   "end": 113.95
   },
   {
    "cue_id": "E31_024",
    "text": "Factories in Ohio and Pennsylvania were losing orders to factories in Japan and Germany.",
    "part": 1,
-   "start": 109.79,
-   "end": 115.03
+   "start": 113.95,
+   "end": 119.79
   },
   {
    "cue_id": "E31_025",
    "text": "In Congress, protectionist bills were gathering votes.",
    "part": 1,
-   "start": 115.03,
-   "end": 118.43
+   "start": 119.79,
+   "end": 122.69
   },
   {
    "cue_id": "E31_026",
    "text": "The threat was no longer just a trade argument.",
    "part": 1,
-   "start": 118.43,
-   "end": 120.91
+   "start": 122.69,
+   "end": 124.91
   },
   {
    "cue_id": "E31_027",
    "text": "It was a tariff war with America's closest allies.",
    "part": 1,
-   "start": 120.91,
-   "end": 124.21
+   "start": 124.91,
+   "end": 129.03
   },
   {
    "cue_id": "E31_028",
    "text": "The dollar had already peaked in February nineteen eighty-five.",
    "part": 1,
-   "start": 124.21,
-   "end": 127.39
+   "start": 129.03,
+   "end": 132.45
   },
   {
    "cue_id": "E31_029",
    "text": "But it was still far above the level American industry could live with.",
    "part": 1,
-   "start": 127.39,
-   "end": 131.07
+   "start": 132.45,
+   "end": 137.65
   },
   {
    "cue_id": "E31_030",
    "text": "Something had to give, and it had to give without a trade war.",
    "part": 1,
-   "start": 131.07,
-   "end": 134.67
+   "start": 137.65,
+   "end": 141.75
   },
   {
    "cue_id": "E31_031",
    "text": "The communiqu\u00e9 itself named the danger in plain language.",
    "part": 1,
-   "start": 134.67,
-   "end": 138.15
+   "start": 141.75,
+   "end": 145.53
   },
   {
    "cue_id": "E31_032",
    "text": "It warned that protectionist pressures were rising, and that they threatened the open trading system.",
    "part": 1,
-   "start": 138.15,
-   "end": 143.85
+   "start": 145.53,
+   "end": 151.27
   },
   {
    "cue_id": "E31_033",
    "text": "Japan and Germany, it said, ran large and growing surpluses.",
    "part": 1,
-   "start": 143.85,
-   "end": 147.81
+   "start": 151.27,
+   "end": 155.63
   },
   {
    "cue_id": "E31_034",
    "text": "America ran the mirror image, a large and growing deficit.",
    "part": 1,
-   "start": 147.81,
-   "end": 151.51
+   "start": 155.63,
+   "end": 159.59
   },
   {
    "cue_id": "E31_035",
    "text": "The argument was about who would move first, and how far.",
    "part": 1,
-   "start": 151.51,
-   "end": 155.15
+   "start": 159.59,
+   "end": 163.49
   },
   {
    "cue_id": "E31_036",
    "text": "James Baker became Treasury Secretary in early nineteen eighty-five.",
    "part": 1,
-   "start": 155.15,
-   "end": 158.95
+   "start": 163.49,
+   "end": 167.85
   },
   {
    "cue_id": "E31_037",
    "text": "He replaced a hands-off policy with a simple demand: the dollar must come down, and America's partners must help.",
    "part": 1,
-   "start": 158.95,
-   "end": 166.31
+   "start": 167.85,
+   "end": 174.41
   },
   {
    "cue_id": "E31_038",
    "text": "On Sunday, the twenty-second of September, the finance ministers of France, West Germany, Japan, Britain, and the United States met at the Plaza Hotel.",
    "part": 1,
-   "start": 166.31,
-   "end": 175.09
+   "start": 174.41,
+   "end": 185.19
   },
   {
    "cue_id": "E31_039",
    "text": "With them sat the central bankers, including Paul Volcker of the Federal Reserve.",
    "part": 1,
-   "start": 175.09,
-   "end": 179.35
+   "start": 185.19,
+   "end": 190.39
   },
   {
    "cue_id": "E31_040",
    "text": "Japan's finance minister was Noboru Takeshita.",
    "part": 1,
-   "start": 179.35,
-   "end": 182.56
+   "start": 190.39,
+   "end": 194.32
   },
   {
    "cue_id": "E31_041",
    "text": "Volcker later recalled being startled in that room.",
    "part": 1,
-   "start": 182.56,
-   "end": 185.32
+   "start": 194.32,
+   "end": 197.44
   },
   {
    "cue_id": "E31_042",
    "text": "Takeshita volunteered to let the yen rise by more than ten percent.",
    "part": 1,
-   "start": 185.32,
-   "end": 189.32
+   "start": 197.44,
+   "end": 200.92
   },
   {
    "cue_id": "E31_043",
    "text": "Japan was not simply dragged to the table.",
    "part": 1,
-   "start": 189.32,
-   "end": 192.18
+   "start": 200.92,
+   "end": 204.12
   },
   {
    "cue_id": "E31_044",
    "text": "Its exporters feared American tariffs more than a stronger yen.",
    "part": 1,
-   "start": 192.18,
-   "end": 195.98
+   "start": 204.12,
+   "end": 208.3
   },
   {
    "cue_id": "E31_045",
    "text": "Behind the public text sat a private deputies' paper that was never released.",
    "part": 1,
-   "start": 195.98,
-   "end": 200.36
+   "start": 208.3,
+   "end": 213.26
   },
   {
    "cue_id": "E31_046",
    "text": "It aimed at a dollar fall of ten to twelve percent.",
    "part": 1,
-   "start": 200.36,
-   "end": 203.32
+   "start": 213.26,
+   "end": 216.74
   },
   {
    "cue_id": "E31_047",
    "text": "It authorized up to eighteen billion dollars of intervention in currency markets.",
    "part": 1,
-   "start": 203.32,
-   "end": 207.92
+   "start": 216.74,
+   "end": 221.34
   },
   {
    "cue_id": "E31_048",
    "text": "The public was told only that some further orderly appreciation was desirable.",
    "part": 1,
-   "start": 207.92,
-   "end": 212.76
+   "start": 221.34,
+   "end": 226.56
   },
   {
    "cue_id": "E31_049",
    "text": "The market heard the signal anyway, and it moved at once.",
    "part": 1,
-   "start": 212.76,
-   "end": 216.22
+   "start": 226.56,
+   "end": 230.1
   },
   {
    "cue_id": "E31_050",
    "text": "That is the strange power of a communiqu\u00e9 with no target in it.",
    "part": 1,
-   "start": 216.22,
-   "end": 219.82
+   "start": 230.1,
+   "end": 234.12
   },
   {
    "cue_id": "E31_051",
    "text": "Traders did not need a number to trade on.",
    "part": 1,
-   "start": 219.82,
-   "end": 222.12
+   "start": 234.12,
+   "end": 236.42
   },
   {
    "cue_id": "E31_052",
    "text": "They needed to know that five governments now wanted the same direction.",
    "part": 1,
-   "start": 222.12,
-   "end": 226.0
+   "start": 236.42,
+   "end": 240.52
   },
   {
    "cue_id": "E31_053",
    "text": "Central banks sold dollars together in the weeks that followed.",
    "part": 1,
-   "start": 226.0,
-   "end": 228.94
+   "start": 240.52,
+   "end": 243.78
   },
   {
    "cue_id": "E31_054",
    "text": "But the direction was unanimous, and unanimity is what markets price.",
    "part": 1,
-   "start": 228.94,
-   "end": 234.72
+   "start": 243.78,
+   "end": 249.68
   },
   {
    "cue_id": "E31_055",
    "text": "A private aim of ten to twelve percent had been set in a paper nobody published.",
    "part": 1,
-   "start": 234.72,
-   "end": 240.04
+   "start": 249.68,
+   "end": 255.22
   },
   {
    "cue_id": "E31_056",
    "text": "The public sentence did the rest.",
    "part": 1,
-   "start": 240.04,
-   "end": 243.29
+   "start": 255.22,
+   "end": 258.65
   },
   {
    "cue_id": "E31_057",
    "text": "On the Friday before the meeting, one dollar bought two hundred forty yen.",
    "part": 2,
-   "start": 243.29,
-   "end": 247.85
+   "start": 258.65,
+   "end": 263.09
   },
   {
    "cue_id": "E31_058",
    "text": "By Monday's close, it bought about two hundred thirty-two.",
    "part": 2,
-   "start": 247.85,
-   "end": 251.75
+   "start": 263.09,
+   "end": 266.73
   },
   {
    "cue_id": "E31_059",
    "text": "A year later, it bought about one hundred fifty-two yen.",
    "part": 2,
-   "start": 251.75,
-   "end": 255.21
+   "start": 266.73,
+   "end": 270.61
   },
   {
    "cue_id": "E31_060",
    "text": "By the last day of nineteen eighty-seven, it bought about one hundred twenty-one.",
    "part": 2,
-   "start": 255.21,
-   "end": 259.85
+   "start": 270.61,
+   "end": 275.63
   },
   {
    "cue_id": "E31_061",
    "text": "The private aim had been a fall of ten to twelve percent.",
    "part": 2,
-   "start": 259.85,
-   "end": 262.11
+   "start": 275.63,
+   "end": 277.85
   },
   {
    "cue_id": "E31_062",
    "text": "The market delivered roughly fifty percent against the yen.",
    "part": 2,
-   "start": 262.11,
-   "end": 267.19
+   "start": 277.85,
+   "end": 282.55
   },
   {
    "cue_id": "E31_063",
-   "text": "The German mark rose sharply too, from nearly three to the dollar toward one point eight.",
+   "text": "The German mark rose sharply too, from about two point nine marks per dollar in nineteen eighty-five to one point eight in nineteen eighty-seven, on annual average.",
    "part": 2,
-   "start": 267.19,
-   "end": 272.37
+   "start": 282.55,
+   "end": 291.43
   },
   {
    "cue_id": "E31_064",
    "text": "In February nineteen eighty-seven, the ministers met again, this time in Paris.",
    "part": 2,
-   "start": 272.37,
-   "end": 276.79
+   "start": 291.43,
+   "end": 296.63
   },
   {
    "cue_id": "E31_065",
    "text": "The Louvre Accord declared that currencies were now broadly in line.",
    "part": 2,
-   "start": 276.79,
-   "end": 280.59
+   "start": 296.63,
+   "end": 300.69
   },
   {
    "cue_id": "E31_066",
    "text": "It promised stability around current levels, and it published no targets.",
    "part": 2,
-   "start": 280.59,
-   "end": 284.91
+   "start": 300.69,
+   "end": 304.85
   },
   {
    "cue_id": "E31_067",
-   "text": "Japan marked the occasion by cutting its discount rate to two and a half percent.",
+   "text": "The next day, Japan cut its discount rate to two and a half percent.",
    "part": 2,
-   "start": 284.91,
-   "end": 287.65
+   "start": 304.85,
+   "end": 307.99
   },
   {
    "cue_id": "E31_068",
    "text": "The fall continued anyway, through the rest of nineteen eighty-seven.",
    "part": 2,
-   "start": 287.65,
-   "end": 292.57
+   "start": 307.99,
+   "end": 313.15
   },
   {
    "cue_id": "E31_069",
    "text": "America's current account deficit did not shrink at first.",
    "part": 2,
-   "start": 292.57,
-   "end": 294.93
+   "start": 313.15,
+   "end": 316.43
   },
   {
    "cue_id": "E31_070",
    "text": "It grew worse, peaking in nineteen eighty-seven, two years after the Plaza.",
    "part": 2,
-   "start": 294.93,
-   "end": 300.35
+   "start": 316.43,
+   "end": 321.07
   },
   {
    "cue_id": "E31_071",
    "text": "Only later did it begin to narrow, and it never disappeared.",
    "part": 2,
-   "start": 300.35,
-   "end": 304.23
+   "start": 321.07,
+   "end": 324.81
   },
   {
    "cue_id": "E31_072",
    "text": "The dollar had moved.",
    "part": 2,
-   "start": 304.23,
-   "end": 305.35
+   "start": 324.81,
+   "end": 325.81
   },
   {
    "cue_id": "E31_073",
    "text": "The ledger had not balanced.",
    "part": 2,
-   "start": 305.35,
-   "end": 307.65
+   "start": 325.81,
+   "end": 328.17
   },
   {
    "cue_id": "E31_074",
    "text": "Economists call part of that delay the J-curve.",
    "part": 2,
-   "start": 307.65,
-   "end": 310.41
+   "start": 328.17,
+   "end": 330.89
   },
   {
    "cue_id": "E31_075",
    "text": "A cheaper dollar first makes imports cost more, before export volumes can respond.",
    "part": 2,
-   "start": 310.41,
-   "end": 315.71
+   "start": 330.89,
+   "end": 335.93
   },
   {
    "cue_id": "E31_076",
    "text": "So the deficit peaked after the cure, not before it.",
    "part": 2,
-   "start": 315.71,
-   "end": 319.27
+   "start": 335.93,
+   "end": 339.57
   },
   {
    "cue_id": "E31_077",
    "text": "Meanwhile the yen kept rising, and Japanese exporters kept absorbing the shock.",
    "part": 2,
-   "start": 319.27,
-   "end": 324.07
+   "start": 339.57,
+   "end": 344.51
   },
   {
    "cue_id": "E31_078",
    "text": "The pressure that had produced the Plaza meeting now sat in Tokyo.",
    "part": 2,
-   "start": 324.07,
-   "end": 328.32
+   "start": 344.51,
+   "end": 348.53
   },
   {
    "cue_id": "E31_079",
    "text": "What Tokyo did with that pressure is the second half of this story.",
    "part": 2,
-   "start": 328.32,
-   "end": 332.32
+   "start": 348.53,
+   "end": 352.51
   },
   {
    "cue_id": "E31_080",
-   "text": "A yen that doubles is a shock to an export economy.",
+   "text": "Over two years, the yen roughly doubled in dollar value, a shock to an export economy.",
    "part": 2,
-   "start": 332.32,
-   "end": 335.52
+   "start": 352.51,
+   "end": 357.81
   },
   {
    "cue_id": "E31_081",
-   "text": "Japanese goods became far more expensive in dollars, almost overnight.",
+   "text": "Japanese goods became far more expensive in dollars, step by step.",
    "part": 2,
-   "start": 335.52,
-   "end": 339.6
+   "start": 357.81,
+   "end": 361.79
   },
   {
    "cue_id": "E31_082",
    "text": "The Bank of Japan answered with five interest-rate cuts in thirteen months.",
    "part": 2,
-   "start": 339.6,
-   "end": 343.84
+   "start": 361.79,
+   "end": 365.85
   },
   {
    "cue_id": "E31_083",
    "text": "The discount rate fell from five percent to two and a half percent.",
    "part": 2,
-   "start": 343.84,
-   "end": 346.58
+   "start": 365.85,
+   "end": 369.49
   },
   {
    "cue_id": "E31_084",
    "text": "Then it stayed at two and a half percent for more than two years.",
    "part": 2,
-   "start": 346.58,
-   "end": 350.56
+   "start": 369.49,
+   "end": 372.81
   },
   {
    "cue_id": "E31_085",
    "text": "That was a record low, held long after the export shock had passed.",
    "part": 2,
-   "start": 350.56,
-   "end": 355.0
+   "start": 372.81,
+   "end": 377.25
   },
   {
    "cue_id": "E31_086",
    "text": "Cheap money did not stay in factories.",
    "part": 2,
-   "start": 355.0,
-   "end": 357.52
+   "start": 377.25,
+   "end": 379.95
   },
   {
    "cue_id": "E31_087",
    "text": "It flowed into land, into shares, and into loans secured by both.",
    "part": 2,
-   "start": 357.52,
-   "end": 362.56
+   "start": 379.95,
+   "end": 385.21
   },
   {
    "cue_id": "E31_088",
    "text": "Banks lent against rising land, and rising land justified larger loans.",
    "part": 2,
-   "start": 362.56,
-   "end": 367.64
+   "start": 385.21,
+   "end": 390.07
   },
   {
    "cue_id": "E31_089",
    "text": "Each turn of that loop made the next turn look safe.",
    "part": 2,
-   "start": 367.64,
-   "end": 371.3
+   "start": 390.07,
+   "end": 393.99
   },
   {
    "cue_id": "E31_090",
    "text": "Germany faced the same currency shock and chose differently.",
    "part": 2,
-   "start": 371.3,
-   "end": 374.82
+   "start": 393.99,
+   "end": 397.59
   },
   {
    "cue_id": "E31_091",
    "text": "The Bundesbank cut later, cut less, and guarded price stability.",
    "part": 2,
-   "start": 374.82,
-   "end": 379.44
+   "start": 397.59,
+   "end": 402.15
   },
   {
    "cue_id": "E31_092",
    "text": "The mark rose, German exporters complained, and no German bubble followed.",
    "part": 2,
-   "start": 379.44,
-   "end": 384.2
+   "start": 402.15,
+   "end": 407.27
   },
   {
    "cue_id": "E31_093",
    "text": "Same hotel, same signature, different domestic choice.",
    "part": 2,
-   "start": 384.2,
-   "end": 388.3
+   "start": 407.27,
+   "end": 411.29
   },
   {
    "cue_id": "E31_094",
    "text": "That difference is why economists still argue about the Plaza.",
    "part": 2,
-   "start": 388.3,
-   "end": 392.16
+   "start": 411.29,
+   "end": 415.01
   },
   {
    "cue_id": "E31_095",
    "text": "The meeting set the conditions.",
    "part": 2,
-   "start": 392.16,
-   "end": 394.06
+   "start": 415.01,
+   "end": 416.75
   },
   {
    "cue_id": "E31_096",
    "text": "Japan's own policy did much of the rest.",
    "part": 2,
-   "start": 394.06,
-   "end": 396.96
+   "start": 416.75,
+   "end": 419.71
   },
   {
    "cue_id": "E31_097",
    "text": "The Bank of Japan's own historians later listed the ingredients.",
    "part": 2,
-   "start": 396.96,
-   "end": 400.72
+   "start": 419.71,
+   "end": 422.87
   },
   {
    "cue_id": "E31_098",
    "text": "Prolonged easing was one, but only one among several.",
    "part": 2,
-   "start": 400.72,
-   "end": 404.48
+   "start": 422.87,
+   "end": 426.33
   },
   {
    "cue_id": "E31_099",
    "text": "Banks lent aggressively against land whose price kept rising.",
    "part": 2,
-   "start": 404.48,
-   "end": 407.82
+   "start": 426.33,
+   "end": 430.29
   },
   {
    "cue_id": "E31_100",
    "text": "And expectations turned bullish, so caution looked like folly.",
    "part": 2,
-   "start": 407.82,
-   "end": 412.5
+   "start": 430.29,
+   "end": 434.63
   },
   {
    "cue_id": "E31_101",
    "text": "None of those ingredients was written at the Plaza Hotel.",
    "part": 2,
-   "start": 412.5,
-   "end": 415.56
+   "start": 434.63,
+   "end": 437.45
   },
   {
    "cue_id": "E31_102",
    "text": "They were domestic choices, made month after month, in Tokyo.",
    "part": 2,
-   "start": 415.56,
-   "end": 419.68
+   "start": 437.45,
+   "end": 442.01
   },
   {
    "cue_id": "E31_103",
    "text": "A currency shock can be absorbed, or it can be financed.",
    "part": 2,
-   "start": 419.68,
-   "end": 423.4
+   "start": 442.01,
+   "end": 445.47
   },
   {
    "cue_id": "E31_104",
    "text": "Japan, for more than two years, chose to finance it.",
    "part": 2,
-   "start": 423.4,
-   "end": 426.96
+   "start": 445.47,
+   "end": 448.75
   },
   {
    "cue_id": "E31_105",
    "text": "By the end of nineteen eighty-nine, the Nikkei index closed at thirty-eight thousand nine hundred sixteen.",
    "part": 2,
-   "start": 426.96,
-   "end": 431.94
+   "start": 448.75,
+   "end": 454.39
   },
   {
    "cue_id": "E31_106",
    "text": "That was about three times its level on the Plaza weekend.",
    "part": 2,
-   "start": 431.94,
-   "end": 435.94
+   "start": 454.39,
+   "end": 457.97
   },
   {
    "cue_id": "E31_107",
    "text": "Commercial land in Japan's six largest cities rose to almost four times its nineteen eighty-five price.",
    "part": 2,
-   "start": 435.94,
-   "end": 441.74
+   "start": 457.97,
+   "end": 463.49
   },
   {
    "cue_id": "E31_108",
    "text": "At the time, people repeated a calculation about the Imperial Palace grounds.",
    "part": 2,
-   "start": 441.74,
-   "end": 446.0
+   "start": 463.49,
+   "end": 467.69
   },
   {
    "cue_id": "E31_109",
    "text": "It claimed that one piece of Tokyo land was worth more than the state of California.",
    "part": 2,
-   "start": 446.0,
-   "end": 450.94
+   "start": 467.69,
+   "end": 473.07
   },
   {
    "cue_id": "E31_110",
    "text": "That was press arithmetic, never a price anyone could actually pay.",
    "part": 2,
-   "start": 450.94,
-   "end": 454.88
+   "start": 473.07,
+   "end": 476.95
   },
   {
    "cue_id": "E31_111",
    "text": "The Bank of Japan began raising rates in May nineteen eighty-nine.",
    "part": 2,
-   "start": 454.88,
-   "end": 458.34
+   "start": 476.95,
+   "end": 480.59
   },
   {
    "cue_id": "E31_112",
    "text": "By August nineteen ninety, the discount rate stood at six percent.",
    "part": 2,
-   "start": 458.34,
-   "end": 461.5
+   "start": 480.59,
+   "end": 484.55
   },
   {
    "cue_id": "E31_113",
-   "text": "The Nikkei roughly halved within the year.",
+   "text": "By the end of nineteen ninety, the Nikkei had fallen nearly forty percent, and within three years it had more than halved.",
    "part": 2,
-   "start": 461.5,
-   "end": 464.62
+   "start": 484.55,
+   "end": 491.69
   },
   {
    "cue_id": "E31_114",
    "text": "Land prices followed, then bank balance sheets, then a decade of stagnation.",
    "part": 2,
-   "start": 464.62,
-   "end": 469.74
+   "start": 491.69,
+   "end": 496.57
   },
   {
    "cue_id": "E31_115",
    "text": "The Nikkei did not close above its nineteen eighty-nine peak for thirty-four years.",
    "part": 2,
-   "start": 469.74,
-   "end": 474.3
+   "start": 496.57,
+   "end": 500.89
   },
   {
    "cue_id": "E31_116",
    "text": "It finally did so in February twenty twenty-four.",
    "part": 2,
-   "start": 474.3,
-   "end": 476.26
+   "start": 500.89,
+   "end": 503.99
   },
   {
    "cue_id": "E31_117",
    "text": "A generation of Japanese savers lived inside that single chart.",
    "part": 2,
-   "start": 476.26,
-   "end": 480.96
+   "start": 503.99,
+   "end": 508.43
   },
   {
    "cue_id": "E31_118",
    "text": "Land in the six largest cities eventually fell about eighty percent from its peak.",
    "part": 2,
-   "start": 480.96,
-   "end": 485.9
+   "start": 508.43,
+   "end": 513.05
   },
   {
    "cue_id": "E31_119",
    "text": "Loans secured by that land sat on bank books for years.",
    "part": 2,
-   "start": 485.9,
-   "end": 490.05
+   "start": 513.05,
+   "end": 516.57
   },
   {
    "cue_id": "E31_120",
    "text": "The bubble's price was not paid in nineteen ninety, when it burst.",
    "part": 2,
-   "start": 490.05,
-   "end": 493.43
+   "start": 516.57,
+   "end": 519.61
   },
   {
    "cue_id": "E31_121",
    "text": "It was paid slowly, in weak growth, for more than a decade afterward.",
    "part": 2,
-   "start": 493.43,
-   "end": 498.07
+   "start": 519.61,
+   "end": 524.33
   },
   {
    "cue_id": "E31_122",
    "text": "The meeting lasted a Sunday.",
    "part": 2,
-   "start": 498.07,
-   "end": 499.97
+   "start": 524.33,
+   "end": 526.25
   },
   {
    "cue_id": "E31_123",
    "text": "The bill arrived over a generation.",
    "part": 2,
-   "start": 499.97,
-   "end": 502.87
+   "start": 526.25,
+   "end": 528.99
   },
   {
    "cue_id": "E31_124",
    "text": "So did a hotel meeting break Japan's economy?",
    "part": 2,
-   "start": 502.87,
-   "end": 505.65
+   "start": 528.99,
+   "end": 531.87
   },
   {
    "cue_id": "E31_125",
    "text": "The honest answer is narrower, and more useful.",
    "part": 2,
-   "start": 505.65,
-   "end": 509.37
+   "start": 531.87,
+   "end": 535.21
   },
   {
    "cue_id": "E31_126",
-   "text": "Five governments signaled that the dollar should fall, and it fell twice as far as they privately aimed.",
+   "text": "Five governments signaled that the dollar should fall, and against the yen it fell about four times as far as they privately aimed.",
    "part": 2,
-   "start": 509.37,
-   "end": 515.09
+   "start": 535.21,
+   "end": 541.61
   },
   {
    "cue_id": "E31_127",
    "text": "Japan's minister had volunteered more than the Americans expected.",
    "part": 2,
-   "start": 515.09,
-   "end": 518.89
+   "start": 541.61,
+   "end": 545.23
   },
   {
    "cue_id": "E31_128",
    "text": "Japan's central bank then kept money at a record low for over two years.",
    "part": 2,
-   "start": 518.89,
-   "end": 522.95
+   "start": 545.23,
+   "end": 549.31
   },
   {
    "cue_id": "E31_129",
    "text": "Germany, under the same shock, refused to do the same.",
    "part": 2,
-   "start": 522.95,
-   "end": 526.09
+   "start": 549.31,
+   "end": 552.05
   },
   {
    "cue_id": "E31_130",
    "text": "The bubble was built at home, with borrowed money, on rising land.",
    "part": 2,
-   "start": 526.09,
-   "end": 530.55
+   "start": 552.05,
+   "end": 557.01
   },
   {
    "cue_id": "E31_131",
    "text": "The Plaza Accord did not sign Japan's fate in a single Sunday.",
    "part": 2,
-   "start": 530.55,
-   "end": 534.29
+   "start": 557.01,
+   "end": 560.55
   },
   {
    "cue_id": "E31_132",
    "text": "It opened a door, and policy walked through it for years.",
    "part": 2,
-   "start": 534.29,
-   "end": 538.25
+   "start": 560.55,
+   "end": 564.35
   },
   {
    "cue_id": "E31_133",
    "text": "That is the trap inside the Plaza story.",
    "part": 2,
-   "start": 538.25,
-   "end": 540.63
+   "start": 564.35,
+   "end": 566.91
   },
   {
    "cue_id": "E31_134",
    "text": "A signal can move a currency farther than anyone in the room intended.",
    "part": 2,
-   "start": 540.63,
-   "end": 544.69
+   "start": 566.91,
+   "end": 571.01
   },
   {
    "cue_id": "E31_135",
    "text": "Next time, the danger came not from a hotel, but from machines on Wall Street.",
    "part": 2,
-   "start": 544.69,
-   "end": 549.07
+   "start": 571.01,
+   "end": 576.01
   },
   {
    "cue_id": "E31_136",
    "text": "In October nineteen eighty-seven, the market would fall twenty-two percent in a single day.",
    "part": 2,
-   "start": 549.07,
-   "end": 553.85
+   "start": 576.01,
+   "end": 580.95
   },
   {
    "cue_id": "E31_137",
    "text": "One began with ministers in a hotel, trying to move a price gently.",
    "part": 2,
-   "start": 553.85,
-   "end": 558.09
+   "start": 580.95,
+   "end": 584.57
   },
   {
    "cue_id": "E31_138",
    "text": "The other began with computers, moving prices faster than anyone could follow.",
    "part": 2,
-   "start": 558.09,
-   "end": 562.45
+   "start": 584.57,
+   "end": 589.51
   },
   {
    "cue_id": "E31_139",
    "text": "Both ask the same question this channel keeps asking.",
    "part": 2,
-   "start": 562.45,
-   "end": 565.43
+   "start": 589.51,
+   "end": 592.45
   },
   {
    "cue_id": "E31_140",
    "text": "When a price moves farther than its makers intended, who pays the difference?",
    "part": 2,
-   "start": 565.43,
-   "end": 571.32
+   "start": 592.45,
+   "end": 598.66
   }
  ]
 }

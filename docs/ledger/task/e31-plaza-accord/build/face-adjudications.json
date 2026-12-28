@@ -3,14 +3,21 @@
   "shot_id": "E31_05",
   "kind": "no_face",
   "by": "e31 visual inspection",
-  "note": "viewed final still: Ginza street signs, no face",
+  "note": "viewed final still: Tokyo street crowd, plate clear",
   "expires": "2027-03-28"
  },
  {
-  "shot_id": "E31_10",
+  "shot_id": "E31_11",
   "kind": "no_face",
   "by": "e31 visual inspection",
-  "note": "viewed sheet: Volcker portrait painting, plate clear of face",
+  "note": "viewed still: Volcker portrait painting, plate clear of face",
+  "expires": "2027-03-28"
+ },
+ {
+  "shot_id": "E31_65",
+  "kind": "no_face",
+  "by": "e31 visual inspection",
+  "note": "viewed still: circuit board, no person",
   "expires": "2027-03-28"
  }
 ]

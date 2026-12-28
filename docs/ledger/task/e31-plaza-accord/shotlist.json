@@ -20,17 +20,17 @@
    }
   ],
   "seam": {
-   "shot_id": "E31_27",
+   "shot_id": "E31_28",
    "hold_s": 1.62
   }
  },
- "timing_status": "master 571.32s; seam 241.67-243.29s; silent EndCard after last spoken word",
+ "timing_status": "master 598.66s; seam 257.03-258.65s; silent EndCard after last spoken word",
  "shots": [
   {
    "shot_id": "E31_01",
    "start": 0.0,
-   "end": 9.14,
-   "duration_s": 9.14,
+   "end": 9.08,
+   "duration_s": 9.08,
    "narration": {
     "cue_id": "E31_001",
     "cue_ids": [
@@ -58,7 +58,7 @@
       0.1,
       0.8
      ],
-     "out": 9.14
+     "out": 9.08
     }
    },
    "asset_id": "e31-c002",
@@ -69,9 +69,9 @@
   },
   {
    "shot_id": "E31_02",
-   "start": 9.14,
-   "end": 22.6,
-   "duration_s": 13.46,
+   "start": 9.08,
+   "end": 24.26,
+   "duration_s": 15.18,
    "narration": {
     "cue_id": "E31_002",
     "cue_ids": [
@@ -93,9 +93,9 @@
      "zone": "center",
      "reveal": [
       0.05,
-      13.06
+      14.78
      ],
-     "out": 13.46,
+     "out": 15.18,
      "headline": true
     },
     "focal": {
@@ -125,48 +125,48 @@
       }
      ],
      "steps": [
-      5.8,
-      7.6,
-      10.3
+      6.32,
+      8.24,
+      11.26
      ],
      "step_anchors": [
       {
        "cue": "E31_003",
        "word": "paragraphs",
-       "onset_s": 5.8
+       "onset_s": 6.32
       },
       {
        "cue": "E31_003",
        "word": "statements",
-       "onset_s": 7.6
+       "onset_s": 8.24
       },
       {
        "cue": "E31_004",
        "word": "target",
-       "onset_s": 10.3
+       "onset_s": 11.26
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 7.6
+       "at": 8.24
       },
       {
        "from": 1,
        "to": 2,
-       "at": 10.3
+       "at": 11.26
       }
      ],
-     "out": 13.46
+     "out": 15.18
     }
    }
   },
   {
    "shot_id": "E31_03",
-   "start": 22.6,
-   "end": 29.02,
-   "duration_s": 6.42,
+   "start": 24.26,
+   "end": 31.76,
+   "duration_s": 7.5,
    "narration": {
     "cue_id": "E31_005",
     "cue_ids": [
@@ -181,7 +181,7 @@
       0.1,
       0.5
      ],
-     "out": 6.42
+     "out": 7.5
     },
     "camera_move": "push-in",
     "focus": {
@@ -258,9 +258,9 @@
   },
   {
    "shot_id": "E31_04",
-   "start": 29.02,
-   "end": 39.62,
-   "duration_s": 10.6,
+   "start": 31.76,
+   "end": 43.14,
+   "duration_s": 11.38,
    "narration": {
     "cue_id": "E31_006",
     "cue_ids": [
@@ -287,7 +287,7 @@
       0.1,
       0.8
      ],
-     "out": 10.6
+     "out": 11.38
     },
     "source": "Federal Reserve H.10 via FRED",
     "title": {
@@ -296,15 +296,15 @@
       0.1,
       0.4
      ],
-     "out": 10.6
+     "out": 11.38
     }
    }
   },
   {
    "shot_id": "E31_05",
-   "start": 39.62,
-   "end": 47.72,
-   "duration_s": 8.1,
+   "start": 43.14,
+   "end": 50.68,
+   "duration_s": 7.54,
    "narration": {
     "cue_id": "E31_008",
     "cue_ids": [
@@ -333,7 +333,7 @@
       0.1,
       0.8
      ],
-     "out": 8.1
+     "out": 7.54
     }
    },
    "asset_id": "e31-c077",
@@ -344,9 +344,9 @@
   },
   {
    "shot_id": "E31_06",
-   "start": 47.72,
-   "end": 56.82,
-   "duration_s": 9.1,
+   "start": 50.68,
+   "end": 61.04,
+   "duration_s": 10.36,
    "narration": {
     "cue_id": "E31_010",
     "cue_ids": [
@@ -357,8 +357,8 @@
    "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.82,
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -374,25 +374,24 @@
       0.1,
       0.5
      ],
-     "out": 9.1
+     "out": 10.36
     }
    },
-   "asset_id": "e31-c053",
+   "asset_id": "e31-c103",
    "asset": {
-    "file": "c053.jpg"
+    "file": "c103.jpg"
    },
    "credit": "Public domain"
   },
   {
    "shot_id": "E31_07",
-   "start": 56.82,
-   "end": 65.61,
-   "duration_s": 8.79,
+   "start": 61.04,
+   "end": 65.67,
+   "duration_s": 4.63,
    "narration": {
     "cue_id": "E31_012",
     "cue_ids": [
-     "E31_012",
-     "E31_013"
+     "E31_012"
     ]
    },
    "template": "NumberCard2",
@@ -403,16 +402,16 @@
       0.1,
       0.4
      ],
-     "out": 8.79
+     "out": 4.63
     },
     "value": {
      "text": "240",
      "claim": "C10",
      "reveal": [
-      0.62,
-      0.82
+      0.82,
+      1.02
      ],
-     "out": 8.79,
+     "out": 4.63,
      "sync": {
       "cue": "E31_012",
       "word": "forty"
@@ -421,10 +420,10 @@
     "label": {
      "text": "240 YEN PER DOLLAR",
      "reveal": [
-      2.04,
-      2.24
+      2.32,
+      2.52
      ],
-     "out": 8.79
+     "out": 4.63
     },
     "focal": {
      "x": 0.5,
@@ -442,46 +441,46 @@
   },
   {
    "shot_id": "E31_08",
-   "start": 65.61,
-   "end": 74.09,
-   "duration_s": 8.48,
+   "start": 65.67,
+   "end": 76.11,
+   "duration_s": 10.44,
    "narration": {
-    "cue_id": "E31_014",
+    "cue_id": "E31_013",
     "cue_ids": [
-     "E31_014",
-     "E31_015"
+     "E31_013",
+     "E31_014"
     ]
    },
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "2.5% \u00b7 JAPAN'S CHOICE",
+     "text": "121 \u00b7 TWO YEARS LATER",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 8.48
+     "out": 10.44
     },
     "value": {
-     "text": "2.5%",
-     "claim": "C14",
+     "text": "121",
+     "claim": "C10",
      "reveal": [
-      1.276,
-      1.48
+      0.116,
+      0.32
      ],
-     "out": 8.48,
+     "out": 10.44,
      "sync": {
-      "cue": "E31_014",
-      "word": "half"
+      "cue": "E31_013",
+      "word": "second"
      }
     },
     "label": {
-     "text": "2.5% \u00b7 JAPAN'S CHOICE",
+     "text": "121 \u00b7 TWO YEARS LATER",
      "reveal": [
-      2.756,
-      2.96
+      3.336,
+      3.54
      ],
-     "out": 8.48
+     "out": 10.44
     },
     "focal": {
      "x": 0.5,
@@ -499,9 +498,65 @@
   },
   {
    "shot_id": "E31_09",
-   "start": 74.09,
-   "end": 84.79,
-   "duration_s": 10.7,
+   "start": 76.11,
+   "end": 79.49,
+   "duration_s": 3.38,
+   "narration": {
+    "cue_id": "E31_015",
+    "cue_ids": [
+     "E31_015"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "HOLD THOSE NUMBERS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 3.38
+    },
+    "value": {
+     "text": "2.5%",
+     "claim": "C14",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 3.38,
+     "sync": {
+      "cue": "E31_015",
+      "word": "hold"
+     }
+    },
+    "label": {
+     "text": "HOLD THOSE NUMBERS",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 3.38
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    }
+   }
+  },
+  {
+   "shot_id": "E31_10",
+   "start": 79.49,
+   "end": 89.81,
+   "duration_s": 10.32,
    "narration": {
     "cue_id": "E31_016",
     "cue_ids": [
@@ -534,35 +589,35 @@
       },
       {
        "x": 1985,
-       "label": "1985",
-       "value": 150,
-       "valueText": "150",
+       "label": "FEB 85",
+       "value": 159,
+       "valueText": "159",
        "claim": "C04"
       }
      ],
      "unit": "index",
      "reveal": [
       0.1,
-      8.4
+      8.02
      ],
-     "out": 10.7
+     "out": 10.32
     },
-    "source": "PIIE \u00b7 dollar +50% 1980-85",
+    "source": "Cleveland Fed \u00b7 1980-Feb 1985",
     "title": {
-     "text": "THE DOLLAR'S LONG RISE",
+     "text": "TRADE-WEIGHTED DOLLAR",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 10.7
+     "out": 10.32
     }
    }
   },
   {
-   "shot_id": "E31_10",
-   "start": 84.79,
-   "end": 93.67,
-   "duration_s": 8.88,
+   "shot_id": "E31_11",
+   "start": 89.81,
+   "end": 98.59,
+   "duration_s": 8.78,
    "narration": {
     "cue_id": "E31_018",
     "cue_ids": [
@@ -574,84 +629,42 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.05
     },
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
+     "txFrom": -7,
+     "txTo": 7,
      "tyFrom": 0,
      "tyTo": 0
     },
     "card": {
-     "title": "WASHINGTON, 1985",
-     "subline": "VOLCKER AT THE FED",
+     "title": "PAUL VOLCKER",
+     "subline": "TIGHT MONEY AT THE FED",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 8.88
+     "out": 8.78
     }
    },
-   "asset_id": "e31-c042",
+   "asset_id": "e31-c044",
    "asset": {
-    "file": "c042.jpg"
+    "file": "c044.jpg"
    },
-   "credit": "Public domain"
+   "credit": "CC BY-SA 3.0"
   },
   {
-   "shot_id": "E31_11",
-   "start": 93.67,
-   "end": 100.31,
-   "duration_s": 6.64,
+   "shot_id": "E31_12",
+   "start": 98.59,
+   "end": 105.27,
+   "duration_s": 6.68,
    "narration": {
     "cue_id": "E31_020",
     "cue_ids": [
      "E31_020",
      "E31_021"
-    ]
-   },
-   "template": "PhotoCard",
-   "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "CHEAP IMPORTS",
-     "subline": "EXPENSIVE EXPORTS",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 6.64
-    }
-   },
-   "asset_id": "e31-c110",
-   "asset": {
-    "file": "c110.jpg"
-   },
-   "credit": "Public domain"
-  },
-  {
-   "shot_id": "E31_12",
-   "start": 100.31,
-   "end": 109.79,
-   "duration_s": 9.48,
-   "narration": {
-    "cue_id": "E31_022",
-    "cue_ids": [
-     "E31_022",
-     "E31_023"
     ]
    },
    "template": "PhotoFull",
@@ -669,30 +682,30 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "THE MIRROR IMAGE",
+     "text": "CHEAP IMPORTS",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 9.48
+     "out": 6.68
     }
    },
-   "asset_id": "e31-c028",
+   "asset_id": "e31-c110",
    "asset": {
-    "file": "c028.jpg"
+    "file": "c110.jpg"
    },
-   "credit": "CC BY-SA 4.0"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E31_13",
-   "start": 109.79,
-   "end": 118.43,
-   "duration_s": 8.64,
+   "start": 105.27,
+   "end": 113.95,
+   "duration_s": 8.68,
    "narration": {
-    "cue_id": "E31_024",
+    "cue_id": "E31_022",
     "cue_ids": [
-     "E31_024",
-     "E31_025"
+     "E31_022",
+     "E31_023"
     ]
    },
    "template": "PhotoCard",
@@ -710,31 +723,31 @@
      "tyTo": 0
     },
     "card": {
-     "title": "JAPANESE EXPORTS",
-     "subline": "ORDERS MOVED OVERSEAS",
+     "title": "THE MIRROR IMAGE",
+     "subline": "SURPLUS VS DEFICIT",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 8.64
+     "out": 8.68
     }
    },
-   "asset_id": "e31-c108",
+   "asset_id": "e31-c028",
    "asset": {
-    "file": "c108.jpg"
+    "file": "c028.jpg"
    },
-   "credit": "CC BY-SA 3.0"
+   "credit": "CC BY-SA 4.0"
   },
   {
    "shot_id": "E31_14",
-   "start": 118.43,
-   "end": 124.21,
-   "duration_s": 5.78,
+   "start": 113.95,
+   "end": 122.69,
+   "duration_s": 8.74,
    "narration": {
-    "cue_id": "E31_026",
+    "cue_id": "E31_024",
     "cue_ids": [
-     "E31_026",
-     "E31_027"
+     "E31_024",
+     "E31_025"
     ]
    },
    "template": "PhotoCard",
@@ -752,13 +765,54 @@
      "tyTo": 0
     },
     "card": {
-     "title": "TARIFF WAR THREAT",
-     "subline": "ALLIES, NOT ENEMIES",
+     "title": "JAPANESE EXPORTS",
+     "subline": "ORDERS MOVED OVERSEAS",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 5.78
+     "out": 8.74
+    }
+   },
+   "asset_id": "e31-c108",
+   "asset": {
+    "file": "c108.jpg"
+   },
+   "credit": "CC BY-SA 3.0"
+  },
+  {
+   "shot_id": "E31_15",
+   "start": 122.69,
+   "end": 129.03,
+   "duration_s": 6.34,
+   "narration": {
+    "cue_id": "E31_026",
+    "cue_ids": [
+     "E31_026",
+     "E31_027"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "TARIFF WAR THREAT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.34
     }
    },
    "asset_id": "e31-c039",
@@ -768,10 +822,10 @@
    "credit": "CC BY-SA 4.0"
   },
   {
-   "shot_id": "E31_15",
-   "start": 124.21,
-   "end": 131.07,
-   "duration_s": 6.86,
+   "shot_id": "E31_16",
+   "start": 129.03,
+   "end": 137.65,
+   "duration_s": 8.62,
    "narration": {
     "cue_id": "E31_028",
     "cue_ids": [
@@ -787,16 +841,16 @@
       0.1,
       0.4
      ],
-     "out": 6.86
+     "out": 8.62
     },
     "value": {
      "text": "1985",
      "claim": "C06",
      "reveal": [
-      0.102,
-      0.3
+      0.502,
+      0.7
      ],
-     "out": 6.86,
+     "out": 8.62,
      "sync": {
       "cue": "E31_028",
       "word": "dollar"
@@ -805,10 +859,10 @@
     "label": {
      "text": "DOLLAR PEAK 1985",
      "reveal": [
-      0.102,
-      0.3
+      0.502,
+      0.7
      ],
-     "out": 6.86
+     "out": 8.62
     },
     "focal": {
      "x": 0.5,
@@ -816,19 +870,19 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     }
    }
   },
   {
-   "shot_id": "E31_16",
-   "start": 131.07,
-   "end": 143.85,
-   "duration_s": 12.78,
+   "shot_id": "E31_17",
+   "start": 137.65,
+   "end": 151.27,
+   "duration_s": 13.62,
    "narration": {
     "cue_id": "E31_030",
     "cue_ids": [
@@ -840,29 +894,29 @@
    "template": "QuoteCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.35,
+     "y": 0.25
     },
     "quote": {
-     "text": "named the danger in plain language",
+     "text": "protectionist pressures",
      "zone": "lower",
      "reveal": [
-      4.622,
-      5.02
+      8.462,
+      8.86
      ],
-     "out": 12.78
+     "out": 13.62
     },
     "attribution": {
-     "text": "G5 COMMUNIQU\u00c9 \u00b7 1985",
+     "text": "G5 \u00b7 ARE RISING",
      "reveal": [
-      4.622,
-      5.02
+      8.462,
+      8.86
      ],
-     "out": 12.78
+     "out": 13.62
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.11,
      "txFrom": -4,
      "txTo": 4,
      "tyFrom": 0,
@@ -876,58 +930,16 @@
    "credit": "CC BY 4.0"
   },
   {
-   "shot_id": "E31_17",
-   "start": 143.85,
-   "end": 155.15,
-   "duration_s": 11.3,
+   "shot_id": "E31_18",
+   "start": 151.27,
+   "end": 163.49,
+   "duration_s": 12.22,
    "narration": {
     "cue_id": "E31_033",
     "cue_ids": [
      "E31_033",
      "E31_034",
      "E31_035"
-    ]
-   },
-   "template": "PhotoCard",
-   "props": {
-    "focal": {
-     "x": 0.35,
-     "y": 0.25
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "GERHARD STOLTENBERG",
-     "subline": "WEST GERMANY",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 11.3
-    }
-   },
-   "asset_id": "e31-c008",
-   "asset": {
-    "file": "c008.jpg"
-   },
-   "credit": "CC BY-SA 3.0"
-  },
-  {
-   "shot_id": "E31_18",
-   "start": 155.15,
-   "end": 166.31,
-   "duration_s": 11.16,
-   "narration": {
-    "cue_id": "E31_036",
-    "cue_ids": [
-     "E31_036",
-     "E31_037"
     ]
    },
    "template": "PhotoFull",
@@ -945,12 +957,54 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "JAMES BAKER",
+     "text": "WEST GERMANY SURPLUS",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 11.16
+     "out": 12.22
+    }
+   },
+   "asset_id": "e31-c008",
+   "asset": {
+    "file": "c008.jpg"
+   },
+   "credit": "CC BY-SA 3.0"
+  },
+  {
+   "shot_id": "E31_19",
+   "start": 163.49,
+   "end": 174.41,
+   "duration_s": 10.92,
+   "narration": {
+    "cue_id": "E31_036",
+    "cue_ids": [
+     "E31_036",
+     "E31_037"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "JAMES BAKER",
+     "subline": "TREASURY SECRETARY \u00b7 1985",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.92
     }
    },
    "asset_id": "e31-c104",
@@ -960,10 +1014,10 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E31_19",
-   "start": 166.31,
-   "end": 175.09,
-   "duration_s": 8.78,
+   "shot_id": "E31_20",
+   "start": 174.41,
+   "end": 185.19,
+   "duration_s": 10.78,
    "narration": {
     "cue_id": "E31_038",
     "cue_ids": [
@@ -978,7 +1032,7 @@
       0.3,
       1.0
      ],
-     "out": 8.78
+     "out": 10.78
     },
     "path": {
      "points": [
@@ -1007,14 +1061,14 @@
       0.04,
       0.9
      ],
-     "out": 8.78
+     "out": 10.78
     },
     "pathWindow": {
      "reveal": [
       0.05,
-      6.15
+      7.55
      ],
-     "out": 8.78
+     "out": 10.78
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1032,10 +1086,10 @@
    "credit": "Time and Ledger graphic"
   },
   {
-   "shot_id": "E31_20",
-   "start": 175.09,
-   "end": 182.56,
-   "duration_s": 7.47,
+   "shot_id": "E31_21",
+   "start": 185.19,
+   "end": 194.32,
+   "duration_s": 9.13,
    "narration": {
     "cue_id": "E31_039",
     "cue_ids": [
@@ -1043,28 +1097,27 @@
      "E31_040"
     ]
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.35,
-     "y": 0.25
+     "x": 0.5,
+     "y": 0.35
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "card": {
-     "title": "NOBORU TAKESHITA",
-     "subline": "JAPAN'S FINANCE MINISTER",
+    "caption": {
+     "text": "NOBORU TAKESHITA",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
-     "out": 7.47
+     "out": 9.13
     }
    },
    "asset_id": "e31-c100",
@@ -1074,10 +1127,10 @@
    "credit": "CC BY 4.0"
   },
   {
-   "shot_id": "E31_21",
-   "start": 182.56,
-   "end": 189.32,
-   "duration_s": 6.76,
+   "shot_id": "E31_22",
+   "start": 194.32,
+   "end": 200.92,
+   "duration_s": 6.6,
    "narration": {
     "cue_id": "E31_041",
     "cue_ids": [
@@ -1093,16 +1146,16 @@
       0.1,
       0.4
      ],
-     "out": 6.76
+     "out": 6.6
     },
     "value": {
      "text": "10%",
      "claim": "C08",
      "reveal": [
-      1.077,
-      1.28
+      1.217,
+      1.42
      ],
-     "out": 6.76,
+     "out": 6.6,
      "sync": {
       "cue": "E31_041",
       "word": "startled"
@@ -1111,30 +1164,30 @@
     "label": {
      "text": "MORE THAN TEN PERCENT \u00b7 STARTLED",
      "reveal": [
-      1.077,
-      1.28
+      1.217,
+      1.42
      ],
-     "out": 6.76
+     "out": 6.6
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
      "tyFrom": 0,
      "tyTo": 0
     }
    }
   },
   {
-   "shot_id": "E31_22",
-   "start": 189.32,
-   "end": 195.98,
-   "duration_s": 6.66,
+   "shot_id": "E31_23",
+   "start": 200.92,
+   "end": 208.3,
+   "duration_s": 7.38,
    "narration": {
     "cue_id": "E31_043",
     "cue_ids": [
@@ -1149,10 +1202,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1163,7 +1216,7 @@
       0.1,
       0.8
      ],
-     "out": 6.66
+     "out": 7.38
     }
    },
    "asset_id": "e31-c055",
@@ -1173,10 +1226,10 @@
    "credit": "CC BY 2.0"
   },
   {
-   "shot_id": "E31_23",
-   "start": 195.98,
-   "end": 207.92,
-   "duration_s": 11.94,
+   "shot_id": "E31_24",
+   "start": 208.3,
+   "end": 221.34,
+   "duration_s": 13.04,
    "narration": {
     "cue_id": "E31_045",
     "cue_ids": [
@@ -1210,9 +1263,9 @@
      },
      "reveal": [
       0.1,
-      9.64
+      10.74
      ],
-     "out": 11.94
+     "out": 13.04
     },
     "source": "FEDS 2016-062",
     "title": {
@@ -1221,62 +1274,20 @@
       0.1,
       0.4
      ],
-     "out": 11.94
+     "out": 13.04
     }
    }
   },
   {
-   "shot_id": "E31_24",
-   "start": 207.92,
-   "end": 216.22,
-   "duration_s": 8.3,
+   "shot_id": "E31_25",
+   "start": 221.34,
+   "end": 230.1,
+   "duration_s": 8.76,
    "narration": {
     "cue_id": "E31_048",
     "cue_ids": [
      "E31_048",
      "E31_049"
-    ]
-   },
-   "template": "PhotoFull",
-   "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "caption": {
-     "text": "SOME FURTHER APPRECIATION",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 8.3
-    }
-   },
-   "asset_id": "e31-c034",
-   "asset": {
-    "file": "c034.jpg"
-   },
-   "credit": "CC BY 4.0"
-  },
-  {
-   "shot_id": "E31_25",
-   "start": 216.22,
-   "end": 226.0,
-   "duration_s": 9.78,
-   "narration": {
-    "cue_id": "E31_050",
-    "cue_ids": [
-     "E31_050",
-     "E31_051",
-     "E31_052"
     ]
    },
    "template": "PhotoCard",
@@ -1294,31 +1305,32 @@
      "tyTo": 0
     },
     "card": {
-     "title": "TRADERS NEEDED NO NUMBER",
-     "subline": "THEY NEEDED DIRECTION",
+     "title": "SOME FURTHER APPRECIATION",
+     "subline": "THE PUBLIC SENTENCE",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 9.78
+     "out": 8.76
     }
    },
-   "asset_id": "e31-c063",
+   "asset_id": "e31-c037",
    "asset": {
-    "file": "c063.jpg"
+    "file": "c037.jpg"
    },
    "credit": "Public domain"
   },
   {
    "shot_id": "E31_26",
-   "start": 226.0,
-   "end": 234.72,
-   "duration_s": 8.72,
+   "start": 230.1,
+   "end": 240.52,
+   "duration_s": 10.42,
    "narration": {
-    "cue_id": "E31_053",
+    "cue_id": "E31_050",
     "cue_ids": [
-     "E31_053",
-     "E31_054"
+     "E31_050",
+     "E31_051",
+     "E31_052"
     ]
    },
    "template": "PhotoCard",
@@ -1336,31 +1348,31 @@
      "tyTo": 0
     },
     "card": {
-     "title": "CENTRAL BANKS SELL",
-     "subline": "DOLLARS, TOGETHER",
+     "title": "TRADERS NEEDED NO NUMBER",
+     "subline": "THEY NEEDED DIRECTION",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 8.72
+     "out": 10.42
     }
    },
-   "asset_id": "e31-c016",
+   "asset_id": "e31-c064",
    "asset": {
-    "file": "c016.jpg"
+    "file": "c064.jpg"
    },
    "credit": "Public domain"
   },
   {
    "shot_id": "E31_27",
-   "start": 234.72,
-   "end": 243.29,
-   "duration_s": 8.57,
+   "start": 240.52,
+   "end": 249.68,
+   "duration_s": 9.16,
    "narration": {
-    "cue_id": "E31_055",
+    "cue_id": "E31_053",
     "cue_ids": [
-     "E31_055",
-     "E31_056"
+     "E31_053",
+     "E31_054"
     ]
    },
    "template": "PhotoFull",
@@ -1378,12 +1390,54 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "THE PUBLIC SENTENCE",
+     "text": "CENTRAL BANKS SELL",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 8.57
+     "out": 9.16
+    }
+   },
+   "asset_id": "e31-c047",
+   "asset": {
+    "file": "c047.jpg"
+   },
+   "credit": "CC0"
+  },
+  {
+   "shot_id": "E31_28",
+   "start": 249.68,
+   "end": 258.65,
+   "duration_s": 8.97,
+   "narration": {
+    "cue_id": "E31_055",
+    "cue_ids": [
+     "E31_055",
+     "E31_056"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "THE PUBLIC SENTENCE",
+     "subline": "DID THE REST",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.97
     }
    },
    "asset_id": "e31-c060",
@@ -1393,10 +1447,10 @@
    "credit": "CC BY 2.0"
   },
   {
-   "shot_id": "E31_28",
-   "start": 243.29,
-   "end": 259.85,
-   "duration_s": 16.56,
+   "shot_id": "E31_29",
+   "start": 258.65,
+   "end": 275.63,
+   "duration_s": 16.98,
    "narration": {
     "cue_id": "E31_057",
     "cue_ids": [
@@ -1442,9 +1496,9 @@
      "unit": "\u00a5",
      "reveal": [
       0.1,
-      14.26
+      14.68
      ],
-     "out": 16.56
+     "out": 16.98
     },
     "source": "Federal Reserve H.10 via FRED",
     "title": {
@@ -1453,15 +1507,15 @@
       0.1,
       0.4
      ],
-     "out": 16.56
+     "out": 16.98
     }
    }
   },
   {
-   "shot_id": "E31_29",
-   "start": 259.85,
-   "end": 267.19,
-   "duration_s": 7.34,
+   "shot_id": "E31_30",
+   "start": 275.63,
+   "end": 282.55,
+   "duration_s": 6.92,
    "narration": {
     "cue_id": "E31_061",
     "cue_ids": [
@@ -1488,7 +1542,7 @@
       0.1,
       0.8
      ],
-     "out": 7.34
+     "out": 6.92
     },
     "source": "FEDS 2016-062 \u00b7 FRED",
     "title": {
@@ -1497,15 +1551,15 @@
       0.1,
       0.4
      ],
-     "out": 7.34
+     "out": 6.92
     }
    }
   },
   {
-   "shot_id": "E31_30",
-   "start": 267.19,
-   "end": 272.37,
-   "duration_s": 5.18,
+   "shot_id": "E31_31",
+   "start": 282.55,
+   "end": 291.43,
+   "duration_s": 8.88,
    "narration": {
     "cue_id": "E31_063",
     "cue_ids": [
@@ -1517,7 +1571,7 @@
     "chart": {
      "series": [
       {
-       "name": "YEN INDEX",
+       "name": "USD/YEN",
        "points": [
         {
          "label": "1985",
@@ -1527,24 +1581,19 @@
         },
         {
          "label": "1986",
-         "value": 70,
+         "value": 63,
          "claim": "C10"
         },
         {
          "label": "1987",
-         "value": 60,
-         "claim": "C10"
-        },
-        {
-         "label": "1988",
-         "value": 53,
-         "valueText": "53",
+         "value": 50,
+         "valueText": "50",
          "claim": "C10"
         }
        ]
       },
       {
-       "name": "MARK INDEX",
+       "name": "USD/MARK",
        "points": [
         {
          "label": "1985",
@@ -1560,12 +1609,7 @@
         {
          "label": "1987",
          "value": 61,
-         "claim": "C11"
-        },
-        {
-         "label": "1988",
-         "value": 60,
-         "valueText": "60",
+         "valueText": "61",
          "claim": "C11"
         }
        ]
@@ -1573,74 +1617,32 @@
      ],
      "reveal": [
       0.1,
-      2.88
+      6.58
      ],
-     "out": 5.18
+     "out": 8.88
     },
-    "source": "FRED \u00b7 ERP 2006",
+    "source": "FRED \u00b7 ERP 2006 \u00b7 1985=100",
     "title": {
-     "text": "YEN AND MARK RISE",
+     "text": "DOLLAR INDEX FALLS",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 5.18
+     "out": 8.88
     }
    }
   },
   {
-   "shot_id": "E31_31",
-   "start": 272.37,
-   "end": 284.91,
-   "duration_s": 12.54,
+   "shot_id": "E31_32",
+   "start": 291.43,
+   "end": 304.85,
+   "duration_s": 13.42,
    "narration": {
     "cue_id": "E31_064",
     "cue_ids": [
      "E31_064",
      "E31_065",
      "E31_066"
-    ]
-   },
-   "template": "PhotoCard",
-   "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "PARIS \u00b7 LOUVRE ACCORD",
-     "subline": "FEBRUARY 1987",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 12.54
-    }
-   },
-   "asset_id": "e31-c057",
-   "asset": {
-    "file": "c057.jpg"
-   },
-   "credit": "CC BY-SA 3.0"
-  },
-  {
-   "shot_id": "E31_32",
-   "start": 284.91,
-   "end": 292.57,
-   "duration_s": 7.66,
-   "narration": {
-    "cue_id": "E31_067",
-    "cue_ids": [
-     "E31_067",
-     "E31_068"
     ]
    },
    "template": "PhotoCard",
@@ -1658,13 +1660,54 @@
      "tyTo": 0
     },
     "card": {
-     "title": "BANK OF JAPAN",
-     "subline": "CUT TO 2.5%",
+     "title": "PARIS \u00b7 LOUVRE ACCORD",
+     "subline": "FEBRUARY 1987",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 7.66
+     "out": 13.42
+    }
+   },
+   "asset_id": "e31-c057",
+   "asset": {
+    "file": "c057.jpg"
+   },
+   "credit": "CC BY-SA 3.0"
+  },
+  {
+   "shot_id": "E31_33",
+   "start": 304.85,
+   "end": 313.15,
+   "duration_s": 8.3,
+   "narration": {
+    "cue_id": "E31_067",
+    "cue_ids": [
+     "E31_067",
+     "E31_068"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "caption": {
+     "text": "BANK OF JAPAN",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.3
     }
    },
    "asset_id": "e31-c105",
@@ -1674,9 +1717,9 @@
    "credit": "CC BY-SA 3.0"
   },
   {
-   "shot_id": "E31_33",
-   "start": 292.57,
-   "end": 304.23,
+   "shot_id": "E31_34",
+   "start": 313.15,
+   "end": 324.81,
    "duration_s": 11.66,
    "narration": {
     "cue_id": "E31_069",
@@ -1743,58 +1786,15 @@
    }
   },
   {
-   "shot_id": "E31_34",
-   "start": 304.23,
-   "end": 307.65,
-   "duration_s": 3.42,
+   "shot_id": "E31_35",
+   "start": 324.81,
+   "end": 328.17,
+   "duration_s": 3.36,
    "narration": {
     "cue_id": "E31_072",
     "cue_ids": [
      "E31_072",
      "E31_073"
-    ]
-   },
-   "template": "PhotoCard",
-   "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "THE LEDGER HELD",
-     "subline": "NEW YORK \u00b7 1985",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 3.42
-    }
-   },
-   "asset_id": "e31-c024",
-   "asset": {
-    "file": "c024.jpg"
-   },
-   "credit": "CC BY 2.0"
-  },
-  {
-   "shot_id": "E31_35",
-   "start": 307.65,
-   "end": 319.27,
-   "duration_s": 11.62,
-   "narration": {
-    "cue_id": "E31_074",
-    "cue_ids": [
-     "E31_074",
-     "E31_075",
-     "E31_076"
     ]
    },
    "template": "PhotoCard",
@@ -1812,32 +1812,32 @@
      "tyTo": 0
     },
     "card": {
-     "title": "THE J-CURVE DELAY",
+     "title": "THE LEDGER HELD",
      "subline": "NEW YORK \u00b7 1985",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 11.62
+     "out": 3.36
     }
    },
-   "asset_id": "e31-c022",
+   "asset_id": "e31-c024",
    "asset": {
-    "file": "c022.jpg"
+    "file": "c024.jpg"
    },
-   "credit": "CC BY-SA 4.0"
+   "credit": "CC BY 2.0"
   },
   {
    "shot_id": "E31_36",
-   "start": 319.27,
-   "end": 332.32,
-   "duration_s": 13.05,
+   "start": 328.17,
+   "end": 339.57,
+   "duration_s": 11.4,
    "narration": {
-    "cue_id": "E31_077",
+    "cue_id": "E31_074",
     "cue_ids": [
-     "E31_077",
-     "E31_078",
-     "E31_079"
+     "E31_074",
+     "E31_075",
+     "E31_076"
     ]
    },
    "template": "PhotoFull",
@@ -1855,30 +1855,31 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "PRESSURE SAT IN TOKYO",
+     "text": "THE J-CURVE DELAY",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 13.05
+     "out": 11.4
     }
    },
-   "asset_id": "e31-c029",
+   "asset_id": "e31-c022",
    "asset": {
-    "file": "c029.jpg"
+    "file": "c022.jpg"
    },
-   "credit": "CC BY 4.0"
+   "credit": "CC BY-SA 4.0"
   },
   {
    "shot_id": "E31_37",
-   "start": 332.32,
-   "end": 339.6,
-   "duration_s": 7.28,
+   "start": 339.57,
+   "end": 352.51,
+   "duration_s": 12.94,
    "narration": {
-    "cue_id": "E31_080",
+    "cue_id": "E31_077",
     "cue_ids": [
-     "E31_080",
-     "E31_081"
+     "E31_077",
+     "E31_078",
+     "E31_079"
     ]
    },
    "template": "PhotoCard",
@@ -1896,26 +1897,68 @@
      "tyTo": 0
     },
     "card": {
-     "title": "A YEN THAT DOUBLES",
-     "subline": "EXPORT SHOCK",
+     "title": "PRESSURE SAT IN TOKYO",
+     "subline": "EXPORTERS ABSORBED IT",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 7.28
+     "out": 12.94
     }
    },
-   "asset_id": "e31-c103",
+   "asset_id": "e31-c029",
    "asset": {
-    "file": "c103.jpg"
+    "file": "c029.jpg"
+   },
+   "credit": "CC BY 4.0"
+  },
+  {
+   "shot_id": "E31_38",
+   "start": 352.51,
+   "end": 361.79,
+   "duration_s": 9.28,
+   "narration": {
+    "cue_id": "E31_080",
+    "cue_ids": [
+     "E31_080",
+     "E31_081"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "YEN ROUGHLY DOUBLED",
+     "subline": "OVER TWO YEARS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.28
+    }
+   },
+   "asset_id": "e31-c053",
+   "asset": {
+    "file": "c053.jpg"
    },
    "credit": "Public domain"
   },
   {
-   "shot_id": "E31_38",
-   "start": 339.6,
-   "end": 346.58,
-   "duration_s": 6.98,
+   "shot_id": "E31_39",
+   "start": 361.79,
+   "end": 369.49,
+   "duration_s": 7.7,
    "narration": {
     "cue_id": "E31_082",
     "cue_ids": [
@@ -1942,7 +1985,7 @@
       0.1,
       0.8
      ],
-     "out": 6.98
+     "out": 7.7
     },
     "source": "Bank of Japan discount rate",
     "title": {
@@ -1951,15 +1994,15 @@
       0.1,
       0.4
      ],
-     "out": 6.98
+     "out": 7.7
     }
    }
   },
   {
-   "shot_id": "E31_39",
-   "start": 346.58,
-   "end": 355.0,
-   "duration_s": 8.42,
+   "shot_id": "E31_40",
+   "start": 369.49,
+   "end": 377.25,
+   "duration_s": 7.76,
    "narration": {
     "cue_id": "E31_084",
     "cue_ids": [
@@ -1975,16 +2018,16 @@
       0.1,
       0.4
      ],
-     "out": 8.42
+     "out": 7.76
     },
     "value": {
      "text": "2.5%",
      "claim": "C14",
      "reveal": [
-      1.016,
-      1.22
+      0.441,
+      0.64
      ],
-     "out": 8.42,
+     "out": 7.76,
      "sync": {
       "cue": "E31_084",
       "word": "stayed"
@@ -1993,30 +2036,30 @@
     "label": {
      "text": "2.5% RECORD LOW",
      "reveal": [
-      4.296,
-      4.5
+      3.821,
+      4.02
      ],
-     "out": 8.42
+     "out": 7.76
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     }
    }
   },
   {
-   "shot_id": "E31_40",
-   "start": 355.0,
-   "end": 362.56,
-   "duration_s": 7.56,
+   "shot_id": "E31_41",
+   "start": 377.25,
+   "end": 385.21,
+   "duration_s": 7.96,
    "narration": {
     "cue_id": "E31_086",
     "cue_ids": [
@@ -2031,10 +2074,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2045,7 +2088,7 @@
       0.1,
       0.8
      ],
-     "out": 7.56
+     "out": 7.96
     }
    },
    "asset_id": "e31-c009",
@@ -2055,10 +2098,10 @@
    "credit": "CC0"
   },
   {
-   "shot_id": "E31_41",
-   "start": 362.56,
-   "end": 371.3,
-   "duration_s": 8.74,
+   "shot_id": "E31_42",
+   "start": 385.21,
+   "end": 393.99,
+   "duration_s": 8.78,
    "narration": {
     "cue_id": "E31_088",
     "cue_ids": [
@@ -2079,9 +2122,9 @@
      "zone": "center",
      "reveal": [
       0.05,
-      8.34
+      8.38
      ],
-     "out": 8.74,
+     "out": 8.78,
      "headline": true
     },
     "focal": {
@@ -2112,8 +2155,8 @@
      ],
      "steps": [
       0.05,
-      1.336,
-      5.996
+      1.161,
+      5.721
      ],
      "step_anchors": [
       {
@@ -2124,35 +2167,35 @@
       {
        "cue": "E31_088",
        "word": "land",
-       "onset_s": 1.336
+       "onset_s": 1.161
       },
       {
        "cue": "E31_089",
        "word": "loop",
-       "onset_s": 5.996
+       "onset_s": 5.721
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 1.336
+       "at": 1.161
       },
       {
        "from": 1,
        "to": 2,
-       "at": 5.996
+       "at": 5.721
       }
      ],
-     "out": 8.74
+     "out": 8.78
     }
    }
   },
   {
-   "shot_id": "E31_42",
-   "start": 371.3,
-   "end": 384.2,
-   "duration_s": 12.9,
+   "shot_id": "E31_43",
+   "start": 393.99,
+   "end": 407.27,
+   "duration_s": 13.28,
    "narration": {
     "cue_id": "E31_090",
     "cue_ids": [
@@ -2169,26 +2212,22 @@
        "name": "JAPAN %",
        "points": [
         {
+         "label": "1985",
+         "value": 5,
+         "valueText": "5%",
+         "claim": "C14"
+        },
+        {
          "label": "1987",
          "value": 2.5,
          "valueText": "2.5%",
          "claim": "C14"
         },
         {
-         "label": "1988",
-         "value": 2.5,
-         "claim": "C14"
-        },
-        {
          "label": "1989",
-         "value": 2.5,
+         "value": 3.25,
+         "valueText": "3.25%",
          "claim": "C14"
-        },
-        {
-         "label": "1990",
-         "value": 6,
-         "valueText": "6%",
-         "claim": "C19"
         }
        ]
       },
@@ -2196,25 +2235,21 @@
        "name": "GERMANY %",
        "points": [
         {
-         "label": "1987",
-         "value": 3,
-         "valueText": "3%",
+         "label": "1985",
+         "value": 4,
+         "valueText": "4%",
          "claim": "C15"
         },
         {
-         "label": "1988",
+         "label": "1987",
          "value": 2.5,
+         "valueText": "2.5%",
          "claim": "C15"
         },
         {
          "label": "1989",
-         "value": 2.5,
-         "claim": "C15"
-        },
-        {
-         "label": "1990",
-         "value": 2.5,
-         "valueText": "2.5%",
+         "value": 6,
+         "valueText": "6%",
          "claim": "C15"
         }
        ]
@@ -2222,73 +2257,31 @@
      ],
      "reveal": [
       0.1,
-      10.6
+      10.98
      ],
-     "out": 12.9
+     "out": 13.28
     },
     "source": "BOJ \u00b7 Bundesbank",
     "title": {
-     "text": "JAPAN VS GERMANY RATES",
+     "text": "DISCOUNT RATES %",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 12.9
+     "out": 13.28
     }
    }
   },
   {
-   "shot_id": "E31_43",
-   "start": 384.2,
-   "end": 392.16,
-   "duration_s": 7.96,
+   "shot_id": "E31_44",
+   "start": 407.27,
+   "end": 415.01,
+   "duration_s": 7.74,
    "narration": {
     "cue_id": "E31_093",
     "cue_ids": [
      "E31_093",
      "E31_094"
-    ]
-   },
-   "template": "PhotoCard",
-   "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "BUNDESBANK \u00b7 FRANKFURT",
-     "subline": "CUT LATER, CUT LESS",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 7.96
-    }
-   },
-   "asset_id": "e31-c106",
-   "asset": {
-    "file": "c106.jpg"
-   },
-   "credit": "CC BY-SA 4.0"
-  },
-  {
-   "shot_id": "E31_44",
-   "start": 392.16,
-   "end": 396.96,
-   "duration_s": 4.8,
-   "narration": {
-    "cue_id": "E31_095",
-    "cue_ids": [
-     "E31_095",
-     "E31_096"
     ]
    },
    "template": "PhotoCard",
@@ -2306,31 +2299,31 @@
      "tyTo": 0
     },
     "card": {
-     "title": "PIERRE B\u00c9R\u00c9GOVOY",
-     "subline": "FRANCE",
+     "title": "BUNDESBANK \u00b7 FRANKFURT",
+     "subline": "CUT LATER, CUT LESS",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 4.8
+     "out": 7.74
     }
    },
-   "asset_id": "e31-c107",
+   "asset_id": "e31-c106",
    "asset": {
-    "file": "c107.jpg"
+    "file": "c106.jpg"
    },
-   "credit": "CC BY-SA 2.5"
+   "credit": "CC BY-SA 4.0"
   },
   {
    "shot_id": "E31_45",
-   "start": 396.96,
-   "end": 404.48,
-   "duration_s": 7.52,
+   "start": 415.01,
+   "end": 419.71,
+   "duration_s": 4.7,
    "narration": {
-    "cue_id": "E31_097",
+    "cue_id": "E31_095",
     "cue_ids": [
-     "E31_097",
-     "E31_098"
+     "E31_095",
+     "E31_096"
     ]
    },
    "template": "PhotoFull",
@@ -2348,30 +2341,30 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "BOJ HISTORIANS",
+     "text": "MEETING SET CONDITIONS",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 7.52
+     "out": 4.7
     }
    },
-   "asset_id": "e31-c014",
+   "asset_id": "e31-c013",
    "asset": {
-    "file": "c014.jpg"
+    "file": "c013.jpg"
    },
    "credit": "CC0"
   },
   {
    "shot_id": "E31_46",
-   "start": 404.48,
-   "end": 412.5,
-   "duration_s": 8.02,
+   "start": 419.71,
+   "end": 426.33,
+   "duration_s": 6.62,
    "narration": {
-    "cue_id": "E31_099",
+    "cue_id": "E31_097",
     "cue_ids": [
-     "E31_099",
-     "E31_100"
+     "E31_097",
+     "E31_098"
     ]
    },
    "template": "PhotoCard",
@@ -2389,31 +2382,31 @@
      "tyTo": 0
     },
     "card": {
-     "title": "LENDING AGAINST LAND",
-     "subline": "EXPECTATIONS TURNED",
+     "title": "BOJ HISTORIANS",
+     "subline": "THE INGREDIENTS",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 8.02
+     "out": 6.62
     }
    },
-   "asset_id": "e31-c025",
+   "asset_id": "e31-c010",
    "asset": {
-    "file": "c025.jpg"
+    "file": "c010.jpg"
    },
-   "credit": "CC BY-SA 4.0"
+   "credit": "CC0"
   },
   {
    "shot_id": "E31_47",
-   "start": 412.5,
-   "end": 419.68,
-   "duration_s": 7.18,
+   "start": 426.33,
+   "end": 434.63,
+   "duration_s": 8.3,
    "narration": {
-    "cue_id": "E31_101",
+    "cue_id": "E31_099",
     "cue_ids": [
-     "E31_101",
-     "E31_102"
+     "E31_099",
+     "E31_100"
     ]
    },
    "template": "PhotoCard",
@@ -2431,31 +2424,31 @@
      "tyTo": 0
     },
     "card": {
-     "title": "NOT WRITTEN AT PLAZA",
-     "subline": "DOMESTIC CHOICES",
+     "title": "LENDING AGAINST LAND",
+     "subline": "EXPECTATIONS TURNED",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 7.18
+     "out": 8.3
     }
    },
-   "asset_id": "e31-c035",
+   "asset_id": "e31-c025",
    "asset": {
-    "file": "c035.jpg"
+    "file": "c025.jpg"
    },
-   "credit": "CC BY 4.0"
+   "credit": "CC BY-SA 4.0"
   },
   {
    "shot_id": "E31_48",
-   "start": 419.68,
-   "end": 426.96,
-   "duration_s": 7.28,
+   "start": 434.63,
+   "end": 442.01,
+   "duration_s": 7.38,
    "narration": {
-    "cue_id": "E31_103",
+    "cue_id": "E31_101",
     "cue_ids": [
-     "E31_103",
-     "E31_104"
+     "E31_101",
+     "E31_102"
     ]
    },
    "template": "PhotoFull",
@@ -2473,63 +2466,34 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "ABSORB OR FINANCE IT",
+     "text": "NOT WRITTEN AT PLAZA",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 7.28
+     "out": 7.38
     }
    },
-   "asset_id": "e31-c052",
+   "asset_id": "e31-c035",
    "asset": {
-    "file": "c052.jpg"
+    "file": "c035.jpg"
    },
-   "credit": "Public domain"
+   "credit": "CC BY 4.0"
   },
   {
    "shot_id": "E31_49",
-   "start": 426.96,
-   "end": 435.94,
-   "duration_s": 8.98,
+   "start": 442.01,
+   "end": 448.75,
+   "duration_s": 6.74,
    "narration": {
-    "cue_id": "E31_105",
+    "cue_id": "E31_103",
     "cue_ids": [
-     "E31_105",
-     "E31_106"
+     "E31_103",
+     "E31_104"
     ]
    },
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "NIKKEI PEAK \u00b7 1989",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 8.98
-    },
-    "value": {
-     "text": "38,916",
-     "claim": "C16",
-     "reveal": [
-      1.822,
-      2.02
-     ],
-     "out": 8.98,
-     "sync": {
-      "cue": "E31_105",
-      "word": "nikkei"
-     }
-    },
-    "label": {
-     "text": "NIKKEI PEAK \u00b7 1989",
-     "reveal": [
-      1.822,
-      2.02
-     ],
-     "out": 8.98
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
@@ -2541,14 +2505,84 @@
      "txTo": -3,
      "tyFrom": 0,
      "tyTo": 0
+    },
+    "card": {
+     "title": "ABSORB OR FINANCE IT",
+     "subline": "JAPAN FINANCED IT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.74
+    }
+   },
+   "asset_id": "e31-c014",
+   "asset": {
+    "file": "c014.jpg"
+   },
+   "credit": "CC0"
+  },
+  {
+   "shot_id": "E31_50",
+   "start": 448.75,
+   "end": 457.97,
+   "duration_s": 9.22,
+   "narration": {
+    "cue_id": "E31_105",
+    "cue_ids": [
+     "E31_105",
+     "E31_106"
+    ]
+   },
+   "template": "AnimatedLineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "x": 1985,
+       "label": "1985",
+       "value": 12598,
+       "valueText": "12,598",
+       "claim": "C16"
+      },
+      {
+       "x": 1987,
+       "label": "1987",
+       "value": 26118,
+       "valueText": "26,118",
+       "claim": "C16"
+      },
+      {
+       "x": 1989,
+       "label": "1989",
+       "value": 38916,
+       "valueText": "38,916",
+       "claim": "C16"
+      }
+     ],
+     "unit": "index",
+     "reveal": [
+      0.1,
+      6.92
+     ],
+     "out": 9.22
+    },
+    "source": "Nikkei close",
+    "title": {
+     "text": "NIKKEI \u00b7 PLAZA TO PEAK",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 9.22
     }
    }
   },
   {
-   "shot_id": "E31_50",
-   "start": 435.94,
-   "end": 441.74,
-   "duration_s": 5.8,
+   "shot_id": "E31_51",
+   "start": 457.97,
+   "end": 463.49,
+   "duration_s": 5.52,
    "narration": {
     "cue_id": "E31_107",
     "cue_ids": [
@@ -2574,7 +2608,7 @@
       0.1,
       0.8
      ],
-     "out": 5.8
+     "out": 5.52
     },
     "source": "BOJ IMES 2000-E-12",
     "title": {
@@ -2583,15 +2617,15 @@
       0.1,
       0.4
      ],
-     "out": 5.8
+     "out": 5.52
     }
    }
   },
   {
-   "shot_id": "E31_51",
-   "start": 441.74,
-   "end": 454.88,
-   "duration_s": 13.14,
+   "shot_id": "E31_52",
+   "start": 463.49,
+   "end": 476.95,
+   "duration_s": 13.46,
    "narration": {
     "cue_id": "E31_108",
     "cue_ids": [
@@ -2600,27 +2634,28 @@
      "E31_110"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "caption": {
-     "text": "IMPERIAL PALACE GROUNDS",
+    "card": {
+     "title": "IMPERIAL PALACE GROUNDS",
+     "subline": "PRESS ARITHMETIC",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
-     "out": 13.14
+     "out": 13.46
     }
    },
    "asset_id": "e31-c019",
@@ -2630,10 +2665,10 @@
    "credit": "CC BY-SA 4.0"
   },
   {
-   "shot_id": "E31_52",
-   "start": 454.88,
-   "end": 461.5,
-   "duration_s": 6.62,
+   "shot_id": "E31_53",
+   "start": 476.95,
+   "end": 484.55,
+   "duration_s": 7.6,
    "narration": {
     "cue_id": "E31_111",
     "cue_ids": [
@@ -2660,7 +2695,7 @@
       0.1,
       0.8
      ],
-     "out": 6.62
+     "out": 7.6
     },
     "source": "Bank of Japan discount rate",
     "title": {
@@ -2669,15 +2704,15 @@
       0.1,
       0.4
      ],
-     "out": 6.62
+     "out": 7.6
     }
    }
   },
   {
-   "shot_id": "E31_53",
-   "start": 461.5,
-   "end": 469.74,
-   "duration_s": 8.24,
+   "shot_id": "E31_54",
+   "start": 484.55,
+   "end": 496.57,
+   "duration_s": 12.02,
    "narration": {
     "cue_id": "E31_113",
     "cue_ids": [
@@ -2685,28 +2720,27 @@
      "E31_114"
     ]
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.53,
+     "y": 0.2
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "card": {
-     "title": "NIKKEI ROUGHLY HALVED",
-     "subline": "TOKYO STOCK EXCHANGE",
+    "caption": {
+     "text": "NIKKEI FALLS",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
-     "out": 8.24
+     "out": 12.02
     }
    },
    "asset_id": "e31-c046",
@@ -2716,10 +2750,10 @@
    "credit": "CC0"
   },
   {
-   "shot_id": "E31_54",
-   "start": 469.74,
-   "end": 480.96,
-   "duration_s": 11.22,
+   "shot_id": "E31_55",
+   "start": 496.57,
+   "end": 508.43,
+   "duration_s": 11.86,
    "narration": {
     "cue_id": "E31_115",
     "cue_ids": [
@@ -2747,6 +2781,20 @@
        "claim": "C16"
       },
       {
+       "x": 1990,
+       "label": "1990",
+       "value": 23849,
+       "valueText": "23,849",
+       "claim": "C16"
+      },
+      {
+       "x": 1992,
+       "label": "1992",
+       "value": 16925,
+       "valueText": "16,925",
+       "claim": "C16"
+      },
+      {
        "x": 2024,
        "label": "2024",
        "value": 39099,
@@ -2757,9 +2805,9 @@
      "unit": "index",
      "reveal": [
       0.1,
-      8.92
+      9.56
      ],
-     "out": 11.22
+     "out": 11.86
     },
     "source": "Nikkei close \u00b7 1989-2024",
     "title": {
@@ -2768,15 +2816,15 @@
       0.1,
       0.4
      ],
-     "out": 11.22
+     "out": 11.86
     }
    }
   },
   {
-   "shot_id": "E31_55",
-   "start": 480.96,
-   "end": 490.05,
-   "duration_s": 9.09,
+   "shot_id": "E31_56",
+   "start": 508.43,
+   "end": 516.57,
+   "duration_s": 8.14,
    "narration": {
     "cue_id": "E31_118",
     "cue_ids": [
@@ -2803,7 +2851,7 @@
       0.1,
       0.8
      ],
-     "out": 9.09
+     "out": 8.14
     },
     "source": "BOJ IMES 2000-E-12",
     "title": {
@@ -2812,62 +2860,20 @@
       0.1,
       0.4
      ],
-     "out": 9.09
+     "out": 8.14
     }
    }
   },
   {
-   "shot_id": "E31_56",
-   "start": 490.05,
-   "end": 498.07,
-   "duration_s": 8.02,
+   "shot_id": "E31_57",
+   "start": 516.57,
+   "end": 524.33,
+   "duration_s": 7.76,
    "narration": {
     "cue_id": "E31_120",
     "cue_ids": [
      "E31_120",
      "E31_121"
-    ]
-   },
-   "template": "PhotoCard",
-   "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": 0,
-     "tyTo": 0
-    },
-    "card": {
-     "title": "PAID SLOWLY",
-     "subline": "WEAK GROWTH, A DECADE",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 8.02
-    }
-   },
-   "asset_id": "e31-c102",
-   "asset": {
-    "file": "c102.jpg"
-   },
-   "credit": "CC BY 4.0"
-  },
-  {
-   "shot_id": "E31_57",
-   "start": 498.07,
-   "end": 502.87,
-   "duration_s": 4.8,
-   "narration": {
-    "cue_id": "E31_122",
-    "cue_ids": [
-     "E31_122",
-     "E31_123"
     ]
    },
    "template": "PhotoFull",
@@ -2885,30 +2891,30 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "ONE SUNDAY",
+     "text": "PAID SLOWLY",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 4.8
+     "out": 7.76
     }
    },
-   "asset_id": "e31-c000",
+   "asset_id": "e31-c102",
    "asset": {
-    "file": "c000.jpg"
+    "file": "c102.jpg"
    },
-   "credit": "CC BY-SA 4.0"
+   "credit": "CC BY 4.0"
   },
   {
    "shot_id": "E31_58",
-   "start": 502.87,
-   "end": 509.37,
-   "duration_s": 6.5,
+   "start": 524.33,
+   "end": 528.99,
+   "duration_s": 4.66,
    "narration": {
-    "cue_id": "E31_124",
+    "cue_id": "E31_122",
     "cue_ids": [
-     "E31_124",
-     "E31_125"
+     "E31_122",
+     "E31_123"
     ]
    },
    "template": "PhotoCard",
@@ -2926,31 +2932,31 @@
      "tyTo": 0
     },
     "card": {
-     "title": "NARROWER, MORE USEFUL",
-     "subline": "THE HONEST ANSWER",
+     "title": "ONE SUNDAY",
+     "subline": "A GENERATION'S BILL",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 6.5
+     "out": 4.66
     }
    },
-   "asset_id": "e31-c011",
+   "asset_id": "e31-c001",
    "asset": {
-    "file": "c011.jpg"
+    "file": "c001.jpg"
    },
-   "credit": "CC0"
+   "credit": "CC BY-SA 4.0"
   },
   {
    "shot_id": "E31_59",
-   "start": 509.37,
-   "end": 518.89,
-   "duration_s": 9.52,
+   "start": 528.99,
+   "end": 535.21,
+   "duration_s": 6.22,
    "narration": {
-    "cue_id": "E31_126",
+    "cue_id": "E31_124",
     "cue_ids": [
-     "E31_126",
-     "E31_127"
+     "E31_124",
+     "E31_125"
     ]
    },
    "template": "PhotoCard",
@@ -2968,31 +2974,31 @@
      "tyTo": 0
     },
     "card": {
-     "title": "VOLUNTEERED MORE",
-     "subline": "THAN EXPECTED",
+     "title": "NARROWER, MORE USEFUL",
+     "subline": "THE HONEST ANSWER",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 9.52
+     "out": 6.22
     }
    },
-   "asset_id": "e31-c101",
+   "asset_id": "e31-c011",
    "asset": {
-    "file": "c101.jpg"
+    "file": "c011.jpg"
    },
-   "credit": "CC BY 4.0"
+   "credit": "CC0"
   },
   {
    "shot_id": "E31_60",
-   "start": 518.89,
-   "end": 526.09,
-   "duration_s": 7.2,
+   "start": 535.21,
+   "end": 545.23,
+   "duration_s": 10.02,
    "narration": {
-    "cue_id": "E31_128",
+    "cue_id": "E31_126",
     "cue_ids": [
-     "E31_128",
-     "E31_129"
+     "E31_126",
+     "E31_127"
     ]
    },
    "template": "PhotoFull",
@@ -3010,30 +3016,30 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "RECORD LOW, HELD",
+     "text": "VOLUNTEERED MORE",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 7.2
+     "out": 10.02
     }
    },
-   "asset_id": "e31-c049",
+   "asset_id": "e31-c034",
    "asset": {
-    "file": "c049.jpg"
+    "file": "c034.jpg"
    },
-   "credit": "CC0"
+   "credit": "CC BY 4.0"
   },
   {
    "shot_id": "E31_61",
-   "start": 526.09,
-   "end": 534.29,
-   "duration_s": 8.2,
+   "start": 545.23,
+   "end": 552.05,
+   "duration_s": 6.82,
    "narration": {
-    "cue_id": "E31_130",
+    "cue_id": "E31_128",
     "cue_ids": [
-     "E31_130",
-     "E31_131"
+     "E31_128",
+     "E31_129"
     ]
    },
    "template": "PhotoCard",
@@ -3051,32 +3057,31 @@
      "tyTo": 0
     },
     "card": {
-     "title": "BUILT AT HOME",
-     "subline": "BORROWED MONEY, RISING LAND",
+     "title": "RECORD LOW, HELD",
+     "subline": "GERMANY REFUSED",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 8.2
+     "out": 6.82
     }
    },
-   "asset_id": "e31-c030",
+   "asset_id": "e31-c049",
    "asset": {
-    "file": "c030.jpg"
+    "file": "c049.jpg"
    },
    "credit": "CC0"
   },
   {
    "shot_id": "E31_62",
-   "start": 534.29,
-   "end": 544.69,
-   "duration_s": 10.4,
+   "start": 552.05,
+   "end": 560.55,
+   "duration_s": 8.5,
    "narration": {
-    "cue_id": "E31_132",
+    "cue_id": "E31_130",
     "cue_ids": [
-     "E31_132",
-     "E31_133",
-     "E31_134"
+     "E31_130",
+     "E31_131"
     ]
    },
    "template": "PhotoCard",
@@ -3094,31 +3099,32 @@
      "tyTo": 5
     },
     "card": {
-     "title": "A DOOR OPENED",
-     "subline": "POLICY WALKED THROUGH",
+     "title": "BUILT AT HOME",
+     "subline": "BORROWED MONEY, RISING LAND",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 10.4
+     "out": 8.5
     }
    },
-   "asset_id": "e31-c061",
+   "asset_id": "e31-c030",
    "asset": {
-    "file": "c061.jpg"
+    "file": "c030.jpg"
    },
-   "credit": "CC BY 2.0"
+   "credit": "CC0"
   },
   {
    "shot_id": "E31_63",
-   "start": 544.69,
-   "end": 553.85,
-   "duration_s": 9.16,
+   "start": 560.55,
+   "end": 571.01,
+   "duration_s": 10.46,
    "narration": {
-    "cue_id": "E31_135",
+    "cue_id": "E31_132",
     "cue_ids": [
-     "E31_135",
-     "E31_136"
+     "E31_132",
+     "E31_133",
+     "E31_134"
     ]
    },
    "template": "PhotoFull",
@@ -3136,30 +3142,30 @@
      "tyTo": 0
     },
     "caption": {
-     "text": "WALL STREET \u00b7 1987",
+     "text": "A DOOR OPENED",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 9.16
+     "out": 10.46
     }
    },
-   "asset_id": "e31-c064",
+   "asset_id": "e31-c061",
    "asset": {
-    "file": "c064.jpg"
+    "file": "c061.jpg"
    },
-   "credit": "Public domain"
+   "credit": "CC BY 2.0"
   },
   {
    "shot_id": "E31_64",
-   "start": 553.85,
-   "end": 562.45,
-   "duration_s": 8.6,
+   "start": 571.01,
+   "end": 580.95,
+   "duration_s": 9.94,
    "narration": {
-    "cue_id": "E31_137",
+    "cue_id": "E31_135",
     "cue_ids": [
-     "E31_137",
-     "E31_138"
+     "E31_135",
+     "E31_136"
     ]
    },
    "template": "PhotoCard",
@@ -3177,26 +3183,68 @@
      "tyTo": 10
     },
     "card": {
+     "title": "WALL STREET",
+     "subline": "MACHINES, NOT MINISTERS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.94
+    }
+   },
+   "asset_id": "e31-c063",
+   "asset": {
+    "file": "c063.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E31_65",
+   "start": 580.95,
+   "end": 589.51,
+   "duration_s": 8.56,
+   "narration": {
+    "cue_id": "E31_137",
+    "cue_ids": [
+     "E31_137",
+     "E31_138"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
      "title": "HOTEL VS COMPUTERS",
      "subline": "PRICES OUTRAN MAKERS",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 8.6
+     "out": 8.56
     }
    },
-   "asset_id": "e31-c065",
+   "asset_id": "e31-c048",
    "asset": {
-    "file": "c065.jpg"
+    "file": "c048.jpg"
    },
-   "credit": "Public domain"
+   "credit": "CC0"
   },
   {
-   "shot_id": "E31_65",
-   "start": 562.45,
-   "end": 571.32,
-   "duration_s": 8.87,
+   "shot_id": "E31_66",
+   "start": 589.51,
+   "end": 598.66,
+   "duration_s": 9.15,
    "narration": {
     "cue_id": "E31_139",
     "cue_ids": [
@@ -3217,14 +3265,14 @@
      "zone": "center",
      "reveal": [
       0.05,
-      8.47
+      8.75
      ],
-     "out": 8.87,
+     "out": 9.15,
      "headline": true
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.61
     },
     "diagram": {
      "layout": "web",
@@ -3238,58 +3286,58 @@
        "icon": "bank"
       },
       {
-       "text": "PRICE MOVED",
-       "sub": "FARTHER",
+       "text": "PRICE OVERSHOT",
+       "sub": "THAN AIMED",
        "icon": "bank"
       },
       {
        "text": "DIFFERENCE",
-       "sub": "WHO PAYS",
+       "sub": "WHO PAYS?",
        "icon": "bank"
       }
      ],
      "steps": [
-      0.957,
-      3.197,
-      6.197
+      0.842,
+      3.242,
+      6.422
      ],
      "step_anchors": [
       {
        "cue": "E31_139",
        "word": "question",
-       "onset_s": 0.957
+       "onset_s": 0.842
       },
       {
        "cue": "E31_140",
        "word": "price",
-       "onset_s": 3.197
+       "onset_s": 3.242
       },
       {
        "cue": "E31_140",
        "word": "difference",
-       "onset_s": 6.197
+       "onset_s": 6.422
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 3.197
+       "at": 3.242
       },
       {
        "from": 1,
        "to": 2,
-       "at": 6.197
+       "at": 6.422
       }
      ],
-     "out": 8.87
+     "out": 9.15
     }
    }
   },
   {
-   "shot_id": "E31_66",
-   "start": 571.32,
-   "end": 576.32,
+   "shot_id": "E31_67",
+   "start": 598.66,
+   "end": 603.66,
    "duration_s": 5.0,
    "narration": {
     "cue_ids": []

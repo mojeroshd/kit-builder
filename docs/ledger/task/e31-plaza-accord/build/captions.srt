@@ -1,559 +1,559 @@
 1
-00:00:00,000 --> 00:00:09,140
+00:00:00,000 --> 00:00:09,080
 On a quiet Sunday in nineteen eighty-five, five finance ministers slipped into Manhattan's Plaza Hotel and issued a short communiqué.
 
 2
-00:00:09,140 --> 00:00:13,740
+00:00:09,080 --> 00:00:14,020
 That sentence needs care, because the public document was not a secret treaty.
 
 3
-00:00:13,740 --> 00:00:18,220
+00:00:14,020 --> 00:00:18,960
 It ran to eighteen numbered paragraphs, with five country statements attached.
 
 4
-00:00:18,220 --> 00:00:22,600
+00:00:18,960 --> 00:00:24,260
 It named no exchange-rate target, and it never used the word devalue.
 
 5
-00:00:22,600 --> 00:00:29,020
+00:00:24,260 --> 00:00:31,760
 Its key sentence asked only for some further orderly appreciation of the main non-dollar currencies.
 
 6
-00:00:29,020 --> 00:00:34,960
+00:00:31,760 --> 00:00:38,020
 Yet within two years, the dollar had fallen from two hundred forty yen to about one hundred twenty-one.
 
 7
-00:00:34,960 --> 00:00:39,620
+00:00:38,020 --> 00:00:43,140
 The dollar had roughly halved against the yen, far beyond the private aim.
 
 8
-00:00:39,620 --> 00:00:43,820
+00:00:43,140 --> 00:00:47,500
 Japan then cut its interest rate to two and a half percent and held it there.
 
 9
-00:00:43,820 --> 00:00:47,720
-What followed was the biggest asset bubble in Japan's history.
+00:00:47,500 --> 00:00:50,680
+What followed was one of the largest asset bubbles in Japan's history.
 
 10
-00:00:47,720 --> 00:00:52,680
+00:00:50,680 --> 00:00:56,660
 This is the ledger of a hotel meeting, an overshoot, and a choice.
 
 11
-00:00:52,680 --> 00:00:56,820
+00:00:56,660 --> 00:01:01,040
 Three numbers carry the whole story, and none of them was in the public text.
 
 12
-00:00:56,820 --> 00:01:01,070
+00:01:01,040 --> 00:01:05,670
 The first is two hundred forty, the yen price of a dollar that Friday.
 
 13
-00:01:01,070 --> 00:01:05,610
+00:01:05,670 --> 00:01:10,670
 The second is one hundred twenty-one, where that price stood two years later.
 
 14
-00:01:05,610 --> 00:01:10,470
+00:01:10,670 --> 00:01:16,110
 The third is two and a half percent, the interest rate Japan chose in between.
 
 15
-00:01:10,470 --> 00:01:14,090
+00:01:16,110 --> 00:01:19,490
 Hold those three numbers, and the rest is explanation.
 
 16
-00:01:14,090 --> 00:01:17,510
+00:01:19,490 --> 00:01:23,490
 The story begins with a dollar that had become too strong.
 
 17
-00:01:17,510 --> 00:01:24,790
-From nineteen eighty to early nineteen eighty-five, it rose about fifty percent against the yen, the mark, the franc, and the pound.
+00:01:23,490 --> 00:01:29,810
+On a trade-weighted basis, it rose nearly sixty percent from nineteen eighty to February nineteen eighty-five.
 
 18
-00:01:24,790 --> 00:01:28,210
+00:01:29,810 --> 00:01:33,370
 Paul Volcker's tight money had pulled capital toward America.
 
 19
-00:01:28,210 --> 00:01:33,670
+00:01:33,370 --> 00:01:38,590
 Large federal deficits kept American interest rates high, and foreign money followed those rates.
 
 20
-00:01:33,670 --> 00:01:36,550
+00:01:38,590 --> 00:01:41,510
 A strong dollar made imports cheap for Americans.
 
 21
-00:01:36,550 --> 00:01:40,310
+00:01:41,510 --> 00:01:45,270
 It also made American exports expensive for everyone else.
 
 22
-00:01:40,310 --> 00:01:45,270
+00:01:45,270 --> 00:01:50,150
 By nineteen eighty-five, the United States ran a large and growing current account deficit.
 
 23
-00:01:45,270 --> 00:01:49,790
+00:01:50,150 --> 00:01:53,950
 Japan ran a large and growing surplus, and Germany ran a smaller one.
 
 24
-00:01:49,790 --> 00:01:55,030
+00:01:53,950 --> 00:01:59,790
 Factories in Ohio and Pennsylvania were losing orders to factories in Japan and Germany.
 
 25
-00:01:55,030 --> 00:01:58,430
+00:01:59,790 --> 00:02:02,690
 In Congress, protectionist bills were gathering votes.
 
 26
-00:01:58,430 --> 00:02:00,910
+00:02:02,690 --> 00:02:04,910
 The threat was no longer just a trade argument.
 
 27
-00:02:00,910 --> 00:02:04,210
+00:02:04,910 --> 00:02:09,030
 It was a tariff war with America's closest allies.
 
 28
-00:02:04,210 --> 00:02:07,390
+00:02:09,030 --> 00:02:12,450
 The dollar had already peaked in February nineteen eighty-five.
 
 29
-00:02:07,390 --> 00:02:11,070
+00:02:12,450 --> 00:02:17,650
 But it was still far above the level American industry could live with.
 
 30
-00:02:11,070 --> 00:02:14,670
+00:02:17,650 --> 00:02:21,750
 Something had to give, and it had to give without a trade war.
 
 31
-00:02:14,670 --> 00:02:18,150
+00:02:21,750 --> 00:02:25,530
 The communiqué itself named the danger in plain language.
 
 32
-00:02:18,150 --> 00:02:23,850
+00:02:25,530 --> 00:02:31,270
 It warned that protectionist pressures were rising, and that they threatened the open trading system.
 
 33
-00:02:23,850 --> 00:02:27,810
+00:02:31,270 --> 00:02:35,630
 Japan and Germany, it said, ran large and growing surpluses.
 
 34
-00:02:27,810 --> 00:02:31,510
+00:02:35,630 --> 00:02:39,590
 America ran the mirror image, a large and growing deficit.
 
 35
-00:02:31,510 --> 00:02:35,150
+00:02:39,590 --> 00:02:43,490
 The argument was about who would move first, and how far.
 
 36
-00:02:35,150 --> 00:02:38,950
+00:02:43,490 --> 00:02:47,850
 James Baker became Treasury Secretary in early nineteen eighty-five.
 
 37
-00:02:38,950 --> 00:02:46,310
+00:02:47,850 --> 00:02:54,410
 He replaced a hands-off policy with a simple demand: the dollar must come down, and America's partners must help.
 
 38
-00:02:46,310 --> 00:02:55,090
+00:02:54,410 --> 00:03:05,190
 On Sunday, the twenty-second of September, the finance ministers of France, West Germany, Japan, Britain, and the United States met at the Plaza Hotel.
 
 39
-00:02:55,090 --> 00:02:59,350
+00:03:05,190 --> 00:03:10,390
 With them sat the central bankers, including Paul Volcker of the Federal Reserve.
 
 40
-00:02:59,350 --> 00:03:02,560
+00:03:10,390 --> 00:03:14,320
 Japan's finance minister was Noboru Takeshita.
 
 41
-00:03:02,560 --> 00:03:05,320
+00:03:14,320 --> 00:03:17,440
 Volcker later recalled being startled in that room.
 
 42
-00:03:05,320 --> 00:03:09,320
+00:03:17,440 --> 00:03:20,920
 Takeshita volunteered to let the yen rise by more than ten percent.
 
 43
-00:03:09,320 --> 00:03:12,180
+00:03:20,920 --> 00:03:24,120
 Japan was not simply dragged to the table.
 
 44
-00:03:12,180 --> 00:03:15,980
+00:03:24,120 --> 00:03:28,300
 Its exporters feared American tariffs more than a stronger yen.
 
 45
-00:03:15,980 --> 00:03:20,360
+00:03:28,300 --> 00:03:33,260
 Behind the public text sat a private deputies' paper that was never released.
 
 46
-00:03:20,360 --> 00:03:23,320
+00:03:33,260 --> 00:03:36,740
 It aimed at a dollar fall of ten to twelve percent.
 
 47
-00:03:23,320 --> 00:03:27,920
+00:03:36,740 --> 00:03:41,340
 It authorized up to eighteen billion dollars of intervention in currency markets.
 
 48
-00:03:27,920 --> 00:03:32,760
+00:03:41,340 --> 00:03:46,560
 The public was told only that some further orderly appreciation was desirable.
 
 49
-00:03:32,760 --> 00:03:36,220
+00:03:46,560 --> 00:03:50,100
 The market heard the signal anyway, and it moved at once.
 
 50
-00:03:36,220 --> 00:03:39,820
+00:03:50,100 --> 00:03:54,120
 That is the strange power of a communiqué with no target in it.
 
 51
-00:03:39,820 --> 00:03:42,120
+00:03:54,120 --> 00:03:56,420
 Traders did not need a number to trade on.
 
 52
-00:03:42,120 --> 00:03:46,000
+00:03:56,420 --> 00:04:00,520
 They needed to know that five governments now wanted the same direction.
 
 53
-00:03:46,000 --> 00:03:48,940
+00:04:00,520 --> 00:04:03,780
 Central banks sold dollars together in the weeks that followed.
 
 54
-00:03:48,940 --> 00:03:54,720
+00:04:03,780 --> 00:04:09,680
 But the direction was unanimous, and unanimity is what markets price.
 
 55
-00:03:54,720 --> 00:04:00,040
+00:04:09,680 --> 00:04:15,220
 A private aim of ten to twelve percent had been set in a paper nobody published.
 
 56
-00:04:00,040 --> 00:04:03,290
+00:04:15,220 --> 00:04:18,650
 The public sentence did the rest.
 
 57
-00:04:03,290 --> 00:04:07,850
+00:04:18,650 --> 00:04:23,090
 On the Friday before the meeting, one dollar bought two hundred forty yen.
 
 58
-00:04:07,850 --> 00:04:11,750
+00:04:23,090 --> 00:04:26,730
 By Monday's close, it bought about two hundred thirty-two.
 
 59
-00:04:11,750 --> 00:04:15,210
+00:04:26,730 --> 00:04:30,610
 A year later, it bought about one hundred fifty-two yen.
 
 60
-00:04:15,210 --> 00:04:19,850
+00:04:30,610 --> 00:04:35,630
 By the last day of nineteen eighty-seven, it bought about one hundred twenty-one.
 
 61
-00:04:19,850 --> 00:04:22,110
+00:04:35,630 --> 00:04:37,850
 The private aim had been a fall of ten to twelve percent.
 
 62
-00:04:22,110 --> 00:04:27,190
+00:04:37,850 --> 00:04:42,550
 The market delivered roughly fifty percent against the yen.
 
 63
-00:04:27,190 --> 00:04:32,370
-The German mark rose sharply too, from nearly three to the dollar toward one point eight.
+00:04:42,550 --> 00:04:51,430
+The German mark rose sharply too, from about two point nine marks per dollar in nineteen eighty-five to one point eight in nineteen eighty-seven, on annual average.
 
 64
-00:04:32,370 --> 00:04:36,790
+00:04:51,430 --> 00:04:56,630
 In February nineteen eighty-seven, the ministers met again, this time in Paris.
 
 65
-00:04:36,790 --> 00:04:40,590
+00:04:56,630 --> 00:05:00,690
 The Louvre Accord declared that currencies were now broadly in line.
 
 66
-00:04:40,590 --> 00:04:44,910
+00:05:00,690 --> 00:05:04,850
 It promised stability around current levels, and it published no targets.
 
 67
-00:04:44,910 --> 00:04:47,650
-Japan marked the occasion by cutting its discount rate to two and a half percent.
+00:05:04,850 --> 00:05:07,990
+The next day, Japan cut its discount rate to two and a half percent.
 
 68
-00:04:47,650 --> 00:04:52,570
+00:05:07,990 --> 00:05:13,150
 The fall continued anyway, through the rest of nineteen eighty-seven.
 
 69
-00:04:52,570 --> 00:04:54,930
+00:05:13,150 --> 00:05:16,430
 America's current account deficit did not shrink at first.
 
 70
-00:04:54,930 --> 00:05:00,350
+00:05:16,430 --> 00:05:21,070
 It grew worse, peaking in nineteen eighty-seven, two years after the Plaza.
 
 71
-00:05:00,350 --> 00:05:04,230
+00:05:21,070 --> 00:05:24,810
 Only later did it begin to narrow, and it never disappeared.
 
 72
-00:05:04,230 --> 00:05:05,350
+00:05:24,810 --> 00:05:25,810
 The dollar had moved.
 
 73
-00:05:05,350 --> 00:05:07,650
+00:05:25,810 --> 00:05:28,170
 The ledger had not balanced.
 
 74
-00:05:07,650 --> 00:05:10,410
+00:05:28,170 --> 00:05:30,890
 Economists call part of that delay the J-curve.
 
 75
-00:05:10,410 --> 00:05:15,710
+00:05:30,890 --> 00:05:35,930
 A cheaper dollar first makes imports cost more, before export volumes can respond.
 
 76
-00:05:15,710 --> 00:05:19,270
+00:05:35,930 --> 00:05:39,570
 So the deficit peaked after the cure, not before it.
 
 77
-00:05:19,270 --> 00:05:24,070
+00:05:39,570 --> 00:05:44,510
 Meanwhile the yen kept rising, and Japanese exporters kept absorbing the shock.
 
 78
-00:05:24,070 --> 00:05:28,320
+00:05:44,510 --> 00:05:48,530
 The pressure that had produced the Plaza meeting now sat in Tokyo.
 
 79
-00:05:28,320 --> 00:05:32,320
+00:05:48,530 --> 00:05:52,510
 What Tokyo did with that pressure is the second half of this story.
 
 80
-00:05:32,320 --> 00:05:35,520
-A yen that doubles is a shock to an export economy.
+00:05:52,510 --> 00:05:57,810
+Over two years, the yen roughly doubled in dollar value, a shock to an export economy.
 
 81
-00:05:35,520 --> 00:05:39,600
-Japanese goods became far more expensive in dollars, almost overnight.
+00:05:57,810 --> 00:06:01,790
+Japanese goods became far more expensive in dollars, step by step.
 
 82
-00:05:39,600 --> 00:05:43,840
+00:06:01,790 --> 00:06:05,850
 The Bank of Japan answered with five interest-rate cuts in thirteen months.
 
 83
-00:05:43,840 --> 00:05:46,580
+00:06:05,850 --> 00:06:09,490
 The discount rate fell from five percent to two and a half percent.
 
 84
-00:05:46,580 --> 00:05:50,560
+00:06:09,490 --> 00:06:12,810
 Then it stayed at two and a half percent for more than two years.
 
 85
-00:05:50,560 --> 00:05:55,000
+00:06:12,810 --> 00:06:17,250
 That was a record low, held long after the export shock had passed.
 
 86
-00:05:55,000 --> 00:05:57,520
+00:06:17,250 --> 00:06:19,950
 Cheap money did not stay in factories.
 
 87
-00:05:57,520 --> 00:06:02,560
+00:06:19,950 --> 00:06:25,210
 It flowed into land, into shares, and into loans secured by both.
 
 88
-00:06:02,560 --> 00:06:07,640
+00:06:25,210 --> 00:06:30,070
 Banks lent against rising land, and rising land justified larger loans.
 
 89
-00:06:07,640 --> 00:06:11,300
+00:06:30,070 --> 00:06:33,990
 Each turn of that loop made the next turn look safe.
 
 90
-00:06:11,300 --> 00:06:14,820
+00:06:33,990 --> 00:06:37,590
 Germany faced the same currency shock and chose differently.
 
 91
-00:06:14,820 --> 00:06:19,440
+00:06:37,590 --> 00:06:42,150
 The Bundesbank cut later, cut less, and guarded price stability.
 
 92
-00:06:19,440 --> 00:06:24,200
+00:06:42,150 --> 00:06:47,270
 The mark rose, German exporters complained, and no German bubble followed.
 
 93
-00:06:24,200 --> 00:06:28,300
+00:06:47,270 --> 00:06:51,290
 Same hotel, same signature, different domestic choice.
 
 94
-00:06:28,300 --> 00:06:32,160
+00:06:51,290 --> 00:06:55,010
 That difference is why economists still argue about the Plaza.
 
 95
-00:06:32,160 --> 00:06:34,060
+00:06:55,010 --> 00:06:56,750
 The meeting set the conditions.
 
 96
-00:06:34,060 --> 00:06:36,960
+00:06:56,750 --> 00:06:59,710
 Japan's own policy did much of the rest.
 
 97
-00:06:36,960 --> 00:06:40,720
+00:06:59,710 --> 00:07:02,870
 The Bank of Japan's own historians later listed the ingredients.
 
 98
-00:06:40,720 --> 00:06:44,480
+00:07:02,870 --> 00:07:06,330
 Prolonged easing was one, but only one among several.
 
 99
-00:06:44,480 --> 00:06:47,820
+00:07:06,330 --> 00:07:10,290
 Banks lent aggressively against land whose price kept rising.
 
 100
-00:06:47,820 --> 00:06:52,500
+00:07:10,290 --> 00:07:14,630
 And expectations turned bullish, so caution looked like folly.
 
 101
-00:06:52,500 --> 00:06:55,560
+00:07:14,630 --> 00:07:17,450
 None of those ingredients was written at the Plaza Hotel.
 
 102
-00:06:55,560 --> 00:06:59,680
+00:07:17,450 --> 00:07:22,010
 They were domestic choices, made month after month, in Tokyo.
 
 103
-00:06:59,680 --> 00:07:03,400
+00:07:22,010 --> 00:07:25,470
 A currency shock can be absorbed, or it can be financed.
 
 104
-00:07:03,400 --> 00:07:06,960
+00:07:25,470 --> 00:07:28,750
 Japan, for more than two years, chose to finance it.
 
 105
-00:07:06,960 --> 00:07:11,940
+00:07:28,750 --> 00:07:34,390
 By the end of nineteen eighty-nine, the Nikkei index closed at thirty-eight thousand nine hundred sixteen.
 
 106
-00:07:11,940 --> 00:07:15,940
+00:07:34,390 --> 00:07:37,970
 That was about three times its level on the Plaza weekend.
 
 107
-00:07:15,940 --> 00:07:21,740
+00:07:37,970 --> 00:07:43,490
 Commercial land in Japan's six largest cities rose to almost four times its nineteen eighty-five price.
 
 108
-00:07:21,740 --> 00:07:26,000
+00:07:43,490 --> 00:07:47,690
 At the time, people repeated a calculation about the Imperial Palace grounds.
 
 109
-00:07:26,000 --> 00:07:30,940
+00:07:47,690 --> 00:07:53,070
 It claimed that one piece of Tokyo land was worth more than the state of California.
 
 110
-00:07:30,940 --> 00:07:34,880
+00:07:53,070 --> 00:07:56,950
 That was press arithmetic, never a price anyone could actually pay.
 
 111
-00:07:34,880 --> 00:07:38,340
+00:07:56,950 --> 00:08:00,590
 The Bank of Japan began raising rates in May nineteen eighty-nine.
 
 112
-00:07:38,340 --> 00:07:41,500
+00:08:00,590 --> 00:08:04,550
 By August nineteen ninety, the discount rate stood at six percent.
 
 113
-00:07:41,500 --> 00:07:44,620
-The Nikkei roughly halved within the year.
+00:08:04,550 --> 00:08:11,690
+By the end of nineteen ninety, the Nikkei had fallen nearly forty percent, and within three years it had more than halved.
 
 114
-00:07:44,620 --> 00:07:49,740
+00:08:11,690 --> 00:08:16,570
 Land prices followed, then bank balance sheets, then a decade of stagnation.
 
 115
-00:07:49,740 --> 00:07:54,300
+00:08:16,570 --> 00:08:20,890
 The Nikkei did not close above its nineteen eighty-nine peak for thirty-four years.
 
 116
-00:07:54,300 --> 00:07:56,260
+00:08:20,890 --> 00:08:23,990
 It finally did so in February twenty twenty-four.
 
 117
-00:07:56,260 --> 00:08:00,960
+00:08:23,990 --> 00:08:28,430
 A generation of Japanese savers lived inside that single chart.
 
 118
-00:08:00,960 --> 00:08:05,900
+00:08:28,430 --> 00:08:33,050
 Land in the six largest cities eventually fell about eighty percent from its peak.
 
 119
-00:08:05,900 --> 00:08:10,050
+00:08:33,050 --> 00:08:36,570
 Loans secured by that land sat on bank books for years.
 
 120
-00:08:10,050 --> 00:08:13,430
+00:08:36,570 --> 00:08:39,610
 The bubble's price was not paid in nineteen ninety, when it burst.
 
 121
-00:08:13,430 --> 00:08:18,070
+00:08:39,610 --> 00:08:44,330
 It was paid slowly, in weak growth, for more than a decade afterward.
 
 122
-00:08:18,070 --> 00:08:19,970
+00:08:44,330 --> 00:08:46,250
 The meeting lasted a Sunday.
 
 123
-00:08:19,970 --> 00:08:22,870
+00:08:46,250 --> 00:08:48,990
 The bill arrived over a generation.
 
 124
-00:08:22,870 --> 00:08:25,650
+00:08:48,990 --> 00:08:51,870
 So did a hotel meeting break Japan's economy?
 
 125
-00:08:25,650 --> 00:08:29,370
+00:08:51,870 --> 00:08:55,210
 The honest answer is narrower, and more useful.
 
 126
-00:08:29,370 --> 00:08:35,090
-Five governments signaled that the dollar should fall, and it fell twice as far as they privately aimed.
+00:08:55,210 --> 00:09:01,610
+Five governments signaled that the dollar should fall, and against the yen it fell about four times as far as they privately aimed.
 
 127
-00:08:35,090 --> 00:08:38,890
+00:09:01,610 --> 00:09:05,230
 Japan's minister had volunteered more than the Americans expected.
 
 128
-00:08:38,890 --> 00:08:42,950
+00:09:05,230 --> 00:09:09,310
 Japan's central bank then kept money at a record low for over two years.
 
 129
-00:08:42,950 --> 00:08:46,090
+00:09:09,310 --> 00:09:12,050
 Germany, under the same shock, refused to do the same.
 
 130
-00:08:46,090 --> 00:08:50,550
+00:09:12,050 --> 00:09:17,010
 The bubble was built at home, with borrowed money, on rising land.
 
 131
-00:08:50,550 --> 00:08:54,290
+00:09:17,010 --> 00:09:20,550
 The Plaza Accord did not sign Japan's fate in a single Sunday.
 
 132
-00:08:54,290 --> 00:08:58,250
+00:09:20,550 --> 00:09:24,350
 It opened a door, and policy walked through it for years.
 
 133
-00:08:58,250 --> 00:09:00,630
+00:09:24,350 --> 00:09:26,910
 That is the trap inside the Plaza story.
 
 134
-00:09:00,630 --> 00:09:04,690
+00:09:26,910 --> 00:09:31,010
 A signal can move a currency farther than anyone in the room intended.
 
 135
-00:09:04,690 --> 00:09:09,070
+00:09:31,010 --> 00:09:36,010
 Next time, the danger came not from a hotel, but from machines on Wall Street.
 
 136
-00:09:09,070 --> 00:09:13,850
+00:09:36,010 --> 00:09:40,950
 In October nineteen eighty-seven, the market would fall twenty-two percent in a single day.
 
 137
-00:09:13,850 --> 00:09:18,090
+00:09:40,950 --> 00:09:44,570
 One began with ministers in a hotel, trying to move a price gently.
 
 138
-00:09:18,090 --> 00:09:22,450
+00:09:44,570 --> 00:09:49,510
 The other began with computers, moving prices faster than anyone could follow.
 
 139
-00:09:22,450 --> 00:09:25,430
+00:09:49,510 --> 00:09:52,450
 Both ask the same question this channel keeps asking.
 
 140
-00:09:25,430 --> 00:09:31,320
+00:09:52,450 --> 00:09:58,660
 When a price moves farther than its makers intended, who pays the difference?

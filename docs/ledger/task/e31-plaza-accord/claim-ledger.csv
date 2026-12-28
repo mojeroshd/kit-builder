@@ -2,21 +2,21 @@ claim_id,claim,source,status,claim_value
 C01,G5 met Plaza Hotel Sunday 22 Sept 1985,https://g7.utoronto.ca/finance/fm850922.htm,verified,22;1985
 C02,Communique 18 numbered paragraphs plus 5 country statements no numeric target no devalue word,https://g7.utoronto.ca/finance/fm850922.htm,verified,18;5
 C03,Key sentence some further orderly appreciation paragraph 18,https://g7.utoronto.ca/finance/fm850922.htm,verified,18
-C04,Dollar rose about 50 percent 1980 to early 1985 vs yen mark franc pound,https://www.piie.com/publications/chapters_preview/7113/overviewiie7113.pdf,verified,100;118;138;150;50%
+C04,Trade-weighted dollar rose nearly 60 percent 1980 to Feb 1985,https://www.clevelandfed.org/publications/economic-commentary/1985/ec-19850901-the-dollar-in-the-eighties,verified,100;118;138;159;60%
 C05,US large growing current account deficit Japan large surplus Germany smaller paragraphs 10-11,https://g7.utoronto.ca/finance/fm850922.htm,verified,
 C06,Dollar peaked February 1985,https://www.piie.com/publications/chapters_preview/7113/overviewiie7113.pdf,verified,1985
 C07,Baker Treasury Secretary early 1985,https://www.piie.com/publications/chapters_preview/7113/overviewiie7113.pdf,verified,1985
 C08,Takeshita volunteered yen rise more than 10 percent Volcker recalled,https://link.springer.com/chapter/10.1007/978-981-15-9598-1_2,verified,10%
 C09,Private nonpaper aim 10-12 percent dollar fall up to $18bn intervention,https://www.federalreserve.gov/econresdata/feds/2016/files/2016062pap.pdf,verified,10%;12%;2%;$18B;$10B;$8B
-C10,Yen per dollar 240.10 Fri 20 Sept 1985 to 231.90 Mon to 152 Sep 1986 to 121.25 31 Dec 1987,https://fred.stlouisfed.org/series/DEXJPUS,verified,240;232;152;121;168;145;128;50%;100;70;60;53
-C11,Mark annual average 2.942 1985 to 1.798 1987,https://www.govinfo.gov/content/pkg/ERP-2006/html/ERP-2006-table110.htm,verified,2.94;2.17;1.80;1.76;100;74;61;60
-C12,Louvre Accord 22 Feb 1987 Paris no published targets,https://g7.utoronto.ca/finance/fm870222.htm,verified,1987
+C10,Yen per dollar 240.10 Fri 20 Sept 1985 to 231.90 Mon to 152 Sep 1986 to 121.25 31 Dec 1987 index 100-63-50,https://fred.stlouisfed.org/series/DEXJPUS,verified,240;232;152;121;168;145;128;50%;100;63;50
+C11,Mark annual average 2.942 1985 to 2.171 1986 to 1.798 1987 index 100-74-61,https://www.govinfo.gov/content/pkg/ERP-2006/html/ERP-2006-table110.htm,verified,2.94;2.17;1.80;100;74;61
+C12,Louvre Accord 22 Feb 1987 Paris no published targets BOJ cut next day 23 Feb,https://g7.utoronto.ca/finance/fm870222.htm,verified,1987
 C13,US current account deficit peaked 1987 -$160.66bn,https://www.bea.gov/sites/default/files/2026-03/ita-iip425-annual-current-account-balance.pdf,verified,$118B;$147B;$161B;$121B;$99B;147;121;1987
-C14,BOJ five cuts 5.00 to 2.50 percent Jan 1986-Feb 1987 held to 31 May 1989,https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm,verified,5%;2.5%;5
-C15,Bundesbank cut later less discount 3.00 Jan 1987 2.50 Dec 1987,https://www.bundesbank.de/en/tasks/topics/weidmann-maintaining-stability-is-a-never-ending-task--666968,verified,3%;2.5%
-C16,Nikkei close 38915.87 29 Dec 1989 about 3x Plaza level,https://www.imes.boj.or.jp/research/papers/english/00-E-12.pdf,verified,38916;12598;3X;1989
+C14,BOJ five cuts 5.00 to 2.50 percent Jan 1986-Feb 1987 held to 31 May 1989 then 3.25,https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm,verified,5%;2.5%;5;3.25%
+C15,Bundesbank discount 4.00 Aug 1985 to 2.50 Dec 1987 to 6.00 Oct 1989,https://www.bundesbank.de/resource/blob/651504/dde4a129cf0192c03381817d89eeb534/mL/s510ttdiscount-data.pdf,verified,4%;2.5%;6%
+C16,Nikkei 12598 Plaza weekend to 38916 Dec 1989 to 23849 end 1990 to 16925 end 1992,https://www.imes.boj.or.jp/research/papers/english/00-E-12.pdf,verified,38916;12598;26118;23849;16925;3X;1989;1990;1992
 C17,Six-city commercial land almost 4x Sep 1985 to Sep 1990 later about 80 percent below peak,https://www.imes.boj.or.jp/research/papers/english/00-E-12.pdf,verified,4X;80%;1X;100;20
 C18,Imperial Palace vs California contemporary press arithmetic not transactable,https://econrev.co/real-world/japan-bubble,verified,
-C19,BOJ hikes May 1989 to 6.00 percent Aug 1990 Nikkei roughly halved,https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm,verified,6%;1989;1990
+C19,BOJ hikes May 1989 to 6.00 percent Aug 1990 Nikkei down nearly 40 percent in 1990 more than halved by 1992,https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm,verified,6%;1989;1990;40%
 C20,Nikkei closing peak not surpassed until 22 Feb 2024 34 years,https://en.kashikapedia.com/nikkei-trend/,verified,34;2024;39099
 C21,Black Monday Oct 1987 fall 22 percent one day,https://www.federalreserve.gov/publications/files/1987-stock-market-crash.pdf,verified,22%;1987
