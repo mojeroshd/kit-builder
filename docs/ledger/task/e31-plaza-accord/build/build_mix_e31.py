@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E31 full-mix build — adapted from E28 build_mix_e28.py (REL -13.71 there). E28 rotation pick was EBB - Density & Time; owner/parent order: rotate to the NEXT cleared music-bank-v1 track, Your Suggestions Unicorn Heads (364.21s), then next rotation AETHER - Density & Time crossfaded over its last 2s to cover the whole 558.67s film. Only cleared bank tracks (hash-verified vs SHA256SUMS); no SFX/horn. REL -13.83, master -14.5 LUFS, seam bridge swell over part1/part2 seam 208.92-210.54s, end fade final 4s. Narration closest pair P1-r3a+P2-r3b (voice switch inherent)."""
+"""E31 full-mix build — adapted from E28 build_mix_e28.py (REL -13.71 there). E28 rotation pick was EBB - Density & Time; owner/parent order: rotate to the NEXT cleared music-bank-v1 track, Your Suggestions Unicorn Heads (364.21s), then next rotation AETHER - Density & Time crossfaded over its last 2s to cover the whole 558.67s film. Only cleared bank tracks (hash-verified vs SHA256SUMS); no SFX/horn. REL -13.83, master -14.5 LUFS, seam bridge swell over part1/part2 seam 241.67-243.29s, end fade final 4s. Narration closest pair P1-r3a+P2-r3b (voice switch inherent)."""
 import hashlib
 import json
 import re
@@ -140,7 +140,7 @@ def loudnorm_two_pass_wav(src, dst):
 
 def main():
     digest = hashlib.sha256(NARRATION.read_bytes()).hexdigest()
-    if digest != ("644716a50afc95f534382dd4d618c7cc93aba67fcb3b336ef0443552881c7a90"):
+    if digest != ("438590c5ae19590af0a7af6a23f9ea746ef1fb691f30ba4b900d7e683da084c5"):
         raise SystemExit(f"narration master sha mismatch: {digest}")
     # Next rotation track WITHOUT verified_tracks(): that helper
     # fetches every bank entry incl. banned CAVERNS/Hostile-Planet.
@@ -213,12 +213,12 @@ def main():
     print("leveling:", leveling, flush=True)
 
     # Seam bridge: bed swells +6 dB over the part1/part2 seam
-    # silence (208.92-210.54 s), ducks back under part 2 by 212.9 s
+    # silence (241.67-243.29 s), ducks back under part 2 by 245.7 s
     # (~2.5 s bridge, MEMORY two-part rule).
     _t = np.arange(len(bed_full)) / SR
     _env = np.ones(len(bed_full))
-    _up = np.clip((_t - 208.7) / 0.8, 0, 1)
-    _down = np.clip((212.9 - _t) / 1.6, 0, 1)
+    _up = np.clip((_t - 241.5) / 0.8, 0, 1)
+    _down = np.clip((245.7 - _t) / 1.6, 0, 1)
     _env = 1.0 + (10 ** (6.0 / 20.0) - 1.0) * np.minimum(_up, _down)
     bed_full = bed_full * _env
     # End fade-out (r3 fix): bed fades to silence over final 4s
@@ -299,7 +299,7 @@ def main():
            "rotation_next_unused": None if need_next else NEXT_PICK,
            "music_pick": MUSIC_PICK,
            "leveling": leveling, "iterations": iterations,
-           "stems": stems, "seam_bridge": "bed +6dB swell over seam silence 208.92-210.54 duck by 212.9; narration pair P1C+P2D, P2 gain +0.57dB in narration master", "rel_target_db": REL_V3_DB, "loudnorm_target_lufs":
+           "stems": stems, "seam_bridge": "bed +6dB swell over seam silence 241.67-243.29 duck by 245.7; narration pair P1C+P2D, P2 gain +0.57dB in narration master", "rel_target_db": REL_V3_DB, "loudnorm_target_lufs":
            LOUDNORM_TARGET}
     (WORK / "mix-record.json").write_text(json.dumps(rec, indent=1))
     print("mix mastered:", sha)

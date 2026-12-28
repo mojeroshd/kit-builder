@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """E31 interim thumbnail: burning Anacostia camp (c050, NARA PD) left,
-Bonus Army Capitol crowd (c027, Commons PD) right, 50% IN 45 DAYS, 1280x720."""
+Bonus Army Capitol crowd (c027, Commons PD) right, THE PLAZA TRAP, 1280x720."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[5]
@@ -13,10 +13,10 @@ def cover(im, w, h, fx=0.5, fy=0.35):
     x = round((im.width - w) * fx); y = round((im.height - h) * fy)
     return im.crop((x, y, x + w, y + h))
 left = cover(Image.open(ROOT / "runtime/e31/assets/c002.jpg").convert("RGB"), 640, H, fy=0.4)
-right = cover(Image.open(ROOT / "runtime/e31/assets/c074.jpg").convert("RGB"), W - 640, H, fy=0.3)
+right = cover(Image.open(ROOT / "runtime/e31/assets/c102.jpg").convert("RGB"), W - 640, H, fy=0.3)
 canvas = Image.new("RGB", (W, H)); canvas.paste(left, (0, 0)); canvas.paste(right, (640, 0))
 d = ImageDraw.Draw(canvas); d.rectangle([636, 0, 644, H], fill=(10, 10, 10))
-line = "50% IN 45 DAYS"; size = 240
+line = "THE PLAZA TRAP"; size = 240
 while size > 40 and d.textlength(line, font=ImageFont.truetype(FONT, size)) > W - 48:
     size -= 4
 font = ImageFont.truetype(FONT, size)

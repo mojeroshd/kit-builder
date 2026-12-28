@@ -49,7 +49,7 @@ def prep(local):
     if local in CROPS:
         x0,y0,x1,y1 = CROPS[local]
         im = im.crop((int(im.width*x0), int(im.height*y0), int(im.width*x1), int(im.height*y1)))
-    if local in ("c002.jpg","c024.jpg"):
+    if local in ():
         fg_h = 1100; scale = fg_h / im.height
         fg = im.resize((int(im.width*scale), fg_h))
         bg = Image.new("RGB", (1600, 1200), (26,23,18))
@@ -59,7 +59,7 @@ def prep(local):
         fg = im.resize((int(im.width*scale), fg_h))
         bg = Image.new("RGB", (1600, 900), (26,23,18))
         bg.paste(fg, ((1600-fg.width)//2, (900-fg_h)//2)); im = bg
-    if local in ("c145.jpg","c148.jpg","c107.jpg","c084.jpg") and im.width < 1400:
+    if local in ("c100.jpg","c101.jpg") and im.width < 1400:
         im = im.resize((1400, int(im.height*1400/im.width)), Image.LANCZOS)
     if im.width > 1600:
         im = im.resize((1600, int(im.height*1600/im.width)))
@@ -90,152 +90,113 @@ def make_basemap(name, bbox, places, land=()):
         d.text((tx,ty),lab,fill=(242,236,220),font=font)
     dst = assets_dir/name; im.save(dst,quality=92)
     return fracs
-NA_EAST=[(50,-85),(50,-65),(47,-65),(45,-67),(44,-69),(42.5,-70.8),(41,-72),(40,-74),(38,-75.5),(35,-76),(32,-79),(30,-81),(30,-85)]
-NA_ATL=[(55,-85),(55,-60),(50,-60),(47,-65),(45,-67),(44,-69),(42.5,-70.8),(41,-72),(40,-74),(38,-75.5),(35,-76),(32,-79),(28,-81),(25,-80),(25,-85)]
-EUROPE=[(56,22),(52,22),(48,18),(46,14),(45,13),(44,12),(42,14),(40,16),(38,16),(40,12),(44,8),(43,6),(42,3),(37,-2),(36,-6),(39,-9),(44,-9),(48,-5),(50,0),(53,5),(56,8)]
-ROUTE_PTS = make_basemap("map-route.jpg",(-85,-65,30,50),
-    [("BOSTON",42.36,-71.06,-300,-90),("MONTREAL",45.50,-73.57,40,30),("ATLANTA",33.75,-84.39,40,-90)],land=[NA_EAST])
-ITALY_PTS = make_basemap("map-italy.jpg",(-82,22,24,56),
-    [("ITALY",42.5,12.5,-340,-110),("BOSTON",42.36,-71.06,40,-110)],land=[NA_ATL,EUROPE])
-LEX_PTS = make_basemap("map-lexington.jpg",(-71.6,-70.7,42.1,42.7),
-    [("LEXINGTON",42.447,-71.225,40,-80),("BOSTON",42.36,-71.06,40,30)],
-    land=[[(42.7,-71.6),(42.7,-70.85),(42.55,-70.8),(42.4,-70.85),(42.3,-70.95),(42.15,-71.0),(42.1,-71.6)]])
-SPAIN_PTS = make_basemap("map-spain.jpg",(-80,10,35,50),
-    [("SPAIN",40.4,-3.7,-340,-110),("BOSTON",42.36,-71.06,40,-110)],land=[NA_ATL,EUROPE])
-NO_LAND=[(46,-92),(46,-68),(44,-69),(42.5,-70.8),(41,-72),(40,-74),(38,-75.5),(35,-76),(32,-79),(30,-81),(29,-84),(29,-89),(30,-92)]
-NO_PTS = make_basemap("map-neworleans.jpg",(-92,-68,24,46),
-    [("BOSTON",42.36,-71.06,-300,-40),("NEW ORLEANS",29.95,-90.07,40,-90)],land=[NO_LAND])
-BOSTON_PTS = make_basemap("map-boston.jpg",(-71.35,-70.75,42.15,42.55),
-    [("SCHOOL STREET",42.358,-71.059,60,-110),("HANOVER TRUST",42.356,-71.055,60,50),("BOSTON COMMON",42.355,-71.066,-520,-40)],
-    land=[[(42.55,-71.35),(42.55,-70.9),(42.45,-70.85),(42.38,-70.95),(42.33,-71.0),(42.25,-71.02),(42.15,-71.05),(42.15,-71.35)]])
-
+WORLD=[(70,-170),(70,180),(55,180),(45,140),(35,140),(30,120),(20,110),(10,100),(0,100),(-10,140),(-35,150),(-40,175),(-45,-170),(-55,-70),(-40,-75),(-20,-70),(0,-80),(10,-85),(20,-105),(30,-115),(45,-125),(60,-150),(70,-170)]
+G5_PTS = make_basemap("map-g5.jpg",(-130,150,-10,70),
+    [("NEW YORK",40.76,-73.97,-420,-110),("LONDON",51.5,-0.12,-260,40),("PARIS",48.85,2.35,40,60),("BONN",50.73,7.1,60,-110),("TOKYO",35.68,139.69,-340,-110)],land=[WORLD])
+# own-work communique page (typeset from public G5 text, para 18 highlighted lines 14-17)
+def make_doc():
+    W,H=1240,1754; im=Image.new("RGB",(W,H),(242,236,220)); d=ImageDraw.Draw(im)
+    try:
+        f1=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",38)
+        f2=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",36)
+    except Exception:
+        f1=f2=ImageFont.load_default()
+    lines=["ANNOUNCEMENT OF THE MINISTERS OF FINANCE","AND CENTRAL BANK GOVERNORS OF FRANCE,","GERMANY, JAPAN, THE UNITED KINGDOM,","AND THE UNITED STATES","Plaza Hotel, New York — 22 September 1985","","18. ... exchange rates should better","reflect fundamental economic conditions","than has been the case. They believe","that agreed policy actions must be","implemented and reinforced to improve","the fundamentals further. In view of","the present and prospective changes in","fundamentals, some further orderly","appreciation of the main non-dollar","currencies against the dollar is","desirable. They stand ready to cooperate","more closely to encourage this when","to do so would be helpful."]
+    y=110
+    for i,ln in enumerate(lines):
+        if i>=13: d.rectangle((70,y-6,820,y+52),fill=(250,220,120))
+        d.text((90,y),ln,font=f1 if i<4 else f2,fill=(25,22,18)); y+=64 if i<4 else 58
+    im.save(assets_dir/"doc-communique.jpg",quality=92)
+make_doc()
 P=[]
 def add(a,b,t,asset=None,**spec): P.append((a,b,t,asset,spec))
-# Hook / corrections (first 30s archival + motion)
-add(1,1,"PhotoCard","c002.jpg",title="50% IN 45 DAYS",sub="BOSTON · 1920",claim="C05")
-add(2,4,"KineticStatement",None,statement="TWO CORRECTIONS FIRST",
-    nodes=[("TWO CORRECTIONS","BEFORE IT STANDS"),("HEADLINE NUMBER","TWENTY MILLION"),("NOT COURT COUNT","COURT COUNTED LESS")],
-    anchors=[(2,"corrections"),(3,"headline"),(3,"court")],title="THE RECORD, PRECISELY")
-add(5,5,"AreaCompare",None,title="NOTES PROMISED BACK",source="Cunningham v. Brown",
-    before=("TAKEN IN",9.582,"$9.58M","C01"),after=("NOTES DUE",14.374,"$14.37M","C01"))  # r3: flat SlopeChart replaced
-add(6,6,"PhotoCard","c074.jpg",title="THE LINE ON SCHOOL STREET",sub="JULY 1920 · THEY CHECKED")
-add(7,8,"SlopeChart2",None,title="NEW MONEY, OLD PROMISES",source="Cunningham v. Brown, 265 U.S. 1",
-    before_label="PRINCIPAL",after_label="PAID OUT",lines=[("PRINCIPAL",100,"$100",100,"$100","C05"),("PAID OUT",0,"$0",150,"$150","C05")])
-add(9,9,"DocPage","c151.jpg",caption="REPLY COUPON · 1907 TYPE")
-# The broke immigrant
-add(10,11,"PhotoCard","c009.jpg",title="LUGO, ITALY · 1882",sub="FAMILY MONEY LOST")
-add(12,12,"PhotoCard","c058.jpg",title="ROME, WITHOUT FINISHING",sub="THEN SAILED FOR AMERICA")
-add(13,13,"PhotoCard","c121.jpg",title="AGED TWENTY-ONE",sub="ARRIVED · NOVEMBER 1903")
-add(14,15,"NumberCard2",None,value="$2.50",claim="C02",label="$2.50 LANDED WITH",sync=(14,"landed"))
-add(16,16,"MapShot","map-route.jpg",label="BOSTON · MONTREAL · ATLANTA",points=ROUTE_PTS)
-add(17,17,"SlopeChart2",None,title="BANCO ZAROSSI · MONTREAL",source="Smithsonian, In Ponzi We Trust",
-    before_label="GOING RATE",after_label="ZAROSSI",lines=[("GOING RATE",3,"3%",3,"3%","C03"),("ZAROSSI",0,"0%",6,"6%","C03")])
-add(18,19,"PhotoCard","c081.jpg",title="FORGED A CHECK",sub="CANADA · THREE YEARS")
-add(20,20,"PhotoCard","c124.jpg",title="FIVE IMMIGRANTS SMUGGLED",sub="ACROSS THE BORDER")
-add(21,21,"PhotoCard","c145.jpg",title="ATLANTA FEDERAL PENITENTIARY",sub="TWO MORE YEARS")
-add(22,23,"PhotoCard","c020.jpg",title="BACK IN BOSTON · 1918",sub="MARRIED AND SHORT OF MONEY")
-add(24,25,"PhotoCard","c000.jpg",title="NO FINANCIAL WIZARD",sub="TWO COLLAPSES FROM INSIDE")
-add(26,27,"PhotoCard","c005.jpg",title="ONE PAYMENT BEHIND",sub="TODAY PAID YESTERDAY")
-add(28,29,"MapShot","map-spain.jpg",label="A LETTER FROM SPAIN · 1919",points=SPAIN_PTS)
-# The coupon loophole
-add(30,31,"PhotoCard","c144.jpg",title="INTERNATIONAL REPLY COUPON",sub="PREPAID RETURN POSTAGE")
-add(32,33,"PhotoCard","c016.jpg",title="BOUGHT AT HOME, MAILED",sub="EXCHANGED ABROAD FOR STAMPS")
-add(34,36,"MapShot","map-italy.jpg",label="ITALY TO AMERICA",points=ITALY_PTS)
-add(37,38,"KineticStatement",None,statement="CALLED IT ARBITRAGE",
-    nodes=[("CALLED ARBITRAGE","THE GAP"),("BUY COUPONS","WEAK MONEY"),("REDEEM COUPONS","STRONG MONEY")],
-    anchors=[(37,"arbitrage"),(38,"buy"),(38,"redeem")],title="THE CLAIM")
-add(39,40,"AreaCompare",None,title="SOLD ONE AT A TIME",source="Smithsonian, In Ponzi We Trust",
-    before=("COUPON PRICE",0.06,"$0.06","C04"),after=("STAMP RETURNED",0.05,"$0.05","C04"))
-add(41,42,"KineticStatement",None,statement="STAMPS, NOT BANKNOTES",
-    nodes=[("STAMPS ONLY","AT THE WINDOW"),("NOT BULK CASH","LIKE BANKNOTES"),("FEW IN THE WORLD","VERY FEW USED")],
-    anchors=[(41,"stamps"),(41,"banknotes"),(42,"world")],title="THE PRACTICAL PROBLEM")
-add(43,44,"PhotoCard","c138.jpg",title="SELLING THE STORY",sub="DECEMBER 1919 · BORROWING")
-add(45,46,"NumberCard2",None,value="$150",claim="C05",label="$150 STARTING CAPITAL",sync=(45,"starting")  # r3 class-wide: no blank NumberCard hold)
-add(47,48,"AreaCompare",None,title="50% PROFIT IN 45 DAYS",source="Cunningham v. Brown, 265 U.S. 1",
-    before=("PRINCIPAL",100,"100%","C05"),after=("PAID BACK",150,"150%","C05"))
-add(49,49,"PhotoCard","c108.jpg",title="SAVINGS BANK · 5% A YEAR",sub="PONZI · 50% IN 45 DAYS")
-# The money arrives
-add(50,51,"PhotoCard","c075.jpg",title="SECURITIES EXCHANGE COMPANY",sub="27 SCHOOL STREET, BOSTON")
-add(52,52,"PhotoCard","c043.jpg",title="NEIGHBORS AND SHOPKEEPERS",sub="FROM THE STREETS AROUND HIM")
-add(53,54,"PhotoCard","c121.jpg",title="PAID ON TIME, IN CASH",sub="PAID LENDERS ADVERTISED")
-add(55,56,"AreaCompare",None,title="EVERY LOAN REPAID COST 60%",source="Cunningham v. Brown, 265 U.S. 1",
-    before=("AGENT COMMISSION",10,"10%","C07"),after=("TOTAL COST TO PONZI",60,"60%","C07"))
-add(57,57,"AreaCompare",None,title="THE LINE HAD TO GROW",source="Cunningham v. Brown, 265 U.S. 1",
-    before=("DUE",100,"$100","C07"),after=("NEEDED",160,"$160","C07"))
-add(58,58,"PhotoCard","c092.jpg",title="$1M A WEEK",sub="BY 1 JULY 1920",claim="C08")
-add(59,59,"PhotoCard","c138.jpg",title="CASH IN EVERY DRAWER",sub="SCHOOL STREET OFFICE")
-add(60,60,"MapShot","map-lexington.jpg",label="LEXINGTON MANSION",points=LEX_PTS)
-add(61,61,"PhotoCard","c004.jpg",title="HANOVER TRUST COMPANY",sub="HE BOUGHT CONTROL")
-add(62,62,"PhotoCard","c099.jpg",title="MOTHER IN FIRST CLASS",sub="BROUGHT FROM ITALY")
-add(63,64,"QuoteCard","c149.jpg",quote="he doubled money within three months",attribution="BOSTON POST · 24 JULY 1920",sync=(63,"front"))
-add(65,66,"PhotoCard","c066.jpg",title="POST PEGS $8.5M",sub="BOSTON POST · JULY 1920",claim="C10")
-add(67,68,"PhotoCard","c069.jpg",title="ALL IN THE SAME LINE",sub="POLICE · CLERKS · FAMILIES")
-add(69,70,"PhotoCard","c068.jpg",title="BUYING A MAN'S WORD",sub="NOT POSTAL COUPONS")
-# Somebody checks
-add(71,72,"PhotoCard","c015.jpg",title="THE POST TURNED",sub="GROZIER SENT REPORTERS")
-add(73,74,"PhotoCard","c120.jpg",title="CLARENCE BARRON",sub="FINANCIAL WRITER · CONSULTED")
-add(75,75,"PhotoCard","c119.jpg",title="HOW MANY COUPONS?",sub="BARRON ASKED")
-add(76,76,"NumberCard2",None,value="160M",claim="C11",label="160M COUPONS REQUIRED",sync=(76,"one"))
-add(77,78,"NumberCard2",None,value="27K",claim="C11",label="27K COUPONS EXISTED",sync=(77,"only"))  # twenty-seven token is an untimed alignment hole in the resealed master
-add(79,80,"PhotoCard","c005.jpg",title="HIS OWN MONEY IN A BANK",sub="ORDINARY BANK INTEREST")
-add(81,82,"TimelineChart2",None,title="26 JULY 1920 · THE CHECK",source="Boston Post, July 1920",
-    axis=("1920-07","1920-08"),events=[("1920-07","1920-08","26 JULY · STOP MONEY",81,"stop","stop taking new money"),("1920-07","1920-08","BOOKS TO AUDITOR",82,"books","opened his books to a government auditor")])
-add(83,84,"SlopeChart2",None,title="PAID IN THREE DAYS",source="Smithsonian, In Ponzi We Trust",
-    before_label="PAID OUT",after_label="DEBT LEFT",lines=[("PAID OUT",0,"$0",2,"$2M","C12"),("DEBT LEFT",7,"$7M",7,"$7M","C15")])
-add(85,85,"PhotoCard","c116.jpg",title="EMPTYING THE DRAWER",sub="EVERY PAYMENT CALMED ONE")
-add(86,88,"DocPage","c085.jpg",caption="HOPELESSLY INSOLVENT · 1920")
-add(89,90,"PhotoCard","c002.jpg",title="THE SMILE WAS GONE"  # r3: photo is serious/downcast,sub="ARITHMETIC HAD SURRENDERED")
-# August
-add(91,92,"PhotoCard","c003.jpg",title="ACCOUNT OVERDRAWN",sub="9 AUGUST · CHECKS STOPPED")
-add(93,94,"NumberCard2",None,value="11",label="AUGUST · RECORD PRINTED",claim="C15",sync=(93,"August"))
-add(95,95,"NumberCard2",None,value="$7M",claim="C15",label="DEBTS OWED · OR MORE",sync=(95,"debts"))  # r3: was 4.5s blank
-add(96,96,"NumberCard2",None,value="$61",claim="C15",label="COUPONS FOUND",sync=(96,"found"))
-add(97,97,"PhotoCard","c107.jpg",title="AGAINST MILLIONS",sub="IN PROMISES")
-add(98,99,"PhotoCard","c000.jpg",title="SURRENDERED · 12 AUGUST 1920",sub="CHARGED WITH MAIL FRAUD")
-add(100,101,"AreaCompare",None,title="UNDER 30 CENTS ON THE DOLLAR",source="Smithsonian, In Ponzi We Trust",
-    before=("RETURNED UNDER",30,"30%","C16"),after=("LOST OVER",70,"70%","C16"))
-add(102,102,"PhotoCard","c017.jpg",title="WORTHLESS NOTES KEPT",sub="STILL HOPING HE WOULD PAY")
-add(103,104,"AreaCompare",None,title="WITHDRAWN BEFORE COLLAPSE",source="Cunningham v. Brown, 265 U.S. 1",
-    before=("TAKEN IN",9.582,"$9.58M","C01"),after=("WITHDRAWN JULY-AUG",6.692,"$6.69M","C17"))
-add(105,106,"PhotoCard","c084.jpg",title="TAFT · 1924",sub="CHIEF JUSTICE TAFT")
-add(107,108,"PhotoCard","c024.jpg",title="TAFT · 1924",sub="EQUALITY IS EQUITY")
-add(109,110,"NumberCard2",None,value="1921",claim="C18",label="PULITZER · PUBLIC SERVICE",sync=(109,"Boston")  # r3: 1921 enters immediately)
-# Prison, deportation, a name
-add(111,112,"PhotoCard","c013.jpg",title="PLEADED GUILTY · 1920",sub="MAIL FRAUD · FIVE YEARS")
-add(113,116,"PhotoCard","c082.jpg",title="MAIL FRAUD · 3.5 YEARS SERVED",sub="THEN LARCENY 1925 · 7-9 YEARS")
-add(117,117,"PhotoCard","c027.jpg",title="FLORIDA LAND BOOM",sub="200% IN 60 DAYS · ON BAIL",claim="C20")
-add(118,118,"MapShot","map-neworleans.jpg",label="CAUGHT AT NEW ORLEANS",points=NO_PTS)
-add(119,120,"PhotoCard","c030.jpg",title="DEPORTED TO ITALY · 1934",sub="NEVER BECAME A CITIZEN")
-add(121,122,"PhotoCard","c130.jpg",title="RIO CHARITY HOSPITAL · 1949",sub="$75 LEFT FOR BURIAL",claim="C21")
-add(123,125,"SlopeChart2",None,title="ROBBING PETER TO PAY PAUL",source="Smithsonian, In Ponzi We Trust",
-    before_label="PETER IN",after_label="PAUL PAID",lines=[("PETER",100,"$100",0,"$0","C21"),("PAUL",0,"$0",100,"$100","C21")])
-add(126,127,"AreaCompare",None,title="COUPONS · NOT TO SCALE",source="Clarence Barron, Boston Post 1920",
-    before=("REQUIRED",160,"160M","C11"),after=("EXIST",27,"27K","C11"))
-add(128,129,"PhotoCard","c077.jpg",title="NEXT · THE PLAZA HOTEL",sub="GOVERNMENTS MOVE THE DOLLAR")
-
-# fix asset repeats (no repeated/similar images)
-swaps={53:"c045.jpg",59:"c139.jpg",79:"c107.jpg",86:"c085.jpg",
-       91:"c108.jpg",98:"c002.jpg",102:"c036.jpg"}
-# note: cue-keyed swaps applied below only where asset would repeat
-for i,(a,b,t,asset,spec) in enumerate(P):
-    if a in swaps and a not in (30,): P[i]=(a,b,t,swaps[a],spec)
-# shot 6 DocPage c114 -> keep; shot at cue31 Photo c114 repeats -> use c016 there, cue34 uses c114? no: cue34 c016
-for i,(a,b,t,asset,spec) in enumerate(P):
-    if a==58: P[i]=(a,b,t,"c092.jpg",spec)
-    if a==102: P[i]=(a,b,t,"c071.jpg",spec)
-    if a==86: P[i]=(a,b,t,"c085.jpg",spec)
-    if a==89: P[i]=(a,b,t,"c148.jpg",spec)
-    if a==53: P[i]=(a,b,t,"c045.jpg",spec)
-    if a==59: P[i]=(a,b,t,"c139.jpg",spec)
-    if a==79: P[i]=(a,b,t,"c003.jpg",spec)
-    if a==91: P[i]=(a,b,t,"c076.jpg",spec)
-    if a==98: P[i]=(a,b,t,"c002.jpg",spec)
-    if a==1: P[i]=(a,b,t,"c002.jpg",spec)
-# cue98 c002 repeats cue1 -> mug shot there, cue24 uses c000; use c002 only cue1, cue98 c000, cue24 c044? c044 used 89.
-for i,(a,b,t,asset,spec) in enumerate(P):
-    if a==98: P[i]=(a,b,t,"c000.jpg",spec)
-    if a==24: P[i]=(a,b,t,"c122.jpg",spec)
-    
+# --- E31 authored rows ---
+add(1,1,"PhotoCard","c002.jpg",title="THE PLAZA HOTEL",sub="NEW YORK · 22 SEPT 1985")
+add(2,4,"KineticStatement",None,statement="NOT A SECRET TREATY",layout="chain",
+    nodes=[("18 PARAGRAPHS","PUBLIC TEXT"),("5 STATEMENTS","ONE PER COUNTRY"),("NO TARGET","NO NUMBER NAMED")],
+    anchors=[(3,"paragraphs"),(3,"statements"),(4,"target")],title="THE PUBLIC DOCUMENT")
+add(5,5,"DocPage","doc-communique.jpg",caption="G5 COMMUNIQUÉ · PARAGRAPH 18",passage=[14,17])
+add(6,7,"AreaCompare",None,title="YEN PER DOLLAR",source="Federal Reserve H.10 via FRED",
+    before=("SEP 1985",240,"240","C10"),after=("DEC 1987",121,"121","C10"))
+add(8,9,"PhotoCard","c102.jpg",title="TOKYO · GINZA AT NIGHT",sub="THE BUBBLE YEARS")
+add(10,11,"PhotoCard","c053.jpg",title="THREE NUMBERS",sub="NONE IN THE PUBLIC TEXT")
+add(12,13,"NumberCard2",None,value="240",claim="C10",label="240 YEN PER DOLLAR",sync=(12,"forty"))
+add(14,15,"NumberCard2",None,value="2.5%",claim="C14",label="2.5% · JAPAN'S CHOICE",sync=(14,"half"))
+add(16,17,"AnimatedLineChart",None,title="THE DOLLAR'S LONG RISE",source="PIIE · dollar +50% 1980-85",unit="index",
+    points=[(1980,"1980",100,"100","C04"),(1982,"1982",118,None,"C04"),(1984,"1984",138,None,"C04"),(1985,"1985",150,"150","C04")])
+add(18,19,"PhotoCard","c044.jpg",title="PAUL VOLCKER",sub="FEDERAL RESERVE CHAIR")
+add(20,21,"PhotoCard","c110.jpg",title="CHEAP IMPORTS",sub="EXPENSIVE EXPORTS")
+add(22,23,"PhotoCard","c028.jpg",title="THE MIRROR IMAGE",sub="SURPLUS VS DEFICIT")
+add(24,25,"PhotoCard","c108.jpg",title="JAPANESE EXPORTS",sub="ORDERS MOVED OVERSEAS")
+add(26,27,"PhotoCard","c039.jpg",title="TARIFF WAR THREAT",sub="ALLIES, NOT ENEMIES")
+add(28,29,"NumberCard2",None,value="1985",claim="C06",label="DOLLAR PEAK 1985",sync=(28,"dollar"))
+add(30,32,"QuoteCard","c036.jpg",quote="named the danger in plain language",attribution="G5 COMMUNIQUÉ · 1985",sync=(31,"named"))
+add(33,35,"PhotoCard","c008.jpg",title="GERHARD STOLTENBERG",sub="WEST GERMANY")
+add(36,37,"PhotoCard","c104.jpg",title="JAMES BAKER",sub="TREASURY SECRETARY · 1985")
+add(38,38,"MapShot","map-g5.jpg",label="FIVE CAPITALS · ONE HOTEL",points=G5_PTS)
+add(39,40,"PhotoCard","c100.jpg",title="NOBORU TAKESHITA",sub="JAPAN'S FINANCE MINISTER")
+add(41,42,"NumberCard2",None,value="10%",claim="C08",label="MORE THAN TEN PERCENT · STARTLED",sync=(41,"startled"))
+add(43,44,"PhotoCard","c055.jpg",title="EXPORTERS FEARED TARIFFS",sub="MORE THAN A STRONG YEN")
+add(45,47,"WaterfallChart2",None,title="THE PRIVATE AIM",source="FEDS 2016-062",start=("AIM LOW",10,"10%","C09"),steps=[("AIM HIGH",2,"+2%","C09")],total=("AIM",12,"12%","C09"))
+add(48,49,"PhotoCard","c034.jpg",title="SOME FURTHER APPRECIATION",sub="THE PUBLIC SENTENCE")
+add(50,52,"PhotoCard","c063.jpg",title="TRADERS NEEDED NO NUMBER",sub="THEY NEEDED DIRECTION")
+add(53,54,"PhotoCard","c016.jpg",title="CENTRAL BANKS SELL",sub="DOLLARS, TOGETHER")
+add(55,56,"PhotoCard","c060.jpg",title="THE PUBLIC SENTENCE",sub="DID THE REST")
+# Part 2
+add(57,60,"AnimatedLineChart",None,title="YEN PER DOLLAR",source="Federal Reserve H.10 via FRED",unit="¥",
+    points=[(1985,"SEP 85",240,"240","C10"),(1985.1,"MON",232,"232","C10"),(1986,"SEP 86",152,"152","C10"),(1987,"DEC 87",121,"121","C10")])
+add(61,62,"AreaCompare",None,title="AIM VS DELIVERED",source="FEDS 2016-062 · FRED",
+    before=("PRIVATE AIM",12,"12%","C09"),after=("DELIVERED",50,"50%","C10"))
+add(63,63,"DualLineChart2",None,title="YEN AND MARK RISE",source="FRED · ERP 2006",series=[
+    ("YEN INDEX",[("1985",100,"100","C10"),("1986",70,None,"C10"),("1987",60,None,"C10"),("1988",53,"53","C10")]),
+    ("MARK INDEX",[("1985",100,"100","C11"),("1986",74,None,"C11"),("1987",61,None,"C11"),("1988",60,"60","C11")])])
+add(64,66,"PhotoCard","c057.jpg",title="PARIS · LOUVRE ACCORD",sub="FEBRUARY 1987")
+add(67,68,"PhotoCard","c105.jpg",title="BANK OF JAPAN",sub="CUT TO 2.5%")
+add(69,71,"AnimatedLineChart",None,title="US CURRENT ACCOUNT",source="BEA · deficit, $B",unit="$B",
+    points=[(1985,"1985",118,"$118B","C13"),(1986,"1986",147,None,"C13"),(1987,"1987",161,"$161B","C13"),(1988,"1988",121,None,"C13"),(1989,"1989",99,"$99B","C13")])
+add(72,73,"PhotoCard","c024.jpg",title="THE LEDGER HELD",sub="NEW YORK · 1985")
+add(74,76,"PhotoCard","c022.jpg",title="THE J-CURVE DELAY",sub="NEW YORK · 1985")
+add(77,79,"PhotoCard","c029.jpg",title="PRESSURE SAT IN TOKYO",sub="EXPORTERS ABSORBED IT")
+add(80,81,"PhotoCard","c103.jpg",title="A YEN THAT DOUBLES",sub="EXPORT SHOCK")
+add(82,83,"SlopeChart2",None,title="FIVE CUTS IN 13 MONTHS",source="Bank of Japan discount rate",
+    before_label="1986",after_label="1987",lines=[("BOJ RATE",5,"5%",2.5,"2.5%","C14")])
+add(84,85,"NumberCard2",None,value="2.5%",claim="C14",label="2.5% RECORD LOW",sync=(84,"stayed"))
+add(86,87,"PhotoCard","c009.jpg",title="CHEAP MONEY FLOWS",sub="LAND, SHARES, LOANS")
+add(88,89,"KineticStatement",None,statement="THE LAND LOOP",layout="loop",
+    nodes=[("BANKS LENT","AGAINST LAND"),("LAND ROSE","COLLATERAL UP"),("LOOP TURNED","EACH TIME")],
+    anchors=[(88,"banks"),(88,"land"),(89,"loop")],title="FEEDBACK LOOP")
+add(90,92,"DualLineChart2",None,title="JAPAN VS GERMANY RATES",source="BOJ · Bundesbank",series=[
+    ("JAPAN %",[("1987",2.5,"2.5%","C14"),("1988",2.5,None,"C14"),("1989",2.5,None,"C14"),("1990",6,"6%","C19")]),
+    ("GERMANY %",[("1987",3,"3%","C15"),("1988",2.5,None,"C15"),("1989",2.5,None,"C15"),("1990",2.5,"2.5%","C15")])])
+add(93,94,"PhotoCard","c106.jpg",title="BUNDESBANK · FRANKFURT",sub="CUT LATER, CUT LESS")
+add(95,96,"PhotoCard","c107.jpg",title="PIERRE BÉRÉGOVOY",sub="FRANCE")
+add(97,98,"PhotoCard","c014.jpg",title="BOJ HISTORIANS",sub="THE INGREDIENTS")
+add(99,100,"PhotoCard","c025.jpg",title="LENDING AGAINST LAND",sub="EXPECTATIONS TURNED")
+add(101,102,"PhotoCard","c035.jpg",title="NOT WRITTEN AT PLAZA",sub="DOMESTIC CHOICES")
+add(103,104,"PhotoCard","c052.jpg",title="ABSORB OR FINANCE IT",sub="JAPAN FINANCED IT")
+add(105,106,"NumberCard2",None,value="38,916",claim="C16",label="NIKKEI PEAK · 1989",sync=(105,"nikkei"))
+add(107,107,"AreaCompare",None,title="SIX-CITY LAND PRICE",source="BOJ IMES 2000-E-12",
+    before=("1985",1,"1X","C17"),after=("1990",4,"4X","C17"))
+add(108,110,"PhotoCard","c019.jpg",title="IMPERIAL PALACE GROUNDS",sub="PRESS ARITHMETIC")
+add(111,112,"SlopeChart2",None,title="TIGHTENING CAME LATE",source="Bank of Japan discount rate",
+    before_label="1989",after_label="1990",lines=[("BOJ RATE",2.5,"2.5%",6,"6%","C19")])
+add(113,114,"PhotoCard","c046.jpg",title="NIKKEI ROUGHLY HALVED",sub="TOKYO STOCK EXCHANGE")
+add(115,117,"AnimatedLineChart",None,title="34 YEARS TO RECOVER",source="Nikkei close · 1989-2024",unit="index",
+    points=[(1985,"1985",12598,"12,598","C16"),(1989,"1989",38916,"38,916","C16"),(2024,"2024",39099,"39,099","C20")])
+add(118,119,"AreaCompare",None,title="LAND AFTER THE PEAK",source="BOJ IMES 2000-E-12",
+    before=("PEAK",100,"100","C17"),after=("LATER",20,"20","C17"))
+add(120,121,"PhotoCard","c077.jpg",title="PAID SLOWLY",sub="WEAK GROWTH, A DECADE")
+add(122,123,"PhotoCard","c000.jpg",title="ONE SUNDAY",sub="A GENERATION'S BILL")
+add(124,125,"PhotoCard","c001.jpg",title="NARROWER, MORE USEFUL",sub="THE HONEST ANSWER")
+add(126,127,"PhotoCard","c101.jpg",title="VOLUNTEERED MORE",sub="THAN EXPECTED")
+add(128,129,"PhotoCard","c049.jpg",title="RECORD LOW, HELD",sub="GERMANY REFUSED")
+add(130,131,"PhotoCard","c030.jpg",title="BUILT AT HOME",sub="BORROWED MONEY, RISING LAND")
+add(132,134,"PhotoCard","c061.jpg",title="A DOOR OPENED",sub="POLICY WALKED THROUGH")
+add(135,136,"PhotoCard","c064.jpg",title="WALL STREET · 1987",sub="MACHINES, NOT MINISTERS")
+add(137,138,"PhotoCard","c065.jpg",title="HOTEL VS COMPUTERS",sub="PRICES OUTRAN MAKERS")
+add(139,140,"KineticStatement",None,statement="WHO PAYS THE DIFFERENCE?",layout="web",
+    nodes=[("QUESTION","THIS CHANNEL"),("PRICE MOVED","FARTHER"),("DIFFERENCE","WHO PAYS")],
+    anchors=[(139,"question"),(140,"price"),(140,"difference")],title="THE LEDGER QUESTION")
 
 counts=Counter(t for _,_,t,_,_ in P)
 print(counts,"total",len(P))
@@ -244,10 +205,10 @@ print("photo",photo,photo/len(P),"nonphoto",nonphoto)
 for t,n in counts.items():
     if t not in ("PhotoCard","PhotoFull"):
         assert n<=(3 if t in ('KineticStatement','TimelineChart2') else 8) and n<=0.25*nonphoto+1e-9,(t,n,nonphoto)
-assert photo/len(P)<=0.70 and len(P)==75
+assert photo/len(P)<=0.70
 covered=[]
 for a,b,*_ in P: covered+=list(range(a,b+1))
-assert covered==list(range(1,130)),covered
+assert covered==list(range(1,141)),covered
 assets=[asset for *_,asset,spec in [(a,b,t,asset,spec) for a,b,t,asset,spec in P] if asset]
 assert len(assets)==len(set(assets)),[x for x in assets if assets.count(x)>1]
 prev=None
@@ -275,15 +236,15 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     camera={"scaleFrom":sf,"scaleTo":st,"txFrom":txf,"txTo":txt,"tyFrom":0,"tyTo":10 if i in (1,64) else (5 if i==62 else 0)}
     if i==66: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
     if template=="MapShot": camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0,"txTo":0,"tyFrom":0,"tyTo":0}
-    if asset and asset.startswith("map-"):
+    if asset and (asset.startswith("map-") or asset.startswith("doc-")):
         dst=assets_dir/asset; aid="e31-"+asset[:-4]
         pool[aid]={"file":asset,"verdict":"PASS","audit_verdict":"PASS",
-            "identity_as_read":f"Own-work schematic map {spec.get('label','')} viewed on contact sheet",
+            "identity_as_read":f"Own-work graphic {spec.get('label',spec.get('caption',''))} viewed on contact sheet",
             "narration_line":f"{shot['shot_id']} — {by_id[cue_ids[0]]['text']}",
-            "credit":"Time and Ledger graphic","content_class":"diagram",
+            "credit":"Time and Ledger graphic","content_class":("document" if asset.startswith("doc-") else "diagram"),
             "license":"generated in house","license_provenance":"own work",
-            "source_page_url":"own-work","subject":spec.get("label","map"),
-            "sha256":hashlib.sha256(dst.read_bytes()).hexdigest()}
+            "source_page_url":"own-work","subject":spec.get("label",spec.get("caption","graphic")),
+            "sha256":hashlib.sha256(dst.read_bytes()).hexdigest(),**({"text_block":json.load(open(PKT/"build/doc-text-block.json"))} if asset.startswith("doc-") and (PKT/"build/doc-text-block.json").exists() else {})}
         shot["asset_id"]=aid; shot["asset"]={"file":asset}; shot["credit"]=pool[aid]["credit"]
     elif asset:
         dst=prep(asset); title,ii=by_local[asset]; aid="e31-"+asset[:-4]
@@ -292,14 +253,15 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
         subj=re.sub(r"^(File:|LOC: )|\.(jpg|jpeg|png)$","",title,flags=re.I)[:90]
         src_url=ii.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/"+title.replace(" ","_"))
         pool[aid]={"file":asset,"verdict":"PASS","audit_verdict":"PASS",
-            "identity_as_read":f"{subj} — viewed on labelled pool contact sheet 2026-12-26",
+            "identity_as_read":f"{subj} — viewed on labelled pool contact sheet 2026-12-27",
             "narration_line":f"{shot['shot_id']} — {by_id[cue_ids[0]]['text']}",
-            "credit":"Public domain","content_class":"photograph","license":lic,
+            "credit":lic,"content_class":"photograph","license":lic,
             "license_provenance":"original source page","source_page_url":src_url,
-            "subject":subj,"sha256":hashlib.sha256(dst.read_bytes()).hexdigest(),
-            **({"face_none":{"identity_audit_ref":aid,"checked_by":"e31 fix round visual inspection","checked_on":"2026-12-26","note":"engraving/building, no person in frame"}} if asset in ("c149.jpg","c147.jpg") else {}),
+            "subject":subj,"sha256":hashlib.sha256(dst.read_bytes()).hexdigest(),**({"text_block":json.load(open(PKT/"build/c016-text-block.json"))} if asset=="c016.jpg" and (PKT/"build/c016-text-block.json").exists() else {}),
+            **({"face":{"x0":0.38,"y0":0.08,"x1":0.62,"y1":0.38}} if asset=="c044.jpg" else {}),**({"face_none":{"identity_audit_ref":aid,"checked_by":"e31 fix round visual inspection","checked_on":"2026-12-26","note":"engraving/building, no person in frame"}} if asset in ("c036.jpg",) else {}),
             }
-        shot["asset_id"]=aid; shot["asset"]={"file":asset}; shot["credit"]="Public domain"
+        shot["asset_id"]=aid; shot["asset"]={"file":asset}; shot["credit"]=lic
+    if template not in ("PhotoCard","PhotoFull","DocPage","QuoteCard","MapShot"): shot.pop("credit",None)
     pr=shot["props"]
     if template=="PhotoFull":
         pr.update({"focal":{"x":fx,"y":fy},"camera":camera,
@@ -319,7 +281,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
         pr.update({"statement":{"text":spec["statement"],"groups":[{"text":spec["statement"],"at":0.35}],
                    "zone":"center","reveal":[0.05,round(dur-0.4,2)],"out":dur,"headline":True},
                    "focal":{"x":fx,"y":fy},
-                   "diagram":{"layout":"chain","title":spec["title"],"titleAt":0.1,"purpose":"flow",
+                   "diagram":{"layout":spec.get("layout","chain"),"title":spec["title"],"titleAt":0.1,"purpose":"flow",
                               "nodes":nodes,"steps":steps,"step_anchors":anchors[:len(nodes)],
                               "edges":[{"from":k,"to":k+1,"at":steps[k+1]} for k in range(len(nodes)-1)],"out":dur}})
     elif template=="TimelineChart2":
@@ -350,9 +312,9 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     elif template=="DocPage":
         im=Image.open(assets_dir/asset)
         pr.update({"caption":{"text":spec["caption"],"reveal":[0.1,0.5],"out":dur},
-                   "camera_move":"push-in","focus":{"x0":0.1,"y0":0.1,"x1":0.9,"y1":0.9},
+                   "camera_move":"push-in","focus":{"x0":0.0331,"y0":0.5678,"x1":0.6992,"y1":0.6679},
                    "crop":{"x0":0,"y0":0,"x1":1,"y1":1},"docAspect":round(im.width/im.height,4),
-                   "band_none":"whole document page shown; spoken claim is its subject, no single printed line is read"})
+                   **({"passage":{"lines":spec["passage"]},"band_derived":json.load(open(PKT/"build/doc-band.json"))} if spec.get("passage") else {"band_none":"whole document page shown"})})
     elif template=="QuoteCard":
         cue_n,word=spec["sync"]; o=onset(f"E31_{cue_n:03d}",word,start) or 0.35
         pr.update({"focal":{"x":fx,"y":fy},**({"faces":{"aspect":1.5,"boxes":[{"x0":0.78,"y0":0.25,"x1":0.9,"y1":0.55}]}} if asset=="c024.jpg" else {}),
@@ -390,7 +352,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
         pr.update({"chart":{"start":{"label":spec["start"][0],"value":spec["start"][1],"valueText":spec["start"][2],"claim":spec["start"][3]},
                             "steps":[{"label":l,"value":v,"valueText":vt,"claim":cl} for l,v,vt,cl in spec["steps"]],
                             "total":{"label":spec["total"][0],"value":spec["total"][1],"valueText":spec["total"][2],"claim":spec["total"][3]},
-                            "reveal":[0.1,round(dur-1.5,2)],"out":dur},"source":spec["source"],
+                            "reveal":[0.1,round(dur-2.3,2)],"out":dur},"source":spec["source"],
                    "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
     elif template=="UnitGrid2":
         ac=spec.get("anchor_cue",a); o=onset(f"E31_{ac:03d}",spec.get("anchor_word","count"),start) or 0.35
@@ -404,8 +366,23 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
                            "reveal":[o2,round(o2+2.4,2)]})
         pr.update({"chart":{"total":spec["total_units"],"valueText":spec["count_text"],
                             "states":states,
-                            "reveal":[0.1,round(dur-1.5,2)],"out":dur},"source":spec["source"],
+                            "reveal":[0.1,round(dur-2.3,2)],"out":dur},"source":spec["source"],
                    "caption":{"text":spec["caption"],"reveal":[0.4,0.9],"out":dur},
+                   "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
+    elif template=="DualLineChart2":
+        series=[]
+        for name,pts in spec["series"]:
+            series.append({"name":name,"points":[{"label":lab,"value":v,**({"valueText":vt} if vt else {}),"claim":cl} for lab,v,vt,cl in pts]})
+        pr.update({"chart":{"series":series,"reveal":[0.1,round(dur-2.3,2)],"out":dur},"source":spec["source"],
+                   "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
+    elif template=="AnimatedLineChart":
+        pts=[{"x":x,"label":lab,"value":v,**({"valueText":vt} if vt else {}),"claim":cl} for x,lab,v,vt,cl in spec["points"]]
+        pr.update({"chart":{"points":pts,"unit":spec["unit"],"reveal":[0.1,round(dur-2.3,2)],"out":dur},"source":spec["source"],
+                   "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
+    elif template=="MoneyFlow2":
+        pr.update({"flow":{"sources":[{"label":l,"value":v,"valueText":vt,"claim":cl} for l,v,vt,cl in spec["sources"]],
+                           "target":{"label":spec["target"][0],"value":spec["target"][1],"valueText":spec["target"][2],"claim":spec["target"][3]},
+                           "reveal":[0.1,round(dur-2.3,2)],"out":dur},"source":spec["source"],
                    "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
     shots.append(shot)
 
@@ -413,19 +390,12 @@ _align_doc=json.load(open(PKT/"build/alignment-cues.json"))
 total=_align_doc["master_duration_s"]; seam=_align_doc["seam_s"]
 shots.append({"shot_id":f"E31_{len(shots)+1:02d}","start":total,"end":round(total+5.0,2),
               "duration_s":5.0,"narration":{"cue_ids":[]},"template":"EndCard",
-              "props":{"card":{"kicker":"NEXT","title":"PLAZA ACCORD",
-                               "subline":"Governments move the dollar","reveal":[0.35,0.75],"out":5.0}},
+              "props":{"card":{"kicker":"NEXT","title":"BLACK MONDAY",
+                               "subline":"IN ONE DAY","reveal":[0.35,0.75],"out":5.0}},
               "asset_id":None})
 doc={"episode":"E31","fps":30,
-     "director_pass":{"chapters":[
-         {"title":"The hook","question":"How did coupons take millions?","hero_shot":"E31_01"},
-         {"title":"The broke immigrant","question":"Who was Ponzi before 1920?","hero_shot":"E31_10"},
-         {"title":"The coupon loophole","question":"Why could it never work?","hero_shot":"E31_20"},
-         {"title":"The money arrives","question":"Why did Boston line up?","hero_shot":"E31_35"},
-         {"title":"Somebody checks","question":"Who counted the coupons?","hero_shot":"E31_45"},
-         {"title":"August","question":"How fast did it collapse?","hero_shot":"E31_55"},
-         {"title":"Prison, deportation, a name","question":"What remained?","hero_shot":"E31_68"}],
-         "seam":{"shot_id":"E31_29","hold_s":1.62}},
+     "director_pass":{"chapters":[{"title":"The hook","question":"What did the paper say?","hero_shot":"E31_01"},{"title":"The overshoot","question":"How far did it fall?","hero_shot":"E31_30"},{"title":"The bubble","question":"Who chose cheap money?","hero_shot":"E31_45"}],
+         "seam":{"shot_id":"E31_27","hold_s":1.62}},
      "timing_status":f"master {total}s; seam {seam[0]}-{seam[1]}s; silent EndCard after last spoken word",
      "shots":shots}
 (PKT/"shotlist.json").write_text(json.dumps(doc,indent=1)+"\n")
