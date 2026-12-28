@@ -336,9 +336,9 @@
      "out": 7.54
     }
    },
-   "asset_id": "e31-c077",
+   "asset_id": "e31-c051",
    "asset": {
-    "file": "c077.jpg"
+    "file": "c051.jpg"
    },
    "credit": "CC0"
   },
@@ -595,7 +595,7 @@
        "claim": "C04"
       }
      ],
-     "unit": "index",
+     "unit": "",
      "reveal": [
       0.1,
       8.02
@@ -604,7 +604,7 @@
     },
     "source": "Cleveland Fed \u00b7 1980-Feb 1985",
     "title": {
-     "text": "TRADE-WEIGHTED DOLLAR",
+     "text": "TRADE-WEIGHTED DOLLAR INDEX",
      "reveal": [
       0.1,
       0.4
@@ -1037,24 +1037,24 @@
     "path": {
      "points": [
       [
-       0.2001,
-       0.3655
+       0.1966,
+       0.3804
       ],
       [
-       0.4639,
-       0.2313
+       0.4557,
+       0.2611
       ],
       [
-       0.4727,
-       0.2644
+       0.4644,
+       0.2906
       ],
       [
-       0.4896,
-       0.2409
+       0.4811,
+       0.2697
       ],
       [
-       0.9632,
-       0.429
+       0.9463,
+       0.4369
       ]
      ],
      "reveal": [
@@ -1114,8 +1114,8 @@
     "caption": {
      "text": "NOBORU TAKESHITA",
      "reveal": [
-      0.1,
-      0.5
+      5.2,
+      5.6
      ],
      "out": 9.13
     }
@@ -1242,21 +1242,21 @@
    "props": {
     "chart": {
      "start": {
-      "label": "AIM LOW",
+      "label": "LOW END",
       "value": 10,
       "valueText": "10%",
       "claim": "C09"
      },
      "steps": [
       {
-       "label": "AIM HIGH",
+       "label": "HIGH END",
        "value": 2,
        "valueText": "+2%",
        "claim": "C09"
       }
      ],
      "total": {
-      "label": "AIM",
+      "label": "TOTAL AIM",
       "value": 12,
       "valueText": "12%",
       "claim": "C09"
@@ -1493,7 +1493,7 @@
        "claim": "C10"
       }
      ],
-     "unit": "\u00a5",
+     "unit": "",
      "reveal": [
       0.1,
       14.68
@@ -1767,7 +1767,7 @@
        "claim": "C13"
       }
      ],
-     "unit": "$B",
+     "unit": "",
      "reveal": [
       0.1,
       9.36
@@ -2013,7 +2013,7 @@
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "2.5% RECORD LOW",
+     "text": "2.5% \u00b7 STAYED LOW",
      "reveal": [
       0.1,
       0.4
@@ -2034,10 +2034,10 @@
      }
     },
     "label": {
-     "text": "2.5% RECORD LOW",
+     "text": "2.5% \u00b7 STAYED LOW",
      "reveal": [
-      3.821,
-      4.02
+      0.441,
+      0.64
      ],
      "out": 7.76
     },
@@ -2144,12 +2144,12 @@
       },
       {
        "text": "LAND ROSE",
-       "sub": "COLLATERAL UP",
+       "sub": "COLLATERAL ROSE",
        "icon": "bank"
       },
       {
        "text": "LOOP TURNED",
-       "sub": "EACH TIME",
+       "sub": "AGAIN",
        "icon": "bank"
       }
      ],
@@ -2209,7 +2209,7 @@
     "chart": {
      "series": [
       {
-       "name": "JAPAN %",
+       "name": "JAPAN",
        "points": [
         {
          "label": "1985",
@@ -2232,7 +2232,7 @@
        ]
       },
       {
-       "name": "GERMANY %",
+       "name": "GERMANY",
        "points": [
         {
          "label": "1985",
@@ -2243,7 +2243,6 @@
         {
          "label": "1987",
          "value": 2.5,
-         "valueText": "2.5%",
          "claim": "C15"
         },
         {
@@ -2546,6 +2545,13 @@
        "claim": "C16"
       },
       {
+       "x": 1986,
+       "label": "1986",
+       "value": 18701,
+       "valueText": "18,701",
+       "claim": "C16"
+      },
+      {
        "x": 1987,
        "label": "1987",
        "value": 26118,
@@ -2560,7 +2566,7 @@
        "claim": "C16"
       }
      ],
-     "unit": "index",
+     "unit": "",
      "reveal": [
       0.1,
       6.92
@@ -2569,7 +2575,7 @@
     },
     "source": "Nikkei close",
     "title": {
-     "text": "NIKKEI \u00b7 PLAZA TO PEAK",
+     "text": "NIKKEI INDEX \u00b7 PLAZA TO PEAK",
      "reveal": [
       0.1,
       0.4
@@ -2802,14 +2808,14 @@
        "claim": "C20"
       }
      ],
-     "unit": "index",
+     "unit": "",
      "reveal": [
       0.1,
       9.56
      ],
      "out": 11.86
     },
-    "source": "Nikkei close \u00b7 1989-2024",
+    "source": "Nikkei index close \u00b7 1989-2024",
     "title": {
      "text": "34 YEARS TO RECOVER",
      "reveal": [
@@ -3234,9 +3240,9 @@
      "out": 8.56
     }
    },
-   "asset_id": "e31-c109",
+   "asset_id": "e31-c065",
    "asset": {
-    "file": "c109.jpg"
+    "file": "c065.jpg"
    },
    "credit": "Public domain"
   },
@@ -3281,18 +3287,18 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "QUESTION",
+       "text": "THE QUESTION",
        "sub": "THIS CHANNEL",
        "icon": "bank"
       },
       {
        "text": "PRICE OVERSHOT",
-       "sub": "THAN AIMED",
+       "sub": "THE AIM",
        "icon": "bank"
       },
       {
-       "text": "DIFFERENCE",
-       "sub": "WHO PAYS?",
+       "text": "WHO PAYS",
+       "sub": "THE DIFFERENCE",
        "icon": "bank"
       }
      ],

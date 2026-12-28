@@ -162,19 +162,25 @@
     "furniture_px": 188268
    }
   },
-  "e31-c077": {
-   "file": "c077.jpg",
+  "e31-c051": {
+   "file": "c051.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "\u30af\u30ed\u30b9\u30bf\u30ef\u30fc\u524d\u3001\u65b0\u5165\u793e\u54e1\u305f\u3061\u306e\u30b0\u30eb\u30fc\u30d7 \u2014 viewed on labelled pool contact sheet 2026-12-27",
+   "identity_as_read": "Bank of Japan building (80931) \u2014 viewed on labelled pool contact sheet 2026-12-27",
    "narration_line": "E31_05 \u2014 Japan then cut its interest rate to two and a half percent and held it there.",
    "credit": "CC0",
    "content_class": "photograph",
    "license": "CC0",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:%E3%82%AF%E3%83%AD%E3%82%B9%E3%82%BF%E3%83%AF%E3%83%BC%E5%89%8D%E3%80%81%E6%96%B0%E5%85%A5%E7%A4%BE%E5%93%A1%E3%81%9F%E3%81%A1%E3%81%AE%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97.jpg",
-   "subject": "\u30af\u30ed\u30b9\u30bf\u30ef\u30fc\u524d\u3001\u65b0\u5165\u793e\u54e1\u305f\u3061\u306e\u30b0\u30eb\u30fc\u30d7",
-   "sha256": "ed7860dc360fa236b8df941d3c580805ef29a0b8871a0b5cd6b350e5396c7251"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bank_of_Japan_building_(80931).jpg",
+   "subject": "Bank of Japan building (80931)",
+   "sha256": "bac6ae7577221336edf36f21ebfa221446c10a4ad9b15aa2008c34addae8bcd7",
+   "face_none": {
+    "identity_audit_ref": "e31-c051",
+    "checked_by": "e31 fix round visual inspection",
+    "checked_on": "2026-12-26",
+    "note": "engraving/building, no person in frame"
+   }
   },
   "e31-c053": {
    "file": "c053.jpg",
@@ -326,7 +332,7 @@
    "license_provenance": "own work",
    "source_page_url": "own-work",
    "subject": "FIVE CAPITALS \u00b7 ONE HOTEL",
-   "sha256": "ee0f81ec90e0ba2c4a8355aecaacbaf66c5a40b44c39a895398127ce0716be4a"
+   "sha256": "60b3426911977528685fc13e8b1db4e96c494531fe291d9945041906d8157e77"
   },
   "e31-c100": {
    "file": "c100.jpg",
@@ -734,19 +740,19 @@
    "subject": "New York Stock Exchange trading floor on Wall Street, New York, New York LCCN2011634218.ti",
    "sha256": "23982b1e95c917302bcae9c22c50098bb582edf65f9e5d0069bab191a9fdbc70"
   },
-  "e31-c109": {
-   "file": "c109.jpg",
+  "e31-c065": {
+   "file": "c065.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Tokyo Stock Exchange \u2014 viewed on labelled pool contact sheet 2026-12-27",
+   "identity_as_read": "Trading floor, New York Stock Exchange, New York, New York LCCN2011630168.tif \u2014 viewed on labelled pool contact sheet 2026-12-27",
    "narration_line": "E31_65 \u2014 One began with ministers in a hotel, trying to move a price gently.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Tokyo_Stock_Exchange.JPG",
-   "subject": "Tokyo Stock Exchange",
-   "sha256": "56fef99747b12b1608dd3734ce3daa0a59e66d6e7cb42ceba45f3b454588164c"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Trading_floor,_New_York_Stock_Exchange,_New_York,_New_York_LCCN2011630168.tif",
+   "subject": "Trading floor, New York Stock Exchange, New York, New York LCCN2011630168.tif",
+   "sha256": "f5c9ab92c9335d9237efaff7e19ce41df535067fbe70f02409402e66d339d53c"
   }
  }
 }
