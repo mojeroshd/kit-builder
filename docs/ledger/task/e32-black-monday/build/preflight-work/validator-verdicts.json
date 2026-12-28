@@ -1,17 +1,11 @@
 {
  "episode": 32,
- "findings": [
-  {
-   "check_id": "validator.motion_checklist",
-   "kind": "blocking",
-   "text": "E32_43: QuoteCard zone='lower' cannot be validated \u2014 no face box (props.faces.boxes / pool face) and no face_none record; a zone label is not geometry"
-  }
- ],
+ "findings": [],
  "incomplete": [],
- "inputs_sha256": "83f5d40c8ce72f4b2106f0571d52e322ea6bdf46e4461b90b9fee2ce817f3901",
+ "inputs_sha256": "6844b274e4f383d9cdb63e680e648e5693604ab7fd3e074cc95aefec9965f43e",
  "kind": "validator_verdicts",
  "schema": 1,
- "tool_commit": "327d2c90364cb25ff7b6dea3c1c70b5f26229e94",
+ "tool_commit": "6ff60c32993955fbed26446e56516ee569cccf2d",
  "unmapped": [],
  "verdicts": {
   "focal_face.contract_focal_required": "PASS",
@@ -47,7 +41,7 @@
   "validator.mandatory_by_condition": "PASS",
   "validator.mapshot_path_points": "PASS",
   "validator.mechanism_bindings": "PASS",
-  "validator.motion_checklist": "FAIL",
+  "validator.motion_checklist": "PASS",
   "validator.narration_binding": "PASS",
   "validator.narration_coverage_tiling": "PASS",
   "validator.real_backing_rule": "PASS",

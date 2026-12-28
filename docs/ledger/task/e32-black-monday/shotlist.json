@@ -2184,14 +2184,14 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.3
+     "x": 0.45,
+     "y": 0.65
     },
     "camera": {
-     "scaleFrom": 1.11,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.25,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 10,
      "tyTo": 10
     },
@@ -2205,9 +2205,9 @@
      "out": 9.64
     }
    },
-   "asset_id": "e32-greenspan-swearing-1987",
+   "asset_id": "e32-greenspan-gotfryd-1980",
    "asset": {
-    "file": "e32-greenspan-sworn-in-1987-08-11.jpg"
+    "file": "e32-alan-greenspan-1980-gotfryd.jpg"
    },
    "credit": "Public domain"
   },
@@ -2334,13 +2334,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.35
+     "y": 0.3
     },
     "camera": {
-     "scaleFrom": 1.11,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 10,
      "tyTo": 10
     },
@@ -2353,9 +2353,9 @@
      "out": 9.22
     }
    },
-   "asset_id": "e32-greenspan-leffler-1981",
+   "asset_id": "e32-reagan-briefing-1988",
    "asset": {
-    "file": "e32-alan-greenspan-1981-leffler.jpg"
+    "file": "e32-reagan-economic-briefing-1988-02-10.jpg"
    },
    "credit": "Public domain"
   },
@@ -2373,8 +2373,8 @@
    "template": "QuoteCard",
    "props": {
     "focal": {
-     "x": 0.3,
-     "y": 0.3
+     "x": 0.5,
+     "y": 0.05
     },
     "quote": {
      "text": "the payment system would not be allowed to seize",
@@ -2398,13 +2398,13 @@
      "scaleTo": 1.11,
      "txFrom": -3,
      "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 0
+     "tyFrom": 10,
+     "tyTo": 10
     }
    },
-   "asset_id": "e32-reagan-greenspan-nomination-1987",
+   "asset_id": "e32-greenspan-trikosko-1979",
    "asset": {
-    "file": "e32-reagan-greenspan-nomination-1987-06-02.jpg"
+    "file": "e32-alan-greenspan-1979-trikosko.jpg"
    },
    "credit": "Public domain"
   },

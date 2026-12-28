@@ -13446,16 +13446,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.11,
-      "scaleTo": 1,
-      "txFrom": 3,
-      "txTo": -3,
+      "scaleFrom": 1.15,
+      "scaleTo": 1.25,
+      "txFrom": -3,
+      "txTo": 3,
       "tyFrom": 10,
       "tyTo": 10
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.3
+      "x": 0.45,
+      "y": 0.65
      }
     },
     {
@@ -13936,16 +13936,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.11,
-      "scaleTo": 1,
-      "txFrom": 3,
-      "txTo": -3,
+      "scaleFrom": 1,
+      "scaleTo": 1.11,
+      "txFrom": -3,
+      "txTo": 3,
       "tyFrom": 10,
       "tyTo": 10
      },
      "focal": {
       "x": 0.5,
-      "y": 0.35
+      "y": 0.3
      }
     },
     {
@@ -14117,12 +14117,12 @@
       "scaleTo": 1.11,
       "txFrom": -3,
       "txTo": 3,
-      "tyFrom": 0,
-      "tyTo": 0
+      "tyFrom": 10,
+      "tyTo": 10
      },
      "focal": {
-      "x": 0.3,
-      "y": 0.3
+      "x": 0.5,
+      "y": 0.05
      }
     },
     {

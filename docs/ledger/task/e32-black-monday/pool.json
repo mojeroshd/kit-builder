@@ -362,21 +362,21 @@
    "width": 1024,
    "height": 501
   },
-  "e32-greenspan-swearing-1987": {
-   "file": "e32-greenspan-sworn-in-1987-08-11.jpg",
+  "e32-greenspan-gotfryd-1980": {
+   "file": "e32-alan-greenspan-1980-gotfryd.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Greenspan sworn in by VP George Bush, Reagan present, East Room, 1987-08-11 (C42145-20) \u2014 viewed on labelled pool contact sheets 2026-12-28",
+   "identity_as_read": "Alan Greenspan reading, bookshelf, 1980 \u2014 viewed on labelled pool contact sheets 2026-12-28",
    "narration_line": "E32_40 \u2014 Before markets opened that Tuesday, the twentieth of October, Federal Reserve Chairman Alan Greenspan, only about two months into the job, issued a single sentence.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "Public domain (White House Photographic Office, Reagan Library)",
-   "source_page_url": "https://www.reaganlibrary.gov/archives/audiovisual/white-house-photo-collection-galleries/white-house-staff-and-meetings",
-   "subject": "Greenspan sworn in by VP George Bush, Reagan present, East Room, 1987-08-11 (C42145-20)",
-   "sha256": "dbf67975b6ff615cd066a59b853ab9817cd6ab44fab3bc1791f804279940bd9c",
-   "width": 750,
-   "height": 495
+   "license_provenance": "Library of Congress item 2020731004: No known restrictions on publication (Highsmith archive pattern; item page fetch timed out, re-verify)",
+   "source_page_url": "https://www.loc.gov/item/2020731004/",
+   "subject": "Alan Greenspan reading, bookshelf, 1980",
+   "sha256": "18f5070399b7f3d6d1e11d9d640d52a01f057e293079d7423973fe00060df3a1",
+   "width": 694,
+   "height": 1024
   },
   "e32-doc-fed-statement": {
    "file": "doc-fed-statement.jpg",
@@ -459,37 +459,43 @@
     "tool": "measure_text_block/2.11"
    }
   },
-  "e32-greenspan-leffler-1981": {
-   "file": "e32-alan-greenspan-1981-leffler.jpg",
+  "e32-reagan-briefing-1988": {
+   "file": "e32-reagan-economic-briefing-1988-02-10.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Alan Greenspan, Townsend-Greenspan president, 1981 \u2014 viewed on labelled pool contact sheets 2026-12-28",
+   "identity_as_read": "Reagan economic briefing with James Baker III, Greenspan, Beryl Sprinkel, Howard Baker, Oval Office, 1988-02-10 (C45316-14) \u2014 viewed on labelled pool contact sheets 2026-12-28",
    "narration_line": "E32_42 \u2014 The Fed supplied reserves through open market operations and pressed banks to keep lending to securities firms.",
-   "credit": "Public domain",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "Library of Congress item 2026162965: No known restrictions on publication (Highsmith archive pattern; item page fetch timed out, re-verify)",
-   "source_page_url": "https://www.loc.gov/item/2026162965/",
-   "subject": "Alan Greenspan, Townsend-Greenspan president, 1981",
-   "sha256": "4587008af4a9ebd054a17e66a1c11d3b4946dc4d7eaf7cea507fe9c33d88b9b1",
-   "width": 692,
-   "height": 1024
-  },
-  "e32-reagan-greenspan-nomination-1987": {
-   "file": "e32-reagan-greenspan-nomination-1987-06-02.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Reagan announces Greenspan nomination with James Baker III, Greenspan, Paul Volcker, Press Room, 1987-06-02 (C40997-2) \u2014 viewed on labelled pool contact sheets 2026-12-28",
-   "narration_line": "E32_43 \u2014 A statement alone does not pay a margin call, but cash, credit, and a public promise together told firms that the payment system would not be allowed to seize.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "Public domain (White House Photographic Office, Reagan Library)",
    "source_page_url": "https://www.reaganlibrary.gov/archives/audiovisual/white-house-photo-collection-galleries/white-house-staff-and-meetings",
-   "subject": "Reagan announces Greenspan nomination with James Baker III, Greenspan, Paul Volcker, Press Room, 1987-06-02 (C40997-2)",
-   "sha256": "8b9ea4f7376be927fddfaeba88d59280610fe65cf77ff7d180093ca3dda56594",
+   "subject": "Reagan economic briefing with James Baker III, Greenspan, Beryl Sprinkel, Howard Baker, Oval Office, 1988-02-10 (C45316-14)",
+   "sha256": "f11966ee0dad8e399435de70bcee50eca0ac649b86d82aa93c29fbbb2f43482b",
    "width": 750,
-   "height": 498
+   "height": 494
+  },
+  "e32-greenspan-trikosko-1979": {
+   "file": "e32-alan-greenspan-1979-trikosko.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Alan Greenspan head-and-shoulders at microphones, 1979-08-15 \u2014 viewed on labelled pool contact sheets 2026-12-28",
+   "narration_line": "E32_43 \u2014 A statement alone does not pay a margin call, but cash, credit, and a public promise together told firms that the payment system would not be allowed to seize.",
+   "credit": "Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "Library of Congress item 2021638502: No known restrictions on publication (Highsmith archive pattern; item page fetch timed out, re-verify)",
+   "source_page_url": "https://www.loc.gov/item/2021638502/",
+   "subject": "Alan Greenspan head-and-shoulders at microphones, 1979-08-15",
+   "sha256": "64e7a2df87c8c46c8b307753dbd667f6e74113cd685741bc7777b348c8330957",
+   "width": 690,
+   "height": 1024,
+   "face_none": {
+    "identity_audit_ref": "e32-greenspan-trikosko-1979",
+    "checked_by": "e32 visual inspection",
+    "checked_on": "2026-12-28",
+    "note": "portrait plate clear of face"
+   }
   },
   "e32-brady-report-cover": {
    "file": "e32-brady-commission-report-cover-1988.jpg",

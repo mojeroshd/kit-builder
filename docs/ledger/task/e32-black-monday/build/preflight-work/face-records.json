@@ -27,19 +27,36 @@
    "pool_face_record": null,
    "review_band": 0
   },
-  "e32-alan-greenspan-1981-leffler.jpg": {
-   "asset_sha256": "4587008af4a9ebd054a17e66a1c11d3b4946dc4d7eaf7cea507fe9c33d88b9b1",
+  "e32-alan-greenspan-1979-trikosko.jpg": {
+   "asset_sha256": "64e7a2df87c8c46c8b307753dbd667f6e74113cd685741bc7777b348c8330957",
    "detector": "face_overlap/2.11",
    "faces": [
     {
-     "score": 0.9041,
-     "x0": 0.46876,
-     "x1": 0.54715,
-     "y0": 0.30301,
-     "y1": 0.48368
+     "score": 0.923,
+     "x0": 0.444,
+     "x1": 0.56925,
+     "y0": 0.21775,
+     "y1": 0.52301
     }
    ],
-   "file": "e32-alan-greenspan-1981-leffler.jpg",
+   "file": "e32-alan-greenspan-1979-trikosko.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": "face_none",
+   "review_band": 0
+  },
+  "e32-alan-greenspan-1980-gotfryd.jpg": {
+   "asset_sha256": "18f5070399b7f3d6d1e11d9d640d52a01f057e293079d7423973fe00060df3a1",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9337,
+     "x0": 0.44279,
+     "x1": 0.53366,
+     "y0": 0.32694,
+     "y1": 0.54374
+    }
+   ],
+   "file": "e32-alan-greenspan-1980-gotfryd.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": null,
    "review_band": 0
@@ -144,37 +161,6 @@
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "e32-federal-reserve-bank-chicago.jpg",
-   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
-   "pool_face_record": null,
-   "review_band": 0
-  },
-  "e32-greenspan-sworn-in-1987-08-11.jpg": {
-   "asset_sha256": "dbf67975b6ff615cd066a59b853ab9817cd6ab44fab3bc1791f804279940bd9c",
-   "detector": "face_overlap/2.11",
-   "faces": [
-    {
-     "score": 0.9214,
-     "x0": 0.51228,
-     "x1": 0.59033,
-     "y0": 0.21266,
-     "y1": 0.36337
-    },
-    {
-     "score": 0.9178,
-     "x0": 0.76544,
-     "x1": 0.83528,
-     "y0": 0.18074,
-     "y1": 0.30461
-    },
-    {
-     "score": 0.8664,
-     "x0": 0.29424,
-     "x1": 0.37687,
-     "y0": 0.17274,
-     "y1": 0.36349
-    }
-   ],
-   "file": "e32-greenspan-sworn-in-1987-08-11.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": null,
    "review_band": 0
@@ -368,6 +354,79 @@
    "pool_face_record": null,
    "review_band": 37
   },
+  "e32-reagan-economic-briefing-1988-02-10.jpg": {
+   "asset_sha256": "f11966ee0dad8e399435de70bcee50eca0ac649b86d82aa93c29fbbb2f43482b",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9295,
+     "x0": 0.58698,
+     "x1": 0.6123,
+     "y0": 0.28139,
+     "y1": 0.33175
+    },
+    {
+     "score": 0.8814,
+     "x0": 0.77599,
+     "x1": 0.80638,
+     "y0": 0.27124,
+     "y1": 0.32776
+    },
+    {
+     "score": 0.8613,
+     "x0": 0.07495,
+     "x1": 0.10827,
+     "y0": 0.40853,
+     "y1": 0.47451
+    },
+    {
+     "score": 0.85,
+     "x0": 0.21335,
+     "x1": 0.23199,
+     "y0": 0.13822,
+     "y1": 0.17543
+    },
+    {
+     "score": 0.841,
+     "x0": 0.28127,
+     "x1": 0.31119,
+     "y0": 0.36296,
+     "y1": 0.42029
+    },
+    {
+     "score": 0.7983,
+     "x0": 0.85865,
+     "x1": 0.8964,
+     "y0": 0.41664,
+     "y1": 0.48834
+    },
+    {
+     "score": 0.5858,
+     "x0": 0.70186,
+     "x1": 0.74951,
+     "y0": 0.52013,
+     "y1": 0.61187
+    },
+    {
+     "score": 0.5252,
+     "x0": 0.04198,
+     "x1": 0.06703,
+     "y0": 0.09998,
+     "y1": 0.14245
+    },
+    {
+     "score": 0.5146,
+     "x0": 0.93904,
+     "x1": 0.96854,
+     "y0": 0.29666,
+     "y1": 0.35915
+    }
+   ],
+   "file": "e32-reagan-economic-briefing-1988-02-10.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 10
+  },
   "e32-reagan-economic-meeting-1987-10-20.jpg": {
    "asset_sha256": "4b37926f7ae6ff839c5ea552e718819d82bc4248f965fa60647341fb56fa3d6d",
    "detector": "face_overlap/2.11",
@@ -412,44 +471,6 @@
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": null,
    "review_band": 5
-  },
-  "e32-reagan-greenspan-nomination-1987-06-02.jpg": {
-   "asset_sha256": "8b9ea4f7376be927fddfaeba88d59280610fe65cf77ff7d180093ca3dda56594",
-   "detector": "face_overlap/2.11",
-   "faces": [
-    {
-     "score": 0.9381,
-     "x0": 0.46099,
-     "x1": 0.5499,
-     "y0": 0.37132,
-     "y1": 0.54733
-    },
-    {
-     "score": 0.9339,
-     "x0": 0.82069,
-     "x1": 0.90712,
-     "y0": 0.38475,
-     "y1": 0.56286
-    },
-    {
-     "score": 0.9289,
-     "x0": 0.38814,
-     "x1": 0.47713,
-     "y0": 0.27817,
-     "y1": 0.45395
-    },
-    {
-     "score": 0.9287,
-     "x0": 0.04768,
-     "x1": 0.13304,
-     "y0": 0.41093,
-     "y1": 0.58456
-    }
-   ],
-   "file": "e32-reagan-greenspan-nomination-1987-06-02.jpg",
-   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
-   "pool_face_record": null,
-   "review_band": 1
   },
   "e32-treasury-building-aerial.jpg": {
    "asset_sha256": "a8b2cb11ae78ce987ac9d3e3e028b6ae5c7dd15c1ee24e8a23969f4af935f85c",

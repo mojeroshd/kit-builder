@@ -27,7 +27,7 @@ def onset(cue_id, word, shot_start):
 
 assets_dir = RT / "assets"; assets_dir.mkdir(parents=True, exist_ok=True)
 CROPS = {}
-PAD = {"e32-alan-greenspan-1981-leffler.jpg","e32-nyse-floor-intermarket-1979.jpg"}
+PAD = {"e32-alan-greenspan-1981-leffler.jpg","e32-nyse-floor-intermarket-1979.jpg","e32-alan-greenspan-1980-gotfryd.jpg","e32-alan-greenspan-1979-trikosko.jpg"}
 def prep(local):
     src = RT / "pool" / local; dst = assets_dir / local
     im = Image.open(src).convert("RGB")
@@ -40,7 +40,7 @@ def prep(local):
         bg = Image.new("RGB", (1600, 1200), (26,23,18))
         bg.paste(fg, ((1600-fg.width)//2, (1200-fg_h)//2)); im = bg
     if local in PAD and im.width / im.height < 1.5:
-        fg_h = 860 if local in ("c100.jpg","c104.jpg","c103.jpg") else 640; scale = fg_h / im.height
+        fg_h = 770 if "leffler" in local else (800 if "greenspan" in local else 640); scale = fg_h / im.height
         fg = im.resize((int(im.width*scale), fg_h))
         bg = Image.new("RGB", (1600, 900), (26,23,18))
         bg.paste(fg, ((1600-fg.width)//2, (900-fg_h)//2)); im = bg
@@ -145,10 +145,10 @@ add(81,82,"ShareDonut2",None,title="WHAT WAS LEFT",source="Federal Reserve Histo
 add(83,84,"TimelineChart2",None,title="TUESDAY · CASH DUE",source="Federal Reserve History",axis=("1987-10","1987-11"),events=[("1987-10","1987-11","TUESDAY DANGER",83,"Tuesday","Tuesday brought a different danger"),("1987-10","1987-11","QUESTION NO LONGER",84,"question","question was no longer"),("1987-10","1987-11","SHARES WERE WORTH",84,"shares","shares were worth")])
 add(85,86,"TimelineChart2",None,title="PAYMENT · CASH DUE",source="Federal Reserve History",axis=("1987-10","1987-11"),events=[("1987-10","1987-11","WHETHER MACHINERY",85,"whether","whether the machinery"),("1987-10","1987-11","PAYMENT WOULD HOLD",85,"payment","machinery of payment would hold"),("1987-10","1987-11","HUGE LOSSES",86,"Huge","Huge losses"),("1987-10","1987-11","MARGIN CALLS",86,"margin","margin calls"),("1987-10","1987-11","DEMANDS FOR CASH",86,"cash","demands for cash"),("1987-10","1987-11","BET ON RISING PRICES",86,"bet","bet on rising prices")])
 add(87,89,"PhotoCard","e32-federal-reserve-bank-chicago.jpg",title="BANKS HESITATED",sub="TRADING HALTED")
-add(90,90,"PhotoCard","e32-greenspan-sworn-in-1987-08-11.jpg",title="ALAN GREENSPAN",sub="TWO MONTHS INTO THE JOB")
+add(90,90,"PhotoCard","e32-alan-greenspan-1980-gotfryd.jpg",title="ALAN GREENSPAN",sub="TWO MONTHS INTO THE JOB")
 add(91,91,"DocPage","doc-fed-statement.jpg",caption="FED STATEMENT · 20 OCT 1987",passage=[2,7])
-add(92,94,"PhotoCard","e32-alan-greenspan-1981-leffler.jpg",title="BEHIND THE SENTENCE",sub="RESERVES · BANK LENDING")
-add(95,95,"QuoteCard","e32-reagan-greenspan-nomination-1987-06-02.jpg",quote="the payment system would not be allowed to seize",attribution="FED · 20 OCT 1987",sync=(95,"cash"))
+add(92,94,"PhotoCard","e32-reagan-economic-briefing-1988-02-10.jpg",title="BEHIND THE SENTENCE",sub="RESERVES · BANK LENDING")
+add(95,95,"QuoteCard","e32-alan-greenspan-1979-trikosko.jpg",quote="the payment system would not be allowed to seize",attribution="FED · 20 OCT 1987",sync=(95,"cash"))
 add(96,97,"AnimatedLineChart",None,title="DOW · THE REBOUND",source="Federal Reserve History",unit="",
     points=[(0,"16 OCT",2247,"2,247","C02"),(1,"19 OCT",1739,"1,739","C02"),(2,"21 OCT",2028,"2,028","C24")])
 add(98,99,"PhotoCard","e32-brady-commission-report-cover-1988.jpg",title="BRADY REPORT",sub="JANUARY 1988")
@@ -191,7 +191,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     shot={"shot_id":f"E32_{i:02d}","start":start,"end":end,"duration_s":dur,
           "narration":{"cue_id":cue_ids[0],"cue_ids":cue_ids},"template":template,"props":{}}
     sf,st,txf,txt=CAM[i%len(CAM)]
-    FOCAL={9:(0.52,0.05),21:(0.5,0.0),25:(0.5,0.0),27:(0.5,0.0),43:(0.3,0.3),46:(0.7,0.0),1:(0.5,0.0),32:(0.35,0.05),36:(0.5,0.4),40:(0.5,0.3),42:(0.5,0.35),62:(0.5,0.2),54:(0.53,0.20),59:(0.5,0.25),63:(0.5,0.20),64:(0.53,0.20),66:(0.5,0.61)}
+    FOCAL={9:(0.52,0.05),21:(0.5,0.0),25:(0.5,0.0),27:(0.5,0.0),43:(0.5,0.05),46:(0.7,0.0),1:(0.5,0.0),32:(0.35,0.05),36:(0.5,0.4),40:(0.45,0.65),42:(0.5,0.3),62:(0.5,0.2),54:(0.53,0.20),59:(0.5,0.25),63:(0.5,0.20),64:(0.53,0.20),66:(0.5,0.61)}
     fx,fy=FOCAL.get(i,(0.5,0.4))
     if i in (15,54,58): sf,st,txf,txt=1.0,1.11,-3,3
     if i==62: sf,st,txf,txt=1.0,1.11,-3,3
@@ -203,13 +203,14 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     if i in (17,18,20,44,59): camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-4,"txTo":4,"tyFrom":0,"tyTo":0}; fx,fy=0.35,0.25
     if i in (6,38): camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-7,"txTo":7,"tyFrom":0,"tyTo":10}; fx,fy=0.5,0.4
     if i in (19,21): camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-7,"txTo":7,"tyFrom":0,"tyTo":10}; fx,fy=0.5,0.3
-    if i in (5,9,13,14,20,21,22,27,29,37,38,39,41,42,45,50,51): camera={"scaleFrom":1.0,"scaleTo":1.12,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":6}; fx,fy={9:(0.52,0.18),14:(0.62,0.2),27:(0.22,0.2),29:(0.76,0.25),42:(0.5,0.35),5:(0.5,0.15),13:(0.5,0.15),20:(0.5,0.15),41:(0.5,0.15),45:(0.5,0.15),37:(0.5,0.1),38:(0.5,0.15),39:(0.5,0.15),50:(0.5,0.25),51:(0.5,0.15)}.get(i,(0.5,0.25))
+    if i in (5,9,13,14,20,21,22,27,29,37,38,39,41,42,45,50,51): camera={"scaleFrom":1.0,"scaleTo":1.12,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":6}; fx,fy={9:(0.52,0.18),14:(0.62,0.2),27:(0.22,0.2),29:(0.76,0.25),42:(0.5,0.3),5:(0.5,0.15),13:(0.5,0.15),20:(0.5,0.15),41:(0.5,0.15),45:(0.5,0.15),37:(0.5,0.1),38:(0.5,0.15),39:(0.5,0.15),50:(0.5,0.25),51:(0.5,0.15)}.get(i,(0.5,0.25))
     if i==66: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
     if template=="MapShot": camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":6}
     if i in FOCAL: fx,fy=FOCAL[i]
-    if i in (21,25,27,42,46): camera={"scaleFrom":1.11,"scaleTo":1.0,"txFrom":3,"txTo":-3,"tyFrom":10,"tyTo":10}
-    if i==40: camera={"scaleFrom":1.11,"scaleTo":1.0,"txFrom":3,"txTo":-3,"tyFrom":10,"tyTo":10}
-    if i==43: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
+    if i in (21,25,27,46): camera={"scaleFrom":1.11,"scaleTo":1.0,"txFrom":3,"txTo":-3,"tyFrom":10,"tyTo":10}
+    if i==40: camera={"scaleFrom":1.15,"scaleTo":1.25,"txFrom":-3,"txTo":3,"tyFrom":10,"tyTo":10}
+    if i==42: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":10,"tyTo":10}
+    if i==43: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":10,"tyTo":10}
     if asset and (asset.startswith("map-") or asset.startswith("doc-")):
         dst=assets_dir/asset; aid="e32-"+asset[:-4]
         pool[aid]={"file":asset,"verdict":"PASS","audit_verdict":"PASS",
