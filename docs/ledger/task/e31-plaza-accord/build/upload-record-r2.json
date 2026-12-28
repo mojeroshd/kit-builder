@@ -1,0 +1,41 @@
+{
+ "caption_cues_local": 140,
+ "captions": [
+  {
+   "isDraft": false,
+   "language": "en",
+   "name": "English",
+   "status": "serving",
+   "trackKind": "standard"
+  }
+ ],
+ "channelId": "UC60bHFNe0g4hlUEC1dyTdog",
+ "channelTitle": "Time And Ledger",
+ "description": "On a quiet Sunday in 1985, five finance ministers met at Manhattan's Plaza Hotel and issued a short communiqu\u00e9 \u2014 eighteen paragraphs, no exchange-rate target, never the word devalue. Within two years the dollar fell from 240 yen to about 121, roughly halved against the yen, far beyond the private aim. Japan then cut its interest rate to 2.5% and held it there. What followed was one of the largest asset bubbles in Japan's history.\n\nChapters\n00:00 A short communiqu\u00e9\n01:14 The dollar that would not stop\n02:35 Five ministers, one Sunday\n04:03 The overshoot\n05:52 Japan chooses cheap money\n07:06 The bubble\n08:22 What the ledger says\n\nSources: G5 Plaza communiqu\u00e9, 22 September 1985 (G7 archive, University of Toronto); Federal Reserve FEDS 2016-062; Bank of Japan IMES 2000-E-12; FRED DEXJPUS yen series; Nikkei index history.\n\n#PlazaAccord #Japan #FinancialHistory",
+ "duration": "PT10M4S",
+ "link": "https://youtu.be/_2Hrc0z2WxM",
+ "privacy": "private",
+ "publishAt": null,
+ "sha256": "73fb315d29f46900b57290d42af9bd10e56f6e307e63d85999291c85f777ea86",
+ "tags": [
+  "1985",
+  "Bank of Japan",
+  "Japan bubble",
+  "Nikkei",
+  "Plaza Accord",
+  "Plaza Hotel",
+  "Time And Ledger",
+  "dollar",
+  "financial history",
+  "yen"
+ ],
+ "thumbnails": [
+  "default",
+  "medium",
+  "high",
+  "standard",
+  "maxres"
+ ],
+ "title": "The Secret NYC Hotel Deal That Broke Japan's Economy",
+ "video_id": "_2Hrc0z2WxM"
+}
