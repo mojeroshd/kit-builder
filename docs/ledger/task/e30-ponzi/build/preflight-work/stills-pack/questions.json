@@ -1,6 +1,17 @@
 {
  "questions": [
   {
+   "qid": "Q-E30_03",
+   "shot_id": "E30_03",
+   "template": "AreaCompare",
+   "key_still": "E30_03__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "NOTES PROMISED BACK",
+    "values": []
+   }
+  },
+  {
    "qid": "Q-E30_10",
    "shot_id": "E30_10",
    "template": "NumberCard2",
@@ -155,10 +166,21 @@
    }
   },
   {
-   "qid": "Q-E30_57",
-   "shot_id": "E30_57",
+   "qid": "Q-E30_57A",
+   "shot_id": "E30_57A",
    "template": "NumberCard2",
-   "key_still": "E30_57__final.jpg",
+   "key_still": "E30_57A__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$7M",
+    "line": "DEBTS OWED · OR MORE"
+   }
+  },
+  {
+   "qid": "Q-E30_57B",
+   "shot_id": "E30_57B",
+   "template": "NumberCard2",
+   "key_still": "E30_57B__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$61",

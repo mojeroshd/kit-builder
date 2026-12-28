@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-27T14:41:41.872757+00:00",
+ "created": "2026-12-28T01:22:40.390034+00:00",
  "episode": 30,
- "shotlist_sha256": "742436c82ea65e6974f69f7c2741a65e1c95d46d9fd3754cbc27ec17445536e4",
- "data_sha256": "d2b9499b828e3f33dd283989a2139dc1e5f2486905a364bae4afc5dc343787ad",
+ "shotlist_sha256": "9261b1ea58a187552dd7a5b7d2a413e147ccd9ec4e78c920b370a21ab1c593ef",
+ "data_sha256": "4409c1fa9f57451490b57c0037108c5b7af3b0e5a10d349e2d25d1a7cd1ab224",
  "pool_sha256": "09e68a5be5321d74f6ef7822002c863fd700dbb86f68e7fef78317e91c026486",
  "cues_sha256": "937630d3afaceaea46066a915cbc6d8fa903d087f32417357fd58c0fa0c18ebc",
- "manifest_sha256": "a3453802dd37ef987a4b85e20e227552be1c0bfe3e8fbf30e2d17386a5250be3",
- "manifest_540p_sha256": "0a223d7a24ef21a8b1a8c4bac19ecb2e1dcd991758d30063dec078be8045093c",
- "pack_sha256": "c32e91470350209b35d669fcfb34a78dce18883c4428f34c3ea61bb6a7d46407",
+ "manifest_sha256": "0172e19337727810b9e7c2169845dde39458054f383911275fe9601a8d5afcac",
+ "manifest_540p_sha256": "530fd4215a555a11a7e114e510af639b0c9edc78389a7ed8b8e5dae8fa656ba3",
+ "pack_sha256": "760c7598ee0339a838a071cf87ee6b81d200cd1f194c8f495b01bb288089327b",
  "pack_dir": "/home/hatch/workspace/studio-work/kit-wt-e30/docs/ledger/task/e30-ponzi/build/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/kit-wt-e30/runtime/e30/scenes/stills",
  "fps": 30,
@@ -3350,12 +3350,12 @@
  "chart_plate_margin": {
   "margin_px_at_1080": 40,
   "labels_checked": 0,
-  "labels_other_kinds": 60
+  "labels_other_kinds": 58
  },
  "spec_parity": {
   "episode": 30,
   "parity_from_episode": 15,
-  "fields_checked": 412,
+  "fields_checked": 417,
   "divergences": [],
   "status": "PASS"
  },
@@ -3505,7 +3505,7 @@
   {
    "shot_id": "E30_03",
    "key_still": "E30_03__final.jpg",
-   "key_still_sha256": "779c0ec3059bef879a35a1539bde032a5f2e2f3f2bf189254a9b640065b07269",
+   "key_still_sha256": "5ae25853f6307277e185ce8594a7b821e3f1a276a03c7279e85eabcbf4e924ef",
    "frame_in_shot": 172,
    "fps": 30
   },
@@ -3862,7 +3862,7 @@
   {
    "shot_id": "E30_54",
    "key_still": "E30_54__final.jpg",
-   "key_still_sha256": "2d4719340d41eaf55c88017f463118a1bcb193981ceb6041cecfda2c359ea1e6",
+   "key_still_sha256": "e112448064d3d10ac109a5754b192f72a3a8824b344225f2c60b46bf69a443c7",
    "frame_in_shot": 226,
    "fps": 30
   },
@@ -3881,10 +3881,17 @@
    "fps": 30
   },
   {
-   "shot_id": "E30_57",
-   "key_still": "E30_57__final.jpg",
+   "shot_id": "E30_57A",
+   "key_still": "E30_57A__final.jpg",
+   "key_still_sha256": "7ba5afe769a5bef8471e1728e9b75b2f85707a7bc638f3024b2dd9dfc42d0ec4",
+   "frame_in_shot": 114,
+   "fps": 30
+  },
+  {
+   "shot_id": "E30_57B",
+   "key_still": "E30_57B__final.jpg",
    "key_still_sha256": "f0b2bd49f846c2b7ef5a97e2de9e0910a4a1cde1d567863469c68537fe2a6e5f",
-   "frame_in_shot": 246,
+   "frame_in_shot": 131,
    "fps": 30
   },
   {
@@ -12153,7 +12160,7 @@
        "y": 223.09628295898438,
        "w": 564.5552978515625,
        "h": 621.8729858398438,
-       "score": 0.5126076936721802
+       "score": 0.512607753276825
       },
       "stills": 1,
       "corroborated": false,
@@ -18072,7 +18079,18 @@
     "incomplete_reasons": []
    },
    {
-    "shot_id": "E30_57",
+    "shot_id": "E30_57A",
+    "state": "NO_CARRIER",
+    "faces": [],
+    "violations": [],
+    "adjudicated": [],
+    "review_band": [],
+    "glance": [],
+    "cross_check_review": [],
+    "incomplete_reasons": []
+   },
+   {
+    "shot_id": "E30_57B",
     "state": "NO_CARRIER",
     "faces": [],
     "violations": [],
@@ -28095,7 +28113,7 @@
      "y": 223.09628295898438,
      "w": 564.5552978515625,
      "h": 621.8729858398438,
-     "score": 0.5126076936721802
+     "score": 0.512607753276825
     },
     "stills": 1,
     "corroborated": false,
@@ -28110,7 +28128,7 @@
   "plate_lead": {
    "status": "pass",
    "limit_s": 0.3,
-   "checked_pairs": 97,
+   "checked_pairs": 99,
    "worst": {
     "shot_id": "E30_10",
     "plate": "E30_10:value-plate",
@@ -28123,7 +28141,7 @@
   },
   "text_hold": {
    "status": "pass",
-   "checked": 198,
+   "checked": 200,
    "min_margin_s": 0.413,
    "skipped": [],
    "violations": []
@@ -28164,8 +28182,13 @@
      "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
     },
     {
-     "shot_id": "E30_57",
-     "element": "E30_57:value",
+     "shot_id": "E30_57A",
+     "element": "E30_57A:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
+     "shot_id": "E30_57B",
+     "element": "E30_57B:value",
      "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
     },
     {
@@ -28179,8 +28202,8 @@
   "first_reveal": {
    "status": "fail",
    "limit_s": 0.5,
-   "checked_shots": 24,
-   "worst_offset_s": 4.533,
+   "checked_shots": 25,
+   "worst_offset_s": 0.967,
    "violations": [
     {
      "shot_id": "E30_10",
@@ -28192,9 +28215,9 @@
     {
      "shot_id": "E30_27",
      "kind": "first_reveal",
-     "first_text_s": 1.1,
+     "first_text_s": 0.833,
      "limit_s": 0.5,
-     "detail": "shot has no real-image element and its first text lands at 1.10s, past the 0.50s offset"
+     "detail": "shot has no real-image element and its first text lands at 0.83s, past the 0.50s offset"
     },
     {
      "shot_id": "E30_47",
@@ -28206,30 +28229,30 @@
     {
      "shot_id": "E30_48",
      "kind": "first_reveal",
-     "first_text_s": 2.0,
+     "first_text_s": 0.7,
      "limit_s": 0.5,
-     "detail": "shot has no real-image element and its first text lands at 2.00s, past the 0.50s offset"
+     "detail": "shot has no real-image element and its first text lands at 0.70s, past the 0.50s offset"
     },
     {
-     "shot_id": "E30_56",
+     "shot_id": "E30_57A",
      "kind": "first_reveal",
-     "first_text_s": 1.367,
+     "first_text_s": 0.933,
      "limit_s": 0.5,
-     "detail": "shot has no real-image element and its first text lands at 1.37s, past the 0.50s offset"
+     "detail": "shot has no real-image element and its first text lands at 0.93s, past the 0.50s offset"
     },
     {
-     "shot_id": "E30_57",
+     "shot_id": "E30_57B",
      "kind": "first_reveal",
-     "first_text_s": 4.533,
+     "first_text_s": 0.7,
      "limit_s": 0.5,
-     "detail": "shot has no real-image element and its first text lands at 4.53s, past the 0.50s offset"
+     "detail": "shot has no real-image element and its first text lands at 0.70s, past the 0.50s offset"
     },
     {
      "shot_id": "E30_65",
      "kind": "first_reveal",
-     "first_text_s": 2.967,
+     "first_text_s": 0.767,
      "limit_s": 0.5,
-     "detail": "shot has no real-image element and its first text lands at 2.97s, past the 0.50s offset"
+     "detail": "shot has no real-image element and its first text lands at 0.77s, past the 0.50s offset"
     }
    ]
   }
@@ -28261,7 +28284,7 @@
    "pct": 60.156
   },
   "GRAPHICS_ONLY": {
-   "shots": 24,
+   "shots": 25,
    "seconds": 183.9,
    "pct": 33.787
   },
@@ -28269,28 +28292,28 @@
   "text_subject_pct": 0.0,
   "total_seconds": 544.3,
   "template_motion": {
-   "shots": 74,
+   "shots": 75,
    "templates": {
-    "AreaCompare": 7,
+    "AreaCompare": 8,
     "DocPage": 2,
     "KineticStatement": 3,
     "MapShot": 5,
-    "NumberCard2": 7,
+    "NumberCard2": 8,
     "PhotoCard": 31,
     "PhotoFull": 12,
     "QuoteCard": 1,
-    "SlopeChart2": 5,
+    "SlopeChart2": 4,
     "TimelineChart2": 1
    },
-   "slideshow_shots": 8,
-   "slideshow_pct": 10.811,
+   "slideshow_shots": 9,
+   "slideshow_pct": 12.0,
    "slideshow_seconds_pct": 10.638,
    "event_qualified_shots": 3,
    "diagram_qualified_shots": 3,
    "diagram_fake_shots": 0,
    "near_duplicate_diagram_pairs": [],
    "text_on_matte_shots": 3,
-   "text_on_matte_pct": 4.054
+   "text_on_matte_pct": 4.0
   }
  },
  "asr_words_sha256": "459cb3b1d64e8230bc545f0f4cd11fd923631a24887965f1f9ccfae7019d02e7",
@@ -28302,8 +28325,8 @@
  "stills": {
   "dir": "/home/hatch/workspace/studio-work/kit-wt-e30/runtime/e30/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
-  "count": 225,
-  "fingerprint": "74f5afd904f4ec0b9f00ea9bfe0a07c4c4eb4c8b2ffc9cada102443e9cd23561",
+  "count": 228,
+  "fingerprint": "e5b0a12871e6be4dc2240f9768dd59317c699ceddc7546d071654bb8259f64db",
   "files": [
    {
     "name": "E30_01__final.jpg",
@@ -28331,15 +28354,15 @@
    },
    {
     "name": "E30_03__final.jpg",
-    "sha256": "779c0ec3059bef879a35a1539bde032a5f2e2f3f2bf189254a9b640065b07269"
+    "sha256": "5ae25853f6307277e185ce8594a7b821e3f1a276a03c7279e85eabcbf4e924ef"
    },
    {
     "name": "E30_03__mid.jpg",
-    "sha256": "78987e3543de088579f48496e402f4f1f908ce7029a50d2533c2780a752089d2"
+    "sha256": "5ae25853f6307277e185ce8594a7b821e3f1a276a03c7279e85eabcbf4e924ef"
    },
    {
     "name": "E30_03__start.jpg",
-    "sha256": "edb00cab4e02857bac682bf7b40a7054660407d66c06a527c3c4786a2a142555"
+    "sha256": "bbaf4f83d6d7df4a313ade4df5c4ff46958e67d880e8e227d589075ff3c1cb30"
    },
    {
     "name": "E30_04__final.jpg",
@@ -28943,15 +28966,15 @@
    },
    {
     "name": "E30_54__final.jpg",
-    "sha256": "2d4719340d41eaf55c88017f463118a1bcb193981ceb6041cecfda2c359ea1e6"
+    "sha256": "e112448064d3d10ac109a5754b192f72a3a8824b344225f2c60b46bf69a443c7"
    },
    {
     "name": "E30_54__mid.jpg",
-    "sha256": "6adeadbe0e4c14edc3702d531437ded15f887c815adf0138a0cd03d06fc1e176"
+    "sha256": "4bd460fb5153ac7a0ca2b4eb9ec9e3d4d850f4e3e7e4dfae946ddd7b27eda23e"
    },
    {
     "name": "E30_54__start.jpg",
-    "sha256": "22baafa59497258eeec64fe6a5c2e4095bd6746d211b4470393582032e28c36d"
+    "sha256": "89d1f151fbc61996987ca39d753e83cade41805152beb9e45c350abb5de7cef3"
    },
    {
     "name": "E30_55__final.jpg",
@@ -28975,18 +28998,30 @@
    },
    {
     "name": "E30_56__start.jpg",
+    "sha256": "29ed5ee4b2d760277d98ed1fa873bc9e6bd1759687c2382bb105ea61cb62a902"
+   },
+   {
+    "name": "E30_57A__final.jpg",
+    "sha256": "7ba5afe769a5bef8471e1728e9b75b2f85707a7bc638f3024b2dd9dfc42d0ec4"
+   },
+   {
+    "name": "E30_57A__mid.jpg",
+    "sha256": "7ba5afe769a5bef8471e1728e9b75b2f85707a7bc638f3024b2dd9dfc42d0ec4"
+   },
+   {
+    "name": "E30_57A__start.jpg",
     "sha256": "0d369bfb6e07464fbc41edfe06b55b23c5abebbb6864d37c97e8271d2e0e91a2"
    },
    {
-    "name": "E30_57__final.jpg",
+    "name": "E30_57B__final.jpg",
     "sha256": "f0b2bd49f846c2b7ef5a97e2de9e0910a4a1cde1d567863469c68537fe2a6e5f"
    },
    {
-    "name": "E30_57__mid.jpg",
-    "sha256": "0d369bfb6e07464fbc41edfe06b55b23c5abebbb6864d37c97e8271d2e0e91a2"
+    "name": "E30_57B__mid.jpg",
+    "sha256": "f0b2bd49f846c2b7ef5a97e2de9e0910a4a1cde1d567863469c68537fe2a6e5f"
    },
    {
-    "name": "E30_57__start.jpg",
+    "name": "E30_57B__start.jpg",
     "sha256": "0d369bfb6e07464fbc41edfe06b55b23c5abebbb6864d37c97e8271d2e0e91a2"
    },
    {
@@ -29208,7 +29243,7 @@
   ]
  },
  "receipt": {
-  "run_id": "164fe5bb38255a80",
+  "run_id": "26991749658f26fd",
   "tools": {
    "still_preflight.py": "1729081a1d9068fac9d629e862256731627a664f945f2648b6deee23e450d2e6",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -29232,7 +29267,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "82a7ef53c52ffb94282abd900cabf9c923c5eb99",
+   "commit": "6844b7ba24858125ac9966b7f36296635ea419c5",
    "dirty": true
   },
   "exit_status": "complete"
@@ -29246,20 +29281,20 @@
    "window_gates_advisory": {
     "findings": [
      "first_reveal: E30_10: shot has no real-image element and its first text lands at 0.97s, past the 0.50s offset",
-     "first_reveal: E30_27: shot has no real-image element and its first text lands at 1.10s, past the 0.50s offset",
+     "first_reveal: E30_27: shot has no real-image element and its first text lands at 0.83s, past the 0.50s offset",
      "first_reveal: E30_47: shot has no real-image element and its first text lands at 0.70s, past the 0.50s offset",
-     "first_reveal: E30_48: shot has no real-image element and its first text lands at 2.00s, past the 0.50s offset",
-     "first_reveal: E30_56: shot has no real-image element and its first text lands at 1.37s, past the 0.50s offset",
-     "first_reveal: E30_57: shot has no real-image element and its first text lands at 4.53s, past the 0.50s offset",
-     "first_reveal: E30_65: shot has no real-image element and its first text lands at 2.97s, past the 0.50s offset"
+     "first_reveal: E30_48: shot has no real-image element and its first text lands at 0.70s, past the 0.50s offset",
+     "first_reveal: E30_57A: shot has no real-image element and its first text lands at 0.93s, past the 0.50s offset",
+     "first_reveal: E30_57B: shot has no real-image element and its first text lands at 0.70s, past the 0.50s offset",
+     "first_reveal: E30_65: shot has no real-image element and its first text lands at 0.77s, past the 0.50s offset"
     ],
     "count": 7
    }
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "98c9538af47a622dc4099df86790fc07902afeac3f68d535d1f0928b91ea18f0",
- "tool_commit": "82a7ef53c52ffb94282abd900cabf9c923c5eb99",
+ "inputs_sha256": "e66e1759c1085da156c1a69c17579aa6da8b4cec90cd56e02e2297632d7d2c5e",
+ "tool_commit": "6844b7ba24858125ac9966b7f36296635ea419c5",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -29326,5 +29361,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "2a8ea50fd9dfb4bdbb2006387c24466e0c409992290cba2a33b2523f3b416760"
+ "record_sha256": "65f63f46becb2e6ed9cadcefdfe3087a5e1cc5145f4d044a39a72ed492a691ca"
 }

@@ -116,8 +116,8 @@ add(1,1,"PhotoCard","c002.jpg",title="50% IN 45 DAYS",sub="BOSTON · 1920",claim
 add(2,4,"KineticStatement",None,statement="TWO CORRECTIONS FIRST",
     nodes=[("TWO CORRECTIONS","BEFORE IT STANDS"),("HEADLINE NUMBER","TWENTY MILLION"),("NOT COURT COUNT","COURT COUNTED LESS")],
     anchors=[(2,"corrections"),(3,"headline"),(3,"court")],title="THE RECORD, PRECISELY")
-add(5,5,"SlopeChart2",None,title="NOTES PROMISED BACK",source="Cunningham v. Brown",
-    before_label="TAKEN IN",after_label="NOTES DUE",lines=[("TAKEN IN",9.582,"$9.58M",9.582,"$9.58M","C01"),("NOTES DUE",14.374,"$14.37M",14.374,"$14.37M","C01")])
+add(5,5,"AreaCompare",None,title="NOTES PROMISED BACK",source="Cunningham v. Brown",
+    before=("TAKEN IN",9.582,"$9.58M","C01"),after=("NOTES DUE",14.374,"$14.37M","C01"))  # r3: flat SlopeChart replaced
 add(6,6,"PhotoCard","c074.jpg",title="THE LINE ON SCHOOL STREET",sub="JULY 1920 · THEY CHECKED")
 add(7,8,"SlopeChart2",None,title="NEW MONEY, OLD PROMISES",source="Cunningham v. Brown, 265 U.S. 1",
     before_label="PRINCIPAL",after_label="PAID OUT",lines=[("PRINCIPAL",100,"$100",100,"$100","C05"),("PAID OUT",0,"$0",150,"$150","C05")])
@@ -150,7 +150,7 @@ add(41,42,"KineticStatement",None,statement="STAMPS, NOT BANKNOTES",
     nodes=[("STAMPS ONLY","AT THE WINDOW"),("NOT BULK CASH","LIKE BANKNOTES"),("FEW IN THE WORLD","VERY FEW USED")],
     anchors=[(41,"stamps"),(41,"banknotes"),(42,"world")],title="THE PRACTICAL PROBLEM")
 add(43,44,"PhotoCard","c138.jpg",title="SELLING THE STORY",sub="DECEMBER 1919 · BORROWING")
-add(45,46,"NumberCard2",None,value="$150",claim="C05",label="$150 STARTING CAPITAL",sync=(45,"capital"))
+add(45,46,"NumberCard2",None,value="$150",claim="C05",label="$150 STARTING CAPITAL",sync=(45,"starting")  # r3 class-wide: no blank NumberCard hold)
 add(47,48,"AreaCompare",None,title="50% PROFIT IN 45 DAYS",source="Cunningham v. Brown, 265 U.S. 1",
     before=("PRINCIPAL",100,"100%","C05"),after=("PAID BACK",150,"150%","C05"))
 add(49,49,"PhotoCard","c108.jpg",title="SAVINGS BANK · 5% A YEAR",sub="PONZI · 50% IN 45 DAYS")
@@ -176,7 +176,7 @@ add(71,72,"PhotoCard","c015.jpg",title="THE POST TURNED",sub="GROZIER SENT REPOR
 add(73,74,"PhotoCard","c120.jpg",title="CLARENCE BARRON",sub="FINANCIAL WRITER · CONSULTED")
 add(75,75,"PhotoCard","c119.jpg",title="HOW MANY COUPONS?",sub="BARRON ASKED")
 add(76,76,"NumberCard2",None,value="160M",claim="C11",label="160M COUPONS REQUIRED",sync=(76,"one"))
-add(77,78,"NumberCard2",None,value="27K",claim="C11",label="27K COUPONS EXISTED",sync=(77,"actually"))  # twenty-seven token is an untimed alignment hole in the resealed master
+add(77,78,"NumberCard2",None,value="27K",claim="C11",label="27K COUPONS EXISTED",sync=(77,"only"))  # twenty-seven token is an untimed alignment hole in the resealed master
 add(79,80,"PhotoCard","c005.jpg",title="HIS OWN MONEY IN A BANK",sub="ORDINARY BANK INTEREST")
 add(81,82,"TimelineChart2",None,title="26 JULY 1920 · THE CHECK",source="Boston Post, July 1920",
     axis=("1920-07","1920-08"),events=[("1920-07","1920-08","26 JULY · STOP MONEY",81,"stop","stop taking new money"),("1920-07","1920-08","BOOKS TO AUDITOR",82,"books","opened his books to a government auditor")])
@@ -184,11 +184,12 @@ add(83,84,"SlopeChart2",None,title="PAID IN THREE DAYS",source="Smithsonian, In 
     before_label="PAID OUT",after_label="DEBT LEFT",lines=[("PAID OUT",0,"$0",2,"$2M","C12"),("DEBT LEFT",7,"$7M",7,"$7M","C15")])
 add(85,85,"PhotoCard","c116.jpg",title="EMPTYING THE DRAWER",sub="EVERY PAYMENT CALMED ONE")
 add(86,88,"DocPage","c085.jpg",caption="HOPELESSLY INSOLVENT · 1920")
-add(89,90,"PhotoCard","c002.jpg",title="SMILING FOR CAMERAS",sub="ARITHMETIC HAD SURRENDERED")
+add(89,90,"PhotoCard","c002.jpg",title="THE SMILE WAS GONE"  # r3: photo is serious/downcast,sub="ARITHMETIC HAD SURRENDERED")
 # August
 add(91,92,"PhotoCard","c003.jpg",title="ACCOUNT OVERDRAWN",sub="9 AUGUST · CHECKS STOPPED")
-add(93,94,"NumberCard2",None,value="11",label="AUGUST · RECORD PRINTED",claim="C15",sync=(93,"printed"))
-add(95,96,"NumberCard2",None,value="$61",claim="C15",label="COUPONS FOUND",sync=(96,"found"))
+add(93,94,"NumberCard2",None,value="11",label="AUGUST · RECORD PRINTED",claim="C15",sync=(93,"August"))
+add(95,95,"NumberCard2",None,value="$7M",claim="C15",label="DEBTS OWED · OR MORE",sync=(95,"debts"))  # r3: was 4.5s blank
+add(96,96,"NumberCard2",None,value="$61",claim="C15",label="COUPONS FOUND",sync=(96,"found"))
 add(97,97,"PhotoCard","c107.jpg",title="AGAINST MILLIONS",sub="IN PROMISES")
 add(98,99,"PhotoCard","c000.jpg",title="SURRENDERED · 12 AUGUST 1920",sub="CHARGED WITH MAIL FRAUD")
 add(100,101,"AreaCompare",None,title="UNDER 30 CENTS ON THE DOLLAR",source="Smithsonian, In Ponzi We Trust",
@@ -198,7 +199,7 @@ add(103,104,"AreaCompare",None,title="WITHDRAWN BEFORE COLLAPSE",source="Cunning
     before=("TAKEN IN",9.582,"$9.58M","C01"),after=("WITHDRAWN JULY-AUG",6.692,"$6.69M","C17"))
 add(105,106,"PhotoCard","c084.jpg",title="TAFT · 1924",sub="CHIEF JUSTICE TAFT")
 add(107,108,"PhotoCard","c024.jpg",title="TAFT · 1924",sub="EQUALITY IS EQUITY")
-add(109,110,"NumberCard2",None,value="1921",claim="C18",label="PULITZER · PUBLIC SERVICE",sync=(109,"Pulitzer"))
+add(109,110,"NumberCard2",None,value="1921",claim="C18",label="PULITZER · PUBLIC SERVICE",sync=(109,"Boston")  # r3: 1921 enters immediately)
 # Prison, deportation, a name
 add(111,112,"PhotoCard","c013.jpg",title="PLEADED GUILTY · 1920",sub="MAIL FRAUD · FIVE YEARS")
 add(113,116,"PhotoCard","c082.jpg",title="MAIL FRAUD · 3.5 YEARS SERVED",sub="THEN LARCENY 1925 · 7-9 YEARS")
@@ -243,7 +244,7 @@ print("photo",photo,photo/len(P),"nonphoto",nonphoto)
 for t,n in counts.items():
     if t not in ("PhotoCard","PhotoFull"):
         assert n<=(3 if t in ('KineticStatement','TimelineChart2') else 8) and n<=0.25*nonphoto+1e-9,(t,n,nonphoto)
-assert photo/len(P)<=0.70 and len(P)==74
+assert photo/len(P)<=0.70 and len(P)==75
 covered=[]
 for a,b,*_ in P: covered+=list(range(a,b+1))
 assert covered==list(range(1,130)),covered

@@ -1228,7 +1228,7 @@
   },
   {
    "shot_id": "E30_03",
-   "template": "SlopeChart2",
+   "template": "AreaCompare",
    "elements": [
     {
      "id": "E30_03:credit",
@@ -1298,7 +1298,7 @@
      "id": "E30_03:chart",
      "shot_id": "E30_03",
      "kind": "chart",
-     "chartKind": "SlopeChart2",
+     "chartKind": "AreaCompare",
      "bbox": {
       "x": 50,
       "y": 80.66,
@@ -1311,108 +1311,76 @@
      },
      "drawFrames": {
       "from": 3,
-      "to": 104
+      "to": 24
      },
      "geometry": {
-      "lines": [
+      "squares": [
        {
-        "x1": 240.08,
-        "y1": 444.93,
-        "x2": 719.92,
-        "y2": 444.93,
-        "color": "#c9aa73",
-        "w": 2.25
+        "x": 164.63,
+        "y": 145.16,
+        "w": 269.12,
+        "h": 269.12,
+        "color": "#c9aa73"
        },
        {
-        "x1": 240.08,
-        "y1": 138.65,
-        "x2": 719.92,
-        "y2": 138.65,
-        "color": "#b8b0a0",
-        "w": 1.25
+        "x": 465.75,
+        "y": 84.66,
+        "w": 329.62,
+        "h": 329.62,
+        "color": "#5f8a7d"
        }
       ],
       "labels": [
        {
-        "text": "TAKEN IN $9.58M",
-        "x": 50,
-        "y": 433.18,
-        "w": 182.08,
-        "fontKey": "garamond700",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "right",
-        "h": 23.49,
-        "role": "value-label"
-       },
-       {
-        "text": "TAKEN IN $9.58M",
-        "x": 727.92,
-        "y": 433.18,
-        "w": 182.08,
-        "fontKey": "garamond700",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "value-label"
-       },
-       {
-        "text": "NOTES DUE $14.37M",
-        "x": 50,
-        "y": 126.91,
-        "w": 182.08,
-        "fontKey": "garamond700",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "right",
-        "h": 23.49,
-        "role": "value-label"
-       },
-       {
-        "text": "NOTES DUE $14.37M",
-        "x": 727.92,
-        "y": 126.91,
-        "w": 182.08,
-        "fontKey": "garamond700",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "value-label"
-       },
-       {
         "text": "TAKEN IN",
-        "x": 150.67,
-        "y": 80.66,
-        "w": 89.42,
-        "fontKey": "garamond400",
+        "x": 252.2,
+        "y": 419.28,
+        "w": 93.97,
+        "fontKey": "garamond700",
         "size": 18,
-        "color": "#b8b0a0",
+        "color": "#f2ece1",
         "align": "left",
         "h": 23.49,
-        "role": "axis-label"
+        "role": "node-label"
+       },
+       {
+        "text": "$9.58M",
+        "x": 264.08,
+        "y": 444.77,
+        "w": 70.22,
+        "fontKey": "playfair700",
+        "size": 20,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 26.66,
+        "role": "value-label"
        },
        {
         "text": "NOTES DUE",
-        "x": 719.92,
-        "y": 80.66,
-        "w": 104.14,
-        "fontKey": "garamond400",
+        "x": 577.11,
+        "y": 419.28,
+        "w": 106.9,
+        "fontKey": "garamond700",
         "size": 18,
-        "color": "#b8b0a0",
+        "color": "#f2ece1",
         "align": "left",
         "h": 23.49,
-        "role": "axis-label"
+        "role": "node-label"
+       },
+       {
+        "text": "$14.37M",
+        "x": 592.5,
+        "y": 444.77,
+        "w": 76.13,
+        "fontKey": "playfair700",
+        "size": 20,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 26.66,
+        "role": "value-label"
        }
       ],
-      "leaders": [],
-      "axis": {
-       "x1": 240.08,
-       "x2": 719.92,
-       "y0": 112.15,
-       "y1": 471.43
-      }
+      "baseline": 414.28
      }
     }
    ],
@@ -1496,12 +1464,12 @@
      "id": "E30_03:chart:chart-label:1",
      "shot_id": "E30_03",
      "kind": "chart-label",
-     "role": "value-label",
+     "role": "node-label",
      "space": "frame",
      "bbox": {
-      "x": 50,
-      "y": 433.18,
-      "w": 182.08,
+      "x": 252.2,
+      "y": 419.28,
+      "w": 93.97,
       "h": 23.49
      },
      "frames": {
@@ -1517,10 +1485,10 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 727.92,
-      "y": 433.18,
-      "w": 182.08,
-      "h": 23.49
+      "x": 264.08,
+      "y": 444.77,
+      "w": 70.22,
+      "h": 26.66
      },
      "frames": {
       "from": 0,
@@ -1532,12 +1500,12 @@
      "id": "E30_03:chart:chart-label:3",
      "shot_id": "E30_03",
      "kind": "chart-label",
-     "role": "value-label",
+     "role": "node-label",
      "space": "frame",
      "bbox": {
-      "x": 50,
-      "y": 126.91,
-      "w": 182.08,
+      "x": 577.11,
+      "y": 419.28,
+      "w": 106.9,
       "h": 23.49
      },
      "frames": {
@@ -1553,10 +1521,10 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 727.92,
-      "y": 126.91,
-      "w": 182.08,
-      "h": 23.49
+      "x": 592.5,
+      "y": 444.77,
+      "w": 76.13,
+      "h": 26.66
      },
      "frames": {
       "from": 0,
@@ -1565,16 +1533,16 @@
      "basis": "exact"
     },
     {
-     "id": "E30_03:chart:chart-label:5",
+     "id": "E30_03:chart:chart-square:1",
      "shot_id": "E30_03",
-     "kind": "chart-label",
-     "role": "axis-label",
+     "kind": "chart-square",
+     "role": "square",
      "space": "frame",
      "bbox": {
-      "x": 150.67,
-      "y": 80.66,
-      "w": 89.42,
-      "h": 23.49
+      "x": 164.63,
+      "y": 145.16,
+      "w": 269.12,
+      "h": 269.12
      },
      "frames": {
       "from": 0,
@@ -1583,124 +1551,16 @@
      "basis": "exact"
     },
     {
-     "id": "E30_03:chart:chart-label:6",
+     "id": "E30_03:chart:chart-square:2",
      "shot_id": "E30_03",
-     "kind": "chart-label",
-     "role": "axis-label",
+     "kind": "chart-square",
+     "role": "square",
      "space": "frame",
      "bbox": {
-      "x": 719.92,
-      "y": 80.66,
-      "w": 104.14,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 173
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E30_03:chart:chart-line:1",
-     "shot_id": "E30_03",
-     "kind": "chart-line",
-     "role": "series",
-     "space": "frame",
-     "bbox": {
-      "x": 238.08,
-      "y": 442.93,
-      "w": 483.84,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 173
-     },
-     "basis": "padded-extent"
-    },
-    {
-     "id": "E30_03:chart:chart-line:2",
-     "shot_id": "E30_03",
-     "kind": "chart-line",
-     "role": "series",
-     "space": "frame",
-     "bbox": {
-      "x": 238.08,
-      "y": 136.65,
-      "w": 483.84,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 173
-     },
-     "basis": "padded-extent"
-    },
-    {
-     "id": "E30_03:chart:chart-marker:1",
-     "shot_id": "E30_03",
-     "kind": "chart-marker",
-     "role": "marker",
-     "space": "frame",
-     "bbox": {
-      "x": 235.08,
-      "y": 439.93,
-      "w": 10,
-      "h": 10
-     },
-     "frames": {
-      "from": 0,
-      "to": 173
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E30_03:chart:chart-marker:2",
-     "shot_id": "E30_03",
-     "kind": "chart-marker",
-     "role": "marker",
-     "space": "frame",
-     "bbox": {
-      "x": 714.92,
-      "y": 439.93,
-      "w": 10,
-      "h": 10
-     },
-     "frames": {
-      "from": 0,
-      "to": 173
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E30_03:chart:chart-marker:3",
-     "shot_id": "E30_03",
-     "kind": "chart-marker",
-     "role": "marker",
-     "space": "frame",
-     "bbox": {
-      "x": 235.08,
-      "y": 133.65,
-      "w": 10,
-      "h": 10
-     },
-     "frames": {
-      "from": 0,
-      "to": 173
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E30_03:chart:chart-marker:4",
-     "shot_id": "E30_03",
-     "kind": "chart-marker",
-     "role": "marker",
-     "space": "frame",
-     "bbox": {
-      "x": 714.92,
-      "y": 133.65,
-      "w": 10,
-      "h": 10
+      "x": 465.75,
+      "y": 84.66,
+      "w": 329.62,
+      "h": 329.62
      },
      "frames": {
       "from": 0,
@@ -1715,28 +1575,10 @@
      "role": "axis",
      "space": "frame",
      "bbox": {
-      "x": 238.08,
-      "y": 112.15,
-      "w": 4,
-      "h": 359.28
-     },
-     "frames": {
-      "from": 0,
-      "to": 173
-     },
-     "basis": "padded-extent"
-    },
-    {
-     "id": "E30_03:chart:chart-axis:2",
-     "shot_id": "E30_03",
-     "kind": "chart-axis",
-     "role": "axis",
-     "space": "frame",
-     "bbox": {
-      "x": 717.92,
-      "y": 112.15,
-      "w": 4,
-      "h": 359.28
+      "x": 164.63,
+      "y": 412.28,
+      "w": 630.74,
+      "h": 4
      },
      "frames": {
       "from": 0,
@@ -8842,7 +8684,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 28,
+      "from": 21,
       "to": 221
      }
     },
@@ -8862,7 +8704,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 33,
+      "from": 25,
       "to": 221
      }
     },
@@ -8879,7 +8721,7 @@
       "h": 37.49
      },
      "frames": {
-      "from": 28,
+      "from": 21,
       "to": 221
      }
     },
@@ -8899,7 +8741,7 @@
       "h": 23.49
      },
      "frames": {
-      "from": 33,
+      "from": 25,
       "to": 221
      }
     }
@@ -8918,7 +8760,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 28,
+      "from": 21,
       "to": 221
      },
      "basis": "element",
@@ -8937,7 +8779,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 33,
+      "from": 25,
       "to": 221
      },
      "basis": "element",
@@ -8956,7 +8798,7 @@
       "h": 37.49
      },
      "frames": {
-      "from": 28,
+      "from": 21,
       "to": 221
      },
      "basis": "element",
@@ -8975,7 +8817,7 @@
       "h": 23.49
      },
      "frames": {
-      "from": 33,
+      "from": 25,
       "to": 221
      },
      "basis": "element",
@@ -13545,7 +13387,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 55,
+      "from": 16,
       "to": 236
      }
     },
@@ -13565,7 +13407,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 60,
+      "from": 21,
       "to": 236
      }
     },
@@ -13621,7 +13463,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 55,
+      "from": 16,
       "to": 236
      },
      "basis": "element",
@@ -13640,7 +13482,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 60,
+      "from": 21,
       "to": 236
      },
      "basis": "element",
@@ -15352,9 +15194,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 344.54,
+      "x": 353.73,
       "y": 475.51,
-      "w": 270.92,
+      "w": 252.53,
       "h": 32.49
      },
      "frames": {
@@ -15367,14 +15209,14 @@
      "shot_id": "E30_54",
      "kind": "text",
      "role": "caption",
-     "text": "SMILING FOR CAMERAS",
+     "text": "THE SMILE WAS GONE",
      "fontKey": "garamond700",
      "fontSize": 18,
      "plate": true,
      "bbox": {
-      "x": 352.54,
+      "x": 361.73,
       "y": 480.01,
-      "w": 254.92,
+      "w": 236.53,
       "h": 23.49
      },
      "frames": {
@@ -15428,9 +15270,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 344.54,
+      "x": 353.73,
       "y": 475.51,
-      "w": 270.92,
+      "w": 252.53,
       "h": 32.49
      },
      "frames": {
@@ -15447,9 +15289,9 @@
      "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 352.54,
+      "x": 361.73,
       "y": 480.01,
-      "w": 254.92,
+      "w": 236.53,
       "h": 23.49
      },
      "frames": {
@@ -15695,7 +15537,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 36,
+      "from": 0,
       "to": 230
      }
     },
@@ -15715,7 +15557,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 41,
+      "from": 4,
       "to": 230
      }
     },
@@ -15732,7 +15574,7 @@
       "h": 37.49
      },
      "frames": {
-      "from": 36,
+      "from": 0,
       "to": 230
      }
     },
@@ -15752,7 +15594,7 @@
       "h": 23.49
      },
      "frames": {
-      "from": 41,
+      "from": 4,
       "to": 230
      }
     }
@@ -15771,7 +15613,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 36,
+      "from": 0,
       "to": 230
      },
      "basis": "element",
@@ -15790,7 +15632,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 41,
+      "from": 4,
       "to": 230
      },
      "basis": "element",
@@ -15809,7 +15651,7 @@
       "h": 37.49
      },
      "frames": {
-      "from": 36,
+      "from": 0,
       "to": 230
      },
      "basis": "element",
@@ -15828,7 +15670,7 @@
       "h": 23.49
      },
      "frames": {
-      "from": 41,
+      "from": 4,
       "to": 230
      },
      "basis": "element",
@@ -15838,12 +15680,171 @@
    "registration_residuals": []
   },
   {
-   "shot_id": "E30_57",
+   "shot_id": "E30_57A",
    "template": "NumberCard2",
    "elements": [
     {
-     "id": "E30_57:value-plate",
-     "shot_id": "E30_57",
+     "id": "E30_57A:value-plate",
+     "shot_id": "E30_57A",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 386.85,
+      "y": 180.61,
+      "w": 186.3,
+      "h": 113.98
+     },
+     "frames": {
+      "from": 24,
+      "to": 115
+     }
+    },
+    {
+     "id": "E30_57A:value",
+     "shot_id": "E30_57A",
+     "kind": "text",
+     "role": "value",
+     "text": "$7M",
+     "fontKey": "playfair900",
+     "fontSize": 75,
+     "plate": true,
+     "bbox": {
+      "x": 398.85,
+      "y": 187.61,
+      "w": 162.3,
+      "h": 99.98
+     },
+     "frames": {
+      "from": 28,
+      "to": 115
+     }
+    },
+    {
+     "id": "E30_57A:value-label-plate",
+     "shot_id": "E30_57A",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 348.99,
+      "y": 300.59,
+      "w": 262.03,
+      "h": 37.49
+     },
+     "frames": {
+      "from": 24,
+      "to": 115
+     }
+    },
+    {
+     "id": "E30_57A:value-label",
+     "shot_id": "E30_57A",
+     "kind": "text",
+     "role": "value-label",
+     "text": "DEBTS OWED · OR MORE",
+     "fontKey": "garamond400",
+     "fontSize": 18,
+     "plate": true,
+     "bbox": {
+      "x": 360.99,
+      "y": 307.59,
+      "w": 238.03,
+      "h": 23.49
+     },
+     "frames": {
+      "from": 28,
+      "to": 115
+     }
+    }
+   ],
+   "registration": [
+    {
+     "id": "E30_57A:value-plate",
+     "shot_id": "E30_57A",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 386.85,
+      "y": 180.61,
+      "w": 186.3,
+      "h": 113.98
+     },
+     "frames": {
+      "from": 24,
+      "to": 115
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E30_57A:value",
+     "shot_id": "E30_57A",
+     "kind": "text",
+     "role": "value",
+     "space": "frame",
+     "bbox": {
+      "x": 398.85,
+      "y": 187.61,
+      "w": 162.3,
+      "h": 99.98
+     },
+     "frames": {
+      "from": 28,
+      "to": 115
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E30_57A:value-label-plate",
+     "shot_id": "E30_57A",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 348.99,
+      "y": 300.59,
+      "w": 262.03,
+      "h": 37.49
+     },
+     "frames": {
+      "from": 24,
+      "to": 115
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E30_57A:value-label",
+     "shot_id": "E30_57A",
+     "kind": "text",
+     "role": "value-label",
+     "space": "frame",
+     "bbox": {
+      "x": 360.99,
+      "y": 307.59,
+      "w": 238.03,
+      "h": 23.49
+     },
+     "frames": {
+      "from": 28,
+      "to": 115
+     },
+     "basis": "element",
+     "plate": true
+    }
+   ],
+   "registration_residuals": []
+  },
+  {
+   "shot_id": "E30_57B",
+   "template": "NumberCard2",
+   "elements": [
+    {
+     "id": "E30_57B:value-plate",
+     "shot_id": "E30_57B",
      "kind": "plate",
      "plate": true,
      "frosted": true,
@@ -15854,13 +15855,13 @@
       "h": 113.98
      },
      "frames": {
-      "from": 131,
-      "to": 247
+      "from": 16,
+      "to": 132
      }
     },
     {
-     "id": "E30_57:value",
-     "shot_id": "E30_57",
+     "id": "E30_57B:value",
+     "shot_id": "E30_57B",
      "kind": "text",
      "role": "value",
      "text": "$61",
@@ -15874,13 +15875,13 @@
       "h": 99.98
      },
      "frames": {
-      "from": 136,
-      "to": 247
+      "from": 21,
+      "to": 132
      }
     },
     {
-     "id": "E30_57:value-label-plate",
-     "shot_id": "E30_57",
+     "id": "E30_57B:value-label-plate",
+     "shot_id": "E30_57B",
      "kind": "plate",
      "plate": true,
      "frosted": true,
@@ -15891,13 +15892,13 @@
       "h": 37.49
      },
      "frames": {
-      "from": 131,
-      "to": 247
+      "from": 16,
+      "to": 132
      }
     },
     {
-     "id": "E30_57:value-label",
-     "shot_id": "E30_57",
+     "id": "E30_57B:value-label",
+     "shot_id": "E30_57B",
      "kind": "text",
      "role": "value-label",
      "text": "COUPONS FOUND",
@@ -15911,15 +15912,15 @@
       "h": 23.49
      },
      "frames": {
-      "from": 136,
-      "to": 247
+      "from": 21,
+      "to": 132
      }
     }
    ],
    "registration": [
     {
-     "id": "E30_57:value-plate",
-     "shot_id": "E30_57",
+     "id": "E30_57B:value-plate",
+     "shot_id": "E30_57B",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
@@ -15930,15 +15931,15 @@
       "h": 113.98
      },
      "frames": {
-      "from": 131,
-      "to": 247
+      "from": 16,
+      "to": 132
      },
      "basis": "element",
      "plate": true
     },
     {
-     "id": "E30_57:value",
-     "shot_id": "E30_57",
+     "id": "E30_57B:value",
+     "shot_id": "E30_57B",
      "kind": "text",
      "role": "value",
      "space": "frame",
@@ -15949,15 +15950,15 @@
       "h": 99.98
      },
      "frames": {
-      "from": 136,
-      "to": 247
+      "from": 21,
+      "to": 132
      },
      "basis": "element",
      "plate": true
     },
     {
-     "id": "E30_57:value-label-plate",
-     "shot_id": "E30_57",
+     "id": "E30_57B:value-label-plate",
+     "shot_id": "E30_57B",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
@@ -15968,15 +15969,15 @@
       "h": 37.49
      },
      "frames": {
-      "from": 131,
-      "to": 247
+      "from": 16,
+      "to": 132
      },
      "basis": "element",
      "plate": true
     },
     {
-     "id": "E30_57:value-label",
-     "shot_id": "E30_57",
+     "id": "E30_57B:value-label",
+     "shot_id": "E30_57B",
      "kind": "text",
      "role": "value-label",
      "space": "frame",
@@ -15987,8 +15988,8 @@
       "h": 23.49
      },
      "frames": {
-      "from": 136,
-      "to": 247
+      "from": 21,
+      "to": 132
      },
      "basis": "element",
      "plate": true
@@ -17780,7 +17781,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 85,
+      "from": 19,
       "to": 292
      }
     },
@@ -17800,7 +17801,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 89,
+      "from": 23,
       "to": 292
      }
     },
@@ -17856,7 +17857,7 @@
       "h": 113.98
      },
      "frames": {
-      "from": 85,
+      "from": 19,
       "to": 292
      },
      "basis": "element",
@@ -17875,7 +17876,7 @@
       "h": 99.98
      },
      "frames": {
-      "from": 89,
+      "from": 23,
       "to": 292
      },
      "basis": "element",

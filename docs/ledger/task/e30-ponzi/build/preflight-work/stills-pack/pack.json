@@ -1,12 +1,12 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "a3453802dd37ef987a4b85e20e227552be1c0bfe3e8fbf30e2d17386a5250be3",
-  "shotlist_sha256": "742436c82ea65e6974f69f7c2741a65e1c95d46d9fd3754cbc27ec17445536e4",
+  "manifest_sha256": "0172e19337727810b9e7c2169845dde39458054f383911275fe9601a8d5afcac",
+  "shotlist_sha256": "9261b1ea58a187552dd7a5b7d2a413e147ccd9ec4e78c920b370a21ab1c593ef",
   "cues_sha256": "937630d3afaceaea46066a915cbc6d8fa903d087f32417357fd58c0fa0c18ebc",
   "film_sha256": null
  },
- "shots": 75,
+ "shots": 76,
  "shots_detail": [
   {
    "shot_id": "E30_01",
@@ -32,7 +32,7 @@
   },
   {
    "shot_id": "E30_03",
-   "template": "SlopeChart2",
+   "template": "AreaCompare",
    "span": "24.8s\u201330.6s",
    "says": "Against it stood notes promising fourteen million three hundred seventy-four thousand dollars back.",
    "stills": [
@@ -625,14 +625,25 @@
    ]
   },
   {
-   "shot_id": "E30_57",
+   "shot_id": "E30_57A",
    "template": "NumberCard2",
-   "span": "388.2s\u2013396.4s",
-   "says": "Auditors now put his debts at seven million dollars or more. The final audit found about sixty-one dollars' worth of postal coupons.",
+   "span": "388.2s\u2013392.0s",
+   "says": "Auditors now put his debts at seven million dollars or more.",
    "stills": [
-    "E30_57__start.jpg",
-    "E30_57__mid.jpg",
-    "E30_57__final.jpg"
+    "E30_57A__start.jpg",
+    "E30_57A__mid.jpg",
+    "E30_57A__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E30_57B",
+   "template": "NumberCard2",
+   "span": "392.0s\u2013396.4s",
+   "says": "The final audit found about sixty-one dollars' worth of postal coupons.",
+   "stills": [
+    "E30_57B__start.jpg",
+    "E30_57B__mid.jpg",
+    "E30_57B__final.jpg"
    ]
   },
   {
@@ -837,106 +848,110 @@
  "sheets": [
   {
    "file": "sheet-00.jpg",
-   "sha256": "413fdd13db496fa2ab3f8c21818a7193cf3681863b71886da0f67123ee0f0ef9"
+   "sha256": "2d0635878362aa718b6d933ccbb724e7fce5185cb1a241a1039d2c7d1d332ae2"
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "30a3834f21f2afec29464d843b3dde97d9aa77f5890c7980e8e9e0376bb76107"
+   "sha256": "5e678a1647e7d2291659a808181b2ed742ef5822efdf9fa2f714bab9c5731bb8"
   },
   {
    "file": "sheet-02.jpg",
-   "sha256": "d097e57e4ea2ae03aab1ca203080bc95d9a6dc13ef937d3c98bda6c17730b823"
+   "sha256": "6c9967615422dc964d0ef1f3e53c39f22c1f4343b6f76454ab1c72387e0e94af"
   },
   {
    "file": "sheet-03.jpg",
-   "sha256": "d7f3cb3e87a2adaf65ab38693e5f9dcd6aaff8c7ec0312b69b1a2df64c6fcfce"
+   "sha256": "45b28e25b702b4fdf0fecbcebe5d04f09a4962786245c2d9bf3d8e8a0b302df5"
   },
   {
    "file": "sheet-04.jpg",
-   "sha256": "2b63f77d020b071072ac68fe6d2e8164da978da403095f09fe696fb3d554300e"
+   "sha256": "2e93074fc8047e8ce0f7c50d8877b4f6e2603d401a4c91ba28c7f2d387fb5c48"
   },
   {
    "file": "sheet-05.jpg",
-   "sha256": "23cc54f53d154065932b836e8a96d19b3ccc73cb786e8af6542abafd6b314a04"
+   "sha256": "e53b627ab89af3464ebb12acb2fe5b189ef041015bc03652555f367384ca9aff"
   },
   {
    "file": "sheet-06.jpg",
-   "sha256": "956f26da8850f44bbe22e1b5fcbdbc63f76cc6c0198917681fe6bc90ef2fb01a"
+   "sha256": "f817d624fea3c5e477e74c980d0fdaaac2ebd917ca3fb2d5fe88112983395156"
   },
   {
    "file": "sheet-07.jpg",
-   "sha256": "dee01586eaa8c36f870c35a3f4a6687eb483b99365cc4571424c321ccb73f94f"
+   "sha256": "a5baf27ad91d138b5e04572b6b98a28d1912aba7ba6746ef7fda97d210963e12"
   },
   {
    "file": "sheet-08.jpg",
-   "sha256": "03e2267b93203a1fbc6bdb7ce8fd301d7f33757a070c6f4b7f18823e370238ca"
+   "sha256": "f1ef87913df3f0035a254e7ac25e8f336037f9bed9585e7cc40813cfa3aa8d4b"
   },
   {
    "file": "sheet-09.jpg",
-   "sha256": "b25d84761817e131c486cfc44767b4b62daa838a0c1a7e379fa4018e405cb030"
+   "sha256": "90d307f100387f36f946c2cc2f05cde0cb96b39c2b97bf32ef74fbff08fb67a9"
   },
   {
    "file": "sheet-10.jpg",
-   "sha256": "69b05ba3ee7275e61becd20db91cf392dd8d497ad932729385de383b556486af"
+   "sha256": "496416ccb56c1f81d9059836a87b1e892740f8b9ae0816482285776bd6a7ec7a"
   },
   {
    "file": "sheet-11.jpg",
-   "sha256": "6120be569b57557299c32366aa0f62b0733d454b9ae34620d0062b3c6d4fd6a9"
+   "sha256": "97062403ea89b7621fb16f8f980e99e7a8579df9c34288656d412fce43331aa9"
   },
   {
    "file": "sheet-12.jpg",
-   "sha256": "87e86c772f25b46a71a9c0b5bc79fc3c43a4ac32a41c104139cf659a9839d697"
+   "sha256": "93e549aedfb5bf35ee998fc119801d6217df6c4b5cbfdf987681e3976ec39a5a"
   },
   {
    "file": "sheet-13.jpg",
-   "sha256": "2db52c79ac9e5289fb0bca5b2fe07f339dde0386356e039dac70a2086371b3f5"
+   "sha256": "e0d11618b07e685d681eab5e88a3cbcff4782bb74115da4a4dc4e36274425e0c"
   },
   {
    "file": "sheet-14.jpg",
-   "sha256": "b532240cb31811ea1589c5d1d30bd6a58d4abd0a915d7759abba4dce1608dfa2"
+   "sha256": "492999dedb23c87cc4004d263aa4cb19726dd6ceab002aa804cf00fb32217ff5"
   },
   {
    "file": "sheet-15.jpg",
-   "sha256": "d79b3f8ed49068e7c9c1bb82e61cedf3db789f964ec28516ca57447cb0a6da84"
+   "sha256": "6ac0cb77320026d40cc5aa0d66fc616fabb9bf30696cc43f3787b49a753a4678"
   },
   {
    "file": "sheet-16.jpg",
-   "sha256": "1cf53f7204bda0c2360daa3702de132e4622c4a9b53bdb59d00ae2ec47dfeedd"
+   "sha256": "0b089d2165839407e1f5a531ab3face2b841b9050bbd393d096c7a8534cadd52"
   },
   {
    "file": "sheet-17.jpg",
-   "sha256": "d45aea2a5e4bf668c7a1796b6c6bdfc3d9008b0decdc14c984f6119c8273b083"
+   "sha256": "00f9be243882c189eb0a9a17ea05f1369efaaf4b6b001f1ed1d160d4fdcd162a"
   },
   {
    "file": "sheet-18.jpg",
-   "sha256": "ab6b9feecab209ba7334829132aaddf3e71722fde41b4e011f342208e635c3ba"
+   "sha256": "c21f60bc342b7a36e75e65ed3bab430513efac1ca5a4f2e8a772df22ac6a0ac0"
   },
   {
    "file": "sheet-19.jpg",
-   "sha256": "c9fe436d1b6ce939937123748b938a7f200f5c1d2b99aac47f10f43a2e301950"
+   "sha256": "cbf5c9f1ec794f794e10abd5e9abb4660ec5baf9bcc7c9d2cd41d950a0503dc7"
   },
   {
    "file": "sheet-20.jpg",
-   "sha256": "340b6ce4a0ef5001db7694b2d13d4982ead3df431d9c398197788022188751e5"
+   "sha256": "de8339d1f1664650aed4cfdd17108c24b5c51ddf0241d9e2136e58c1abd78773"
   },
   {
    "file": "sheet-21.jpg",
-   "sha256": "d59f19df6567d0bdcf867af5c2f80c53c37fcc8a6e096efa58ef1c009fab2b6b"
+   "sha256": "c27ac65ee9fad9cf487b979ab3d6451ee0709af1fa3471fb1e7d1f265f110251"
   },
   {
    "file": "sheet-22.jpg",
-   "sha256": "02976d34f806ca17f2355437d3500ce50442c2aed2fc45b6a90a218c5af7ceed"
+   "sha256": "6bbef0b67f5bb76c3f225d97bfce2c63da8258c8f42523da4a6b3848ad361445"
   },
   {
    "file": "sheet-23.jpg",
-   "sha256": "ecf90a7b2bc621293fdde798a9741e13a763fdabb7f139c0eb7e9c71b80bc73a"
+   "sha256": "7b872c9e0a802f96c5bee7846e79732bd12b913237759fcd9a43591fe588d0b7"
   },
   {
    "file": "sheet-24.jpg",
-   "sha256": "146fa89baa198694ed419ead2d7f74c8030e3070d8a73d9b88308d624d393348"
+   "sha256": "b1ce6b0065de7b392b7acde20e7f2b9bc6357a1dc08b7299e1177d0937a01eab"
+  },
+  {
+   "file": "sheet-25.jpg",
+   "sha256": "03f6e27cad0f481b316310c5c52653957a43b71546d48fa78e9eb6991a1ea508"
   }
  ],
  "questions_file": "questions.json",
- "questions_sha256": "24818657e129f5bf1218f5cade55af2b0f6e1f56cc0c1f2eb7218c1ea8f40186",
- "questions": 19
+ "questions_sha256": "fbb839623b91699b2a4feccd4559c5b880b783a090474a83c9509934ce434ee7",
+ "questions": 21
 }
