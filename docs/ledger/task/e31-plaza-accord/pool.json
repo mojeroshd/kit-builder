@@ -176,19 +176,19 @@
    "subject": "\u30af\u30ed\u30b9\u30bf\u30ef\u30fc\u524d\u3001\u65b0\u5165\u793e\u54e1\u305f\u3061\u306e\u30b0\u30eb\u30fc\u30d7",
    "sha256": "ed7860dc360fa236b8df941d3c580805ef29a0b8871a0b5cd6b350e5396c7251"
   },
-  "e31-c103": {
-   "file": "c103.jpg",
+  "e31-c053": {
+   "file": "c053.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Series D 10K Yen Bank of Japan note - front \u2014 viewed on labelled pool contact sheet 2026-12-27",
+   "identity_as_read": "1000 Yen banknotes of Japan (Series D) - B \u2014 viewed on labelled pool contact sheet 2026-12-27",
    "narration_line": "E31_06 \u2014 This is the ledger of a hotel meeting, an overshoot, and a choice.",
    "credit": "Public domain",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Series_D_10K_Yen_Bank_of_Japan_note_-_front.jpg",
-   "subject": "Series D 10K Yen Bank of Japan note - front",
-   "sha256": "b2283a22cf9476330897d723a879397c04909d7e00a7d4ad58eed4047e055f36"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:1000_Yen_banknotes_of_Japan_(Series_D)_-_B.JPG",
+   "subject": "1000 Yen banknotes of Japan (Series D) - B",
+   "sha256": "2db8b8f46b3715d75889704dc75908e9b6aed6bd6b07bd9a0c214cb9ccd0507d"
   },
   "e31-c044": {
    "file": "c044.jpg",
@@ -312,7 +312,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:James_A._Baker_III,_U.S._Secretary_of_State_(2380044355)_(cropped).jpg",
    "subject": "James A. Baker III, U.S. Secretary of State (2380044355) (cropped)",
-   "sha256": "1c62bdaf9aeb3938295a48cfac136210dac36f763699c7458aab077ec3c0a2c8"
+   "sha256": "805b7d3ba0237d2ad7cf6c5c627636759fc953079769849b1a687abfdc567579"
   },
   "e31-map-g5": {
    "file": "map-g5.jpg",
@@ -340,7 +340,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Noboru_Takeshita_19871106.jpg",
    "subject": "Noboru Takeshita 19871106",
-   "sha256": "8fbdf9f4b83086e4f74536f6cccf65308211eeed2cc4268190369c9ba0a5a617"
+   "sha256": "7707a34641e14ddcaea77542abd80debd7bb2f3d9c7627fda52c6deb5bac88a8"
   },
   "e31-c055": {
    "file": "c055.jpg",
@@ -482,19 +482,19 @@
    "subject": "Osaka Japan from Kuchu Teien (Floating Garden) atop Umeda Sky building by Don Ramey Logan",
    "sha256": "650ae2217c5c7f7629eb79c3b5295c13f6dccc2e3d122262b8ee4bac5fed41f0"
   },
-  "e31-c053": {
-   "file": "c053.jpg",
+  "e31-c050": {
+   "file": "c050.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "1000 Yen banknotes of Japan (Series D) - B \u2014 viewed on labelled pool contact sheet 2026-12-27",
+   "identity_as_read": "Bank of Japan building (97735) \u2014 viewed on labelled pool contact sheet 2026-12-27",
    "narration_line": "E31_38 \u2014 Over two years, the yen roughly doubled in dollar value, a shock to an export economy.",
-   "credit": "Public domain",
+   "credit": "CC0",
    "content_class": "photograph",
-   "license": "Public domain",
+   "license": "CC0",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:1000_Yen_banknotes_of_Japan_(Series_D)_-_B.JPG",
-   "subject": "1000 Yen banknotes of Japan (Series D) - B",
-   "sha256": "2db8b8f46b3715d75889704dc75908e9b6aed6bd6b07bd9a0c214cb9ccd0507d"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bank_of_Japan_building_(97735).jpg",
+   "subject": "Bank of Japan building (97735)",
+   "sha256": "eac3b7d1fc364a5e50104f90f94a880df6046d3f664ae7e7eb46eb96006a179a"
   },
   "e31-c009": {
    "file": "c009.jpg",
@@ -734,19 +734,19 @@
    "subject": "New York Stock Exchange trading floor on Wall Street, New York, New York LCCN2011634218.ti",
    "sha256": "23982b1e95c917302bcae9c22c50098bb582edf65f9e5d0069bab191a9fdbc70"
   },
-  "e31-c048": {
-   "file": "c048.jpg",
+  "e31-c109": {
+   "file": "c109.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Artefacts at Tokyo Stock Exchange (26110) \u2014 viewed on labelled pool contact sheet 2026-12-27",
+   "identity_as_read": "Tokyo Stock Exchange \u2014 viewed on labelled pool contact sheet 2026-12-27",
    "narration_line": "E31_65 \u2014 One began with ministers in a hotel, trying to move a price gently.",
-   "credit": "CC0",
+   "credit": "Public domain",
    "content_class": "photograph",
-   "license": "CC0",
+   "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Artefacts_at_Tokyo_Stock_Exchange_(26110).jpg",
-   "subject": "Artefacts at Tokyo Stock Exchange (26110)",
-   "sha256": "c5be7a1d3d135b5c8b7a018958172c5f3d7061cfa47e8be7481e2859d9e6e103"
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Tokyo_Stock_Exchange.JPG",
+   "subject": "Tokyo Stock Exchange",
+   "sha256": "56fef99747b12b1608dd3734ce3daa0a59e66d6e7cb42ceba45f3b454588164c"
   }
  }
 }

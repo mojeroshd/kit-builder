@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-28T05:21:23.701539+00:00",
+ "created": "2026-12-28T06:02:27.113173+00:00",
  "episode": 31,
- "shotlist_sha256": "92454c4219360351bc65595862a2715074794ddf728033cb67aa74fc59ac6bac",
- "data_sha256": "545790f1e7407d1d6bf635859efe734d03303548b78ffc2fff751078a5d6b4d2",
- "pool_sha256": "db71f77b97c7b793962f4bc900a2d1d2e9fefc6681f02b32aa2a84a1d72d6302",
+ "shotlist_sha256": "e065b649eaf48e723feb4a473c83ae02ba38cf062036d2ed2059b9db5fffb9e0",
+ "data_sha256": "5a8541e5dad2b13129c48848b88b735b901a961bbecbcde065475531034bfcfe",
+ "pool_sha256": "5eb380ae7bac568ae91e52b5ac28ca05fc7d88214594cf6303991a24c68149c3",
  "cues_sha256": "e06fa39bf4cbb9925708d5757e9176c56217d24907754892e63c75327f336e19",
- "manifest_sha256": "068e5f4c838198944d73ea9c5b82e1dc6ae4725854fc42aedcf08ba76b09ca08",
- "manifest_540p_sha256": "cf3fcf549b8b5435493a5222073e7eed75daa2ce2a6364a43d5fad1c223332e2",
- "pack_sha256": "5fbc9322752d4695ef90d66ad61bd98ef8c9f7de79a5235df6b086116a2cdac0",
+ "manifest_sha256": "b80bd99720848516591448f4511547f4d158374b64350a380f80e50e464ca6b9",
+ "manifest_540p_sha256": "85a8b0c9079dcaf5c19dc0b1b005f294beb8002e2941627cec7ba9f9dee18708",
+ "pack_sha256": "409e206ef1c83061b885632aa075f26ebf179b54286d2a79dc53fba4410d8615",
  "pack_dir": "/home/hatch/workspace/studio-work/kit-wt-e31/docs/ledger/task/e31-plaza-accord/build/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/kit-wt-e31/runtime/e31/scenes/stills",
  "fps": 30,
@@ -23,7 +23,7 @@
   "band_fit": "PASS",
   "face_overlap": "PASS",
   "face_stage": "PASS",
-  "zoom_framing": "FAIL",
+  "zoom_framing": "PASS",
   "endcard": "PASS",
   "chart_plate_margin": "PASS",
   "spec_parity": "PASS",
@@ -694,42 +694,11 @@
    },
    {
     "shot_id": "E31_06",
-    "state": "FAIL",
-    "asset": "c103.jpg",
-    "faces": [
-     {
-      "box": [
-       653.9931813249684,
-       52.26853942871094,
-       139.1058861318262,
-       189.45829803775058
-      ],
-      "source": "detector",
-      "dy": 0.5443325314332497,
-      "end_h_frac": 0.4569682367540403,
-      "start_h_frac": 0.41547872376699685,
-      "asset_share": 0.4154787237669969,
-      "start_shows": [
-       "top",
-       "bottom"
-      ],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [
-       "EYE_TARGET_UNREACHABLE"
-      ],
-      "is_target": true,
-      "recorded": true,
-      "incidental_findings": [],
-      "eye_target_unreachable": true,
-      "reachable_dy": [
-       0.5443325314332497,
-       0.5443325314332497
-      ]
-     }
-    ],
-    "scope_reason": null,
-    "scope_proven": false
+    "state": "OUT_OF_SCOPE",
+    "asset": "c053.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_11",
@@ -794,19 +763,19 @@
    },
    {
     "shot_id": "E31_13",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c028.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_14",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c108.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_15",
@@ -900,38 +869,31 @@
    },
    {
     "shot_id": "E31_19",
-    "state": "FAIL",
+    "state": "PASS",
     "asset": "c104.jpg",
     "faces": [
      {
       "box": [
-       699.4475708007812,
-       222.35726928710938,
-       198.79380798339844,
-       267.25599670410156
+       663.290283203125,
+       140.3110809326172,
+       260.0918884277344,
+       372.72804260253906
       ],
       "source": "detector",
-      "dy": 0.43059016817063495,
-      "end_h_frac": 0.3414611320436519,
-      "start_h_frac": 0.3088291517469618,
-      "asset_share": 0.2969511074490017,
+      "dy": 0.21364142425683752,
+      "end_h_frac": 0.45965239577528744,
+      "start_h_frac": 0.41414226955837674,
+      "asset_share": 0.41414226955837674,
       "start_shows": [
        "top",
        "bottom"
       ],
       "overflow_start_px": 0.0,
       "overflow_end_px": 0.0,
-      "violations": [
-       "EYE_TARGET_UNREACHABLE"
-      ],
+      "violations": [],
       "is_target": true,
       "recorded": true,
-      "incidental_findings": [],
-      "eye_target_unreachable": true,
-      "reachable_dy": [
-       0.43059016817063495,
-       0.43059016817063495
-      ]
+      "incidental_findings": []
      }
     ],
     "scope_reason": null,
@@ -947,38 +909,31 @@
    },
    {
     "shot_id": "E31_21",
-    "state": "FAIL",
+    "state": "PASS",
     "asset": "c100.jpg",
     "faces": [
      {
       "box": [
-       688.1737670898438,
-       234.13095092773438,
-       222.46728515625,
-       272.982051667713
+       642.5485238656624,
+       149.00674438476562,
+       304.13992217925943,
+       385.8289031982422
       ],
       "source": "detector",
-      "dy": 0.4026378929286225,
-      "end_h_frac": 0.3094340536778164,
-      "start_h_frac": 0.3397109976309317,
-      "asset_share": 0.30331339074190333,
+      "dy": 0.1866187631225189,
+      "end_h_frac": 0.4757710778684038,
+      "start_h_frac": 0.4286987813313802,
+      "asset_share": 0.42869878133138023,
       "start_shows": [
        "top",
        "bottom"
       ],
       "overflow_start_px": 0.0,
       "overflow_end_px": 0.0,
-      "violations": [
-       "EYE_TARGET_UNREACHABLE"
-      ],
+      "violations": [],
       "is_target": true,
       "recorded": true,
-      "incidental_findings": [],
-      "eye_target_unreachable": true,
-      "reachable_dy": [
-       0.4026378929286225,
-       0.4026378929286225
-      ]
+      "incidental_findings": []
      }
     ],
     "scope_reason": null,
@@ -986,19 +941,19 @@
    },
    {
     "shot_id": "E31_23",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c055.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_25",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c037.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_26",
@@ -1531,19 +1486,19 @@
    },
    {
     "shot_id": "E31_27",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c047.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_28",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c060.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_32",
@@ -1636,27 +1591,27 @@
    },
    {
     "shot_id": "E31_33",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c105.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_35",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c024.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_36",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c022.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_37",
@@ -1689,67 +1644,67 @@
    },
    {
     "shot_id": "E31_38",
-    "state": "INCOMPLETE",
-    "asset": "c053.jpg",
+    "state": "OUT_OF_SCOPE",
+    "asset": "c050.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_41",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c009.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_44",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c106.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_45",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c013.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_46",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c010.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_47",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c025.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_48",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c035.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_49",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c014.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_52",
@@ -1782,11 +1737,11 @@
    },
    {
     "shot_id": "E31_54",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c046.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_57",
@@ -1928,27 +1883,27 @@
    },
    {
     "shot_id": "E31_59",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c011.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_60",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c034.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_61",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c049.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_62",
@@ -2021,11 +1976,11 @@
    },
    {
     "shot_id": "E31_63",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "c061.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E31_64",
@@ -2358,127 +2313,16 @@
    },
    {
     "shot_id": "E31_65",
-    "state": "FAIL",
-    "asset": "c048.jpg",
-    "faces": [
-     {
-      "box": [
-       288.49831978640566,
-       198.2112297289299,
-       84.21121955640388,
-       120.66370276248816
-      ],
-      "source": "detector",
-      "dy": -0.32360058008887893,
-      "end_h_frac": 0.2987233115752967,
-      "start_h_frac": 0.32853978474934903,
-      "asset_share": 0.2986725315903172,
-      "start_shows": [
-       "top",
-       "bottom"
-      ],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [
-       "EYE_TARGET_UNREACHABLE"
-      ],
-      "is_target": true,
-      "recorded": true,
-      "incidental_findings": [],
-      "eye_target_unreachable": true,
-      "reachable_dy": [
-       -0.32360058008887893,
-       -0.32360058008887893
-      ]
-     },
-     {
-      "box": [
-       165.52846272786456,
-       287.8856475008056,
-       88.12614517982558,
-       97.85471957942048
-      ],
-      "source": "detector",
-      "dy": -1.199472585977872,
-      "end_h_frac": 0.24225583350094215,
-      "start_h_frac": 0.26643611766673897,
-      "asset_share": 0.24221465242430812,
-      "start_shows": [
-       "top"
-      ],
-      "overflow_start_px": 189.43016405766582,
-      "overflow_end_px": 194.89084913308324,
-      "violations": [
-       "FACE_OUT_OF_FRAME",
-       "EYE_OUT_OF_FRAME"
-      ],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     }
-    ],
-    "scope_reason": null,
-    "scope_proven": false
+    "state": "OUT_OF_SCOPE",
+    "asset": "c109.jpg",
+    "faces": [],
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    }
   ],
-  "shots_engaged": 6,
-  "violations": [
-   {
-    "shot_id": "E31_06",
-    "rule": "EYE_TARGET_UNREACHABLE",
-    "dy": 0.5443325314332497,
-    "end_h_frac": 0.4569682367540403,
-    "asset_share": 0.4154787237669969,
-    "overflow_start_px": 0.0,
-    "overflow_end_px": 0.0
-   },
-   {
-    "shot_id": "E31_19",
-    "rule": "EYE_TARGET_UNREACHABLE",
-    "dy": 0.43059016817063495,
-    "end_h_frac": 0.3414611320436519,
-    "asset_share": 0.2969511074490017,
-    "overflow_start_px": 0.0,
-    "overflow_end_px": 0.0
-   },
-   {
-    "shot_id": "E31_21",
-    "rule": "EYE_TARGET_UNREACHABLE",
-    "dy": 0.4026378929286225,
-    "end_h_frac": 0.3094340536778164,
-    "asset_share": 0.30331339074190333,
-    "overflow_start_px": 0.0,
-    "overflow_end_px": 0.0
-   },
-   {
-    "shot_id": "E31_65",
-    "rule": "EYE_TARGET_UNREACHABLE",
-    "dy": -0.32360058008887893,
-    "end_h_frac": 0.2987233115752967,
-    "asset_share": 0.2986725315903172,
-    "overflow_start_px": 0.0,
-    "overflow_end_px": 0.0
-   },
-   {
-    "shot_id": "E31_65",
-    "rule": "FACE_OUT_OF_FRAME",
-    "dy": -1.199472585977872,
-    "end_h_frac": 0.24225583350094215,
-    "asset_share": 0.24221465242430812,
-    "overflow_start_px": 189.43016405766582,
-    "overflow_end_px": 194.89084913308324
-   },
-   {
-    "shot_id": "E31_65",
-    "rule": "EYE_OUT_OF_FRAME",
-    "dy": -1.199472585977872,
-    "end_h_frac": 0.24225583350094215,
-    "asset_share": 0.24221465242430812,
-    "overflow_start_px": 189.43016405766582,
-    "overflow_end_px": 194.89084913308324
-   }
-  ],
-  "status": "FAIL"
+  "shots_engaged": 4,
+  "violations": [],
+  "status": "PASS"
  },
  "validator": {
   "status": "PASS",
@@ -3030,7 +2874,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "ba5fbe8bc612966c9cec81fee9e129100e7825ae386807b9a0382d113172149d",
+  "records_sha256": "55105b644acfaa679e93bad977645c514226aedac0f9bb4026fe02b2b9e7682d",
   "assets": [
    "c001.jpg",
    "c002.jpg",
@@ -3055,8 +2899,8 @@
    "c044.jpg",
    "c046.jpg",
    "c047.jpg",
-   "c048.jpg",
    "c049.jpg",
+   "c050.jpg",
    "c053.jpg",
    "c055.jpg",
    "c057.jpg",
@@ -3067,11 +2911,11 @@
    "c077.jpg",
    "c100.jpg",
    "c102.jpg",
-   "c103.jpg",
    "c104.jpg",
    "c105.jpg",
    "c106.jpg",
    "c108.jpg",
+   "c109.jpg",
    "c110.jpg",
    "doc-communique.jpg",
    "map-g5.jpg"
@@ -3080,7 +2924,7 @@
    "c002.jpg": 1,
    "doc-communique.jpg": 0,
    "c077.jpg": 10,
-   "c103.jpg": 1,
+   "c053.jpg": 0,
    "c044.jpg": 1,
    "c110.jpg": 1,
    "c028.jpg": 0,
@@ -3101,7 +2945,7 @@
    "c024.jpg": 0,
    "c022.jpg": 0,
    "c029.jpg": 1,
-   "c053.jpg": 0,
+   "c050.jpg": 0,
    "c009.jpg": 0,
    "c106.jpg": 0,
    "c013.jpg": 0,
@@ -3119,7 +2963,7 @@
    "c030.jpg": 1,
    "c061.jpg": 0,
    "c063.jpg": 9,
-   "c048.jpg": 0
+   "c109.jpg": 0
   },
   "dispositions": []
  },
@@ -3162,7 +3006,7 @@
   {
    "shot_id": "E31_06",
    "key_still": "E31_06__final.jpg",
-   "key_still_sha256": "570f2009bb4f86381112d42ed74f672932d655dd05e20ddaabd416b5c2148d2f",
+   "key_still_sha256": "a9520bd5e5e05ca0927b1da7894bdad09134dcbb77841a4d2a77346f29d1ed2b",
    "frame_in_shot": 310,
    "fps": 30
   },
@@ -3253,7 +3097,7 @@
   {
    "shot_id": "E31_19",
    "key_still": "E31_19__final.jpg",
-   "key_still_sha256": "44d51feb64419755bf85d1b7272b7bfe47cf6572ee0f763e73d04c97afc592f7",
+   "key_still_sha256": "dde35339e3aba9965ffe204052c4537fab0ae497d9ed135ae26cad687b8cadeb",
    "frame_in_shot": 327,
    "fps": 30
   },
@@ -3267,7 +3111,7 @@
   {
    "shot_id": "E31_21",
    "key_still": "E31_21__final.jpg",
-   "key_still_sha256": "7c3cdba6926ca00b6327c703d29fbe2eafca1d06953948da5dc36af698096b80",
+   "key_still_sha256": "bdc157af74bce5cbb8a951c0521215488d40078aec644bee511dc67757b50cfc",
    "frame_in_shot": 273,
    "fps": 30
   },
@@ -3386,7 +3230,7 @@
   {
    "shot_id": "E31_38",
    "key_still": "E31_38__final.jpg",
-   "key_still_sha256": "2f0914fc1cf33f14177b3af41b0b918e563fcd4c7ff3c725f0c9fde780ec23e6",
+   "key_still_sha256": "7b6fef68593096a9dc23ffc842378fab46566c2c93f5b504bf7dabc8d808df35",
    "frame_in_shot": 277,
    "fps": 30
   },
@@ -3575,7 +3419,7 @@
   {
    "shot_id": "E31_65",
    "key_still": "E31_65__final.jpg",
-   "key_still_sha256": "121bedb95d3274e31faac97f979cafc5f040945b3671d4b0905b49bd28ed60f4",
+   "key_still_sha256": "27a465d586f90c4aa4e7b6ef652574b3b088330c3e47262cc2321107f28b6c0f",
    "frame_in_shot": 256,
    "fps": 30
   },
@@ -6947,189 +6791,11 @@
    },
    {
     "shot_id": "E31_06",
-    "state": "PASS",
-    "faces": [
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 653.99,
-       "y": 52.27,
-       "w": 139.11,
-       "h": 189.46,
-       "score": 0.9291,
-       "landmarks": {
-        "right_eye": [
-         683.01,
-         125.62
-        ],
-        "left_eye": [
-         746.39,
-         124.12
-        ],
-        "nose": [
-         707.21,
-         157.24
-        ],
-        "right_mouth": [
-         690.99,
-         186.32
-        ],
-        "left_mouth": [
-         743.45,
-         184.22
-        ]
-       },
-       "mouth": [
-        [
-         690.99,
-         186.32
-        ],
-        [
-         743.45,
-         184.22
-        ]
-       ]
-      },
-      "review": false,
-      "eye_path": "landmarks",
-      "mouth_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 2.3684210526315788,
-       "focal": [
-        0.82,
-        0.35
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 1258.91,
-        "y": 123.79,
-        "w": 329.46,
-        "h": 448.72
-       },
-       "30": {
-        "x": 1272.36,
-        "y": 119.35,
-        "w": 332.98,
-        "h": 453.51
-       },
-       "60": {
-        "x": 1291.7,
-        "y": 112.95,
-        "w": 338.04,
-        "h": 460.41
-       },
-       "90": {
-        "x": 1310.34,
-        "y": 106.79,
-        "w": 342.92,
-        "h": 467.05
-       },
-       "120": {
-        "x": 1326.32,
-        "y": 101.51,
-        "w": 347.1,
-        "h": 472.74
-       },
-       "150": {
-        "x": 1339.56,
-        "y": 97.13,
-        "w": 350.57,
-        "h": 477.46
-       },
-       "180": {
-        "x": 1350.55,
-        "y": 93.5,
-        "w": 353.44,
-        "h": 481.38
-       },
-       "210": {
-        "x": 1359.88,
-        "y": 90.41,
-        "w": 355.89,
-        "h": 484.71
-       },
-       "240": {
-        "x": 1368.07,
-        "y": 87.71,
-        "w": 358.03,
-        "h": 487.62
-       },
-       "270": {
-        "x": 1375.48,
-        "y": 85.25,
-        "w": 359.97,
-        "h": 490.27
-       },
-       "300": {
-        "x": 1382.4,
-        "y": 82.97,
-        "w": 361.78,
-        "h": 492.73
-       },
-       "311": {
-        "x": 1384.8,
-        "y": 82.17,
-        "w": 362.41,
-        "h": 493.59
-       }
-      },
-      "max_width_px": 362.41,
-      "max_width_frac": 0.18875,
-      "max_width_frame": 311,
-      "max_coverage": 0.0
-     }
-    ],
+    "state": "NO_FACES",
+    "faces": [],
     "violations": [],
     "adjudicated": [],
-    "review_band": [
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 361.12,
-       "y": 119.87,
-       "w": 220.66,
-       "h": 244.04,
-       "score": 0.3834,
-       "landmarks": {
-        "right_eye": [
-         409.49,
-         148.01
-        ],
-        "left_eye": [
-         539.0,
-         145.42
-        ],
-        "nose": [
-         476.62,
-         248.39
-        ],
-        "right_mouth": [
-         419.76,
-         320.28
-        ],
-        "left_mouth": [
-         528.06,
-         319.9
-        ]
-       },
-       "mouth": [
-        [
-         419.76,
-         320.28
-        ],
-        [
-         528.06,
-         319.9
-        ]
-       ]
-      }
-     }
-    ],
+    "review_band": [],
     "glance": [],
     "cross_check_review": [],
     "incomplete_reasons": []
@@ -8368,41 +8034,41 @@
       "carrier": 0,
       "source": "detector",
       "raw": {
-       "x": 699.45,
-       "y": 222.36,
-       "w": 198.79,
-       "h": 267.26,
-       "score": 0.9495,
+       "x": 663.29,
+       "y": 140.31,
+       "w": 260.09,
+       "h": 372.73,
+       "score": 0.9452,
        "landmarks": {
         "right_eye": [
-         755.61,
-         336.27
+         742.72,
+         288.67
         ],
         "left_eye": [
-         843.82,
-         333.58
+         859.44,
+         290.05
         ],
         "nose": [
-         806.22,
-         384.16
+         805.46,
+         359.18
         ],
         "right_mouth": [
-         765.08,
-         422.84
+         746.67,
+         403.26
         ],
         "left_mouth": [
-         840.77,
-         418.99
+         849.06,
+         405.6
         ]
        },
        "mouth": [
         [
-         765.08,
-         422.84
+         746.67,
+         403.26
         ],
         [
-         840.77,
-         418.99
+         849.06,
+         405.6
         ]
        ]
       },
@@ -8414,94 +8080,179 @@
        "cover_scale": 1.2,
        "focal": [
         0.5,
-        0.35
+        0.3
        ]
       },
       "protected": true,
       "violations": [],
       "derived_at": {
        "0": {
-        "x": 776.91,
-        "y": 255.9,
-        "w": 248.09,
-        "h": 333.54
+        "x": 661.55,
+        "y": 168.37,
+        "w": 312.11,
+        "h": 447.27
        },
        "30": {
-        "x": 787.05,
-        "y": 252.91,
-        "w": 250.71,
-        "h": 337.05
+        "x": 686.5,
+        "y": 175.05,
+        "w": 315.53,
+        "h": 452.17
        },
        "60": {
-        "x": 801.83,
-        "y": 248.55,
-        "w": 254.51,
-        "h": 342.16
+        "x": 722.86,
+        "y": 184.79,
+        "w": 320.5,
+        "h": 459.3
        },
        "90": {
-        "x": 816.35,
-        "y": 244.27,
-        "w": 258.25,
-        "h": 347.19
+        "x": 758.58,
+        "y": 194.35,
+        "w": 325.4,
+        "h": 466.31
        },
        "120": {
-        "x": 829.02,
-        "y": 240.54,
-        "w": 261.51,
-        "h": 351.57
+        "x": 789.76,
+        "y": 202.69,
+        "w": 329.66,
+        "h": 472.43
        },
        "150": {
-        "x": 839.65,
-        "y": 237.41,
-        "w": 264.25,
-        "h": 355.25
+        "x": 815.9,
+        "y": 209.69,
+        "w": 333.24,
+        "h": 477.56
        },
        "180": {
-        "x": 848.53,
-        "y": 234.79,
-        "w": 266.53,
-        "h": 358.32
+        "x": 837.74,
+        "y": 215.54,
+        "w": 336.23,
+        "h": 481.84
        },
        "210": {
-        "x": 856.07,
-        "y": 232.56,
-        "w": 268.48,
-        "h": 360.93
+        "x": 856.3,
+        "y": 220.5,
+        "w": 338.77,
+        "h": 485.49
        },
        "240": {
-        "x": 862.66,
-        "y": 230.62,
-        "w": 270.17,
-        "h": 363.21
+        "x": 872.5,
+        "y": 224.84,
+        "w": 340.99,
+        "h": 488.66
        },
        "270": {
-        "x": 868.58,
-        "y": 228.88,
-        "w": 271.7,
-        "h": 365.26
+        "x": 887.07,
+        "y": 228.74,
+        "w": 342.99,
+        "h": 491.52
        },
        "300": {
-        "x": 874.06,
-        "y": 227.26,
-        "w": 273.11,
-        "h": 367.16
+        "x": 900.55,
+        "y": 232.35,
+        "w": 344.83,
+        "h": 494.17
        },
        "328": {
-        "x": 878.84,
-        "y": 225.85,
-        "w": 274.34,
-        "h": 368.81
+        "x": 912.3,
+        "y": 235.49,
+        "w": 346.44,
+        "h": 496.47
        }
       },
-      "max_width_px": 274.34,
-      "max_width_frac": 0.14288,
+      "max_width_px": 346.44,
+      "max_width_frac": 0.18044,
       "max_width_frame": 328,
       "max_coverage": 0.0
      }
     ],
     "violations": [],
     "adjudicated": [],
-    "review_band": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 472.85,
+       "y": -4.55,
+       "w": 58.93,
+       "h": 85.65,
+       "score": 0.4893,
+       "landmarks": {
+        "right_eye": [
+         492.05,
+         27.53
+        ],
+        "left_eye": [
+         504.35,
+         27.25
+        ],
+        "nose": [
+         495.2,
+         43.35
+        ],
+        "right_mouth": [
+         492.94,
+         57.59
+        ],
+        "left_mouth": [
+         500.07,
+         57.18
+        ]
+       },
+       "mouth": [
+        [
+         492.94,
+         57.59
+        ],
+        [
+         500.07,
+         57.18
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 932.68,
+       "y": 438.53,
+       "w": 55.82,
+       "h": 62.33,
+       "score": 0.3781,
+       "landmarks": {
+        "right_eye": [
+         944.17,
+         458.08
+        ],
+        "left_eye": [
+         968.69,
+         457.15
+        ],
+        "nose": [
+         953.28,
+         468.42
+        ],
+        "right_mouth": [
+         947.56,
+         480.67
+        ],
+        "left_mouth": [
+         966.65,
+         478.85
+        ]
+       },
+       "mouth": [
+        [
+         947.56,
+         480.67
+        ],
+        [
+         966.65,
+         478.85
+        ]
+       ]
+      }
+     }
+    ],
     "glance": [],
     "cross_check_review": [],
     "incomplete_reasons": []
@@ -8525,41 +8276,41 @@
       "carrier": 0,
       "source": "detector",
       "raw": {
-       "x": 688.17,
-       "y": 234.13,
-       "w": 222.47,
-       "h": 272.98,
-       "score": 0.9488,
+       "x": 642.55,
+       "y": 149.01,
+       "w": 304.14,
+       "h": 385.83,
+       "score": 0.9458,
        "landmarks": {
         "right_eye": [
-         733.72,
-         339.91
+         711.88,
+         298.76
         ],
         "left_eye": [
-         846.41,
-         340.26
+         864.31,
+         295.33
         ],
         "nose": [
-         780.51,
-         389.58
+         785.04,
+         367.61
         ],
         "right_mouth": [
-         735.33,
-         430.58
+         729.52,
+         416.07
         ],
         "left_mouth": [
-         843.57,
-         431.65
+         860.81,
+         420.26
         ]
        },
        "mouth": [
         [
-         735.33,
-         430.58
+         729.52,
+         416.07
         ],
         [
-         843.57,
-         431.65
+         860.81,
+         420.26
         ]
        ]
       },
@@ -8571,82 +8322,82 @@
        "cover_scale": 1.2,
        "focal": [
         0.5,
-        0.35
+        0.3
        ]
       },
       "protected": true,
       "violations": [],
       "derived_at": {
        "0": {
-        "x": 886.51,
-        "y": 249.87,
-        "w": 299.0,
-        "h": 366.89
+        "x": 636.66,
+        "y": 178.81,
+        "w": 364.97,
+        "h": 462.99
        },
        "30": {
-        "x": 868.77,
-        "y": 253.15,
-        "w": 295.62,
-        "h": 362.74
+        "x": 668.04,
+        "y": 187.45,
+        "w": 370.05,
+        "h": 469.44
        },
        "60": {
-        "x": 844.17,
-        "y": 257.69,
-        "w": 290.93,
-        "h": 357.0
+        "x": 711.56,
+        "y": 199.42,
+        "w": 377.09,
+        "h": 478.38
        },
        "90": {
-        "x": 821.66,
-        "y": 261.85,
-        "w": 286.65,
-        "h": 351.73
+        "x": 751.39,
+        "y": 210.39,
+        "w": 383.54,
+        "h": 486.55
        },
        "120": {
-        "x": 803.15,
-        "y": 265.28,
-        "w": 283.12,
-        "h": 347.41
+        "x": 784.14,
+        "y": 219.4,
+        "w": 388.84,
+        "h": 493.28
        },
        "150": {
-        "x": 788.23,
-        "y": 268.03,
-        "w": 280.28,
-        "h": 343.92
+        "x": 810.54,
+        "y": 226.67,
+        "w": 393.11,
+        "h": 498.7
        },
        "180": {
-        "x": 775.95,
-        "y": 270.3,
-        "w": 277.94,
-        "h": 341.05
+        "x": 832.26,
+        "y": 232.65,
+        "w": 396.63,
+        "h": 503.16
        },
        "210": {
-        "x": 765.45,
-        "y": 272.24,
-        "w": 275.94,
-        "h": 338.6
+        "x": 850.83,
+        "y": 237.76,
+        "w": 399.64,
+        "h": 506.97
        },
        "240": {
-        "x": 756.09,
-        "y": 273.97,
-        "w": 274.16,
-        "h": 336.41
+        "x": 867.4,
+        "y": 242.32,
+        "w": 402.32,
+        "h": 510.38
        },
        "270": {
-        "x": 747.42,
-        "y": 275.57,
-        "w": 272.51,
-        "h": 334.39
+        "x": 882.74,
+        "y": 246.55,
+        "w": 404.8,
+        "h": 513.53
        },
        "274": {
-        "x": 746.32,
-        "y": 275.78,
-        "w": 272.3,
-        "h": 334.13
+        "x": 884.67,
+        "y": 247.08,
+        "w": 405.11,
+        "h": 513.92
        }
       },
-      "max_width_px": 299.0,
-      "max_width_frac": 0.15573,
-      "max_width_frame": 0,
+      "max_width_px": 405.11,
+      "max_width_frac": 0.211,
+      "max_width_frame": 274,
       "max_coverage": 0.0
      }
     ],
@@ -14003,7 +13754,50 @@
     "faces": [],
     "violations": [],
     "adjudicated": [],
-    "review_band": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 486.67,
+       "y": 271.54,
+       "w": 23.65,
+       "h": 29.6,
+       "score": 0.3278,
+       "landmarks": {
+        "right_eye": [
+         493.32,
+         282.74
+        ],
+        "left_eye": [
+         504.5,
+         282.72
+        ],
+        "nose": [
+         498.46,
+         289.67
+        ],
+        "right_mouth": [
+         494.86,
+         295.58
+        ],
+        "left_mouth": [
+         502.13,
+         295.12
+        ]
+       },
+       "mouth": [
+        [
+         494.86,
+         295.58
+        ],
+        [
+         502.13,
+         295.12
+        ]
+       ]
+      }
+     }
+    ],
     "glance": [],
     "cross_check_review": [],
     "incomplete_reasons": []
@@ -18434,462 +18228,49 @@
    },
    {
     "shot_id": "E31_65",
-    "state": "PASS",
-    "faces": [
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 288.5,
-       "y": 198.21,
-       "w": 84.21,
-       "h": 120.66,
-       "score": 0.528,
-       "landmarks": {
-        "right_eye": [
-         342.45,
-         245.63
-        ],
-        "left_eye": [
-         352.74,
-         255.41
-        ],
-        "nose": [
-         355.28,
-         273.47
-        ],
-        "right_mouth": [
-         334.39,
-         288.09
-        ],
-        "left_mouth": [
-         340.03,
-         294.82
-        ]
-       },
-       "mouth": [
-        [
-         334.39,
-         288.09
-        ],
-        [
-         340.03,
-         294.82
-        ]
-       ]
-      },
-      "review": true,
-      "eye_path": "band",
-      "mouth_path": "band",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 2.6732673267326734,
-       "focal": [
-        0.5,
-        0.4
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 172.17,
-        "y": 528.86,
-        "w": 247.63,
-        "h": 354.82
-       },
-       "30": {
-        "x": 166.89,
-        "y": 529.0,
-        "w": 244.53,
-        "h": 350.38
-       },
-       "60": {
-        "x": 159.72,
-        "y": 529.19,
-        "w": 240.32,
-        "h": 344.34
-       },
-       "90": {
-        "x": 153.34,
-        "y": 529.36,
-        "w": 236.57,
-        "h": 338.98
-       },
-       "120": {
-        "x": 148.2,
-        "y": 529.49,
-        "w": 233.56,
-        "h": 334.66
-       },
-       "150": {
-        "x": 144.11,
-        "y": 529.6,
-        "w": 231.15,
-        "h": 331.21
-       },
-       "180": {
-        "x": 140.74,
-        "y": 529.69,
-        "w": 229.18,
-        "h": 328.38
-       },
-       "210": {
-        "x": 137.84,
-        "y": 529.77,
-        "w": 227.47,
-        "h": 325.94
-       },
-       "240": {
-        "x": 135.22,
-        "y": 529.83,
-        "w": 225.93,
-        "h": 323.73
-       },
-       "257": {
-        "x": 133.83,
-        "y": 529.87,
-        "w": 225.12,
-        "h": 322.57
-       }
-      },
-      "max_width_px": 247.63,
-      "max_width_frac": 0.12897,
-      "max_width_frame": 0,
-      "max_coverage": 0.0
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 165.53,
-       "y": 287.89,
-       "w": 88.13,
-       "h": 97.85,
-       "score": 0.5035,
-       "landmarks": {
-        "right_eye": [
-         198.95,
-         322.18
-        ],
-        "left_eye": [
-         226.1,
-         316.57
-        ],
-        "nose": [
-         216.94,
-         339.58
-        ],
-        "right_mouth": [
-         206.83,
-         360.78
-        ],
-        "left_mouth": [
-         230.88,
-         356.52
-        ]
-       },
-       "mouth": [
-        [
-         206.83,
-         360.78
-        ],
-        [
-         230.88,
-         356.52
-        ]
-       ]
-      },
-      "review": true,
-      "eye_path": "landmarks",
-      "mouth_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 2.6732673267326734,
-       "focal": [
-        0.5,
-        0.4
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": -189.43,
-        "y": 792.55,
-        "w": 259.14,
-        "h": 287.75
-       },
-       "30": {
-        "x": -190.18,
-        "y": 789.39,
-        "w": 255.9,
-        "h": 284.14
-       },
-       "60": {
-        "x": -191.21,
-        "y": 785.1,
-        "w": 251.49,
-        "h": 279.25
-       },
-       "90": {
-        "x": -192.12,
-        "y": 781.28,
-        "w": 247.57,
-        "h": 274.9
-       },
-       "120": {
-        "x": -192.85,
-        "y": 778.2,
-        "w": 244.41,
-        "h": 271.4
-       },
-       "150": {
-        "x": -193.43,
-        "y": 775.75,
-        "w": 241.9,
-        "h": 268.6
-       },
-       "180": {
-        "x": -193.91,
-        "y": 773.73,
-        "w": 239.83,
-        "h": 266.31
-       },
-       "210": {
-        "x": -194.33,
-        "y": 772.0,
-        "w": 238.05,
-        "h": 264.33
-       },
-       "240": {
-        "x": -194.7,
-        "y": 770.43,
-        "w": 236.44,
-        "h": 262.54
-       },
-       "257": {
-        "x": -194.9,
-        "y": 769.6,
-        "w": 235.58,
-        "h": 261.59
-       }
-      },
-      "max_width_px": 259.14,
-      "max_width_frac": 0.13497,
-      "max_width_frame": 0,
-      "max_coverage": 0.0153
-     }
-    ],
+    "state": "NO_FACES",
+    "faces": [],
     "violations": [],
     "adjudicated": [],
     "review_band": [
      {
       "carrier": 0,
       "raw": {
-       "x": 1023.83,
-       "y": 262.65,
-       "w": 14.97,
-       "h": 16.29,
-       "score": 0.4722,
+       "x": 1249.75,
+       "y": 775.04,
+       "w": 14.6,
+       "h": 21.67,
+       "score": 0.3852,
        "landmarks": {
         "right_eye": [
-         1028.94,
-         269.53
+         1252.8,
+         784.54
         ],
         "left_eye": [
-         1035.07,
-         269.05
+         1255.39,
+         783.99
         ],
         "nose": [
-         1033.16,
-         272.26
+         1251.72,
+         788.01
         ],
         "right_mouth": [
-         1030.46,
-         273.89
+         1253.87,
+         792.79
         ],
         "left_mouth": [
-         1035.1,
-         274.4
+         1255.77,
+         792.76
         ]
        },
        "mouth": [
         [
-         1030.46,
-         273.89
+         1253.87,
+         792.79
         ],
         [
-         1035.1,
-         274.4
-        ]
-       ]
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 274.21,
-       "y": 274.2,
-       "w": 93.27,
-       "h": 97.03,
-       "score": 0.4718,
-       "landmarks": {
-        "right_eye": [
-         331.25,
-         288.63
-        ],
-        "left_eye": [
-         351.88,
-         294.98
-        ],
-        "nose": [
-         350.89,
-         309.11
-        ],
-        "right_mouth": [
-         323.34,
-         330.07
-        ],
-        "left_mouth": [
-         342.54,
-         336.21
-        ]
-       },
-       "mouth": [
-        [
-         323.34,
-         330.07
-        ],
-        [
-         342.54,
-         336.21
-        ]
-       ]
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 150.47,
-       "y": 178.5,
-       "w": 96.12,
-       "h": 110.55,
-       "score": 0.4701,
-       "landmarks": {
-        "right_eye": [
-         166.87,
-         209.46
-        ],
-        "left_eye": [
-         197.45,
-         215.43
-        ],
-        "nose": [
-         166.42,
-         232.84
-        ],
-        "right_mouth": [
-         162.79,
-         253.99
-        ],
-        "left_mouth": [
-         188.89,
-         259.62
-        ]
-       },
-       "mouth": [
-        [
-         162.79,
-         253.99
-        ],
-        [
-         188.89,
-         259.62
-        ]
-       ]
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 1071.79,
-       "y": 260.73,
-       "w": 15.44,
-       "h": 21.57,
-       "score": 0.4684,
-       "landmarks": {
-        "right_eye": [
-         1076.02,
-         270.07
-        ],
-        "left_eye": [
-         1081.59,
-         270.26
-        ],
-        "nose": [
-         1077.91,
-         274.21
-        ],
-        "right_mouth": [
-         1076.41,
-         274.4
-        ],
-        "left_mouth": [
-         1080.56,
-         278.58
-        ]
-       },
-       "mouth": [
-        [
-         1076.41,
-         274.4
-        ],
-        [
-         1080.56,
-         278.58
-        ]
-       ]
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 1124.62,
-       "y": 243.74,
-       "w": 23.61,
-       "h": 32.62,
-       "score": 0.3087,
-       "landmarks": {
-        "right_eye": [
-         1133.47,
-         251.91
-        ],
-        "left_eye": [
-         1143.43,
-         252.01
-        ],
-        "nose": [
-         1137.19,
-         257.96
-        ],
-        "right_mouth": [
-         1133.91,
-         269.55
-        ],
-        "left_mouth": [
-         1142.23,
-         266.08
-        ]
-       },
-       "mouth": [
-        [
-         1133.91,
-         269.55
-        ],
-        [
-         1142.23,
-         266.08
+         1255.77,
+         792.76
         ]
        ]
       }
@@ -18923,7 +18304,7 @@
    }
   ],
   "shots_checked": 43,
-  "subject_faces": 20,
+  "subject_faces": 17,
   "adjudicated": [],
   "violations": [],
   "review_faces": [
@@ -21336,49 +20717,6 @@
     }
    },
    {
-    "shot_id": "E31_06",
-    "kind": "review_band",
-    "face": {
-     "x": 361.12,
-     "y": 119.87,
-     "w": 220.66,
-     "h": 244.04,
-     "score": 0.3834,
-     "landmarks": {
-      "right_eye": [
-       409.49,
-       148.01
-      ],
-      "left_eye": [
-       539.0,
-       145.42
-      ],
-      "nose": [
-       476.62,
-       248.39
-      ],
-      "right_mouth": [
-       419.76,
-       320.28
-      ],
-      "left_mouth": [
-       528.06,
-       319.9
-      ]
-     },
-     "mouth": [
-      [
-       419.76,
-       320.28
-      ],
-      [
-       528.06,
-       319.9
-      ]
-     ]
-    }
-   },
-   {
     "shot_id": "E31_12",
     "kind": "review_band",
     "face": {
@@ -21976,6 +21314,92 @@
       [
        720.32,
        158.49
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E31_19",
+    "kind": "review_band",
+    "face": {
+     "x": 472.85,
+     "y": -4.55,
+     "w": 58.93,
+     "h": 85.65,
+     "score": 0.4893,
+     "landmarks": {
+      "right_eye": [
+       492.05,
+       27.53
+      ],
+      "left_eye": [
+       504.35,
+       27.25
+      ],
+      "nose": [
+       495.2,
+       43.35
+      ],
+      "right_mouth": [
+       492.94,
+       57.59
+      ],
+      "left_mouth": [
+       500.07,
+       57.18
+      ]
+     },
+     "mouth": [
+      [
+       492.94,
+       57.59
+      ],
+      [
+       500.07,
+       57.18
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E31_19",
+    "kind": "review_band",
+    "face": {
+     "x": 932.68,
+     "y": 438.53,
+     "w": 55.82,
+     "h": 62.33,
+     "score": 0.3781,
+     "landmarks": {
+      "right_eye": [
+       944.17,
+       458.08
+      ],
+      "left_eye": [
+       968.69,
+       457.15
+      ],
+      "nose": [
+       953.28,
+       468.42
+      ],
+      "right_mouth": [
+       947.56,
+       480.67
+      ],
+      "left_mouth": [
+       966.65,
+       478.85
+      ]
+     },
+     "mouth": [
+      [
+       947.56,
+       480.67
+      ],
+      [
+       966.65,
+       478.85
       ]
      ]
     }
@@ -25636,6 +25060,49 @@
     }
    },
    {
+    "shot_id": "E31_38",
+    "kind": "review_band",
+    "face": {
+     "x": 486.67,
+     "y": 271.54,
+     "w": 23.65,
+     "h": 29.6,
+     "score": 0.3278,
+     "landmarks": {
+      "right_eye": [
+       493.32,
+       282.74
+      ],
+      "left_eye": [
+       504.5,
+       282.72
+      ],
+      "nose": [
+       498.46,
+       289.67
+      ],
+      "right_mouth": [
+       494.86,
+       295.58
+      ],
+      "left_mouth": [
+       502.13,
+       295.12
+      ]
+     },
+     "mouth": [
+      [
+       494.86,
+       295.58
+      ],
+      [
+       502.13,
+       295.12
+      ]
+     ]
+    }
+   },
+   {
     "shot_id": "E31_45",
     "kind": "review_band",
     "face": {
@@ -28647,301 +28114,43 @@
    },
    {
     "shot_id": "E31_65",
-    "kind": "marginal",
-    "face": {
-     "x": 288.5,
-     "y": 198.21,
-     "w": 84.21,
-     "h": 120.66,
-     "score": 0.528,
-     "landmarks": {
-      "right_eye": [
-       342.45,
-       245.63
-      ],
-      "left_eye": [
-       352.74,
-       255.41
-      ],
-      "nose": [
-       355.28,
-       273.47
-      ],
-      "right_mouth": [
-       334.39,
-       288.09
-      ],
-      "left_mouth": [
-       340.03,
-       294.82
-      ]
-     },
-     "mouth": [
-      [
-       334.39,
-       288.09
-      ],
-      [
-       340.03,
-       294.82
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E31_65",
-    "kind": "marginal",
-    "face": {
-     "x": 165.53,
-     "y": 287.89,
-     "w": 88.13,
-     "h": 97.85,
-     "score": 0.5035,
-     "landmarks": {
-      "right_eye": [
-       198.95,
-       322.18
-      ],
-      "left_eye": [
-       226.1,
-       316.57
-      ],
-      "nose": [
-       216.94,
-       339.58
-      ],
-      "right_mouth": [
-       206.83,
-       360.78
-      ],
-      "left_mouth": [
-       230.88,
-       356.52
-      ]
-     },
-     "mouth": [
-      [
-       206.83,
-       360.78
-      ],
-      [
-       230.88,
-       356.52
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E31_65",
     "kind": "review_band",
     "face": {
-     "x": 1023.83,
-     "y": 262.65,
-     "w": 14.97,
-     "h": 16.29,
-     "score": 0.4722,
+     "x": 1249.75,
+     "y": 775.04,
+     "w": 14.6,
+     "h": 21.67,
+     "score": 0.3852,
      "landmarks": {
       "right_eye": [
-       1028.94,
-       269.53
+       1252.8,
+       784.54
       ],
       "left_eye": [
-       1035.07,
-       269.05
+       1255.39,
+       783.99
       ],
       "nose": [
-       1033.16,
-       272.26
+       1251.72,
+       788.01
       ],
       "right_mouth": [
-       1030.46,
-       273.89
+       1253.87,
+       792.79
       ],
       "left_mouth": [
-       1035.1,
-       274.4
+       1255.77,
+       792.76
       ]
      },
      "mouth": [
       [
-       1030.46,
-       273.89
+       1253.87,
+       792.79
       ],
       [
-       1035.1,
-       274.4
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E31_65",
-    "kind": "review_band",
-    "face": {
-     "x": 274.21,
-     "y": 274.2,
-     "w": 93.27,
-     "h": 97.03,
-     "score": 0.4718,
-     "landmarks": {
-      "right_eye": [
-       331.25,
-       288.63
-      ],
-      "left_eye": [
-       351.88,
-       294.98
-      ],
-      "nose": [
-       350.89,
-       309.11
-      ],
-      "right_mouth": [
-       323.34,
-       330.07
-      ],
-      "left_mouth": [
-       342.54,
-       336.21
-      ]
-     },
-     "mouth": [
-      [
-       323.34,
-       330.07
-      ],
-      [
-       342.54,
-       336.21
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E31_65",
-    "kind": "review_band",
-    "face": {
-     "x": 150.47,
-     "y": 178.5,
-     "w": 96.12,
-     "h": 110.55,
-     "score": 0.4701,
-     "landmarks": {
-      "right_eye": [
-       166.87,
-       209.46
-      ],
-      "left_eye": [
-       197.45,
-       215.43
-      ],
-      "nose": [
-       166.42,
-       232.84
-      ],
-      "right_mouth": [
-       162.79,
-       253.99
-      ],
-      "left_mouth": [
-       188.89,
-       259.62
-      ]
-     },
-     "mouth": [
-      [
-       162.79,
-       253.99
-      ],
-      [
-       188.89,
-       259.62
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E31_65",
-    "kind": "review_band",
-    "face": {
-     "x": 1071.79,
-     "y": 260.73,
-     "w": 15.44,
-     "h": 21.57,
-     "score": 0.4684,
-     "landmarks": {
-      "right_eye": [
-       1076.02,
-       270.07
-      ],
-      "left_eye": [
-       1081.59,
-       270.26
-      ],
-      "nose": [
-       1077.91,
-       274.21
-      ],
-      "right_mouth": [
-       1076.41,
-       274.4
-      ],
-      "left_mouth": [
-       1080.56,
-       278.58
-      ]
-     },
-     "mouth": [
-      [
-       1076.41,
-       274.4
-      ],
-      [
-       1080.56,
-       278.58
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E31_65",
-    "kind": "review_band",
-    "face": {
-     "x": 1124.62,
-     "y": 243.74,
-     "w": 23.61,
-     "h": 32.62,
-     "score": 0.3087,
-     "landmarks": {
-      "right_eye": [
-       1133.47,
-       251.91
-      ],
-      "left_eye": [
-       1143.43,
-       252.01
-      ],
-      "nose": [
-       1137.19,
-       257.96
-      ],
-      "right_mouth": [
-       1133.91,
-       269.55
-      ],
-      "left_mouth": [
-       1142.23,
-       266.08
-      ]
-     },
-     "mouth": [
-      [
-       1133.91,
-       269.55
-      ],
-      [
-       1142.23,
-       266.08
+       1255.77,
+       792.76
       ]
      ]
     }
@@ -29064,7 +28273,7 @@
   "status": "PASS",
   "finding_count": 0
  },
- "face_adjudications_sha256": "1dba07856d2873f1094f5c383bc21d07d8e222bad8aa38893100c043ad2f8ce3",
+ "face_adjudications_sha256": "890ba528098dcd8f724d9d088f57b9b9b8d3487848042dde03a62c6646f0d9c8",
  "window_gates": {
   "plate_lead": {
    "status": "pass",
@@ -29223,7 +28432,7 @@
   "dir": "/home/hatch/workspace/studio-work/kit-wt-e31/runtime/e31/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 201,
-  "fingerprint": "a77dd94ada3d8b658ba87817ade19639d508581e9cd00f1d05dfead227ea5af4",
+  "fingerprint": "bcf3b452618938dec26e50ed298b8685c0915cd82550e529d68e9778a6b5af9f",
   "files": [
    {
     "name": "E31_01__final.jpg",
@@ -29287,15 +28496,15 @@
    },
    {
     "name": "E31_06__final.jpg",
-    "sha256": "570f2009bb4f86381112d42ed74f672932d655dd05e20ddaabd416b5c2148d2f"
+    "sha256": "a9520bd5e5e05ca0927b1da7894bdad09134dcbb77841a4d2a77346f29d1ed2b"
    },
    {
     "name": "E31_06__mid.jpg",
-    "sha256": "d218b82a1f6cde471f908359ddcda169e096bc9b098e6f881ae7748b89ebb7a8"
+    "sha256": "88841808ce75e3edd8e2253a23d45c147f11486204b51d279fb9b968a89801f0"
    },
    {
     "name": "E31_06__start.jpg",
-    "sha256": "16311550a8e84ad5641ecd6659899425bb1739d9419a83f32daee8550eb8355c"
+    "sha256": "9367f8b365fe0c599ba3f7bd4549b096c7f5bc36a298fe7b312e884e37f71d59"
    },
    {
     "name": "E31_07__final.jpg",
@@ -29443,15 +28652,15 @@
    },
    {
     "name": "E31_19__final.jpg",
-    "sha256": "44d51feb64419755bf85d1b7272b7bfe47cf6572ee0f763e73d04c97afc592f7"
+    "sha256": "dde35339e3aba9965ffe204052c4537fab0ae497d9ed135ae26cad687b8cadeb"
    },
    {
     "name": "E31_19__mid.jpg",
-    "sha256": "1329fe0df683c0266708012e1ee287eb680d195e28c394c1b26ba520e2cc3a16"
+    "sha256": "9b242801c5794a6dd332163571158861a121f36a1414d305c933c2f5f3d7e5bf"
    },
    {
     "name": "E31_19__start.jpg",
-    "sha256": "540f79a1523efb30347d538054102f7f526f65d0d387b2b530be85dccfac049c"
+    "sha256": "d6dc526b757ffc76b4a0b9cb4a54efee9c47cbce25ae3ab097238091872793c0"
    },
    {
     "name": "E31_20__final.jpg",
@@ -29467,15 +28676,15 @@
    },
    {
     "name": "E31_21__final.jpg",
-    "sha256": "7c3cdba6926ca00b6327c703d29fbe2eafca1d06953948da5dc36af698096b80"
+    "sha256": "bdc157af74bce5cbb8a951c0521215488d40078aec644bee511dc67757b50cfc"
    },
    {
     "name": "E31_21__mid.jpg",
-    "sha256": "4bda0b03e5d410beae1ed12a3fc47c5ebe20817e32d0615cdcc47be378a40890"
+    "sha256": "92dc79deef0fe6d0b7a3239dacfb6d722a081cfb99aebf80bf2131a475797414"
    },
    {
     "name": "E31_21__start.jpg",
-    "sha256": "b24388eb20e8dd4051b4db14537eae343535d583f494fb1cee83a16d120cb3bb"
+    "sha256": "a4b6db1fd8a98886e525aadcf710db2982370f585bcbb207e609827d21a16825"
    },
    {
     "name": "E31_22__final.jpg",
@@ -29671,15 +28880,15 @@
    },
    {
     "name": "E31_38__final.jpg",
-    "sha256": "2f0914fc1cf33f14177b3af41b0b918e563fcd4c7ff3c725f0c9fde780ec23e6"
+    "sha256": "7b6fef68593096a9dc23ffc842378fab46566c2c93f5b504bf7dabc8d808df35"
    },
    {
     "name": "E31_38__mid.jpg",
-    "sha256": "37ea1e076720de7137e92286d6e3e25e8b570838318fed1aa9658a9bdabe7357"
+    "sha256": "1cb2e95ee0d395680479dac850c69b24709e497ad1d6708c9535d756cbf9a260"
    },
    {
     "name": "E31_38__start.jpg",
-    "sha256": "252ce7331f021b1395508333bc674d7cbcf53febacf23e21a35614728a185498"
+    "sha256": "af4c209458b64d417041bf79adbb9bd49136d933e4f49c36d9178c54ea31c166"
    },
    {
     "name": "E31_39__final.jpg",
@@ -29995,15 +29204,15 @@
    },
    {
     "name": "E31_65__final.jpg",
-    "sha256": "121bedb95d3274e31faac97f979cafc5f040945b3671d4b0905b49bd28ed60f4"
+    "sha256": "27a465d586f90c4aa4e7b6ef652574b3b088330c3e47262cc2321107f28b6c0f"
    },
    {
     "name": "E31_65__mid.jpg",
-    "sha256": "c948b7c089402c9ce30ffba500c2b570f7e74176cf8036529055d5e38cc5d430"
+    "sha256": "598f90759a8393e7847371c7ab4c32cff19dae50d9640e2690b99a0ef524502d"
    },
    {
     "name": "E31_65__start.jpg",
-    "sha256": "1e6ba06dee47761c6dbf981f9a430434d800efed0f99a544268c30e6554eadee"
+    "sha256": "77d217362c148fe8ef2274d68ec01294ed876eca1fa70cdd8a93b266768f3b4f"
    },
    {
     "name": "E31_66__final.jpg",
@@ -30032,7 +29241,7 @@
   ]
  },
  "receipt": {
-  "run_id": "905301ac1b203ded",
+  "run_id": "957fedaaacbeb4b9",
   "tools": {
    "still_preflight.py": "1729081a1d9068fac9d629e862256731627a664f945f2648b6deee23e450d2e6",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -30056,7 +29265,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "0654966c9f559274ee8268c9d9c359e107fbb843",
+   "commit": "8cd76f4d647dff394f93fde96e30904892be29dd",
    "dirty": true
   },
   "exit_status": "complete"
@@ -30073,23 +29282,12 @@
      "first_reveal: E31_22: shot has no real-image element and its first text lands at 1.23s, past the 0.50s offset"
     ],
     "count": 2
-   },
-   "zoom_framing": {
-    "findings": [
-     "E31_06: rule EYE_TARGET_UNREACHABLE (dy=0.5443325314332497, end_h_frac=0.4569682367540403, asset_share=0.4154787237669969)",
-     "E31_19: rule EYE_TARGET_UNREACHABLE (dy=0.43059016817063495, end_h_frac=0.3414611320436519, asset_share=0.2969511074490017)",
-     "E31_21: rule EYE_TARGET_UNREACHABLE (dy=0.4026378929286225, end_h_frac=0.3094340536778164, asset_share=0.30331339074190333)",
-     "E31_65: rule EYE_TARGET_UNREACHABLE (dy=-0.32360058008887893, end_h_frac=0.2987233115752967, asset_share=0.2986725315903172)",
-     "E31_65: rule FACE_OUT_OF_FRAME (dy=-1.199472585977872, end_h_frac=0.24225583350094215, asset_share=0.24221465242430812)",
-     "E31_65: rule EYE_OUT_OF_FRAME (dy=-1.199472585977872, end_h_frac=0.24225583350094215, asset_share=0.24221465242430812)"
-    ],
-    "count": 6
    }
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "d2a87c4794bce6a7b995cedb72dd89f03bfe57bf05b438f90bfc9b08df8516ed",
- "tool_commit": "0654966c9f559274ee8268c9d9c359e107fbb843",
+ "inputs_sha256": "1915163d68da8ff7e9f7b052c7c8cda7c992e8c1742f1ee3bf52ecc9483828ba",
+ "tool_commit": "8cd76f4d647dff394f93fde96e30904892be29dd",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -30105,7 +29303,7 @@
   "preflight.stills_pack": "PASS",
   "preflight.band_fit": "PASS",
   "layer.face_overlap": "PASS",
-  "layer.zoom_framing": "FAIL",
+  "layer.zoom_framing": "PASS",
   "preflight.endcard": "PASS",
   "preflight.audio_denylist": "PASS",
   "preflight.missing_narration": "PASS",
@@ -30156,5 +29354,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "673de375cda55703bd75d25e0259cee7074c17d8fe10204c40fa6daa7dc2aad7"
+ "record_sha256": "7303e297c1b0bd92eac2f5c26f01bc1f0f8cc23afdff2b983a6c801902976390"
 }

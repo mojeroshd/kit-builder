@@ -38,9 +38,9 @@ CROPS = {  # viewed on pool contact sheets
  "c124.jpg": (0.03, 0.06, 0.97, 0.94), "c046.jpg": (0.03, 0.02, 0.97, 0.98),
  "c047.jpg": (0.03, 0.02, 0.97, 0.98), "c017.jpg": (0.03, 0.02, 0.97, 0.98),
  "c114.jpg": (0.05, 0.03, 0.95, 0.97), "c036.jpg": (0.02, 0.02, 0.98, 0.98),
- "c020.jpg": (0.03, 0.02, 0.97, 0.98), "c130.jpg": (0.02, 0.38, 0.98, 0.98), "c149.jpg": (0.0,0.0,1.0,0.88), "c150.jpg": (0.0,0.0,1.0,0.45), "c145.jpg": (0.0,0.04,1.0,0.96), "c048.jpg": (0.05,0.03,0.95,0.45), "c151.jpg": (0.0,0.0,1.0,0.50), "c147.jpg": (0.0,0.18,1.0,0.82), "c116.jpg": (0.05,0.03,0.95,0.55), "c066.jpg": (0.03,0.03,0.97,0.97), "c003.jpg": (0.03,0.03,0.97,0.97), "c045.jpg": (0.25,0.0,0.85,0.70), "c024.jpg": (0.03,0.02,0.97,0.98), "c148.jpg": (0.25,0.0,0.85,0.75), "c015.jpg": (0.02,0.02,0.96,0.98),
+ "c020.jpg": (0.03, 0.02, 0.97, 0.98), "c130.jpg": (0.02, 0.38, 0.98, 0.98), "c149.jpg": (0.0,0.0,1.0,0.88), "c150.jpg": (0.0,0.0,1.0,0.45), "c145.jpg": (0.0,0.04,1.0,0.96), "c048.jpg": (0.05,0.03,0.95,0.45), "c151.jpg": (0.0,0.0,1.0,0.50), "c147.jpg": (0.0,0.18,1.0,0.82), "c116.jpg": (0.05,0.03,0.95,0.55), "c066.jpg": (0.03,0.03,0.97,0.97), "c003.jpg": (0.03,0.03,0.97,0.97), "c045.jpg": (0.25,0.0,0.85,0.70), "c024.jpg": (0.03,0.02,0.97,0.98), "c148.jpg": (0.25,0.0,0.85,0.75), "c015.jpg": (0.02,0.02,0.96,0.98), "c103.jpg": (0.45,0.0,1.0,1.0),
 }
-PAD = {"c100.jpg","c101.jpg","c104.jpg","c107.jpg","c008.jpg","c044.jpg","c009.jpg"}
+PAD = {"c101.jpg","c107.jpg","c008.jpg","c044.jpg","c009.jpg","c100.jpg","c104.jpg","c103.jpg"}
 def prep(local):
     src = RT / "pool" / local; dst = assets_dir / local
     im = Image.open(src).convert("RGB")
@@ -53,7 +53,7 @@ def prep(local):
         bg = Image.new("RGB", (1600, 1200), (26,23,18))
         bg.paste(fg, ((1600-fg.width)//2, (1200-fg_h)//2)); im = bg
     if local in PAD and im.width / im.height < 1.5:
-        fg_h = 640; scale = fg_h / im.height
+        fg_h = 860 if local in ("c100.jpg","c104.jpg","c103.jpg") else 640; scale = fg_h / im.height
         fg = im.resize((int(im.width*scale), fg_h))
         bg = Image.new("RGB", (1600, 900), (26,23,18))
         bg.paste(fg, ((1600-fg.width)//2, (900-fg_h)//2)); im = bg
@@ -117,7 +117,7 @@ add(5,5,"DocPage","doc-communique.jpg",caption="G5 COMMUNIQUÉ · PARAGRAPH 18",
 add(6,7,"AreaCompare",None,title="YEN PER DOLLAR",source="Federal Reserve H.10 via FRED",
     before=("SEP 1985",240,"240","C10"),after=("DEC 1987",121,"121","C10"))
 add(8,9,"PhotoCard","c077.jpg",title="TOKYO · THE BUBBLE YEARS",sub="CHEAP MONEY, RISING LAND")
-add(10,11,"PhotoCard","c103.jpg",title="THREE NUMBERS",sub="NONE IN THE PUBLIC TEXT")
+add(10,11,"PhotoCard","c053.jpg",title="THREE NUMBERS",sub="NONE IN THE PUBLIC TEXT")
 add(12,12,"NumberCard2",None,value="240",claim="C10",label="240 YEN PER DOLLAR",sync=(12,"forty"))
 add(13,14,"NumberCard2",None,value="121",claim="C10",label="121 · TWO YEARS LATER",sync=(13,"second"))
 add(15,15,"NumberCard2",None,value="2.5%",claim="C14",label="HOLD THOSE NUMBERS",sync=(15,"hold"))
@@ -156,7 +156,7 @@ add(69,71,"AnimatedLineChart",None,title="US CURRENT ACCOUNT",source="BEA · def
 add(72,73,"PhotoCard","c024.jpg",title="THE LEDGER HELD",sub="NEW YORK · 1985")
 add(74,76,"PhotoCard","c022.jpg",title="THE J-CURVE DELAY",sub="NEW YORK · 1985")
 add(77,79,"PhotoCard","c029.jpg",title="PRESSURE SAT IN TOKYO",sub="EXPORTERS ABSORBED IT")
-add(80,81,"PhotoCard","c053.jpg",title="YEN ROUGHLY DOUBLED",sub="OVER TWO YEARS")
+add(80,81,"PhotoCard","c050.jpg",title="YEN ROUGHLY DOUBLED",sub="OVER TWO YEARS")
 add(82,83,"AreaCompare",None,title="FIVE CUTS IN 13 MONTHS",source="Bank of Japan discount rate",
     before=("1986",5,"5%","C14"),after=("1987",2.5,"2.5%","C14"))
 add(84,85,"NumberCard2",None,value="2.5%",claim="C14",label="2.5% RECORD LOW",sync=(84,"stayed"))
@@ -192,7 +192,7 @@ add(128,129,"PhotoCard","c049.jpg",title="RECORD LOW, HELD",sub="GERMANY REFUSED
 add(130,131,"PhotoCard","c030.jpg",title="BUILT AT HOME",sub="BORROWED MONEY, RISING LAND")
 add(132,134,"PhotoCard","c061.jpg",title="A DOOR OPENED",sub="POLICY WALKED THROUGH")
 add(135,136,"PhotoCard","c063.jpg",title="WALL STREET",sub="MACHINES, NOT MINISTERS")
-add(137,138,"PhotoCard","c048.jpg",title="HOTEL VS COMPUTERS",sub="PRICES OUTRAN MAKERS")
+add(137,138,"PhotoCard","c109.jpg",title="HOTEL VS COMPUTERS",sub="PRICES OUTRAN MAKERS")
 add(139,140,"KineticStatement",None,statement="WHO PAYS THE DIFFERENCE?",layout="web",
     nodes=[("QUESTION","THIS CHANNEL"),("PRICE OVERSHOT","THAN AIMED"),("DIFFERENCE","WHO PAYS?")],
     anchors=[(139,"question"),(140,"price"),(140,"difference")],title="THE LEDGER QUESTION")
@@ -236,8 +236,8 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     if i==5: fx,fy=0.3,0.35
     if i==11: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-7,"txTo":7,"tyFrom":0,"tyTo":0}; fx,fy=0.5,0.05
     if i in (17,18,20,44,59): camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-4,"txTo":4,"tyFrom":0,"tyTo":0}; fx,fy=0.35,0.25
-    if i==6: fx,fy=0.82,0.35
-    if i in (19,21): fx,fy=0.5,0.35
+    if i in (6,38): camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-7,"txTo":7,"tyFrom":0,"tyTo":10}; fx,fy=0.5,0.4
+    if i in (19,21): camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-7,"txTo":7,"tyFrom":0,"tyTo":10}; fx,fy=0.5,0.3
     if i==66: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
     if template=="MapShot": camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0,"txTo":0,"tyFrom":0,"tyTo":0}
     if asset and (asset.startswith("map-") or asset.startswith("doc-")):

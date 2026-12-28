@@ -357,16 +357,16 @@
    "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.82,
-     "y": 0.35
+     "x": 0.5,
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleTo": 1.11,
+     "txFrom": -7,
+     "txTo": 7,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 10
     },
     "caption": {
      "text": "THREE NUMBERS",
@@ -377,9 +377,9 @@
      "out": 10.36
     }
    },
-   "asset_id": "e31-c103",
+   "asset_id": "e31-c053",
    "asset": {
-    "file": "c103.jpg"
+    "file": "c053.jpg"
    },
    "credit": "Public domain"
   },
@@ -987,15 +987,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.35
+     "y": 0.3
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -7,
+     "txTo": 7,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 10
     },
     "card": {
      "title": "JAMES BAKER",
@@ -1101,15 +1101,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.35
+     "y": 0.3
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -7,
+     "txTo": 7,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 10
     },
     "caption": {
      "text": "NOBORU TAKESHITA",
@@ -1932,11 +1932,11 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleTo": 1.11,
+     "txFrom": -7,
+     "txTo": 7,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 10
     },
     "card": {
      "title": "YEN ROUGHLY DOUBLED",
@@ -1948,11 +1948,11 @@
      "out": 9.28
     }
    },
-   "asset_id": "e31-c053",
+   "asset_id": "e31-c050",
    "asset": {
-    "file": "c053.jpg"
+    "file": "c050.jpg"
    },
-   "credit": "Public domain"
+   "credit": "CC0"
   },
   {
    "shot_id": "E31_39",
@@ -3234,11 +3234,11 @@
      "out": 8.56
     }
    },
-   "asset_id": "e31-c048",
+   "asset_id": "e31-c109",
    "asset": {
-    "file": "c048.jpg"
+    "file": "c109.jpg"
    },
-   "credit": "CC0"
+   "credit": "Public domain"
   },
   {
    "shot_id": "E31_66",
