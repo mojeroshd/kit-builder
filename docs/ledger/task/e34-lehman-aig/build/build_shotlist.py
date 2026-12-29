@@ -90,17 +90,17 @@ add(52,54,"AreaCompare",None,title="AIG CREDIT PROTECTION",source="Financial Cri
 add(55,56,"PhotoCard","e34-aig-la.jpg",title="COLLATERAL CALLED",sub="DOWNGRADE · CASH DEMANDED")
 add(57,58,"MapShot","e34-map-usa.jpg",label="BANKS IN AMERICA AND EUROPE",points=[[0.86,0.34],[0.72,0.42],[0.55,0.48],[0.38,0.44]])
 add(59,60,"PhotoCard","e34-bofa.jpg",title="PANIC SPREADS",sub="AIG THREATENED THE SYSTEM")
-add(61,63,"NumberCard2","e34-geithner.jpg",value="$85B",claim="C02",label="BILLION DOLLARS",caption="AIG LOAN · 16 SEPTEMBER",sync=(61,"eighty-five"))
+add(61,63,"NumberCard2",None,value="$85B",claim="C02",label="BILLION DOLLARS",caption="AIG LOAN · 16 SEPTEMBER",sync=(61,"eighty-five"))
 add(64,65,"QuoteCard","e34-whitehouse.jpg",quote="a rescue of the system through AIG, not a reward written to its owners",attribution="WASHINGTON · 16 SEPTEMBER 2008",sync=(64,"rescue"))
 add(66,67,"PhotoCard","e34-jpmorgan-23wall.jpg",title="NO TOMORROW / LIFELINE",sub="LEHMAN TOLD NO · AIG SAVED")
 add(68,68,"PhotoCard","e34-goldman-hq.jpg",title="COLLATERAL AND COUNTERPARTIES",sub="FEAR OF A GLOBAL CASCADE")
-add(69,70,"SlopeChart2",None,title="AIG SUPPORT GROWS",source="Federal Reserve and Treasury",before_label="16 SEP",after_label="PEAK",lines=[("AIG SUPPORT",85,"$85B",182.3,"$182.3B","C09")])
+add(69,70,"SlopeChart2",None,title="AIG SUPPORT GROWS",source="Federal Reserve and Treasury",before_label="16 SEP",after_label="PEAK",lines=[("FED RESERVE",85,"$85B",112.5,"$112.5B","C17"),("TREASURY",0,"$0",69.8,"$69.8B","C18")])
 add(71,72,"PhotoCard","e34-wamu-tower.jpg",title="WASHINGTON MUTUAL FALLS",sub="25 SEPTEMBER 2008")
 add(73,75,"AreaCompare",None,title="WAMU · ASSETS VS DEPOSITS",source="FDIC",before=("ASSETS",307,"$307B","C10"),after=("DEPOSITS",188,"$188B","C10"))
 add(76,77,"PhotoCard","e34-house-chamber.jpg",title="THE HOUSE SAYS NO",sub="228 TO 205 · 29 SEPTEMBER",claim="C11")
-add(78,79,"SlopeChart2",None,title="DOW FALLS HARDER",source="Market record · September 2008",before_label="15 SEP",after_label="29 SEP",lines=[("DOW POINTS DOWN",504,"504",777,"777","C11")])
-add(80,80,"DocPage","e34-doc-eesa-p1.jpg",caption="EMERGENCY ECONOMIC STABILIZATION ACT",focus=(0,0,1,1),passage=[9,9],band_file="doc-band-p1.json")
-add(81,81,"DocPage","e34-doc-eesa-700.jpg",caption="SEC. 115 · UP TO $700 BILLION",focus=(0,0,1,1),passage=[7,7],band_file="doc-band-700.json",cam="pan-v")
+add(78,79,"AnimatedLineChart",None,title="DOW JONES CLOSE · SEPTEMBER 2008",source="Market record · September 2008",unit="points",points=[(15,"15 SEP",10917.51,"10,918","C19"),(17,"17 SEP",10609.66,"10,610","C19"),(29,"29 SEP",10365.45,"10,365","C19")])
+add(80,80,"DocPage","e34-doc-eesa-p1.jpg",caption="EMERGENCY ECONOMIC STABILIZATION ACT",focus=(0,0,1,1),passage=[9,9],band_file="doc-band-p1.json",cam="push-in")
+add(81,81,"DocPage","e34-doc-eesa-700.jpg",caption="SEC. 115 · UP TO $700 BILLION",focus=(0,0,1,1),passage=[7,7],band_file="doc-band-700.json",cam="push-in")
 add(82,83,"PhotoCard","e34-foreclosed.jpg",title="TOXIC MORTGAGE ASSETS",sub="TARP CHANGED INSTRUMENT")
 add(84,85,"AreaCompare",None,title="CAPITAL PURCHASE PROGRAM",source="Treasury · 14 October 2008",before=("PROGRAMME",250,"$250B","C13"),after=("NINE BANKS",125,"$125B","C13"))
 add(86,87,"PhotoCard","e34-citi.jpg",title="CAPITAL SUPPLIED",sub="DIVIDENDS AND WARRANTS")
@@ -147,7 +147,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     camera={"scaleFrom":sf,"scaleTo":st,"txFrom":txf,"txTo":txt,"tyFrom":0,"tyTo":6}
     fx,fy=(0.5,0.35)
     if asset and ("paulson" in asset or "bernanke" in asset): fx,fy=(0.5,0.3)
-    FOCAL={"e34-paulson.jpg":(0.5,0.32),"e34-bernanke.jpg":(0.5,0.35),"e34-bush-2008.jpg":(0.55,0.35),"e34-aig-protester.jpg":(0.42,0.35),"e34-lehman-20080915.jpg":(0.5,0.4)}
+    FOCAL={"e34-paulson.jpg":(0.5,0.32),"e34-bernanke.jpg":(0.5,0.35),"e34-bush-2008.jpg":(0.55,0.35),"e34-aig-protester.jpg":(0.42,0.35),"e34-lehman-20080915.jpg":(0.5,0.4),"e34-geithner.jpg":(0.15,0.12)}
     if asset in FOCAL: fx,fy=FOCAL[asset]
     if template=="MapShot": camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":6}
     if asset and (asset.startswith("map-") or asset.startswith("doc-")):
@@ -193,7 +193,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
                    "focal":{"x":fx,"y":fy},
                    "diagram":{"layout":spec.get("layout","chain"),"title":spec["title"],"titleAt":0.1,"purpose":"flow",
                               "nodes":nodes,"steps":steps,"step_anchors":anchors[:len(nodes)],
-                              "edges":[{"from":k,"to":k+1,"at":steps[k+1]} for k in range(len(nodes)-1)]+([{"from":len(nodes)-1,"to":0,"at":steps[-1],"fray":steps[-1]}] if spec.get("layout")=="loop" else []),"out":dur}})
+                              "edges":[{"from":k,"to":k+1,"at":steps[k+1]} for k in range(len(nodes)-1)]+([{"from":len(nodes)-1,"to":0,"at":steps[-1],"fray":round(steps[-1]+0.6,3)}] if spec.get("layout")=="loop" else []),"out":dur}})
     elif template=="TimelineChart2":
         events=[]
         for frm,to,label,cue_n,word,*phrase in spec["events"]:

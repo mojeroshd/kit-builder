@@ -1042,7 +1042,7 @@
        "from": 2,
        "to": 0,
        "at": 18.497,
-       "fray": 18.497
+       "fray": 19.097
       }
      ],
      "out": 21.48
@@ -1668,12 +1668,7 @@
      "tyFrom": 0,
      "tyTo": 6
     }
-   },
-   "asset_id": "e34-geithner",
-   "asset": {
-    "file": "e34-geithner.jpg"
-   },
-   "credit": "United States Treasury Department"
+   }
   },
   {
    "shot_id": "E34_30",
@@ -1825,17 +1820,27 @@
     "chart": {
      "beforeLabel": "16 SEP",
      "afterLabel": "PEAK",
-     "highlight": "AIG SUPPORT",
+     "highlight": "FED RESERVE",
      "lines": [
       {
-       "label": "AIG SUPPORT",
+       "label": "FED RESERVE",
        "before": 85,
        "beforeText": "$85B",
-       "after": 182.3,
-       "afterText": "$182.3B",
-       "value": 182.3,
-       "valueText": "$182.3B",
-       "claim": "C09"
+       "after": 112.5,
+       "afterText": "$112.5B",
+       "value": 112.5,
+       "valueText": "$112.5B",
+       "claim": "C17"
+      },
+      {
+       "label": "TREASURY",
+       "before": 0,
+       "beforeText": "$0",
+       "after": 69.8,
+       "afterText": "$69.8B",
+       "value": 69.8,
+       "valueText": "$69.8B",
+       "claim": "C18"
       }
      ],
      "reveal": [
@@ -2000,24 +2005,33 @@
      "E34_079"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "AnimatedLineChart",
    "props": {
     "chart": {
-     "beforeLabel": "15 SEP",
-     "afterLabel": "29 SEP",
-     "highlight": "DOW POINTS DOWN",
-     "lines": [
+     "points": [
       {
-       "label": "DOW POINTS DOWN",
-       "before": 504,
-       "beforeText": "504",
-       "after": 777,
-       "afterText": "777",
-       "value": 777,
-       "valueText": "777",
-       "claim": "C11"
+       "x": 15,
+       "label": "15 SEP",
+       "value": 10917.51,
+       "valueText": "10,918",
+       "claim": "C19"
+      },
+      {
+       "x": 17,
+       "label": "17 SEP",
+       "value": 10609.66,
+       "valueText": "10,610",
+       "claim": "C19"
+      },
+      {
+       "x": 29,
+       "label": "29 SEP",
+       "value": 10365.45,
+       "valueText": "10,365",
+       "claim": "C19"
       }
      ],
+     "unit": "points",
      "reveal": [
       0.1,
       4.5
@@ -2026,7 +2040,7 @@
     },
     "source": "Market record \u00b7 September 2008",
     "title": {
-     "text": "DOW FALLS HARDER",
+     "text": "DOW JONES CLOSE \u00b7 SEPTEMBER 2008",
      "reveal": [
       0.1,
       0.4
@@ -2132,7 +2146,7 @@
      ],
      "out": 3.72
     },
-    "camera_move": "pan-v",
+    "camera_move": "push-in",
     "focus": {
      "x0": 0,
      "y0": 0,
