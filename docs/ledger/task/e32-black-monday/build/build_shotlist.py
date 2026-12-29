@@ -26,8 +26,15 @@ def onset(cue_id, word, shot_start):
     return None
 
 assets_dir = RT / "assets"; assets_dir.mkdir(parents=True, exist_ok=True)
-CROPS = {}
-PAD = {"e32-alan-greenspan-1981-leffler.jpg","e32-nyse-floor-intermarket-1979.jpg","e32-alan-greenspan-1980-gotfryd.jpg","e32-alan-greenspan-1979-trikosko.jpg"}
+CROPS = {"e32-nyse-floor-intermarket-1979.jpg":(0,0,1,0.50),
+ "e32-brady-commission-report-cover-1988.jpg":(0.08,0.26,0.92,0.70),
+ "e32-brady-recommendations-circuit-breaker.jpg":(0.07,0.04,0.93,0.48),
+ "e32-brady-fig1-dow-one-minute-chart.jpg":(0.06,0.05,0.94,0.58),
+ "e32-brady-fig23-dow-oct19-1987-chart.jpg":(0.06,0.02,0.94,0.55),
+ "e32-reagan-greenspan-nomination-1987-06-02.jpg":(0.25,0.05,0.90,0.72),
+ "e32-greenspan-sworn-in-1987-08-11.jpg":(0.35,0.02,1,0.72),
+}
+PAD = {"e32-alan-greenspan-1981-leffler.jpg","e32-alan-greenspan-1980-gotfryd.jpg","e32-alan-greenspan-1979-trikosko.jpg"}
 def prep(local):
     src = RT / "pool" / local; dst = assets_dir / local
     im = Image.open(src).convert("RGB")
@@ -43,7 +50,7 @@ def prep(local):
         fg_h = 770 if "leffler" in local else (800 if "greenspan" in local else 640); scale = fg_h / im.height
         fg = im.resize((int(im.width*scale), fg_h))
         bg = Image.new("RGB", (1600, 900), (26,23,18))
-        bg.paste(fg, ((1600-fg.width)//2, (900-fg_h)//2)); im = bg
+        bg.paste(fg, ((1600-fg.width)//2, (900-fg_h) if ("trikosko" in local or "leffler" in local) else (900-fg_h)//2)); im = bg
     if local in ("c100.jpg","c101.jpg") and im.width < 1400:
         im = im.resize((1400, int(im.height*1400/im.width)), Image.LANCZOS)
     if im.width > 1600:
@@ -75,7 +82,7 @@ def make_basemap(name, bbox, places, land=()):
     return fracs
 NA=[(72,-168),(70,-140),(60,-165),(58,-150),(50,-130),(40,-124),(32,-117),(23,-106),(16,-95),(9,-77),(15,-83),(20,-87),(26,-97),(30,-89),(25,-80),(35,-76),(45,-66),(52,-60),(60,-65),(66,-85),(72,-95),(72,-168)]
 MAP_PTS = make_basemap("map-chi-ny.jpg",(-100,-60,24,50),
-    [("CHICAGO · FUTURES",41.88,-87.63,-640,-90),("NEW YORK · SHARES",40.71,-74.01,-540,45)],land=[NA])
+    [("CHICAGO · FUTURES",41.88,-87.63,-430,-90),("NEW YORK · SHARES",40.71,-74.01,-300,45)],land=[NA])
 def make_doc():
     W,H=1240,1754; im=Image.new("RGB",(W,H),(242,236,220)); d=ImageDraw.Draw(im)
     try:
@@ -88,6 +95,16 @@ def make_doc():
     for i,ln in enumerate(lines):
         d.text((90,y),ln,font=f1 if i<2 else f2,fill=(25,22,18)); y+=64 if i<2 else 58
     im.save(assets_dir/"doc-fed-statement.jpg",quality=92)
+    im2=Image.new("RGB",(1920,1080),(26,23,18)); d2=ImageDraw.Draw(im2)
+    try:
+        fb=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",92)
+        fs=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",54)
+    except Exception: fb=fs=ImageFont.load_default()
+    lines2=[("AUGUST TRADE DEFICIT",fb),("Reported 14 October 1987",fs),("",fs),("$15.7 billion",fb),("",fs),("Worse than markets expected.",fs),("",fs),("Source: Federal Reserve History",fs)]
+    y=170
+    for ln,ft in lines2:
+        d2.text((330,y),ln,font=ft,fill=(242,236,220)); y+=120 if ft is fb else 82
+    im2.save(assets_dir/"doc-deficit.jpg",quality=92)
 make_doc()
 P=[]
 def add(a,b,t,asset=None,**spec): P.append((a,b,t,asset,spec))
@@ -99,8 +116,8 @@ add(3,3,"AreaCompare",None,title="DOW JONES · ONE DAY",source="Federal Reserve 
     before=("16 OCT",2247,"2,247","C02"),after=("19 OCT",1739,"1,739","C02"))
 add(4,4,"NumberCard2",None,value="-22.6%",claim="C01",label="LOSS · ONE SESSION",sync=(4,"loss"))
 add(5,8,"KineticStatement",None,statement="HUMAN-CODED RULES",layout="chain",
-    nodes=[("HUMAN-CODED","HUMAN RULES"),("RULE-BASED","INSURANCE MODELS"),("PEOPLE SOLD IT","APPROVED ORDERS")],
-    anchors=[(7,"human-coded"),(7,"rule-based"),(8,"People")],title="WHAT THE BOTS WERE")
+    nodes=[("NOT AUTONOMOUS","HUMAN RULES"),("RULE-BASED","INSURANCE MODELS"),("PEOPLE SOLD IT","APPROVED ORDERS")],
+    anchors=[(6,"autonomous"),(7,"rule-based"),(8,"People")],title="WHAT THE BOTS WERE")
 add(9,9,"PhotoCard","e32-lexis-terminal-1975.jpg",title="THE MODELS",sub="SELL MORE AS PRICES FELL")
 add(10,12,"PhotoCard","e32-brady-fig1-dow-one-minute-chart.jpg",title="THE HONEST LIMIT",sub="EXACT SHARE UNKNOWN")
 add(13,15,"PhotoCard","e32-us-capitol.jpg",title="ALWAYS A BUYER?",sub="PRICE · RULES · CASH")
@@ -122,7 +139,7 @@ add(42,44,"PhotoCard","e32-chicago-skyline-dusk.jpg",title="ONE FUND",sub="DISCI
 add(45,47,"PhotoCard","e32-brady-fig23-dow-oct19-1987-chart.jpg",title="HIDDEN ASSUMPTION",sub="SELL AT SCREEN PRICES")
 add(48,50,"PhotoCard",NYSE79,title="SAME EXIT",sub="SAME MORNING · SAME RULE")
 # Part 2
-add(51,52,"TimelineChart2",None,title="AUGUST DEFICIT · $15.7B",source="Federal Reserve History",axis=("1987-08","1987-12"),events=[("1987-10","1987-11","WEDNESDAY FOURTEENTH",52,"Wednesday","Wednesday the fourteenth"),("1987-10","1987-11","GOVERNMENT REPORTED",52,"reported","government reported"),("1987-08","1987-09","AUGUST TRADE DEFICIT",52,"deficit","August trade deficit"),("1987-10","1987-11","WORSE THAN EXPECTED",52,"worse","worse than markets expected")])
+add(51,52,"DocPage","doc-deficit.jpg",caption="AUGUST DEFICIT · $15.7B",focus=(0,0,1,1))
 add(53,53,"PhotoCard","e32-white-house-front.jpg",title="TAKEOVER TAX",sub="CONGRESS · 14 OCTOBER")
 add(54,55,"AnimatedLineChart",None,title="DOW · THREE DAYS",source="Brady Report · points",unit="",
     points=[(0,"13 OCT",2508,"2,508","C13"),(1,"14 OCT",2413,None,"C13"),(2,"15 OCT",2355,None,"C13"),(3,"16 OCT",2247,"2,247","C13")])
@@ -137,26 +154,25 @@ add(68,70,"DualLineChart2",None,title="FUTURES VS SHARES · 19 OCT",source="Brad
     ("FUTURES",[("OPEN",100,"100","C17"),("MIDDAY",78,None,"C17"),("CLOSE",71,"71","C17")])])
 add(71,72,"MapShot","map-chi-ny.jpg",label="CHICAGO · NEW YORK",points=MAP_PTS)
 add(73,76,"KineticStatement",None,statement="THE LOOP FED ITSELF",layout="loop",
-    nodes=[("SELL PRESSURE","CHICAGO"),("LOWER PRICES","NEW YORK"),("SELL FUTURES","AGAIN")],
+    nodes=[("SELLING PRESSURE","CHICAGO"),("LOWER PRICES","NEW YORK"),("SELL FUTURES","AGAIN")],
     anchors=[(74,"selling"),(75,"Lower"),(75,"sell")],title="CHICAGO–NEW YORK LOOP")
 add(77,78,"NumberCard2",None,value="$4B",claim="C19",label="FOUR BILLION FUTURES",sync=(77,"four"))
 add(79,80,"NumberCard2",None,value="604M",claim="C20",label="SHARES · RECORD VOLUME",sync=(79,"shares"))
 add(81,82,"ShareDonut2",None,title="WHAT WAS LEFT",source="Federal Reserve History",segments=[("FALLEN",22.6,"22.6%","C01"),("REMAINING",77.4,"77.4%","C01")],total=("DOW VALUE",100,"100.0%","C01"),highlight="FALLEN")
-add(83,84,"TimelineChart2",None,title="TUESDAY · CASH DUE",source="Federal Reserve History",axis=("1987-10","1987-11"),events=[("1987-10","1987-11","TUESDAY DANGER",83,"Tuesday","Tuesday brought a different danger"),("1987-10","1987-11","QUESTION NO LONGER",84,"question","question was no longer"),("1987-10","1987-11","SHARES WERE WORTH",84,"shares","shares were worth")])
-add(85,86,"TimelineChart2",None,title="PAYMENT · CASH DUE",source="Federal Reserve History",axis=("1987-10","1987-11"),events=[("1987-10","1987-11","WHETHER MACHINERY",85,"whether","whether the machinery"),("1987-10","1987-11","PAYMENT WOULD HOLD",85,"payment","machinery of payment would hold"),("1987-10","1987-11","HUGE LOSSES",86,"Huge","Huge losses"),("1987-10","1987-11","MARGIN CALLS",86,"margin","margin calls"),("1987-10","1987-11","DEMANDS FOR CASH",86,"cash","demands for cash"),("1987-10","1987-11","BET ON RISING PRICES",86,"bet","bet on rising prices")])
+add(83,86,"KineticStatement",None,statement="CASH HAD TO MOVE",layout="chain",
+    nodes=[("TUESDAY DANGER","NOT SHARE PRICES"),("PAYMENT MACHINERY","WOULD IT HOLD?"),("MARGIN CALLS","CASH DUE")],
+    anchors=[(83,"Tuesday"),(85,"payment"),(86,"margin")],title="TUESDAY · CASH DUE")
 add(87,89,"PhotoCard","e32-federal-reserve-bank-chicago.jpg",title="BANKS HESITATED",sub="TRADING HALTED")
 add(90,90,"PhotoCard","e32-alan-greenspan-1980-gotfryd.jpg",title="ALAN GREENSPAN",sub="TWO MONTHS INTO THE JOB")
 add(91,91,"DocPage","doc-fed-statement.jpg",caption="FED STATEMENT · 20 OCT 1987",passage=[2,7])
 add(92,94,"PhotoCard","e32-reagan-economic-briefing-1988-02-10.jpg",title="BEHIND THE SENTENCE",sub="RESERVES · BANK LENDING")
-add(95,95,"QuoteCard","e32-alan-greenspan-1979-trikosko.jpg",quote="the payment system would not be allowed to seize",attribution="FED · 20 OCT 1987",sync=(95,"cash"))
+add(95,95,"PhotoCard","e32-alan-greenspan-1979-trikosko.jpg",title="PAYMENT MUST NOT SEIZE",sub="LEDGER SUMMARY")
 add(96,97,"AnimatedLineChart",None,title="DOW · THE REBOUND",source="Federal Reserve History",unit="",
     points=[(0,"16 OCT",2247,"2,247","C02"),(1,"19 OCT",1739,"1,739","C02"),(2,"21 OCT",2028,"2,028","C24")])
 add(98,99,"PhotoCard","e32-brady-commission-report-cover-1988.jpg",title="BRADY REPORT",sub="JANUARY 1988")
-add(100,100,"PhotoCard","e32-brady-recommendations-circuit-breaker.jpg",title="ONE CONNECTED MARKET",sub="REGULATED AS SEPARATE")
+add(100,100,"PhotoCard","e32-brady-recommendations-circuit-breaker.jpg",title="ONE CONNECTED MARKET",sub="SEPARATE RULES")
 add(101,101,"PhotoCard","e32-chicago-skyline-lakefront.jpg",title="CHICAGO PUSHED BACK",sub="NOT CHICAGO ALONE")
-add(102,103,"KineticStatement",None,statement="AMPLIFIED · TRANSMITTED · FUELLED",layout="web",
-    nodes=[("INSURANCE","AMPLIFIED"),("ARBITRAGE","TRANSMITTED"),("RATES · DOLLAR","SUPPLIED FUEL")],
-    anchors=[(103,"amplified"),(103,"transmitted"),(103,"rates")],title="BOTH VIEWS STAND")
+add(102,103,"PhotoCard","e32-alan-greenspan-1981-leffler.jpg",title="BOTH VIEWS STAND",sub="AMPLIFIED · TRANSMITTED")
 add(104,104,"PhotoCard","e32-wall-street-federal-hall.jpg",title="CIRCUIT BREAKERS",sub="FROM 1988")
 add(105,107,"AnimatedLineChart",None,title="EXPANSION CONTINUED",source="NBER · Dow close",unit="",points=[(1982,"1982",800,"800","C06"),(1987,"1987",2247,None,"C02"),(1990,"1990",2633,"2,633","C28")])
 add(108,109,"PhotoCard","e32-manhattan-silhouette-1983.jpg",title="THE REAL LESSON",sub="ONE RULE · EVERYONE AT ONCE")
@@ -205,12 +221,17 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     if i in (19,21): camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-7,"txTo":7,"tyFrom":0,"tyTo":10}; fx,fy=0.5,0.3
     if i in (5,9,13,14,20,21,22,27,29,37,38,39,41,42,45,50,51): camera={"scaleFrom":1.0,"scaleTo":1.12,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":6}; fx,fy={9:(0.52,0.18),14:(0.62,0.2),27:(0.22,0.2),29:(0.76,0.25),42:(0.5,0.3),5:(0.5,0.15),13:(0.5,0.15),20:(0.5,0.15),41:(0.5,0.15),45:(0.5,0.15),37:(0.5,0.1),38:(0.5,0.15),39:(0.5,0.15),50:(0.5,0.25),51:(0.5,0.15)}.get(i,(0.5,0.25))
     if i==66: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
+    if asset and asset.startswith("e32-brady"): fx,fy=0.5,0.4; camera={"scaleFrom":1.0,"scaleTo":1.12,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
     if template=="MapShot": camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":6}
     if i in FOCAL: fx,fy=FOCAL[i]
     if i in (21,25,27,46): camera={"scaleFrom":1.11,"scaleTo":1.0,"txFrom":3,"txTo":-3,"tyFrom":10,"tyTo":10}
     if i==40: camera={"scaleFrom":1.15,"scaleTo":1.25,"txFrom":-3,"txTo":3,"tyFrom":10,"tyTo":10}
     if i==42: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":10,"tyTo":10}
     if i==43: camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":10,"tyTo":10}
+    if i==27: fx,fy=0.5,0.4; camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
+    if i==39: fx,fy=0.5,0.3; camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
+    if i in (39,42,47): fx,fy=0.5,(0.15 if i==39 else 0.75 if i==42 else 0.5); camera={"scaleFrom":1.05,"scaleTo":1.22,"txFrom":-3,"txTo":3,"tyFrom":10,"tyTo":10}
+    if i==51: fx,fy=0.65,0.4
     if asset and (asset.startswith("map-") or asset.startswith("doc-")):
         dst=assets_dir/asset; aid="e32-"+asset[:-4]
         pool[aid]={"file":asset,"verdict":"PASS","audit_verdict":"PASS",
@@ -219,7 +240,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
             "credit":"Time and Ledger graphic","content_class":("document" if asset.startswith("doc-") else "diagram"),
             "license":"generated in house","license_provenance":"own work",
             "source_page_url":"own-work","subject":spec.get("label",spec.get("caption","graphic")),
-            "sha256":hashlib.sha256(dst.read_bytes()).hexdigest(),**({"text_block":json.load(open(PKT/"build/doc-text-block.json"))} if asset.startswith("doc-") and (PKT/"build/doc-text-block.json").exists() else {})}
+            "sha256":hashlib.sha256(dst.read_bytes()).hexdigest(),**({"text_block":json.load(open(PKT/"build/doc-text-block.json"))} if asset=="doc-fed-statement.jpg" and (PKT/"build/doc-text-block.json").exists() else {})}
         shot["asset_id"]=aid; shot["asset"]={"file":asset}; shot["credit"]=pool[aid]["credit"]
     elif asset:
         dst=prep(asset); key,ii=by_local[asset]; aid="e32-"+key
@@ -283,13 +304,13 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     elif template=="DocPage":
         im=Image.open(assets_dir/asset)
         pr.update({"caption":{"text":spec["caption"],"reveal":[0.1,0.5],"out":dur},
-                   "camera_move":"push-in","focus":{"x0":0.0492,"y0":0.1562,"x1":0.6427,"y1":0.374},
+                   "camera_move":"push-in","focus":({"x0":spec["focus"][0],"y0":spec["focus"][1],"x1":spec["focus"][2],"y1":spec["focus"][3]} if spec.get("focus") else {"x0":0.0492,"y0":0.1562,"x1":0.6427,"y1":0.374}),
                    "crop":{"x0":0,"y0":0,"x1":1,"y1":1},"docAspect":round(im.width/im.height,4),
                    **({"passage":{"lines":spec["passage"]},"band_derived":json.load(open(PKT/"build/doc-band.json"))} if spec.get("passage") else {"band_none":"whole document page shown"})})
     elif template=="QuoteCard":
         cue_n,word=spec["sync"]; o=onset(f"E32_{cue_n:03d}",word,start) or 0.35
         pr.update({"focal":{"x":fx,"y":fy},**({"faces":{"aspect":1.5,"boxes":[{"x0":0.78,"y0":0.25,"x1":0.9,"y1":0.55}]}} if asset=="c024.jpg" else {}),
-                   "quote":{"text":spec["quote"],"zone":"lower","reveal":[o,round(o+0.4,2)],"out":dur},
+                   "quote":{"text":spec["quote"],"zone":spec.get("zone","lower"),"reveal":[o,round(o+0.4,2)],"out":dur},
                    "attribution":{"text":spec["attribution"],"reveal":[o,round(o+0.4,2)],"out":dur},"camera":camera})
     elif template=="MapShot":
         pr.update({"label":{"text":spec["label"],"reveal":[0.3,1.0],"out":dur},
@@ -308,11 +329,11 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     elif template=="SlopeChart2":
         pr.update({"chart":{"beforeLabel":spec["before_label"],"afterLabel":spec["after_label"],"highlight":spec["lines"][0][0],
                             "lines":[{"label":l,"before":b,"beforeText":bt,"after":a,"afterText":at,"value":a,"valueText":at,"claim":cl} for l,b,bt,a,at,cl in spec["lines"]],
-                            "reveal":[0.1,round(dur-2.3,2)],"out":dur},
+                            "reveal":[0.1,round(min(4.5,dur-2.3),2)],"out":dur},
                    "source":spec["source"],"title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
     elif template=="SlopeChart2":
         pts=[{"x":x,"label":lab,"value":v,"valueText":vt,"claim":cl} for x,lab,v,vt,cl in spec["points"]]
-        pr.update({"chart":{"reveal":[0.1,round(dur-2.3,2)],"out":dur,"unit":spec["unit"],"points":pts},
+        pr.update({"chart":{"reveal":[0.1,round(min(4.5,dur-2.3),2)],"out":dur,"unit":spec["unit"],"points":pts},
                    "source":spec["source"],"title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
     elif template=="ShareDonut2":
         pr.update({"chart":{"segments":[{"label":l,"value":v,"valueText":vt,"claim":cl} for l,v,vt,cl in spec["segments"]],
@@ -323,7 +344,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
         pr.update({"chart":{"start":{"label":spec["start"][0],"value":spec["start"][1],"valueText":spec["start"][2],"claim":spec["start"][3]},
                             "steps":[{"label":l,"value":v,"valueText":vt,"claim":cl} for l,v,vt,cl in spec["steps"]],
                             "total":{"label":spec["total"][0],"value":spec["total"][1],"valueText":spec["total"][2],"claim":spec["total"][3]},
-                            "reveal":[0.1,round(dur-2.3,2)],"out":dur},"source":spec["source"],
+                            "reveal":[0.1,round(min(4.5,dur-2.3),2)],"out":dur},"source":spec["source"],
                    "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
     elif template=="UnitGrid2":
         ac=spec.get("anchor_cue",a); o=onset(f"E32_{ac:03d}",spec.get("anchor_word","count"),start) or 0.35
@@ -337,23 +358,23 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
                            "reveal":[o2,round(o2+2.4,2)]})
         pr.update({"chart":{"total":spec["total_units"],"valueText":spec["count_text"],
                             "states":states,
-                            "reveal":[0.1,round(dur-2.3,2)],"out":dur},"source":spec["source"],
+                            "reveal":[0.1,round(min(4.5,dur-2.3),2)],"out":dur},"source":spec["source"],
                    "caption":{"text":spec["caption"],"reveal":[0.4,0.9],"out":dur},
                    "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
     elif template=="DualLineChart2":
         series=[]
         for name,pts in spec["series"]:
             series.append({"name":name,"points":[{"label":lab,"value":v,**({"valueText":vt} if vt else {}),"claim":cl} for lab,v,vt,cl in pts]})
-        pr.update({"chart":{"series":series,"reveal":[0.1,round(dur-2.3,2)],"out":dur},"source":spec["source"],
+        pr.update({"chart":{"series":series,"reveal":[0.1,round(min(4.5,dur-2.3),2)],"out":dur},"source":spec["source"],
                    "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
     elif template=="AnimatedLineChart":
         pts=[{"x":x,"label":lab,"value":v,**({"valueText":vt} if vt else {}),"claim":cl} for x,lab,v,vt,cl in spec["points"]]
-        pr.update({"chart":{"points":pts,"unit":spec["unit"],"reveal":[0.1,round(dur-2.3,2)],"out":dur},"source":spec["source"],
+        pr.update({"chart":{"points":pts,"unit":spec["unit"],"reveal":[0.1,round(min(4.5,dur-2.3),2)],"out":dur},"source":spec["source"],
                    "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
     elif template=="MoneyFlow2":
         pr.update({"flow":{"sources":[{"label":l,"value":v,"valueText":vt,"claim":cl} for l,v,vt,cl in spec["sources"]],
                            "target":{"label":spec["target"][0],"value":spec["target"][1],"valueText":spec["target"][2],"claim":spec["target"][3]},
-                           "reveal":[0.1,round(dur-2.3,2)],"out":dur},"source":spec["source"],
+                           "reveal":[0.1,round(min(4.5,dur-2.3),2)],"out":dur},"source":spec["source"],
                    "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
     shots.append(shot)
 

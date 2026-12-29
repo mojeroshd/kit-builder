@@ -210,7 +210,7 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "HUMAN-CODED",
+       "text": "NOT AUTONOMOUS",
        "sub": "HUMAN RULES",
        "icon": "bank"
       },
@@ -226,15 +226,15 @@
       }
      ],
      "steps": [
-      8.3,
+      4.8,
       9.38,
       12.38
      ],
      "step_anchors": [
       {
-       "cue": "E32_007",
-       "word": "human-coded",
-       "onset_s": 8.3
+       "cue": "E32_006",
+       "word": "autonomous",
+       "onset_s": 4.8
       },
       {
        "cue": "E32_007",
@@ -326,11 +326,11 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": -7,
-     "txTo": 7,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
-     "tyTo": 10
+     "tyTo": 0
     },
     "caption": {
      "text": "THE HONEST LIMIT",
@@ -430,7 +430,7 @@
      "unit": "",
      "reveal": [
       0.1,
-      5.06
+      4.5
      ],
      "out": 7.36
     },
@@ -949,7 +949,7 @@
     "band_none": "whole document/chart page shown as evidence, no passage highlight",
     "focal": {
      "x": 0.5,
-     "y": 0.15
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -957,7 +957,7 @@
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
     "card": {
      "title": "HIDDEN ASSUMPTION",
@@ -1029,99 +1029,37 @@
      "E32_052"
     ]
    },
-   "template": "TimelineChart2",
+   "template": "DocPage",
    "props": {
-    "chart": {
-     "axis": {
-      "from": "1987-08",
-      "to": "1987-12"
-     },
-     "events": [
-      {
-       "from": "1987-10",
-       "to": "1987-11",
-       "label": "WEDNESDAY FOURTEENTH",
-       "cue": "E32_052",
-       "anchor": "Wednesday the fourteenth",
-       "anchor_onset_s": 3.16,
-       "sync": {
-        "cue": "E32_052",
-        "word": "Wednesday",
-        "onset_s": 3.16
-       },
-       "reveal": [
-        3.16,
-        3.86
-       ]
-      },
-      {
-       "from": "1987-10",
-       "to": "1987-11",
-       "label": "GOVERNMENT REPORTED",
-       "cue": "E32_052",
-       "anchor": "government reported",
-       "anchor_onset_s": 5.5,
-       "sync": {
-        "cue": "E32_052",
-        "word": "reported",
-        "onset_s": 5.5
-       },
-       "reveal": [
-        5.5,
-        6.2
-       ]
-      },
-      {
-       "from": "1987-08",
-       "to": "1987-09",
-       "label": "AUGUST TRADE DEFICIT",
-       "cue": "E32_052",
-       "anchor": "August trade deficit",
-       "anchor_onset_s": 7.04,
-       "sync": {
-        "cue": "E32_052",
-        "word": "deficit",
-        "onset_s": 7.04
-       },
-       "reveal": [
-        7.04,
-        7.74
-       ]
-      },
-      {
-       "from": "1987-10",
-       "to": "1987-11",
-       "label": "WORSE THAN EXPECTED",
-       "cue": "E32_052",
-       "anchor": "worse than markets expected",
-       "anchor_onset_s": 10.44,
-       "sync": {
-        "cue": "E32_052",
-        "word": "worse",
-        "onset_s": 10.44
-       },
-       "reveal": [
-        10.44,
-        11.14
-       ]
-      }
-     ],
-     "reveal": [
-      0.1,
-      3.0
-     ],
-     "out": 12.52
-    },
-    "source": "Federal Reserve History",
-    "title": {
+    "caption": {
      "text": "AUGUST DEFICIT \u00b7 $15.7B",
      "reveal": [
       0.1,
-      0.4
+      0.5
      ],
      "out": 12.52
-    }
-   }
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 1.7778,
+    "band_none": "whole document page shown"
+   },
+   "asset_id": "e32-doc-deficit",
+   "asset": {
+    "file": "doc-deficit.jpg"
+   },
+   "credit": "Time and Ledger graphic"
   },
   {
    "shot_id": "E32_23",
@@ -1210,7 +1148,7 @@
      "unit": "",
      "reveal": [
       0.1,
-      11.34
+      4.5
      ],
      "out": 13.64
     },
@@ -1325,15 +1263,15 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.0
+     "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.11,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
-     "tyFrom": 10,
-     "tyTo": 10
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
     },
     "caption": {
      "text": "MORE SELLING",
@@ -1555,7 +1493,7 @@
      ],
      "reveal": [
       0.1,
-      15.26
+      4.5
      ],
      "out": 17.56
     },
@@ -1674,7 +1612,7 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "SELL PRESSURE",
+       "text": "SELLING PRESSURE",
        "sub": "CHICAGO",
        "icon": "bank"
       },
@@ -1902,234 +1840,101 @@
   {
    "shot_id": "E32_37",
    "start": 415.52,
-   "end": 420.0,
-   "duration_s": 4.48,
+   "end": 430.92,
+   "duration_s": 15.4,
    "narration": {
     "cue_id": "E32_083",
     "cue_ids": [
      "E32_083",
-     "E32_084"
+     "E32_084",
+     "E32_085",
+     "E32_086"
     ]
    },
-   "template": "TimelineChart2",
+   "template": "KineticStatement",
    "props": {
-    "chart": {
-     "axis": {
-      "from": "1987-10",
-      "to": "1987-11"
-     },
-     "events": [
+    "statement": {
+     "text": "CASH HAD TO MOVE",
+     "groups": [
       {
-       "from": "1987-10",
-       "to": "1987-11",
-       "label": "TUESDAY DANGER",
-       "cue": "E32_083",
-       "anchor": "Tuesday brought a different danger",
-       "anchor_onset_s": 0.05,
-       "sync": {
-        "cue": "E32_083",
-        "word": "Tuesday",
-        "onset_s": 0.05
-       },
-       "reveal": [
-        0.05,
-        0.75
-       ]
-      },
-      {
-       "from": "1987-10",
-       "to": "1987-11",
-       "label": "QUESTION NO LONGER",
-       "cue": "E32_084",
-       "anchor": "question was no longer",
-       "anchor_onset_s": 2.157,
-       "sync": {
-        "cue": "E32_084",
-        "word": "question",
-        "onset_s": 2.157
-       },
-       "reveal": [
-        2.157,
-        2.86
-       ]
-      },
-      {
-       "from": "1987-10",
-       "to": "1987-11",
-       "label": "SHARES WERE WORTH",
-       "cue": "E32_084",
-       "anchor": "shares were worth",
-       "anchor_onset_s": 3.157,
-       "sync": {
-        "cue": "E32_084",
-        "word": "shares",
-        "onset_s": 3.157
-       },
-       "reveal": [
-        3.157,
-        3.86
-       ]
+       "text": "CASH HAD TO MOVE",
+       "at": 0.35
       }
      ],
+     "zone": "center",
      "reveal": [
-      0.1,
-      3.0
+      0.05,
+      15.0
      ],
-     "out": 4.48
+     "out": 15.4,
+     "headline": true
     },
-    "source": "Federal Reserve History",
-    "title": {
-     "text": "TUESDAY \u00b7 CASH DUE",
-     "reveal": [
-      0.1,
-      0.4
+    "focal": {
+     "x": 0.5,
+     "y": 0.1
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "TUESDAY \u00b7 CASH DUE",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "TUESDAY DANGER",
+       "sub": "NOT SHARE PRICES",
+       "icon": "bank"
+      },
+      {
+       "text": "PAYMENT MACHINERY",
+       "sub": "WOULD IT HOLD?",
+       "icon": "bank"
+      },
+      {
+       "text": "MARGIN CALLS",
+       "sub": "CASH DUE",
+       "icon": "bank"
+      }
      ],
-     "out": 4.48
+     "steps": [
+      0.05,
+      5.877,
+      9.797
+     ],
+     "step_anchors": [
+      {
+       "cue": "E32_083",
+       "word": "Tuesday",
+       "onset_s": 0.05
+      },
+      {
+       "cue": "E32_085",
+       "word": "payment",
+       "onset_s": 5.877
+      },
+      {
+       "cue": "E32_086",
+       "word": "margin",
+       "onset_s": 9.797
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 5.877
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 9.797
+      }
+     ],
+     "out": 15.4
     }
    }
   },
   {
    "shot_id": "E32_38",
-   "start": 420.0,
-   "end": 430.92,
-   "duration_s": 10.92,
-   "narration": {
-    "cue_id": "E32_085",
-    "cue_ids": [
-     "E32_085",
-     "E32_086"
-    ]
-   },
-   "template": "TimelineChart2",
-   "props": {
-    "chart": {
-     "axis": {
-      "from": "1987-10",
-      "to": "1987-11"
-     },
-     "events": [
-      {
-       "from": "1987-10",
-       "to": "1987-11",
-       "label": "WHETHER MACHINERY",
-       "cue": "E32_085",
-       "anchor": "whether the machinery",
-       "anchor_onset_s": 0.237,
-       "sync": {
-        "cue": "E32_085",
-        "word": "whether",
-        "onset_s": 0.237
-       },
-       "reveal": [
-        0.237,
-        0.94
-       ]
-      },
-      {
-       "from": "1987-10",
-       "to": "1987-11",
-       "label": "PAYMENT WOULD HOLD",
-       "cue": "E32_085",
-       "anchor": "machinery of payment would hold",
-       "anchor_onset_s": 1.397,
-       "sync": {
-        "cue": "E32_085",
-        "word": "payment",
-        "onset_s": 1.397
-       },
-       "reveal": [
-        1.397,
-        2.1
-       ]
-      },
-      {
-       "from": "1987-10",
-       "to": "1987-11",
-       "label": "HUGE LOSSES",
-       "cue": "E32_086",
-       "anchor": "Huge losses",
-       "anchor_onset_s": 3.617,
-       "sync": {
-        "cue": "E32_086",
-        "word": "Huge",
-        "onset_s": 3.617
-       },
-       "reveal": [
-        3.617,
-        4.32
-       ]
-      },
-      {
-       "from": "1987-10",
-       "to": "1987-11",
-       "label": "MARGIN CALLS",
-       "cue": "E32_086",
-       "anchor": "margin calls",
-       "anchor_onset_s": 5.317,
-       "sync": {
-        "cue": "E32_086",
-        "word": "margin",
-        "onset_s": 5.317
-       },
-       "reveal": [
-        5.317,
-        6.02
-       ]
-      },
-      {
-       "from": "1987-10",
-       "to": "1987-11",
-       "label": "DEMANDS FOR CASH",
-       "cue": "E32_086",
-       "anchor": "demands for cash",
-       "anchor_onset_s": 6.957,
-       "sync": {
-        "cue": "E32_086",
-        "word": "cash",
-        "onset_s": 6.957
-       },
-       "reveal": [
-        6.957,
-        7.66
-       ]
-      },
-      {
-       "from": "1987-10",
-       "to": "1987-11",
-       "label": "BET ON RISING PRICES",
-       "cue": "E32_086",
-       "anchor": "bet on rising prices",
-       "anchor_onset_s": 8.797,
-       "sync": {
-        "cue": "E32_086",
-        "word": "bet",
-        "onset_s": 8.797
-       },
-       "reveal": [
-        8.797,
-        9.5
-       ]
-      }
-     ],
-     "reveal": [
-      0.1,
-      3.0
-     ],
-     "out": 10.92
-    },
-    "source": "Federal Reserve History",
-    "title": {
-     "text": "PAYMENT \u00b7 CASH DUE",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 10.92
-    }
-   }
-  },
-  {
-   "shot_id": "E32_39",
    "start": 430.92,
    "end": 444.6,
    "duration_s": 13.68,
@@ -2141,7 +1946,7 @@
      "E32_089"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
@@ -2155,11 +1960,12 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "caption": {
-     "text": "BANKS HESITATED",
+    "card": {
+     "title": "BANKS HESITATED",
+     "subline": "TRADING HALTED",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 13.68
     }
@@ -2171,7 +1977,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E32_40",
+   "shot_id": "E32_39",
    "start": 444.6,
    "end": 454.24,
    "duration_s": 9.64,
@@ -2181,26 +1987,25 @@
      "E32_090"
     ]
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.45,
-     "y": 0.65
+     "x": 0.5,
+     "y": 0.15
     },
     "camera": {
-     "scaleFrom": 1.15,
-     "scaleTo": 1.25,
+     "scaleFrom": 1.05,
+     "scaleTo": 1.22,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 10,
      "tyTo": 10
     },
-    "card": {
-     "title": "ALAN GREENSPAN",
-     "subline": "TWO MONTHS INTO THE JOB",
+    "caption": {
+     "text": "ALAN GREENSPAN",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
      "out": 9.64
     }
@@ -2212,7 +2017,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E32_41",
+   "shot_id": "E32_40",
    "start": 454.24,
    "end": 461.02,
    "duration_s": 6.78,
@@ -2318,7 +2123,7 @@
    "credit": "Time and Ledger graphic"
   },
   {
-   "shot_id": "E32_42",
+   "shot_id": "E32_41",
    "start": 461.02,
    "end": 470.24,
    "duration_s": 9.22,
@@ -2330,25 +2135,26 @@
      "E32_094"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.3
+     "y": 0.15
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.11,
+     "scaleTo": 1.12,
      "txFrom": -3,
      "txTo": 3,
-     "tyFrom": 10,
-     "tyTo": 10
+     "tyFrom": 0,
+     "tyTo": 6
     },
-    "caption": {
-     "text": "BEHIND THE SENTENCE",
+    "card": {
+     "title": "BEHIND THE SENTENCE",
+     "subline": "RESERVES \u00b7 BANK LENDING",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 9.22
     }
@@ -2360,7 +2166,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E32_43",
+   "shot_id": "E32_42",
    "start": 470.24,
    "end": 480.62,
    "duration_s": 10.38,
@@ -2370,36 +2176,27 @@
      "E32_095"
     ]
    },
-   "template": "QuoteCard",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.05
-    },
-    "quote": {
-     "text": "the payment system would not be allowed to seize",
-     "zone": "lower",
-     "reveal": [
-      3.057,
-      3.46
-     ],
-     "out": 10.38
-    },
-    "attribution": {
-     "text": "FED \u00b7 20 OCT 1987",
-     "reveal": [
-      3.057,
-      3.46
-     ],
-     "out": 10.38
+     "y": 0.75
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
+     "scaleFrom": 1.05,
+     "scaleTo": 1.22,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 10,
      "tyTo": 10
+    },
+    "caption": {
+     "text": "PAYMENT MUST NOT SEIZE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.38
     }
    },
    "asset_id": "e32-greenspan-trikosko-1979",
@@ -2409,7 +2206,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E32_44",
+   "shot_id": "E32_43",
    "start": 480.62,
    "end": 492.31,
    "duration_s": 11.69,
@@ -2449,7 +2246,7 @@
      "unit": "",
      "reveal": [
       0.1,
-      9.39
+      4.5
      ],
      "out": 11.69
     },
@@ -2465,7 +2262,7 @@
    }
   },
   {
-   "shot_id": "E32_45",
+   "shot_id": "E32_44",
    "start": 492.31,
    "end": 501.63,
    "duration_s": 9.32,
@@ -2476,12 +2273,12 @@
      "E32_099"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "band_none": "whole document/chart page shown as evidence, no passage highlight",
     "focal": {
      "x": 0.5,
-     "y": 0.15
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2489,13 +2286,14 @@
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
-    "caption": {
-     "text": "BRADY REPORT",
+    "card": {
+     "title": "BRADY REPORT",
+     "subline": "JANUARY 1988",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 9.32
     }
@@ -2507,7 +2305,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E32_46",
+   "shot_id": "E32_45",
    "start": 501.63,
    "end": 509.95,
    "duration_s": 8.32,
@@ -2517,27 +2315,26 @@
      "E32_100"
     ]
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
     "band_none": "whole document/chart page shown as evidence, no passage highlight",
     "focal": {
-     "x": 0.7,
-     "y": 0.0
+     "x": 0.5,
+     "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.11,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
-     "tyFrom": 10,
-     "tyTo": 10
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
     },
-    "card": {
-     "title": "ONE CONNECTED MARKET",
-     "subline": "REGULATED AS SEPARATE",
+    "caption": {
+     "text": "ONE CONNECTED MARKET",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
      "out": 8.32
     }
@@ -2549,7 +2346,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E32_47",
+   "shot_id": "E32_46",
    "start": 509.95,
    "end": 518.22,
    "duration_s": 8.27,
@@ -2562,16 +2359,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.7,
+     "y": 0.0
     },
     "camera": {
-     "scaleFrom": 1.1,
+     "scaleFrom": 1.11,
      "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 10,
+     "tyTo": 10
     },
     "card": {
      "title": "CHICAGO PUSHED BACK",
@@ -2590,7 +2387,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E32_48",
+   "shot_id": "E32_47",
    "start": 518.22,
    "end": 529.25,
    "duration_s": 11.03,
@@ -2601,90 +2398,38 @@
      "E32_103"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
-    "statement": {
-     "text": "AMPLIFIED \u00b7 TRANSMITTED \u00b7 FUELLED",
-     "groups": [
-      {
-       "text": "AMPLIFIED \u00b7 TRANSMITTED \u00b7 FUELLED",
-       "at": 0.35
-      }
-     ],
-     "zone": "center",
-     "reveal": [
-      0.05,
-      10.63
-     ],
-     "out": 11.03,
-     "headline": true
-    },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
-    "diagram": {
-     "layout": "web",
+    "camera": {
+     "scaleFrom": 1.05,
+     "scaleTo": 1.22,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 10,
+     "tyTo": 10
+    },
+    "card": {
      "title": "BOTH VIEWS STAND",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "INSURANCE",
-       "sub": "AMPLIFIED",
-       "icon": "bank"
-      },
-      {
-       "text": "ARBITRAGE",
-       "sub": "TRANSMITTED",
-       "icon": "bank"
-      },
-      {
-       "text": "RATES \u00b7 DOLLAR",
-       "sub": "SUPPLIED FUEL",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      2.635,
-      4.995,
-      7.675
-     ],
-     "step_anchors": [
-      {
-       "cue": "E32_103",
-       "word": "amplified",
-       "onset_s": 2.635
-      },
-      {
-       "cue": "E32_103",
-       "word": "transmitted",
-       "onset_s": 4.995
-      },
-      {
-       "cue": "E32_103",
-       "word": "rates",
-       "onset_s": 7.675
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 4.995
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 7.675
-      }
+     "subline": "AMPLIFIED \u00b7 TRANSMITTED",
+     "reveal": [
+      0.1,
+      0.8
      ],
      "out": 11.03
     }
-   }
+   },
+   "asset_id": "e32-greenspan-leffler-1981",
+   "asset": {
+    "file": "e32-alan-greenspan-1981-leffler.jpg"
+   },
+   "credit": "Public domain"
   },
   {
-   "shot_id": "E32_49",
+   "shot_id": "E32_48",
    "start": 529.25,
    "end": 538.32,
    "duration_s": 9.07,
@@ -2694,26 +2439,25 @@
      "E32_104"
     ]
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "card": {
-     "title": "CIRCUIT BREAKERS",
-     "subline": "FROM 1988",
+    "caption": {
+     "text": "CIRCUIT BREAKERS",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
      "out": 9.07
     }
@@ -2725,7 +2469,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E32_50",
+   "shot_id": "E32_49",
    "start": 538.32,
    "end": 550.65,
    "duration_s": 12.33,
@@ -2765,7 +2509,7 @@
      "unit": "",
      "reveal": [
       0.1,
-      10.03
+      4.5
      ],
      "out": 12.33
     },
@@ -2781,7 +2525,7 @@
    }
   },
   {
-   "shot_id": "E32_51",
+   "shot_id": "E32_50",
    "start": 550.65,
    "end": 558.74,
    "duration_s": 8.09,
@@ -2792,11 +2536,11 @@
      "E32_109"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.15
+     "y": 0.25
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2806,11 +2550,12 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "caption": {
-     "text": "THE REAL LESSON",
+    "card": {
+     "title": "THE REAL LESSON",
+     "subline": "ONE RULE \u00b7 EVERYONE AT ONCE",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 8.09
     }
@@ -2822,7 +2567,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E32_52",
+   "shot_id": "E32_51",
    "start": 558.74,
    "end": 567.92,
    "duration_s": 9.18,
@@ -2833,26 +2578,25 @@
      "E32_111"
     ]
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.5,
+     "x": 0.65,
      "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.12,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 6
     },
-    "card": {
-     "title": "THEY OBEYED",
-     "subline": "CIRCUIT BREAKERS FOLLOWED",
+    "caption": {
+     "text": "THEY OBEYED",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
      "out": 9.18
     }
@@ -2864,7 +2608,7 @@
    "credit": "Public domain"
   },
   {
-   "shot_id": "E32_53",
+   "shot_id": "E32_52",
    "start": 567.92,
    "end": 572.92,
    "duration_s": 5.0,

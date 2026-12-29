@@ -125,10 +125,10 @@
    }
   },
   {
-   "qid": "Q-E32_44",
-   "shot_id": "E32_44",
+   "qid": "Q-E32_43",
+   "shot_id": "E32_43",
    "template": "AnimatedLineChart",
-   "key_still": "E32_44__final.jpg",
+   "key_still": "E32_43__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "DOW · THE REBOUND",
@@ -136,10 +136,10 @@
    }
   },
   {
-   "qid": "Q-E32_50",
-   "shot_id": "E32_50",
+   "qid": "Q-E32_49",
+   "shot_id": "E32_49",
    "template": "AnimatedLineChart",
-   "key_still": "E32_50__final.jpg",
+   "key_still": "E32_49__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "EXPANSION CONTINUED",

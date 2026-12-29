@@ -1,6 +1,15 @@
 {
  "dispositions": [],
  "records": {
+  "doc-deficit.jpg": {
+   "asset_sha256": "e6b63f3991f93d47867072d9c272bd9d5275d74730015d0597568ed745b0b345",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "doc-deficit.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
   "doc-fed-statement.jpg": {
    "asset_sha256": "e4a36cdf880359a1329bd5aca049d0dceabb5494251dcb403641c673069dc82c",
    "detector": "face_overlap/2.11",
@@ -28,21 +37,21 @@
    "review_band": 0
   },
   "e32-alan-greenspan-1979-trikosko.jpg": {
-   "asset_sha256": "64e7a2df87c8c46c8b307753dbd667f6e74113cd685741bc7777b348c8330957",
+   "asset_sha256": "64eb0059e079b0acd8a4461eb6660c5fce5a84207c842d70430d6909735bb9d3",
    "detector": "face_overlap/2.11",
    "faces": [
     {
-     "score": 0.923,
-     "x0": 0.444,
-     "x1": 0.56925,
-     "y0": 0.21775,
-     "y1": 0.52301
+     "score": 0.9226,
+     "x0": 0.44386,
+     "x1": 0.57343,
+     "y0": 0.26277,
+     "y1": 0.58533
     }
    ],
    "file": "e32-alan-greenspan-1979-trikosko.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": "face_none",
-   "review_band": 0
+   "review_band": 1
   },
   "e32-alan-greenspan-1980-gotfryd.jpg": {
    "asset_sha256": "18f5070399b7f3d6d1e11d9d640d52a01f057e293079d7423973fe00060df3a1",
@@ -61,8 +70,25 @@
    "pool_face_record": null,
    "review_band": 0
   },
+  "e32-alan-greenspan-1981-leffler.jpg": {
+   "asset_sha256": "b4d9c972cb2bfe95f7ef2dcc7dbd7561a35acab1a9c2281a9ad60a45498e9721",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9059,
+     "x0": 0.46388,
+     "x1": 0.55749,
+     "y0": 0.33355,
+     "y1": 0.54904
+    }
+   ],
+   "file": "e32-alan-greenspan-1981-leffler.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
   "e32-brady-commission-report-cover-1988.jpg": {
-   "asset_sha256": "955a011e783725e233a0babe570f4092bd0317a8e52a0587eba8840b6ab9cd39",
+   "asset_sha256": "48ddc327c1fba27b91386dc50c034d02c280ca93ebc08a20d8c40b087e999741",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "e32-brady-commission-report-cover-1988.jpg",
@@ -71,7 +97,7 @@
    "review_band": 0
   },
   "e32-brady-fig1-dow-one-minute-chart.jpg": {
-   "asset_sha256": "1d5d6720ec9262c58a796ac01dcedcd92aa806ea3931d4db14bcb91b81a7e334",
+   "asset_sha256": "19a708c0357d0e12cd5e9b5a31983efbe1634f5b69eb0d8ae58c49a52fece23f",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "e32-brady-fig1-dow-one-minute-chart.jpg",
@@ -80,7 +106,7 @@
    "review_band": 0
   },
   "e32-brady-fig23-dow-oct19-1987-chart.jpg": {
-   "asset_sha256": "07da196a5a002a5d26a7666e943aad594e1a47f2aac4f85680e6b75d5315c61f",
+   "asset_sha256": "8bcb4eb23bf62f3e45dd1f8cb8af6c257faa88bf59d8dd2ade96730c352fd3b3",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "e32-brady-fig23-dow-oct19-1987-chart.jpg",
@@ -89,7 +115,7 @@
    "review_band": 0
   },
   "e32-brady-recommendations-circuit-breaker.jpg": {
-   "asset_sha256": "264b2d430a680dabd49db89def3342eff71ced9993951c02f34664624cb60cd0",
+   "asset_sha256": "6e862f02a509d8e72b25e207abb8a4696b8067a44e761c97454c094be9d34bc8",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "e32-brady-recommendations-circuit-breaker.jpg",
@@ -258,35 +284,13 @@
    "review_band": 24
   },
   "e32-nyse-floor-intermarket-1979.jpg": {
-   "asset_sha256": "1a8d1f5c0d5c3442b9d3c0876d9bafe48bcc2ce6fe0f398ae4b67292d29b7d6e",
+   "asset_sha256": "06026b3de12a119c2fb42beea17f31a5afe95baa1de7093b498ee132002e41e3",
    "detector": "face_overlap/2.11",
-   "faces": [
-    {
-     "score": 0.912,
-     "x0": 0.4836,
-     "x1": 0.50947,
-     "y0": 0.50046,
-     "y1": 0.56091
-    },
-    {
-     "score": 0.8235,
-     "x0": 0.60555,
-     "x1": 0.63321,
-     "y0": 0.5433,
-     "y1": 0.60656
-    },
-    {
-     "score": 0.7867,
-     "x0": 0.53592,
-     "x1": 0.56578,
-     "y0": 0.48797,
-     "y1": 0.54014
-    }
-   ],
+   "faces": [],
    "file": "e32-nyse-floor-intermarket-1979.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": "face_none",
-   "review_band": 3
+   "review_band": 0
   },
   "e32-nyse-trading-floor-modern.jpg": {
    "asset_sha256": "029df6cc7a241bc9323eca03324cb26ca385ac1ebd0a3af194bad8f94e638ccb",
@@ -745,7 +749,7 @@
    "review_band": 1
   },
   "map-chi-ny.jpg": {
-   "asset_sha256": "f7ba551f1f0fe336aac1580968859f0924fac3114847d672b6b766f2213ee90b",
+   "asset_sha256": "e31aef1051552c5a70500d28b0800b1ad188a5eb086fc3435f1b250469999afb",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "map-chi-ny.jpg",
