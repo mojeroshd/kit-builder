@@ -9558,9 +9558,17 @@ class AuditSeals(EpisodeStateFixture):
         # stale shape is pinned advisory in
         # ClosedPacketsHashOnly). Catalogue records
         # themselves are never edited for a fixture.
+        # F3 (2026-12-28): a FROZEN copy (tests/fixtures/
+        # series-catalogue.json, main as of 2026-12-28), not
+        # the live docs/series-catalogue.json: the live file
+        # moves with production (in_production advances on
+        # every episode branch), which turned this logic
+        # test red on every episode push (KB e29-e31). The
+        # live catalogue stays checked by the ledger
+        # self-check, not by a unit test.
         real = json.loads(
-            (ROOT / 'docs/series-catalogue.json').read_text(
-                encoding='utf-8'))
+            (ROOT / 'tests/fixtures/series-catalogue.json')
+            .read_text(encoding='utf-8'))
         for i, entry in enumerate(
                 real.get('scheduled') or []):
             day = f'2027-02-{10 + i:02d}'
