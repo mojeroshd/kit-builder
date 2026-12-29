@@ -1,0 +1,19 @@
+{
+ "archive_tag": "archive/e32-sealed",
+ "captions_cues": 111,
+ "captions_sha256": "c20d0ab42a0ec4a6956df75b4af579da23a9f40fdb012d21e1e1e4b2eeb3dabb",
+ "duration_s": 572.9,
+ "episode": 32,
+ "film_sha256": "391c7fb68046266ae0f9fd83a62882d4a0d9148f2135283655b5fa531d057ea8",
+ "owner_order": "E32 r2 GudpKBeSeLM approved, NO Render #3; schedule next open slot and close (2026-12-28)",
+ "publish_at": "2027-01-19T21:00:00Z",
+ "publish_at_local": "Tue 2027-01-19 16:00 America/New_York",
+ "recording_date": "2027-01-19",
+ "status": "CLOSED (owner-approved + scheduled)",
+ "sweep": "No older rejected E32 private existed; read-back: zero non-public unscheduled uploads remain (72 uploads).",
+ "thumbnail_sha256": "4e0bd7043c0222ac16ef67bff2c3a4b7698402a9565644cee340e71cd80d51d7",
+ "thumbnail_text": "-22% IN ONE DAY",
+ "title": "How Wall Street's First Trading Bots Erased 22% in One Day",
+ "topic": "Black Monday, 1987",
+ "video_id": "GudpKBeSeLM"
+}
