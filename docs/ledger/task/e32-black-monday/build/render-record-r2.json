@@ -1,0 +1,52 @@
+{
+ "assembly": "local concat of 21 chunk artifacts + runtime/e32/samples/mix-mastered.wav (AAC 192k); all 6 chunk batches success, join pending at assembly",
+ "cleanup": "6 chunk artifacts deleted verified total_count 0; inputs prerelease cleanup by join job",
+ "disclosures": [
+  "Greenspan portraits E32_39/42/47 remain windowboxed PAD (zoom/face gates forced)",
+  "NumberCard2 blank hold visible at 400s frame check",
+  "no upload; no render 3 (max-r2)"
+ ],
+ "episode": "E32 Black Monday 1987",
+ "final": {
+  "bytes": 571122943,
+  "duration_s": 572.9,
+  "frames_viewed_s": [
+   5,
+   60,
+   180,
+   240,
+   286,
+   400,
+   425,
+   520,
+   565
+  ],
+  "path": "runtime/e32/render/film-r2/final.mp4",
+  "sha256": "391c7fb68046266ae0f9fd83a62882d4a0d9148f2135283655b5fa531d057ea8"
+ },
+ "fixes": [
+  "TimelineChart2 placeholders replaced: E32_22 DocPage deficit, E32_37 Kinetic Tuesday cash-due (merged 37+38), E32_47 PhotoCard",
+  "ASSEPARATE typo -> SEPARATE RULES",
+  "map CHICAGO label offset fixed",
+  "Kinetic node anchors early; chart reveal capped 4.5s",
+  "landscape crops for portrait/Brady assets; white-mask reduced",
+  "quote attribution -> LEDGER SUMMARY, then PhotoCard PAYMENT MUST NOT SEIZE (face gate)"
+ ],
+ "head_sha": "cbe43286",
+ "preflight": "PASS (validator/layout/geometry/face-overlap/zoom-framing PASS; advisory first_reveal + endcard catalogue stale)",
+ "proxy_halves": {
+  "half1": {
+   "duration_s": 286.467,
+   "path": "runtime/e32/render/proxy-r2/proxy-half1.mp4",
+   "sha256": "4cbe9aae9cdbc6417f58572030199ca5162784a620ba9fa58a5fe7c2586902b0"
+  },
+  "half2": {
+   "duration_s": 286.467,
+   "path": "runtime/e32/render/proxy-r2/proxy-half2.mp4",
+   "sha256": "31e008a4b517c67b350b40e8295327ee70bcf9deb8e6aacc160dfeeb18852f68"
+  },
+  "split_s": 286.45
+ },
+ "render": 2,
+ "run_id": 52414960350
+}
