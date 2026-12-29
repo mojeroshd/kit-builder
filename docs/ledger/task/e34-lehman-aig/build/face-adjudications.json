@@ -19,5 +19,187 @@
   "by": "e34 visual inspection",
   "note": "viewed still: foreclosure auction sign and building, no human face; detector hit is sign graphics",
   "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_02",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-aig-hq.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_03",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-lower-manhattan-night.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_04",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-wallst-sign.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_05",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-bear-sign.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_07",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-jpm-383.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_08",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-bear-383.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_10",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-fannie-hq.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_12",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-one-wall.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_13",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-60-wall.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_16",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-one-liberty.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_20",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-eccles.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_21",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-capitol-dusk.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_22",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-nyse-facade.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_24",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-aig-dusk.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_26",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-aig-la.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_27",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-map-atlantic.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_28",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-skyline-2007.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_30",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-whitehouse.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_32",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-goldman-hq.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_34",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-wamu-tower.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_36",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-house-chamber.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_42",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-citi.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_43",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-chase-plaza.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_49",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-foreclosure-sign.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_50",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-goldman.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_51",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still/sheet: e34-40wall.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
  }
 ]

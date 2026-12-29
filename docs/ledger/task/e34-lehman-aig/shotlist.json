@@ -24,7 +24,7 @@
    "hold_s": 1.42
   }
  },
- "timing_status": "master 568.09s; seam 267.46-268.88s; silent EndCard after last spoken word",
+ "timing_status": "master 571.22s; seam 267.46-268.88s; silent EndCard after last spoken word",
  "shots": [
   {
    "shot_id": "E34_01",
@@ -45,10 +45,10 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.12,
-     "txFrom": -7,
-     "txTo": 7,
+     "scaleFrom": 1.15,
+     "scaleTo": 1.0,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -290,7 +290,7 @@
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "NEARLY $400B IN ASSETS",
+     "text": "NEARLY, IN ASSETS",
      "reveal": [
       0.1,
       0.4
@@ -311,7 +311,7 @@
      }
     },
     "label": {
-     "text": "NEARLY $400B IN ASSETS",
+     "text": "NEARLY, IN ASSETS",
      "reveal": [
       4.21,
       4.41
@@ -612,10 +612,10 @@
      }
     },
     "label": {
-     "text": "BILLION TO EACH",
+     "text": "TO EACH ONE",
      "reveal": [
-      2.6929999999999996,
-      2.89
+      3.603,
+      3.8
      ],
      "out": 13.94
     },
@@ -886,7 +886,7 @@
      "out": 12.64
     },
     "value": {
-     "text": "31",
+     "text": "31x",
      "claim": "C05",
      "reveal": [
       5.677,
@@ -899,10 +899,10 @@
      }
     },
     "label": {
-     "text": "TO 1 \u00b7 FEW PERCENT FALL",
+     "text": "TO ONE",
      "reveal": [
-      7.517,
-      7.72
+      5.726999999999999,
+      5.93
      ],
      "out": 12.64
     },
@@ -1335,8 +1335,8 @@
   {
    "shot_id": "E34_24",
    "start": 268.88,
-   "end": 278.04,
-   "duration_s": 9.16,
+   "end": 279.2,
+   "duration_s": 10.32,
    "narration": {
     "cue_id": "E34_050",
     "cue_ids": [
@@ -1359,12 +1359,12 @@
      "tyTo": 6
     },
     "caption": {
-     "text": "THE NEXT DAY",
+     "text": "16 SEPTEMBER",
      "reveal": [
       0.8,
       1.1
      ],
-     "out": 9.16
+     "out": 10.32
     }
    },
    "asset_id": "e34-aig-dusk",
@@ -1380,9 +1380,9 @@
   },
   {
    "shot_id": "E34_25",
-   "start": 278.04,
-   "end": 296.24,
-   "duration_s": 18.2,
+   "start": 279.2,
+   "end": 297.36,
+   "duration_s": 18.16,
    "narration": {
     "cue_id": "E34_052",
     "cue_ids": [
@@ -1410,7 +1410,7 @@
       0.1,
       0.8
      ],
-     "out": 18.2
+     "out": 18.16
     },
     "source": "Financial Crisis Inquiry Commission",
     "title": {
@@ -1419,15 +1419,15 @@
       0.1,
       0.4
      ],
-     "out": 18.2
+     "out": 18.16
     }
    }
   },
   {
    "shot_id": "E34_26",
-   "start": 296.24,
-   "end": 308.32,
-   "duration_s": 12.08,
+   "start": 297.36,
+   "end": 309.96,
+   "duration_s": 12.6,
    "narration": {
     "cue_id": "E34_055",
     "cue_ids": [
@@ -1456,7 +1456,7 @@
       0.1,
       0.8
      ],
-     "out": 12.08
+     "out": 12.6
     }
    },
    "asset_id": "e34-aig-la",
@@ -1467,9 +1467,9 @@
   },
   {
    "shot_id": "E34_27",
-   "start": 308.32,
-   "end": 318.86,
-   "duration_s": 10.54,
+   "start": 309.96,
+   "end": 320.92,
+   "duration_s": 10.96,
    "narration": {
     "cue_id": "E34_057",
     "cue_ids": [
@@ -1485,39 +1485,39 @@
       0.3,
       1.0
      ],
-     "out": 10.54
+     "out": 10.96
     },
     "path": {
      "points": [
       [
-       0.86,
-       0.34
+       0.3,
+       0.36
       ],
       [
-       0.72,
-       0.42
+       0.42,
+       0.3
       ],
       [
-       0.55,
-       0.48
+       0.54,
+       0.28
       ],
       [
-       0.38,
-       0.44
+       0.66,
+       0.26
       ]
      ],
      "reveal": [
       0.04,
       0.9
      ],
-     "out": 10.54
+     "out": 10.96
     },
     "pathWindow": {
      "reveal": [
       0.05,
-      7.38
+      7.67
      ],
-     "out": 10.54
+     "out": 10.96
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1528,17 +1528,17 @@
      "tyTo": 6
     }
    },
-   "asset_id": "e34-map-usa",
+   "asset_id": "e34-map-atlantic",
    "asset": {
-    "file": "e34-map-usa.jpg"
+    "file": "e34-map-atlantic.jpg"
    },
-   "credit": "Wikimedia Commons contributors"
+   "credit": "user:Xfigpower"
   },
   {
    "shot_id": "E34_28",
-   "start": 318.86,
-   "end": 326.84,
-   "duration_s": 7.98,
+   "start": 320.92,
+   "end": 329.12,
+   "duration_s": 8.2,
    "narration": {
     "cue_id": "E34_059",
     "cue_ids": [
@@ -1567,16 +1567,16 @@
       0.1,
       0.8
      ],
-     "out": 7.98
+     "out": 8.2
     },
     "parallax": {
      "layers": [
       {
-       "file": "e34-bofa-l0.png",
+       "file": "e34-skyline-2007-l0.png",
        "depth": 0
       },
       {
-       "file": "e34-bofa-l1.png",
+       "file": "e34-skyline-2007-l1.png",
        "depth": 1
       }
      ],
@@ -1584,17 +1584,17 @@
      "amount": 0.7
     }
    },
-   "asset_id": "e34-bofa",
+   "asset_id": "e34-skyline-2007",
    "asset": {
-    "file": "e34-bofa.jpg"
+    "file": "e34-skyline-2007.jpg"
    },
-   "credit": "Anthony Quintano / Flickr"
+   "credit": "Ian Gratton"
   },
   {
    "shot_id": "E34_29",
-   "start": 326.84,
-   "end": 344.62,
-   "duration_s": 17.78,
+   "start": 329.12,
+   "end": 346.54,
+   "duration_s": 17.42,
    "narration": {
     "cue_id": "E34_061",
     "cue_ids": [
@@ -1611,28 +1611,28 @@
       0.1,
       0.4
      ],
-     "out": 17.78
+     "out": 17.42
     },
     "value": {
      "text": "$85B",
      "claim": "C02",
      "reveal": [
-      3.92,
-      4.12
+      4.08,
+      4.28
      ],
-     "out": 17.78,
+     "out": 17.42,
      "sync": {
       "cue": "E34_061",
       "word": "eighty-five"
      }
     },
     "label": {
-     "text": "BILLION DOLLARS",
+     "text": "DOLLARS",
      "reveal": [
-      3.9699999999999998,
-      4.17
+      4.13,
+      4.33
      ],
-     "out": 17.78
+     "out": 17.42
     },
     "focal": {
      "x": 0.5,
@@ -1650,9 +1650,9 @@
   },
   {
    "shot_id": "E34_30",
-   "start": 344.62,
-   "end": 353.54,
-   "duration_s": 8.92,
+   "start": 346.54,
+   "end": 356.08,
+   "duration_s": 9.54,
    "narration": {
     "cue_id": "E34_064",
     "cue_ids": [
@@ -1678,18 +1678,18 @@
      "text": "a rescue of the system through AIG, not a reward written to its owners",
      "zone": "lower",
      "reveal": [
-      0.421,
-      0.82
+      0.483,
+      0.88
      ],
-     "out": 8.92
+     "out": 9.54
     },
     "attribution": {
      "text": "WASHINGTON \u00b7 16 SEPTEMBER 2008",
      "reveal": [
-      0.421,
-      0.82
+      0.483,
+      0.88
      ],
-     "out": 8.92
+     "out": 9.54
     }
    },
    "asset_id": "e34-whitehouse",
@@ -1700,9 +1700,9 @@
   },
   {
    "shot_id": "E34_31",
-   "start": 353.54,
-   "end": 361.86,
-   "duration_s": 8.32,
+   "start": 356.08,
+   "end": 364.6,
+   "duration_s": 8.52,
    "narration": {
     "cue_id": "E34_066",
     "cue_ids": [
@@ -1731,7 +1731,7 @@
       0.1,
       0.8
      ],
-     "out": 8.32
+     "out": 8.52
     }
    },
    "asset_id": "e34-jpmorgan-23wall",
@@ -1742,9 +1742,9 @@
   },
   {
    "shot_id": "E34_32",
-   "start": 361.86,
-   "end": 367.22,
-   "duration_s": 5.36,
+   "start": 364.6,
+   "end": 370.32,
+   "duration_s": 5.72,
    "narration": {
     "cue_id": "E34_068",
     "cue_ids": [
@@ -1772,7 +1772,7 @@
       0.1,
       0.8
      ],
-     "out": 5.36
+     "out": 5.72
     }
    },
    "asset_id": "e34-goldman-hq",
@@ -1783,9 +1783,9 @@
   },
   {
    "shot_id": "E34_33",
-   "start": 367.22,
-   "end": 376.6,
-   "duration_s": 9.38,
+   "start": 370.32,
+   "end": 379.48,
+   "duration_s": 9.16,
    "narration": {
     "cue_id": "E34_069",
     "cue_ids": [
@@ -1825,7 +1825,7 @@
       0.1,
       4.5
      ],
-     "out": 9.38
+     "out": 9.16
     },
     "source": "Federal Reserve and Treasury",
     "title": {
@@ -1834,15 +1834,15 @@
       0.1,
       0.4
      ],
-     "out": 9.38
+     "out": 9.16
     }
    }
   },
   {
    "shot_id": "E34_34",
-   "start": 376.6,
-   "end": 385.9,
-   "duration_s": 9.3,
+   "start": 379.48,
+   "end": 389.62,
+   "duration_s": 10.14,
    "narration": {
     "cue_id": "E34_071",
     "cue_ids": [
@@ -1871,7 +1871,7 @@
       0.1,
       0.8
      ],
-     "out": 9.3
+     "out": 10.14
     }
    },
    "asset_id": "e34-wamu-tower",
@@ -1882,9 +1882,9 @@
   },
   {
    "shot_id": "E34_35",
-   "start": 385.9,
-   "end": 401.08,
-   "duration_s": 15.18,
+   "start": 389.62,
+   "end": 404.78,
+   "duration_s": 15.16,
    "narration": {
     "cue_id": "E34_073",
     "cue_ids": [
@@ -1912,7 +1912,7 @@
       0.1,
       0.8
      ],
-     "out": 15.18
+     "out": 15.16
     },
     "source": "FDIC",
     "title": {
@@ -1921,15 +1921,15 @@
       0.1,
       0.4
      ],
-     "out": 15.18
+     "out": 15.16
     }
    }
   },
   {
    "shot_id": "E34_36",
-   "start": 401.08,
-   "end": 411.18,
-   "duration_s": 10.1,
+   "start": 404.78,
+   "end": 414.96,
+   "duration_s": 10.18,
    "narration": {
     "cue_id": "E34_076",
     "cue_ids": [
@@ -1957,7 +1957,7 @@
       0.8,
       1.1
      ],
-     "out": 10.1
+     "out": 10.18
     }
    },
    "asset_id": "e34-house-chamber",
@@ -1973,9 +1973,9 @@
   },
   {
    "shot_id": "E34_37",
-   "start": 411.18,
-   "end": 421.92,
-   "duration_s": 10.74,
+   "start": 414.96,
+   "end": 426.07,
+   "duration_s": 11.11,
    "narration": {
     "cue_id": "E34_078",
     "cue_ids": [
@@ -2002,6 +2002,13 @@
        "claim": "C19"
       },
       {
+       "x": 26,
+       "label": "26 SEP",
+       "value": 11143.13,
+       "valueText": "11,143",
+       "claim": "C19"
+      },
+      {
        "x": 29,
        "label": "29 SEP",
        "value": 10365.45,
@@ -2014,7 +2021,7 @@
       0.1,
       4.5
      ],
-     "out": 10.74
+     "out": 11.11
     },
     "source": "Market record \u00b7 September 2008",
     "title": {
@@ -2023,15 +2030,15 @@
       0.1,
       0.4
      ],
-     "out": 10.74
+     "out": 11.11
     }
    }
   },
   {
    "shot_id": "E34_38",
-   "start": 421.92,
-   "end": 429.34,
-   "duration_s": 7.42,
+   "start": 426.07,
+   "end": 433.87,
+   "duration_s": 7.8,
    "narration": {
     "cue_id": "E34_080",
     "cue_ids": [
@@ -2046,9 +2053,9 @@
       0.1,
       0.5
      ],
-     "out": 7.42
+     "out": 7.8
     },
-    "camera_move": "push-in",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0,
      "y0": 0,
@@ -2105,9 +2112,9 @@
   },
   {
    "shot_id": "E34_39",
-   "start": 429.34,
-   "end": 433.06,
-   "duration_s": 3.72,
+   "start": 433.87,
+   "end": 437.01,
+   "duration_s": 3.14,
    "narration": {
     "cue_id": "E34_081",
     "cue_ids": [
@@ -2117,12 +2124,12 @@
    "template": "DocPage",
    "props": {
     "caption": {
-     "text": "SEC. 115 \u00b7 UP TO $700 BILLION",
+     "text": "SECTION 115",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 3.72
+     "out": 3.14
     },
     "camera_move": "push-in",
     "focus": {
@@ -2181,9 +2188,9 @@
   },
   {
    "shot_id": "E34_40",
-   "start": 433.06,
-   "end": 440.3,
-   "duration_s": 7.24,
+   "start": 437.01,
+   "end": 445.01,
+   "duration_s": 8.0,
    "narration": {
     "cue_id": "E34_082",
     "cue_ids": [
@@ -2212,7 +2219,7 @@
       0.1,
       0.8
      ],
-     "out": 7.24
+     "out": 8.0
     }
    },
    "asset_id": "e34-foreclosed",
@@ -2223,9 +2230,9 @@
   },
   {
    "shot_id": "E34_41",
-   "start": 440.3,
-   "end": 451.58,
-   "duration_s": 11.28,
+   "start": 445.01,
+   "end": 456.99,
+   "duration_s": 11.98,
    "narration": {
     "cue_id": "E34_084",
     "cue_ids": [
@@ -2237,7 +2244,7 @@
    "props": {
     "chart": {
      "before": {
-      "label": "PROGRAMME",
+      "label": "PROGRAM",
       "value": 250,
       "valueText": "$250B",
       "claim": "C13"
@@ -2252,7 +2259,7 @@
       0.1,
       0.8
      ],
-     "out": 11.28
+     "out": 11.98
     },
     "source": "Treasury \u00b7 14 October 2008",
     "title": {
@@ -2261,15 +2268,15 @@
       0.1,
       0.4
      ],
-     "out": 11.28
+     "out": 11.98
     }
    }
   },
   {
    "shot_id": "E34_42",
-   "start": 451.58,
-   "end": 459.94,
-   "duration_s": 8.36,
+   "start": 456.99,
+   "end": 465.53,
+   "duration_s": 8.54,
    "narration": {
     "cue_id": "E34_086",
     "cue_ids": [
@@ -2297,7 +2304,7 @@
       0.1,
       0.5
      ],
-     "out": 8.36
+     "out": 8.54
     }
    },
    "asset_id": "e34-citi",
@@ -2308,9 +2315,9 @@
   },
   {
    "shot_id": "E34_43",
-   "start": 459.94,
-   "end": 469.4,
-   "duration_s": 9.46,
+   "start": 465.53,
+   "end": 475.49,
+   "duration_s": 9.96,
    "narration": {
     "cue_id": "E34_088",
     "cue_ids": [
@@ -2338,7 +2345,7 @@
       0.1,
       0.8
      ],
-     "out": 9.46
+     "out": 9.96
     }
    },
    "asset_id": "e34-chase-plaza",
@@ -2349,9 +2356,9 @@
   },
   {
    "shot_id": "E34_44",
-   "start": 469.4,
-   "end": 479.24,
-   "duration_s": 9.84,
+   "start": 475.49,
+   "end": 485.81,
+   "duration_s": 10.32,
    "narration": {
     "cue_id": "E34_089",
     "cue_ids": [
@@ -2362,14 +2369,14 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.37,
-     "y": 0.5
+     "x": 0.5,
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.12,
-     "txFrom": -7,
-     "txTo": 7,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2380,14 +2387,14 @@
       0.8,
       1.1
      ],
-     "out": 9.84
+     "out": 10.32
     }
    },
-   "asset_id": "e34-aig-protester",
+   "asset_id": "e34-revbilly",
    "asset": {
-    "file": "e34-aig-protester.jpg"
+    "file": "e34-revbilly.jpg"
    },
-   "credit": "David Shankbone",
+   "credit": "Jonathan McIntosh",
    "transition_in": {
     "kind": "dissolve",
     "dur_s": 0.6,
@@ -2396,9 +2403,9 @@
   },
   {
    "shot_id": "E34_45",
-   "start": 479.24,
-   "end": 488.22,
-   "duration_s": 8.98,
+   "start": 485.81,
+   "end": 494.93,
+   "duration_s": 9.12,
    "narration": {
     "cue_id": "E34_091",
     "cue_ids": [
@@ -2425,7 +2432,7 @@
       0.1,
       0.8
      ],
-     "out": 8.98
+     "out": 9.12
     },
     "source": "Treasury \u00b7 lifetime to 2023",
     "title": {
@@ -2434,15 +2441,15 @@
       0.1,
       0.4
      ],
-     "out": 8.98
+     "out": 9.12
     }
    }
   },
   {
    "shot_id": "E34_46",
-   "start": 488.22,
-   "end": 505.08,
-   "duration_s": 16.86,
+   "start": 494.93,
+   "end": 510.77,
+   "duration_s": 15.84,
    "narration": {
     "cue_id": "E34_093",
     "cue_ids": [
@@ -2469,7 +2476,7 @@
       0.1,
       0.8
      ],
-     "out": 16.86
+     "out": 15.84
     },
     "source": "Treasury \u00b7 lifetime to 2023",
     "title": {
@@ -2478,15 +2485,15 @@
       0.1,
       0.4
      ],
-     "out": 16.86
+     "out": 15.84
     }
    }
   },
   {
    "shot_id": "E34_47",
-   "start": 505.08,
-   "end": 517.1,
-   "duration_s": 12.02,
+   "start": 510.77,
+   "end": 521.93,
+   "duration_s": 11.16,
    "narration": {
     "cue_id": "E34_095",
     "cue_ids": [
@@ -2522,7 +2529,7 @@
       0.0,
       1.5
      ],
-     "out": 12.02
+     "out": 11.16
     },
     "source": "Treasury \u00b7 peak commitment",
     "title": {
@@ -2531,15 +2538,15 @@
       0.1,
       0.4
      ],
-     "out": 12.02
+     "out": 11.16
     }
    }
   },
   {
    "shot_id": "E34_48",
-   "start": 517.1,
-   "end": 528.98,
-   "duration_s": 11.88,
+   "start": 521.93,
+   "end": 532.37,
+   "duration_s": 10.44,
    "narration": {
     "cue_id": "E34_097",
     "cue_ids": [
@@ -2567,7 +2574,7 @@
       0.1,
       0.5
      ],
-     "out": 11.88
+     "out": 10.44
     }
    },
    "asset_id": "e34-capitol2",
@@ -2578,9 +2585,9 @@
   },
   {
    "shot_id": "E34_49",
-   "start": 528.98,
-   "end": 534.96,
-   "duration_s": 5.98,
+   "start": 532.37,
+   "end": 539.15,
+   "duration_s": 6.78,
    "narration": {
     "cue_id": "E34_099",
     "cue_ids": [
@@ -2608,20 +2615,20 @@
       0.1,
       0.8
      ],
-     "out": 5.98
+     "out": 6.78
     }
    },
-   "asset_id": "e34-wamu-branch",
+   "asset_id": "e34-foreclosure-sign",
    "asset": {
-    "file": "e34-wamu-branch.jpg"
+    "file": "e34-foreclosure-sign.jpg"
    },
-   "credit": "Coolcaesar at English Wikipedia"
+   "credit": "respres"
   },
   {
    "shot_id": "E34_50",
-   "start": 534.96,
-   "end": 542.06,
-   "duration_s": 7.1,
+   "start": 539.15,
+   "end": 545.35,
+   "duration_s": 6.2,
    "narration": {
     "cue_id": "E34_100",
     "cue_ids": [
@@ -2649,7 +2656,7 @@
       0.1,
       0.8
      ],
-     "out": 7.1
+     "out": 6.2
     }
    },
    "asset_id": "e34-goldman",
@@ -2660,9 +2667,9 @@
   },
   {
    "shot_id": "E34_51",
-   "start": 542.06,
-   "end": 550.82,
-   "duration_s": 8.76,
+   "start": 545.35,
+   "end": 553.79,
+   "duration_s": 8.44,
    "narration": {
     "cue_id": "E34_101",
     "cue_ids": [
@@ -2690,7 +2697,7 @@
       0.1,
       0.5
      ],
-     "out": 8.76
+     "out": 8.44
     }
    },
    "asset_id": "e34-40wall",
@@ -2701,9 +2708,9 @@
   },
   {
    "shot_id": "E34_52",
-   "start": 550.82,
-   "end": 556.72,
-   "duration_s": 5.9,
+   "start": 553.79,
+   "end": 559.81,
+   "duration_s": 6.02,
    "narration": {
     "cue_id": "E34_103",
     "cue_ids": [
@@ -2731,7 +2738,7 @@
       0.1,
       0.8
      ],
-     "out": 5.9
+     "out": 6.02
     }
    },
    "asset_id": "e34-bernanke",
@@ -2742,9 +2749,9 @@
   },
   {
    "shot_id": "E34_53",
-   "start": 556.72,
-   "end": 568.09,
-   "duration_s": 11.37,
+   "start": 559.81,
+   "end": 571.22,
+   "duration_s": 11.41,
    "narration": {
     "cue_id": "E34_104",
     "cue_ids": [
@@ -2755,16 +2762,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.43,
-     "y": 0.5
+     "x": 0.15,
+     "y": 0.12
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.12,
-     "txFrom": -7,
-     "txTo": 7,
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 6
     },
     "card": {
      "title": "PROFITS PRIVATE",
@@ -2773,19 +2780,19 @@
       0.1,
       0.8
      ],
-     "out": 11.37
+     "out": 11.41
     }
    },
-   "asset_id": "e34-bush-2008",
+   "asset_id": "e34-geithner",
    "asset": {
-    "file": "e34-bush-2008.jpg"
+    "file": "e34-geithner.jpg"
    },
-   "credit": "Joyce N. Boghosian"
+   "credit": "United States Treasury Department"
   },
   {
    "shot_id": "E34_54",
-   "start": 568.09,
-   "end": 573.09,
+   "start": 571.22,
+   "end": 576.22,
    "duration_s": 5.0,
    "narration": {
     "cue_ids": []

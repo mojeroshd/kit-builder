@@ -26,7 +26,7 @@ def onset(cue_id, word, shot_start):
     return None
 
 assets_dir = RT / "assets"; assets_dir.mkdir(parents=True, exist_ok=True)
-CROPS = {"e34-lehman-hq.jpg":(0,0,1,0.52),"e34-foreclosed.jpg":(0.16,0,1,1)}
+CROPS = {"e34-revbilly.jpg":(0.22,0,0.78,1),"e34-lehman-20080915.jpg":(0.42,0,0.88,1),"e34-lehman-hq.jpg":(0,0,1,0.52),"e34-foreclosed.jpg":(0.16,0,1,1),"e34-map-atlantic.jpg":(0.10,0.0,0.68,0.66)}
 PAD = set()
 PAD16=set()
 def prep(local):
@@ -66,18 +66,18 @@ add(1,2,"PhotoCard","e34-lehman-20080915.jpg",title="LEFT TO DIE",sub="LEHMAN ·
 add(3,4,"PhotoCard","e34-aig-hq.jpg",title="SAVED IN A DAY",sub="AIG · $85 BILLION COMMITTED",claim="C02")
 add(5,7,"KineticStatement","e34-lower-manhattan-night.jpg",statement="DIFFERENT WAYS TO MATTER",layout="web",nodes=[("LEHMAN","MATTERED"),("SYSTEM","SHOOK"),("AIG","PROMISES")],anchors=[(5,"mattered"),(6,"shook"),(7,"promises")],title="DIFFERENT WAYS")
 add(8,9,"PhotoCard","e34-wallst-sign.jpg",title="FOLLOW THE MONEY",sub="FROM FIRST RESCUE TO REPAYMENT")
-add(10,11,"NumberCard2","e34-bear-sign.jpg",value="$400B",claim="C03",label="NEARLY $400B IN ASSETS",sync=(10,"nearly"))
+add(10,11,"NumberCard2","e34-bear-sign.jpg",value="$400B",claim="C03",label="NEARLY, IN ASSETS",sync=(10,"nearly"))
 add(12,13,"PhotoCard","e34-nyfed.jpg",title="EMERGENCY CREDIT",sub="FEDERAL RESERVE · MARCH 2008")
 add(14,15,"MoneyFlow2","e34-jpm-383.jpg",title="MAIDEN LANE · BEAR ASSETS",source="Federal Reserve",sources=[("NEW YORK FED",29,"$29B","C03"),("JPMORGAN FIRST LOSS",1,"$1B","C03")],target=("MAIDEN LANE",30,"$30B","C03"))
 add(16,17,"PhotoCard","e34-bear-383.jpg",title="THE FIRM DIED",sub="CREDITORS PROTECTED")
 add(18,19,"QuoteCard",None,quote="the firm could die, but the web around it would be held together",attribution="THE BEAR PATTERN · MARCH 2008",sync=(18,"firm"))
 add(20,21,"PhotoCard","e34-fannie-hq.jpg",title="CONSERVATORSHIP",sub="FANNIE AND FREDDIE · 7 SEP")
-add(22,23,"NumberCard2","e34-treasury.jpg",value="$100B",claim="C04",label="BILLION TO EACH",caption="COMMITTED TO EACH",sync=(22,"hundred"))
+add(22,23,"NumberCard2","e34-treasury.jpg",value="$100B",claim="C04",label="TO EACH ONE",caption="COMMITTED TO EACH",sync=(22,"hundred"))
 add(24,25,"PhotoCard","e34-one-wall.jpg",title="ONE WEEK LATER",sub="LEHMAN RUNNING OUT OF CASH")
 add(26,27,"KineticStatement","e34-60-wall.jpg",statement="NO SAFETY NET",layout="chain",nodes=[("NO CHARTER","NO GUARANTEE"),("NO BACKSTOP","NOT EXPLICIT"),("NO BUYER","NOT WHOLE")],anchors=[(26,"charter"),(26,"explicit"),(27,"buyer")],title="NO SAFETY NET")
 add(28,29,"PhotoCard","e34-lehman-hq.jpg",title="BUILT IN THE BOOM",sub="EXCESSIVE RISK · HIGH LEVERAGE")
 add(30,30,"AreaCompare",None,title="LEHMAN · ASSETS VS EQUITY",source="Valukas examiner report",before=("ASSETS",700,"$700B","C05"),after=("EQUITY",25,"$25B","C05"))
-add(31,32,"NumberCard2","e34-one-liberty.jpg",value="31",claim="C05",label="TO 1 · FEW PERCENT FALL",caption="REPORTED LEVERAGE",sync=(31,"thirty-one"))
+add(31,32,"NumberCard2","e34-one-liberty.jpg",value="31x",claim="C05",label="TO ONE",caption="REPORTED LEVERAGE",sync=(31,"thirty-one"))
 add(33,36,"KineticStatement","e34-trinity.jpg",statement="REPO 105",layout="loop",nodes=[("TRANSFERRED","SECURITIES"),("BOOKED","AS A SALE"),("LEVERAGE","SMALLER")],anchors=[(34,"transferred"),(34,"sale"),(36,"smaller")],title="REPO 105")
 add(37,38,"PhotoCard","e34-federal-hall.jpg",title="THE WEEKEND HUNT",sub="13-14 SEPTEMBER 2008")
 add(39,40,"PhotoCard","e34-paulson.jpg",title="NO PUBLIC CUSHION",sub="TREASURY SECRETARY HENRY PAULSON")
@@ -85,12 +85,12 @@ add(41,42,"PhotoCard","e34-eccles.jpg",title="COLLATERAL DOUBTED",sub="THE FEDER
 add(43,45,"NumberCard2","e34-capitol-dusk.jpg",value="$639B",claim="C01",label="ASSETS AND DEBT",caption="LEHMAN AT FILING",sync=(44,"six"))
 add(46,47,"NumberCard2","e34-nyse-facade.jpg",value="504",claim="C06",label="POINTS DOWN THAT DAY",caption="DOW JONES · 15 SEPTEMBER",sync=(46,"five"))
 add(48,49,"QuoteCard","e34-nyse.jpg",quote="it broke the buck, its share value falling below one dollar",attribution="RESERVE PRIMARY FUND · 16 SEPTEMBER 2008",sync=(48,"broke"))
-add(50,51,"PhotoCard","e34-aig-dusk.jpg",title="THE NEXT DAY",sub="AIG · A DIFFERENT FAILURE")
+add(50,51,"PhotoCard","e34-aig-dusk.jpg",title="16 SEPTEMBER",sub="AIG · A DIFFERENT FAILURE")
 add(52,54,"AreaCompare",None,title="AIG CREDIT PROTECTION",source="Financial Crisis Inquiry Commission",before=("OVER $400B COVER",400,"$400B","C08"),after=("MORTGAGE CDOS",78,"$78B","C08"))
 add(55,56,"PhotoCard","e34-aig-la.jpg",title="COLLATERAL CALLED",sub="DOWNGRADE · CASH DEMANDED")
-add(57,58,"MapShot","e34-map-usa.jpg",label="BANKS IN AMERICA AND EUROPE",points=[[0.86,0.34],[0.72,0.42],[0.55,0.48],[0.38,0.44]])
-add(59,60,"PhotoCard","e34-bofa.jpg",title="PANIC SPREADS",sub="AIG THREATENED THE SYSTEM")
-add(61,63,"NumberCard2",None,value="$85B",claim="C02",label="BILLION DOLLARS",caption="AIG LOAN · 16 SEPTEMBER",sync=(61,"eighty-five"))
+add(57,58,"MapShot","e34-map-atlantic.jpg",label="BANKS IN AMERICA AND EUROPE",points=[[0.30,0.36],[0.42,0.30],[0.54,0.28],[0.66,0.26]])
+add(59,60,"PhotoCard","e34-skyline-2007.jpg",title="PANIC SPREADS",sub="AIG THREATENED THE SYSTEM")
+add(61,63,"NumberCard2",None,value="$85B",claim="C02",label="DOLLARS",caption="AIG LOAN · 16 SEPTEMBER",sync=(61,"eighty-five"))
 add(64,65,"QuoteCard","e34-whitehouse.jpg",quote="a rescue of the system through AIG, not a reward written to its owners",attribution="WASHINGTON · 16 SEPTEMBER 2008",sync=(64,"rescue"))
 add(66,67,"PhotoCard","e34-jpmorgan-23wall.jpg",title="NO TOMORROW / LIFELINE",sub="LEHMAN TOLD NO · AIG SAVED")
 add(68,68,"PhotoCard","e34-goldman-hq.jpg",title="COLLATERAL AND COUNTERPARTIES",sub="FEAR OF A GLOBAL CASCADE")
@@ -98,23 +98,23 @@ add(69,70,"SlopeChart2",None,title="AIG SUPPORT GROWS",source="Federal Reserve a
 add(71,72,"PhotoCard","e34-wamu-tower.jpg",title="WASHINGTON MUTUAL FALLS",sub="25 SEPTEMBER 2008")
 add(73,75,"AreaCompare",None,title="WAMU · ASSETS VS DEPOSITS",source="FDIC",before=("ASSETS",307,"$307B","C10"),after=("DEPOSITS",188,"$188B","C10"))
 add(76,77,"PhotoCard","e34-house-chamber.jpg",title="THE HOUSE SAYS NO",sub="228 TO 205 · 29 SEPTEMBER",claim="C11")
-add(78,79,"AnimatedLineChart",None,title="DOW JONES CLOSE · SEPTEMBER 2008",source="Market record · September 2008",unit="points",points=[(15,"15 SEP",10917.51,"10,918","C19"),(17,"17 SEP",10609.66,"10,610","C19"),(29,"29 SEP",10365.45,"10,365","C19")])
-add(80,80,"DocPage","e34-doc-eesa-p1.jpg",caption="EMERGENCY ECONOMIC STABILIZATION ACT",focus=(0,0,1,1),passage=[9,9],band_file="doc-band-p1.json",cam="push-in")
-add(81,81,"DocPage","e34-doc-eesa-700.jpg",caption="SEC. 115 · UP TO $700 BILLION",focus=(0,0,1,1),passage=[7,7],band_file="doc-band-700.json",cam="push-in")
+add(78,79,"AnimatedLineChart",None,title="DOW JONES CLOSE · SEPTEMBER 2008",source="Market record · September 2008",unit="points",points=[(15,"15 SEP",10917.51,"10,918","C19"),(17,"17 SEP",10609.66,"10,610","C19"),(26,"26 SEP",11143.13,"11,143","C19"),(29,"29 SEP",10365.45,"10,365","C19")])
+add(80,80,"DocPage","e34-doc-eesa-p1.jpg",caption="EMERGENCY ECONOMIC STABILIZATION ACT",focus=(0,0,1,1),passage=[9,9],band_file="doc-band-p1.json",cam="pan-zoom")
+add(81,81,"DocPage","e34-doc-eesa-700.jpg",caption="SECTION 115",focus=(0,0,1,1),passage=[7,7],band_file="doc-band-700.json",cam="push-in")
 add(82,83,"PhotoCard","e34-foreclosed.jpg",title="TOXIC MORTGAGE ASSETS",sub="TARP CHANGED INSTRUMENT")
-add(84,85,"AreaCompare",None,title="CAPITAL PURCHASE PROGRAM",source="Treasury · 14 October 2008",before=("PROGRAMME",250,"$250B","C13"),after=("NINE BANKS",125,"$125B","C13"))
+add(84,85,"AreaCompare",None,title="CAPITAL PURCHASE PROGRAM",source="Treasury · 14 October 2008",before=("PROGRAM",250,"$250B","C13"),after=("NINE BANKS",125,"$125B","C13"))
 add(86,87,"PhotoCard","e34-citi.jpg",title="CAPITAL SUPPLIED",sub="DIVIDENDS AND WARRANTS")
 add(88,88,"PhotoCard","e34-chase-plaza.jpg",title="THE SELECTIVE LEDGER",sub="BECOMING A GENERAL ONE")
-add(89,90,"PhotoCard","e34-aig-protester.jpg",title="PRIVATE PROFITS",sub="PUBLIC BALANCE SHEET")
+add(89,90,"PhotoCard","e34-revbilly.jpg",title="PRIVATE PROFITS",sub="PUBLIC BALANCE SHEET")
 add(91,92,"AreaCompare",None,title="TARP · AUTHORIZED VS DISBURSED",source="Treasury · lifetime to 2023",before=("AUTHORIZED",700,"$700B","C12"),after=("DISBURSED",443.5,"$443.5B","C14"))
 add(93,94,"AreaCompare",None,title="MONEY COLLECTED BACK",source="Treasury · lifetime to 2023",before=("COLLECTED",425.5,"$425.5B","C14"),after=("WITH AIG SHARES",443.1,"$443.1B","C14"))
 add(95,96,"ShareDonut2",None,title="AIG COMMITMENT BY SOURCE",source="Treasury · peak commitment",segments=[("FEDERAL RESERVE",112.5,"$112.5B","C17"),("TREASURY",69.8,"$69.8B","C18")],total=("TOTAL",182.3,"$182.3B","C09"),highlight="FEDERAL RESERVE")
 add(97,98,"PhotoCard","e34-capitol2.jpg",title="NOT THE WHOLE ACCOUNT",sub="TAXPAYERS BORE THE RISK")
-add(99,99,"PhotoCard","e34-wamu-branch.jpg",title="HOMEOWNERS WAITED",sub="SLOWER AND SMALLER HELP")
+add(99,99,"PhotoCard","e34-foreclosure-sign.jpg",title="HOMEOWNERS WAITED",sub="SLOWER AND SMALLER HELP")
 add(100,100,"PhotoCard","e34-goldman.jpg",title="COUNTERPARTIES MADE WHOLE",sub="LEHMAN CREDITORS WAITED YEARS")
 add(101,102,"PhotoCard","e34-40wall.jpg",title="TOO BIG TO FAIL",sub="SELECTIVE, UNDER PANIC")
 add(103,103,"PhotoCard","e34-bernanke.jpg",title="WHICH FAILURES COULD IT AFFORD",sub="DECIDED UNDER PANIC")
-add(104,105,"PhotoCard","e34-bush-2008.jpg",title="PROFITS PRIVATE",sub="CATASTROPHIC LOSS SOCIALIZED")
+add(104,105,"PhotoCard","e34-geithner.jpg",title="PROFITS PRIVATE",sub="CATASTROPHIC LOSS SOCIALIZED")
 
 counts=Counter(t for _,_,t,_,_ in P)
 print(counts,"total",len(P))
@@ -147,9 +147,10 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     camera={"scaleFrom":sf,"scaleTo":st,"txFrom":txf,"txTo":txt,"tyFrom":0,"tyTo":6}
     fx,fy=(0.5,0.35)
     if asset and ("paulson" in asset or "bernanke" in asset): fx,fy=(0.5,0.3)
-    FOCAL={"e34-paulson.jpg":(0.5,0.32),"e34-bernanke.jpg":(0.5,0.35),"e34-bush-2008.jpg":(0.43,0.5),"e34-aig-protester.jpg":(0.37,0.5),"e34-lehman-20080915.jpg":(0.5,0.4),"e34-geithner.jpg":(0.15,0.12)}
+    FOCAL={"e34-paulson.jpg":(0.5,0.32),"e34-bernanke.jpg":(0.5,0.35),"e34-geithner.jpg":(0.5,0.32),"e34-revbilly.jpg":(0.5,0.35),"e34-lehman-20080915.jpg":(0.5,0.4),"e34-geithner.jpg":(0.15,0.12)}
     if asset in FOCAL: fx,fy=FOCAL[asset]
-    if i in (1,44,53): camera={"scaleFrom":1.0,"scaleTo":1.12,"txFrom":-7,"txTo":7,"tyFrom":0,"tyTo":0}
+    if i in (44,): camera={"scaleFrom":1.0,"scaleTo":1.10,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":0}
+    if i==1: camera={"scaleFrom":1.15,"scaleTo":1.0,"txFrom":0,"txTo":0,"tyFrom":0,"tyTo":0}
     if template=="MapShot": camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":6}
     if asset and (asset.startswith("map-") or asset.startswith("doc-")):
         dst=assets_dir/asset; aid="e34-"+asset[:-4]
@@ -165,7 +166,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
         dst=prep(asset); key,ii=by_local[asset]; aid=key
         lic=ii.get("license","").split(" — ")[0].strip()
         import html as _h; credit_clean=re.sub(r"\s+"," ",re.sub(r"<[^>]*>?","",_h.unescape(ii.get("credit",lic)).split("<")[0])).strip()[:48].rstrip(" ,") or lic
-        pool[aid]={**ii,"file":asset,"face_none":{"identity_audit_ref":aid,"checked_by":"e34 visual inspection","checked_on":"2026-12-29","note":"viewed on labelled pool contact sheet; plate clear of any face"},**({"text_block":json.load(open(PKT/"build"/(asset[:-4]+"-textblock.json")))} if (PKT/"build"/(asset[:-4]+"-textblock.json")).exists() and not asset.startswith("e34-doc-") else {}),**({"text_block":json.load(open(PKT/"build"/(asset[:-4]+"-textblock.json"))),"content_class":"document","license":"Public domain","credit":"U.S. Government Publishing Office","source_page_url":"https://www.govinfo.gov/content/pkg/PLAW-110publ343/pdf/PLAW-110publ343.pdf","identity_as_read":"Emergency Economic Stabilization Act of 2008, Public Law 110-343 page viewed in full with margins uncropped","subject":"Emergency Economic Stabilization Act 2008 statute page","depicted_period":"2008","line_year":2008,"source_year":2008,"source_date_text":"Oct. 3, 2008"} if asset.startswith("e34-doc-") else {}),**({"content_class":"diagram","license":"CC BY-SA 3.0","credit":"Wikimedia Commons contributors","source_page_url":"https://commons.wikimedia.org/wiki/File:Map_of_USA_with_state_and_territory_names_2.png","identity_as_read":"Map of the USA with state outlines and names, viewed on pool sheet","subject":"United States map","depicted_period":"2008","line_year":2008,"source_year":2008,"source_date_text":"2008"} if asset.startswith("e34-map-") else {}),**({"face_none":{"identity_audit_ref":aid,"checked_by":"e32 visual inspection","checked_on":"2026-12-28","note":"portrait plate clear of face"}} if "greenspan-1979" in asset or "nyse-floor-1957" in asset or "intermarket" in asset else {}),"verdict":"PASS","audit_verdict":"PASS",
+        pool[aid]={**ii,"file":asset,"face_none":{"identity_audit_ref":aid,"checked_by":"e34 visual inspection","checked_on":"2026-12-29","note":"viewed on labelled pool contact sheet; plate clear of any face"},**({"text_block":json.load(open(PKT/"build"/(asset[:-4]+"-textblock.json")))} if (PKT/"build"/(asset[:-4]+"-textblock.json")).exists() and not asset.startswith("e34-doc-") else {}),**({"text_block":json.load(open(PKT/"build"/(asset[:-4]+"-textblock.json"))),"content_class":"document","license":"Public domain","credit":"U.S. Government Publishing Office","source_page_url":"https://www.govinfo.gov/content/pkg/PLAW-110publ343/pdf/PLAW-110publ343.pdf","identity_as_read":"Emergency Economic Stabilization Act of 2008, Public Law 110-343 page viewed in full with margins uncropped","subject":"Emergency Economic Stabilization Act 2008 statute page","depicted_period":"2008","line_year":2008,"source_year":2008,"source_date_text":"Oct. 3, 2008"} if asset.startswith("e34-doc-") else {}),**({"content_class":"diagram","license":"CC BY-SA 3.0","credit":"Wikimedia Commons contributors","source_page_url":"https://commons.wikimedia.org/wiki/File:Map_of_USA_with_state_and_territory_names_2.png","identity_as_read":"Map of the USA with state outlines and names, viewed on pool sheet","subject":"United States map","depicted_period":"2008","line_year":2008,"source_year":2008,"source_date_text":"2008"} if asset=="e34-map-usa.jpg" else {}),**({"face_none":{"identity_audit_ref":aid,"checked_by":"e32 visual inspection","checked_on":"2026-12-28","note":"portrait plate clear of face"}} if "greenspan-1979" in asset or "nyse-floor-1957" in asset or "intermarket" in asset else {}),"verdict":"PASS","audit_verdict":"PASS",
             "narration_line":f"{shot['shot_id']} — {max((by_id[c]['text'] for c in cue_ids),key=len)}","identity_as_read":ii.get("desc") or ii.get("title",""),"subject":ii.get("title","").replace("File:",""),"depicted_period":(ii.get("date") or "2008")[:4],"line_year":2008,"source_year":int((ii.get("date") or "2008")[:4]) if (ii.get("date") or "2008")[:4].isdigit() else 2008,"source_date_text":ii.get("date") or "2008","license_provenance":"original source page",
             "license":lic,"credit":credit_clean,"sha256":hashlib.sha256(dst.read_bytes()).hexdigest()}
         shot["asset_id"]=aid; shot["asset"]={"file":asset}; shot["credit"]=credit_clean
@@ -307,7 +308,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
                 for v in o: _delay(v)
         _delay(pr)
     if i in (2,): pr["camera_path"]={"keys":[{"at":0.0,"scale":1.05,"x":-1.5,"y":0},{"at":round(dur*0.6,2),"scale":1.18,"x":1.5,"y":-1},{"at":round(dur-0.1,2),"scale":1.12,"x":0,"y":0}]}
-    if i==28: pr["parallax"]={"layers":[{"file":"e34-bofa-l0.png","depth":0},{"file":"e34-bofa-l1.png","depth":1}],"move":"push","amount":0.7}
+    if i==28: pr["parallax"]={"layers":[{"file":"e34-skyline-2007-l0.png","depth":0},{"file":"e34-skyline-2007-l1.png","depth":1}],"move":"push","amount":0.7}
     shots.append(shot)
 
 _align_doc=json.load(open(PKT/"build/alignment-cues.json"))

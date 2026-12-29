@@ -1,12 +1,10 @@
-[ WARN:0@34.392] global net_impl_backend.cpp:345 setPreferableTarget Targets are not supported by the new graph engine for now
-[ WARN:0@35.945] global net_impl_backend.cpp:345 setPreferableTarget Targets are not supported by the new graph engine for now
-preflight: asr-binding PASS (master: the consumed stream chains to the sealed master 393aba00df88…)
-preflight: face stage enumerated 42 backing asset(s) before layout (62 face(s) recorded)
+preflight: asr-binding PASS (master: the consumed stream chains to the sealed master 4718efd961dc…)
+preflight: face stage enumerated 42 backing asset(s) before layout (46 face(s) recorded)
 preflight: validator PASS
 preflight: layout PASS
 preflight: layout PASS at 960x540 (v2.10, D3)
 preflight: geometry PASS
-preflight: face adjudications bound (3 row(s), sha256 6960c556892b…)
+preflight: face adjudications bound (29 row(s), sha256 73c297d9bb0f…)
 preflight: acoustic onsets bound (master narration-master.wav, 244 measured silence(s))
 preflight: word-sync PASS (0 words in 0 words-mode shots, 0 reveal(s) verified against acoustic onsets)
 preflight: assembly PASS (0 statement(s))
@@ -30,23 +28,9 @@ preflight: spec-parity FINDINGS (5 divergence(s) on a pre-15 packet — recorded
 preflight: asset-mix measured (text-page flat backing 0.0% of runtime, subject 1.9%)
 preflight: stills pack PASS
 preflight: band-fit crops verified (2 banded shot(s), edge strips content-checked in the pack)
-PREFLIGHT INCOMPLETE at face-overlap: 2 finding(s) — face occlusion BLOCKS from Episode 21 (landmark-eye/mouth, area, unregistered, no-face-registered):
-  - E34_09: no_raw_backing
-  - E34_53: resolution_limited
-no preflight record written — the full render must not start
-preflight: collect-all — face_overlap INCOMPLETE recorded; continuing so every independent layer reports in this run (exit stays nonzero, no record will be written)
-preflight: zoom-framing core FAIL (record written, consumers refuse):
-  - E34_01: rule FACE_OUT_OF_FRAME (dy=None, end_h_frac=0.18390458970529736, asset_share=0.13864432384061887) (2026-12-04 root fix)
-  - E34_44: rule EYE_TARGET_UNREACHABLE (dy=1.2804640024270566, end_h_frac=0.3395182242695646, asset_share=0.22759968647676) (2026-12-04 root fix)
-  - E34_44: rule FACE_OUT_OF_FRAME (dy=None, end_h_frac=0.16569647712914123, asset_share=0.11107641224865122) (2026-12-04 root fix)
-  - E34_44: rule EYE_OUT_OF_FRAME (dy=None, end_h_frac=0.16569647712914123, asset_share=0.11107641224865122) (2026-12-04 root fix)
-  - E34_53: rule EYE_TARGET_UNREACHABLE (dy=0.9622731045895965, end_h_frac=0.3157177811723272, asset_share=0.2320331398526698) (2026-12-04 root fix)
-preflight: continuing to write the record — the core zoom verdict blocks consumers
-preflight: endcard ADVISORY FAIL: None
-  - E34_24: rule NOT_NEXT_IN_QUEUE
-  - E34_54: rule NOT_NEXT_IN_QUEUE
-preflight: endcard FAIL (state FAIL, 22 titled card(s))
-preflight: audio-denylist PASS (2 audio file(s) hashed, 0 banned)
-PREFLIGHT SUMMARY (collect-all): 1 layer(s) failed in this run:
-  - face_overlap: INCOMPLETE (exit 3) — its findings are printed above
-exit 3 (first failing layer: face_overlap); no preflight record written — the full render must not start
+preflight: face-overlap PASS (43 backed shot(s), 8 protected face(s), 0 adjudicated, 147 review record(s), 4 glance record(s))
+preflight: zoom-framing PASS (3 engaged shot(s), 42 photo carrier(s) recorded)
+preflight: endcard PASS (state PASS, 21 titled card(s))
+preflight: audio-denylist PASS (1 audio file(s) hashed, 0 banned)
+preflight record -> docs/ledger/task/e34-lehman-aig/build/preflight-record.json (54 probes bound; shotlist aa49a07e825d…)
+preflight: ADVISORY layers recorded: spec_parity=FAIL (5 finding(s)), window_gates_advisory=FAIL (2 finding(s)) — reported, not blocking

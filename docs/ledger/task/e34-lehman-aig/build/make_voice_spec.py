@@ -10,7 +10,7 @@ def clean(s):
     s = re.sub(r"^#.*$", "", s, flags=re.M)
     return re.sub(r"\s+", " ", s).strip()
 parts = [clean(p1), clean(p2.split("]", 1)[1])]
-RESPELL = [("September 15, 2008","September fifteenth, two thousand eight"),("$85 billion","eighty-five billion dollars"),("Lehman","LEE-man"),("AIG","A I G"),("Fannie","FAN-ee"),("Freddie","FRED-ee"),("JPMorgan","J P Morgan"),("Maiden Lane","MAY-den Lane"),("Repo one hundred five","REEP-oh one hundred five"),("WaMu","WAH-moo"),("TARP","tarp")]
+RESPELL = [("September 15, 2008","September fifteenth, two thousand eight"),("$85 billion","eighty-five billion dollars"),("Lehman","LEE-man"),("AIG","A I G"),("Fannie","Fanny"),("Freddie","FRED-ee"),("JPMorgan","J P Morgan"),("Maiden Lane","MAY-den Lane"),("Repo one hundred five","REEP-oh one hundred five"),("WaMu","WAH-moo"),("TARP","tarp")]
 # r3 audio fix: reviewers heard could->to / would->will (reduced vowels).
 # Phonetic respelling forces the full vowel; captions stay locked text.
 RESPELL += [(r"\bcould\b", "kud"), (r"\bwould\b", "wud")]

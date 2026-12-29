@@ -1,8 +1,8 @@
 {
  "episode": "E34",
- "master_duration_s": 568.09,
- "master_sha256": "0d96b1bbbadd4473cb2bf12c3da9e01ae84b1d557aa922d2001faa82d32b5a04",
- "last_word_end_s": 565.72,
+ "master_duration_s": 571.22,
+ "master_sha256": "9ffac2623f3aface6ac65b2cfe8a51fae1ed5fd863e8cd0243f120fc15521af2",
+ "last_word_end_s": 568.99,
  "seam_s": [
   267.46,
   268.88
@@ -255,7 +255,7 @@
   },
   {
    "cue_id": "E34_036",
-   "text": "The manoeuvre made leverage look smaller without making the firm safer.",
+   "text": "The maneuver made leverage look smaller without making the firm safer.",
    "part": 1,
    "start": 189.73,
    "end": 194.03
@@ -356,392 +356,392 @@
    "text": "That same sixteenth of September, Washington faced a different kind of failure.",
    "part": 2,
    "start": 268.88,
-   "end": 273.3
+   "end": 274.16
   },
   {
    "cue_id": "E34_051",
    "text": "American International Group was not mainly brought down by ordinary insurance policies.",
    "part": 2,
-   "start": 273.3,
-   "end": 278.04
+   "start": 274.16,
+   "end": 279.2
   },
   {
    "cue_id": "E34_052",
    "text": "A unit called AIG Financial Products had sold credit protection on hundreds of billions of dollars of securities.",
    "part": 2,
-   "start": 278.04,
-   "end": 284.2
+   "start": 279.2,
+   "end": 286.04
   },
   {
    "cue_id": "E34_053",
    "text": "The Financial Crisis Inquiry Commission put its credit-default-swap book at more than four hundred billion dollars.",
    "part": 2,
-   "start": 284.2,
-   "end": 290.34
+   "start": 286.04,
+   "end": 292.26
   },
   {
    "cue_id": "E34_054",
    "text": "About seventy-eight billion dollars protected complex mortgage securities loaded with subprime loans.",
    "part": 2,
-   "start": 290.34,
-   "end": 296.24
+   "start": 292.26,
+   "end": 297.36
   },
   {
    "cue_id": "E34_055",
    "text": "AIG had collected premiums in the good years without setting aside capital like a traditional insurer.",
    "part": 2,
-   "start": 296.24,
-   "end": 302.36
+   "start": 297.36,
+   "end": 303.36
   },
   {
    "cue_id": "E34_056",
    "text": "When housing securities fell and AIG was downgraded, counterparties demanded cash collateral at once.",
    "part": 2,
-   "start": 302.36,
-   "end": 308.32
+   "start": 303.36,
+   "end": 309.96
   },
   {
    "cue_id": "E34_057",
    "text": "Banks in America and Europe stood on the other side of those promises.",
    "part": 2,
-   "start": 308.32,
-   "end": 312.22
+   "start": 309.96,
+   "end": 313.98
   },
   {
    "cue_id": "E34_058",
    "text": "If AIG defaulted, they would lose protection they had counted as safety, and some would face losses immediately.",
    "part": 2,
-   "start": 312.22,
-   "end": 318.86
+   "start": 313.98,
+   "end": 320.92
   },
   {
    "cue_id": "E34_059",
    "text": "Lehman's failure had shown how fast panic could spread.",
    "part": 2,
-   "start": 318.86,
-   "end": 321.84
+   "start": 320.92,
+   "end": 323.5
   },
   {
    "cue_id": "E34_060",
    "text": "AIG's failure threatened to pull the banking system down with it, on the same day.",
    "part": 2,
-   "start": 321.84,
-   "end": 326.84
+   "start": 323.5,
+   "end": 329.12
   },
   {
    "cue_id": "E34_061",
    "text": "So the Federal Reserve, with Treasury support, authorized a loan of up to eighty-five billion dollars.",
    "part": 2,
-   "start": 326.84,
-   "end": 332.42
+   "start": 329.12,
+   "end": 334.62
   },
   {
    "cue_id": "E34_062",
    "text": "The facility ran for twenty-four months and charged a punishing interest rate, well above normal borrowing costs.",
    "part": 2,
-   "start": 332.42,
-   "end": 338.54
+   "start": 334.62,
+   "end": 340.92
   },
   {
    "cue_id": "E34_063",
    "text": "It was secured by AIG's assets, and the government received a seventy-nine point nine percent equity interest.",
    "part": 2,
-   "start": 338.54,
-   "end": 344.62
+   "start": 340.92,
+   "end": 346.54
   },
   {
    "cue_id": "E34_064",
    "text": "This was a rescue of the system through AIG, not a reward written to its owners.",
    "part": 2,
-   "start": 344.62,
-   "end": 349.9
+   "start": 346.54,
+   "end": 351.8
   },
   {
    "cue_id": "E34_065",
    "text": "Still, the contrast was brutal and impossible to miss.",
    "part": 2,
-   "start": 349.9,
-   "end": 353.54
+   "start": 351.8,
+   "end": 356.08
   },
   {
    "cue_id": "E34_066",
    "text": "Lehman had been told no buyer, no public cushion, no tomorrow.",
    "part": 2,
-   "start": 353.54,
-   "end": 357.62
+   "start": 356.08,
+   "end": 360.42
   },
   {
    "cue_id": "E34_067",
-   "text": "AIG received a lifeline before the markets closed on the following day.",
+   "text": "AIG received a lifeline that evening, after the markets had closed.",
    "part": 2,
-   "start": 357.62,
-   "end": 361.86
+   "start": 360.42,
+   "end": 364.6
   },
   {
    "cue_id": "E34_068",
    "text": "The difference lay in collateral, counterparties, and the fear of an immediate global cascade.",
    "part": 2,
-   "start": 361.86,
-   "end": 367.22
+   "start": 364.6,
+   "end": 370.32
   },
   {
    "cue_id": "E34_069",
    "text": "The commitment did not stop at eighty-five billion dollars.",
    "part": 2,
-   "start": 367.22,
-   "end": 370.12
+   "start": 370.32,
+   "end": 373.08
   },
   {
    "cue_id": "E34_070",
    "text": "As losses mounted, Federal Reserve and Treasury support for AIG peaked at about one hundred eighty-two billion dollars.",
    "part": 2,
-   "start": 370.12,
-   "end": 376.6
+   "start": 373.08,
+   "end": 379.48
   },
   {
    "cue_id": "E34_071",
    "text": "The rescues kept coming, each with a different shape.",
    "part": 2,
-   "start": 376.6,
-   "end": 379.8
+   "start": 379.48,
+   "end": 383.08
   },
   {
    "cue_id": "E34_072",
    "text": "On the twenty-fifth of September, Washington Mutual failed with three hundred seven billion dollars in assets.",
    "part": 2,
-   "start": 379.8,
-   "end": 385.9
+   "start": 383.08,
+   "end": 389.62
   },
   {
    "cue_id": "E34_073",
    "text": "It was the largest bank failure in the history of the deposit-insurance system.",
    "part": 2,
-   "start": 385.9,
-   "end": 390.66
+   "start": 389.62,
+   "end": 394.82
   },
   {
    "cue_id": "E34_074",
    "text": "Regulators closed it and sold its banking operations to JPMorgan Chase the same day.",
    "part": 2,
-   "start": 390.66,
-   "end": 396.16
+   "start": 394.82,
+   "end": 400.52
   },
   {
    "cue_id": "E34_075",
    "text": "Depositors kept access to their money, and the insurance fund paid nothing.",
    "part": 2,
-   "start": 396.16,
-   "end": 401.08
+   "start": 400.52,
+   "end": 404.78
   },
   {
    "cue_id": "E34_076",
-   "text": "Congress, however, balked at writing the largest cheque of all.",
+   "text": "Congress, however, balked at signing the largest check of all.",
    "part": 2,
-   "start": 401.08,
-   "end": 404.94
+   "start": 404.78,
+   "end": 408.52
   },
   {
    "cue_id": "E34_077",
    "text": "On the twenty-ninth of September, the House rejected the first bailout bill by two hundred twenty-eight votes to two hundred five.",
    "part": 2,
-   "start": 404.94,
-   "end": 411.18
+   "start": 408.52,
+   "end": 414.96
   },
   {
    "cue_id": "E34_078",
    "text": "The Dow Jones plunged seven hundred seventy-seven points, then its largest one-day point fall.",
    "part": 2,
-   "start": 411.18,
-   "end": 417.28
+   "start": 414.96,
+   "end": 421.53
   },
   {
    "cue_id": "E34_079",
    "text": "Four days later, after markets kept falling, a revised bill passed.",
    "part": 2,
-   "start": 417.28,
-   "end": 421.92
+   "start": 421.53,
+   "end": 426.07
   },
   {
    "cue_id": "E34_080",
    "text": "On the third of October, the Emergency Economic Stabilization Act created the Troubled Asset Relief Program, known as TARP.",
    "part": 2,
-   "start": 421.92,
-   "end": 429.34
+   "start": 426.07,
+   "end": 433.87
   },
   {
    "cue_id": "E34_081",
    "text": "Congress authorized up to seven hundred billion dollars.",
    "part": 2,
-   "start": 429.34,
-   "end": 433.06
+   "start": 433.87,
+   "end": 437.01
   },
   {
    "cue_id": "E34_082",
    "text": "TARP was sold as a way to buy toxic mortgage assets from banks.",
    "part": 2,
-   "start": 433.06,
-   "end": 436.84
+   "start": 437.01,
+   "end": 441.35
   },
   {
    "cue_id": "E34_083",
    "text": "In practice, Treasury quickly changed the instrument.",
    "part": 2,
-   "start": 436.84,
-   "end": 440.3
+   "start": 441.35,
+   "end": 445.01
   },
   {
    "cue_id": "E34_084",
    "text": "On the fourteenth of October, it announced up to two hundred fifty billion dollars to buy preferred shares in financial institutions.",
    "part": 2,
-   "start": 440.3,
-   "end": 447.06
+   "start": 445.01,
+   "end": 452.19
   },
   {
    "cue_id": "E34_085",
    "text": "Nine large banks agreed at once to take one hundred twenty-five billion dollars between them.",
    "part": 2,
-   "start": 447.06,
-   "end": 451.58
+   "start": 452.19,
+   "end": 456.99
   },
   {
    "cue_id": "E34_086",
    "text": "The government would supply capital, receive dividends, and hold warrants for future gains.",
    "part": 2,
-   "start": 451.58,
-   "end": 456.8
+   "start": 456.99,
+   "end": 462.29
   },
   {
    "cue_id": "E34_087",
    "text": "This was the selective ledger becoming a general one.",
    "part": 2,
-   "start": 456.8,
-   "end": 459.94
+   "start": 462.29,
+   "end": 465.53
   },
   {
    "cue_id": "E34_088",
    "text": "Bear's creditors had been shielded, Fannie and Freddie taken over, Lehman left to bankruptcy, AIG kept alive, and now the big banks recapitalized together.",
    "part": 2,
-   "start": 459.94,
-   "end": 469.4
+   "start": 465.53,
+   "end": 475.49
   },
   {
    "cue_id": "E34_089",
    "text": "The profits of the boom had been private, paid out in bonuses and shareholder gains.",
    "part": 2,
-   "start": 469.4,
-   "end": 473.88
+   "start": 475.49,
+   "end": 480.49
   },
   {
    "cue_id": "E34_090",
    "text": "The losses of the bust were being carried, at least for a time, by the public balance sheet.",
    "part": 2,
-   "start": 473.88,
-   "end": 479.24
+   "start": 480.49,
+   "end": 485.81
   },
   {
    "cue_id": "E34_091",
    "text": "So what did the final ledger show?",
    "part": 2,
-   "start": 479.24,
-   "end": 481.48
+   "start": 485.81,
+   "end": 488.25
   },
   {
    "cue_id": "E34_092",
-   "text": "TARP ultimately disbursed about four hundred forty-three point five billion dollars, far less than the seven hundred billion authorized.",
+   "text": "TARP ultimately paid out about four hundred forty-three point five billion dollars, far less than the seven hundred billion authorized.",
    "part": 2,
-   "start": 481.48,
-   "end": 488.22
+   "start": 488.25,
+   "end": 494.93
   },
   {
    "cue_id": "E34_093",
    "text": "Treasury collected about four hundred twenty-five point five billion dollars through repayments, sales, dividends, interest, and other income.",
    "part": 2,
-   "start": 488.22,
-   "end": 497.52
+   "start": 494.93,
+   "end": 504.15
   },
   {
    "cue_id": "E34_094",
    "text": "Counting extra proceeds from AIG shares, collections reached about four hundred forty-three point one billion dollars.",
    "part": 2,
-   "start": 497.52,
-   "end": 505.08
+   "start": 504.15,
+   "end": 510.77
   },
   {
    "cue_id": "E34_095",
    "text": "After interest expense, the net cost of TARP was about thirty-one point one billion dollars.",
    "part": 2,
-   "start": 505.08,
-   "end": 511.2
+   "start": 510.77,
+   "end": 516.75
   },
   {
    "cue_id": "E34_096",
    "text": "AIG support itself was eventually repaid with a positive return to the government.",
    "part": 2,
-   "start": 511.2,
-   "end": 517.1
+   "start": 516.75,
+   "end": 521.93
   },
   {
    "cue_id": "E34_097",
    "text": "But repayment is not the whole moral account.",
    "part": 2,
-   "start": 517.1,
-   "end": 521.06
+   "start": 521.93,
+   "end": 526.15
   },
   {
    "cue_id": "E34_098",
    "text": "Taxpayers supplied the emergency insurance when no private insurer would, and bore the risk at the worst moment.",
    "part": 2,
-   "start": 521.06,
-   "end": 528.98
+   "start": 526.15,
+   "end": 532.37
   },
   {
    "cue_id": "E34_099",
-   "text": "Homeowners received far slower and smaller help than the institutions at the centre of the crisis.",
+   "text": "Homeowners received far slower and smaller help than the institutions at the center of the crisis.",
    "part": 2,
-   "start": 528.98,
-   "end": 534.96
+   "start": 532.37,
+   "end": 539.15
   },
   {
    "cue_id": "E34_100",
    "text": "Lehman's creditors waited years in bankruptcy, while AIG's counterparties were made whole through the rescue.",
    "part": 2,
-   "start": 534.96,
-   "end": 542.06
+   "start": 539.15,
+   "end": 545.35
   },
   {
    "cue_id": "E34_101",
    "text": "That is the selective face of too big to fail.",
    "part": 2,
-   "start": 542.06,
-   "end": 545.8
+   "start": 545.35,
+   "end": 549.73
   },
   {
    "cue_id": "E34_102",
    "text": "Washington did not save every firm, and it did not simply give money away.",
    "part": 2,
-   "start": 545.8,
-   "end": 550.82
+   "start": 549.73,
+   "end": 553.79
   },
   {
    "cue_id": "E34_103",
    "text": "It decided, under panic, which failures the country could afford and which it could not.",
    "part": 2,
-   "start": 550.82,
-   "end": 556.72
+   "start": 553.79,
+   "end": 559.81
   },
   {
    "cue_id": "E34_104",
    "text": "The ledger balanced better than feared.",
    "part": 2,
-   "start": 556.72,
-   "end": 559.26
+   "start": 559.81,
+   "end": 562.43
   },
   {
    "cue_id": "E34_105",
    "text": "The precedent did not: profits stayed private, while the catastrophic tail of loss was socialized.",
    "part": 2,
-   "start": 559.26,
-   "end": 568.09
+   "start": 562.43,
+   "end": 571.22
   }
  ]
 }
