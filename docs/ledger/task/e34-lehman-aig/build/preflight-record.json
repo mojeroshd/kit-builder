@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-29T17:16:44.030758+00:00",
+ "created": "2026-12-29T23:54:26.032976+00:00",
  "episode": 34,
- "shotlist_sha256": "1d66a710e845c4470f26de905f18211f03f713cc11cafcb1b7635552ca35266d",
- "data_sha256": "5ba70ca37e5c0e67ea2f90c7305e5f375281ab21d5c02339a3a56ee0ece80443",
- "pool_sha256": "459ef3b725f138da15fccfec7dcd14bc27a2783dd94ad1ebbb5b6eca08ae3a8f",
+ "shotlist_sha256": "24a3a12efb0421ec45a077092b76671fa702c92a0c637b8be57b6dbb74222cd4",
+ "data_sha256": "fca50ec417d3f893fa98d8e07b0a74bdbc3e065f42f6de85d603afa816e07d15",
+ "pool_sha256": "217dee92a761b0f7663baa38620a9fefecfd48bfc090850cfac31a6b2be49c44",
  "cues_sha256": "6793a01dafb9527b1672039839789bbf6fc9078662510432250c93b9bbc37666",
- "manifest_sha256": "b688f9e4b43ec9b39e3258ba9b4ef645100a6aafc6ab6783619d272406b670cc",
- "manifest_540p_sha256": "5da18c8ebd411798c1b314539b3c0cf6b4fb89d167aadedaa9ae7c2b6d836e83",
- "pack_sha256": "5f32b4c8936853098d57dc328b7b81250dd11d04134cfb9f1688efedf6659275",
+ "manifest_sha256": "359c6d33609019daaddcdb1a6c208617688fd62d04a8c4de361f39ce2fda5991",
+ "manifest_540p_sha256": "fac051d05ca2c5ec4e0cf4587542a7e4c4d17271fa05045054e9a74d6719ffab",
+ "pack_sha256": "d041e0970f5840c6e05776d58994a1a6e787c6a15c2d20139e27d8ba582b5d9b",
  "pack_dir": "/home/hatch/workspace/studio-work/kit-wt-e34/docs/ledger/task/e34-lehman-aig/build/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/kit-wt-e34/runtime/e34/scenes/stills",
  "fps": 30,
@@ -1518,35 +1518,6 @@
     "scope_proven": true
    },
    {
-    "shot_id": "E34_48",
-    "state": "OUT_OF_SCOPE",
-    "asset": "e34-map-usa.jpg",
-    "faces": [
-     {
-      "box": [
-       1092.19775390625,
-       379.86334228515625,
-       83.50840759277344,
-       100.85774993896484
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.11206416659884981,
-      "start_h_frac": 0.11206416659884981,
-      "asset_share": 0.10197952471078346,
-      "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     }
-    ],
-    "scope_reason": "faces measured on the backing, none material \u2014 the largest is 0.112 of the frame height at either state and none is the focal's aim; the framing neither targets nor can lose a face (round 9)",
-    "scope_proven": true
-   },
-   {
     "shot_id": "E34_49",
     "state": "OUT_OF_SCOPE",
     "asset": "e34-capitol2.jpg",
@@ -2231,18 +2202,19 @@
  "chart_plate_margin": {
   "margin_px_at_1080": 40,
   "labels_checked": 0,
-  "labels_other_kinds": 43
+  "labels_other_kinds": 50
  },
  "spec_parity": {
   "episode": 34,
   "parity_from_episode": 15,
-  "fields_checked": 334,
+  "fields_checked": 333,
   "divergences": [
    "E34_11 (NumberCard2): carried field props.caption.text ('COMMITTED TO EACH') appears in no manifest element \u2014 the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))",
    "E34_16 (NumberCard2): carried field props.caption.text ('REPORTED LEVERAGE') appears in no manifest element \u2014 the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))",
    "E34_21 (NumberCard2): carried field props.caption.text ('LEHMAN AT FILING') appears in no manifest element \u2014 the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))",
    "E34_22 (NumberCard2): carried field props.caption.text ('DOW JONES \u00b7 15 SEPTEMBER') appears in no manifest element \u2014 the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))",
-   "E34_29 (NumberCard2): carried field props.caption.text ('AIG LOAN \u00b7 16 SEPTEMBER') appears in no manifest element \u2014 the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))"
+   "E34_29 (NumberCard2): carried field props.caption.text ('AIG LOAN \u00b7 16 SEPTEMBER') appears in no manifest element \u2014 the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))",
+   "E34_48 (QuoteCard): carried field props.caption.text ('AIG SUPPORT') appears in no manifest element \u2014 the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))"
   ],
   "status": "FAIL"
  },
@@ -2265,7 +2237,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "79cbc92365ba33601d809132f2d10aab893fa8c305279df27ce437e1416f2b6b",
+  "records_sha256": "a760e316d8c13e8801e07fdc7bee6d8bae2e72c11b5b640e2ed22e9915b238f9",
   "assets": [
    "e34-40wall.jpg",
    "e34-60-wall.jpg",
@@ -2296,7 +2268,6 @@
    "e34-lehman-hq.jpg",
    "e34-lower-manhattan-night.jpg",
    "e34-map-atlantic.jpg",
-   "e34-map-usa.jpg",
    "e34-nyfed.jpg",
    "e34-nyse-facade.jpg",
    "e34-nyse.jpg",
@@ -2346,7 +2317,6 @@
    "e34-foreclosed.jpg": 0,
    "e34-citi.jpg": 0,
    "e34-chase-plaza.jpg": 0,
-   "e34-map-usa.jpg": 1,
    "e34-capitol2.jpg": 3,
    "e34-foreclosure-sign.jpg": 0,
    "e34-goldman.jpg": 0,
@@ -2612,7 +2582,7 @@
   {
    "shot_id": "E34_37",
    "key_still": "E34_37__final.jpg",
-   "key_still_sha256": "3a22964ac41656a9ca0b435fa4351f68464ecdd362182de2b9bd8dea50720682",
+   "key_still_sha256": "5a62d66be2225d6ba88e3d116e7d04935018386c1267e39cf5b4c5fcb500d2a6",
    "frame_in_shot": 332,
    "fps": 30
   },
@@ -2682,14 +2652,14 @@
   {
    "shot_id": "E34_47",
    "key_still": "E34_47__final.jpg",
-   "key_still_sha256": "d08e38fdfd77ce1d43c53790fea14b411fea43b2041f6e530457d1326f41dcaa",
+   "key_still_sha256": "24556a921adfab47d59fc95b653d257d81740c4c2e1719e7177264da6bb0b94f",
    "frame_in_shot": 178,
    "fps": 30
   },
   {
    "shot_id": "E34_48",
    "key_still": "E34_48__final.jpg",
-   "key_still_sha256": "909d85e62b1daa8aa6d21b6a60c00bc8b0d85bb657ecd683f9c109575db84a7c",
+   "key_still_sha256": "2041f3cd3fe1a07056fba41e2752c6f42d2358bf169350451e0dc0b5d615350a",
    "frame_in_shot": 154,
    "fps": 30
   },
@@ -10685,369 +10655,11 @@
    },
    {
     "shot_id": "E34_48",
-    "state": "PASS",
-    "faces": [
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 1092.2,
-       "y": 379.86,
-       "w": 83.51,
-       "h": 100.86,
-       "score": 0.5306,
-       "landmarks": {
-        "right_eye": [
-         1110.78,
-         422.44
-        ],
-        "left_eye": [
-         1149.02,
-         420.31
-        ],
-        "nose": [
-         1125.28,
-         439.09
-        ],
-        "right_mouth": [
-         1118.1,
-         459.31
-        ],
-        "left_mouth": [
-         1143.21,
-         455.06
-        ]
-       },
-       "mouth": [
-        [
-         1118.1,
-         459.31
-        ],
-        [
-         1143.21,
-         455.06
-        ]
-       ]
-      },
-      "review": true,
-      "eye_path": "landmarks",
-      "mouth_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.2,
-       "focal": [
-        0.5,
-        0.5
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 1253.04,
-        "y": 402.44,
-        "w": 100.21,
-        "h": 121.03
-       },
-       "30": {
-        "x": 1283.05,
-        "y": 419.32,
-        "w": 100.21,
-        "h": 121.03
-       },
-       "60": {
-        "x": 1314.72,
-        "y": 437.13,
-        "w": 100.21,
-        "h": 121.03
-       },
-       "90": {
-        "x": 1336.89,
-        "y": 449.6,
-        "w": 100.21,
-        "h": 121.03
-       },
-       "120": {
-        "x": 1352.92,
-        "y": 458.62,
-        "w": 100.21,
-        "h": 121.03
-       },
-       "150": {
-        "x": 1366.04,
-        "y": 466.0,
-        "w": 100.21,
-        "h": 121.03
-       },
-       "155": {
-        "x": 1368.08,
-        "y": 467.14,
-        "w": 100.21,
-        "h": 121.03
-       }
-      },
-      "max_width_px": 100.21,
-      "max_width_frac": 0.05219,
-      "max_width_frame": 0,
-      "max_coverage": 0.0
-     }
-    ],
+    "state": "NO_FACES",
+    "faces": [],
     "violations": [],
     "adjudicated": [],
-    "review_band": [
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 831.71,
-       "y": 564.19,
-       "w": 100.61,
-       "h": 124.13,
-       "score": 0.4466,
-       "landmarks": {
-        "right_eye": [
-         858.12,
-         620.14
-        ],
-        "left_eye": [
-         905.81,
-         619.9
-        ],
-        "nose": [
-         884.78,
-         641.8
-        ],
-        "right_mouth": [
-         866.23,
-         635.31
-        ],
-        "left_mouth": [
-         903.09,
-         657.84
-        ]
-       },
-       "mouth": [
-        [
-         866.23,
-         635.31
-        ],
-        [
-         903.09,
-         657.84
-        ]
-       ]
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 922.52,
-       "y": 399.18,
-       "w": 87.53,
-       "h": 115.56,
-       "score": 0.3803,
-       "landmarks": {
-        "right_eye": [
-         957.93,
-         440.5
-        ],
-        "left_eye": [
-         987.38,
-         440.5
-        ],
-        "nose": [
-         974.49,
-         467.34
-        ],
-        "right_mouth": [
-         962.43,
-         489.21
-        ],
-        "left_mouth": [
-         981.46,
-         487.38
-        ]
-       },
-       "mouth": [
-        [
-         962.43,
-         489.21
-        ],
-        [
-         981.46,
-         487.38
-        ]
-       ]
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 879.06,
-       "y": 220.45,
-       "w": 95.73,
-       "h": 115.28,
-       "score": 0.3648,
-       "landmarks": {
-        "right_eye": [
-         896.81,
-         268.85
-        ],
-        "left_eye": [
-         940.75,
-         270.5
-        ],
-        "nose": [
-         915.56,
-         291.34
-        ],
-        "right_mouth": [
-         905.07,
-         311.13
-        ],
-        "left_mouth": [
-         932.57,
-         309.26
-        ]
-       },
-       "mouth": [
-        [
-         905.07,
-         311.13
-        ],
-        [
-         932.57,
-         309.26
-        ]
-       ]
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 649.54,
-       "y": 459.34,
-       "w": 96.35,
-       "h": 114.06,
-       "score": 0.3512,
-       "landmarks": {
-        "right_eye": [
-         678.15,
-         502.12
-        ],
-        "left_eye": [
-         723.38,
-         506.01
-        ],
-        "nose": [
-         700.79,
-         527.73
-        ],
-        "right_mouth": [
-         682.74,
-         550.09
-        ],
-        "left_mouth": [
-         715.86,
-         549.96
-        ]
-       },
-       "mouth": [
-        [
-         682.74,
-         550.09
-        ],
-        [
-         715.86,
-         549.96
-        ]
-       ]
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 1178.79,
-       "y": 572.79,
-       "w": 95.84,
-       "h": 112.96,
-       "score": 0.3213,
-       "landmarks": {
-        "right_eye": [
-         1204.03,
-         613.97
-        ],
-        "left_eye": [
-         1242.41,
-         613.56
-        ],
-        "nose": [
-         1211.78,
-         635.69
-        ],
-        "right_mouth": [
-         1203.81,
-         648.19
-        ],
-        "left_mouth": [
-         1226.5,
-         653.05
-        ]
-       },
-       "mouth": [
-        [
-         1203.81,
-         648.19
-        ],
-        [
-         1226.5,
-         653.05
-        ]
-       ]
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 1003.3,
-       "y": 624.44,
-       "w": 94.96,
-       "h": 124.65,
-       "score": 0.3138,
-       "landmarks": {
-        "right_eye": [
-         1030.21,
-         682.64
-        ],
-        "left_eye": [
-         1069.3,
-         680.42
-        ],
-        "nose": [
-         1051.19,
-         704.14
-        ],
-        "right_mouth": [
-         1037.84,
-         710.85
-        ],
-        "left_mouth": [
-         1063.64,
-         718.52
-        ]
-       },
-       "mouth": [
-        [
-         1037.84,
-         710.85
-        ],
-        [
-         1063.64,
-         718.52
-        ]
-       ]
-      }
-     }
-    ],
+    "review_band": [],
     "glance": [],
     "cross_check_review": [],
     "incomplete_reasons": []
@@ -12723,7 +12335,7 @@
    }
   ],
   "shots_checked": 44,
-  "subject_faces": 8,
+  "subject_faces": 7,
   "adjudicated": [],
   "violations": [],
   "review_faces": [
@@ -17759,307 +17371,6 @@
     }
    },
    {
-    "shot_id": "E34_48",
-    "kind": "marginal",
-    "face": {
-     "x": 1092.2,
-     "y": 379.86,
-     "w": 83.51,
-     "h": 100.86,
-     "score": 0.5306,
-     "landmarks": {
-      "right_eye": [
-       1110.78,
-       422.44
-      ],
-      "left_eye": [
-       1149.02,
-       420.31
-      ],
-      "nose": [
-       1125.28,
-       439.09
-      ],
-      "right_mouth": [
-       1118.1,
-       459.31
-      ],
-      "left_mouth": [
-       1143.21,
-       455.06
-      ]
-     },
-     "mouth": [
-      [
-       1118.1,
-       459.31
-      ],
-      [
-       1143.21,
-       455.06
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E34_48",
-    "kind": "review_band",
-    "face": {
-     "x": 831.71,
-     "y": 564.19,
-     "w": 100.61,
-     "h": 124.13,
-     "score": 0.4466,
-     "landmarks": {
-      "right_eye": [
-       858.12,
-       620.14
-      ],
-      "left_eye": [
-       905.81,
-       619.9
-      ],
-      "nose": [
-       884.78,
-       641.8
-      ],
-      "right_mouth": [
-       866.23,
-       635.31
-      ],
-      "left_mouth": [
-       903.09,
-       657.84
-      ]
-     },
-     "mouth": [
-      [
-       866.23,
-       635.31
-      ],
-      [
-       903.09,
-       657.84
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E34_48",
-    "kind": "review_band",
-    "face": {
-     "x": 922.52,
-     "y": 399.18,
-     "w": 87.53,
-     "h": 115.56,
-     "score": 0.3803,
-     "landmarks": {
-      "right_eye": [
-       957.93,
-       440.5
-      ],
-      "left_eye": [
-       987.38,
-       440.5
-      ],
-      "nose": [
-       974.49,
-       467.34
-      ],
-      "right_mouth": [
-       962.43,
-       489.21
-      ],
-      "left_mouth": [
-       981.46,
-       487.38
-      ]
-     },
-     "mouth": [
-      [
-       962.43,
-       489.21
-      ],
-      [
-       981.46,
-       487.38
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E34_48",
-    "kind": "review_band",
-    "face": {
-     "x": 879.06,
-     "y": 220.45,
-     "w": 95.73,
-     "h": 115.28,
-     "score": 0.3648,
-     "landmarks": {
-      "right_eye": [
-       896.81,
-       268.85
-      ],
-      "left_eye": [
-       940.75,
-       270.5
-      ],
-      "nose": [
-       915.56,
-       291.34
-      ],
-      "right_mouth": [
-       905.07,
-       311.13
-      ],
-      "left_mouth": [
-       932.57,
-       309.26
-      ]
-     },
-     "mouth": [
-      [
-       905.07,
-       311.13
-      ],
-      [
-       932.57,
-       309.26
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E34_48",
-    "kind": "review_band",
-    "face": {
-     "x": 649.54,
-     "y": 459.34,
-     "w": 96.35,
-     "h": 114.06,
-     "score": 0.3512,
-     "landmarks": {
-      "right_eye": [
-       678.15,
-       502.12
-      ],
-      "left_eye": [
-       723.38,
-       506.01
-      ],
-      "nose": [
-       700.79,
-       527.73
-      ],
-      "right_mouth": [
-       682.74,
-       550.09
-      ],
-      "left_mouth": [
-       715.86,
-       549.96
-      ]
-     },
-     "mouth": [
-      [
-       682.74,
-       550.09
-      ],
-      [
-       715.86,
-       549.96
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E34_48",
-    "kind": "review_band",
-    "face": {
-     "x": 1178.79,
-     "y": 572.79,
-     "w": 95.84,
-     "h": 112.96,
-     "score": 0.3213,
-     "landmarks": {
-      "right_eye": [
-       1204.03,
-       613.97
-      ],
-      "left_eye": [
-       1242.41,
-       613.56
-      ],
-      "nose": [
-       1211.78,
-       635.69
-      ],
-      "right_mouth": [
-       1203.81,
-       648.19
-      ],
-      "left_mouth": [
-       1226.5,
-       653.05
-      ]
-     },
-     "mouth": [
-      [
-       1203.81,
-       648.19
-      ],
-      [
-       1226.5,
-       653.05
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E34_48",
-    "kind": "review_band",
-    "face": {
-     "x": 1003.3,
-     "y": 624.44,
-     "w": 94.96,
-     "h": 124.65,
-     "score": 0.3138,
-     "landmarks": {
-      "right_eye": [
-       1030.21,
-       682.64
-      ],
-      "left_eye": [
-       1069.3,
-       680.42
-      ],
-      "nose": [
-       1051.19,
-       704.14
-      ],
-      "right_mouth": [
-       1037.84,
-       710.85
-      ],
-      "left_mouth": [
-       1063.64,
-       718.52
-      ]
-     },
-     "mouth": [
-      [
-       1037.84,
-       710.85
-      ],
-      [
-       1063.64,
-       718.52
-      ]
-     ]
-    }
-   },
-   {
     "shot_id": "E34_49",
     "kind": "marginal",
     "face": {
@@ -19268,7 +18579,7 @@
   "plate_lead": {
    "status": "pass",
    "limit_s": 0.3,
-   "checked_pairs": 66,
+   "checked_pairs": 65,
    "worst": {
     "shot_id": "E34_05",
     "plate": "E34_05:value-plate",
@@ -19281,8 +18592,8 @@
   },
   "text_hold": {
    "status": "pass",
-   "checked": 158,
-   "min_margin_s": 0.613,
+   "checked": 157,
+   "min_margin_s": 0.507,
    "skipped": [],
    "violations": []
   },
@@ -19332,7 +18643,7 @@
   "first_reveal": {
    "status": "fail",
    "limit_s": 0.5,
-   "checked_shots": 13,
+   "checked_shots": 14,
    "worst_offset_s": 4.067,
    "violations": [
     {
@@ -19348,6 +18659,13 @@
      "first_text_s": 4.067,
      "limit_s": 0.5,
      "detail": "shot has no real-image element and its first text lands at 4.07s, past the 0.50s offset"
+    },
+    {
+     "shot_id": "E34_48",
+     "kind": "first_reveal",
+     "first_text_s": 2.267,
+     "limit_s": 0.5,
+     "detail": "shot has no real-image element and its first text lands at 2.27s, past the 0.50s offset"
     }
    ]
   }
@@ -19369,9 +18687,9 @@
    "pct": 0.0
   },
   "MAPS": {
-   "shots": 2,
-   "seconds": 16.14,
-   "pct": 2.801
+   "shots": 1,
+   "seconds": 10.96,
+   "pct": 1.902
   },
   "OBJECTS_PLACES": {
    "shots": 0,
@@ -19379,9 +18697,9 @@
    "pct": 0.0
   },
   "GRAPHICS_ONLY": {
-   "shots": 51,
-   "seconds": 549.14,
-   "pct": 95.3
+   "shots": 52,
+   "seconds": 554.32,
+   "pct": 96.199
   },
   "text_flat_pct": 0.0,
   "text_subject_pct": 1.899,
@@ -19392,24 +18710,24 @@
     "AreaCompare": 6,
     "DocPage": 2,
     "KineticStatement": 3,
-    "MapShot": 2,
+    "MapShot": 1,
     "MoneyFlow2": 1,
     "NumberCard2": 6,
     "PhotoCard": 19,
     "PhotoFull": 8,
-    "QuoteCard": 4,
-    "SlopeChart2": 2,
-    "UnitGrid2": 1
+    "QuoteCard": 5,
+    "SlopeChart2": 1,
+    "WaterfallChart2": 2
    },
-   "slideshow_shots": 5,
-   "slideshow_pct": 9.259,
-   "slideshow_seconds_pct": 10.843,
+   "slideshow_shots": 6,
+   "slideshow_pct": 11.111,
+   "slideshow_seconds_pct": 11.75,
    "event_qualified_shots": 5,
    "diagram_qualified_shots": 3,
    "diagram_fake_shots": 0,
    "near_duplicate_diagram_pairs": [],
-   "text_on_matte_shots": 2,
-   "text_on_matte_pct": 3.704
+   "text_on_matte_shots": 3,
+   "text_on_matte_pct": 5.556
   }
  },
  "asr_words_sha256": "4718efd961dcf6dacdc4dd0a1e7f09485644a517008061af92f04dccd0f76aeb",
@@ -19422,7 +18740,7 @@
   "dir": "/home/hatch/workspace/studio-work/kit-wt-e34/runtime/e34/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 165,
-  "fingerprint": "5ca4d56ad91803aba659c7cf00cde816ce22f667b527d7fef6e6f26ed8113093",
+  "fingerprint": "d01a74340a2515f14ee7031931d13d442cf2ddc931c18957d330e9248231df29",
   "files": [
    {
     "name": "E34_01__final.jpg",
@@ -19858,15 +19176,15 @@
    },
    {
     "name": "E34_37__final.jpg",
-    "sha256": "3a22964ac41656a9ca0b435fa4351f68464ecdd362182de2b9bd8dea50720682"
+    "sha256": "5a62d66be2225d6ba88e3d116e7d04935018386c1267e39cf5b4c5fcb500d2a6"
    },
    {
     "name": "E34_37__mid.jpg",
-    "sha256": "3a22964ac41656a9ca0b435fa4351f68464ecdd362182de2b9bd8dea50720682"
+    "sha256": "5a62d66be2225d6ba88e3d116e7d04935018386c1267e39cf5b4c5fcb500d2a6"
    },
    {
     "name": "E34_37__start.jpg",
-    "sha256": "802030bd75a2522181210199abc6da510cdf046d4d91de62ea1833d56dd06aea"
+    "sha256": "e3eb1416b610df090fa13bb21693bd8071ac1c3075f728b56a179153a37ded1f"
    },
    {
     "name": "E34_38__final.jpg",
@@ -19978,27 +19296,27 @@
    },
    {
     "name": "E34_47__final.jpg",
-    "sha256": "d08e38fdfd77ce1d43c53790fea14b411fea43b2041f6e530457d1326f41dcaa"
+    "sha256": "24556a921adfab47d59fc95b653d257d81740c4c2e1719e7177264da6bb0b94f"
    },
    {
     "name": "E34_47__mid.jpg",
-    "sha256": "695fc7dbe49d7b80390af8790e46eac5916304206f9867d931b086ffa1052596"
+    "sha256": "c7526df409097b0946ba90f9401c71debb76b760ecab993c0d697e7c84c4c6ab"
    },
    {
     "name": "E34_47__start.jpg",
-    "sha256": "6ef16e880ceab1c24299440d1e7b7552288d6339a4a301f5a5ec60b0b5af1bf0"
+    "sha256": "7dd8ba6d72222f249a0f5fbdb2d0cfad4d9c5427e82fbfa44d1dc7e60d55a0aa"
    },
    {
     "name": "E34_48__final.jpg",
-    "sha256": "909d85e62b1daa8aa6d21b6a60c00bc8b0d85bb657ecd683f9c109575db84a7c"
+    "sha256": "2041f3cd3fe1a07056fba41e2752c6f42d2358bf169350451e0dc0b5d615350a"
    },
    {
     "name": "E34_48__mid.jpg",
-    "sha256": "a2d181359b37c088fc849b53e38188aeb75f893d57964060b841ab942ef1d1cb"
+    "sha256": "2041f3cd3fe1a07056fba41e2752c6f42d2358bf169350451e0dc0b5d615350a"
    },
    {
     "name": "E34_48__start.jpg",
-    "sha256": "8a4c01358e7bc256f786d5bdb9bee5d818210ac70222d5aa8bde5b8a65b5b87f"
+    "sha256": "dbc6b1530f12a90a6db89300479d9fdf11a85b375843e24a0270509b96dcbb9a"
    },
    {
     "name": "E34_49__final.jpg",
@@ -20010,7 +19328,7 @@
    },
    {
     "name": "E34_49__start.jpg",
-    "sha256": "c2f6a295e47157403fe81370cbe278f06adac868aa7441df001999026696b905"
+    "sha256": "9da9df29be02474d204e9372034328c181bd5e5e37e23d0a2bd5da32401832d2"
    },
    {
     "name": "E34_50__final.jpg",
@@ -20087,7 +19405,7 @@
   ]
  },
  "receipt": {
-  "run_id": "1b3af7e6c928a1d3",
+  "run_id": "084b90a1b71b9246",
   "tools": {
    "still_preflight.py": "1729081a1d9068fac9d629e862256731627a664f945f2648b6deee23e450d2e6",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -20111,12 +19429,12 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "c1194b018f66e68590d617531f5b6afa8a22326a",
+   "commit": "a186c125d0806a7bf943f2a4dc2ad88051e9fea1",
    "dirty": true
   },
   "exit_status": "complete"
  },
- "claims_sha256": "5f0003277c45f73043150a9c363d725c3594e1a4e31e160befe36db6d4a72aa5",
+ "claims_sha256": "107c0e332ded25f2ea39c1b8c9eaad0b8574e499d56c5d10c58af0c86e1c5be3",
  "banned_sha256": "1e618e06379c2f052c30a31880a2abcb8f6128316be49f070707d204f3de7bf2",
  "claim_designations_sha256": null,
  "advisory": {
@@ -20125,9 +19443,10 @@
    "window_gates_advisory": {
     "findings": [
      "first_reveal: E34_09: shot has no real-image element and its first text lands at 2.27s, past the 0.50s offset",
-     "first_reveal: E34_29: shot has no real-image element and its first text lands at 4.07s, past the 0.50s offset"
+     "first_reveal: E34_29: shot has no real-image element and its first text lands at 4.07s, past the 0.50s offset",
+     "first_reveal: E34_48: shot has no real-image element and its first text lands at 2.27s, past the 0.50s offset"
     ],
-    "count": 2
+    "count": 3
    },
    "spec_parity": {
     "findings": [
@@ -20135,15 +19454,16 @@
      "E34_16 (NumberCard2): carried field props.caption.text ('REPORTED LEVERAGE') appears in no manifest element \u2014 the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))",
      "E34_21 (NumberCard2): carried field props.caption.text ('LEHMAN AT FILING') appears in no manifest element \u2014 the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))",
      "E34_22 (NumberCard2): carried field props.caption.text ('DOW JONES \u00b7 15 SEPTEMBER') appears in no manifest element \u2014 the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))",
-     "E34_29 (NumberCard2): carried field props.caption.text ('AIG LOAN \u00b7 16 SEPTEMBER') appears in no manifest element \u2014 the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))"
+     "E34_29 (NumberCard2): carried field props.caption.text ('AIG LOAN \u00b7 16 SEPTEMBER') appears in no manifest element \u2014 the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))",
+     "E34_48 (QuoteCard): carried field props.caption.text ('AIG SUPPORT') appears in no manifest element \u2014 the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))"
     ],
-    "count": 5
+    "count": 6
    }
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "5e34a48e04a346a01ccdb35d55e3ba6eedd82cba5cba512562a6e9a5f0bf1f6f",
- "tool_commit": "c1194b018f66e68590d617531f5b6afa8a22326a",
+ "inputs_sha256": "29590b6ed1b4b92ecce274fc06c59a0f8c0e33b785ea33df8aec7e593bb17445",
+ "tool_commit": "a186c125d0806a7bf943f2a4dc2ad88051e9fea1",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -20210,5 +19530,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "974de0b5df433a945bf27b5b5d27267e6abbe54e7cd02db6f8ad845129e6be99"
+ "record_sha256": "67c200a26befe8a371aef69ecb495e617e6350bfd7975ec0096892511d01fe80"
 }

@@ -1993,43 +1993,38 @@
      "E34_079"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "WaterfallChart2",
    "props": {
     "chart": {
-     "beforeLabel": "15 SEP",
-     "afterLabel": "29 SEP",
-     "highlight": "DOW CLOSE",
-     "lines": [
+     "start": {
+      "label": "26 SEP",
+      "value": 11143.13,
+      "valueText": "11,143",
+      "claim": "C19"
+     },
+     "steps": [
       {
-       "label": "DOW CLOSE",
-       "before": 10917.51,
-       "beforeText": "10,918",
-       "after": 10365.45,
-       "afterText": "10,365",
-       "value": 10365.45,
-       "valueText": "10,365",
-       "claim": "C19"
-      },
-      {
-       "label": "26 SEP PEAK",
-       "before": 11143.13,
-       "beforeText": "11,143",
-       "after": 11143.13,
-       "afterText": "11,143",
-       "value": 11143.13,
-       "valueText": "11,143",
+       "label": "DROP",
+       "value": -777.68,
+       "valueText": "-778",
        "claim": "C19"
       }
      ],
+     "total": {
+      "label": "29 SEP",
+      "value": 10365.45,
+      "valueText": "10,365",
+      "claim": "C19"
+     },
      "reveal": [
       0.1,
       4.5
      ],
      "out": 11.11
     },
-    "source": "Market record \u00b7 26 Sep peak 11,143",
+    "source": "Market record \u00b7 points",
     "title": {
-     "text": "DOW JONES CLOSE (POINTS) \u00b7 SEP 2008",
+     "text": "DOW JONES \u00b7 ONE-DAY DROP",
      "reveal": [
       0.1,
       0.4
@@ -2510,26 +2505,35 @@
      "E34_095"
     ]
    },
-   "template": "UnitGrid2",
+   "template": "WaterfallChart2",
    "props": {
     "chart": {
-     "total": 100,
-     "valueText": "$31B",
-     "states": [
+     "start": {
+      "label": "DISBURSED",
+      "value": 443.5,
+      "valueText": "$443.5B",
+      "claim": "C14"
+     },
+     "steps": [
       {
-       "highlighted": 31,
-       "countText": "$31B",
-       "valueText": "$31B",
-       "claim": "C14",
-       "cue": "E34_095",
-       "anchor": "thirty-one point one billion",
-       "anchor_onset_s": 3.78,
-       "reveal": [
-        3.78,
-        4.78
-       ]
+       "label": "COLLECTED",
+       "value": -425.5,
+       "valueText": "-$425.5B",
+       "claim": "C14"
+      },
+      {
+       "label": "INTEREST",
+       "value": 13.1,
+       "valueText": "+$13.1B",
+       "claim": "C14"
       }
      ],
+     "total": {
+      "label": "NET COST",
+      "value": 31.1,
+      "valueText": "$31.1B",
+      "claim": "C14"
+     },
      "reveal": [
       0.1,
       3.68
@@ -2537,14 +2541,6 @@
      "out": 5.98
     },
     "source": "Treasury \u00b7 lifetime to 2023",
-    "caption": {
-     "text": "NET COST",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 5.98
-    },
     "title": {
      "text": "TARP \u00b7 FINAL LEDGER",
      "reveal": [
@@ -2566,66 +2562,45 @@
      "E34_096"
     ]
    },
-   "template": "MapShot",
+   "template": "QuoteCard",
    "props": {
-    "label": {
-     "text": "AIG SUPPORT \u00b7 REPAID",
-     "reveal": [
-      0.8,
-      1.1
-     ],
-     "out": 5.18
-    },
-    "path": {
-     "points": [
-      [
-       0.25,
-       0.45
-      ],
-      [
-       0.45,
-       0.4
-      ],
-      [
-       0.65,
-       0.38
-      ],
-      [
-       0.82,
-       0.35
-      ]
-     ],
-     "reveal": [
-      0.8,
-      1.1
-     ],
-     "out": 5.18
-    },
-    "pathWindow": {
-     "reveal": [
-      0.8,
-      3.63
-     ],
-     "out": 5.18
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 6
+    },
+    "caption": {
+     "text": "AIG SUPPORT",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 5.18
+    },
+    "quote": {
+     "text": "repaid, with a positive return",
+     "zone": "lower",
+     "reveal": [
+      2.26,
+      2.66
+     ],
+     "out": 5.18
+    },
+    "attribution": {
+     "text": "AIG SUPPORT \u00b7 REPAID",
+     "reveal": [
+      2.26,
+      2.66
+     ],
+     "out": 5.18
     }
-   },
-   "asset_id": "e34-map-usa",
-   "asset": {
-    "file": "e34-map-usa.jpg"
-   },
-   "credit": "Wikimedia Commons contributors",
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.6,
-    "dir": "left"
    }
   },
   {
@@ -2658,8 +2633,8 @@
      "title": "NOT THE WHOLE ACCOUNT",
      "subline": "TAXPAYERS BORE THE RISK",
      "reveal": [
-      0.1,
-      0.8
+      0.8,
+      1.1
      ],
      "out": 10.44
     }
@@ -2668,7 +2643,12 @@
    "asset": {
     "file": "e34-capitol2.jpg"
    },
-   "credit": "Ingfbruno"
+   "credit": "Ingfbruno",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
   },
   {
    "shot_id": "E34_50",

@@ -13574,33 +13574,6 @@
    "license_provenance": "original source page",
    "sha256": "0b81598669ec410e738a75b1f8764be4a3d66641f5621faf5130f2eb5ed77e65"
   },
-  "e34-map-usa": {
-   "file": "e34-map-usa.jpg",
-   "title": "Map of USA with state names",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Map_of_USA_with_state_and_territory_names_2.png",
-   "license": "CC BY-SA 3.0",
-   "credit": "Wikimedia Commons contributors",
-   "date": "2008",
-   "desc": "Map of USA with state names",
-   "face_none": {
-    "identity_audit_ref": "e34-map-usa",
-    "checked_by": "e34 visual inspection",
-    "checked_on": "2026-12-29",
-    "note": "viewed on labelled pool contact sheet; plate clear of any face"
-   },
-   "content_class": "diagram",
-   "identity_as_read": "Map of USA with state names",
-   "subject": "Map of USA with state names",
-   "depicted_period": "2008",
-   "line_year": 2008,
-   "source_year": 2008,
-   "source_date_text": "2008",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "narration_line": "E34_48 \u2014 AIG support itself was eventually repaid with a positive return to the government.",
-   "license_provenance": "original source page",
-   "sha256": "c8beaed3b9194d9f6e8be5809c9b1a69f8b4123e81c28f81e9cb69846b651f98"
-  },
   "e34-capitol2": {
    "file": "e34-capitol2.jpg",
    "title": "File:USA-US Capitol2.JPG",

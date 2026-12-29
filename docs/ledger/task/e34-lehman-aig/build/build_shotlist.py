@@ -99,7 +99,7 @@ add(69,70,"SlopeChart2",None,title="AIG SUPPORT GROWS",source="Federal Reserve a
 add(71,72,"PhotoCard","e34-wamu-tower.jpg",title="WASHINGTON MUTUAL FALLS",sub="25 SEPTEMBER 2008")
 add(73,75,"AreaCompare",None,title="WAMU · ASSETS VS DEPOSITS",source="FDIC",before=("ASSETS",307,"$307B","C10"),after=("DEPOSITS",188,"$188B","C10"))
 add(76,77,"PhotoCard","e34-house-chamber.jpg",title="THE HOUSE SAYS NO",sub="228 TO 205 · 29 SEPTEMBER",claim="C11")
-add(78,79,"SlopeChart2",None,title="DOW JONES CLOSE (POINTS) · SEP 2008",source="Market record · 26 Sep peak 11,143",before_label="15 SEP",after_label="29 SEP",lines=[("DOW CLOSE",10917.51,"10,918",10365.45,"10,365","C19"),("26 SEP PEAK",11143.13,"11,143",11143.13,"11,143","C19")])
+add(78,79,"WaterfallChart2",None,title="DOW JONES · ONE-DAY DROP",source="Market record · points",start=("26 SEP",11143.13,"11,143","C19"),steps=[("DROP",-777.68,"-778","C19")],total=("29 SEP",10365.45,"10,365","C19"))
 add(80,80,"DocPage","e34-doc-eesa-p1.jpg",caption="EMERGENCY ECONOMIC STABILIZATION ACT",focus=(0,0,1,1),passage=[9,9],band_file="doc-band-p1.json",cam="pan-zoom")
 add(81,81,"DocPage","e34-doc-eesa-700.jpg",caption="SECTION 115",focus=(0,0,1,1),passage=[7,7],band_file="doc-band-700.json",cam="push-in")
 add(82,83,"PhotoCard","e34-foreclosed.jpg",title="TOXIC MORTGAGE ASSETS",sub="TARP CHANGED INSTRUMENT")
@@ -109,8 +109,8 @@ add(88,88,"PhotoCard","e34-chase-plaza.jpg",title="THE SELECTIVE LEDGER",sub="BE
 add(89,90,"QuoteCard",None,quote="The losses of the bust were being carried, at least for a time, by the public balance sheet.",attribution="PRIVATE PROFITS · PUBLIC BALANCE SHEET",sync=(89,"profits"))
 add(91,92,"AreaCompare",None,title="TARP · AUTHORIZED VS DISBURSED",source="Treasury · lifetime to 2023",before=("AUTHORIZED",700,"$700B","C12"),after=("DISBURSED",443.5,"$443.5B","C14"))
 add(93,94,"AreaCompare",None,title="MONEY COLLECTED BACK",source="Treasury · lifetime to 2023",before=("COLLECTED",425.5,"$425.5B","C14"),after=("WITH AIG SHARES",443.1,"$443.1B","C14"))
-add(95,95,"UnitGrid2",None,title="TARP · FINAL LEDGER",source="Treasury · lifetime to 2023",total_units=100,highlighted=31,count_text="$31B",claim="C14",caption="NET COST",anchor_cue=95,anchor_word="thirty-one",anchor="thirty-one point one billion")
-add(96,96,"MapShot","e34-map-usa.jpg",label="AIG SUPPORT · REPAID",points=[[0.25,0.45],[0.45,0.4],[0.65,0.38],[0.82,0.35]])
+add(95,95,"WaterfallChart2",None,title="TARP · FINAL LEDGER",source="Treasury · lifetime to 2023",start=("DISBURSED",443.5,"$443.5B","C14"),steps=[("COLLECTED",-425.5,"-$425.5B","C14"),("INTEREST",13.1,"+$13.1B","C14")],total=("NET COST",31.1,"$31.1B","C14"))
+add(96,96,"QuoteCard",None,quote="repaid, with a positive return",attribution="AIG SUPPORT · REPAID",sync=(96,"repaid"))
 add(97,98,"PhotoCard","e34-capitol2.jpg",title="NOT THE WHOLE ACCOUNT",sub="TAXPAYERS BORE THE RISK")
 add(99,99,"PhotoCard","e34-foreclosure-sign.jpg",title="HOMEOWNERS WAITED",sub="SLOWER AND SMALLER HELP")
 add(100,100,"PhotoCard","e34-goldman.jpg",title="COUNTERPARTIES MADE WHOLE",sub="LEHMAN CREDITORS WAITED YEARS")
@@ -300,7 +300,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
                            "target":{"label":spec["target"][0],"value":spec["target"][1],"valueText":spec["target"][2],"claim":spec["target"][3]},
                            "reveal":[0.1,round(min(4.5,dur-2.3),2)],"out":dur},"source":spec["source"],
                    "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
-    if i in (10,24,36,48):
+    if i in (10,24,36,49):
         shot["transition_in"]={"kind":"dissolve","dur_s":0.6,"dir":"left"}
         def _delay(o):
             if isinstance(o,dict):
