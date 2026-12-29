@@ -1,11 +1,11 @@
 {
  "episode": "E33",
- "master_duration_s": 597.66,
- "master_sha256": "8506e66954ba470471c7673f327c4f94366c97a9c0f83ae55591158dc396ef3c",
- "last_word_end_s": 595.98,
+ "master_duration_s": 597.46,
+ "master_sha256": "3dd7c3b453974a6055707308ccee222e2eac9f954bc86e6c3ca8d5702680056d",
+ "last_word_end_s": 595.77,
  "seam_s": [
   291.64,
-  293.26
+  293.06
  ],
  "cues": [
   {
@@ -377,378 +377,378 @@
    "text": "The controls looked, to many voters, like a success worth keeping.",
    "part": 1,
    "start": 287.88,
-   "end": 293.46
+   "end": 293.26
   },
   {
    "cue_id": "E33_054",
    "text": "In January nineteen seventy-three, the administration tried to loosen its grip.",
    "part": 2,
-   "start": 293.46,
-   "end": 299.02
+   "start": 293.26,
+   "end": 298.82
   },
   {
    "cue_id": "E33_055",
    "text": "Phase Three replaced much of the mandatory machinery with voluntary restraint; the Pay Board and Price Commission were abolished.",
    "part": 2,
-   "start": 299.02,
-   "end": 305.98
+   "start": 298.82,
+   "end": 305.78
   },
   {
    "cue_id": "E33_056",
    "text": "It was meant to be a glide path out.",
    "part": 2,
-   "start": 305.98,
-   "end": 308.68
+   "start": 305.78,
+   "end": 308.48
   },
   {
    "cue_id": "E33_057",
    "text": "Instead, prices jumped.",
    "part": 2,
-   "start": 308.68,
-   "end": 311.34
+   "start": 308.48,
+   "end": 311.14
   },
   {
    "cue_id": "E33_058",
    "text": "Food led the surge, as poor harvests abroad, strong demand, and a weaker dollar pushed up what Americans ate.",
    "part": 2,
-   "start": 311.34,
-   "end": 318.24
+   "start": 311.14,
+   "end": 318.04
   },
   {
    "cue_id": "E33_059",
    "text": "Consumer prices rose at an annual rate of about eight percent from December nineteen seventy-two to May nineteen seventy-three.",
    "part": 2,
-   "start": 318.24,
-   "end": 325.36
+   "start": 318.04,
+   "end": 325.16
   },
   {
    "cue_id": "E33_060",
    "text": "Meat became the political flashpoint, and shoppers organized boycotts against its price.",
    "part": 2,
-   "start": 325.36,
-   "end": 330.46
+   "start": 325.16,
+   "end": 330.26
   },
   {
    "cue_id": "E33_061",
    "text": "On the twenty-ninth of March, Nixon ordered a ceiling on the prices of beef, pork, and lamb.",
    "part": 2,
-   "start": 330.46,
-   "end": 335.84
+   "start": 330.26,
+   "end": 335.64
   },
   {
    "cue_id": "E33_062",
    "text": "The ceiling bound processors, wholesalers, and retailers, but not the price paid at the farm.",
    "part": 2,
-   "start": 335.84,
-   "end": 341.46
+   "start": 335.64,
+   "end": 341.26
   },
   {
    "cue_id": "E33_063",
    "text": "That gap, between a capped selling price and an uncapped buying price, is where the trouble would grow.",
    "part": 2,
-   "start": 341.46,
-   "end": 347.56
+   "start": 341.26,
+   "end": 347.36
   },
   {
    "cue_id": "E33_064",
    "text": "A ceiling can hold a number still, not the costs beneath it.",
    "part": 2,
-   "start": 347.56,
-   "end": 351.46
+   "start": 347.36,
+   "end": 351.26
   },
   {
    "cue_id": "E33_065",
    "text": "By June, the glide path was abandoned.",
    "part": 2,
-   "start": 351.46,
-   "end": 354.5
+   "start": 351.26,
+   "end": 354.3
   },
   {
    "cue_id": "E33_066",
    "text": "On the thirteenth of June, nineteen seventy-three, Nixon imposed a second freeze, this one on prices for up to sixty days.",
    "part": 2,
-   "start": 354.5,
-   "end": 361.72
+   "start": 354.3,
+   "end": 361.52
   },
   {
    "cue_id": "E33_067",
    "text": "Wages were not frozen this time, but retail and wholesale prices were, while raw farm products again stood outside.",
    "part": 2,
-   "start": 361.72,
-   "end": 368.26
+   "start": 361.52,
+   "end": 368.06
   },
   {
    "cue_id": "E33_068",
    "text": "So a grocer's selling price could be locked while his buying costs kept climbing.",
    "part": 2,
-   "start": 368.26,
-   "end": 372.98
+   "start": 368.06,
+   "end": 372.78
   },
   {
    "cue_id": "E33_069",
    "text": "A poultry grower faced the same squeeze: feed costs had soared, yet the price of the finished chicken could not follow.",
    "part": 2,
-   "start": 372.98,
-   "end": 379.8
+   "start": 372.78,
+   "end": 379.6
   },
   {
    "cue_id": "E33_070",
    "text": "Congressional testimony that month described a Texas hatchery drowning forty-three thousand chicks rather than raise them at a loss.",
    "part": 2,
-   "start": 379.8,
-   "end": 386.8
+   "start": 379.6,
+   "end": 386.6
   },
   {
    "cue_id": "E33_071",
    "text": "Farmers were reported destroying chicks and eggs, and selling off laying hens they could no longer afford to feed.",
    "part": 2,
-   "start": 386.8,
-   "end": 392.92
+   "start": 386.6,
+   "end": 392.72
   },
   {
    "cue_id": "E33_072",
    "text": "None of this required breaking the law, only arithmetic: when the legal selling price sits below the cost of production, production stops.",
    "part": 2,
-   "start": 392.92,
-   "end": 401.84
+   "start": 392.72,
+   "end": 401.64
   },
   {
    "cue_id": "E33_073",
    "text": "The empty shelf is the predictable signature of a price forbidden to tell the truth.",
    "part": 2,
-   "start": 401.84,
-   "end": 406.34
+   "start": 401.64,
+   "end": 406.14
   },
   {
    "cue_id": "E33_074",
    "text": "Beef showed the same logic at national scale.",
    "part": 2,
-   "start": 406.34,
-   "end": 408.94
+   "start": 406.14,
+   "end": 408.74
   },
   {
    "cue_id": "E33_075",
    "text": "Through the summer of nineteen seventy-three, ceilings on beef stayed in place even as controls on pork and poultry were relaxed in July.",
    "part": 2,
-   "start": 408.94,
-   "end": 418.04
+   "start": 408.74,
+   "end": 417.84
   },
   {
    "cue_id": "E33_076",
    "text": "Cattlemen, expecting higher prices when the beef ceiling lifted, held animals back from market.",
    "part": 2,
-   "start": 418.04,
-   "end": 424.14
+   "start": 417.84,
+   "end": 423.94
   },
   {
    "cue_id": "E33_077",
    "text": "Packing plants cut operations or closed, and meat counters thinned out.",
    "part": 2,
-   "start": 424.14,
-   "end": 429.12
+   "start": 423.94,
+   "end": 428.92
   },
   {
    "cue_id": "E33_078",
    "text": "An Associated Press survey in early August found rationing signs and empty counters where shoppers expected steak.",
    "part": 2,
-   "start": 429.12,
-   "end": 436.06
+   "start": 428.92,
+   "end": 435.86
   },
   {
    "cue_id": "E33_079",
    "text": "Federal figures put cattle slaughter on one Friday at seventy-nine thousand head.",
    "part": 2,
-   "start": 436.06,
-   "end": 441.5
+   "start": 435.86,
+   "end": 441.3
   },
   {
    "cue_id": "E33_080",
    "text": "A week earlier it had been one hundred four thousand, and a year earlier one hundred fifteen thousand.",
    "part": 2,
-   "start": 441.5,
-   "end": 447.92
+   "start": 441.3,
+   "end": 447.72
   },
   {
    "cue_id": "E33_081",
    "text": "Hoarding made the shortage worse, as families who feared empty shelves bought ahead and emptied them faster.",
    "part": 2,
-   "start": 447.92,
-   "end": 454.48
+   "start": 447.72,
+   "end": 454.28
   },
   {
    "cue_id": "E33_082",
    "text": "The Federal Reserve Bank of Chicago called the result significant distortions in the normal beef marketing process.",
    "part": 2,
-   "start": 454.48,
-   "end": 461.96
+   "start": 454.28,
+   "end": 461.76
   },
   {
    "cue_id": "E33_083",
    "text": "Shoppers learned to hunt from store to store, buying potatoes in one chain, lettuce in another, and meat in a third.",
    "part": 2,
-   "start": 461.96,
-   "end": 468.54
+   "start": 461.76,
+   "end": 468.34
   },
   {
    "cue_id": "E33_084",
    "text": "A careful phrase for a simple sight: the price of beef was controlled, and the beef was not there.",
    "part": 2,
-   "start": 468.54,
-   "end": 475.4
+   "start": 468.34,
+   "end": 475.2
   },
   {
    "cue_id": "E33_085",
    "text": "In July, Nixon announced Phase Four, a gradual decontrol to replace the second freeze that August, admitting the trap in plain language: the freeze was holding down production and creating shortages.",
    "part": 2,
-   "start": 475.4,
-   "end": 488.32
+   "start": 475.2,
+   "end": 488.12
   },
   {
    "cue_id": "E33_086",
    "text": "Phase Four loosened the rules sector by sector, trying to let prices rise without letting them explode.",
    "part": 2,
-   "start": 488.32,
-   "end": 494.86
+   "start": 488.12,
+   "end": 494.66
   },
   {
    "cue_id": "E33_087",
    "text": "Beef ceilings finally came off in September, and other controls were peeled away through the winter.",
    "part": 2,
-   "start": 494.86,
-   "end": 501.18
+   "start": 494.66,
+   "end": 500.98
   },
   {
    "cue_id": "E33_088",
    "text": "The legal authority for mandatory controls expired at midnight on the thirtieth of April, nineteen seventy-four.",
    "part": 2,
-   "start": 501.18,
-   "end": 507.6
+   "start": 500.98,
+   "end": 507.4
   },
   {
    "cue_id": "E33_089",
    "text": "The experiment that began as ninety days ended after more than two and a half years.",
    "part": 2,
-   "start": 507.6,
-   "end": 513.08
+   "start": 507.4,
+   "end": 512.88
   },
   {
    "cue_id": "E33_090",
    "text": "What followed was not calm.",
    "part": 2,
-   "start": 513.08,
-   "end": 515.52
+   "start": 512.88,
+   "end": 515.32
   },
   {
    "cue_id": "E33_091",
    "text": "Consumer-price inflation, six point two percent in nineteen seventy-three, reached eleven point zero percent in nineteen seventy-four.",
    "part": 2,
-   "start": 515.52,
-   "end": 523.08
+   "start": 515.32,
+   "end": 522.88
   },
   {
    "cue_id": "E33_092",
    "text": "Some of that surge was the bulge of increases the controls had postponed.",
    "part": 2,
-   "start": 523.08,
-   "end": 527.29
+   "start": 522.88,
+   "end": 527.1
   },
   {
    "cue_id": "E33_093",
    "text": "Some of it came from forces no freeze could command, above all the oil shock of late nineteen seventy-three.",
    "part": 2,
-   "start": 527.29,
-   "end": 534.22
+   "start": 527.1,
+   "end": 534.01
   },
   {
    "cue_id": "E33_094",
    "text": "Honest accounting has to hold both truths at once.",
    "part": 2,
-   "start": 534.22,
-   "end": 537.86
+   "start": 534.01,
+   "end": 537.65
   },
   {
    "cue_id": "E33_095",
    "text": "Wages, rents, beef, and poultry had each told the same story in a different accent.",
    "part": 2,
-   "start": 537.86,
-   "end": 543.86
+   "start": 537.65,
+   "end": 543.65
   },
   {
    "cue_id": "E33_096",
    "text": "So what does the ledger show?",
    "part": 2,
-   "start": 543.86,
-   "end": 546.15
+   "start": 543.65,
+   "end": 545.96
   },
   {
    "cue_id": "E33_097",
    "text": "A determined government can hold posted prices down for a season; the ninety days worked on the tags.",
    "part": 2,
-   "start": 546.15,
-   "end": 552.51
+   "start": 545.96,
+   "end": 552.32
   },
   {
    "cue_id": "E33_098",
    "text": "It also shows what a price is for.",
    "part": 2,
-   "start": 552.51,
-   "end": 555.15
+   "start": 552.32,
+   "end": 554.96
   },
   {
    "cue_id": "E33_099",
    "text": "A price is not just a number a seller wishes for; it is a signal that calls supply into being.",
    "part": 2,
-   "start": 555.15,
-   "end": 561.53
+   "start": 554.96,
+   "end": 561.34
   },
   {
    "cue_id": "E33_100",
    "text": "Freeze the signal below the cost of answering it, and the answer stops coming.",
    "part": 2,
-   "start": 561.53,
-   "end": 566.08
+   "start": 561.34,
+   "end": 565.88
   },
   {
    "cue_id": "E33_101",
    "text": "Chicks are destroyed, cattle stay in the field, counters empty, and shoppers queue for what the tag says is cheap.",
    "part": 2,
-   "start": 566.08,
-   "end": 573.13
+   "start": 565.88,
+   "end": 572.93
   },
   {
    "cue_id": "E33_102",
    "text": "Then, when the lid finally lifts, the postponed increases arrive together, mixed with whatever new shocks the world has supplied.",
    "part": 2,
-   "start": 573.13,
-   "end": 581.43
+   "start": 572.93,
+   "end": 581.24
   },
   {
    "cue_id": "E33_103",
    "text": "Nixon called the freeze temporary, and in the end it was, the way a dam is temporary against a rising river.",
    "part": 2,
-   "start": 581.43,
-   "end": 588.29
+   "start": 581.24,
+   "end": 588.1
   },
   {
    "cue_id": "E33_104",
    "text": "The water waits, presses, and finds the cracks.",
    "part": 2,
-   "start": 588.29,
-   "end": 592.25
+   "start": 588.1,
+   "end": 592.05
   },
   {
    "cue_id": "E33_105",
    "text": "A freeze can cap a price.",
    "part": 2,
-   "start": 592.25,
-   "end": 593.43
+   "start": 592.05,
+   "end": 593.24
   },
   {
    "cue_id": "E33_106",
    "text": "It cannot make beef.",
    "part": 2,
-   "start": 593.43,
-   "end": 597.66
+   "start": 593.24,
+   "end": 597.46
   }
  ]
 }

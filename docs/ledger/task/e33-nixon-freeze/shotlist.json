@@ -1,0 +1,2712 @@
+{
+ "episode": "E33",
+ "fps": 30,
+ "director_pass": {
+  "chapters": [
+   {
+    "title": "The hook",
+    "question": "What happens when prices are forbidden to move?",
+    "hero_shot": "E33_01"
+   },
+   {
+    "title": "The squeeze",
+    "question": "Why did shelves empty?",
+    "hero_shot": "E33_33"
+   },
+   {
+    "title": "The ledger",
+    "question": "What did the freeze prove?",
+    "hero_shot": "E33_51"
+   }
+  ],
+  "seam": {
+   "shot_id": "E33_24",
+   "hold_s": 1.42
+  }
+ },
+ "timing_status": "master 597.46s; seam 291.64-293.06s; silent EndCard after last spoken word",
+ "shots": [
+  {
+   "shot_id": "E33_01",
+   "start": 0.0,
+   "end": 19.56,
+   "duration_s": 19.56,
+   "narration": {
+    "cue_id": "E33_001",
+    "cue_ids": [
+     "E33_001",
+     "E33_002"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.2
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "FROZEN BY LAW",
+     "subline": "AUGUST 1971",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 19.56
+    }
+   },
+   "asset_id": "e33-nixon-1971-07",
+   "asset": {
+    "file": "e33-nixon-1971-07.jpg"
+   },
+   "credit": "Unknown authorUnknown authorDerivative work:"
+  },
+  {
+   "shot_id": "E33_02",
+   "start": 19.56,
+   "end": 29.58,
+   "duration_s": 10.02,
+   "narration": {
+    "cue_id": "E33_003",
+    "cue_ids": [
+     "E33_003",
+     "E33_004"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "SUNDAY EVENING",
+     "subline": "15 AUGUST 1971 \u00b7 WHITE HOUSE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.02
+    }
+   },
+   "asset_id": "e33-white-house",
+   "asset": {
+    "file": "e33-white-house.jpg"
+   },
+   "credit": "PHC C.M. Fitzpatrick"
+  },
+  {
+   "shot_id": "E33_03",
+   "start": 29.58,
+   "end": 39.8,
+   "duration_s": 10.22,
+   "narration": {
+    "cue_id": "E33_005",
+    "cue_ids": [
+     "E33_005",
+     "E33_006"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THREE FRONTS",
+     "groups": [
+      {
+       "text": "THREE FRONTS",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      9.82
+     ],
+     "out": 10.22,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE PROMISE",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "MORE JOBS",
+       "sub": "PROMISED",
+       "icon": "bank"
+      },
+      {
+       "text": "COST OF LIVING",
+       "sub": "HALT THE RISE",
+       "icon": "bank"
+      },
+      {
+       "text": "THE DOLLAR",
+       "sub": "PROTECTION",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.78,
+      2.84,
+      4.4
+     ],
+     "step_anchors": [
+      {
+       "cue": "E33_005",
+       "word": "jobs",
+       "onset_s": 0.78
+      },
+      {
+       "cue": "E33_005",
+       "word": "living",
+       "onset_s": 2.84
+      },
+      {
+       "cue": "E33_005",
+       "word": "dollar",
+       "onset_s": 4.4
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.84
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.4
+      }
+     ],
+     "out": 10.22
+    }
+   }
+  },
+  {
+   "shot_id": "E33_04",
+   "start": 39.8,
+   "end": 45.18,
+   "duration_s": 5.38,
+   "narration": {
+    "cue_id": "E33_007",
+    "cue_ids": [
+     "E33_007"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "FREEZE \u00b7 NINETY DAYS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 5.38
+    },
+    "value": {
+     "text": "90",
+     "claim": "C01",
+     "reveal": [
+      0.92,
+      1.12
+     ],
+     "out": 5.38,
+     "sync": {
+      "cue": "E33_007",
+      "word": "freeze"
+     }
+    },
+    "label": {
+     "text": "FREEZE \u00b7 NINETY DAYS",
+     "reveal": [
+      0.92,
+      1.12
+     ],
+     "out": 5.38
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E33_05",
+   "start": 45.18,
+   "end": 52.28,
+   "duration_s": 7.1,
+   "narration": {
+    "cue_id": "E33_008",
+    "cue_ids": [
+     "E33_008"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "THE GOLD WINDOW",
+     "subline": "SAME ADDRESS \u00b7 EARLIER EPISODE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.1
+    }
+   },
+   "asset_id": "e33-gold",
+   "asset": {
+    "file": "e33-gold.jpg"
+   },
+   "credit": "Unknown authorUnknown author or not provided"
+  },
+  {
+   "shot_id": "E33_06",
+   "start": 52.28,
+   "end": 66.08,
+   "duration_s": 13.8,
+   "narration": {
+    "cue_id": "E33_009",
+    "cue_ids": [
+     "E33_009",
+     "E33_010"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "THE FREEZE AT HOME",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 13.8
+    }
+   },
+   "asset_id": "e33-tv",
+   "asset": {
+    "file": "e33-tv.jpg"
+   },
+   "credit": "Shixart1985"
+  },
+  {
+   "shot_id": "E33_07",
+   "start": 66.08,
+   "end": 78.2,
+   "duration_s": 12.12,
+   "narration": {
+    "cue_id": "E33_011",
+    "cue_ids": [
+     "E33_011",
+     "E33_012"
+    ]
+   },
+   "template": "AnimatedLineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "x": 1970,
+       "label": "1970",
+       "value": 5.7,
+       "valueText": "5.7%",
+       "claim": "C04"
+      },
+      {
+       "x": 1971,
+       "label": "1971",
+       "value": 4.4,
+       "valueText": "4.4%",
+       "claim": "C04"
+      },
+      {
+       "x": 1972,
+       "label": "1972",
+       "value": 3.2,
+       "valueText": "3.2%",
+       "claim": "C04"
+      }
+     ],
+     "unit": "%",
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 12.12
+    },
+    "source": "BLS \u00b7 annual average",
+    "title": {
+     "text": "CONSUMER PRICES \u00b7 CPI",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.12
+    }
+   }
+  },
+  {
+   "shot_id": "E33_08",
+   "start": 78.2,
+   "end": 88.92,
+   "duration_s": 10.72,
+   "narration": {
+    "cue_id": "E33_013",
+    "cue_ids": [
+     "E33_013",
+     "E33_014"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "UNEMPLOYMENT NEAR SIX",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.72
+    },
+    "value": {
+     "text": "6%",
+     "claim": "C05",
+     "reveal": [
+      1.398,
+      1.6
+     ],
+     "out": 10.72,
+     "sync": {
+      "cue": "E33_013",
+      "word": "near"
+     }
+    },
+    "label": {
+     "text": "UNEMPLOYMENT NEAR SIX",
+     "reveal": [
+      1.398,
+      1.6
+     ],
+     "out": 10.72
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E33_09",
+   "start": 88.92,
+   "end": 98.34,
+   "duration_s": 9.42,
+   "narration": {
+    "cue_id": "E33_015",
+    "cue_ids": [
+     "E33_015",
+     "E33_016"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "AT THE GROCERY COUNTER",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.42
+    }
+   },
+   "asset_id": "e33-supermarket",
+   "asset": {
+    "file": "e33-supermarket.jpg"
+   },
+   "credit": "CC BY-SA 4.0"
+  },
+  {
+   "shot_id": "E33_10",
+   "start": 98.34,
+   "end": 116.44,
+   "duration_s": 18.1,
+   "narration": {
+    "cue_id": "E33_017",
+    "cue_ids": [
+     "E33_017",
+     "E33_018",
+     "E33_019"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "CONGRESS HANDED HIM THE TOOL",
+     "subline": "ECONOMIC STABILIZATION ACT \u00b7 1970",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 18.1
+    }
+   },
+   "asset_id": "e33-capitol",
+   "asset": {
+    "file": "e33-capitol.jpg"
+   },
+   "credit": "Noclip"
+  },
+  {
+   "shot_id": "E33_11",
+   "start": 116.44,
+   "end": 135.64,
+   "duration_s": 19.2,
+   "narration": {
+    "cue_id": "E33_020",
+    "cue_ids": [
+     "E33_020",
+     "E33_021",
+     "E33_022"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "EXECUTIVE ORDER 11615",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 19.2
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 0.7425,
+    "band_none": "whole document page shown"
+   },
+   "asset_id": "e33-eo11615",
+   "asset": {
+    "file": "e33-eo11615-page.jpg"
+   },
+   "credit": "Federal Register (U.S. Government)"
+  },
+  {
+   "shot_id": "E33_12",
+   "start": 135.64,
+   "end": 148.46,
+   "duration_s": 12.82,
+   "narration": {
+    "cue_id": "E33_023",
+    "cue_ids": [
+     "E33_023",
+     "E33_024"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "NO CHARGE \u00b7 NO PAY MORE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 12.82
+    }
+   },
+   "asset_id": "e33-dollar",
+   "asset": {
+    "file": "e33-dollar.jpg"
+   },
+   "credit": "Andrew Magill from Boulder"
+  },
+  {
+   "shot_id": "E33_13",
+   "start": 148.46,
+   "end": 153.86,
+   "duration_s": 5.4,
+   "narration": {
+    "cue_id": "E33_025",
+    "cue_ids": [
+     "E33_025"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "RAW FARM PRODUCTS EXEMPT",
+     "subline": "THE SMALL EXCEPTION",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.4
+    }
+   },
+   "asset_id": "e33-tractor",
+   "asset": {
+    "file": "e33-tractor.jpg"
+   },
+   "credit": "W.carter"
+  },
+  {
+   "shot_id": "E33_14",
+   "start": 153.86,
+   "end": 163.78,
+   "duration_s": 9.92,
+   "narration": {
+    "cue_id": "E33_026",
+    "cue_ids": [
+     "E33_026",
+     "E33_027"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "COST OF LIVING COUNCIL",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.92
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 0.7326,
+    "band_none": "whole document page shown"
+   },
+   "asset_id": "e33-eo11615-p2",
+   "asset": {
+    "file": "e33-eo11615-p2.jpg"
+   },
+   "credit": "Federal Register (U.S. Government)"
+  },
+  {
+   "shot_id": "E33_15",
+   "start": 163.78,
+   "end": 174.6,
+   "duration_s": 10.82,
+   "narration": {
+    "cue_id": "E33_028",
+    "cue_ids": [
+     "E33_028",
+     "E33_029"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.62,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "TEMPORARY",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.82
+    }
+   },
+   "asset_id": "e33-nixon-joint-1971",
+   "asset": {
+    "file": "e33-nixon-joint-1971.jpg"
+   },
+   "credit": "United Press International"
+  },
+  {
+   "shot_id": "E33_16",
+   "start": 174.6,
+   "end": 186.06,
+   "duration_s": 11.46,
+   "narration": {
+    "cue_id": "E33_030",
+    "cue_ids": [
+     "E33_030",
+     "E33_031"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "ECONOMIC PACKAGE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.46
+    },
+    "value": {
+     "text": "75%",
+     "claim": "C09",
+     "reveal": [
+      3.137,
+      3.34
+     ],
+     "out": 11.46,
+     "sync": {
+      "cue": "E33_031",
+      "word": "support"
+     }
+    },
+    "label": {
+     "text": "ECONOMIC PACKAGE",
+     "reveal": [
+      3.737,
+      3.94
+     ],
+     "out": 11.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E33_17",
+   "start": 186.06,
+   "end": 199.7,
+   "duration_s": 13.64,
+   "narration": {
+    "cue_id": "E33_032",
+    "cue_ids": [
+     "E33_032",
+     "E33_033",
+     "E33_034"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "BEFORE FREEZE",
+      "value": 1.0,
+      "valueText": "1.0%",
+      "claim": "C10"
+     },
+     "after": {
+      "label": "DURING FREEZE",
+      "value": 0.4,
+      "valueText": "0.4%",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.64
+    },
+    "source": "Economic Report of the President",
+    "title": {
+     "text": "CPI \u00b7 THREE MONTHS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 13.64
+    }
+   }
+  },
+  {
+   "shot_id": "E33_18",
+   "start": 199.7,
+   "end": 208.52,
+   "duration_s": 8.82,
+   "narration": {
+    "cue_id": "E33_035",
+    "cue_ids": [
+     "E33_035",
+     "E33_036"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "PRINTED PRICE TAGS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.82
+    }
+   },
+   "asset_id": "e33-supermarket2",
+   "asset": {
+    "file": "e33-supermarket2.jpg"
+   },
+   "credit": "CC BY-SA 4.0"
+  },
+  {
+   "shot_id": "E33_19",
+   "start": 208.52,
+   "end": 220.78,
+   "duration_s": 12.26,
+   "narration": {
+    "cue_id": "E33_037",
+    "cue_ids": [
+     "E33_037",
+     "E33_038",
+     "E33_039"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "SMALLER PACKAGE",
+     "subline": "THE FREEZE BOUGHT TIME",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 12.26
+    }
+   },
+   "asset_id": "e33-checkout",
+   "asset": {
+    "file": "e33-checkout.jpg"
+   },
+   "credit": "CC BY 4.0"
+  },
+  {
+   "shot_id": "E33_20",
+   "start": 220.78,
+   "end": 233.13,
+   "duration_s": 12.35,
+   "narration": {
+    "cue_id": "E33_040",
+    "cue_ids": [
+     "E33_040",
+     "E33_041",
+     "E33_042"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1971-08",
+      "to": "1973-02"
+     },
+     "events": [
+      {
+       "from": "1971-08",
+       "to": "1971-11",
+       "label": "NINETY DAYS EXPIRED",
+       "cue": "E33_040",
+       "anchor": "ninety days expired",
+       "anchor_onset_s": 0.235,
+       "sync": {
+        "cue": "E33_040",
+        "word": "ninety",
+        "onset_s": 0.235
+       },
+       "reveal": [
+        0.235,
+        0.93
+       ]
+      },
+      {
+       "from": "1971-08",
+       "to": "1971-11",
+       "label": "FREEZE CHANGED SHAPE",
+       "cue": "E33_040",
+       "anchor": "freeze changed shape",
+       "anchor_onset_s": 2.475,
+       "sync": {
+        "cue": "E33_040",
+        "word": "changed",
+        "onset_s": 2.475
+       },
+       "reveal": [
+        2.475,
+        3.17
+       ]
+      },
+      {
+       "from": "1971-11",
+       "to": "1973-01",
+       "label": "NEW SHAPE PHASE TWO",
+       "cue": "E33_041",
+       "anchor": "new shape was phase two",
+       "anchor_onset_s": 3.875,
+       "sync": {
+        "cue": "E33_041",
+        "word": "new",
+        "onset_s": 3.875
+       },
+       "reveal": [
+        3.875,
+        4.58
+       ]
+      },
+      {
+       "from": "1971-11",
+       "to": "1973-01",
+       "label": "PAY BOARD JUDGE WAGES",
+       "cue": "E33_042",
+       "anchor": "pay board would judge wage increases",
+       "anchor_onset_s": 6.135,
+       "sync": {
+        "cue": "E33_042",
+        "word": "Pay",
+        "onset_s": 6.135
+       },
+       "reveal": [
+        6.135,
+        6.83
+       ]
+      },
+      {
+       "from": "1971-11",
+       "to": "1973-01",
+       "label": "PRICE COMMISSION",
+       "cue": "E33_042",
+       "anchor": "price commission would judge price increases",
+       "anchor_onset_s": 8.255,
+       "sync": {
+        "cue": "E33_042",
+        "word": "Price",
+        "onset_s": 8.255
+       },
+       "reveal": [
+        8.255,
+        8.96
+       ]
+      },
+      {
+       "from": "1971-11",
+       "to": "1973-01",
+       "label": "COST OF LIVING COUNCIL",
+       "cue": "E33_042",
+       "anchor": "cost of living council",
+       "anchor_onset_s": 10.875,
+       "sync": {
+        "cue": "E33_042",
+        "word": "Cost",
+        "onset_s": 10.875
+       },
+       "reveal": [
+        10.875,
+        11.57
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 12.35
+    },
+    "source": "Cost of Living Council",
+    "title": {
+     "text": "PHASE ONE \u00b7 PHASE TWO",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.35
+    }
+   }
+  },
+  {
+   "shot_id": "E33_21",
+   "start": 233.13,
+   "end": 249.13,
+   "duration_s": 16.0,
+   "narration": {
+    "cue_id": "E33_043",
+    "cue_ids": [
+     "E33_043",
+     "E33_044",
+     "E33_045"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "WAGE STANDARD",
+      "value": 5.5,
+      "valueText": "5.5%",
+      "claim": "C11"
+     },
+     "after": {
+      "label": "PRICE GOAL",
+      "value": 2.5,
+      "valueText": "2.5%",
+      "claim": "C11"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 16.0
+    },
+    "source": "Federal Reserve Bank of Chicago",
+    "title": {
+     "text": "PHASE TWO STANDARDS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 16.0
+    }
+   }
+  },
+  {
+   "shot_id": "E33_22",
+   "start": 249.13,
+   "end": 267.0,
+   "duration_s": 17.87,
+   "narration": {
+    "cue_id": "E33_046",
+    "cue_ids": [
+     "E33_046",
+     "E33_047",
+     "E33_048"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "EVERY CASE SPECIAL",
+     "subline": "CONTRACTS \u00b7 COSTS \u00b7 EXCEPTIONS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 17.87
+    }
+   },
+   "asset_id": "e33-strike1972",
+   "asset": {
+    "file": "e33-strike1972.jpg"
+   },
+   "credit": "Al Stephenson"
+  },
+  {
+   "shot_id": "E33_23",
+   "start": 267.0,
+   "end": 279.77,
+   "duration_s": 12.77,
+   "narration": {
+    "cue_id": "E33_049",
+    "cue_ids": [
+     "E33_049",
+     "E33_050"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "RENT NEEDED BLESSING",
+     "subline": "YESTERDAY'S BARGAIN",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 12.77
+    }
+   },
+   "asset_id": "e33-apartment",
+   "asset": {
+    "file": "e33-apartment.jpg"
+   },
+   "credit": "Jakub Ha\u0142un"
+  },
+  {
+   "shot_id": "E33_24",
+   "start": 279.77,
+   "end": 293.26,
+   "duration_s": 13.49,
+   "narration": {
+    "cue_id": "E33_051",
+    "cue_ids": [
+     "E33_051",
+     "E33_052",
+     "E33_053"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.72,
+     "y": 0.3
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "A SUCCESS WORTH KEEPING",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 13.49
+    }
+   },
+   "asset_id": "e33-connally",
+   "asset": {
+    "file": "e33-connally.jpg"
+   },
+   "credit": "U.S. Treasury / NARA"
+  },
+  {
+   "shot_id": "E33_25",
+   "start": 293.26,
+   "end": 308.48,
+   "duration_s": 15.22,
+   "narration": {
+    "cue_id": "E33_054",
+    "cue_ids": [
+     "E33_054",
+     "E33_055",
+     "E33_056"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.2
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "LOOSENING THE GRIP",
+     "subline": "PHASE THREE \u00b7 JANUARY 1973",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 15.22
+    }
+   },
+   "asset_id": "e33-shultz",
+   "asset": {
+    "file": "e33-shultz.jpg"
+   },
+   "credit": "U.S. Department of State from United States"
+  },
+  {
+   "shot_id": "E33_26",
+   "start": 308.48,
+   "end": 325.16,
+   "duration_s": 16.68,
+   "narration": {
+    "cue_id": "E33_057",
+    "cue_ids": [
+     "E33_057",
+     "E33_058",
+     "E33_059"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "ANNUAL RATE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 16.68
+    },
+    "value": {
+     "text": "8%",
+     "claim": "C14",
+     "reveal": [
+      10.96,
+      11.16
+     ],
+     "out": 16.68,
+     "sync": {
+      "cue": "E33_059",
+      "word": "annual"
+     }
+    },
+    "label": {
+     "text": "ANNUAL RATE",
+     "reveal": [
+      10.96,
+      11.16
+     ],
+     "out": 16.68
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E33_27",
+   "start": 325.16,
+   "end": 330.26,
+   "duration_s": 5.1,
+   "narration": {
+    "cue_id": "E33_060",
+    "cue_ids": [
+     "E33_060"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "BOYCOTTS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.1
+    }
+   },
+   "asset_id": "e33-boycott1973",
+   "asset": {
+    "file": "e33-boycott1973.jpg"
+   },
+   "credit": "Public domain"
+  },
+  {
+   "shot_id": "E33_28",
+   "start": 330.26,
+   "end": 341.26,
+   "duration_s": 11.0,
+   "narration": {
+    "cue_id": "E33_061",
+    "cue_ids": [
+     "E33_061",
+     "E33_062"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "MEAT CEILING",
+     "subline": "29 MARCH 1973 \u00b7 NOT THE FARM",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.0
+    }
+   },
+   "asset_id": "e33-packing",
+   "asset": {
+    "file": "e33-packing.jpg"
+   },
+   "credit": "Thomas Bj\u00f8rkan"
+  },
+  {
+   "shot_id": "E33_29",
+   "start": 341.26,
+   "end": 354.3,
+   "duration_s": 13.04,
+   "narration": {
+    "cue_id": "E33_063",
+    "cue_ids": [
+     "E33_063",
+     "E33_064",
+     "E33_065"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE GAP",
+     "groups": [
+      {
+       "text": "THE GAP",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      12.64
+     ],
+     "out": 13.04,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "diagram": {
+     "layout": "web",
+     "title": "WHERE TROUBLE GROWS",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "CAPPED PRICE",
+       "sub": "SELLING \u00b7 LOCKED",
+       "icon": "bank"
+      },
+      {
+       "text": "BUYING PRICE",
+       "sub": "UNCAPPED \u00b7 FREE",
+       "icon": "bank"
+      },
+      {
+       "text": "COSTS BENEATH",
+       "sub": "STILL RISING",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      1.28,
+      2.68,
+      8.46
+     ],
+     "step_anchors": [
+      {
+       "cue": "E33_063",
+       "word": "capped",
+       "onset_s": 1.28
+      },
+      {
+       "cue": "E33_063",
+       "word": "uncapped",
+       "onset_s": 2.68
+      },
+      {
+       "cue": "E33_064",
+       "word": "costs",
+       "onset_s": 8.46
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.68
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 8.46
+      }
+     ],
+     "out": 13.04
+    }
+   }
+  },
+  {
+   "shot_id": "E33_30",
+   "start": 354.3,
+   "end": 368.06,
+   "duration_s": 13.76,
+   "narration": {
+    "cue_id": "E33_066",
+    "cue_ids": [
+     "E33_066",
+     "E33_067"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1973-01",
+      "to": "1973-09"
+     },
+     "events": [
+      {
+       "from": "1973-03",
+       "to": "1973-09",
+       "label": "SECOND FREEZE",
+       "cue": "E33_066",
+       "anchor": "second freeze",
+       "anchor_onset_s": 2.94,
+       "sync": {
+        "cue": "E33_066",
+        "word": "second",
+        "onset_s": 2.94
+       },
+       "reveal": [
+        2.94,
+        3.64
+       ]
+      },
+      {
+       "from": "1973-06",
+       "to": "1973-08",
+       "label": "SIXTY DAYS",
+       "cue": "E33_066",
+       "anchor": "sixty days",
+       "anchor_onset_s": 5.66,
+       "sync": {
+        "cue": "E33_066",
+        "word": "sixty",
+        "onset_s": 5.66
+       },
+       "reveal": [
+        5.66,
+        6.36
+       ]
+      },
+      {
+       "from": "1973-06",
+       "to": "1973-08",
+       "label": "WAGES NOT FROZEN",
+       "cue": "E33_067",
+       "anchor": "wages were not frozen",
+       "anchor_onset_s": 7.22,
+       "sync": {
+        "cue": "E33_067",
+        "word": "Wages",
+        "onset_s": 7.22
+       },
+       "reveal": [
+        7.22,
+        7.92
+       ]
+      },
+      {
+       "from": "1973-06",
+       "to": "1973-08",
+       "label": "RETAIL \u00b7 WHOLESALE",
+       "cue": "E33_067",
+       "anchor": "retail and wholesale prices",
+       "anchor_onset_s": 8.86,
+       "sync": {
+        "cue": "E33_067",
+        "word": "retail",
+        "onset_s": 8.86
+       },
+       "reveal": [
+        8.86,
+        9.56
+       ]
+      },
+      {
+       "from": "1973-06",
+       "to": "1973-08",
+       "label": "RAW FARM OUTSIDE",
+       "cue": "E33_067",
+       "anchor": "raw farm products again stood outside",
+       "anchor_onset_s": 10.98,
+       "sync": {
+        "cue": "E33_067",
+        "word": "raw",
+        "onset_s": 10.98
+       },
+       "reveal": [
+        10.98,
+        11.68
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 13.76
+    },
+    "source": "Economic Stabilization Program",
+    "title": {
+     "text": "THE SECOND FREEZE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 13.76
+    }
+   }
+  },
+  {
+   "shot_id": "E33_31",
+   "start": 368.06,
+   "end": 379.6,
+   "duration_s": 11.54,
+   "narration": {
+    "cue_id": "E33_068",
+    "cue_ids": [
+     "E33_068",
+     "E33_069"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "THE SQUEEZE",
+     "subline": "FEED UP \u00b7 CHICKEN PRICE LOCKED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.54
+    }
+   },
+   "asset_id": "e33-poultry-farm",
+   "asset": {
+    "file": "e33-poultry-farm.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E33_32",
+   "start": 379.6,
+   "end": 386.6,
+   "duration_s": 7.0,
+   "narration": {
+    "cue_id": "E33_070",
+    "cue_ids": [
+     "E33_070"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "43,000 CHICKS",
+     "subline": "TEXAS HATCHERY \u00b7 TESTIMONY",
+     "claim": "C17",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.0
+    }
+   },
+   "asset_id": "e33-livechicks",
+   "asset": {
+    "file": "e33-livechicks.jpg"
+   },
+   "credit": "ELTORO.VET"
+  },
+  {
+   "shot_id": "E33_33",
+   "start": 386.6,
+   "end": 392.72,
+   "duration_s": 6.12,
+   "narration": {
+    "cue_id": "E33_071",
+    "cue_ids": [
+     "E33_071"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "LAYING HENS SOLD OFF",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.12
+    }
+   },
+   "asset_id": "e33-hens",
+   "asset": {
+    "file": "e33-hens.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E33_34",
+   "start": 392.72,
+   "end": 406.14,
+   "duration_s": 13.42,
+   "narration": {
+    "cue_id": "E33_072",
+    "cue_ids": [
+     "E33_072",
+     "E33_073"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "THE EMPTY SHELF",
+     "subline": "A PRICE FORBIDDEN TO SPEAK",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.42
+    }
+   },
+   "asset_id": "e33-fed",
+   "asset": {
+    "file": "e33-fed.jpg"
+   },
+   "credit": "Federal Reserve"
+  },
+  {
+   "shot_id": "E33_35",
+   "start": 406.14,
+   "end": 423.94,
+   "duration_s": 17.8,
+   "narration": {
+    "cue_id": "E33_074",
+    "cue_ids": [
+     "E33_074",
+     "E33_075",
+     "E33_076"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "BEEF CEILINGS STAYED",
+     "subline": "CATTLE HELD BACK",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 17.8
+    }
+   },
+   "asset_id": "e33-cattle",
+   "asset": {
+    "file": "e33-cattle.jpg"
+   },
+   "credit": "Robert Graham"
+  },
+  {
+   "shot_id": "E33_36",
+   "start": 423.94,
+   "end": 435.86,
+   "duration_s": 11.92,
+   "narration": {
+    "cue_id": "E33_077",
+    "cue_ids": [
+     "E33_077",
+     "E33_078"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "EMPTY COUNTERS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 11.92
+    }
+   },
+   "asset_id": "e33-steak",
+   "asset": {
+    "file": "e33-steak.jpg"
+   },
+   "credit": "Jellaluna"
+  },
+  {
+   "shot_id": "E33_37",
+   "start": 435.86,
+   "end": 447.72,
+   "duration_s": 11.86,
+   "narration": {
+    "cue_id": "E33_079",
+    "cue_ids": [
+     "E33_079",
+     "E33_080"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "YEAR EARLIER",
+      "value": 115000,
+      "valueText": "115,000",
+      "claim": "C20"
+     },
+     "after": {
+      "label": "AUGUST 1973",
+      "value": 79000,
+      "valueText": "79,000",
+      "claim": "C20"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.86
+    },
+    "source": "USDA via Associated Press",
+    "title": {
+     "text": "CATTLE SLAUGHTER \u00b7 FRIDAY",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.86
+    }
+   }
+  },
+  {
+   "shot_id": "E33_38",
+   "start": 447.72,
+   "end": 454.28,
+   "duration_s": 6.56,
+   "narration": {
+    "cue_id": "E33_081",
+    "cue_ids": [
+     "E33_081"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "HOARDING EMPTIED SHELVES",
+     "groups": [
+      {
+       "text": "HOARDING EMPTIED SHELVES",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      6.16
+     ],
+     "out": 6.56,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "diagram": {
+     "layout": "loop",
+     "title": "THE SHORTAGE LOOP",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "FEARED EMPTY",
+       "sub": "SHELVES",
+       "icon": "bank"
+      },
+      {
+       "text": "BOUGHT AHEAD",
+       "sub": "HOARDING",
+       "icon": "bank"
+      },
+      {
+       "text": "EMPTIED FASTER",
+       "sub": "SHORTER SUPPLY",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      2.537,
+      3.577,
+      4.517
+     ],
+     "step_anchors": [
+      {
+       "cue": "E33_081",
+       "word": "feared",
+       "onset_s": 2.537
+      },
+      {
+       "cue": "E33_081",
+       "word": "bought",
+       "onset_s": 3.577
+      },
+      {
+       "cue": "E33_081",
+       "word": "emptied",
+       "onset_s": 4.517
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.577
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.517
+      },
+      {
+       "from": 2,
+       "to": 0,
+       "at": 4.517
+      }
+     ],
+     "out": 6.56
+    }
+   }
+  },
+  {
+   "shot_id": "E33_39",
+   "start": 454.28,
+   "end": 461.76,
+   "duration_s": 7.48,
+   "narration": {
+    "cue_id": "E33_082",
+    "cue_ids": [
+     "E33_082"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "significant distortions in the normal beef marketing process",
+     "zone": "lower",
+     "reveal": [
+      0.097,
+      0.5
+     ],
+     "out": 7.48
+    },
+    "attribution": {
+     "text": "FEDERAL RESERVE BANK OF CHICAGO \u00b7 AUGUST 1973",
+     "reveal": [
+      0.097,
+      0.5
+     ],
+     "out": 7.48
+    }
+   }
+  },
+  {
+   "shot_id": "E33_40",
+   "start": 461.76,
+   "end": 475.2,
+   "duration_s": 13.44,
+   "narration": {
+    "cue_id": "E33_083",
+    "cue_ids": [
+     "E33_083",
+     "E33_084"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "STORE TO STORE",
+     "subline": "POTATOES \u00b7 LETTUCE \u00b7 MEAT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.44
+    }
+   },
+   "asset_id": "e33-eggs",
+   "asset": {
+    "file": "e33-eggs.jpg"
+   },
+   "credit": "90.5 WESA"
+  },
+  {
+   "shot_id": "E33_41",
+   "start": 475.2,
+   "end": 494.66,
+   "duration_s": 19.46,
+   "narration": {
+    "cue_id": "E33_085",
+    "cue_ids": [
+     "E33_085",
+     "E33_086"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "holding down production and creating shortages",
+     "zone": "lower",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 19.46
+    },
+    "attribution": {
+     "text": "PRESIDENT NIXON \u00b7 PHASE FOUR, JULY 1973",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 19.46
+    }
+   }
+  },
+  {
+   "shot_id": "E33_42",
+   "start": 494.66,
+   "end": 512.88,
+   "duration_s": 18.22,
+   "narration": {
+    "cue_id": "E33_087",
+    "cue_ids": [
+     "E33_087",
+     "E33_088",
+     "E33_089"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1971-08",
+      "to": "1974-05"
+     },
+     "events": [
+      {
+       "from": "1971-11",
+       "to": "1973-01",
+       "label": "LEGAL AUTHORITY",
+       "cue": "E33_088",
+       "anchor": "legal authority for mandatory controls",
+       "anchor_onset_s": 6.457,
+       "sync": {
+        "cue": "E33_088",
+        "word": "legal",
+        "onset_s": 6.457
+       },
+       "reveal": [
+        6.457,
+        7.16
+       ]
+      },
+      {
+       "from": "1971-11",
+       "to": "1973-01",
+       "label": "PEELED AWAY \u00b7 WINTER",
+       "cue": "E33_087",
+       "anchor": "peeled away through the winter",
+       "anchor_onset_s": 3.477,
+       "sync": {
+        "cue": "E33_087",
+        "word": "peeled",
+        "onset_s": 3.477
+       },
+       "reveal": [
+        3.477,
+        4.18
+       ]
+      },
+      {
+       "from": "1973-01",
+       "to": "1973-08",
+       "label": "EXPIRED AT MIDNIGHT",
+       "cue": "E33_088",
+       "anchor": "expired at midnight",
+       "anchor_onset_s": 9.017,
+       "sync": {
+        "cue": "E33_088",
+        "word": "midnight",
+        "onset_s": 9.017
+       },
+       "reveal": [
+        9.017,
+        9.72
+       ]
+      },
+      {
+       "from": "1973-01",
+       "to": "1973-08",
+       "label": "THIRTIETH OF APRIL",
+       "cue": "E33_088",
+       "anchor": "thirtieth of april",
+       "anchor_onset_s": 9.777,
+       "sync": {
+        "cue": "E33_088",
+        "word": "thirtieth",
+        "onset_s": 9.777
+       },
+       "reveal": [
+        9.777,
+        10.48
+       ]
+      },
+      {
+       "from": "1973-08",
+       "to": "1974-04",
+       "label": "EXPERIMENT BEGAN",
+       "cue": "E33_089",
+       "anchor": "experiment that began",
+       "anchor_onset_s": 12.857,
+       "sync": {
+        "cue": "E33_089",
+        "word": "experiment",
+        "onset_s": 12.857
+       },
+       "reveal": [
+        12.857,
+        13.56
+       ]
+      },
+      {
+       "from": "1973-08",
+       "to": "1974-04",
+       "label": "TWO AND A HALF YEARS",
+       "cue": "E33_089",
+       "anchor": "two and a half years",
+       "anchor_onset_s": 16.057,
+       "sync": {
+        "cue": "E33_089",
+        "word": "two",
+        "onset_s": 16.057
+       },
+       "reveal": [
+        16.057,
+        16.76
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 18.22
+    },
+    "source": "National Archives \u00b7 CLC records",
+    "title": {
+     "text": "NINETY DAYS \u00b7 THEN YEARS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 18.22
+    }
+   }
+  },
+  {
+   "shot_id": "E33_43",
+   "start": 512.88,
+   "end": 522.88,
+   "duration_s": 10.0,
+   "narration": {
+    "cue_id": "E33_090",
+    "cue_ids": [
+     "E33_090",
+     "E33_091"
+    ]
+   },
+   "template": "AnimatedLineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "x": 1972,
+       "label": "1972",
+       "value": 3.2,
+       "valueText": "3.2%",
+       "claim": "C04"
+      },
+      {
+       "x": 1973,
+       "label": "1973",
+       "value": 6.2,
+       "valueText": "6.2%",
+       "claim": "C04"
+      },
+      {
+       "x": 1974,
+       "label": "1974",
+       "value": 11.0,
+       "valueText": "11.0%",
+       "claim": "C04"
+      }
+     ],
+     "unit": "%",
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 10.0
+    },
+    "source": "BLS \u00b7 annual average",
+    "title": {
+     "text": "THE REBOUND \u00b7 CPI",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.0
+    }
+   }
+  },
+  {
+   "shot_id": "E33_44",
+   "start": 522.88,
+   "end": 534.01,
+   "duration_s": 11.13,
+   "narration": {
+    "cue_id": "E33_092",
+    "cue_ids": [
+     "E33_092",
+     "E33_093"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "THE OIL SHOCK",
+     "subline": "NO FREEZE COULD COMMAND IT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.13
+    }
+   },
+   "asset_id": "e33-gas-pump",
+   "asset": {
+    "file": "e33-gas-pump.jpg"
+   },
+   "credit": "Kenneth Stone"
+  },
+  {
+   "shot_id": "E33_45",
+   "start": 534.01,
+   "end": 543.65,
+   "duration_s": 9.64,
+   "narration": {
+    "cue_id": "E33_094",
+    "cue_ids": [
+     "E33_094",
+     "E33_095"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.2
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "BOTH TRUTHS AT ONCE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.64
+    }
+   },
+   "asset_id": "e33-burns",
+   "asset": {
+    "file": "e33-burns.jpg"
+   },
+   "credit": "U.S. Army"
+  },
+  {
+   "shot_id": "E33_46",
+   "start": 543.65,
+   "end": 552.32,
+   "duration_s": 8.67,
+   "narration": {
+    "cue_id": "E33_096",
+    "cue_ids": [
+     "E33_096",
+     "E33_097"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "WHAT THE LEDGER SHOWS",
+     "subline": "TAGS HELD FOR A SEASON",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.67
+    }
+   },
+   "asset_id": "e33-treasury",
+   "asset": {
+    "file": "e33-treasury.jpg"
+   },
+   "credit": "CC BY 4.0"
+  },
+  {
+   "shot_id": "E33_47",
+   "start": 552.32,
+   "end": 561.34,
+   "duration_s": 9.02,
+   "narration": {
+    "cue_id": "E33_098",
+    "cue_ids": [
+     "E33_098",
+     "E33_099"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "A PRICE IS A SIGNAL",
+     "subline": "IT CALLS SUPPLY INTO BEING",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.02
+    }
+   },
+   "asset_id": "e33-harvest1972",
+   "asset": {
+    "file": "e33-harvest1972.jpg"
+   },
+   "credit": "FOTO:Fortepan \u2014 ID 89614:"
+  },
+  {
+   "shot_id": "E33_48",
+   "start": 561.34,
+   "end": 572.93,
+   "duration_s": 11.59,
+   "narration": {
+    "cue_id": "E33_100",
+    "cue_ids": [
+     "E33_100",
+     "E33_101"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "CHICKS DESTROYED",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 11.59
+    }
+   },
+   "asset_id": "e33-chicks",
+   "asset": {
+    "file": "e33-chicks.jpg"
+   },
+   "credit": "CC BY-SA 4.0"
+  },
+  {
+   "shot_id": "E33_49",
+   "start": 572.93,
+   "end": 588.1,
+   "duration_s": 15.17,
+   "narration": {
+    "cue_id": "E33_102",
+    "cue_ids": [
+     "E33_102",
+     "E33_103"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "POSTPONED INCREASES",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 15.17
+    },
+    "value": {
+     "text": "11.0%",
+     "claim": "C04",
+     "reveal": [
+      2.425,
+      2.62
+     ],
+     "out": 15.17,
+     "sync": {
+      "cue": "E33_102",
+      "word": "postponed"
+     }
+    },
+    "label": {
+     "text": "POSTPONED INCREASES",
+     "reveal": [
+      2.425,
+      2.62
+     ],
+     "out": 15.17
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E33_50",
+   "start": 588.1,
+   "end": 592.05,
+   "duration_s": 3.95,
+   "narration": {
+    "cue_id": "E33_104",
+    "cue_ids": [
+     "E33_104"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "The water waits, presses, and finds the cracks.",
+     "zone": "lower",
+     "reveal": [
+      0.135,
+      0.54
+     ],
+     "out": 3.95
+    },
+    "attribution": {
+     "text": "THE FREEZE \u00b7 TEMPORARY LIKE A DAM",
+     "reveal": [
+      0.135,
+      0.54
+     ],
+     "out": 3.95
+    }
+   }
+  },
+  {
+   "shot_id": "E33_51",
+   "start": 592.05,
+   "end": 597.46,
+   "duration_s": 5.41,
+   "narration": {
+    "cue_id": "E33_105",
+    "cue_ids": [
+     "E33_105",
+     "E33_106"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.2
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "IT CANNOT MAKE BEEF",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.41
+    }
+   },
+   "asset_id": "e33-nixon-sotu-1971",
+   "asset": {
+    "file": "e33-nixon-sotu-1971.jpg"
+   },
+   "credit": "President (1969-1974 : Nixon). White House Photo"
+  },
+  {
+   "shot_id": "E33_52",
+   "start": 597.46,
+   "end": 602.46,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "NEXT EPISODE",
+     "subline": "TIME AND LEDGER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.0
+    }
+   },
+   "asset_id": null
+  }
+ ]
+}

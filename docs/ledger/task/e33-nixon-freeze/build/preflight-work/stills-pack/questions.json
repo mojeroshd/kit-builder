@@ -1,0 +1,114 @@
+{
+ "questions": [
+  {
+   "qid": "Q-E33_04",
+   "shot_id": "E33_04",
+   "template": "NumberCard2",
+   "key_still": "E33_04__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "90",
+    "line": "FREEZE · NINETY DAYS"
+   }
+  },
+  {
+   "qid": "Q-E33_07",
+   "shot_id": "E33_07",
+   "template": "AnimatedLineChart",
+   "key_still": "E33_07__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "CONSUMER PRICES · CPI",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E33_08",
+   "shot_id": "E33_08",
+   "template": "NumberCard2",
+   "key_still": "E33_08__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "6%",
+    "line": "UNEMPLOYMENT NEAR SIX"
+   }
+  },
+  {
+   "qid": "Q-E33_16",
+   "shot_id": "E33_16",
+   "template": "NumberCard2",
+   "key_still": "E33_16__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "75%",
+    "line": "ECONOMIC PACKAGE"
+   }
+  },
+  {
+   "qid": "Q-E33_17",
+   "shot_id": "E33_17",
+   "template": "AreaCompare",
+   "key_still": "E33_17__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "CPI · THREE MONTHS",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E33_21",
+   "shot_id": "E33_21",
+   "template": "AreaCompare",
+   "key_still": "E33_21__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "PHASE TWO STANDARDS",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E33_26",
+   "shot_id": "E33_26",
+   "template": "NumberCard2",
+   "key_still": "E33_26__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "8%",
+    "line": "ANNUAL RATE"
+   }
+  },
+  {
+   "qid": "Q-E33_37",
+   "shot_id": "E33_37",
+   "template": "AreaCompare",
+   "key_still": "E33_37__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "CATTLE SLAUGHTER · FRIDAY",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E33_43",
+   "shot_id": "E33_43",
+   "template": "AnimatedLineChart",
+   "key_still": "E33_43__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "THE REBOUND · CPI",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E33_49",
+   "shot_id": "E33_49",
+   "template": "NumberCard2",
+   "key_still": "E33_49__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "11.0%",
+    "line": "POSTPONED INCREASES"
+   }
+  }
+ ]
+}

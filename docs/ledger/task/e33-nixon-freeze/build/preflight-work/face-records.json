@@ -1,0 +1,521 @@
+{
+ "dispositions": [],
+ "records": {
+  "e33-apartment.jpg": {
+   "asset_sha256": "a971a4178c684bf97cb62fd81a251817daa99e7aad025b8c09c2590c41e93a27",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-apartment.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-boycott1973.jpg": {
+   "asset_sha256": "992eaef72a9f042677f9c84f562567b1b6dff7689bc2a53d8559beaf3bb59a07",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.7521,
+     "x0": 0.55585,
+     "x1": 0.56534,
+     "y0": 0.63011,
+     "y1": 0.65314
+    },
+    {
+     "score": 0.6552,
+     "x0": 0.54891,
+     "x1": 0.55897,
+     "y0": 0.62116,
+     "y1": 0.64626
+    },
+    {
+     "score": 0.653,
+     "x0": 0.41645,
+     "x1": 0.42651,
+     "y0": 0.6349,
+     "y1": 0.65883
+    },
+    {
+     "score": 0.622,
+     "x0": 0.59813,
+     "x1": 0.60559,
+     "y0": 0.619,
+     "y1": 0.63792
+    },
+    {
+     "score": 0.5856,
+     "x0": 0.33874,
+     "x1": 0.34671,
+     "y0": 0.63913,
+     "y1": 0.65965
+    },
+    {
+     "score": 0.5298,
+     "x0": 0.60245,
+     "x1": 0.61044,
+     "y0": 0.58376,
+     "y1": 0.60512
+    },
+    {
+     "score": 0.5123,
+     "x0": 0.33177,
+     "x1": 0.33989,
+     "y0": 0.61978,
+     "y1": 0.64082
+    }
+   ],
+   "file": "e33-boycott1973.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 16
+  },
+  "e33-burns.jpg": {
+   "asset_sha256": "85434d0056f650824b8649e99e114dd5f0835c54a77777bf0a556f56d55dc3be",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9441,
+     "x0": 0.4678,
+     "x1": 0.53855,
+     "y0": 0.11072,
+     "y1": 0.27804
+    }
+   ],
+   "file": "e33-burns.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-capitol.jpg": {
+   "asset_sha256": "df44193f05fd9a898ab5527399d63001deb80bfea57cba75d5b42c74f2d745cf",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.5058,
+     "x0": 0.4966,
+     "x1": 0.50265,
+     "y0": 0.87814,
+     "y1": 0.89508
+    }
+   ],
+   "file": "e33-capitol.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 3
+  },
+  "e33-cattle.jpg": {
+   "asset_sha256": "ea6d1ba25badbdbaa1ecf231661976cb94657b4fcef3a797b5bdb9a2eca27ed0",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-cattle.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-checkout.jpg": {
+   "asset_sha256": "e66efd7512d79e6d8c8d71cdef7939f449f8fb0412259e475fec78b0a61d45ca",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.8099,
+     "x0": 0.19315,
+     "x1": 0.19997,
+     "y0": 0.23438,
+     "y1": 0.24765
+    }
+   ],
+   "file": "e33-checkout.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 3
+  },
+  "e33-chicks.jpg": {
+   "asset_sha256": "58d4df995f2ad0bc263e86393ebca5233514d4af5d67db844c8812893de8a4c9",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.6206,
+     "x0": 0.95773,
+     "x1": 0.99571,
+     "y0": -0.00083,
+     "y1": 0.07215
+    }
+   ],
+   "file": "e33-chicks.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 2
+  },
+  "e33-connally.jpg": {
+   "asset_sha256": "073d2e6256459b1efbbeb972e3b3464025bf21d30a2a5e29f1dbd3b9fe3c3a71",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.8141,
+     "x0": 0.45815,
+     "x1": 0.57982,
+     "y0": 0.22541,
+     "y1": 0.54366
+    }
+   ],
+   "file": "e33-connally.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": "face_none",
+   "review_band": 0
+  },
+  "e33-dollar.jpg": {
+   "asset_sha256": "dec7be046434e30efee19d0cbb02fbcec272fb63d964e985ea418ceebce1edb1",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-dollar.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 1
+  },
+  "e33-eggs.jpg": {
+   "asset_sha256": "337e3b902616668eefb752ce546c79034f351d30f17470231a1750e03a38cad6",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-eggs.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-eo11615-p2.jpg": {
+   "asset_sha256": "e59d29d31dee2066a09ee2b6beabfbfd281c1181c1603b97a75c26c5ccdd9dd9",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-eo11615-p2.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-eo11615-page.jpg": {
+   "asset_sha256": "9a62cd739d69846d77cf69b931d2ca4a107ac5a2305eea03e6c63c2b7ba414ec",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-eo11615-page.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-fed.jpg": {
+   "asset_sha256": "f5675f4ab544ed0213e7151e2f855f0d01c1169cda7f8253e3d233e36508d4b4",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-fed.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-gas-pump.jpg": {
+   "asset_sha256": "6c59db47120b9e786e08bb114e7c2cc1976c643f529b47b673c88c1ec492466b",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.5707,
+     "x0": 0.45544,
+     "x1": 0.58639,
+     "y0": 0.38749,
+     "y1": 0.49561
+    }
+   ],
+   "file": "e33-gas-pump.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 1
+  },
+  "e33-gold.jpg": {
+   "asset_sha256": "bdff033a223205d9ba299956fb15f48848b41b412965b3e1efd941c6a33d5008",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-gold.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-harvest1972.jpg": {
+   "asset_sha256": "2d09abd4800135429e11180c3e705a7679e4cd2c0351f1c40b2b66a2081f65cd",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.8858,
+     "x0": 0.67998,
+     "x1": 0.70541,
+     "y0": 0.30856,
+     "y1": 0.34002
+    }
+   ],
+   "file": "e33-harvest1972.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-hens.jpg": {
+   "asset_sha256": "b347f264a38549cc3b0268f5d60bb619927220c9e36bd7f591f2b67b135d944d",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-hens.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 3
+  },
+  "e33-livechicks.jpg": {
+   "asset_sha256": "a83b679ea016c68aea95fa12fe92c725a788551b9f00016b340fe02183899ee3",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.5159,
+     "x0": 0.25106,
+     "x1": 0.28303,
+     "y0": 0.32477,
+     "y1": 0.39333
+    }
+   ],
+   "file": "e33-livechicks.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 3
+  },
+  "e33-nixon-1971-07.jpg": {
+   "asset_sha256": "d3bb85da1618c1185c39d99dba8ae6f18c0e022404fddf510e486751b4c6a777",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9358,
+     "x0": 0.45716,
+     "x1": 0.54559,
+     "y0": 0.1573,
+     "y1": 0.37074
+    }
+   ],
+   "file": "e33-nixon-1971-07.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": "face_none",
+   "review_band": 0
+  },
+  "e33-nixon-joint-1971.jpg": {
+   "asset_sha256": "ed0174fdbe193bdb870c2d4cd5073a04006ea76f991010f25f24201061f23015",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9299,
+     "x0": 0.47201,
+     "x1": 0.57024,
+     "y0": 0.24745,
+     "y1": 0.50052
+    },
+    {
+     "score": 0.9134,
+     "x0": 0.39963,
+     "x1": 0.49139,
+     "y0": 0.12594,
+     "y1": 0.33843
+    }
+   ],
+   "file": "e33-nixon-joint-1971.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-nixon-sotu-1971.jpg": {
+   "asset_sha256": "1206238f13d5d5062267e4b91ba7892b0d3ae6e0a10878d160207e540f86bd93",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9146,
+     "x0": 0.19937,
+     "x1": 0.2544,
+     "y0": 0.87567,
+     "y1": 0.94319
+    },
+    {
+     "score": 0.8804,
+     "x0": 0.52402,
+     "x1": 0.5931,
+     "y0": 0.92289,
+     "y1": 1.00513
+    }
+   ],
+   "file": "e33-nixon-sotu-1971.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 1
+  },
+  "e33-packing.jpg": {
+   "asset_sha256": "e94c5a5f5fece609578c95d2de7f8c35d9f2df8eaaad33d6f995fd24c69a4227",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.6829,
+     "x0": 0.0837,
+     "x1": 0.18426,
+     "y0": 0.3719,
+     "y1": 0.57434
+    }
+   ],
+   "file": "e33-packing.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-poultry-farm.jpg": {
+   "asset_sha256": "41ce474fb308968d7f80c73e756591a651830f32c9b3cdc006067290d7442c00",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-poultry-farm.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-shultz.jpg": {
+   "asset_sha256": "6d72ae01bee63843292a7d1027591af9a408bf77ab3c9e272bd8f8f3b3dea51c",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.9433,
+     "x0": 0.42938,
+     "x1": 0.50065,
+     "y0": 0.21439,
+     "y1": 0.39413
+    }
+   ],
+   "file": "e33-shultz.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": "face_none",
+   "review_band": 0
+  },
+  "e33-steak.jpg": {
+   "asset_sha256": "0248391ad2d5fdc16c3b49c0e5eb364ec831b1ea3ad49d6d5d90202551bbe4bb",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.5033,
+     "x0": 0.87607,
+     "x1": 0.95465,
+     "y0": 0.39543,
+     "y1": 0.56544
+    }
+   ],
+   "file": "e33-steak.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 1
+  },
+  "e33-strike1972.jpg": {
+   "asset_sha256": "c74316f76bcb9a60f23429362af4a553b444371183cf4e5fdd46058ded321a20",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.8795,
+     "x0": 0.86178,
+     "x1": 0.90955,
+     "y0": 0.20665,
+     "y1": 0.27233
+    },
+    {
+     "score": 0.7903,
+     "x0": 0.57526,
+     "x1": 0.63124,
+     "y0": 0.16802,
+     "y1": 0.24038
+    },
+    {
+     "score": 0.5795,
+     "x0": 0.92992,
+     "x1": 0.97345,
+     "y0": 0.20063,
+     "y1": 0.27385
+    }
+   ],
+   "file": "e33-strike1972.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 4
+  },
+  "e33-supermarket.jpg": {
+   "asset_sha256": "c81296ad963760c04307bf277a034f2ce3efbbfbbc3a1a5c718f7da01683629c",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-supermarket.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 1
+  },
+  "e33-supermarket2.jpg": {
+   "asset_sha256": "a1b94c5f528ea5a5da87fa1803d8fe220a2a309cf2c68a3de75e936c7bc68132",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.703,
+     "x0": 0.0703,
+     "x1": 0.07718,
+     "y0": 0.35119,
+     "y1": 0.36332
+    },
+    {
+     "score": 0.653,
+     "x0": 0.08323,
+     "x1": 0.0904,
+     "y0": 0.35615,
+     "y1": 0.36737
+    },
+    {
+     "score": 0.5144,
+     "x0": 0.93558,
+     "x1": 0.94701,
+     "y0": 0.29979,
+     "y1": 0.31814
+    }
+   ],
+   "file": "e33-supermarket2.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 9
+  },
+  "e33-tractor.jpg": {
+   "asset_sha256": "f186c26208372ddd1cc76b2ec554a35f712702263eecb77a038aaa795870c1a5",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-tractor.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-treasury.jpg": {
+   "asset_sha256": "dd587ea2abf3986bf7d6a4e8951f9556cebec0570823241a29effabdb7a14028",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-treasury.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
+  "e33-tv.jpg": {
+   "asset_sha256": "af9ba1ffaf5910b3abb903817dfbc97cae494da9cf44704374f87065a77c8b97",
+   "detector": "face_overlap/2.11",
+   "faces": [],
+   "file": "e33-tv.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 2
+  },
+  "e33-white-house.jpg": {
+   "asset_sha256": "80b27df59142bcc16108adb8ce118d6b24a7cd5abdaeb958eb703c78f23c3a4a",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.5367,
+     "x0": 0.56893,
+     "x1": 0.57954,
+     "y0": 0.30328,
+     "y1": 0.31876
+    }
+   ],
+   "file": "e33-white-house.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 1
+  }
+ }
+}

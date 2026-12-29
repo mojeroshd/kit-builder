@@ -207,217 +207,217 @@ Still, for a while, the headline numbers behaved.
 Annual consumer-price inflation fell to three point two percent in nineteen seventy-two.
 
 53
-00:04:47,880 --> 00:04:53,460
+00:04:47,880 --> 00:04:53,260
 The controls looked, to many voters, like a success worth keeping.
 
 54
-00:04:53,460 --> 00:04:59,020
+00:04:53,260 --> 00:04:58,820
 In January nineteen seventy-three, the administration tried to loosen its grip.
 
 55
-00:04:59,020 --> 00:05:05,980
+00:04:58,820 --> 00:05:05,780
 Phase Three replaced much of the mandatory machinery with voluntary restraint; the Pay Board and Price Commission were abolished.
 
 56
-00:05:05,980 --> 00:05:08,680
+00:05:05,780 --> 00:05:08,480
 It was meant to be a glide path out.
 
 57
-00:05:08,680 --> 00:05:11,340
+00:05:08,480 --> 00:05:11,140
 Instead, prices jumped.
 
 58
-00:05:11,340 --> 00:05:18,240
+00:05:11,140 --> 00:05:18,040
 Food led the surge, as poor harvests abroad, strong demand, and a weaker dollar pushed up what Americans ate.
 
 59
-00:05:18,240 --> 00:05:25,360
+00:05:18,040 --> 00:05:25,160
 Consumer prices rose at an annual rate of about eight percent from December nineteen seventy-two to May nineteen seventy-three.
 
 60
-00:05:25,360 --> 00:05:30,460
+00:05:25,160 --> 00:05:30,260
 Meat became the political flashpoint, and shoppers organized boycotts against its price.
 
 61
-00:05:30,460 --> 00:05:35,840
+00:05:30,260 --> 00:05:35,640
 On the twenty-ninth of March, Nixon ordered a ceiling on the prices of beef, pork, and lamb.
 
 62
-00:05:35,840 --> 00:05:41,460
+00:05:35,640 --> 00:05:41,260
 The ceiling bound processors, wholesalers, and retailers, but not the price paid at the farm.
 
 63
-00:05:41,460 --> 00:05:47,560
+00:05:41,260 --> 00:05:47,360
 That gap, between a capped selling price and an uncapped buying price, is where the trouble would grow.
 
 64
-00:05:47,560 --> 00:05:51,460
+00:05:47,360 --> 00:05:51,260
 A ceiling can hold a number still, not the costs beneath it.
 
 65
-00:05:51,460 --> 00:05:54,500
+00:05:51,260 --> 00:05:54,300
 By June, the glide path was abandoned.
 
 66
-00:05:54,500 --> 00:06:01,720
+00:05:54,300 --> 00:06:01,520
 On the thirteenth of June, nineteen seventy-three, Nixon imposed a second freeze, this one on prices for up to sixty days.
 
 67
-00:06:01,720 --> 00:06:08,260
+00:06:01,520 --> 00:06:08,060
 Wages were not frozen this time, but retail and wholesale prices were, while raw farm products again stood outside.
 
 68
-00:06:08,260 --> 00:06:12,980
+00:06:08,060 --> 00:06:12,780
 So a grocer's selling price could be locked while his buying costs kept climbing.
 
 69
-00:06:12,980 --> 00:06:19,800
+00:06:12,780 --> 00:06:19,600
 A poultry grower faced the same squeeze: feed costs had soared, yet the price of the finished chicken could not follow.
 
 70
-00:06:19,800 --> 00:06:26,800
+00:06:19,600 --> 00:06:26,600
 Congressional testimony that month described a Texas hatchery drowning forty-three thousand chicks rather than raise them at a loss.
 
 71
-00:06:26,800 --> 00:06:32,920
+00:06:26,600 --> 00:06:32,720
 Farmers were reported destroying chicks and eggs, and selling off laying hens they could no longer afford to feed.
 
 72
-00:06:32,920 --> 00:06:41,840
+00:06:32,720 --> 00:06:41,640
 None of this required breaking the law, only arithmetic: when the legal selling price sits below the cost of production, production stops.
 
 73
-00:06:41,840 --> 00:06:46,340
+00:06:41,640 --> 00:06:46,140
 The empty shelf is the predictable signature of a price forbidden to tell the truth.
 
 74
-00:06:46,340 --> 00:06:48,940
+00:06:46,140 --> 00:06:48,740
 Beef showed the same logic at national scale.
 
 75
-00:06:48,940 --> 00:06:58,040
+00:06:48,740 --> 00:06:57,840
 Through the summer of nineteen seventy-three, ceilings on beef stayed in place even as controls on pork and poultry were relaxed in July.
 
 76
-00:06:58,040 --> 00:07:04,140
+00:06:57,840 --> 00:07:03,940
 Cattlemen, expecting higher prices when the beef ceiling lifted, held animals back from market.
 
 77
-00:07:04,140 --> 00:07:09,120
+00:07:03,940 --> 00:07:08,920
 Packing plants cut operations or closed, and meat counters thinned out.
 
 78
-00:07:09,120 --> 00:07:16,060
+00:07:08,920 --> 00:07:15,860
 An Associated Press survey in early August found rationing signs and empty counters where shoppers expected steak.
 
 79
-00:07:16,060 --> 00:07:21,500
+00:07:15,860 --> 00:07:21,300
 Federal figures put cattle slaughter on one Friday at seventy-nine thousand head.
 
 80
-00:07:21,500 --> 00:07:27,920
+00:07:21,300 --> 00:07:27,720
 A week earlier it had been one hundred four thousand, and a year earlier one hundred fifteen thousand.
 
 81
-00:07:27,920 --> 00:07:34,480
+00:07:27,720 --> 00:07:34,280
 Hoarding made the shortage worse, as families who feared empty shelves bought ahead and emptied them faster.
 
 82
-00:07:34,480 --> 00:07:41,960
+00:07:34,280 --> 00:07:41,760
 The Federal Reserve Bank of Chicago called the result significant distortions in the normal beef marketing process.
 
 83
-00:07:41,960 --> 00:07:48,540
+00:07:41,760 --> 00:07:48,340
 Shoppers learned to hunt from store to store, buying potatoes in one chain, lettuce in another, and meat in a third.
 
 84
-00:07:48,540 --> 00:07:55,400
+00:07:48,340 --> 00:07:55,200
 A careful phrase for a simple sight: the price of beef was controlled, and the beef was not there.
 
 85
-00:07:55,400 --> 00:08:08,320
+00:07:55,200 --> 00:08:08,120
 In July, Nixon announced Phase Four, a gradual decontrol to replace the second freeze that August, admitting the trap in plain language: the freeze was holding down production and creating shortages.
 
 86
-00:08:08,320 --> 00:08:14,860
+00:08:08,120 --> 00:08:14,660
 Phase Four loosened the rules sector by sector, trying to let prices rise without letting them explode.
 
 87
-00:08:14,860 --> 00:08:21,180
+00:08:14,660 --> 00:08:20,980
 Beef ceilings finally came off in September, and other controls were peeled away through the winter.
 
 88
-00:08:21,180 --> 00:08:27,600
+00:08:20,980 --> 00:08:27,400
 The legal authority for mandatory controls expired at midnight on the thirtieth of April, nineteen seventy-four.
 
 89
-00:08:27,600 --> 00:08:33,080
+00:08:27,400 --> 00:08:32,880
 The experiment that began as ninety days ended after more than two and a half years.
 
 90
-00:08:33,080 --> 00:08:35,520
+00:08:32,880 --> 00:08:35,320
 What followed was not calm.
 
 91
-00:08:35,520 --> 00:08:43,080
+00:08:35,320 --> 00:08:42,880
 Consumer-price inflation, six point two percent in nineteen seventy-three, reached eleven point zero percent in nineteen seventy-four.
 
 92
-00:08:43,080 --> 00:08:47,290
+00:08:42,880 --> 00:08:47,100
 Some of that surge was the bulge of increases the controls had postponed.
 
 93
-00:08:47,290 --> 00:08:54,220
+00:08:47,100 --> 00:08:54,010
 Some of it came from forces no freeze could command, above all the oil shock of late nineteen seventy-three.
 
 94
-00:08:54,220 --> 00:08:57,860
+00:08:54,010 --> 00:08:57,650
 Honest accounting has to hold both truths at once.
 
 95
-00:08:57,860 --> 00:09:03,860
+00:08:57,650 --> 00:09:03,650
 Wages, rents, beef, and poultry had each told the same story in a different accent.
 
 96
-00:09:03,860 --> 00:09:06,150
+00:09:03,650 --> 00:09:05,960
 So what does the ledger show?
 
 97
-00:09:06,150 --> 00:09:12,510
+00:09:05,960 --> 00:09:12,320
 A determined government can hold posted prices down for a season; the ninety days worked on the tags.
 
 98
-00:09:12,510 --> 00:09:15,150
+00:09:12,320 --> 00:09:14,960
 It also shows what a price is for.
 
 99
-00:09:15,150 --> 00:09:21,530
+00:09:14,960 --> 00:09:21,340
 A price is not just a number a seller wishes for; it is a signal that calls supply into being.
 
 100
-00:09:21,530 --> 00:09:26,080
+00:09:21,340 --> 00:09:25,880
 Freeze the signal below the cost of answering it, and the answer stops coming.
 
 101
-00:09:26,080 --> 00:09:33,130
+00:09:25,880 --> 00:09:32,930
 Chicks are destroyed, cattle stay in the field, counters empty, and shoppers queue for what the tag says is cheap.
 
 102
-00:09:33,130 --> 00:09:41,430
+00:09:32,930 --> 00:09:41,240
 Then, when the lid finally lifts, the postponed increases arrive together, mixed with whatever new shocks the world has supplied.
 
 103
-00:09:41,430 --> 00:09:48,290
+00:09:41,240 --> 00:09:48,100
 Nixon called the freeze temporary, and in the end it was, the way a dam is temporary against a rising river.
 
 104
-00:09:48,290 --> 00:09:52,250
+00:09:48,100 --> 00:09:52,050
 The water waits, presses, and finds the cracks.
 
 105
-00:09:52,250 --> 00:09:53,430
+00:09:52,050 --> 00:09:53,240
 A freeze can cap a price.
 
 106
-00:09:53,430 --> 00:09:57,660
+00:09:53,240 --> 00:09:57,460
 It cannot make beef.

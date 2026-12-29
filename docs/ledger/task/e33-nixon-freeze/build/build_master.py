@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E33 master + cues + captions. Seam 1.62s silence (music bridge in mix).
+"""E33 master + cues + captions. Seam 1.42s silence (music bridge in mix).
 Cue starts by ASR word alignment (E28 method). Final cue padded +2.2s
 silence so silent EndCard starts >=0.8s after last spoken word even
 when the ASR last-word end runs past the part file end (r2: pad was
@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[5]
 PKT = ROOT / "docs/ledger/task/e33-nixon-freeze"
 V = ROOT / "runtime/e33/voice"
-SEAM = 1.62
+SEAM = 1.42
 
 def dur(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
