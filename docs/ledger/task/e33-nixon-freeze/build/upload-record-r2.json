@@ -1,0 +1,45 @@
+{
+ "caption_cues_local": 106,
+ "caption_cues_verified": 106,
+ "captions": [
+  {
+   "isDraft": false,
+   "language": "en",
+   "name": "English",
+   "status": "serving",
+   "trackKind": "standard"
+  }
+ ],
+ "channelId": "UC60bHFNe0g4hlUEC1dyTdog",
+ "channelTitle": "Time And Ledger",
+ "description": "In August 1971, Richard Nixon made it illegal to raise a single wage or price in America for ninety days \u2014 and within two years, supermarket shelves were empty. Executive Order 11615 froze prices, rents, wages, and salaries, and the Cost of Living Council ran a control system through Phases I\u2013IV until April 1974. The freeze held the price tags. It also squeezed beef and poultry until counters emptied \u2014 and when the lid lifted, postponed inflation arrived together.\n\nChapters\n00:00 Frozen by law\n01:03 Why Nixon acted\n01:56 The order\n02:54 A popular freeze\n03:40 Phase Two\n04:53 Loosening, then food\n05:51 The second freeze\n06:46 Empty counters\n07:55 Phase Four and the end\n08:57 What the ledger says\n\nSources: Executive Order 11615, Federal Register, 17 August 1971; Nixon address to the nation, 15 August 1971 (FRASER); Bureau of Labor Statistics CPI; Federal Reserve Bank of Chicago, Business Conditions, January 1972, and AgLetter, 3 August 1973; House poultry hearing, 28 June 1973; Associated Press survey, August 1973; Nixon Phase IV statement, July 1973; Executive Order 11788.\n\n#Nixon #PriceFreeze #FinancialHistory",
+ "duration": "PT10M3S",
+ "link": "https://youtu.be/_GA7HHwkos4",
+ "owner_approved": false,
+ "privacy": "private",
+ "publishAt": null,
+ "scheduled": false,
+ "sha256": "36384b36a99ab968d3e335092907167dcafce3866259c78c18c19c9b4a409d29",
+ "tags": [
+  "1971",
+  "Cost of Living Council",
+  "Executive Order 11615",
+  "Nixon",
+  "Time And Ledger",
+  "financial history",
+  "inflation",
+  "price freeze",
+  "wage and price controls"
+ ],
+ "thumbnail_text": "FROZEN BY LAW",
+ "thumbnails": [
+  "default",
+  "high",
+  "maxres",
+  "medium",
+  "standard"
+ ],
+ "title": "Nixon Froze Every Price in America. Then Shelves Went Empty",
+ "uploadStatus": "processed",
+ "video_id": "_GA7HHwkos4"
+}
