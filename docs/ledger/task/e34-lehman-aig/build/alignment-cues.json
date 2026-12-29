@@ -1,0 +1,747 @@
+{
+ "episode": "E34",
+ "master_duration_s": 568.09,
+ "master_sha256": "0d96b1bbbadd4473cb2bf12c3da9e01ae84b1d557aa922d2001faa82d32b5a04",
+ "last_word_end_s": 565.72,
+ "seam_s": [
+  267.46,
+  268.88
+ ],
+ "cues": [
+  {
+   "cue_id": "E34_001",
+   "text": "On September 15, 2008, America let Lehman Brothers collapse \u2014 the next day, it committed $85 billion to save AIG.",
+   "part": 1,
+   "start": 0.0,
+   "end": 9.24
+  },
+  {
+   "cue_id": "E34_002",
+   "text": "Why one, and not the other?",
+   "part": 1,
+   "start": 9.24,
+   "end": 12.02
+  },
+  {
+   "cue_id": "E34_003",
+   "text": "One firm was allowed to fall into the largest bankruptcy in American history.",
+   "part": 1,
+   "start": 12.02,
+   "end": 16.3
+  },
+  {
+   "cue_id": "E34_004",
+   "text": "The other, an insurance giant, received an emergency government loan within about a day.",
+   "part": 1,
+   "start": 16.3,
+   "end": 21.98
+  },
+  {
+   "cue_id": "E34_005",
+   "text": "The answer is not simply that one company mattered and the other did not.",
+   "part": 1,
+   "start": 21.98,
+   "end": 25.96
+  },
+  {
+   "cue_id": "E34_006",
+   "text": "Lehman mattered enormously, and its failure shook the whole system.",
+   "part": 1,
+   "start": 25.96,
+   "end": 29.92
+  },
+  {
+   "cue_id": "E34_007",
+   "text": "AIG mattered in a different way, through promises woven into banks around the world.",
+   "part": 1,
+   "start": 29.92,
+   "end": 35.3
+  },
+  {
+   "cue_id": "E34_008",
+   "text": "To judge the choice, follow the money in order, from the first rescue to the final repayment.",
+   "part": 1,
+   "start": 35.3,
+   "end": 41.3
+  },
+  {
+   "cue_id": "E34_009",
+   "text": "The pattern began six months earlier, at Bear Stearns.",
+   "part": 1,
+   "start": 41.3,
+   "end": 44.76
+  },
+  {
+   "cue_id": "E34_010",
+   "text": "In March two thousand eight, Bear was one of the largest securities firms in the country, with nearly four hundred billion dollars in assets.",
+   "part": 1,
+   "start": 44.76,
+   "end": 52.04
+  },
+  {
+   "cue_id": "E34_011",
+   "text": "Its mortgage bets had poisoned confidence, and its short-term lenders were refusing to roll over funding.",
+   "part": 1,
+   "start": 52.04,
+   "end": 58.28
+  },
+  {
+   "cue_id": "E34_012",
+   "text": "On the fourteenth of March, the Federal Reserve authorized emergency credit to Bear through JPMorgan Chase.",
+   "part": 1,
+   "start": 58.28,
+   "end": 64.28
+  },
+  {
+   "cue_id": "E34_013",
+   "text": "Over that weekend, JPMorgan agreed to buy Bear, but only with public help for its hardest assets.",
+   "part": 1,
+   "start": 64.28,
+   "end": 71.47
+  },
+  {
+   "cue_id": "E34_014",
+   "text": "A special vehicle called Maiden Lane bought about thirty billion dollars of Bear assets.",
+   "part": 1,
+   "start": 71.47,
+   "end": 76.51
+  },
+  {
+   "cue_id": "E34_015",
+   "text": "The New York Fed lent it about twenty-nine billion dollars, while JPMorgan supplied roughly one billion dollars that would absorb the first losses.",
+   "part": 1,
+   "start": 76.51,
+   "end": 84.59
+  },
+  {
+   "cue_id": "E34_016",
+   "text": "Bear's shareholders were nearly wiped out, and its name disappeared.",
+   "part": 1,
+   "start": 84.59,
+   "end": 88.73
+  },
+  {
+   "cue_id": "E34_017",
+   "text": "But its creditors and trading partners were protected from a disorderly collapse.",
+   "part": 1,
+   "start": 88.73,
+   "end": 92.91
+  },
+  {
+   "cue_id": "E34_018",
+   "text": "Washington had drawn a line: the firm could die, but the web around it would be held together.",
+   "part": 1,
+   "start": 92.91,
+   "end": 99.19
+  },
+  {
+   "cue_id": "E34_019",
+   "text": "By September, the web was tearing in several places at once.",
+   "part": 1,
+   "start": 99.19,
+   "end": 103.19
+  },
+  {
+   "cue_id": "E34_020",
+   "text": "On the seventh of September, the government placed Fannie Mae and Freddie Mac into conservatorship.",
+   "part": 1,
+   "start": 103.19,
+   "end": 108.63
+  },
+  {
+   "cue_id": "E34_021",
+   "text": "These two housing-finance giants stood behind a vast share of American mortgages.",
+   "part": 1,
+   "start": 108.63,
+   "end": 112.43
+  },
+  {
+   "cue_id": "E34_022",
+   "text": "The Treasury committed up to one hundred billion dollars to each one, to keep its net worth positive.",
+   "part": 1,
+   "start": 112.43,
+   "end": 119.19
+  },
+  {
+   "cue_id": "E34_023",
+   "text": "In return, the government received senior preferred stock and warrants for seventy-nine point nine percent of the common shares.",
+   "part": 1,
+   "start": 119.19,
+   "end": 126.37
+  },
+  {
+   "cue_id": "E34_024",
+   "text": "One week later, the same logic would be tested on Wall Street.",
+   "part": 1,
+   "start": 126.37,
+   "end": 130.31
+  },
+  {
+   "cue_id": "E34_025",
+   "text": "Lehman Brothers, the fourth-largest American investment bank, was running out of cash and credibility.",
+   "part": 1,
+   "start": 130.31,
+   "end": 135.87
+  },
+  {
+   "cue_id": "E34_026",
+   "text": "Unlike Fannie and Freddie, it had no government charter and no explicit public guarantee.",
+   "part": 1,
+   "start": 135.87,
+   "end": 141.05
+  },
+  {
+   "cue_id": "E34_027",
+   "text": "Unlike Bear, it had not found a buyer willing to take it whole.",
+   "part": 1,
+   "start": 141.05,
+   "end": 144.87
+  },
+  {
+   "cue_id": "E34_028",
+   "text": "Lehman's weakness was built in the boom.",
+   "part": 1,
+   "start": 144.87,
+   "end": 147.39
+  },
+  {
+   "cue_id": "E34_029",
+   "text": "The bankruptcy examiner later found a business model that rewarded excessive risk and high leverage.",
+   "part": 1,
+   "start": 147.39,
+   "end": 153.07
+  },
+  {
+   "cue_id": "E34_030",
+   "text": "Near the end, Lehman held about seven hundred billion dollars in assets on only about twenty-five billion dollars of equity.",
+   "part": 1,
+   "start": 153.07,
+   "end": 159.91
+  },
+  {
+   "cue_id": "E34_031",
+   "text": "That is roughly twenty-eight dollars of assets for every dollar of its own money, and reported leverage had reached about thirty-one to one.",
+   "part": 1,
+   "start": 159.91,
+   "end": 167.17
+  },
+  {
+   "cue_id": "E34_032",
+   "text": "A fall of only a few percent in asset values could erase the cushion entirely.",
+   "part": 1,
+   "start": 167.17,
+   "end": 172.55
+  },
+  {
+   "cue_id": "E34_033",
+   "text": "The examiner also exposed a device called Repo one hundred five.",
+   "part": 1,
+   "start": 172.55,
+   "end": 176.79
+  },
+  {
+   "cue_id": "E34_034",
+   "text": "Lehman transferred securities worth at least one hundred five percent of the cash it received, then booked the deal as a sale rather than a loan.",
+   "part": 1,
+   "start": 176.79,
+   "end": 184.33
+  },
+  {
+   "cue_id": "E34_035",
+   "text": "About fifty billion dollars of assets left the reported balance sheet at quarter-end in two thousand eight.",
+   "part": 1,
+   "start": 184.33,
+   "end": 189.73
+  },
+  {
+   "cue_id": "E34_036",
+   "text": "The manoeuvre made leverage look smaller without making the firm safer.",
+   "part": 1,
+   "start": 189.73,
+   "end": 194.03
+  },
+  {
+   "cue_id": "E34_037",
+   "text": "When mortgage and property values fell, the arithmetic and the funding broke together.",
+   "part": 1,
+   "start": 194.03,
+   "end": 199.11
+  },
+  {
+   "cue_id": "E34_038",
+   "text": "Over the weekend of the thirteenth and fourteenth of September, officials hunted for a private rescue.",
+   "part": 1,
+   "start": 199.11,
+   "end": 204.34
+  },
+  {
+   "cue_id": "E34_039",
+   "text": "Bank of America and Barclays examined Lehman, but neither would absorb its worst assets without government support.",
+   "part": 1,
+   "start": 204.34,
+   "end": 210.98
+  },
+  {
+   "cue_id": "E34_040",
+   "text": "Treasury Secretary Henry Paulson resisted putting public money into the deal, fearing moral hazard and lacking a clear rescue fund.",
+   "part": 1,
+   "start": 210.98,
+   "end": 218.54
+  },
+  {
+   "cue_id": "E34_041",
+   "text": "The Federal Reserve could lend against collateral, but Lehman's collateral was exactly what the market doubted.",
+   "part": 1,
+   "start": 218.54,
+   "end": 224.08
+  },
+  {
+   "cue_id": "E34_042",
+   "text": "That legal and political boundary mattered, even if later critics argued more could have been done.",
+   "part": 1,
+   "start": 224.08,
+   "end": 230.14
+  },
+  {
+   "cue_id": "E34_043",
+   "text": "On Monday, the fifteenth of September, Lehman filed for Chapter Eleven bankruptcy.",
+   "part": 1,
+   "start": 230.14,
+   "end": 235.04
+  },
+  {
+   "cue_id": "E34_044",
+   "text": "The filing listed about six hundred thirty-nine billion dollars in assets and six hundred thirteen billion dollars in debt.",
+   "part": 1,
+   "start": 235.04,
+   "end": 242.3
+  },
+  {
+   "cue_id": "E34_045",
+   "text": "It remains the largest bankruptcy in United States history.",
+   "part": 1,
+   "start": 242.3,
+   "end": 246.26
+  },
+  {
+   "cue_id": "E34_046",
+   "text": "The Dow Jones fell five hundred four points that day.",
+   "part": 1,
+   "start": 246.26,
+   "end": 249.44
+  },
+  {
+   "cue_id": "E34_047",
+   "text": "The Reserve Primary Fund held seven hundred eighty-five million dollars of Lehman debt.",
+   "part": 1,
+   "start": 249.44,
+   "end": 254.5
+  },
+  {
+   "cue_id": "E34_048",
+   "text": "On the sixteenth of September, it broke the buck, its share value falling below one dollar.",
+   "part": 1,
+   "start": 254.5,
+   "end": 260.8
+  },
+  {
+   "cue_id": "E34_049",
+   "text": "A run on supposedly safe funds had begun, and the argument that Lehman could fail safely was collapsing with it.",
+   "part": 1,
+   "start": 260.8,
+   "end": 268.88
+  },
+  {
+   "cue_id": "E34_050",
+   "text": "That same sixteenth of September, Washington faced a different kind of failure.",
+   "part": 2,
+   "start": 268.88,
+   "end": 273.3
+  },
+  {
+   "cue_id": "E34_051",
+   "text": "American International Group was not mainly brought down by ordinary insurance policies.",
+   "part": 2,
+   "start": 273.3,
+   "end": 278.04
+  },
+  {
+   "cue_id": "E34_052",
+   "text": "A unit called AIG Financial Products had sold credit protection on hundreds of billions of dollars of securities.",
+   "part": 2,
+   "start": 278.04,
+   "end": 284.2
+  },
+  {
+   "cue_id": "E34_053",
+   "text": "The Financial Crisis Inquiry Commission put its credit-default-swap book at more than four hundred billion dollars.",
+   "part": 2,
+   "start": 284.2,
+   "end": 290.34
+  },
+  {
+   "cue_id": "E34_054",
+   "text": "About seventy-eight billion dollars protected complex mortgage securities loaded with subprime loans.",
+   "part": 2,
+   "start": 290.34,
+   "end": 296.24
+  },
+  {
+   "cue_id": "E34_055",
+   "text": "AIG had collected premiums in the good years without setting aside capital like a traditional insurer.",
+   "part": 2,
+   "start": 296.24,
+   "end": 302.36
+  },
+  {
+   "cue_id": "E34_056",
+   "text": "When housing securities fell and AIG was downgraded, counterparties demanded cash collateral at once.",
+   "part": 2,
+   "start": 302.36,
+   "end": 308.32
+  },
+  {
+   "cue_id": "E34_057",
+   "text": "Banks in America and Europe stood on the other side of those promises.",
+   "part": 2,
+   "start": 308.32,
+   "end": 312.22
+  },
+  {
+   "cue_id": "E34_058",
+   "text": "If AIG defaulted, they would lose protection they had counted as safety, and some would face losses immediately.",
+   "part": 2,
+   "start": 312.22,
+   "end": 318.86
+  },
+  {
+   "cue_id": "E34_059",
+   "text": "Lehman's failure had shown how fast panic could spread.",
+   "part": 2,
+   "start": 318.86,
+   "end": 321.84
+  },
+  {
+   "cue_id": "E34_060",
+   "text": "AIG's failure threatened to pull the banking system down with it, on the same day.",
+   "part": 2,
+   "start": 321.84,
+   "end": 326.84
+  },
+  {
+   "cue_id": "E34_061",
+   "text": "So the Federal Reserve, with Treasury support, authorized a loan of up to eighty-five billion dollars.",
+   "part": 2,
+   "start": 326.84,
+   "end": 332.42
+  },
+  {
+   "cue_id": "E34_062",
+   "text": "The facility ran for twenty-four months and charged a punishing interest rate, well above normal borrowing costs.",
+   "part": 2,
+   "start": 332.42,
+   "end": 338.54
+  },
+  {
+   "cue_id": "E34_063",
+   "text": "It was secured by AIG's assets, and the government received a seventy-nine point nine percent equity interest.",
+   "part": 2,
+   "start": 338.54,
+   "end": 344.62
+  },
+  {
+   "cue_id": "E34_064",
+   "text": "This was a rescue of the system through AIG, not a reward written to its owners.",
+   "part": 2,
+   "start": 344.62,
+   "end": 349.9
+  },
+  {
+   "cue_id": "E34_065",
+   "text": "Still, the contrast was brutal and impossible to miss.",
+   "part": 2,
+   "start": 349.9,
+   "end": 353.54
+  },
+  {
+   "cue_id": "E34_066",
+   "text": "Lehman had been told no buyer, no public cushion, no tomorrow.",
+   "part": 2,
+   "start": 353.54,
+   "end": 357.62
+  },
+  {
+   "cue_id": "E34_067",
+   "text": "AIG received a lifeline before the markets closed on the following day.",
+   "part": 2,
+   "start": 357.62,
+   "end": 361.86
+  },
+  {
+   "cue_id": "E34_068",
+   "text": "The difference lay in collateral, counterparties, and the fear of an immediate global cascade.",
+   "part": 2,
+   "start": 361.86,
+   "end": 367.22
+  },
+  {
+   "cue_id": "E34_069",
+   "text": "The commitment did not stop at eighty-five billion dollars.",
+   "part": 2,
+   "start": 367.22,
+   "end": 370.12
+  },
+  {
+   "cue_id": "E34_070",
+   "text": "As losses mounted, Federal Reserve and Treasury support for AIG peaked at about one hundred eighty-two billion dollars.",
+   "part": 2,
+   "start": 370.12,
+   "end": 376.6
+  },
+  {
+   "cue_id": "E34_071",
+   "text": "The rescues kept coming, each with a different shape.",
+   "part": 2,
+   "start": 376.6,
+   "end": 379.8
+  },
+  {
+   "cue_id": "E34_072",
+   "text": "On the twenty-fifth of September, Washington Mutual failed with three hundred seven billion dollars in assets.",
+   "part": 2,
+   "start": 379.8,
+   "end": 385.9
+  },
+  {
+   "cue_id": "E34_073",
+   "text": "It was the largest bank failure in the history of the deposit-insurance system.",
+   "part": 2,
+   "start": 385.9,
+   "end": 390.66
+  },
+  {
+   "cue_id": "E34_074",
+   "text": "Regulators closed it and sold its banking operations to JPMorgan Chase the same day.",
+   "part": 2,
+   "start": 390.66,
+   "end": 396.16
+  },
+  {
+   "cue_id": "E34_075",
+   "text": "Depositors kept access to their money, and the insurance fund paid nothing.",
+   "part": 2,
+   "start": 396.16,
+   "end": 401.08
+  },
+  {
+   "cue_id": "E34_076",
+   "text": "Congress, however, balked at writing the largest cheque of all.",
+   "part": 2,
+   "start": 401.08,
+   "end": 404.94
+  },
+  {
+   "cue_id": "E34_077",
+   "text": "On the twenty-ninth of September, the House rejected the first bailout bill by two hundred twenty-eight votes to two hundred five.",
+   "part": 2,
+   "start": 404.94,
+   "end": 411.18
+  },
+  {
+   "cue_id": "E34_078",
+   "text": "The Dow Jones plunged seven hundred seventy-seven points, then its largest one-day point fall.",
+   "part": 2,
+   "start": 411.18,
+   "end": 417.28
+  },
+  {
+   "cue_id": "E34_079",
+   "text": "Four days later, after markets kept falling, a revised bill passed.",
+   "part": 2,
+   "start": 417.28,
+   "end": 421.92
+  },
+  {
+   "cue_id": "E34_080",
+   "text": "On the third of October, the Emergency Economic Stabilization Act created the Troubled Asset Relief Program, known as TARP.",
+   "part": 2,
+   "start": 421.92,
+   "end": 429.34
+  },
+  {
+   "cue_id": "E34_081",
+   "text": "Congress authorized up to seven hundred billion dollars.",
+   "part": 2,
+   "start": 429.34,
+   "end": 433.06
+  },
+  {
+   "cue_id": "E34_082",
+   "text": "TARP was sold as a way to buy toxic mortgage assets from banks.",
+   "part": 2,
+   "start": 433.06,
+   "end": 436.84
+  },
+  {
+   "cue_id": "E34_083",
+   "text": "In practice, Treasury quickly changed the instrument.",
+   "part": 2,
+   "start": 436.84,
+   "end": 440.3
+  },
+  {
+   "cue_id": "E34_084",
+   "text": "On the fourteenth of October, it announced up to two hundred fifty billion dollars to buy preferred shares in financial institutions.",
+   "part": 2,
+   "start": 440.3,
+   "end": 447.06
+  },
+  {
+   "cue_id": "E34_085",
+   "text": "Nine large banks agreed at once to take one hundred twenty-five billion dollars between them.",
+   "part": 2,
+   "start": 447.06,
+   "end": 451.58
+  },
+  {
+   "cue_id": "E34_086",
+   "text": "The government would supply capital, receive dividends, and hold warrants for future gains.",
+   "part": 2,
+   "start": 451.58,
+   "end": 456.8
+  },
+  {
+   "cue_id": "E34_087",
+   "text": "This was the selective ledger becoming a general one.",
+   "part": 2,
+   "start": 456.8,
+   "end": 459.94
+  },
+  {
+   "cue_id": "E34_088",
+   "text": "Bear's creditors had been shielded, Fannie and Freddie taken over, Lehman left to bankruptcy, AIG kept alive, and now the big banks recapitalized together.",
+   "part": 2,
+   "start": 459.94,
+   "end": 469.4
+  },
+  {
+   "cue_id": "E34_089",
+   "text": "The profits of the boom had been private, paid out in bonuses and shareholder gains.",
+   "part": 2,
+   "start": 469.4,
+   "end": 473.88
+  },
+  {
+   "cue_id": "E34_090",
+   "text": "The losses of the bust were being carried, at least for a time, by the public balance sheet.",
+   "part": 2,
+   "start": 473.88,
+   "end": 479.24
+  },
+  {
+   "cue_id": "E34_091",
+   "text": "So what did the final ledger show?",
+   "part": 2,
+   "start": 479.24,
+   "end": 481.48
+  },
+  {
+   "cue_id": "E34_092",
+   "text": "TARP ultimately disbursed about four hundred forty-three point five billion dollars, far less than the seven hundred billion authorized.",
+   "part": 2,
+   "start": 481.48,
+   "end": 488.22
+  },
+  {
+   "cue_id": "E34_093",
+   "text": "Treasury collected about four hundred twenty-five point five billion dollars through repayments, sales, dividends, interest, and other income.",
+   "part": 2,
+   "start": 488.22,
+   "end": 497.52
+  },
+  {
+   "cue_id": "E34_094",
+   "text": "Counting extra proceeds from AIG shares, collections reached about four hundred forty-three point one billion dollars.",
+   "part": 2,
+   "start": 497.52,
+   "end": 505.08
+  },
+  {
+   "cue_id": "E34_095",
+   "text": "After interest expense, the net cost of TARP was about thirty-one point one billion dollars.",
+   "part": 2,
+   "start": 505.08,
+   "end": 511.2
+  },
+  {
+   "cue_id": "E34_096",
+   "text": "AIG support itself was eventually repaid with a positive return to the government.",
+   "part": 2,
+   "start": 511.2,
+   "end": 517.1
+  },
+  {
+   "cue_id": "E34_097",
+   "text": "But repayment is not the whole moral account.",
+   "part": 2,
+   "start": 517.1,
+   "end": 521.06
+  },
+  {
+   "cue_id": "E34_098",
+   "text": "Taxpayers supplied the emergency insurance when no private insurer would, and bore the risk at the worst moment.",
+   "part": 2,
+   "start": 521.06,
+   "end": 528.98
+  },
+  {
+   "cue_id": "E34_099",
+   "text": "Homeowners received far slower and smaller help than the institutions at the centre of the crisis.",
+   "part": 2,
+   "start": 528.98,
+   "end": 534.96
+  },
+  {
+   "cue_id": "E34_100",
+   "text": "Lehman's creditors waited years in bankruptcy, while AIG's counterparties were made whole through the rescue.",
+   "part": 2,
+   "start": 534.96,
+   "end": 542.06
+  },
+  {
+   "cue_id": "E34_101",
+   "text": "That is the selective face of too big to fail.",
+   "part": 2,
+   "start": 542.06,
+   "end": 545.8
+  },
+  {
+   "cue_id": "E34_102",
+   "text": "Washington did not save every firm, and it did not simply give money away.",
+   "part": 2,
+   "start": 545.8,
+   "end": 550.82
+  },
+  {
+   "cue_id": "E34_103",
+   "text": "It decided, under panic, which failures the country could afford and which it could not.",
+   "part": 2,
+   "start": 550.82,
+   "end": 556.72
+  },
+  {
+   "cue_id": "E34_104",
+   "text": "The ledger balanced better than feared.",
+   "part": 2,
+   "start": 556.72,
+   "end": 559.26
+  },
+  {
+   "cue_id": "E34_105",
+   "text": "The precedent did not: profits stayed private, while the catastrophic tail of loss was socialized.",
+   "part": 2,
+   "start": 559.26,
+   "end": 568.09
+  }
+ ]
+}

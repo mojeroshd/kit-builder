@@ -1,0 +1,419 @@
+1
+00:00:00,000 --> 00:00:09,240
+On September 15, 2008, America let Lehman Brothers collapse — the next day, it committed $85 billion to save AIG.
+
+2
+00:00:09,240 --> 00:00:12,020
+Why one, and not the other?
+
+3
+00:00:12,020 --> 00:00:16,300
+One firm was allowed to fall into the largest bankruptcy in American history.
+
+4
+00:00:16,300 --> 00:00:21,980
+The other, an insurance giant, received an emergency government loan within about a day.
+
+5
+00:00:21,980 --> 00:00:25,960
+The answer is not simply that one company mattered and the other did not.
+
+6
+00:00:25,960 --> 00:00:29,920
+Lehman mattered enormously, and its failure shook the whole system.
+
+7
+00:00:29,920 --> 00:00:35,300
+AIG mattered in a different way, through promises woven into banks around the world.
+
+8
+00:00:35,300 --> 00:00:41,300
+To judge the choice, follow the money in order, from the first rescue to the final repayment.
+
+9
+00:00:41,300 --> 00:00:44,760
+The pattern began six months earlier, at Bear Stearns.
+
+10
+00:00:44,760 --> 00:00:52,040
+In March two thousand eight, Bear was one of the largest securities firms in the country, with nearly four hundred billion dollars in assets.
+
+11
+00:00:52,040 --> 00:00:58,280
+Its mortgage bets had poisoned confidence, and its short-term lenders were refusing to roll over funding.
+
+12
+00:00:58,280 --> 00:01:04,280
+On the fourteenth of March, the Federal Reserve authorized emergency credit to Bear through JPMorgan Chase.
+
+13
+00:01:04,280 --> 00:01:11,470
+Over that weekend, JPMorgan agreed to buy Bear, but only with public help for its hardest assets.
+
+14
+00:01:11,470 --> 00:01:16,510
+A special vehicle called Maiden Lane bought about thirty billion dollars of Bear assets.
+
+15
+00:01:16,510 --> 00:01:24,590
+The New York Fed lent it about twenty-nine billion dollars, while JPMorgan supplied roughly one billion dollars that would absorb the first losses.
+
+16
+00:01:24,590 --> 00:01:28,730
+Bear's shareholders were nearly wiped out, and its name disappeared.
+
+17
+00:01:28,730 --> 00:01:32,910
+But its creditors and trading partners were protected from a disorderly collapse.
+
+18
+00:01:32,910 --> 00:01:39,190
+Washington had drawn a line: the firm could die, but the web around it would be held together.
+
+19
+00:01:39,190 --> 00:01:43,190
+By September, the web was tearing in several places at once.
+
+20
+00:01:43,190 --> 00:01:48,630
+On the seventh of September, the government placed Fannie Mae and Freddie Mac into conservatorship.
+
+21
+00:01:48,630 --> 00:01:52,430
+These two housing-finance giants stood behind a vast share of American mortgages.
+
+22
+00:01:52,430 --> 00:01:59,190
+The Treasury committed up to one hundred billion dollars to each one, to keep its net worth positive.
+
+23
+00:01:59,190 --> 00:02:06,370
+In return, the government received senior preferred stock and warrants for seventy-nine point nine percent of the common shares.
+
+24
+00:02:06,370 --> 00:02:10,310
+One week later, the same logic would be tested on Wall Street.
+
+25
+00:02:10,310 --> 00:02:15,870
+Lehman Brothers, the fourth-largest American investment bank, was running out of cash and credibility.
+
+26
+00:02:15,870 --> 00:02:21,050
+Unlike Fannie and Freddie, it had no government charter and no explicit public guarantee.
+
+27
+00:02:21,050 --> 00:02:24,870
+Unlike Bear, it had not found a buyer willing to take it whole.
+
+28
+00:02:24,870 --> 00:02:27,390
+Lehman's weakness was built in the boom.
+
+29
+00:02:27,390 --> 00:02:33,070
+The bankruptcy examiner later found a business model that rewarded excessive risk and high leverage.
+
+30
+00:02:33,070 --> 00:02:39,910
+Near the end, Lehman held about seven hundred billion dollars in assets on only about twenty-five billion dollars of equity.
+
+31
+00:02:39,910 --> 00:02:47,170
+That is roughly twenty-eight dollars of assets for every dollar of its own money, and reported leverage had reached about thirty-one to one.
+
+32
+00:02:47,170 --> 00:02:52,550
+A fall of only a few percent in asset values could erase the cushion entirely.
+
+33
+00:02:52,550 --> 00:02:56,790
+The examiner also exposed a device called Repo one hundred five.
+
+34
+00:02:56,790 --> 00:03:04,330
+Lehman transferred securities worth at least one hundred five percent of the cash it received, then booked the deal as a sale rather than a loan.
+
+35
+00:03:04,330 --> 00:03:09,730
+About fifty billion dollars of assets left the reported balance sheet at quarter-end in two thousand eight.
+
+36
+00:03:09,730 --> 00:03:14,030
+The manoeuvre made leverage look smaller without making the firm safer.
+
+37
+00:03:14,030 --> 00:03:19,110
+When mortgage and property values fell, the arithmetic and the funding broke together.
+
+38
+00:03:19,110 --> 00:03:24,340
+Over the weekend of the thirteenth and fourteenth of September, officials hunted for a private rescue.
+
+39
+00:03:24,340 --> 00:03:30,980
+Bank of America and Barclays examined Lehman, but neither would absorb its worst assets without government support.
+
+40
+00:03:30,980 --> 00:03:38,540
+Treasury Secretary Henry Paulson resisted putting public money into the deal, fearing moral hazard and lacking a clear rescue fund.
+
+41
+00:03:38,540 --> 00:03:44,080
+The Federal Reserve could lend against collateral, but Lehman's collateral was exactly what the market doubted.
+
+42
+00:03:44,080 --> 00:03:50,140
+That legal and political boundary mattered, even if later critics argued more could have been done.
+
+43
+00:03:50,140 --> 00:03:55,040
+On Monday, the fifteenth of September, Lehman filed for Chapter Eleven bankruptcy.
+
+44
+00:03:55,040 --> 00:04:02,300
+The filing listed about six hundred thirty-nine billion dollars in assets and six hundred thirteen billion dollars in debt.
+
+45
+00:04:02,300 --> 00:04:06,260
+It remains the largest bankruptcy in United States history.
+
+46
+00:04:06,260 --> 00:04:09,440
+The Dow Jones fell five hundred four points that day.
+
+47
+00:04:09,440 --> 00:04:14,500
+The Reserve Primary Fund held seven hundred eighty-five million dollars of Lehman debt.
+
+48
+00:04:14,500 --> 00:04:20,800
+On the sixteenth of September, it broke the buck, its share value falling below one dollar.
+
+49
+00:04:20,800 --> 00:04:28,880
+A run on supposedly safe funds had begun, and the argument that Lehman could fail safely was collapsing with it.
+
+50
+00:04:28,880 --> 00:04:33,300
+That same sixteenth of September, Washington faced a different kind of failure.
+
+51
+00:04:33,300 --> 00:04:38,040
+American International Group was not mainly brought down by ordinary insurance policies.
+
+52
+00:04:38,040 --> 00:04:44,200
+A unit called AIG Financial Products had sold credit protection on hundreds of billions of dollars of securities.
+
+53
+00:04:44,200 --> 00:04:50,340
+The Financial Crisis Inquiry Commission put its credit-default-swap book at more than four hundred billion dollars.
+
+54
+00:04:50,340 --> 00:04:56,240
+About seventy-eight billion dollars protected complex mortgage securities loaded with subprime loans.
+
+55
+00:04:56,240 --> 00:05:02,360
+AIG had collected premiums in the good years without setting aside capital like a traditional insurer.
+
+56
+00:05:02,360 --> 00:05:08,320
+When housing securities fell and AIG was downgraded, counterparties demanded cash collateral at once.
+
+57
+00:05:08,320 --> 00:05:12,220
+Banks in America and Europe stood on the other side of those promises.
+
+58
+00:05:12,220 --> 00:05:18,860
+If AIG defaulted, they would lose protection they had counted as safety, and some would face losses immediately.
+
+59
+00:05:18,860 --> 00:05:21,840
+Lehman's failure had shown how fast panic could spread.
+
+60
+00:05:21,840 --> 00:05:26,840
+AIG's failure threatened to pull the banking system down with it, on the same day.
+
+61
+00:05:26,840 --> 00:05:32,420
+So the Federal Reserve, with Treasury support, authorized a loan of up to eighty-five billion dollars.
+
+62
+00:05:32,420 --> 00:05:38,540
+The facility ran for twenty-four months and charged a punishing interest rate, well above normal borrowing costs.
+
+63
+00:05:38,540 --> 00:05:44,620
+It was secured by AIG's assets, and the government received a seventy-nine point nine percent equity interest.
+
+64
+00:05:44,620 --> 00:05:49,900
+This was a rescue of the system through AIG, not a reward written to its owners.
+
+65
+00:05:49,900 --> 00:05:53,540
+Still, the contrast was brutal and impossible to miss.
+
+66
+00:05:53,540 --> 00:05:57,620
+Lehman had been told no buyer, no public cushion, no tomorrow.
+
+67
+00:05:57,620 --> 00:06:01,860
+AIG received a lifeline before the markets closed on the following day.
+
+68
+00:06:01,860 --> 00:06:07,220
+The difference lay in collateral, counterparties, and the fear of an immediate global cascade.
+
+69
+00:06:07,220 --> 00:06:10,120
+The commitment did not stop at eighty-five billion dollars.
+
+70
+00:06:10,120 --> 00:06:16,600
+As losses mounted, Federal Reserve and Treasury support for AIG peaked at about one hundred eighty-two billion dollars.
+
+71
+00:06:16,600 --> 00:06:19,800
+The rescues kept coming, each with a different shape.
+
+72
+00:06:19,800 --> 00:06:25,900
+On the twenty-fifth of September, Washington Mutual failed with three hundred seven billion dollars in assets.
+
+73
+00:06:25,900 --> 00:06:30,660
+It was the largest bank failure in the history of the deposit-insurance system.
+
+74
+00:06:30,660 --> 00:06:36,160
+Regulators closed it and sold its banking operations to JPMorgan Chase the same day.
+
+75
+00:06:36,160 --> 00:06:41,080
+Depositors kept access to their money, and the insurance fund paid nothing.
+
+76
+00:06:41,080 --> 00:06:44,940
+Congress, however, balked at writing the largest cheque of all.
+
+77
+00:06:44,940 --> 00:06:51,180
+On the twenty-ninth of September, the House rejected the first bailout bill by two hundred twenty-eight votes to two hundred five.
+
+78
+00:06:51,180 --> 00:06:57,280
+The Dow Jones plunged seven hundred seventy-seven points, then its largest one-day point fall.
+
+79
+00:06:57,280 --> 00:07:01,920
+Four days later, after markets kept falling, a revised bill passed.
+
+80
+00:07:01,920 --> 00:07:09,340
+On the third of October, the Emergency Economic Stabilization Act created the Troubled Asset Relief Program, known as TARP.
+
+81
+00:07:09,340 --> 00:07:13,060
+Congress authorized up to seven hundred billion dollars.
+
+82
+00:07:13,060 --> 00:07:16,840
+TARP was sold as a way to buy toxic mortgage assets from banks.
+
+83
+00:07:16,840 --> 00:07:20,300
+In practice, Treasury quickly changed the instrument.
+
+84
+00:07:20,300 --> 00:07:27,060
+On the fourteenth of October, it announced up to two hundred fifty billion dollars to buy preferred shares in financial institutions.
+
+85
+00:07:27,060 --> 00:07:31,580
+Nine large banks agreed at once to take one hundred twenty-five billion dollars between them.
+
+86
+00:07:31,580 --> 00:07:36,800
+The government would supply capital, receive dividends, and hold warrants for future gains.
+
+87
+00:07:36,800 --> 00:07:39,940
+This was the selective ledger becoming a general one.
+
+88
+00:07:39,940 --> 00:07:49,400
+Bear's creditors had been shielded, Fannie and Freddie taken over, Lehman left to bankruptcy, AIG kept alive, and now the big banks recapitalized together.
+
+89
+00:07:49,400 --> 00:07:53,880
+The profits of the boom had been private, paid out in bonuses and shareholder gains.
+
+90
+00:07:53,880 --> 00:07:59,240
+The losses of the bust were being carried, at least for a time, by the public balance sheet.
+
+91
+00:07:59,240 --> 00:08:01,480
+So what did the final ledger show?
+
+92
+00:08:01,480 --> 00:08:08,220
+TARP ultimately disbursed about four hundred forty-three point five billion dollars, far less than the seven hundred billion authorized.
+
+93
+00:08:08,220 --> 00:08:17,520
+Treasury collected about four hundred twenty-five point five billion dollars through repayments, sales, dividends, interest, and other income.
+
+94
+00:08:17,520 --> 00:08:25,080
+Counting extra proceeds from AIG shares, collections reached about four hundred forty-three point one billion dollars.
+
+95
+00:08:25,080 --> 00:08:31,200
+After interest expense, the net cost of TARP was about thirty-one point one billion dollars.
+
+96
+00:08:31,200 --> 00:08:37,100
+AIG support itself was eventually repaid with a positive return to the government.
+
+97
+00:08:37,100 --> 00:08:41,060
+But repayment is not the whole moral account.
+
+98
+00:08:41,060 --> 00:08:48,980
+Taxpayers supplied the emergency insurance when no private insurer would, and bore the risk at the worst moment.
+
+99
+00:08:48,980 --> 00:08:54,960
+Homeowners received far slower and smaller help than the institutions at the centre of the crisis.
+
+100
+00:08:54,960 --> 00:09:02,060
+Lehman's creditors waited years in bankruptcy, while AIG's counterparties were made whole through the rescue.
+
+101
+00:09:02,060 --> 00:09:05,800
+That is the selective face of too big to fail.
+
+102
+00:09:05,800 --> 00:09:10,820
+Washington did not save every firm, and it did not simply give money away.
+
+103
+00:09:10,820 --> 00:09:16,720
+It decided, under panic, which failures the country could afford and which it could not.
+
+104
+00:09:16,720 --> 00:09:19,260
+The ledger balanced better than feared.
+
+105
+00:09:19,260 --> 00:09:28,090
+The precedent did not: profits stayed private, while the catastrophic tail of loss was socialized.
