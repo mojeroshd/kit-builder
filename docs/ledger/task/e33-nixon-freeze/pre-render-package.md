@@ -57,3 +57,10 @@ STOP before render. Parent runs the 4-account pre-render review.
 - Cake rosette Phase Four replaced with Inland Steel workers, May 1973 (Paul Sequeira, public domain, viewed).
 - Connally portrait cropped tighter + focal on face to clear zoom-framing engage gate.
 - Stills re-rendered (171), changed shots viewed, still_preflight PASS exit 0 all core layers.
+
+## Render #2 record (2026-12-29)
+- Commit dispatched: e67c5bad. Inputs prerelease e33-render-inputs-r2, render-inputs.zip sha256 aa0ed5bb3b3f3d440962a49ad98e14799cebd7be28814ce6b35bbb36604fc53c (verified live, asset digest matched).
+- Render run: 52493108485. Plan + all 6 chunk batches SUCCESS. Join still running after ~25 min; final assembled locally from 21 chunk artifacts + mix-mastered.mp3 (AAC 192k), run cancelled, all artifacts deleted (verified count 0), inputs prerelease deleted with tag (verified not found).
+- Final: runtime/e33/render/film-r2/final.mp4, sha256 36384b36a99ab968d3e335092907167dcafce3866259c78c18c19c9b4a409d29, duration 602.46s, 688699705 bytes. Frames viewed 72/227/361/383/399/491/500/518s: CPI axes plain with % point labels, no timeline placeholders, 43K, PRODUCTION STOPS, steel Phase Four.
+- Proxy halves split 301.23s: runtime/e33/render/proxy-r2/proxy-half1.mp4 301.233s sha256 ba2fc07fbe6b882df5e1a39d9f426ecbc428855cc3351358b02f7fb7e52e3535; proxy-half2.mp4 301.230s sha256 db5c2ae6da2c00d55e46547a6214894a5a08dea1737c3d10fa7b346d90c07dbb.
+- No upload. No Render #3 (max-r2).
