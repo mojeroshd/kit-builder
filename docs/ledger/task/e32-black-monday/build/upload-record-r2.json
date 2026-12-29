@@ -1,0 +1,43 @@
+{
+ "caption_cues_local": 111,
+ "caption_cues_verified": 111,
+ "captions": [
+  {
+   "isDraft": false,
+   "language": "en",
+   "name": "English",
+   "status": "serving",
+   "trackKind": "standard"
+  }
+ ],
+ "channelId": "UC60bHFNe0g4hlUEC1dyTdog",
+ "channelTitle": "Time And Ledger",
+ "description": "On October 19, 1987, the U.S. stock market lost nearly a quarter of its value in six hours \u2014 without a recession. The Dow fell 508 points, 22.6%, in a single session. At the center stood portfolio insurance: human-coded, rule-based models that sold as prices fell, and a Chicago\u2013New York loop that carried that selling from futures into shares. Investigators could measure much of the selling, but nobody can state the exact share of the crash it caused.\n\nChapters\n00:00 Black Monday\n01:21 The five-year climb\n02:30 Insurance that sold\n03:59 Three days of warning\n05:32 The Chicago\u2013New York loop\n06:55 The morning after\n08:39 What the ledger says\n\nSources: Brady Commission Report, January 1988; Federal Reserve History, Stock Market Crash of 1987; Carlson, FEDS 2007-13; Chicago Mercantile Exchange inquiry; NYSE history; SEC circuit-breaker testimony.\n\n#BlackMonday #1987 #FinancialHistory",
+ "duration": "PT9M33S",
+ "link": "https://youtu.be/GudpKBeSeLM",
+ "privacy": "private",
+ "publishAt": null,
+ "sha256": "391c7fb68046266ae0f9fd83a62882d4a0d9148f2135283655b5fa531d057ea8",
+ "tags": [
+  "1987 stock market crash",
+  "Alan Greenspan",
+  "Black Monday",
+  "Brady Report",
+  "Dow Jones",
+  "Time And Ledger",
+  "Wall Street",
+  "financial history",
+  "portfolio insurance",
+  "stock market"
+ ],
+ "thumbnail_text": "-22% IN ONE DAY",
+ "thumbnails": [
+  "default",
+  "high",
+  "maxres",
+  "medium",
+  "standard"
+ ],
+ "title": "How Wall Street's First Trading Bots Erased 22% in One Day",
+ "video_id": "GudpKBeSeLM"
+}
