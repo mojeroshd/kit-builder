@@ -67,10 +67,10 @@
    }
   },
   {
-   "qid": "Q-E33_26",
-   "shot_id": "E33_26",
+   "qid": "Q-E33_27",
+   "shot_id": "E33_27",
    "template": "NumberCard2",
-   "key_still": "E33_26__final.jpg",
+   "key_still": "E33_27__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "8%",
@@ -78,10 +78,10 @@
    }
   },
   {
-   "qid": "Q-E33_37",
-   "shot_id": "E33_37",
+   "qid": "Q-E33_39",
+   "shot_id": "E33_39",
    "template": "AreaCompare",
-   "key_still": "E33_37__final.jpg",
+   "key_still": "E33_39__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "CATTLE SLAUGHTER · FRIDAY",
@@ -89,25 +89,14 @@
    }
   },
   {
-   "qid": "Q-E33_43",
-   "shot_id": "E33_43",
+   "qid": "Q-E33_47",
+   "shot_id": "E33_47",
    "template": "AnimatedLineChart",
-   "key_still": "E33_43__final.jpg",
+   "key_still": "E33_47__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "THE REBOUND · CPI",
     "values": []
-   }
-  },
-  {
-   "qid": "Q-E33_49",
-   "shot_id": "E33_49",
-   "template": "NumberCard2",
-   "key_still": "E33_49__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
-   "expected": {
-    "amount": "11.0%",
-    "line": "POSTPONED INCREASES"
    }
   }
  ]

@@ -1,12 +1,12 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "423ed07f426cbff2ceab8bc42702872da1cafd59b767669f4738751f7fdb35fc",
-  "shotlist_sha256": "8ef17ddb6b5b6e146ca4833296691c2701fccd78200b51d138588ec6ac00c098",
+  "manifest_sha256": "6a9fa3bca9db550960f1c743dba4bd0266cb49c97c056f98fa006ffbf6ce5142",
+  "shotlist_sha256": "c7465af130424f970f7b7ac30ba787256fe3312b07024c1833b414906824f564",
   "cues_sha256": "6835854a20845746cfd9536078feb17e1543e3e74ea5343e70e513d9e9a2c39a",
   "film_sha256": null
  },
- "shots": 52,
+ "shots": 57,
  "shots_detail": [
   {
    "shot_id": "E33_01",
@@ -285,9 +285,9 @@
   },
   {
    "shot_id": "E33_26",
-   "template": "NumberCard2",
-   "span": "308.5s\u2013325.2s",
-   "says": "Instead, prices jumped. Food led the surge, as poor harvests abroad, strong demand, and a weaker dollar pushed up what Americans ate. Consumer prices rose at an annual rate of about eight percent from December nineteen seventy-two to May nineteen seventy-three.",
+   "template": "PhotoCard",
+   "span": "308.5s\u2013318.0s",
+   "says": "Instead, prices jumped. Food led the surge, as poor harvests abroad, strong demand, and a weaker dollar pushed up what Americans ate.",
    "stills": [
     "E33_26__start.jpg",
     "E33_26__mid.jpg",
@@ -296,9 +296,9 @@
   },
   {
    "shot_id": "E33_27",
-   "template": "PhotoFull",
-   "span": "325.2s\u2013330.3s",
-   "says": "Meat became the political flashpoint, and shoppers organized boycotts against its price.",
+   "template": "NumberCard2",
+   "span": "318.0s\u2013325.2s",
+   "says": "Consumer prices rose at an annual rate of about eight percent from December nineteen seventy-two to May nineteen seventy-three.",
    "stills": [
     "E33_27__start.jpg",
     "E33_27__mid.jpg",
@@ -308,8 +308,8 @@
   {
    "shot_id": "E33_28",
    "template": "PhotoCard",
-   "span": "330.3s\u2013341.3s",
-   "says": "On the twenty-ninth of March, Nixon ordered a ceiling on the prices of beef, pork, and lamb. The ceiling bound processors, wholesalers, and retailers, but not the price paid at the farm.",
+   "span": "325.2s\u2013330.3s",
+   "says": "Meat became the political flashpoint, and shoppers organized boycotts against its price.",
    "stills": [
     "E33_28__start.jpg",
     "E33_28__mid.jpg",
@@ -318,9 +318,9 @@
   },
   {
    "shot_id": "E33_29",
-   "template": "KineticStatement",
-   "span": "341.3s\u2013354.3s",
-   "says": "That gap, between a capped selling price and an uncapped buying price, is where the trouble would grow. A ceiling can hold a number still, not the costs beneath it. By June, the glide path was abandoned.",
+   "template": "PhotoCard",
+   "span": "330.3s\u2013341.3s",
+   "says": "On the twenty-ninth of March, Nixon ordered a ceiling on the prices of beef, pork, and lamb. The ceiling bound processors, wholesalers, and retailers, but not the price paid at the farm.",
    "stills": [
     "E33_29__start.jpg",
     "E33_29__mid.jpg",
@@ -329,9 +329,9 @@
   },
   {
    "shot_id": "E33_30",
-   "template": "TimelineChart2",
-   "span": "354.3s\u2013368.1s",
-   "says": "On the thirteenth of June, nineteen seventy-three, Nixon imposed a second freeze, this one on prices for up to sixty days. Wages were not frozen this time, but retail and wholesale prices were, while raw farm products again stood outside.",
+   "template": "KineticStatement",
+   "span": "341.3s\u2013351.3s",
+   "says": "That gap, between a capped selling price and an uncapped buying price, is where the trouble would grow. A ceiling can hold a number still, not the costs beneath it.",
    "stills": [
     "E33_30__start.jpg",
     "E33_30__mid.jpg",
@@ -341,8 +341,8 @@
   {
    "shot_id": "E33_31",
    "template": "PhotoCard",
-   "span": "368.1s\u2013379.6s",
-   "says": "So a grocer's selling price could be locked while his buying costs kept climbing. A poultry grower faced the same squeeze: feed costs had soared, yet the price of the finished chicken could not follow.",
+   "span": "351.3s\u2013354.3s",
+   "says": "By June, the glide path was abandoned.",
    "stills": [
     "E33_31__start.jpg",
     "E33_31__mid.jpg",
@@ -351,9 +351,9 @@
   },
   {
    "shot_id": "E33_32",
-   "template": "PhotoCard",
-   "span": "379.6s\u2013386.6s",
-   "says": "Congressional testimony that month described a Texas hatchery drowning forty-three thousand chicks rather than raise them at a loss.",
+   "template": "TimelineChart2",
+   "span": "354.3s\u2013368.1s",
+   "says": "On the thirteenth of June, nineteen seventy-three, Nixon imposed a second freeze, this one on prices for up to sixty days. Wages were not frozen this time, but retail and wholesale prices were, while raw farm products again stood outside.",
    "stills": [
     "E33_32__start.jpg",
     "E33_32__mid.jpg",
@@ -363,8 +363,8 @@
   {
    "shot_id": "E33_33",
    "template": "PhotoFull",
-   "span": "386.6s\u2013392.7s",
-   "says": "Farmers were reported destroying chicks and eggs, and selling off laying hens they could no longer afford to feed.",
+   "span": "368.1s\u2013379.6s",
+   "says": "So a grocer's selling price could be locked while his buying costs kept climbing. A poultry grower faced the same squeeze: feed costs had soared, yet the price of the finished chicken could not follow.",
    "stills": [
     "E33_33__start.jpg",
     "E33_33__mid.jpg",
@@ -374,8 +374,8 @@
   {
    "shot_id": "E33_34",
    "template": "PhotoCard",
-   "span": "392.7s\u2013406.1s",
-   "says": "None of this required breaking the law, only arithmetic: when the legal selling price sits below the cost of production, production stops. The empty shelf is the predictable signature of a price forbidden to tell the truth.",
+   "span": "379.6s\u2013386.6s",
+   "says": "Congressional testimony that month described a Texas hatchery drowning forty-three thousand chicks rather than raise them at a loss.",
    "stills": [
     "E33_34__start.jpg",
     "E33_34__mid.jpg",
@@ -385,8 +385,8 @@
   {
    "shot_id": "E33_35",
    "template": "PhotoCard",
-   "span": "406.1s\u2013423.9s",
-   "says": "Beef showed the same logic at national scale. Through the summer of nineteen seventy-three, ceilings on beef stayed in place even as controls on pork and poultry were relaxed in July. Cattlemen, expecting higher prices when the beef ceiling lifted, held animals back from market.",
+   "span": "386.6s\u2013392.7s",
+   "says": "Farmers were reported destroying chicks and eggs, and selling off laying hens they could no longer afford to feed.",
    "stills": [
     "E33_35__start.jpg",
     "E33_35__mid.jpg",
@@ -396,8 +396,8 @@
   {
    "shot_id": "E33_36",
    "template": "PhotoFull",
-   "span": "423.9s\u2013435.9s",
-   "says": "Packing plants cut operations or closed, and meat counters thinned out. An Associated Press survey in early August found rationing signs and empty counters where shoppers expected steak.",
+   "span": "392.7s\u2013406.1s",
+   "says": "None of this required breaking the law, only arithmetic: when the legal selling price sits below the cost of production, production stops. The empty shelf is the predictable signature of a price forbidden to tell the truth.",
    "stills": [
     "E33_36__start.jpg",
     "E33_36__mid.jpg",
@@ -406,9 +406,9 @@
   },
   {
    "shot_id": "E33_37",
-   "template": "AreaCompare",
-   "span": "435.9s\u2013447.7s",
-   "says": "Federal figures put cattle slaughter on one Friday at seventy-nine thousand head. A week earlier it had been one hundred four thousand, and a year earlier one hundred fifteen thousand.",
+   "template": "PhotoCard",
+   "span": "406.1s\u2013423.9s",
+   "says": "Beef showed the same logic at national scale. Through the summer of nineteen seventy-three, ceilings on beef stayed in place even as controls on pork and poultry were relaxed in July. Cattlemen, expecting higher prices when the beef ceiling lifted, held animals back from market.",
    "stills": [
     "E33_37__start.jpg",
     "E33_37__mid.jpg",
@@ -417,9 +417,9 @@
   },
   {
    "shot_id": "E33_38",
-   "template": "KineticStatement",
-   "span": "447.7s\u2013454.3s",
-   "says": "Hoarding made the shortage worse, as families who feared empty shelves bought ahead and emptied them faster.",
+   "template": "PhotoCard",
+   "span": "423.9s\u2013435.9s",
+   "says": "Packing plants cut operations or closed, and meat counters thinned out. An Associated Press survey in early August found rationing signs and empty counters where shoppers expected steak.",
    "stills": [
     "E33_38__start.jpg",
     "E33_38__mid.jpg",
@@ -428,9 +428,9 @@
   },
   {
    "shot_id": "E33_39",
-   "template": "QuoteCard",
-   "span": "454.3s\u2013461.8s",
-   "says": "The Federal Reserve Bank of Chicago called the result significant distortions in the normal beef marketing process.",
+   "template": "AreaCompare",
+   "span": "435.9s\u2013447.7s",
+   "says": "Federal figures put cattle slaughter on one Friday at seventy-nine thousand head. A week earlier it had been one hundred four thousand, and a year earlier one hundred fifteen thousand.",
    "stills": [
     "E33_39__start.jpg",
     "E33_39__mid.jpg",
@@ -439,9 +439,9 @@
   },
   {
    "shot_id": "E33_40",
-   "template": "PhotoCard",
-   "span": "461.8s\u2013475.2s",
-   "says": "Shoppers learned to hunt from store to store, buying potatoes in one chain, lettuce in another, and meat in a third. A careful phrase for a simple sight: the price of beef was controlled, and the beef was not there.",
+   "template": "KineticStatement",
+   "span": "447.7s\u2013454.3s",
+   "says": "Hoarding made the shortage worse, as families who feared empty shelves bought ahead and emptied them faster.",
    "stills": [
     "E33_40__start.jpg",
     "E33_40__mid.jpg",
@@ -451,8 +451,8 @@
   {
    "shot_id": "E33_41",
    "template": "QuoteCard",
-   "span": "475.2s\u2013494.7s",
-   "says": "In July, Nixon announced Phase Four, a gradual decontrol to replace the second freeze that August, admitting the trap in plain language: the freeze was holding down production and creating shortages. Phase Four loosened the rules sector by sector, trying to let prices rise without letting them explode.",
+   "span": "454.3s\u2013461.8s",
+   "says": "The Federal Reserve Bank of Chicago called the result significant distortions in the normal beef marketing process.",
    "stills": [
     "E33_41__start.jpg",
     "E33_41__mid.jpg",
@@ -461,9 +461,9 @@
   },
   {
    "shot_id": "E33_42",
-   "template": "TimelineChart2",
-   "span": "494.7s\u2013512.9s",
-   "says": "Beef ceilings finally came off in September, and other controls were peeled away through the winter. The legal authority for mandatory controls expired at midnight on the thirtieth of April, nineteen seventy-four. The experiment that began as ninety days ended after more than two and a half years.",
+   "template": "PhotoFull",
+   "span": "461.8s\u2013475.2s",
+   "says": "Shoppers learned to hunt from store to store, buying potatoes in one chain, lettuce in another, and meat in a third. A careful phrase for a simple sight: the price of beef was controlled, and the beef was not there.",
    "stills": [
     "E33_42__start.jpg",
     "E33_42__mid.jpg",
@@ -472,9 +472,9 @@
   },
   {
    "shot_id": "E33_43",
-   "template": "AnimatedLineChart",
-   "span": "512.9s\u2013522.9s",
-   "says": "What followed was not calm. Consumer-price inflation, six point two percent in nineteen seventy-three, reached eleven point zero percent in nineteen seventy-four.",
+   "template": "QuoteCard",
+   "span": "475.2s\u2013488.1s",
+   "says": "In July, Nixon announced Phase Four, a gradual decontrol to replace the second freeze that August, admitting the trap in plain language: the freeze was holding down production and creating shortages.",
    "stills": [
     "E33_43__start.jpg",
     "E33_43__mid.jpg",
@@ -484,8 +484,8 @@
   {
    "shot_id": "E33_44",
    "template": "PhotoCard",
-   "span": "522.9s\u2013534.0s",
-   "says": "Some of that surge was the bulge of increases the controls had postponed. Some of it came from forces no freeze could command, above all the oil shock of late nineteen seventy-three.",
+   "span": "488.1s\u2013494.7s",
+   "says": "Phase Four loosened the rules sector by sector, trying to let prices rise without letting them explode.",
    "stills": [
     "E33_44__start.jpg",
     "E33_44__mid.jpg",
@@ -494,9 +494,9 @@
   },
   {
    "shot_id": "E33_45",
-   "template": "PhotoFull",
-   "span": "534.0s\u2013543.6s",
-   "says": "Honest accounting has to hold both truths at once. Wages, rents, beef, and poultry had each told the same story in a different accent.",
+   "template": "TimelineChart2",
+   "span": "494.7s\u2013507.4s",
+   "says": "Beef ceilings finally came off in September, and other controls were peeled away through the winter. The legal authority for mandatory controls expired at midnight on the thirtieth of April, nineteen seventy-four.",
    "stills": [
     "E33_45__start.jpg",
     "E33_45__mid.jpg",
@@ -506,8 +506,8 @@
   {
    "shot_id": "E33_46",
    "template": "PhotoCard",
-   "span": "543.6s\u2013552.3s",
-   "says": "So what does the ledger show? A determined government can hold posted prices down for a season; the ninety days worked on the tags.",
+   "span": "507.4s\u2013512.9s",
+   "says": "The experiment that began as ninety days ended after more than two and a half years.",
    "stills": [
     "E33_46__start.jpg",
     "E33_46__mid.jpg",
@@ -516,9 +516,9 @@
   },
   {
    "shot_id": "E33_47",
-   "template": "PhotoCard",
-   "span": "552.3s\u2013561.3s",
-   "says": "It also shows what a price is for. A price is not just a number a seller wishes for; it is a signal that calls supply into being.",
+   "template": "AnimatedLineChart",
+   "span": "512.9s\u2013522.9s",
+   "says": "What followed was not calm. Consumer-price inflation, six point two percent in nineteen seventy-three, reached eleven point zero percent in nineteen seventy-four.",
    "stills": [
     "E33_47__start.jpg",
     "E33_47__mid.jpg",
@@ -528,8 +528,8 @@
   {
    "shot_id": "E33_48",
    "template": "PhotoFull",
-   "span": "561.3s\u2013572.9s",
-   "says": "Freeze the signal below the cost of answering it, and the answer stops coming. Chicks are destroyed, cattle stay in the field, counters empty, and shoppers queue for what the tag says is cheap.",
+   "span": "522.9s\u2013534.0s",
+   "says": "Some of that surge was the bulge of increases the controls had postponed. Some of it came from forces no freeze could command, above all the oil shock of late nineteen seventy-three.",
    "stills": [
     "E33_48__start.jpg",
     "E33_48__mid.jpg",
@@ -538,9 +538,9 @@
   },
   {
    "shot_id": "E33_49",
-   "template": "NumberCard2",
-   "span": "572.9s\u2013588.1s",
-   "says": "Then, when the lid finally lifts, the postponed increases arrive together, mixed with whatever new shocks the world has supplied. Nixon called the freeze temporary, and in the end it was, the way a dam is temporary against a rising river.",
+   "template": "PhotoCard",
+   "span": "534.0s\u2013543.6s",
+   "says": "Honest accounting has to hold both truths at once. Wages, rents, beef, and poultry had each told the same story in a different accent.",
    "stills": [
     "E33_49__start.jpg",
     "E33_49__mid.jpg",
@@ -549,9 +549,9 @@
   },
   {
    "shot_id": "E33_50",
-   "template": "QuoteCard",
-   "span": "588.1s\u2013592.0s",
-   "says": "The water waits, presses, and finds the cracks.",
+   "template": "PhotoCard",
+   "span": "543.6s\u2013552.3s",
+   "says": "So what does the ledger show? A determined government can hold posted prices down for a season; the ninety days worked on the tags.",
    "stills": [
     "E33_50__start.jpg",
     "E33_50__mid.jpg",
@@ -561,8 +561,8 @@
   {
    "shot_id": "E33_51",
    "template": "PhotoFull",
-   "span": "592.0s\u2013597.5s",
-   "says": "A freeze can cap a price. It cannot make beef.",
+   "span": "552.3s\u2013561.3s",
+   "says": "It also shows what a price is for. A price is not just a number a seller wishes for; it is a signal that calls supply into being.",
    "stills": [
     "E33_51__start.jpg",
     "E33_51__mid.jpg",
@@ -571,91 +571,150 @@
   },
   {
    "shot_id": "E33_52",
-   "template": "EndCard",
-   "span": "597.5s\u2013602.5s",
-   "says": "",
+   "template": "PhotoCard",
+   "span": "561.3s\u2013572.9s",
+   "says": "Freeze the signal below the cost of answering it, and the answer stops coming. Chicks are destroyed, cattle stay in the field, counters empty, and shoppers queue for what the tag says is cheap.",
    "stills": [
     "E33_52__start.jpg",
     "E33_52__mid.jpg",
     "E33_52__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E33_53",
+   "template": "PhotoCard",
+   "span": "572.9s\u2013581.2s",
+   "says": "Then, when the lid finally lifts, the postponed increases arrive together, mixed with whatever new shocks the world has supplied.",
+   "stills": [
+    "E33_53__start.jpg",
+    "E33_53__mid.jpg",
+    "E33_53__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E33_54",
+   "template": "PhotoFull",
+   "span": "581.2s\u2013588.1s",
+   "says": "Nixon called the freeze temporary, and in the end it was, the way a dam is temporary against a rising river.",
+   "stills": [
+    "E33_54__start.jpg",
+    "E33_54__mid.jpg",
+    "E33_54__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E33_55",
+   "template": "QuoteCard",
+   "span": "588.1s\u2013592.0s",
+   "says": "The water waits, presses, and finds the cracks.",
+   "stills": [
+    "E33_55__start.jpg",
+    "E33_55__mid.jpg",
+    "E33_55__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E33_56",
+   "template": "PhotoCard",
+   "span": "592.0s\u2013597.5s",
+   "says": "A freeze can cap a price. It cannot make beef.",
+   "stills": [
+    "E33_56__start.jpg",
+    "E33_56__mid.jpg",
+    "E33_56__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E33_57",
+   "template": "EndCard",
+   "span": "597.5s\u2013602.5s",
+   "says": "",
+   "stills": [
+    "E33_57__start.jpg",
+    "E33_57__mid.jpg",
+    "E33_57__final.jpg"
    ]
   }
  ],
  "sheets": [
   {
    "file": "sheet-00.jpg",
-   "sha256": "e9b842411f123d170bec4b925fda26d22fd4ad7616f9dc26b73db0d91ed73d76"
+   "sha256": "aa9df4078268a57e6dd5c5f0479c3e98ef6194c4471e1cfa4bd2e4e0e823ae5d"
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "7369baab49b0186b210c0da72579a4350403d92afbfbc1597db308155a00330c"
+   "sha256": "fc106c0d678cf52628dcf07953cd035f1a7876e34ab3688ee6297a99df3e131b"
   },
   {
    "file": "sheet-02.jpg",
-   "sha256": "c5a3eb2e6a0f88f9f84d297e9d98dcfa0e287a7a9abcf4671401d98c2a53f088"
+   "sha256": "41688e91dbcdf2dae4dcdfa82a9307a52a51b456e7e57701f3f16814ff58b198"
   },
   {
    "file": "sheet-03.jpg",
-   "sha256": "e2656f4354d958abf368e03656a27f652fd20d90aad587f7464d574f7f802e97"
+   "sha256": "24af208ec27542a2e56fd3f54416d055fdd05031ecbe98df786ad2bbfe9f1e5b"
   },
   {
    "file": "sheet-04.jpg",
-   "sha256": "10a65a58850ad1f44d969725ec65c583c1967719c06b3e3d7621d0be7666f6a3"
+   "sha256": "a602f1fbf69dc045407ca8f76d87790abbdcb1ed50e459d8870e47359ee46aa1"
   },
   {
    "file": "sheet-05.jpg",
-   "sha256": "40e2107b3636b6161b652dd97f1313589611966ec91662c6acaf09a5265d09df"
+   "sha256": "1a3e168ed86600f85c9715d186e67ed41bb6950d31045e58501ad227110fb6ad"
   },
   {
    "file": "sheet-06.jpg",
-   "sha256": "fff4964d887e984ab9dc6d6039c9baa08d578bf623a5eb8ff6434409939fa72b"
+   "sha256": "6e9429fb23d82ed535ef6a6379d9232cc31f2ddac60e63e451c6b2dd8b195d15"
   },
   {
    "file": "sheet-07.jpg",
-   "sha256": "02e9315149c0050ca182bb1a3cf0a4fe62aaba4c220141a603d11e445416bb6d"
+   "sha256": "355a771b7ba994435bbd2c902ed81a6cdbba18b412e705987492582fcac60494"
   },
   {
    "file": "sheet-08.jpg",
-   "sha256": "0ab9a7a7a2060740e0cde00d2b8d2cbb81adec1ca83c4ac04bb602b750e3331d"
+   "sha256": "b3cb4f82fb2c51bc865897dc857a7cd38b25b32fd42dd7587be6309a3f934491"
   },
   {
    "file": "sheet-09.jpg",
-   "sha256": "49a307fe7295ead20872c127a87385f639258799f7d5598d9359133a37929a0f"
+   "sha256": "859590dfb012f2efa19f86aab8599155063ca1c714cef4d1fa6d6e2841b4512d"
   },
   {
    "file": "sheet-10.jpg",
-   "sha256": "dc5257f8333718eb2f4fd5f224009602d350487432ac1d8b2611176ed4eb469c"
+   "sha256": "26966fce704283920b92a54b246f4296c129a70445d3e01de0445e2ab11aace6"
   },
   {
    "file": "sheet-11.jpg",
-   "sha256": "ba59396319b52f262287cb29130079ab05240fe818f42e2a7e2fec85e46f23d8"
+   "sha256": "40da9fb1d3138d73528ac1e5f06350ec972fac5cfc77811dab433d232dfcb1c8"
   },
   {
    "file": "sheet-12.jpg",
-   "sha256": "e9dd26d9f1a525aa93c0948c3bce60087f75c033ea99e925bd574be48e129c26"
+   "sha256": "6f358509606beba68df18616a2dccf04a40716c69e787213f91bb0c4ca19513b"
   },
   {
    "file": "sheet-13.jpg",
-   "sha256": "a927a16845b30fd5061f6539d0c3f8fec790c9bdad81031b06e062da57ee2de6"
+   "sha256": "7f38dd9132223bbe41a272548e668b7b3dd744cdb005f333337c4cbc03d57c09"
   },
   {
    "file": "sheet-14.jpg",
-   "sha256": "7f4b0c22da69e69ef1a2397e1905217ce942ee845bcfaa99ecef526914bf49fa"
+   "sha256": "74a663921ff459fd9e7db243d4cba4bc53f5f9357b825fd0812410f2fdd1dbae"
   },
   {
    "file": "sheet-15.jpg",
-   "sha256": "23a129965feff7d991e1e469231c980203d42315b242d81ab0e93b1987f4b870"
+   "sha256": "7770b1379e98c07352a0a9e00d0e0a3ef06ab1e8059a78ee1694dd08f17a9468"
   },
   {
    "file": "sheet-16.jpg",
-   "sha256": "659c8a81ee72eadcae3ea9bfc1f420c1ba9dc718417197015663746c399e4516"
+   "sha256": "2ead354f6975c4e19624a90c362c05c2e99c6e9e62f48ca3e14131eebae725b0"
   },
   {
    "file": "sheet-17.jpg",
-   "sha256": "b0464e2a7df8815229d589134aceecfb3cffd6db2bf0e96ead900ba699d5baeb"
+   "sha256": "5421f35f8038018e8600dd4bd20219b4e173433c7b3f9137af403a2a93e07bdc"
+  },
+  {
+   "file": "sheet-18.jpg",
+   "sha256": "ec1d42cd089f6835f7a3d30decb357ba50085426eb193c9f1be3c22abb8a1c3d"
   }
  ],
  "questions_file": "questions.json",
- "questions_sha256": "c6055163b4a828be167778168b58b879c7c5821ac3de18276f5dab1a80c01410",
- "questions": 10
+ "questions_sha256": "12cdd9e54c8e2fb5fc4a96e801c6440ee41233780297e3642ce6a1df85b976b6",
+ "questions": 9
 }

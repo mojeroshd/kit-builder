@@ -28,3 +28,15 @@ STOP before render. Parent runs the 4-account pre-render review.
 - Voice seam quality and TTS pronunciation not yet independently reviewed — 4-account review to judge on mix MP3.
 - Thumbnail is interim typeset only; Flow Nano Banana final not generated in this package.
 - QuoteCards need unique backing assets or template change before render to clear preflight face-overlap INCOMPLETE; zoom-framing findings need focal/asset fixes or adjudication.
+
+## Fix round after 4/4 fix-first pre-render review (2026-12-29)
+- Shots rebuilt: 57 total (56 narration + silent EndCard), 51 unique assets, no repeats. Photo 36/56 (64%).
+- Modern/foreign supermarket, checkout, currency, tractor, harvester, apartment, eggs, steak, Fed-building and flag-crop shots replaced with period US images (Documerica/NARA 1971-74 supermarket, checkout, butcher, grocery, Texas tractors, Palo Verde wheat harvest, Nebraska hen-house, Black Angus ranch, Portland no-gasoline Nov 1973), each viewed, licence bound to original Commons source page.
+- Graphics: unique faceless backing for Kinetic/Number/Timeline/Quote (Treasury/Capitol/Eccles/White House lawn/Chicago Fed exact building/dams/cash register/butcher shelving/supermarket exterior/apartment city/street vehicles/bottles store); long blank shots split (8% number, gap kinetic, Phase Four quote, postponed-increases number removed); timeline spans/labels corrected (Phase One Aug-Nov 1971, Phase Two Nov 1971-Jan 1973, second freeze Jun-Aug 1973, beef ceilings off Sep 1973, authority expired 30 Apr 1974); loop causation caption HOARDING MADE IT WORSE.
+- CPI timing: first chart now 1968 4.2% / 1969 5.5% / 1970 5.7% (BLS annual averages, claim C04 updated); no 1972 value shown during 1971 narration.
+- Credits fixed class-wide to exact photographer/institution; no duplicate unknown-author, licence-only or generic credits.
+- Narration unchanged (no TTS regeneration); captions unchanged.
+- Validator PASS (57 shots, 106 cues exactly once, 51 unique assets).
+- Still preflight PASS all core layers (validator, layout, geometry, word-sync, assembly, window-gates, chart-plate-margin, photo-motion, spec-parity, stills-pack, face-overlap, zoom-framing, endcard, audio-denylist). Record: build/preflight-record.json.
+- EndCard NEXT / AMERICA'S DEBT / TIME AND LEDGER per series catalogue queue head (catalogue may be stale; no E34 owner-confirmed in this package).
+- Disclosures: boycott photo is Aug 1973 Jewel grape-lettuce boycott captioned BOYCOTT PICKET 1973 (not meat); live chicks modern but period-neutral, no signage; Chicago Fed/Treasury/Capitol/Eccles/White House lawn backing photos are modern exact-landmark exteriors; several Documerica grocery/butcher images dated Jul-Oct 1974 (after controls ended Apr 1974), captions do not claim earlier dates; thumbnail still interim typeset, Flow final not generated.

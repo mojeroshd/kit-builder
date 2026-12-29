@@ -1,58 +1,114 @@
 [
  {
-  "shot_id": "E33_06",
+  "shot_id": "E33_03",
   "kind": "no_face",
   "by": "e33 visual inspection",
-  "note": "viewed still: vintage TV and arm, no face",
+  "note": "viewed still: Treasury building exterior, no face",
   "expires": "2027-03-29"
  },
  {
-  "shot_id": "E33_12",
+  "shot_id": "E33_05",
   "kind": "no_face",
   "by": "e33 visual inspection",
-  "note": "viewed still: printed Franklin portrait on banknotes, no live face",
+  "note": "viewed still: gold vault bars, no face",
   "expires": "2027-03-29"
  },
  {
-  "shot_id": "E33_36",
+  "shot_id": "E33_08",
   "kind": "no_face",
   "by": "e33 visual inspection",
-  "note": "viewed still: raw steak, no face",
+  "note": "viewed still: Eccles building exterior, no face",
   "expires": "2027-03-29"
  },
  {
-  "shot_id": "E33_39",
+  "shot_id": "E33_13",
   "kind": "no_face",
   "by": "e33 visual inspection",
-  "note": "quote card, no photographic backing",
+  "note": "viewed still: tractors in field, no face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E33_16",
+  "kind": "no_face",
+  "by": "e33 visual inspection",
+  "note": "viewed still: cash register and canned goods, no face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E33_23",
+  "kind": "no_face",
+  "by": "e33 visual inspection",
+  "note": "viewed still: apartment building facade, no face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E33_30",
+  "kind": "no_face",
+  "by": "e33 visual inspection",
+  "note": "viewed still: butcher shop shelving, framed portrait cropped out, no face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E33_32",
+  "kind": "no_face",
+  "by": "e33 visual inspection",
+  "note": "viewed still: supermarket exterior, no face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E33_40",
+  "kind": "no_face",
+  "by": "e33 visual inspection",
+  "note": "viewed still: parked vehicles street, no face",
   "expires": "2027-03-29"
  },
  {
   "shot_id": "E33_41",
   "kind": "no_face",
   "by": "e33 visual inspection",
-  "note": "quote card, no photographic backing",
+  "note": "viewed still: Chicago Fed building, no face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E33_43",
+  "kind": "no_face",
+  "by": "e33 visual inspection",
+  "note": "viewed still: apartment buildings, no face",
   "expires": "2027-03-29"
  },
  {
   "shot_id": "E33_44",
   "kind": "no_face",
   "by": "e33 visual inspection",
-  "note": "viewed still: gasoline pump, no face",
+  "note": "viewed still: decorated cake rosette, no face",
   "expires": "2027-03-29"
  },
  {
-  "shot_id": "E33_48",
+  "shot_id": "E33_45",
   "kind": "no_face",
   "by": "e33 visual inspection",
-  "note": "viewed still: dead chicks, no human face",
+  "note": "viewed still: Imperial Dam aerial, no face",
   "expires": "2027-03-29"
  },
  {
-  "shot_id": "E33_50",
+  "shot_id": "E33_52",
   "kind": "no_face",
   "by": "e33 visual inspection",
-  "note": "quote card, no photographic backing",
+  "note": "viewed still: cattle drive, no face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E33_54",
+  "kind": "no_face",
+  "by": "e33 visual inspection",
+  "note": "viewed still: Hoover Dam aerial, no face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E33_55",
+  "kind": "no_face",
+  "by": "e33 visual inspection",
+  "note": "viewed still: Gulf Island Dam, no face",
   "expires": "2027-03-29"
  }
 ]
