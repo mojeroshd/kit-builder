@@ -197,18 +197,18 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "LEHMAN MATTERED",
-       "sub": "ENORMOUSLY",
+       "text": "LEHMAN",
+       "sub": "MATTERED",
        "icon": "bank"
       },
       {
-       "text": "SYSTEM SHOOK",
-       "sub": "WHOLE SYSTEM",
+       "text": "SYSTEM",
+       "sub": "SHOOK",
        "icon": "bank"
       },
       {
-       "text": "AIG PROMISES",
-       "sub": "WOVEN INTO BANKS",
+       "text": "AIG",
+       "sub": "PROMISES",
        "icon": "bank"
       }
      ],
@@ -743,23 +743,23 @@
      "nodes": [
       {
        "text": "NO CHARTER",
-       "sub": "NO PUBLIC GUARANTEE",
+       "sub": "NO GUARANTEE",
        "icon": "bank"
       },
       {
-       "text": "NO GUARANTEE",
-       "sub": "NO EXPLICIT BACKSTOP",
+       "text": "NO BACKSTOP",
+       "sub": "NOT EXPLICIT",
        "icon": "bank"
       },
       {
        "text": "NO BUYER",
-       "sub": "NOT TAKEN WHOLE",
+       "sub": "NOT WHOLE",
        "icon": "bank"
       }
      ],
      "steps": [
       2.197,
-      4.037,
+      2.857,
       6.837
      ],
      "step_anchors": [
@@ -770,8 +770,8 @@
       },
       {
        "cue": "E34_026",
-       "word": "guarantee",
-       "onset_s": 4.037
+       "word": "explicit",
+       "onset_s": 2.857
       },
       {
        "cue": "E34_027",
@@ -783,7 +783,7 @@
       {
        "from": 0,
        "to": 1,
-       "at": 4.037
+       "at": 2.857
       },
       {
        "from": 1,
@@ -990,18 +990,18 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "TRANSFERRED SECURITIES",
-       "sub": "105% OF CASH",
+       "text": "TRANSFERRED",
+       "sub": "SECURITIES",
        "icon": "bank"
       },
       {
-       "text": "BOOKED AS SALE",
-       "sub": "NOT A LOAN",
+       "text": "BOOKED",
+       "sub": "AS A SALE",
        "icon": "bank"
       },
       {
-       "text": "LEVERAGE SMALLER",
-       "sub": "NOT SAFER",
+       "text": "LEVERAGE",
+       "sub": "SMALLER",
        "icon": "bank"
       }
      ],

@@ -22,7 +22,7 @@ REMOTION = PILOT / "node_modules/.bin/remotion"
 def run(job):
     seg_id, frame, dst = job
     r = subprocess.run(
-        [str(REMOTION), "still", seg_id, "--frame", str(frame),
+        [str(REMOTION), "still", "bundle", seg_id, "--frame", str(frame),
          "--output", str(dst), "--log", "error", "--bundle-cache"],
         cwd=PILOT, capture_output=True, text=True)
     if r.returncode != 0 or not dst.exists():
@@ -48,8 +48,14 @@ def main():
                     continue
                 jobs.append((seg["id"], frame, dst))
     print(f"{len(jobs)} stills to render", flush=True)
+    if jobs:
+        r = subprocess.run([str(REMOTION), "bundle", "--out-dir", "bundle",
+                            "--bundle-cache", "--log", "error"],
+                           cwd=PILOT, capture_output=True, text=True)
+        if r.returncode != 0:
+            print("bundle FAILED:", r.stderr[-400:]); return 1
     fails = []
-    with ThreadPoolExecutor(max_workers=1) as ex:
+    with ThreadPoolExecutor(max_workers=3) as ex:
         for i, err in enumerate(ex.map(run, jobs), 1):
             if err:
                 fails.append(err)
