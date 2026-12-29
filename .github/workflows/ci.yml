@@ -207,6 +207,7 @@ jobs:
             face_cache_tests \
             fix3_measurer_negative_tests \
             fix3_packager_negative_tests \
+            render_serve_url_tests \
             fix3_wordsync_negative_tests \
             fixbuild_adjacency_negative_tests \
             fixbuild_f_negative_tests \
@@ -260,7 +261,10 @@ jobs:
       - name: Acceptance command (K15 — TOOLCHAIN/run.py test)
         run: python3 -B TOOLCHAIN/run.py test --out acceptance-report.json
       - name: Skipped-test ceiling
-        if: always()
+        # F3 (2026-12-28): success() not always() — when an
+        # earlier step failed, the acceptance report is missing
+        # and this step only re-reported that same failure.
+        if: success()
         run: |
           python3 - <<'EOF'
           import json, os

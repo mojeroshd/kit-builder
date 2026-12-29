@@ -481,6 +481,14 @@ jobs:
           mkdir -p out/batch
           CPUS="$(nproc)"
           N="$(jq 'length' <<<"$CHUNKS_JSON")"
+          # F2 (2026-12-28): bundle ONCE per job, then every
+          # worker renders from that bundle (--serve-url). Four
+          # workers each running `remotion bundle` in the same
+          # project raced on one webpack cache ("EISDIR:
+          # illegal operation on a directory", KB e28/e32).
+          python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
+            --project inputs/project --out out/bundle-job \
+            --bundle-only out/bundle
           PIDS=()
           for ((i = 0; i < N; i++)); do
             SEGMENT="$(jq -r ".[$i].segment" <<<"$CHUNKS_JSON")"
@@ -491,6 +499,7 @@ jobs:
                   --chunk-frames "$CHUNK_FRAMES"
                   --chunk "$SEGMENT:$START-$END"
                   --chunk-out "out/batch/$PADDED.mp4"
+                  --serve-url out/bundle
                   --record "out/batch/timing-chunk-$PADDED.json")
             taskset -c "$((i % CPUS))" \
               python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
