@@ -54,7 +54,7 @@
     },
     "card": {
      "title": "LEFT TO DIE",
-     "subline": "LEHMAN BROTHERS \u00b7 15 SEPTEMBER 2008",
+     "subline": "LEHMAN \u00b7 15 SEPTEMBER 2008",
      "reveal": [
       0.1,
       0.8
@@ -579,10 +579,10 @@
     },
     "card": {
      "title": "CONSERVATORSHIP",
-     "subline": "FANNIE MAE AND FREDDIE MAC \u00b7 7 SEPTEMBER",
+     "subline": "FANNIE AND FREDDIE \u00b7 7 SEP",
      "reveal": [
-      0.1,
-      0.8
+      0.8,
+      1.1
      ],
      "out": 9.24
     }
@@ -1383,8 +1383,8 @@
     "caption": {
      "text": "THE NEXT DAY",
      "reveal": [
-      0.1,
-      0.5
+      0.8,
+      1.1
      ],
      "out": 9.16
     }
@@ -1473,7 +1473,7 @@
     },
     "card": {
      "title": "COLLATERAL CALLED",
-     "subline": "DOWNGRADE \u00b7 CASH DEMANDED AT ONCE",
+     "subline": "DOWNGRADE \u00b7 CASH DEMANDED",
      "reveal": [
       0.1,
       0.8
@@ -1971,8 +1971,8 @@
     "caption": {
      "text": "THE HOUSE SAYS NO",
      "reveal": [
-      0.1,
-      0.5
+      0.8,
+      1.1
      ],
      "out": 10.1
     }
@@ -2385,8 +2385,8 @@
      "title": "PRIVATE PROFITS",
      "subline": "PUBLIC BALANCE SHEET",
      "reveal": [
-      0.1,
-      0.8
+      0.8,
+      1.1
      ],
      "out": 9.84
     }
@@ -2395,7 +2395,12 @@
    "asset": {
     "file": "e34-aig-protester.jpg"
    },
-   "credit": "David Shankbone"
+   "credit": "David Shankbone",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
   },
   {
    "shot_id": "E34_45",
@@ -2483,11 +2488,6 @@
      ],
      "out": 16.86
     }
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.6,
-    "dir": "left"
    }
   },
   {

@@ -1,0 +1,23 @@
+{
+ "schema": "timeledger.thumbnail-proof.v1",
+ "producer": "thumbnail_contract.py proof",
+ "image_file": "thumbnail-interim.jpg",
+ "image_sha256": "90318ecfbfc05f599926e2109704ca030eb7211283b1900cb8a48a6cb62008c7",
+ "format": "JPEG",
+ "width": 1280,
+ "height": 720,
+ "bytes": 350984,
+ "prompt": "YouTube Thumbnail, Lehman Brothers headquarters tower at night September 2008, employees leaving with cardboard boxes, AIG tower lit behind, bold empty space left for text, 16:9",
+ "title": "Washington Let Lehman Die. Then It Saved AIG in a Day",
+ "thumbnail_text": "LEFT TO DIE",
+ "mobile_previews": {
+  "320x180": {
+   "file": "thumbnail-interim-preview-320x180.png",
+   "sha256": "d62537ef6554627c0897b730e609b70167f19f696dac91b8643bd635131dd4d3"
+  },
+  "160x90": {
+   "file": "thumbnail-interim-preview-160x90.png",
+   "sha256": "6a2e57711ed046ffe863a32de21ba57582f70be651b6eee575798424d0f7ad0c"
+  }
+ }
+}

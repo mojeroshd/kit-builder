@@ -62,7 +62,7 @@ def prep(local):
 
 P=[]
 def add(a,b,t,asset=None,**spec): P.append((a,b,t,asset,spec))
-add(1,2,"PhotoCard","e34-lehman-20080915.jpg",title="LEFT TO DIE",sub="LEHMAN BROTHERS · 15 SEPTEMBER 2008")
+add(1,2,"PhotoCard","e34-lehman-20080915.jpg",title="LEFT TO DIE",sub="LEHMAN · 15 SEPTEMBER 2008")
 add(3,4,"PhotoCard","e34-aig-hq.jpg",title="SAVED IN A DAY",sub="AIG · $85 BILLION COMMITTED",claim="C02")
 add(5,7,"KineticStatement","e34-lower-manhattan-night.jpg",statement="DIFFERENT WAYS TO MATTER",layout="web",nodes=[("LEHMAN MATTERED","ENORMOUSLY"),("SYSTEM SHOOK","WHOLE SYSTEM"),("AIG PROMISES","WOVEN INTO BANKS")],anchors=[(5,"mattered"),(6,"shook"),(7,"promises")],title="DIFFERENT WAYS")
 add(8,9,"PhotoCard","e34-wallst-sign.jpg",title="FOLLOW THE MONEY",sub="FROM FIRST RESCUE TO REPAYMENT")
@@ -71,7 +71,7 @@ add(12,13,"PhotoCard","e34-nyfed.jpg",title="EMERGENCY CREDIT",sub="FEDERAL RESE
 add(14,15,"MoneyFlow2","e34-jpm-383.jpg",title="MAIDEN LANE · BEAR ASSETS",source="Federal Reserve",sources=[("NEW YORK FED",29,"$29B","C03"),("JPMORGAN FIRST LOSS",1,"$1B","C03")],target=("MAIDEN LANE",30,"$30B","C03"))
 add(16,17,"PhotoCard","e34-bear-383.jpg",title="THE FIRM DIED",sub="CREDITORS PROTECTED")
 add(18,19,"QuoteCard",None,quote="the firm could die, but the web around it would be held together",attribution="THE BEAR PATTERN · MARCH 2008",sync=(18,"firm"))
-add(20,21,"PhotoCard","e34-fannie-hq.jpg",title="CONSERVATORSHIP",sub="FANNIE MAE AND FREDDIE MAC · 7 SEPTEMBER")
+add(20,21,"PhotoCard","e34-fannie-hq.jpg",title="CONSERVATORSHIP",sub="FANNIE AND FREDDIE · 7 SEP")
 add(22,23,"NumberCard2","e34-treasury.jpg",value="$100B",claim="C04",label="BILLION TO EACH",caption="COMMITTED TO EACH",sync=(22,"hundred"))
 add(24,25,"PhotoCard","e34-one-wall.jpg",title="ONE WEEK LATER",sub="LEHMAN RUNNING OUT OF CASH")
 add(26,27,"KineticStatement","e34-60-wall.jpg",statement="NO SAFETY NET",layout="chain",nodes=[("NO CHARTER","NO PUBLIC GUARANTEE"),("NO GUARANTEE","NO EXPLICIT BACKSTOP"),("NO BUYER","NOT TAKEN WHOLE")],anchors=[(26,"charter"),(26,"guarantee"),(27,"buyer")],title="NO SAFETY NET")
@@ -87,7 +87,7 @@ add(46,47,"NumberCard2","e34-nyse-facade.jpg",value="504",claim="C06",label="POI
 add(48,49,"QuoteCard","e34-nyse.jpg",quote="it broke the buck, its share value falling below one dollar",attribution="RESERVE PRIMARY FUND · 16 SEPTEMBER 2008",sync=(48,"broke"))
 add(50,51,"PhotoCard","e34-aig-dusk.jpg",title="THE NEXT DAY",sub="AIG · A DIFFERENT FAILURE")
 add(52,54,"AreaCompare",None,title="AIG CREDIT PROTECTION",source="Financial Crisis Inquiry Commission",before=("OVER $400B COVER",400,"$400B","C08"),after=("MORTGAGE CDOS",78,"$78B","C08"))
-add(55,56,"PhotoCard","e34-aig-la.jpg",title="COLLATERAL CALLED",sub="DOWNGRADE · CASH DEMANDED AT ONCE")
+add(55,56,"PhotoCard","e34-aig-la.jpg",title="COLLATERAL CALLED",sub="DOWNGRADE · CASH DEMANDED")
 add(57,58,"MapShot","e34-map-usa.jpg",label="BANKS IN AMERICA AND EUROPE",points=[[0.86,0.34],[0.72,0.42],[0.55,0.48],[0.38,0.44]])
 add(59,60,"PhotoCard","e34-bofa.jpg",title="PANIC SPREADS",sub="AIG THREATENED THE SYSTEM")
 add(61,63,"NumberCard2","e34-geithner.jpg",value="$85B",claim="C02",label="BILLION DOLLARS",caption="AIG LOAN · 16 SEPTEMBER",sync=(61,"eighty-five"))
@@ -294,7 +294,17 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
                            "target":{"label":spec["target"][0],"value":spec["target"][1],"valueText":spec["target"][2],"claim":spec["target"][3]},
                            "reveal":[0.1,round(min(4.5,dur-2.3),2)],"out":dur},"source":spec["source"],
                    "title":{"text":spec["title"],"reveal":[0.1,0.4],"out":dur}})
-    if i in (10,24,36,46): shot["transition_in"]={"kind":"dissolve" if i%2==0 else "wipe","dur_s":0.6,"dir":"left"}
+    if i in (10,24,36,44):
+        shot["transition_in"]={"kind":"dissolve","dur_s":0.6,"dir":"left"}
+        def _delay(o):
+            if isinstance(o,dict):
+                r=o.get("reveal")
+                if isinstance(r,list) and len(r)==2 and isinstance(r[0],(int,float)) and r[0]<0.8:
+                    o["reveal"]=[0.8,round(max(r[1],1.1),2)]
+                for v in o.values(): _delay(v)
+            elif isinstance(o,list):
+                for v in o: _delay(v)
+        _delay(pr)
     if i in (1,2): pr["camera_path"]={"keys":[{"at":0.0,"scale":1.05,"x":-1.5,"y":0},{"at":round(dur*0.6,2),"scale":1.18,"x":1.5,"y":-1},{"at":round(dur-0.1,2),"scale":1.12,"x":0,"y":0}]}
     if i==28: pr["parallax"]={"layers":[{"file":"e34-bofa-l0.png","depth":0},{"file":"e34-bofa-l1.png","depth":1}],"move":"push","amount":0.7}
     shots.append(shot)
