@@ -1,0 +1,11 @@
+# E34 Render #1 record
+- run: 52562098401 (plan + 6 chunk batches success; join gate still running at local assembly, E32/E33 pattern)
+- inputs: render-inputs-e34-r1 prerelease, zip sha256 d94cbeb8ae471dc2129ebf9d55fa37566d108b4b8fc059e7e8dd8a5036fc29c9
+- fix commit: 5f8c22e4
+- preflight: PASS exit 0 (validator/layout/geometry/word-sync/face-overlap/zoom/endcard PASS; advisory spec-parity 5 NumberCard captions, window first_reveal)
+- narration: P1 unchanged + P2c 300.14s (closest clean of P2b 283.55/P2c 300.14/P2d 285.64; ASR evening/signing/Fannie/paid out, no lighting/Fanmy/dispersed, no prompt leak)
+- master 571.22s, mix 576.22s REL -14.00 LUFS -14.68 TP -1.6
+- final: runtime/e34/render/final-r1/e34-r1.mp4 sha256 26fb4fd56a3261ec0324d57660118c9b2036afc988f981bead8dd7676d582250 duration 576.22s
+- proxy halves split 288.11s: half1 288.13s sha256 b3c264ca6f62f60d33850c3bbe135d50551e59b73f3eef8b4b5b8d4b0c3bceae; half2 288.11s sha256 4c02cea4ae04b42b2388f1cdd18491ba42ae08f55d3492054b647164f5dba576
+- fixes verified in stills + final frames: AIG evening line; Atlantic map America-Europe; 2007 skyline no One WTC (parallax); RevBilly no Madoff; foreclosure-sign homeowners; PROGRAM; 31x TO ONE; duplicate-billion labels removed; Dow 26 SEP 11,143 peak before 29 SEP; catalogue queue SOCIAL SECURITY = EndCard; photo 28/53=52.8%, Kinetic 3, transitions E34_10/24/36/44, camera_path E34_02, DocPage bands E34_38 pan-zoom/E34_39 push-in, assetless QuoteCard E34_09
+- disclosures: E34_53 Bush low-res replaced with Geithner portrait; E34_01 cropped to reporter; DocPage E34_39 caption shortened SECTION 115; E34_29 label DOLLARS; Dow axis zero-anchored so line near-flat but 26 Sep peak labelled; Flow thumbnail still owed; no upload
