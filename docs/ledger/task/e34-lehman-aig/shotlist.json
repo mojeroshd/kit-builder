@@ -1,0 +1,2817 @@
+{
+ "episode": "E34",
+ "fps": 30,
+ "director_pass": {
+  "chapters": [
+   {
+    "title": "The hook",
+    "question": "What happens when prices are forbidden to move?",
+    "hero_shot": "E34_01"
+   },
+   {
+    "title": "The squeeze",
+    "question": "Why did shelves empty?",
+    "hero_shot": "E34_33"
+   },
+   {
+    "title": "The ledger",
+    "question": "What did the freeze prove?",
+    "hero_shot": "E34_51"
+   }
+  ],
+  "seam": {
+   "shot_id": "E34_23",
+   "hold_s": 1.42
+  }
+ },
+ "timing_status": "master 568.09s; seam 267.46-268.88s; silent EndCard after last spoken word",
+ "shots": [
+  {
+   "shot_id": "E34_01",
+   "start": 0.0,
+   "end": 12.02,
+   "duration_s": 12.02,
+   "narration": {
+    "cue_id": "E34_001",
+    "cue_ids": [
+     "E34_001",
+     "E34_002"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "LEFT TO DIE",
+     "subline": "LEHMAN BROTHERS \u00b7 15 SEPTEMBER 2008",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 12.02
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 7.21,
+       "scale": 1.18,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 11.92,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "e34-lehman-20080915",
+   "asset": {
+    "file": "e34-lehman-20080915.jpg"
+   },
+   "credit": "Robert Scoble"
+  },
+  {
+   "shot_id": "E34_02",
+   "start": 12.02,
+   "end": 21.98,
+   "duration_s": 9.96,
+   "narration": {
+    "cue_id": "E34_003",
+    "cue_ids": [
+     "E34_003",
+     "E34_004"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "SAVED IN A DAY",
+     "subline": "AIG \u00b7 $85 BILLION COMMITTED",
+     "claim": "C02",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.96
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 5.98,
+       "scale": 1.18,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 9.86,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "e34-aig-hq",
+   "asset": {
+    "file": "e34-aig-hq.jpg"
+   },
+   "credit": "Marc Bryan-Brown"
+  },
+  {
+   "shot_id": "E34_03",
+   "start": 21.98,
+   "end": 35.3,
+   "duration_s": 13.32,
+   "narration": {
+    "cue_id": "E34_005",
+    "cue_ids": [
+     "E34_005",
+     "E34_006",
+     "E34_007"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "DIFFERENT WAYS TO MATTER",
+     "groups": [
+      {
+       "text": "DIFFERENT WAYS TO MATTER",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.5
+     ],
+     "out": 13.32,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "diagram": {
+     "layout": "web",
+     "title": "DIFFERENT WAYS",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "LEHMAN MATTERED",
+       "sub": "ENORMOUSLY",
+       "icon": "bank"
+      },
+      {
+       "text": "SYSTEM SHOOK",
+       "sub": "WHOLE SYSTEM",
+       "icon": "bank"
+      },
+      {
+       "text": "AIG PROMISES",
+       "sub": "WOVEN INTO BANKS",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      1.86,
+      5.98,
+      10.14
+     ],
+     "step_anchors": [
+      {
+       "cue": "E34_005",
+       "word": "mattered",
+       "onset_s": 1.86
+      },
+      {
+       "cue": "E34_006",
+       "word": "shook",
+       "onset_s": 5.98
+      },
+      {
+       "cue": "E34_007",
+       "word": "promises",
+       "onset_s": 10.14
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 5.98
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 10.14
+      }
+     ],
+     "out": 13.32
+    }
+   },
+   "asset_id": "e34-lower-manhattan-night",
+   "asset": {
+    "file": "e34-lower-manhattan-night.jpg"
+   },
+   "credit": "Hu Totya"
+  },
+  {
+   "shot_id": "E34_04",
+   "start": 35.3,
+   "end": 44.76,
+   "duration_s": 9.46,
+   "narration": {
+    "cue_id": "E34_008",
+    "cue_ids": [
+     "E34_008",
+     "E34_009"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "FOLLOW THE MONEY",
+     "subline": "FROM FIRST RESCUE TO REPAYMENT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.46
+    }
+   },
+   "asset_id": "e34-wallst-sign",
+   "asset": {
+    "file": "e34-wallst-sign.jpg"
+   },
+   "credit": "Vlad Lazarenko"
+  },
+  {
+   "shot_id": "E34_05",
+   "start": 44.76,
+   "end": 58.28,
+   "duration_s": 13.52,
+   "narration": {
+    "cue_id": "E34_010",
+    "cue_ids": [
+     "E34_010",
+     "E34_011"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "NEARLY $400B IN ASSETS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 13.52
+    },
+    "value": {
+     "text": "$400B",
+     "claim": "C03",
+     "reveal": [
+      4.16,
+      4.36
+     ],
+     "out": 13.52,
+     "sync": {
+      "cue": "E34_010",
+      "word": "nearly"
+     }
+    },
+    "label": {
+     "text": "NEARLY $400B IN ASSETS",
+     "reveal": [
+      4.21,
+      4.41
+     ],
+     "out": 13.52
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   },
+   "asset_id": "e34-bear-sign",
+   "asset": {
+    "file": "e34-bear-sign.jpg"
+   },
+   "credit": "The original uploader was David Shankbone at Eng"
+  },
+  {
+   "shot_id": "E34_06",
+   "start": 58.28,
+   "end": 71.47,
+   "duration_s": 13.19,
+   "narration": {
+    "cue_id": "E34_012",
+    "cue_ids": [
+     "E34_012",
+     "E34_013"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "EMERGENCY CREDIT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 13.19
+    }
+   },
+   "asset_id": "e34-nyfed",
+   "asset": {
+    "file": "e34-nyfed.jpg"
+   },
+   "credit": "Beyond My Ken"
+  },
+  {
+   "shot_id": "E34_07",
+   "start": 71.47,
+   "end": 84.59,
+   "duration_s": 13.12,
+   "narration": {
+    "cue_id": "E34_014",
+    "cue_ids": [
+     "E34_014",
+     "E34_015"
+    ]
+   },
+   "template": "MoneyFlow2",
+   "props": {
+    "flow": {
+     "sources": [
+      {
+       "label": "NEW YORK FED",
+       "value": 29,
+       "valueText": "$29B",
+       "claim": "C03"
+      },
+      {
+       "label": "JPMORGAN FIRST LOSS",
+       "value": 1,
+       "valueText": "$1B",
+       "claim": "C03"
+      }
+     ],
+     "target": {
+      "label": "MAIDEN LANE",
+      "value": 30,
+      "valueText": "$30B",
+      "claim": "C03"
+     },
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 13.12
+    },
+    "source": "Federal Reserve",
+    "title": {
+     "text": "MAIDEN LANE \u00b7 BEAR ASSETS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 13.12
+    }
+   },
+   "asset_id": "e34-jpm-383",
+   "asset": {
+    "file": "e34-jpm-383.jpg"
+   }
+  },
+  {
+   "shot_id": "E34_08",
+   "start": 84.59,
+   "end": 92.91,
+   "duration_s": 8.32,
+   "narration": {
+    "cue_id": "E34_016",
+    "cue_ids": [
+     "E34_016",
+     "E34_017"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "THE FIRM DIED",
+     "subline": "CREDITORS PROTECTED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.32
+    }
+   },
+   "asset_id": "e34-bear-383",
+   "asset": {
+    "file": "e34-bear-383.jpg"
+   },
+   "credit": "CC BY-SA 2.0"
+  },
+  {
+   "shot_id": "E34_09",
+   "start": 92.91,
+   "end": 103.19,
+   "duration_s": 10.28,
+   "narration": {
+    "cue_id": "E34_018",
+    "cue_ids": [
+     "E34_018",
+     "E34_019"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "THE BEAR PATTERN",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.28
+    },
+    "quote": {
+     "text": "the firm could die, but the web around it would be held together",
+     "zone": "lower",
+     "reveal": [
+      2.263,
+      2.66
+     ],
+     "out": 10.28
+    },
+    "attribution": {
+     "text": "THE BEAR PATTERN \u00b7 MARCH 2008",
+     "reveal": [
+      2.263,
+      2.66
+     ],
+     "out": 10.28
+    }
+   }
+  },
+  {
+   "shot_id": "E34_10",
+   "start": 103.19,
+   "end": 112.43,
+   "duration_s": 9.24,
+   "narration": {
+    "cue_id": "E34_020",
+    "cue_ids": [
+     "E34_020",
+     "E34_021"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "CONSERVATORSHIP",
+     "subline": "FANNIE MAE AND FREDDIE MAC \u00b7 7 SEPTEMBER",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.24
+    }
+   },
+   "asset_id": "e34-fannie-hq",
+   "asset": {
+    "file": "e34-fannie-hq.jpg"
+   },
+   "credit": "User:AgnosticPreachersKid",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E34_11",
+   "start": 112.43,
+   "end": 126.37,
+   "duration_s": 13.94,
+   "narration": {
+    "cue_id": "E34_022",
+    "cue_ids": [
+     "E34_022",
+     "E34_023"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "COMMITTED TO EACH",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 13.94
+    },
+    "value": {
+     "text": "$100B",
+     "claim": "C04",
+     "reveal": [
+      2.643,
+      2.84
+     ],
+     "out": 13.94,
+     "sync": {
+      "cue": "E34_022",
+      "word": "hundred"
+     }
+    },
+    "label": {
+     "text": "BILLION TO EACH",
+     "reveal": [
+      2.6929999999999996,
+      2.89
+     ],
+     "out": 13.94
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   },
+   "asset_id": "e34-treasury",
+   "asset": {
+    "file": "e34-treasury.jpg"
+   },
+   "credit": "Carol M. Highsmith"
+  },
+  {
+   "shot_id": "E34_12",
+   "start": 126.37,
+   "end": 135.87,
+   "duration_s": 9.5,
+   "narration": {
+    "cue_id": "E34_024",
+    "cue_ids": [
+     "E34_024",
+     "E34_025"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "ONE WEEK LATER",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.5
+    }
+   },
+   "asset_id": "e34-one-wall",
+   "asset": {
+    "file": "e34-one-wall.jpg"
+   },
+   "credit": "Jim in Times Square"
+  },
+  {
+   "shot_id": "E34_13",
+   "start": 135.87,
+   "end": 144.87,
+   "duration_s": 9.0,
+   "narration": {
+    "cue_id": "E34_026",
+    "cue_ids": [
+     "E34_026",
+     "E34_027"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NO SAFETY NET",
+     "groups": [
+      {
+       "text": "NO SAFETY NET",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.5
+     ],
+     "out": 9.0,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "NO SAFETY NET",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "NO CHARTER",
+       "sub": "NO PUBLIC GUARANTEE",
+       "icon": "bank"
+      },
+      {
+       "text": "NO GUARANTEE",
+       "sub": "NO EXPLICIT BACKSTOP",
+       "icon": "bank"
+      },
+      {
+       "text": "NO BUYER",
+       "sub": "NOT TAKEN WHOLE",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      2.197,
+      4.037,
+      6.837
+     ],
+     "step_anchors": [
+      {
+       "cue": "E34_026",
+       "word": "charter",
+       "onset_s": 2.197
+      },
+      {
+       "cue": "E34_026",
+       "word": "guarantee",
+       "onset_s": 4.037
+      },
+      {
+       "cue": "E34_027",
+       "word": "buyer",
+       "onset_s": 6.837
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.037
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.837
+      }
+     ],
+     "out": 9.0
+    }
+   },
+   "asset_id": "e34-60-wall",
+   "asset": {
+    "file": "e34-60-wall.jpg"
+   },
+   "credit": "Mike Roberts from New York City, USA"
+  },
+  {
+   "shot_id": "E34_14",
+   "start": 144.87,
+   "end": 153.07,
+   "duration_s": 8.2,
+   "narration": {
+    "cue_id": "E34_028",
+    "cue_ids": [
+     "E34_028",
+     "E34_029"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "BUILT IN THE BOOM",
+     "subline": "EXCESSIVE RISK \u00b7 HIGH LEVERAGE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.2
+    }
+   },
+   "asset_id": "e34-lehman-hq",
+   "asset": {
+    "file": "e34-lehman-hq.jpg"
+   },
+   "credit": "David Shankbone"
+  },
+  {
+   "shot_id": "E34_15",
+   "start": 153.07,
+   "end": 159.91,
+   "duration_s": 6.84,
+   "narration": {
+    "cue_id": "E34_030",
+    "cue_ids": [
+     "E34_030"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "ASSETS",
+      "value": 700,
+      "valueText": "$700B",
+      "claim": "C05"
+     },
+     "after": {
+      "label": "EQUITY",
+      "value": 25,
+      "valueText": "$25B",
+      "claim": "C05"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.84
+    },
+    "source": "Valukas examiner report",
+    "title": {
+     "text": "LEHMAN \u00b7 ASSETS VS EQUITY",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.84
+    }
+   }
+  },
+  {
+   "shot_id": "E34_16",
+   "start": 159.91,
+   "end": 172.55,
+   "duration_s": 12.64,
+   "narration": {
+    "cue_id": "E34_031",
+    "cue_ids": [
+     "E34_031",
+     "E34_032"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "REPORTED LEVERAGE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.64
+    },
+    "value": {
+     "text": "31",
+     "claim": "C05",
+     "reveal": [
+      5.677,
+      5.88
+     ],
+     "out": 12.64,
+     "sync": {
+      "cue": "E34_031",
+      "word": "thirty-one"
+     }
+    },
+    "label": {
+     "text": "TO 1 \u00b7 FEW PERCENT FALL",
+     "reveal": [
+      7.517,
+      7.72
+     ],
+     "out": 12.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   },
+   "asset_id": "e34-one-liberty",
+   "asset": {
+    "file": "e34-one-liberty.jpg"
+   },
+   "credit": "josh jackson"
+  },
+  {
+   "shot_id": "E34_17",
+   "start": 172.55,
+   "end": 194.03,
+   "duration_s": 21.48,
+   "narration": {
+    "cue_id": "E34_033",
+    "cue_ids": [
+     "E34_033",
+     "E34_034",
+     "E34_035",
+     "E34_036"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "REPO 105",
+     "groups": [
+      {
+       "text": "REPO 105",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.5
+     ],
+     "out": 21.48,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "diagram": {
+     "layout": "loop",
+     "title": "REPO 105",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "TRANSFERRED SECURITIES",
+       "sub": "105% OF CASH",
+       "icon": "bank"
+      },
+      {
+       "text": "BOOKED AS SALE",
+       "sub": "NOT A LOAN",
+       "icon": "bank"
+      },
+      {
+       "text": "LEVERAGE SMALLER",
+       "sub": "NOT SAFER",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      4.457,
+      9.637,
+      18.497
+     ],
+     "step_anchors": [
+      {
+       "cue": "E34_034",
+       "word": "transferred",
+       "onset_s": 4.457
+      },
+      {
+       "cue": "E34_034",
+       "word": "sale",
+       "onset_s": 9.637
+      },
+      {
+       "cue": "E34_036",
+       "word": "smaller",
+       "onset_s": 18.497
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 9.637
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 18.497
+      },
+      {
+       "from": 2,
+       "to": 0,
+       "at": 18.497,
+       "fray": 18.497
+      }
+     ],
+     "out": 21.48
+    }
+   },
+   "asset_id": "e34-trinity",
+   "asset": {
+    "file": "e34-trinity.jpg"
+   },
+   "credit": "Gryffindor"
+  },
+  {
+   "shot_id": "E34_18",
+   "start": 194.03,
+   "end": 204.34,
+   "duration_s": 10.31,
+   "narration": {
+    "cue_id": "E34_037",
+    "cue_ids": [
+     "E34_037",
+     "E34_038"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "THE WEEKEND HUNT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.31
+    }
+   },
+   "asset_id": "e34-federal-hall",
+   "asset": {
+    "file": "e34-federal-hall.jpg"
+   },
+   "credit": "MusikAnimal"
+  },
+  {
+   "shot_id": "E34_19",
+   "start": 204.34,
+   "end": 218.54,
+   "duration_s": 14.2,
+   "narration": {
+    "cue_id": "E34_039",
+    "cue_ids": [
+     "E34_039",
+     "E34_040"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "NO PUBLIC CUSHION",
+     "subline": "TREASURY SECRETARY HENRY PAULSON",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 14.2
+    }
+   },
+   "asset_id": "e34-paulson",
+   "asset": {
+    "file": "e34-paulson.jpg"
+   },
+   "credit": "Treasury Department"
+  },
+  {
+   "shot_id": "E34_20",
+   "start": 218.54,
+   "end": 230.14,
+   "duration_s": 11.6,
+   "narration": {
+    "cue_id": "E34_041",
+    "cue_ids": [
+     "E34_041",
+     "E34_042"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "COLLATERAL DOUBTED",
+     "subline": "THE FEDERAL RESERVE BOUNDARY",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.6
+    }
+   },
+   "asset_id": "e34-eccles",
+   "asset": {
+    "file": "e34-eccles.jpg"
+   },
+   "credit": "AgnosticPreachersKid"
+  },
+  {
+   "shot_id": "E34_21",
+   "start": 230.14,
+   "end": 246.26,
+   "duration_s": 16.12,
+   "narration": {
+    "cue_id": "E34_043",
+    "cue_ids": [
+     "E34_043",
+     "E34_044",
+     "E34_045"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "LEHMAN AT FILING",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 16.12
+    },
+    "value": {
+     "text": "$639B",
+     "claim": "C01",
+     "reveal": [
+      7.18,
+      7.38
+     ],
+     "out": 16.12,
+     "sync": {
+      "cue": "E34_044",
+      "word": "six"
+     }
+    },
+    "label": {
+     "text": "ASSETS AND DEBT",
+     "reveal": [
+      8.4,
+      8.6
+     ],
+     "out": 16.12
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   },
+   "asset_id": "e34-capitol-dusk",
+   "asset": {
+    "file": "e34-capitol-dusk.jpg"
+   },
+   "credit": "Martin Falbisoner"
+  },
+  {
+   "shot_id": "E34_22",
+   "start": 246.26,
+   "end": 254.5,
+   "duration_s": 8.24,
+   "narration": {
+    "cue_id": "E34_046",
+    "cue_ids": [
+     "E34_046",
+     "E34_047"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "DOW JONES \u00b7 15 SEPTEMBER",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.24
+    },
+    "value": {
+     "text": "504",
+     "claim": "C06",
+     "reveal": [
+      0.92,
+      1.12
+     ],
+     "out": 8.24,
+     "sync": {
+      "cue": "E34_046",
+      "word": "five"
+     }
+    },
+    "label": {
+     "text": "POINTS DOWN THAT DAY",
+     "reveal": [
+      1.7,
+      1.9
+     ],
+     "out": 8.24
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   },
+   "asset_id": "e34-nyse-facade",
+   "asset": {
+    "file": "e34-nyse-facade.jpg"
+   },
+   "credit": "Jeffrey Zeldman from Manhattan, USA"
+  },
+  {
+   "shot_id": "E34_23",
+   "start": 254.5,
+   "end": 268.88,
+   "duration_s": 14.38,
+   "narration": {
+    "cue_id": "E34_048",
+    "cue_ids": [
+     "E34_048",
+     "E34_049"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "it broke the buck, its share value falling below one dollar",
+     "zone": "lower",
+     "reveal": [
+      1.8,
+      2.2
+     ],
+     "out": 14.38
+    },
+    "attribution": {
+     "text": "RESERVE PRIMARY FUND \u00b7 16 SEPTEMBER 2008",
+     "reveal": [
+      1.8,
+      2.2
+     ],
+     "out": 14.38
+    }
+   },
+   "asset_id": "e34-nyse",
+   "asset": {
+    "file": "e34-nyse.jpg"
+   },
+   "credit": "Arnoldius"
+  },
+  {
+   "shot_id": "E34_24",
+   "start": 268.88,
+   "end": 278.04,
+   "duration_s": 9.16,
+   "narration": {
+    "cue_id": "E34_050",
+    "cue_ids": [
+     "E34_050",
+     "E34_051"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "THE NEXT DAY",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.16
+    }
+   },
+   "asset_id": "e34-aig-dusk",
+   "asset": {
+    "file": "e34-aig-dusk.jpg"
+   },
+   "credit": "https://www.flickr.com/people/epicharmus/",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E34_25",
+   "start": 278.04,
+   "end": 296.24,
+   "duration_s": 18.2,
+   "narration": {
+    "cue_id": "E34_052",
+    "cue_ids": [
+     "E34_052",
+     "E34_053",
+     "E34_054"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "OVER $400B COVER",
+      "value": 400,
+      "valueText": "$400B",
+      "claim": "C08"
+     },
+     "after": {
+      "label": "MORTGAGE CDOS",
+      "value": 78,
+      "valueText": "$78B",
+      "claim": "C08"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 18.2
+    },
+    "source": "Financial Crisis Inquiry Commission",
+    "title": {
+     "text": "AIG CREDIT PROTECTION",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 18.2
+    }
+   }
+  },
+  {
+   "shot_id": "E34_26",
+   "start": 296.24,
+   "end": 308.32,
+   "duration_s": 12.08,
+   "narration": {
+    "cue_id": "E34_055",
+    "cue_ids": [
+     "E34_055",
+     "E34_056"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "COLLATERAL CALLED",
+     "subline": "DOWNGRADE \u00b7 CASH DEMANDED AT ONCE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 12.08
+    }
+   },
+   "asset_id": "e34-aig-la",
+   "asset": {
+    "file": "e34-aig-la.jpg"
+   },
+   "credit": "HanSangYoon"
+  },
+  {
+   "shot_id": "E34_27",
+   "start": 308.32,
+   "end": 318.86,
+   "duration_s": 10.54,
+   "narration": {
+    "cue_id": "E34_057",
+    "cue_ids": [
+     "E34_057",
+     "E34_058"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "label": {
+     "text": "BANKS IN AMERICA AND EUROPE",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 10.54
+    },
+    "path": {
+     "points": [
+      [
+       0.86,
+       0.34
+      ],
+      [
+       0.72,
+       0.42
+      ],
+      [
+       0.55,
+       0.48
+      ],
+      [
+       0.38,
+       0.44
+      ]
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 10.54
+    },
+    "pathWindow": {
+     "reveal": [
+      0.05,
+      7.38
+     ],
+     "out": 10.54
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   },
+   "asset_id": "e34-map-usa",
+   "asset": {
+    "file": "e34-map-usa.jpg"
+   },
+   "credit": "Wikimedia Commons contributors"
+  },
+  {
+   "shot_id": "E34_28",
+   "start": 318.86,
+   "end": 326.84,
+   "duration_s": 7.98,
+   "narration": {
+    "cue_id": "E34_059",
+    "cue_ids": [
+     "E34_059",
+     "E34_060"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "PANIC SPREADS",
+     "subline": "AIG THREATENED THE SYSTEM",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.98
+    },
+    "parallax": {
+     "layers": [
+      {
+       "file": "e34-bofa-l0.png",
+       "depth": 0
+      },
+      {
+       "file": "e34-bofa-l1.png",
+       "depth": 1
+      }
+     ],
+     "move": "push",
+     "amount": 0.7
+    }
+   },
+   "asset_id": "e34-bofa",
+   "asset": {
+    "file": "e34-bofa.jpg"
+   },
+   "credit": "Anthony Quintano / Flickr"
+  },
+  {
+   "shot_id": "E34_29",
+   "start": 326.84,
+   "end": 344.62,
+   "duration_s": 17.78,
+   "narration": {
+    "cue_id": "E34_061",
+    "cue_ids": [
+     "E34_061",
+     "E34_062",
+     "E34_063"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "AIG LOAN \u00b7 16 SEPTEMBER",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 17.78
+    },
+    "value": {
+     "text": "$85B",
+     "claim": "C02",
+     "reveal": [
+      3.92,
+      4.12
+     ],
+     "out": 17.78,
+     "sync": {
+      "cue": "E34_061",
+      "word": "eighty-five"
+     }
+    },
+    "label": {
+     "text": "BILLION DOLLARS",
+     "reveal": [
+      3.9699999999999998,
+      4.17
+     ],
+     "out": 17.78
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   },
+   "asset_id": "e34-geithner",
+   "asset": {
+    "file": "e34-geithner.jpg"
+   },
+   "credit": "United States Treasury Department"
+  },
+  {
+   "shot_id": "E34_30",
+   "start": 344.62,
+   "end": 353.54,
+   "duration_s": 8.92,
+   "narration": {
+    "cue_id": "E34_064",
+    "cue_ids": [
+     "E34_064",
+     "E34_065"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "a rescue of the system through AIG, not a reward written to its owners",
+     "zone": "lower",
+     "reveal": [
+      0.421,
+      0.82
+     ],
+     "out": 8.92
+    },
+    "attribution": {
+     "text": "WASHINGTON \u00b7 16 SEPTEMBER 2008",
+     "reveal": [
+      0.421,
+      0.82
+     ],
+     "out": 8.92
+    }
+   },
+   "asset_id": "e34-whitehouse",
+   "asset": {
+    "file": "e34-whitehouse.jpg"
+   },
+   "credit": "Ingfbruno"
+  },
+  {
+   "shot_id": "E34_31",
+   "start": 353.54,
+   "end": 361.86,
+   "duration_s": 8.32,
+   "narration": {
+    "cue_id": "E34_066",
+    "cue_ids": [
+     "E34_066",
+     "E34_067"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "NO TOMORROW / LIFELINE",
+     "subline": "LEHMAN TOLD NO \u00b7 AIG SAVED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.32
+    }
+   },
+   "asset_id": "e34-jpmorgan-23wall",
+   "asset": {
+    "file": "e34-jpmorgan-23wall.jpg"
+   },
+   "credit": "Beyond My Ken"
+  },
+  {
+   "shot_id": "E34_32",
+   "start": 361.86,
+   "end": 367.22,
+   "duration_s": 5.36,
+   "narration": {
+    "cue_id": "E34_068",
+    "cue_ids": [
+     "E34_068"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "COLLATERAL AND COUNTERPARTIES",
+     "subline": "FEAR OF A GLOBAL CASCADE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.36
+    }
+   },
+   "asset_id": "e34-goldman-hq",
+   "asset": {
+    "file": "e34-goldman-hq.jpg"
+   },
+   "credit": "Quantumquark"
+  },
+  {
+   "shot_id": "E34_33",
+   "start": 367.22,
+   "end": 376.6,
+   "duration_s": 9.38,
+   "narration": {
+    "cue_id": "E34_069",
+    "cue_ids": [
+     "E34_069",
+     "E34_070"
+    ]
+   },
+   "template": "SlopeChart2",
+   "props": {
+    "chart": {
+     "beforeLabel": "16 SEP",
+     "afterLabel": "PEAK",
+     "highlight": "AIG SUPPORT",
+     "lines": [
+      {
+       "label": "AIG SUPPORT",
+       "before": 85,
+       "beforeText": "$85B",
+       "after": 182.3,
+       "afterText": "$182.3B",
+       "value": 182.3,
+       "valueText": "$182.3B",
+       "claim": "C09"
+      }
+     ],
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 9.38
+    },
+    "source": "Federal Reserve and Treasury",
+    "title": {
+     "text": "AIG SUPPORT GROWS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 9.38
+    }
+   }
+  },
+  {
+   "shot_id": "E34_34",
+   "start": 376.6,
+   "end": 385.9,
+   "duration_s": 9.3,
+   "narration": {
+    "cue_id": "E34_071",
+    "cue_ids": [
+     "E34_071",
+     "E34_072"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "WASHINGTON MUTUAL FALLS",
+     "subline": "25 SEPTEMBER 2008",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.3
+    }
+   },
+   "asset_id": "e34-wamu-tower",
+   "asset": {
+    "file": "e34-wamu-tower.jpg"
+   },
+   "credit": "Citiman at English Wikipedia"
+  },
+  {
+   "shot_id": "E34_35",
+   "start": 385.9,
+   "end": 401.08,
+   "duration_s": 15.18,
+   "narration": {
+    "cue_id": "E34_073",
+    "cue_ids": [
+     "E34_073",
+     "E34_074",
+     "E34_075"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "ASSETS",
+      "value": 307,
+      "valueText": "$307B",
+      "claim": "C10"
+     },
+     "after": {
+      "label": "DEPOSITS",
+      "value": 188,
+      "valueText": "$188B",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 15.18
+    },
+    "source": "FDIC",
+    "title": {
+     "text": "WAMU \u00b7 ASSETS VS DEPOSITS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 15.18
+    }
+   }
+  },
+  {
+   "shot_id": "E34_36",
+   "start": 401.08,
+   "end": 411.18,
+   "duration_s": 10.1,
+   "narration": {
+    "cue_id": "E34_076",
+    "cue_ids": [
+     "E34_076",
+     "E34_077"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "THE HOUSE SAYS NO",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.1
+    }
+   },
+   "asset_id": "e34-house-chamber",
+   "asset": {
+    "file": "e34-house-chamber.jpg"
+   },
+   "credit": "United States House of Representatives or Office",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E34_37",
+   "start": 411.18,
+   "end": 421.92,
+   "duration_s": 10.74,
+   "narration": {
+    "cue_id": "E34_078",
+    "cue_ids": [
+     "E34_078",
+     "E34_079"
+    ]
+   },
+   "template": "SlopeChart2",
+   "props": {
+    "chart": {
+     "beforeLabel": "15 SEP",
+     "afterLabel": "29 SEP",
+     "highlight": "DOW POINTS DOWN",
+     "lines": [
+      {
+       "label": "DOW POINTS DOWN",
+       "before": 504,
+       "beforeText": "504",
+       "after": 777,
+       "afterText": "777",
+       "value": 777,
+       "valueText": "777",
+       "claim": "C11"
+      }
+     ],
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 10.74
+    },
+    "source": "Market record \u00b7 September 2008",
+    "title": {
+     "text": "DOW FALLS HARDER",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.74
+    }
+   }
+  },
+  {
+   "shot_id": "E34_38",
+   "start": 421.92,
+   "end": 429.34,
+   "duration_s": 7.42,
+   "narration": {
+    "cue_id": "E34_080",
+    "cue_ids": [
+     "E34_080"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "EMERGENCY ECONOMIC STABILIZATION ACT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.42
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 0.7729,
+    "passage": {
+     "lines": [
+      9,
+      9
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "ad24ea1b46ec482b6172666197a63eef7d75afb9535593b87805ecde103a4365",
+     "passage": [
+      9,
+      9
+     ],
+     "view": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "lines": [
+      [
+       0.1772,
+       0.4174,
+       0.8353,
+       0.4725
+      ]
+     ],
+     "rect": [
+      0.1772,
+      0.4174,
+      0.8353,
+      0.4725
+     ]
+    }
+   },
+   "asset_id": "e34-doc-eesa-p1",
+   "asset": {
+    "file": "e34-doc-eesa-p1.jpg"
+   },
+   "credit": "U.S. Government Publishing Office"
+  },
+  {
+   "shot_id": "E34_39",
+   "start": 429.34,
+   "end": 433.06,
+   "duration_s": 3.72,
+   "narration": {
+    "cue_id": "E34_081",
+    "cue_ids": [
+     "E34_081"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "SEC. 115 \u00b7 UP TO $700 BILLION",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.72
+    },
+    "camera_move": "pan-v",
+    "focus": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 0.7729,
+    "passage": {
+     "lines": [
+      7,
+      7
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "7e33c84bc6ed54d364ccb0a7f94b7110bb540f546b5d5da1e073e4a3eddfa16b",
+     "passage": [
+      7,
+      7
+     ],
+     "view": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "lines": [
+      [
+       0.1686,
+       0.343,
+       0.7127,
+       0.3589
+      ]
+     ],
+     "rect": [
+      0.1686,
+      0.343,
+      0.7127,
+      0.3589
+     ]
+    }
+   },
+   "asset_id": "e34-doc-eesa-700",
+   "asset": {
+    "file": "e34-doc-eesa-700.jpg"
+   },
+   "credit": "U.S. Government Publishing Office"
+  },
+  {
+   "shot_id": "E34_40",
+   "start": 433.06,
+   "end": 440.3,
+   "duration_s": 7.24,
+   "narration": {
+    "cue_id": "E34_082",
+    "cue_ids": [
+     "E34_082",
+     "E34_083"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "TOXIC MORTGAGE ASSETS",
+     "subline": "TARP CHANGED INSTRUMENT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.24
+    }
+   },
+   "asset_id": "e34-foreclosed",
+   "asset": {
+    "file": "e34-foreclosed.jpg"
+   },
+   "credit": "User:Brendel at en.wikipedia.org"
+  },
+  {
+   "shot_id": "E34_41",
+   "start": 440.3,
+   "end": 451.58,
+   "duration_s": 11.28,
+   "narration": {
+    "cue_id": "E34_084",
+    "cue_ids": [
+     "E34_084",
+     "E34_085"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "PROGRAMME",
+      "value": 250,
+      "valueText": "$250B",
+      "claim": "C13"
+     },
+     "after": {
+      "label": "NINE BANKS",
+      "value": 125,
+      "valueText": "$125B",
+      "claim": "C13"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.28
+    },
+    "source": "Treasury \u00b7 14 October 2008",
+    "title": {
+     "text": "CAPITAL PURCHASE PROGRAM",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.28
+    }
+   }
+  },
+  {
+   "shot_id": "E34_42",
+   "start": 451.58,
+   "end": 459.94,
+   "duration_s": 8.36,
+   "narration": {
+    "cue_id": "E34_086",
+    "cue_ids": [
+     "E34_086",
+     "E34_087"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "CAPITAL SUPPLIED",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.36
+    }
+   },
+   "asset_id": "e34-citi",
+   "asset": {
+    "file": "e34-citi.jpg"
+   },
+   "credit": "Beyond My Ken"
+  },
+  {
+   "shot_id": "E34_43",
+   "start": 459.94,
+   "end": 469.4,
+   "duration_s": 9.46,
+   "narration": {
+    "cue_id": "E34_088",
+    "cue_ids": [
+     "E34_088"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "THE SELECTIVE LEDGER",
+     "subline": "BECOMING A GENERAL ONE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.46
+    }
+   },
+   "asset_id": "e34-chase-plaza",
+   "asset": {
+    "file": "e34-chase-plaza.jpg"
+   },
+   "credit": "Wally Gobetz"
+  },
+  {
+   "shot_id": "E34_44",
+   "start": 469.4,
+   "end": 479.24,
+   "duration_s": 9.84,
+   "narration": {
+    "cue_id": "E34_089",
+    "cue_ids": [
+     "E34_089",
+     "E34_090"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.42,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "PRIVATE PROFITS",
+     "subline": "PUBLIC BALANCE SHEET",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.84
+    }
+   },
+   "asset_id": "e34-aig-protester",
+   "asset": {
+    "file": "e34-aig-protester.jpg"
+   },
+   "credit": "David Shankbone"
+  },
+  {
+   "shot_id": "E34_45",
+   "start": 479.24,
+   "end": 488.22,
+   "duration_s": 8.98,
+   "narration": {
+    "cue_id": "E34_091",
+    "cue_ids": [
+     "E34_091",
+     "E34_092"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "AUTHORIZED",
+      "value": 700,
+      "valueText": "$700B",
+      "claim": "C12"
+     },
+     "after": {
+      "label": "DISBURSED",
+      "value": 443.5,
+      "valueText": "$443.5B",
+      "claim": "C14"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.98
+    },
+    "source": "Treasury \u00b7 lifetime to 2023",
+    "title": {
+     "text": "TARP \u00b7 AUTHORIZED VS DISBURSED",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.98
+    }
+   }
+  },
+  {
+   "shot_id": "E34_46",
+   "start": 488.22,
+   "end": 505.08,
+   "duration_s": 16.86,
+   "narration": {
+    "cue_id": "E34_093",
+    "cue_ids": [
+     "E34_093",
+     "E34_094"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "COLLECTED",
+      "value": 425.5,
+      "valueText": "$425.5B",
+      "claim": "C14"
+     },
+     "after": {
+      "label": "WITH AIG SHARES",
+      "value": 443.1,
+      "valueText": "$443.1B",
+      "claim": "C14"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 16.86
+    },
+    "source": "Treasury \u00b7 lifetime to 2023",
+    "title": {
+     "text": "MONEY COLLECTED BACK",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 16.86
+    }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E34_47",
+   "start": 505.08,
+   "end": 517.1,
+   "duration_s": 12.02,
+   "narration": {
+    "cue_id": "E34_095",
+    "cue_ids": [
+     "E34_095",
+     "E34_096"
+    ]
+   },
+   "template": "ShareDonut2",
+   "props": {
+    "chart": {
+     "segments": [
+      {
+       "label": "FEDERAL RESERVE",
+       "value": 112.5,
+       "valueText": "$112.5B",
+       "claim": "C17"
+      },
+      {
+       "label": "TREASURY",
+       "value": 69.8,
+       "valueText": "$69.8B",
+       "claim": "C18"
+      }
+     ],
+     "total": {
+      "label": "TOTAL",
+      "value": 182.3,
+      "valueText": "$182.3B",
+      "claim": "C09"
+     },
+     "highlight": "FEDERAL RESERVE",
+     "reveal": [
+      0.0,
+      1.5
+     ],
+     "out": 12.02
+    },
+    "source": "Treasury \u00b7 peak commitment",
+    "title": {
+     "text": "AIG COMMITMENT BY SOURCE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.02
+    }
+   }
+  },
+  {
+   "shot_id": "E34_48",
+   "start": 517.1,
+   "end": 528.98,
+   "duration_s": 11.88,
+   "narration": {
+    "cue_id": "E34_097",
+    "cue_ids": [
+     "E34_097",
+     "E34_098"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "NOT THE WHOLE ACCOUNT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 11.88
+    }
+   },
+   "asset_id": "e34-capitol2",
+   "asset": {
+    "file": "e34-capitol2.jpg"
+   },
+   "credit": "Ingfbruno"
+  },
+  {
+   "shot_id": "E34_49",
+   "start": 528.98,
+   "end": 534.96,
+   "duration_s": 5.98,
+   "narration": {
+    "cue_id": "E34_099",
+    "cue_ids": [
+     "E34_099"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "HOMEOWNERS WAITED",
+     "subline": "SLOWER AND SMALLER HELP",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.98
+    }
+   },
+   "asset_id": "e34-wamu-branch",
+   "asset": {
+    "file": "e34-wamu-branch.jpg"
+   },
+   "credit": "Coolcaesar at English Wikipedia"
+  },
+  {
+   "shot_id": "E34_50",
+   "start": 534.96,
+   "end": 542.06,
+   "duration_s": 7.1,
+   "narration": {
+    "cue_id": "E34_100",
+    "cue_ids": [
+     "E34_100"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "COUNTERPARTIES MADE WHOLE",
+     "subline": "LEHMAN CREDITORS WAITED YEARS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.1
+    }
+   },
+   "asset_id": "e34-goldman",
+   "asset": {
+    "file": "e34-goldman.jpg"
+   },
+   "credit": "CC BY-SA 3.0"
+  },
+  {
+   "shot_id": "E34_51",
+   "start": 542.06,
+   "end": 550.82,
+   "duration_s": 8.76,
+   "narration": {
+    "cue_id": "E34_101",
+    "cue_ids": [
+     "E34_101",
+     "E34_102"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "TOO BIG TO FAIL",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.76
+    }
+   },
+   "asset_id": "e34-40wall",
+   "asset": {
+    "file": "e34-40wall.jpg"
+   },
+   "credit": "C R"
+  },
+  {
+   "shot_id": "E34_52",
+   "start": 550.82,
+   "end": 556.72,
+   "duration_s": 5.9,
+   "narration": {
+    "cue_id": "E34_103",
+    "cue_ids": [
+     "E34_103"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "WHICH FAILURES COULD IT AFFORD",
+     "subline": "DECIDED UNDER PANIC",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.9
+    }
+   },
+   "asset_id": "e34-bernanke",
+   "asset": {
+    "file": "e34-bernanke.jpg"
+   },
+   "credit": "United States Federal Reserve"
+  },
+  {
+   "shot_id": "E34_53",
+   "start": 556.72,
+   "end": 568.09,
+   "duration_s": 11.37,
+   "narration": {
+    "cue_id": "E34_104",
+    "cue_ids": [
+     "E34_104",
+     "E34_105"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.55,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "PROFITS PRIVATE",
+     "subline": "CATASTROPHIC LOSS SOCIALIZED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.37
+    }
+   },
+   "asset_id": "e34-bush-2008",
+   "asset": {
+    "file": "e34-bush-2008.jpg"
+   },
+   "credit": "Joyce N. Boghosian"
+  },
+  {
+   "shot_id": "E34_54",
+   "start": 568.09,
+   "end": 573.09,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "SOCIAL SECURITY",
+     "subline": "TIME AND LEDGER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.0
+    }
+   },
+   "asset_id": null
+  }
+ ]
+}
