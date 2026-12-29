@@ -1,0 +1,10 @@
+{
+ "notes": "E34 banned: bailout money never repaid / all vanished, Lehman was small or did not matter, AIG rescue was a gift to shareholders, government owned Lehman, TARP spent the full 700 billion, sole-cause claims for the whole crisis",
+ "patterns": [
+  {"id": "B1", "match": "never repaid", "negated_by": ["not", "never", "no"]},
+  {"id": "B2", "match": "every bailout dollar vanished", "negated_by": ["not", "never", "no", "refute"]},
+  {"id": "B3", "match": "spent the full seven hundred", "negated_by": ["not", "never", "no", "less"]},
+  {"id": "B4", "match": "gift to its owners", "negated_by": ["not", "never", "no"]}
+ ],
+ "refutations": []
+}
