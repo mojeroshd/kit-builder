@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "6a9fa3bca9db550960f1c743dba4bd0266cb49c97c056f98fa006ffbf6ce5142",
-  "shotlist_sha256": "c7465af130424f970f7b7ac30ba787256fe3312b07024c1833b414906824f564",
+  "manifest_sha256": "58f200a3c8a3f038da76c7ba13099df7f267136c35f7be7cbe03dac228eb125a",
+  "shotlist_sha256": "455bb8d535a715b1805ee504abba8c5c56479cebd7f675ac760c18cff0ce993d",
   "cues_sha256": "6835854a20845746cfd9536078feb17e1543e3e74ea5343e70e513d9e9a2c39a",
   "film_sha256": null
  },
@@ -219,7 +219,7 @@
   },
   {
    "shot_id": "E33_20",
-   "template": "TimelineChart2",
+   "template": "PhotoCard",
    "span": "220.8s\u2013233.1s",
    "says": "When the ninety days expired in mid-November, the freeze changed shape. The new shape was Phase Two. A Pay Board would judge wage increases, and a Price Commission would judge price increases, both under the Cost of Living Council.",
    "stills": [
@@ -351,7 +351,7 @@
   },
   {
    "shot_id": "E33_32",
-   "template": "TimelineChart2",
+   "template": "PhotoCard",
    "span": "354.3s\u2013368.1s",
    "says": "On the thirteenth of June, nineteen seventy-three, Nixon imposed a second freeze, this one on prices for up to sixty days. Wages were not frozen this time, but retail and wholesale prices were, while raw farm products again stood outside.",
    "stills": [
@@ -494,7 +494,7 @@
   },
   {
    "shot_id": "E33_45",
-   "template": "TimelineChart2",
+   "template": "PhotoFull",
    "span": "494.7s\u2013507.4s",
    "says": "Beef ceilings finally came off in September, and other controls were peeled away through the winter. The legal authority for mandatory controls expired at midnight on the thirtieth of April, nineteen seventy-four.",
    "stills": [
@@ -643,11 +643,11 @@
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "fc106c0d678cf52628dcf07953cd035f1a7876e34ab3688ee6297a99df3e131b"
+   "sha256": "cc19a15b7b9f352b9e4372d606139446c2a5a55f513a8e24a54bd136b5eb7ce1"
   },
   {
    "file": "sheet-02.jpg",
-   "sha256": "41688e91dbcdf2dae4dcdfa82a9307a52a51b456e7e57701f3f16814ff58b198"
+   "sha256": "aa7d8b483dbcc8086a75f2fda82aecf9c92cebe9fb79c2b72a6271ea080e0264"
   },
   {
    "file": "sheet-03.jpg",
@@ -663,11 +663,11 @@
   },
   {
    "file": "sheet-06.jpg",
-   "sha256": "6e9429fb23d82ed535ef6a6379d9232cc31f2ddac60e63e451c6b2dd8b195d15"
+   "sha256": "eceddbdb465356f86d3083c88bccf49b17e03faed5d7d3a92f2250d64c57e339"
   },
   {
    "file": "sheet-07.jpg",
-   "sha256": "355a771b7ba994435bbd2c902ed81a6cdbba18b412e705987492582fcac60494"
+   "sha256": "3ab1e1ee140c7024ace2a19c9b9203fb2823adf3bf10ad6d00536adb8710d41a"
   },
   {
    "file": "sheet-08.jpg",
@@ -675,15 +675,15 @@
   },
   {
    "file": "sheet-09.jpg",
-   "sha256": "859590dfb012f2efa19f86aab8599155063ca1c714cef4d1fa6d6e2841b4512d"
+   "sha256": "59b11ff9135d4feed29c0c2a81a2a42c49e5d157bd413b4ba32cc86a402734ae"
   },
   {
    "file": "sheet-10.jpg",
-   "sha256": "26966fce704283920b92a54b246f4296c129a70445d3e01de0445e2ab11aace6"
+   "sha256": "0ac1ec4f1b9740d49e35996de0ec28d18d443a2201ce42dbffec6b439f394773"
   },
   {
    "file": "sheet-11.jpg",
-   "sha256": "40da9fb1d3138d73528ac1e5f06350ec972fac5cfc77811dab433d232dfcb1c8"
+   "sha256": "05508d2d1a765d7e79204f1874a76c92449468870cb4b9f4f9e3bafd51b28318"
   },
   {
    "file": "sheet-12.jpg",
@@ -695,15 +695,15 @@
   },
   {
    "file": "sheet-14.jpg",
-   "sha256": "74a663921ff459fd9e7db243d4cba4bc53f5f9357b825fd0812410f2fdd1dbae"
+   "sha256": "f0b78355a8f74aa55b992028917ba42146e24380551d9dac5cf506363f18c66c"
   },
   {
    "file": "sheet-15.jpg",
-   "sha256": "7770b1379e98c07352a0a9e00d0e0a3ef06ab1e8059a78ee1694dd08f17a9468"
+   "sha256": "e4994f4d833f8303a39f34f12b26c35100c93d5fe70e9a497693ddec2c550b96"
   },
   {
    "file": "sheet-16.jpg",
-   "sha256": "2ead354f6975c4e19624a90c362c05c2e99c6e9e62f48ca3e14131eebae725b0"
+   "sha256": "32fe1d0a17af6fa52f8f5a99c6888135c974849c34854d4f6221a48a93ce99ed"
   },
   {
    "file": "sheet-17.jpg",

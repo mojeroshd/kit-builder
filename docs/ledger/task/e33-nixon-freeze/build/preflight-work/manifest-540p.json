@@ -2270,9 +2270,9 @@
      "geometry": {
       "kind": "animatedline",
       "plot": {
-       "x": 62.91,
+       "x": 56.08,
        "y": 80.66,
-       "w": 847.09,
+       "w": 853.92,
        "h": 391.77
       },
       "axisBaseY": 420.45,
@@ -2288,38 +2288,38 @@
        {
         "value": 0,
         "y": 420.45,
-        "text": "%0",
-        "w": 11.87
+        "text": "0",
+        "w": 5.04
        },
        {
         "value": 2,
         "y": 358.39,
-        "text": "%2",
-        "w": 11.87
+        "text": "2",
+        "w": 5.04
        },
        {
         "value": 4,
         "y": 296.33,
-        "text": "%4",
-        "w": 11.87
+        "text": "4",
+        "w": 5.04
        },
        {
         "value": 6,
         "y": 234.27,
-        "text": "%6",
-        "w": 11.87
+        "text": "6",
+        "w": 5.04
        },
        {
         "value": 8,
         "y": 172.21,
-        "text": "%8",
-        "w": 11.87
+        "text": "8",
+        "w": 5.04
        },
        {
         "value": 10,
         "y": 110.15,
-        "text": "%10",
-        "w": 16.91
+        "text": "10",
+        "w": 10.08
        }
       ],
       "tickSize": 10,
@@ -2333,7 +2333,7 @@
         "label": "1968",
         "valueText": "4.2%",
         "gap": false,
-        "cx": 69.91,
+        "cx": 63.08,
         "cy": 290.12,
         "breakFromPrevious": null
        },
@@ -2345,7 +2345,7 @@
         "label": "1969",
         "valueText": "5.5%",
         "gap": false,
-        "cx": 486.46,
+        "cx": 483.04,
         "cy": 249.78,
         "breakFromPrevious": null
        },
@@ -2374,16 +2374,16 @@
         "from": 0,
         "to": 1,
         "broken": false,
-        "x1": 69.91,
+        "x1": 63.08,
         "y1": 290.12,
-        "x2": 486.46,
+        "x2": 483.04,
         "y2": 249.78
        },
        {
         "from": 1,
         "to": 2,
         "broken": false,
-        "x1": 486.46,
+        "x1": 483.04,
         "y1": 249.78,
         "x2": 903,
         "y2": 243.58
@@ -2392,7 +2392,7 @@
       "labels": [
        {
         "text": "1968",
-        "x": 62.91,
+        "x": 56.08,
         "y": 424.45,
         "w": 36.29,
         "fontKey": "garamond400",
@@ -2406,7 +2406,7 @@
        },
        {
         "text": "1969",
-        "x": 468.32,
+        "x": 464.9,
         "y": 424.45,
         "w": 36.29,
         "fontKey": "garamond400",
@@ -2436,7 +2436,7 @@
       "callouts": [
        {
         "text": "4.2%",
-        "x": 62.91,
+        "x": 56.08,
         "y": 257.13,
         "w": 37.93,
         "fontKey": "garamond700",
@@ -2449,7 +2449,7 @@
        },
        {
         "text": "5.5%",
-        "x": 467.49,
+        "x": 464.07,
         "y": 216.79,
         "w": 37.93,
         "fontKey": "garamond700",
@@ -2579,7 +2579,7 @@
      "role": "axis-label",
      "space": "frame",
      "bbox": {
-      "x": 62.91,
+      "x": 56.08,
       "y": 424.45,
       "w": 36.29,
       "h": 23.49
@@ -2597,7 +2597,7 @@
      "role": "axis-label",
      "space": "frame",
      "bbox": {
-      "x": 468.32,
+      "x": 464.9,
       "y": 424.45,
       "w": 36.29,
       "h": 23.49
@@ -2633,7 +2633,7 @@
      "role": "value-callout",
      "space": "frame",
      "bbox": {
-      "x": 62.91,
+      "x": 56.08,
       "y": 257.13,
       "w": 37.93,
       "h": 23.49
@@ -2651,7 +2651,7 @@
      "role": "value-callout",
      "space": "frame",
      "bbox": {
-      "x": 467.49,
+      "x": 464.07,
       "y": 216.79,
       "w": 37.93,
       "h": 23.49
@@ -2687,9 +2687,9 @@
      "role": "series",
      "space": "frame",
      "bbox": {
-      "x": 67.91,
+      "x": 61.08,
       "y": 247.78,
-      "w": 420.55,
+      "w": 423.96,
       "h": 44.34
      },
      "frames": {
@@ -2705,9 +2705,9 @@
      "role": "series",
      "space": "frame",
      "bbox": {
-      "x": 484.46,
+      "x": 481.04,
       "y": 241.58,
-      "w": 420.54,
+      "w": 423.96,
       "h": 10.2
      },
      "frames": {
@@ -2723,7 +2723,7 @@
      "role": "marker",
      "space": "frame",
      "bbox": {
-      "x": 64.41,
+      "x": 57.58,
       "y": 284.62,
       "w": 11,
       "h": 11
@@ -2741,7 +2741,7 @@
      "role": "marker",
      "space": "frame",
      "bbox": {
-      "x": 480.96,
+      "x": 477.54,
       "y": 244.28,
       "w": 11,
       "h": 11
@@ -2777,9 +2777,9 @@
      "role": "axis",
      "space": "frame",
      "bbox": {
-      "x": 62.91,
+      "x": 56.08,
       "y": 418.45,
-      "w": 847.09,
+      "w": 853.92,
       "h": 4
      },
      "frames": {
@@ -2797,7 +2797,7 @@
      "bbox": {
       "x": 41.04,
       "y": 413.95,
-      "w": 11.87,
+      "w": 5.04,
       "h": 13.05
      },
      "frames": {
@@ -2815,7 +2815,7 @@
      "bbox": {
       "x": 41.04,
       "y": 351.89,
-      "w": 11.87,
+      "w": 5.04,
       "h": 13.05
      },
      "frames": {
@@ -2833,7 +2833,7 @@
      "bbox": {
       "x": 41.04,
       "y": 289.83,
-      "w": 11.87,
+      "w": 5.04,
       "h": 13.05
      },
      "frames": {
@@ -2851,7 +2851,7 @@
      "bbox": {
       "x": 41.04,
       "y": 227.77,
-      "w": 11.87,
+      "w": 5.04,
       "h": 13.05
      },
      "frames": {
@@ -2869,7 +2869,7 @@
      "bbox": {
       "x": 41.04,
       "y": 165.71,
-      "w": 11.87,
+      "w": 5.04,
       "h": 13.05
      },
      "frames": {
@@ -2887,7 +2887,7 @@
      "bbox": {
       "x": 36,
       "y": 103.65,
-      "w": 16.91,
+      "w": 10.08,
       "h": 13.05
      },
      "frames": {
@@ -5518,13 +5518,13 @@
   },
   {
    "shot_id": "E33_20",
-   "template": "TimelineChart2",
+   "template": "PhotoCard",
    "elements": [
     {
      "id": "E33_20:credit",
      "shot_id": "E33_20",
      "kind": "credit",
-     "text": "Cost of Living Council",
+     "text": "Noclip",
      "fontKey": "garamond400",
      "fontSize": 15,
      "letterSpacing": 0.3,
@@ -5540,7 +5540,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 172.01,
+      "w": 69.57,
       "h": 28.58
      },
      "frames": {
@@ -5577,15 +5577,16 @@
      }
     },
     {
-     "id": "E33_20:chart-plate",
+     "id": "E33_20:card-plate",
      "shot_id": "E33_20",
      "kind": "plate",
      "plate": true,
+     "frosted": true,
      "bbox": {
-      "x": 32,
-      "y": 32,
-      "w": 896,
-      "h": 476
+      "x": 651.23,
+      "y": 429.68,
+      "w": 276.77,
+      "h": 78.32
      },
      "frames": {
       "from": 0,
@@ -5593,19 +5594,19 @@
      }
     },
     {
-     "id": "E33_20:chart-title",
+     "id": "E33_20:card-title",
      "shot_id": "E33_20",
      "kind": "text",
-     "role": "chart-title",
-     "text": "PHASE ONE · PHASE TWO",
+     "role": "card-title",
+     "text": "PHASE TWO",
      "fontKey": "playfair700",
-     "fontSize": 20,
+     "fontSize": 23.5,
      "plate": true,
      "bbox": {
-      "x": 349.38,
-      "y": 46,
-      "w": 261.24,
-      "h": 26.66
+      "x": 658.23,
+      "y": 443.18,
+      "w": 147.75,
+      "h": 31.33
      },
      "frames": {
       "from": 3,
@@ -5613,573 +5614,23 @@
      }
     },
     {
-     "id": "E33_20:chart",
+     "id": "E33_20:card-subline",
      "shot_id": "E33_20",
-     "kind": "chart",
-     "chartKind": "TimelineChart2",
+     "kind": "text",
+     "role": "card-subline",
+     "text": "NOVEMBER 1971 · NEW SHAPE",
+     "fontKey": "garamond400i",
+     "fontSize": 18,
+     "plate": true,
      "bbox": {
-      "x": 50,
-      "y": 80.66,
-      "w": 860,
-      "h": 391.77
+      "x": 658.23,
+      "y": 477.51,
+      "w": 262.77,
+      "h": 23.49
      },
      "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "drawFrames": {
       "from": 3,
-      "to": 90
-     },
-     "geometry": {
-      "axis": {
-       "x0": 50,
-       "x1": 910,
-       "y": 112.15
-      },
-      "ticks": [
-       {
-        "x": 302.94,
-        "text": "1972"
-       },
-       {
-        "x": 910,
-        "text": "1973"
-       }
-      ],
-      "milestones": [],
-      "bars": [
-       {
-        "x": 50,
-        "y": 152.48,
-        "w": 151.76,
-        "h": 28.88,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 7,
-         "to": 28
-        }
-       },
-       {
-        "x": 50,
-        "y": 208.03,
-        "w": 151.76,
-        "h": 28.88,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 74,
-         "to": 95
-        }
-       },
-       {
-        "x": 201.76,
-        "y": 263.57,
-        "w": 708.24,
-        "h": 28.88,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 139,
-         "to": 160
-        }
-       },
-       {
-        "x": 201.76,
-        "y": 319.12,
-        "w": 708.24,
-        "h": 28.88,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 184,
-         "to": 205
-        }
-       },
-       {
-        "x": 201.76,
-        "y": 374.67,
-        "w": 708.24,
-        "h": 28.88,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 248,
-         "to": 269
-        }
-       },
-       {
-        "x": 201.76,
-        "y": 430.21,
-        "w": 708.24,
-        "h": 28.88,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 326,
-         "to": 347
-        }
-       }
-      ],
-      "labels": [
-       {
-        "text": "1972",
-        "x": 282.94,
-        "y": 115.15,
-        "w": 40,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#b8b0a0",
-        "align": "center",
-        "h": 23.49,
-        "role": "axis-label"
-       },
-       {
-        "text": "1973",
-        "x": 870,
-        "y": 115.15,
-        "w": 40,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#b8b0a0",
-        "align": "center",
-        "h": 23.49,
-        "role": "axis-label"
-       },
-       {
-        "text": "NINETY DAYS EXPIRED",
-        "x": 206.76,
-        "y": 155.18,
-        "w": 204.48,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "leader": true,
-        "mechWin": {
-         "from": 7,
-         "to": 13
-        }
-       },
-       {
-        "text": "FREEZE CHANGED SHAPE",
-        "x": 206.76,
-        "y": 210.72,
-        "w": 227.82,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "leader": true,
-        "mechWin": {
-         "from": 74,
-         "to": 80
-        }
-       },
-       {
-        "text": "NEW SHAPE PHASE TWO",
-        "x": 206.76,
-        "y": 266.27,
-        "w": 215.21,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "mechWin": {
-         "from": 139,
-         "to": 145
-        }
-       },
-       {
-        "text": "WAGE INCREASES JUDGED",
-        "x": 206.76,
-        "y": 321.82,
-        "w": 235.97,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "mechWin": {
-         "from": 184,
-         "to": 190
-        }
-       },
-       {
-        "text": "PRICE COMMISSION",
-        "x": 206.76,
-        "y": 377.36,
-        "w": 179.91,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "mechWin": {
-         "from": 248,
-         "to": 254
-        }
-       },
-       {
-        "text": "COST OF LIVING COUNCIL",
-        "x": 206.76,
-        "y": 432.91,
-        "w": 237.71,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "mechWin": {
-         "from": 326,
-         "to": 332
-        }
-       }
-      ],
-      "span": {
-       "x": 50,
-       "y": 139.15,
-       "w": 860,
-       "h": 333.28
-      },
-      "leaders": [
-       {
-        "x0": 201.76,
-        "y0": 166.92,
-        "x1": 204.76,
-        "y1": 166.92,
-        "win": {
-         "from": 7,
-         "to": 28
-        }
-       },
-       {
-        "x0": 201.76,
-        "y0": 222.47,
-        "x1": 204.76,
-        "y1": 222.47,
-        "win": {
-         "from": 74,
-         "to": 95
-        }
-       }
-      ]
-     },
-     "mech": {
-      "elements": [
-       {
-        "key": "TimelineChart2:event:0",
-        "role": "event",
-        "cue": "E33_040",
-        "anchor": "ninety days expired",
-        "anchor_onset_s": 0.24,
-        "reveal": [
-         0.24,
-         0.93
-        ],
-        "draw_frames": [
-         7,
-         28
-        ],
-        "bbox": {
-         "x": 50,
-         "y": 152.48,
-         "w": 151.76,
-         "h": 28.88,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 7,
-          "to": 28
-         }
-        },
-        "value": 3,
-        "axis": {
-         "min": 0,
-         "max": 17,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 206.76,
-         "y": 155.18,
-         "w": 204.48,
-         "h": 23.49
-        },
-        "label_frames": [
-         7,
-         13
-        ],
-        "leader": true
-       },
-       {
-        "key": "TimelineChart2:event:1",
-        "role": "event",
-        "cue": "E33_040",
-        "anchor": "freeze changed shape",
-        "anchor_onset_s": 2.48,
-        "reveal": [
-         2.48,
-         3.17
-        ],
-        "draw_frames": [
-         74,
-         95
-        ],
-        "bbox": {
-         "x": 50,
-         "y": 208.03,
-         "w": 151.76,
-         "h": 28.88,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 74,
-          "to": 95
-         }
-        },
-        "value": 3,
-        "axis": {
-         "min": 0,
-         "max": 17,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 206.76,
-         "y": 210.72,
-         "w": 227.82,
-         "h": 23.49
-        },
-        "label_frames": [
-         74,
-         80
-        ],
-        "leader": true
-       },
-       {
-        "key": "TimelineChart2:event:2",
-        "role": "event",
-        "cue": "E33_041",
-        "anchor": "new shape was phase two",
-        "anchor_onset_s": 4.64,
-        "reveal": [
-         4.64,
-         5.33
-        ],
-        "draw_frames": [
-         139,
-         160
-        ],
-        "bbox": {
-         "x": 201.76,
-         "y": 263.57,
-         "w": 708.24,
-         "h": 28.88,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 139,
-          "to": 160
-         }
-        },
-        "value": 14,
-        "axis": {
-         "min": 0,
-         "max": 17,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 206.76,
-         "y": 266.27,
-         "w": 215.21,
-         "h": 23.49
-        },
-        "label_frames": [
-         139,
-         145
-        ],
-        "leader": false
-       },
-       {
-        "key": "TimelineChart2:event:3",
-        "role": "event",
-        "cue": "E33_042",
-        "anchor": "pay board would judge wage increases",
-        "anchor_onset_s": 6.14,
-        "reveal": [
-         6.14,
-         6.83
-        ],
-        "draw_frames": [
-         184,
-         205
-        ],
-        "bbox": {
-         "x": 201.76,
-         "y": 319.12,
-         "w": 708.24,
-         "h": 28.88,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 184,
-          "to": 205
-         }
-        },
-        "value": 14,
-        "axis": {
-         "min": 0,
-         "max": 17,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 206.76,
-         "y": 321.82,
-         "w": 235.97,
-         "h": 23.49
-        },
-        "label_frames": [
-         184,
-         190
-        ],
-        "leader": false
-       },
-       {
-        "key": "TimelineChart2:event:4",
-        "role": "event",
-        "cue": "E33_042",
-        "anchor": "price commission would judge price increases",
-        "anchor_onset_s": 8.26,
-        "reveal": [
-         8.26,
-         8.96
-        ],
-        "draw_frames": [
-         248,
-         269
-        ],
-        "bbox": {
-         "x": 201.76,
-         "y": 374.67,
-         "w": 708.24,
-         "h": 28.88,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 248,
-          "to": 269
-         }
-        },
-        "value": 14,
-        "axis": {
-         "min": 0,
-         "max": 17,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 206.76,
-         "y": 377.36,
-         "w": 179.91,
-         "h": 23.49
-        },
-        "label_frames": [
-         248,
-         254
-        ],
-        "leader": false
-       },
-       {
-        "key": "TimelineChart2:event:5",
-        "role": "event",
-        "cue": "E33_042",
-        "anchor": "cost of living council",
-        "anchor_onset_s": 10.88,
-        "reveal": [
-         10.88,
-         11.57
-        ],
-        "draw_frames": [
-         326,
-         347
-        ],
-        "bbox": {
-         "x": 201.76,
-         "y": 430.21,
-         "w": 708.24,
-         "h": 28.88,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 326,
-          "to": 347
-         }
-        },
-        "value": 14,
-        "axis": {
-         "min": 0,
-         "max": 17,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 206.76,
-         "y": 432.91,
-         "w": 237.71,
-         "h": 23.49
-        },
-        "label_frames": [
-         326,
-         332
-        ],
-        "leader": false
-       }
-      ],
-      "cue_span_manifest": [
-       {
-        "cue": "E33_040",
-        "span": [
-         0.24,
-         0.24
-        ],
-        "anchor_onset_s": 0.24
-       },
-       {
-        "cue": "E33_041",
-        "span": [
-         4.64,
-         4.64
-        ],
-        "anchor_onset_s": 4.64
-       },
-       {
-        "cue": "E33_042",
-        "span": [
-         6.14,
-         6.14
-        ],
-        "anchor_onset_s": 6.14
-       }
-      ]
+      "to": 371
      }
     }
    ],
@@ -6193,7 +5644,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 172.01,
+      "w": 69.57,
       "h": 28.58
      },
      "frames": {
@@ -6222,16 +5673,16 @@
      "basis": "element"
     },
     {
-     "id": "E33_20:chart-plate",
+     "id": "E33_20:card-plate",
      "shot_id": "E33_20",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 32,
-      "y": 32,
-      "w": 896,
-      "h": 476
+      "x": 651.23,
+      "y": 429.68,
+      "w": 276.77,
+      "h": 78.32
      },
      "frames": {
       "from": 0,
@@ -6241,16 +5692,16 @@
      "plate": true
     },
     {
-     "id": "E33_20:chart-title",
+     "id": "E33_20:card-title",
      "shot_id": "E33_20",
      "kind": "text",
-     "role": "chart-title",
+     "role": "card-title",
      "space": "frame",
      "bbox": {
-      "x": 349.38,
-      "y": 46,
-      "w": 261.24,
-      "h": 26.66
+      "x": 658.23,
+      "y": 443.18,
+      "w": 147.75,
+      "h": 31.33
      },
      "frames": {
       "from": 3,
@@ -6260,364 +5711,23 @@
      "plate": true
     },
     {
-     "id": "E33_20:chart",
+     "id": "E33_20:card-subline",
      "shot_id": "E33_20",
-     "kind": "chart",
-     "role": "chart-host",
+     "kind": "text",
+     "role": "card-subline",
      "space": "frame",
      "bbox": {
-      "x": 50,
-      "y": 80.66,
-      "w": 860,
-      "h": 391.77
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "element"
-    },
-    {
-     "id": "E33_20:chart:chart-label:1",
-     "shot_id": "E33_20",
-     "kind": "chart-label",
-     "role": "axis-label",
-     "space": "frame",
-     "bbox": {
-      "x": 282.94,
-      "y": 115.15,
-      "w": 40,
+      "x": 658.23,
+      "y": 477.51,
+      "w": 262.77,
       "h": 23.49
      },
      "frames": {
-      "from": 0,
+      "from": 3,
       "to": 371
      },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-label:2",
-     "shot_id": "E33_20",
-     "kind": "chart-label",
-     "role": "axis-label",
-     "space": "frame",
-     "bbox": {
-      "x": 870,
-      "y": 115.15,
-      "w": 40,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-label:3",
-     "shot_id": "E33_20",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 206.76,
-      "y": 155.18,
-      "w": 204.48,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-label:4",
-     "shot_id": "E33_20",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 206.76,
-      "y": 210.72,
-      "w": 227.82,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-label:5",
-     "shot_id": "E33_20",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 206.76,
-      "y": 266.27,
-      "w": 215.21,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-label:6",
-     "shot_id": "E33_20",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 206.76,
-      "y": 321.82,
-      "w": 235.97,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-label:7",
-     "shot_id": "E33_20",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 206.76,
-      "y": 377.36,
-      "w": 179.91,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-label:8",
-     "shot_id": "E33_20",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 206.76,
-      "y": 432.91,
-      "w": 237.71,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-axis:1",
-     "shot_id": "E33_20",
-     "kind": "chart-axis",
-     "role": "axis",
-     "space": "frame",
-     "bbox": {
-      "x": 50,
-      "y": 110.15,
-      "w": 860,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "padded-extent"
-    },
-    {
-     "id": "E33_20:chart:chart-tick:1",
-     "shot_id": "E33_20",
-     "kind": "chart-tick",
-     "role": "tick",
-     "space": "frame",
-     "bbox": {
-      "x": 301.94,
-      "y": 106.15,
-      "w": 2,
-      "h": 12
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-tick:2",
-     "shot_id": "E33_20",
-     "kind": "chart-tick",
-     "role": "tick",
-     "space": "frame",
-     "bbox": {
-      "x": 909,
-      "y": 106.15,
-      "w": 2,
-      "h": 12
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-bar:1",
-     "shot_id": "E33_20",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 50,
-      "y": 152.48,
-      "w": 151.76,
-      "h": 28.88
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-bar:2",
-     "shot_id": "E33_20",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 50,
-      "y": 208.03,
-      "w": 151.76,
-      "h": 28.88
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-bar:3",
-     "shot_id": "E33_20",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 201.76,
-      "y": 263.57,
-      "w": 708.24,
-      "h": 28.88
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-bar:4",
-     "shot_id": "E33_20",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 201.76,
-      "y": 319.12,
-      "w": 708.24,
-      "h": 28.88
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-bar:5",
-     "shot_id": "E33_20",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 201.76,
-      "y": 374.67,
-      "w": 708.24,
-      "h": 28.88
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-bar:6",
-     "shot_id": "E33_20",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 201.76,
-      "y": 430.21,
-      "w": 708.24,
-      "h": 28.88
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-leader:1",
-     "shot_id": "E33_20",
-     "kind": "chart-leader",
-     "role": "leader",
-     "space": "frame",
-     "bbox": {
-      "x": 199.76,
-      "y": 164.92,
-      "w": 7,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_20:chart:chart-leader:2",
-     "shot_id": "E33_20",
-     "kind": "chart-leader",
-     "role": "leader",
-     "space": "frame",
-     "bbox": {
-      "x": 199.76,
-      "y": 220.47,
-      "w": 7,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 371
-     },
-     "basis": "exact"
+     "basis": "element",
+     "plate": true
     }
    ],
    "registration_residuals": []
@@ -7473,8 +6583,8 @@
       "tyTo": 0
      },
      "focal": {
-      "x": 0.52,
-      "y": 0.35
+      "x": 0.5,
+      "y": 0.42
      }
     },
     {
@@ -10026,13 +9136,13 @@
   },
   {
    "shot_id": "E33_32",
-   "template": "TimelineChart2",
+   "template": "PhotoCard",
    "elements": [
     {
      "id": "E33_32:credit",
      "shot_id": "E33_32",
      "kind": "credit",
-     "text": "Economic Stabilization Program",
+     "text": "Werner Weiss / Orange County Archives",
      "fontKey": "garamond400",
      "fontSize": 15,
      "letterSpacing": 0.3,
@@ -10048,7 +9158,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 230.36,
+      "w": 284,
       "h": 28.58
      },
      "frames": {
@@ -10085,15 +9195,16 @@
      }
     },
     {
-     "id": "E33_32:chart-plate",
+     "id": "E33_32:card-plate",
      "shot_id": "E33_32",
      "kind": "plate",
      "plate": true,
+     "frosted": true,
      "bbox": {
-      "x": 32,
-      "y": 32,
-      "w": 896,
-      "h": 476
+      "x": 710.8,
+      "y": 429.68,
+      "w": 217.2,
+      "h": 78.32
      },
      "frames": {
       "from": 0,
@@ -10101,19 +9212,19 @@
      }
     },
     {
-     "id": "E33_32:chart-title",
+     "id": "E33_32:card-title",
      "shot_id": "E33_32",
      "kind": "text",
-     "role": "chart-title",
-     "text": "THE SECOND FREEZE",
+     "role": "card-title",
+     "text": "SECOND FREEZE",
      "fontKey": "playfair700",
-     "fontSize": 20,
+     "fontSize": 23.5,
      "plate": true,
      "bbox": {
-      "x": 369.02,
-      "y": 46,
-      "w": 221.97,
-      "h": 26.66
+      "x": 717.8,
+      "y": 443.18,
+      "w": 203.2,
+      "h": 31.33
      },
      "frames": {
       "from": 3,
@@ -10121,435 +9232,23 @@
      }
     },
     {
-     "id": "E33_32:chart",
+     "id": "E33_32:card-subline",
      "shot_id": "E33_32",
-     "kind": "chart",
-     "chartKind": "TimelineChart2",
+     "kind": "text",
+     "role": "card-subline",
+     "text": "JUNE 1973 · SIXTY DAYS",
+     "fontKey": "garamond400i",
+     "fontSize": 18,
+     "plate": true,
      "bbox": {
-      "x": 50,
-      "y": 80.66,
-      "w": 860,
-      "h": 391.77
+      "x": 717.8,
+      "y": 477.51,
+      "w": 196.03,
+      "h": 23.49
      },
      "frames": {
-      "from": 0,
-      "to": 413
-     },
-     "drawFrames": {
       "from": 3,
-      "to": 90
-     },
-     "geometry": {
-      "axis": {
-       "x0": 50,
-       "x1": 910,
-       "y": 112.15
-      },
-      "ticks": [],
-      "milestones": [],
-      "bars": [
-       {
-        "x": 50,
-        "y": 155.15,
-        "w": 860,
-        "h": 34.66,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 88,
-         "to": 109
-        }
-       },
-       {
-        "x": 50,
-        "y": 221.8,
-        "w": 860,
-        "h": 34.66,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 170,
-         "to": 191
-        }
-       },
-       {
-        "x": 50,
-        "y": 288.46,
-        "w": 860,
-        "h": 34.66,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 217,
-         "to": 238
-        }
-       },
-       {
-        "x": 50,
-        "y": 355.12,
-        "w": 860,
-        "h": 34.66,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 266,
-         "to": 287
-        }
-       },
-       {
-        "x": 50,
-        "y": 421.77,
-        "w": 860,
-        "h": 34.66,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 329,
-         "to": 350
-        }
-       }
-      ],
-      "labels": [
-       {
-        "text": "SECOND FREEZE",
-        "x": 55,
-        "y": 160.73,
-        "w": 146.82,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "mechWin": {
-         "from": 88,
-         "to": 94
-        }
-       },
-       {
-        "text": "UP TO SIXTY DAYS",
-        "x": 55,
-        "y": 227.39,
-        "w": 162.01,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "mechWin": {
-         "from": 170,
-         "to": 176
-        }
-       },
-       {
-        "text": "WAGES NOT FROZEN",
-        "x": 55,
-        "y": 294.04,
-        "w": 187.83,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "mechWin": {
-         "from": 217,
-         "to": 223
-        }
-       },
-       {
-        "text": "RETAIL · WHOLESALE",
-        "x": 55,
-        "y": 360.7,
-        "w": 190.98,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "mechWin": {
-         "from": 266,
-         "to": 272
-        }
-       },
-       {
-        "text": "RAW FARM OUTSIDE",
-        "x": 55,
-        "y": 427.36,
-        "w": 185.84,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "mechWin": {
-         "from": 329,
-         "to": 335
-        }
-       }
-      ],
-      "span": {
-       "x": 50,
-       "y": 139.15,
-       "w": 860,
-       "h": 333.28
-      },
-      "leaders": []
-     },
-     "mech": {
-      "elements": [
-       {
-        "key": "TimelineChart2:event:0",
-        "role": "event",
-        "cue": "E33_066",
-        "anchor": "second freeze",
-        "anchor_onset_s": 2.94,
-        "reveal": [
-         2.94,
-         3.64
-        ],
-        "draw_frames": [
-         88,
-         109
-        ],
-        "bbox": {
-         "x": 50,
-         "y": 155.15,
-         "w": 860,
-         "h": 34.66,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 88,
-          "to": 109
-         }
-        },
-        "value": 2,
-        "axis": {
-         "min": 0,
-         "max": 2,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 55,
-         "y": 160.73,
-         "w": 146.82,
-         "h": 23.49
-        },
-        "label_frames": [
-         88,
-         94
-        ],
-        "leader": false
-       },
-       {
-        "key": "TimelineChart2:event:1",
-        "role": "event",
-        "cue": "E33_066",
-        "anchor": "sixty days",
-        "anchor_onset_s": 5.66,
-        "reveal": [
-         5.66,
-         6.36
-        ],
-        "draw_frames": [
-         170,
-         191
-        ],
-        "bbox": {
-         "x": 50,
-         "y": 221.8,
-         "w": 860,
-         "h": 34.66,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 170,
-          "to": 191
-         }
-        },
-        "value": 2,
-        "axis": {
-         "min": 0,
-         "max": 2,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 55,
-         "y": 227.39,
-         "w": 162.01,
-         "h": 23.49
-        },
-        "label_frames": [
-         170,
-         176
-        ],
-        "leader": false
-       },
-       {
-        "key": "TimelineChart2:event:2",
-        "role": "event",
-        "cue": "E33_067",
-        "anchor": "wages were not frozen",
-        "anchor_onset_s": 7.22,
-        "reveal": [
-         7.22,
-         7.92
-        ],
-        "draw_frames": [
-         217,
-         238
-        ],
-        "bbox": {
-         "x": 50,
-         "y": 288.46,
-         "w": 860,
-         "h": 34.66,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 217,
-          "to": 238
-         }
-        },
-        "value": 2,
-        "axis": {
-         "min": 0,
-         "max": 2,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 55,
-         "y": 294.04,
-         "w": 187.83,
-         "h": 23.49
-        },
-        "label_frames": [
-         217,
-         223
-        ],
-        "leader": false
-       },
-       {
-        "key": "TimelineChart2:event:3",
-        "role": "event",
-        "cue": "E33_067",
-        "anchor": "retail and wholesale prices",
-        "anchor_onset_s": 8.86,
-        "reveal": [
-         8.86,
-         9.56
-        ],
-        "draw_frames": [
-         266,
-         287
-        ],
-        "bbox": {
-         "x": 50,
-         "y": 355.12,
-         "w": 860,
-         "h": 34.66,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 266,
-          "to": 287
-         }
-        },
-        "value": 2,
-        "axis": {
-         "min": 0,
-         "max": 2,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 55,
-         "y": 360.7,
-         "w": 190.98,
-         "h": 23.49
-        },
-        "label_frames": [
-         266,
-         272
-        ],
-        "leader": false
-       },
-       {
-        "key": "TimelineChart2:event:4",
-        "role": "event",
-        "cue": "E33_067",
-        "anchor": "raw farm products again stood outside",
-        "anchor_onset_s": 10.98,
-        "reveal": [
-         10.98,
-         11.68
-        ],
-        "draw_frames": [
-         329,
-         350
-        ],
-        "bbox": {
-         "x": 50,
-         "y": 421.77,
-         "w": 860,
-         "h": 34.66,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 329,
-          "to": 350
-         }
-        },
-        "value": 2,
-        "axis": {
-         "min": 0,
-         "max": 2,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 55,
-         "y": 427.36,
-         "w": 185.84,
-         "h": 23.49
-        },
-        "label_frames": [
-         329,
-         335
-        ],
-        "leader": false
-       }
-      ],
-      "cue_span_manifest": [
-       {
-        "cue": "E33_066",
-        "span": [
-         2.94,
-         2.94
-        ],
-        "anchor_onset_s": 2.94
-       },
-       {
-        "cue": "E33_067",
-        "span": [
-         7.22,
-         7.22
-        ],
-        "anchor_onset_s": 7.22
-       }
-      ]
+      "to": 413
      }
     }
    ],
@@ -10563,7 +9262,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 230.36,
+      "w": 284,
       "h": 28.58
      },
      "frames": {
@@ -10592,16 +9291,16 @@
      "basis": "element"
     },
     {
-     "id": "E33_32:chart-plate",
+     "id": "E33_32:card-plate",
      "shot_id": "E33_32",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 32,
-      "y": 32,
-      "w": 896,
-      "h": 476
+      "x": 710.8,
+      "y": 429.68,
+      "w": 217.2,
+      "h": 78.32
      },
      "frames": {
       "from": 0,
@@ -10611,16 +9310,16 @@
      "plate": true
     },
     {
-     "id": "E33_32:chart-title",
+     "id": "E33_32:card-title",
      "shot_id": "E33_32",
      "kind": "text",
-     "role": "chart-title",
+     "role": "card-title",
      "space": "frame",
      "bbox": {
-      "x": 369.02,
-      "y": 46,
-      "w": 221.97,
-      "h": 26.66
+      "x": 717.8,
+      "y": 443.18,
+      "w": 203.2,
+      "h": 31.33
      },
      "frames": {
       "from": 3,
@@ -10630,220 +9329,23 @@
      "plate": true
     },
     {
-     "id": "E33_32:chart",
+     "id": "E33_32:card-subline",
      "shot_id": "E33_32",
-     "kind": "chart",
-     "role": "chart-host",
+     "kind": "text",
+     "role": "card-subline",
      "space": "frame",
      "bbox": {
-      "x": 50,
-      "y": 80.66,
-      "w": 860,
-      "h": 391.77
-     },
-     "frames": {
-      "from": 0,
-      "to": 413
-     },
-     "basis": "element"
-    },
-    {
-     "id": "E33_32:chart:chart-label:1",
-     "shot_id": "E33_32",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 55,
-      "y": 160.73,
-      "w": 146.82,
+      "x": 717.8,
+      "y": 477.51,
+      "w": 196.03,
       "h": 23.49
      },
      "frames": {
-      "from": 0,
+      "from": 3,
       "to": 413
      },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_32:chart:chart-label:2",
-     "shot_id": "E33_32",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 55,
-      "y": 227.39,
-      "w": 162.01,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 413
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_32:chart:chart-label:3",
-     "shot_id": "E33_32",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 55,
-      "y": 294.04,
-      "w": 187.83,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 413
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_32:chart:chart-label:4",
-     "shot_id": "E33_32",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 55,
-      "y": 360.7,
-      "w": 190.98,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 413
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_32:chart:chart-label:5",
-     "shot_id": "E33_32",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 55,
-      "y": 427.36,
-      "w": 185.84,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 413
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_32:chart:chart-axis:1",
-     "shot_id": "E33_32",
-     "kind": "chart-axis",
-     "role": "axis",
-     "space": "frame",
-     "bbox": {
-      "x": 50,
-      "y": 110.15,
-      "w": 860,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 413
-     },
-     "basis": "padded-extent"
-    },
-    {
-     "id": "E33_32:chart:chart-bar:1",
-     "shot_id": "E33_32",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 50,
-      "y": 155.15,
-      "w": 860,
-      "h": 34.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 413
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_32:chart:chart-bar:2",
-     "shot_id": "E33_32",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 50,
-      "y": 221.8,
-      "w": 860,
-      "h": 34.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 413
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_32:chart:chart-bar:3",
-     "shot_id": "E33_32",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 50,
-      "y": 288.46,
-      "w": 860,
-      "h": 34.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 413
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_32:chart:chart-bar:4",
-     "shot_id": "E33_32",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 50,
-      "y": 355.12,
-      "w": 860,
-      "h": 34.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 413
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_32:chart:chart-bar:5",
-     "shot_id": "E33_32",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 50,
-      "y": 421.77,
-      "w": 860,
-      "h": 34.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 413
-     },
-     "basis": "exact"
+     "basis": "element",
+     "plate": true
     }
    ],
    "registration_residuals": []
@@ -11107,14 +9609,14 @@
      "shot_id": "E33_34",
      "kind": "text",
      "role": "card-title",
-     "text": "43,000 CHICKS",
+     "text": "43K CHICKS",
      "fontKey": "playfair700",
      "fontSize": 23.5,
      "plate": true,
      "bbox": {
       "x": 643.4,
       "y": 443.18,
-      "w": 181.09,
+      "w": 144.27,
       "h": 31.33
      },
      "frames": {
@@ -11209,7 +9711,7 @@
      "bbox": {
       "x": 643.4,
       "y": 443.18,
-      "w": 181.09,
+      "w": 144.27,
       "h": 31.33
      },
      "frames": {
@@ -11524,9 +10026,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 373.77,
+      "x": 360.85,
       "y": 475.51,
-      "w": 212.47,
+      "w": 238.3,
       "h": 32.49
      },
      "frames": {
@@ -11539,14 +10041,14 @@
      "shot_id": "E33_36",
      "kind": "text",
      "role": "caption",
-     "text": "THE EMPTY SHELF",
+     "text": "PRODUCTION STOPS",
      "fontKey": "garamond700",
      "fontSize": 18,
      "plate": true,
      "bbox": {
-      "x": 381.77,
+      "x": 368.85,
       "y": 480.01,
-      "w": 196.47,
+      "w": 222.3,
       "h": 23.49
      },
      "frames": {
@@ -11600,9 +10102,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 373.77,
+      "x": 360.85,
       "y": 475.51,
-      "w": 212.47,
+      "w": 238.3,
       "h": 32.49
      },
      "frames": {
@@ -11619,9 +10121,9 @@
      "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 381.77,
+      "x": 368.85,
       "y": 480.01,
-      "w": 196.47,
+      "w": 222.3,
       "h": 23.49
      },
      "frames": {
@@ -14410,7 +12912,7 @@
      "id": "E33_44:credit",
      "shot_id": "E33_44",
      "kind": "credit",
-     "text": "Flip Schulke",
+     "text": "Paul Sequeira",
      "fontKey": "garamond400",
      "fontSize": 15,
      "letterSpacing": 0.3,
@@ -14426,7 +12928,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 103.45,
+      "w": 111.02,
       "h": 28.58
      },
      "frames": {
@@ -14469,9 +12971,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 745.77,
+      "x": 636.91,
       "y": 429.68,
-      "w": 182.23,
+      "w": 291.09,
       "h": 78.32
      },
      "frames": {
@@ -14489,7 +12991,7 @@
      "fontSize": 23.5,
      "plate": true,
      "bbox": {
-      "x": 752.77,
+      "x": 643.91,
       "y": 443.18,
       "w": 156.07,
       "h": 31.33
@@ -14504,14 +13006,14 @@
      "shot_id": "E33_44",
      "kind": "text",
      "role": "card-subline",
-     "text": "SECTOR BY SECTOR",
+     "text": "SECTOR BY SECTOR · STEEL, 1973",
      "fontKey": "garamond400i",
      "fontSize": 18,
      "plate": true,
      "bbox": {
-      "x": 752.77,
+      "x": 643.91,
       "y": 477.51,
-      "w": 168.23,
+      "w": 277.09,
       "h": 23.49
      },
      "frames": {
@@ -14530,7 +13032,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 103.45,
+      "w": 111.02,
       "h": 28.58
      },
      "frames": {
@@ -14565,9 +13067,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 745.77,
+      "x": 636.91,
       "y": 429.68,
-      "w": 182.23,
+      "w": 291.09,
       "h": 78.32
      },
      "frames": {
@@ -14584,7 +13086,7 @@
      "role": "card-title",
      "space": "frame",
      "bbox": {
-      "x": 752.77,
+      "x": 643.91,
       "y": 443.18,
       "w": 156.07,
       "h": 31.33
@@ -14603,9 +13105,9 @@
      "role": "card-subline",
      "space": "frame",
      "bbox": {
-      "x": 752.77,
+      "x": 643.91,
       "y": 477.51,
-      "w": 168.23,
+      "w": 277.09,
       "h": 23.49
      },
      "frames": {
@@ -14620,13 +13122,13 @@
   },
   {
    "shot_id": "E33_45",
-   "template": "TimelineChart2",
+   "template": "PhotoFull",
    "elements": [
     {
      "id": "E33_45:credit",
      "shot_id": "E33_45",
      "kind": "credit",
-     "text": "National Archives · CLC records",
+     "text": "Charles O'Rear",
      "fontKey": "garamond400",
      "fontSize": 15,
      "letterSpacing": 0.3,
@@ -14642,7 +13144,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 232.6,
+      "w": 122.68,
       "h": 28.58
      },
      "frames": {
@@ -14679,15 +13181,16 @@
      }
     },
     {
-     "id": "E33_45:chart-plate",
+     "id": "E33_45:caption-plate",
      "shot_id": "E33_45",
      "kind": "plate",
      "plate": true,
+     "frosted": true,
      "bbox": {
-      "x": 32,
-      "y": 32,
-      "w": 896,
-      "h": 476
+      "x": 332.66,
+      "y": 475.51,
+      "w": 294.68,
+      "h": 32.49
      },
      "frames": {
       "from": 0,
@@ -14695,549 +13198,23 @@
      }
     },
     {
-     "id": "E33_45:chart-title",
+     "id": "E33_45:caption",
      "shot_id": "E33_45",
      "kind": "text",
-     "role": "chart-title",
+     "role": "caption",
      "text": "CONTROLS PEELED AWAY",
-     "fontKey": "playfair700",
-     "fontSize": 20,
+     "fontKey": "garamond700",
+     "fontSize": 18,
      "plate": true,
      "bbox": {
-      "x": 344.67,
-      "y": 46,
-      "w": 270.67,
-      "h": 26.66
+      "x": 340.66,
+      "y": 480.01,
+      "w": 278.68,
+      "h": 23.49
      },
      "frames": {
       "from": 3,
       "to": 382
-     }
-    },
-    {
-     "id": "E33_45:chart",
-     "shot_id": "E33_45",
-     "kind": "chart",
-     "chartKind": "TimelineChart2",
-     "bbox": {
-      "x": 50,
-      "y": 80.66,
-      "w": 860,
-      "h": 391.77
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "drawFrames": {
-      "from": 3,
-      "to": 90
-     },
-     "geometry": {
-      "axis": {
-       "x0": 50,
-       "x1": 910,
-       "y": 112.15
-      },
-      "ticks": [
-       {
-        "x": 184.38,
-        "text": "1972"
-       },
-       {
-        "x": 506.88,
-        "text": "1973"
-       },
-       {
-        "x": 829.38,
-        "text": "1974"
-       }
-      ],
-      "milestones": [],
-      "bars": [
-       {
-        "x": 695,
-        "y": 155.15,
-        "w": 26.88,
-        "h": 34.66,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 2,
-         "to": 23
-        }
-       },
-       {
-        "x": 721.88,
-        "y": 221.8,
-        "w": 188.13,
-        "h": 34.66,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 104,
-         "to": 125
-        }
-       },
-       {
-        "x": 50,
-        "y": 288.46,
-        "w": 860,
-        "h": 34.66,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 194,
-         "to": 215
-        }
-       },
-       {
-        "x": 883.13,
-        "y": 355.12,
-        "w": 26.88,
-        "h": 34.66,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 250,
-         "to": 271
-        }
-       },
-       {
-        "x": 883.13,
-        "y": 421.77,
-        "w": 26.88,
-        "h": 34.66,
-        "color": "rgba(201,170,115,0.12)",
-        "stroke": "#c9aa73",
-        "win": {
-         "from": 307,
-         "to": 328
-        }
-       }
-      ],
-      "labels": [
-       {
-        "text": "1972",
-        "x": 164.38,
-        "y": 115.15,
-        "w": 40,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#b8b0a0",
-        "align": "center",
-        "h": 23.49,
-        "role": "axis-label"
-       },
-       {
-        "text": "1973",
-        "x": 486.88,
-        "y": 115.15,
-        "w": 40,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#b8b0a0",
-        "align": "center",
-        "h": 23.49,
-        "role": "axis-label"
-       },
-       {
-        "text": "1974",
-        "x": 809.38,
-        "y": 115.15,
-        "w": 40,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#b8b0a0",
-        "align": "center",
-        "h": 23.49,
-        "role": "axis-label"
-       },
-       {
-        "text": "BEEF CEILINGS OFF",
-        "x": 726.88,
-        "y": 160.73,
-        "w": 168.93,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "leader": true,
-        "mechWin": {
-         "from": 2,
-         "to": 8
-        }
-       },
-       {
-        "text": "PEELED AWAY WINTER",
-        "x": 511.72,
-        "y": 227.39,
-        "w": 205.16,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "leader": true,
-        "mechWin": {
-         "from": 104,
-         "to": 110
-        }
-       },
-       {
-        "text": "LEGAL AUTHORITY",
-        "x": 55,
-        "y": 294.04,
-        "w": 176.28,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "mechWin": {
-         "from": 194,
-         "to": 200
-        }
-       },
-       {
-        "text": "EXPIRED AT MIDNIGHT",
-        "x": 664.71,
-        "y": 360.7,
-        "w": 213.42,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "leader": true,
-        "mechWin": {
-         "from": 250,
-         "to": 256
-        }
-       },
-       {
-        "text": "APRIL SEVENTY FOUR",
-        "x": 683.23,
-        "y": 427.36,
-        "w": 194.9,
-        "fontKey": "garamond400",
-        "size": 18,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 23.49,
-        "role": "event-label",
-        "leader": true,
-        "mechWin": {
-         "from": 307,
-         "to": 313
-        }
-       }
-      ],
-      "span": {
-       "x": 50,
-       "y": 139.15,
-       "w": 860,
-       "h": 333.28
-      },
-      "leaders": [
-       {
-        "x0": 721.88,
-        "y0": 172.48,
-        "x1": 724.88,
-        "y1": 172.48,
-        "win": {
-         "from": 2,
-         "to": 23
-        }
-       },
-       {
-        "x0": 721.88,
-        "y0": 239.13,
-        "x1": 718.88,
-        "y1": 239.13,
-        "win": {
-         "from": 104,
-         "to": 125
-        }
-       },
-       {
-        "x0": 883.13,
-        "y0": 372.45,
-        "x1": 880.13,
-        "y1": 372.45,
-        "win": {
-         "from": 250,
-         "to": 271
-        }
-       },
-       {
-        "x0": 883.13,
-        "y0": 439.1,
-        "x1": 880.13,
-        "y1": 439.1,
-        "win": {
-         "from": 307,
-         "to": 328
-        }
-       }
-      ]
-     },
-     "mech": {
-      "elements": [
-       {
-        "key": "TimelineChart2:event:0",
-        "role": "event",
-        "cue": "E33_087",
-        "anchor": "beef ceilings finally came off",
-        "anchor_onset_s": 0.05,
-        "reveal": [
-         0.05,
-         0.75
-        ],
-        "draw_frames": [
-         2,
-         23
-        ],
-        "bbox": {
-         "x": 695,
-         "y": 155.15,
-         "w": 26.88,
-         "h": 34.66,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 2,
-          "to": 23
-         }
-        },
-        "value": 1,
-        "axis": {
-         "min": 0,
-         "max": 32,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 726.88,
-         "y": 160.73,
-         "w": 168.93,
-         "h": 23.49
-        },
-        "label_frames": [
-         2,
-         8
-        ],
-        "leader": true
-       },
-       {
-        "key": "TimelineChart2:event:1",
-        "role": "event",
-        "cue": "E33_087",
-        "anchor": "peeled away through the winter",
-        "anchor_onset_s": 3.48,
-        "reveal": [
-         3.48,
-         4.18
-        ],
-        "draw_frames": [
-         104,
-         125
-        ],
-        "bbox": {
-         "x": 721.88,
-         "y": 221.8,
-         "w": 188.13,
-         "h": 34.66,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 104,
-          "to": 125
-         }
-        },
-        "value": 7,
-        "axis": {
-         "min": 0,
-         "max": 32,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 511.72,
-         "y": 227.39,
-         "w": 205.16,
-         "h": 23.49
-        },
-        "label_frames": [
-         104,
-         110
-        ],
-        "leader": true
-       },
-       {
-        "key": "TimelineChart2:event:2",
-        "role": "event",
-        "cue": "E33_088",
-        "anchor": "legal authority for mandatory controls",
-        "anchor_onset_s": 6.46,
-        "reveal": [
-         6.46,
-         7.16
-        ],
-        "draw_frames": [
-         194,
-         215
-        ],
-        "bbox": {
-         "x": 50,
-         "y": 288.46,
-         "w": 860,
-         "h": 34.66,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 194,
-          "to": 215
-         }
-        },
-        "value": 32,
-        "axis": {
-         "min": 0,
-         "max": 32,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 55,
-         "y": 294.04,
-         "w": 176.28,
-         "h": 23.49
-        },
-        "label_frames": [
-         194,
-         200
-        ],
-        "leader": false
-       },
-       {
-        "key": "TimelineChart2:event:3",
-        "role": "event",
-        "cue": "E33_088",
-        "anchor": "expired at midnight",
-        "anchor_onset_s": 8.34,
-        "reveal": [
-         8.34,
-         9.04
-        ],
-        "draw_frames": [
-         250,
-         271
-        ],
-        "bbox": {
-         "x": 883.13,
-         "y": 355.12,
-         "w": 26.88,
-         "h": 34.66,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 250,
-          "to": 271
-         }
-        },
-        "value": 1,
-        "axis": {
-         "min": 0,
-         "max": 32,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 664.71,
-         "y": 360.7,
-         "w": 213.42,
-         "h": 23.49
-        },
-        "label_frames": [
-         250,
-         256
-        ],
-        "leader": true
-       },
-       {
-        "key": "TimelineChart2:event:4",
-        "role": "event",
-        "cue": "E33_088",
-        "anchor": "thirtieth of April nineteen seventy-four",
-        "anchor_onset_s": 10.22,
-        "reveal": [
-         10.22,
-         10.92
-        ],
-        "draw_frames": [
-         307,
-         328
-        ],
-        "bbox": {
-         "x": 883.13,
-         "y": 421.77,
-         "w": 26.88,
-         "h": 34.66,
-         "color": "rgba(201,170,115,0.12)",
-         "stroke": "#c9aa73",
-         "win": {
-          "from": 307,
-          "to": 328
-         }
-        },
-        "value": 1,
-        "axis": {
-         "min": 0,
-         "max": 32,
-         "px_from": 50,
-         "px_to": 910,
-         "orientation": "x"
-        },
-        "label_bbox": {
-         "x": 683.23,
-         "y": 427.36,
-         "w": 194.9,
-         "h": 23.49
-        },
-        "label_frames": [
-         307,
-         313
-        ],
-        "leader": true
-       }
-      ],
-      "cue_span_manifest": [
-       {
-        "cue": "E33_087",
-        "span": [
-         0.05,
-         0.05
-        ],
-        "anchor_onset_s": 0.05
-       },
-       {
-        "cue": "E33_088",
-        "span": [
-         6.46,
-         6.46
-        ],
-        "anchor_onset_s": 6.46
-       }
-      ]
      }
     }
    ],
@@ -15251,7 +13228,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 232.6,
+      "w": 122.68,
       "h": 28.58
      },
      "frames": {
@@ -15280,16 +13257,16 @@
      "basis": "element"
     },
     {
-     "id": "E33_45:chart-plate",
+     "id": "E33_45:caption-plate",
      "shot_id": "E33_45",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 32,
-      "y": 32,
-      "w": 896,
-      "h": 476
+      "x": 332.66,
+      "y": 475.51,
+      "w": 294.68,
+      "h": 32.49
      },
      "frames": {
       "from": 0,
@@ -15299,16 +13276,16 @@
      "plate": true
     },
     {
-     "id": "E33_45:chart-title",
+     "id": "E33_45:caption",
      "shot_id": "E33_45",
      "kind": "text",
-     "role": "chart-title",
+     "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 344.67,
-      "y": 46,
-      "w": 270.67,
-      "h": 26.66
+      "x": 340.66,
+      "y": 480.01,
+      "w": 278.68,
+      "h": 23.49
      },
      "frames": {
       "from": 3,
@@ -15316,402 +13293,6 @@
      },
      "basis": "element",
      "plate": true
-    },
-    {
-     "id": "E33_45:chart",
-     "shot_id": "E33_45",
-     "kind": "chart",
-     "role": "chart-host",
-     "space": "frame",
-     "bbox": {
-      "x": 50,
-      "y": 80.66,
-      "w": 860,
-      "h": 391.77
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "element"
-    },
-    {
-     "id": "E33_45:chart:chart-label:1",
-     "shot_id": "E33_45",
-     "kind": "chart-label",
-     "role": "axis-label",
-     "space": "frame",
-     "bbox": {
-      "x": 164.38,
-      "y": 115.15,
-      "w": 40,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-label:2",
-     "shot_id": "E33_45",
-     "kind": "chart-label",
-     "role": "axis-label",
-     "space": "frame",
-     "bbox": {
-      "x": 486.88,
-      "y": 115.15,
-      "w": 40,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-label:3",
-     "shot_id": "E33_45",
-     "kind": "chart-label",
-     "role": "axis-label",
-     "space": "frame",
-     "bbox": {
-      "x": 809.38,
-      "y": 115.15,
-      "w": 40,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-label:4",
-     "shot_id": "E33_45",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 726.88,
-      "y": 160.73,
-      "w": 168.93,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-label:5",
-     "shot_id": "E33_45",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 511.72,
-      "y": 227.39,
-      "w": 205.16,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-label:6",
-     "shot_id": "E33_45",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 55,
-      "y": 294.04,
-      "w": 176.28,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-label:7",
-     "shot_id": "E33_45",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 664.71,
-      "y": 360.7,
-      "w": 213.42,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-label:8",
-     "shot_id": "E33_45",
-     "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 683.23,
-      "y": 427.36,
-      "w": 194.9,
-      "h": 23.49
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-axis:1",
-     "shot_id": "E33_45",
-     "kind": "chart-axis",
-     "role": "axis",
-     "space": "frame",
-     "bbox": {
-      "x": 50,
-      "y": 110.15,
-      "w": 860,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "padded-extent"
-    },
-    {
-     "id": "E33_45:chart:chart-tick:1",
-     "shot_id": "E33_45",
-     "kind": "chart-tick",
-     "role": "tick",
-     "space": "frame",
-     "bbox": {
-      "x": 183.38,
-      "y": 106.15,
-      "w": 2,
-      "h": 12
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-tick:2",
-     "shot_id": "E33_45",
-     "kind": "chart-tick",
-     "role": "tick",
-     "space": "frame",
-     "bbox": {
-      "x": 505.88,
-      "y": 106.15,
-      "w": 2,
-      "h": 12
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-tick:3",
-     "shot_id": "E33_45",
-     "kind": "chart-tick",
-     "role": "tick",
-     "space": "frame",
-     "bbox": {
-      "x": 828.38,
-      "y": 106.15,
-      "w": 2,
-      "h": 12
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-bar:1",
-     "shot_id": "E33_45",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 695,
-      "y": 155.15,
-      "w": 26.88,
-      "h": 34.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-bar:2",
-     "shot_id": "E33_45",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 721.88,
-      "y": 221.8,
-      "w": 188.13,
-      "h": 34.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-bar:3",
-     "shot_id": "E33_45",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 50,
-      "y": 288.46,
-      "w": 860,
-      "h": 34.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-bar:4",
-     "shot_id": "E33_45",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 883.13,
-      "y": 355.12,
-      "w": 26.88,
-      "h": 34.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-bar:5",
-     "shot_id": "E33_45",
-     "kind": "chart-bar",
-     "role": "bar",
-     "space": "frame",
-     "bbox": {
-      "x": 883.13,
-      "y": 421.77,
-      "w": 26.88,
-      "h": 34.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-leader:1",
-     "shot_id": "E33_45",
-     "kind": "chart-leader",
-     "role": "leader",
-     "space": "frame",
-     "bbox": {
-      "x": 719.88,
-      "y": 170.48,
-      "w": 7,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-leader:2",
-     "shot_id": "E33_45",
-     "kind": "chart-leader",
-     "role": "leader",
-     "space": "frame",
-     "bbox": {
-      "x": 716.88,
-      "y": 237.13,
-      "w": 7,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-leader:3",
-     "shot_id": "E33_45",
-     "kind": "chart-leader",
-     "role": "leader",
-     "space": "frame",
-     "bbox": {
-      "x": 878.13,
-      "y": 370.45,
-      "w": 7,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E33_45:chart:chart-leader:4",
-     "shot_id": "E33_45",
-     "kind": "chart-leader",
-     "role": "leader",
-     "space": "frame",
-     "bbox": {
-      "x": 878.13,
-      "y": 437.1,
-      "w": 7,
-      "h": 4
-     },
-     "frames": {
-      "from": 0,
-      "to": 382
-     },
-     "basis": "exact"
     }
    ],
    "registration_residuals": []
@@ -16022,9 +13603,9 @@
      "geometry": {
       "kind": "animatedline",
       "plot": {
-       "x": 62.91,
+       "x": 56.08,
        "y": 80.66,
-       "w": 847.09,
+       "w": 853.92,
        "h": 391.77
       },
       "axisBaseY": 420.45,
@@ -16040,32 +13621,32 @@
        {
         "value": 0,
         "y": 420.45,
-        "text": "%0",
-        "w": 11.87
+        "text": "0",
+        "w": 5.04
        },
        {
         "value": 5,
         "y": 342.87,
-        "text": "%5",
-        "w": 11.87
+        "text": "5",
+        "w": 5.04
        },
        {
         "value": 10,
         "y": 265.3,
-        "text": "%10",
-        "w": 16.91
+        "text": "10",
+        "w": 10.08
        },
        {
         "value": 15,
         "y": 187.72,
-        "text": "%15",
-        "w": 16.91
+        "text": "15",
+        "w": 10.08
        },
        {
         "value": 20,
         "y": 110.15,
-        "text": "%20",
-        "w": 16.91
+        "text": "20",
+        "w": 10.08
        }
       ],
       "tickSize": 10,
@@ -16079,7 +13660,7 @@
         "label": "1972",
         "valueText": "3.2%",
         "gap": false,
-        "cx": 69.91,
+        "cx": 63.08,
         "cy": 370.8,
         "breakFromPrevious": null
        },
@@ -16091,7 +13672,7 @@
         "label": "1973",
         "valueText": "6.2%",
         "gap": false,
-        "cx": 486.46,
+        "cx": 483.04,
         "cy": 324.26,
         "breakFromPrevious": null
        },
@@ -16120,16 +13701,16 @@
         "from": 0,
         "to": 1,
         "broken": false,
-        "x1": 69.91,
+        "x1": 63.08,
         "y1": 370.8,
-        "x2": 486.46,
+        "x2": 483.04,
         "y2": 324.26
        },
        {
         "from": 1,
         "to": 2,
         "broken": false,
-        "x1": 486.46,
+        "x1": 483.04,
         "y1": 324.26,
         "x2": 903,
         "y2": 249.78
@@ -16138,7 +13719,7 @@
       "labels": [
        {
         "text": "1972",
-        "x": 62.91,
+        "x": 56.08,
         "y": 424.45,
         "w": 36.29,
         "fontKey": "garamond400",
@@ -16152,7 +13733,7 @@
        },
        {
         "text": "1973",
-        "x": 468.32,
+        "x": 464.9,
         "y": 424.45,
         "w": 36.29,
         "fontKey": "garamond400",
@@ -16182,7 +13763,7 @@
       "callouts": [
        {
         "text": "3.2%",
-        "x": 62.91,
+        "x": 56.08,
         "y": 337.81,
         "w": 37.93,
         "fontKey": "garamond700",
@@ -16195,7 +13776,7 @@
        },
        {
         "text": "6.2%",
-        "x": 467.49,
+        "x": 464.07,
         "y": 291.27,
         "w": 37.93,
         "fontKey": "garamond700",
@@ -16325,7 +13906,7 @@
      "role": "axis-label",
      "space": "frame",
      "bbox": {
-      "x": 62.91,
+      "x": 56.08,
       "y": 424.45,
       "w": 36.29,
       "h": 23.49
@@ -16343,7 +13924,7 @@
      "role": "axis-label",
      "space": "frame",
      "bbox": {
-      "x": 468.32,
+      "x": 464.9,
       "y": 424.45,
       "w": 36.29,
       "h": 23.49
@@ -16379,7 +13960,7 @@
      "role": "value-callout",
      "space": "frame",
      "bbox": {
-      "x": 62.91,
+      "x": 56.08,
       "y": 337.81,
       "w": 37.93,
       "h": 23.49
@@ -16397,7 +13978,7 @@
      "role": "value-callout",
      "space": "frame",
      "bbox": {
-      "x": 467.49,
+      "x": 464.07,
       "y": 291.27,
       "w": 37.93,
       "h": 23.49
@@ -16433,9 +14014,9 @@
      "role": "series",
      "space": "frame",
      "bbox": {
-      "x": 67.91,
+      "x": 61.08,
       "y": 322.26,
-      "w": 420.55,
+      "w": 423.96,
       "h": 50.54
      },
      "frames": {
@@ -16451,9 +14032,9 @@
      "role": "series",
      "space": "frame",
      "bbox": {
-      "x": 484.46,
+      "x": 481.04,
       "y": 247.78,
-      "w": 420.54,
+      "w": 423.96,
       "h": 78.48
      },
      "frames": {
@@ -16469,7 +14050,7 @@
      "role": "marker",
      "space": "frame",
      "bbox": {
-      "x": 64.41,
+      "x": 57.58,
       "y": 365.3,
       "w": 11,
       "h": 11
@@ -16487,7 +14068,7 @@
      "role": "marker",
      "space": "frame",
      "bbox": {
-      "x": 480.96,
+      "x": 477.54,
       "y": 318.76,
       "w": 11,
       "h": 11
@@ -16523,9 +14104,9 @@
      "role": "axis",
      "space": "frame",
      "bbox": {
-      "x": 62.91,
+      "x": 56.08,
       "y": 418.45,
-      "w": 847.09,
+      "w": 853.92,
       "h": 4
      },
      "frames": {
@@ -16543,7 +14124,7 @@
      "bbox": {
       "x": 41.04,
       "y": 413.95,
-      "w": 11.87,
+      "w": 5.04,
       "h": 13.05
      },
      "frames": {
@@ -16561,7 +14142,7 @@
      "bbox": {
       "x": 41.04,
       "y": 336.37,
-      "w": 11.87,
+      "w": 5.04,
       "h": 13.05
      },
      "frames": {
@@ -16579,7 +14160,7 @@
      "bbox": {
       "x": 36,
       "y": 258.8,
-      "w": 16.91,
+      "w": 10.08,
       "h": 13.05
      },
      "frames": {
@@ -16597,7 +14178,7 @@
      "bbox": {
       "x": 36,
       "y": 181.22,
-      "w": 16.91,
+      "w": 10.08,
       "h": 13.05
      },
      "frames": {
@@ -16615,7 +14196,7 @@
      "bbox": {
       "x": 36,
       "y": 103.65,
-      "w": 16.91,
+      "w": 10.08,
       "h": 13.05
      },
      "frames": {

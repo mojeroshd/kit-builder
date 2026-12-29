@@ -30,7 +30,7 @@ CROPS = {"e33-nixon-1971-07.jpg":(0.2,0,0.8,0.6),"e33-meat-freezer.jpg":(0,0.25,
  "e33-white-house-1971.jpg":(0,0.42,0.62,0.88),
  
  "e33-feedstore.jpg":(0.3,0,1,1),
- "e33-chicago-fed.jpg":(0,0.08,1,0.8),
+ "e33-chicago-fed.jpg":(0,0.08,1,0.8),"e33-connally.jpg":(0.22,0,0.78,0.62),
 }
 PAD = {"e33-nixon-1971-07.jpg","e33-livechicks.jpg","e33-baker-supermarket.jpg","e33-steel-workers.jpg","e33-apartment-city.jpg","e33-chicago-fed.jpg","e33-grocer-texas.jpg","e33-baker-rosette.jpg","e33-street-vehicles.jpg","e33-eggs-basket.jpg","e33-strike1972.jpg","e33-reporters-1973.jpg","e33-grocery-1975.jpg"}
 PAD16={"e33-living-room-tv.jpg","e33-produce.jpg","e33-congress-1971.jpg","e33-nixon-joint-1971.jpg","e33-connally.jpg","e33-cabinet-1971.jpg","e33-family-grocery.jpg","e33-advisors-1971.jpg","e33-checkout-1974.jpg","e33-advisors-1974.jpg","e33-no-gasoline.jpg","e33-nixon-1971-07.jpg","e33-hen-house.jpg","e33-white-house-1971.jpg"}
@@ -70,7 +70,7 @@ add(5,6,"KineticStatement","e33-treasury-bldg.jpg",statement="THREE FRONTS",layo
 add(7,7,"NumberCard2","e33-white-house-lawn.jpg",value="90",claim="C01",label="FREEZE · NINETY DAYS",sync=(7,"freeze"))
 add(8,8,"PhotoCard","e33-gold.jpg",title="THE GOLD WINDOW",sub="SAME ADDRESS · EARLIER EPISODE")
 add(9,10,"PhotoCard","e33-living-room-tv.jpg",title="THE FREEZE AT HOME",sub="NINETY DAYS · THEN YEARS")
-add(11,12,"AnimatedLineChart",None,title="CONSUMER PRICES · CPI",source="BLS · annual average",unit="%",points=[(1968,"1968",4.2,"4.2%","C04"),(1969,"1969",5.5,"5.5%","C04"),(1970,"1970",5.7,"5.7%","C04")])
+add(11,12,"AnimatedLineChart",None,title="CONSUMER PRICES · CPI",source="BLS · annual average",unit="",points=[(1968,"1968",4.2,"4.2%","C04"),(1969,"1969",5.5,"5.5%","C04"),(1970,"1970",5.7,"5.7%","C04")])
 add(13,14,"NumberCard2","e33-eccles-bldg.jpg",value="6%",claim="C05",label="UNEMPLOYMENT NEAR SIX",sync=(13,"near"))
 add(15,16,"PhotoCard","e33-produce.jpg",title="AT THE GROCERY COUNTER",sub="INFLATION FELT WEEKLY")
 add(17,19,"PhotoCard","e33-congress-1971.jpg",title="CONGRESS HANDED HIM THE TOOL",sub="ECONOMIC STABILIZATION ACT · 1970")
@@ -83,7 +83,7 @@ add(30,31,"NumberCard2","e33-cash-register.jpg",value="75%",claim="C09",label="E
 add(32,34,"AreaCompare",None,title="CPI · THREE MONTHS",source="Economic Report of the President",before=("BEFORE FREEZE",1.0,"1.0%","C10"),after=("DURING FREEZE",0.4,"0.4%","C10"))
 add(35,36,"PhotoCard","e33-meat-freezer.jpg",title="PRINTED PRICE TAGS",sub="NOT A CURED INFLATION")
 add(37,39,"PhotoCard","e33-checkout-1974.jpg",title="SMALLER PACKAGE",sub="THE FREEZE BOUGHT TIME")
-add(40,42,"TimelineChart2","e33-capitol-bldg.jpg",title="PHASE ONE · PHASE TWO",source="Cost of Living Council",axis=("1971-08","1973-01"),events=[("1971-08","1971-11","NINETY DAYS EXPIRED",40,"ninety","ninety days expired"),("1971-08","1971-11","FREEZE CHANGED SHAPE",40,"changed","freeze changed shape"),("1971-11","1973-01","NEW SHAPE PHASE TWO",41,"Phase","new shape was phase two"),("1971-11","1973-01","WAGE INCREASES JUDGED",42,"Pay","pay board would judge wage increases"),("1971-11","1973-01","PRICE COMMISSION",42,"Price","price commission would judge price increases"),("1971-11","1973-01","COST OF LIVING COUNCIL",42,"Cost","cost of living council")])
+add(40,42,"PhotoCard","e33-capitol-bldg.jpg",title="PHASE TWO",sub="NOVEMBER 1971 · NEW SHAPE")
 add(43,45,"AreaCompare",None,title="PHASE TWO STANDARDS",source="Federal Reserve Bank of Chicago",before=("WAGE STANDARD",5.5,"5.5%","C11"),after=("PRICE GOAL",2.5,"2.5%","C11"))
 add(46,48,"PhotoCard","e33-strike1972.jpg",title="EVERY CASE SPECIAL",sub="CONTRACTS · COSTS · EXCEPTIONS")
 add(49,50,"PhotoCard","e33-apartment-1973.jpg",title="RENT NEEDED BLESSING",sub="YESTERDAY'S BARGAIN")
@@ -95,11 +95,11 @@ add(60,60,"PhotoCard","e33-boycott1973.jpg",title="BOYCOTT PICKET · 1973",sub="
 add(61,62,"PhotoCard","e33-feedstore.jpg",title="MEAT CEILING",sub="29 MARCH 1973 · NOT THE FARM")
 add(63,64,"KineticStatement","e33-butcher-shelving.jpg",statement="THE GAP",layout="web",nodes=[("CAPPED PRICE","SELLING · LOCKED"),("BUYING PRICE","UNCAPPED · FREE"),("CEILING HOLDS","COSTS RISE")],anchors=[(63,"capped"),(63,"uncapped"),(64,"ceiling")],title="THE GAP")
 add(65,65,"PhotoCard","e33-nixon-press-1973.jpg",title="THE GLIDE PATH ABANDONED",sub="BY JUNE 1973")
-add(66,67,"TimelineChart2","e33-supermarket-exterior.jpg",title="THE SECOND FREEZE",source="Economic Stabilization Program",axis=("1973-06","1973-08"),events=[("1973-06","1973-08","SECOND FREEZE",66,"second","second freeze"),("1973-06","1973-08","UP TO SIXTY DAYS",66,"sixty","sixty days"),("1973-06","1973-08","WAGES NOT FROZEN",67,"Wages","wages were not frozen"),("1973-06","1973-08","RETAIL · WHOLESALE",67,"retail","retail and wholesale prices"),("1973-06","1973-08","RAW FARM OUTSIDE",67,"raw","raw farm products again stood outside")])
+add(66,67,"PhotoCard","e33-supermarket-exterior.jpg",title="SECOND FREEZE",sub="JUNE 1973 · SIXTY DAYS")
 add(68,69,"PhotoCard","e33-hen-house.jpg",title="THE SQUEEZE",sub="FEED UP · CHICKEN PRICE LOCKED")
-add(70,70,"PhotoCard","e33-livechicks.jpg",title="43,000 CHICKS",sub="TEXAS HATCHERY · TESTIMONY",claim="C17")
+add(70,70,"PhotoCard","e33-livechicks.jpg",title="43K CHICKS",sub="TEXAS HATCHERY · TESTIMONY",claim="C17")
 add(71,71,"PhotoCard","e33-eggs-basket.jpg",title="LAYING HENS SOLD OFF",sub="COULD NOT AFFORD FEED")
-add(72,73,"PhotoCard","e33-grocery-1975.jpg",title="THE EMPTY SHELF",sub="BELOW COST, PRODUCTION STOPS")
+add(72,73,"PhotoCard","e33-grocery-1975.jpg",title="PRODUCTION STOPS",sub="BELOW COST · SUPPLY VANISHES")
 add(74,76,"PhotoCard","e33-cattle-ranch.jpg",title="BEEF CEILINGS STAYED",sub="CATTLE HELD BACK")
 add(77,78,"PhotoCard","e33-ranch-scene.jpg",title="EMPTY COUNTERS",sub="PACKING PLANTS CLOSED")
 add(79,80,"AreaCompare",None,title="CATTLE SLAUGHTER · FRIDAY",source="USDA via Associated Press",before=("YEAR EARLIER",115000,"115,000","C20"),after=("AUGUST 1973",79000,"79,000","C20"))
@@ -107,10 +107,10 @@ add(81,81,"KineticStatement","e33-street-vehicles.jpg",statement="HOARDING MADE 
 add(82,82,"QuoteCard","e33-chicago-fed.jpg",quote="significant distortions in the normal beef marketing process",attribution="FEDERAL RESERVE BANK OF CHICAGO · 1973",sync=(82,"significant"))
 add(83,84,"PhotoCard","e33-street-shoppers.jpg",title="STORE TO STORE",sub="POTATOES · LETTUCE · MEAT")
 add(85,85,"QuoteCard","e33-apartment-city.jpg",quote="holding down production and creating shortages",attribution="PRESIDENT NIXON · PHASE FOUR, JULY 1973",sync=(85,"holding"))
-add(86,86,"PhotoCard","e33-baker-rosette.jpg",title="PHASE FOUR",sub="SECTOR BY SECTOR")
-add(87,88,"TimelineChart2","e33-dam-imperial.jpg",title="CONTROLS PEELED AWAY",source="National Archives · CLC records",axis=("1971-08","1974-04"),events=[("1973-08","1973-09","BEEF CEILINGS OFF",87,"Beef","beef ceilings finally came off"),("1973-09","1974-04","PEELED AWAY WINTER",87,"peeled","peeled away through the winter"),("1971-08","1974-04","LEGAL AUTHORITY",88,"legal","legal authority for mandatory controls"),("1974-03","1974-04","EXPIRED AT MIDNIGHT",88,"expired","expired at midnight"),("1974-03","1974-04","APRIL SEVENTY FOUR",88,"April","thirtieth of April nineteen seventy-four")])
+add(86,86,"PhotoCard","e33-steel-workers.jpg",title="PHASE FOUR",sub="SECTOR BY SECTOR · STEEL, 1973")
+add(87,88,"PhotoCard","e33-dam-imperial.jpg",title="CONTROLS PEELED AWAY",sub="EXPIRED 30 APRIL 1974")
 add(89,89,"PhotoCard","e33-nixon-sotu-1971.jpg",title="NINETY DAYS · THEN YEARS",sub="MORE THAN TWO AND A HALF YEARS")
-add(90,91,"AnimatedLineChart",None,title="THE REBOUND · CPI",source="BLS · annual average",unit="%",points=[(1972,"1972",3.2,"3.2%","C04"),(1973,"1973",6.2,"6.2%","C04"),(1974,"1974",11.0,"11.0%","C04")])
+add(90,91,"AnimatedLineChart",None,title="THE REBOUND · CPI",source="BLS · annual average",unit="",points=[(1972,"1972",3.2,"3.2%","C04"),(1973,"1973",6.2,"6.2%","C04"),(1974,"1974",11.0,"11.0%","C04")])
 add(92,93,"PhotoCard","e33-no-gasoline.jpg",title="THE OIL SHOCK",sub="NO FREEZE COULD COMMAND IT")
 add(94,95,"PhotoCard","e33-advisors-1974.jpg",title="BOTH TRUTHS AT ONCE",sub="WAGES · RENTS · BEEF · POULTRY")
 add(96,97,"PhotoCard","e33-family-grocery.jpg",title="WHAT THE LEDGER SHOWS",sub="TAGS HELD FOR A SEASON")
@@ -153,7 +153,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     if i in (1,2,6,10,15,18,19,24,28,33,48,51): camera={"scaleFrom":1.0,"scaleTo":1.11,"txFrom":-4,"txTo":4,"tyFrom":0,"tyTo":0}
     fx,fy=(0.5,0.35)
     if asset and ("nixon" in asset or "connally" in asset or "shultz" in asset or "burns" in asset): fx,fy=(0.5,0.2)
-    if asset=="e33-connally.jpg": fx,fy=(0.52,0.35)
+    if asset=="e33-connally.jpg": fx,fy=(0.50,0.42)
     if asset=="e33-nixon-joint-1971.jpg": fx,fy=(0.52,0.37)
     FOCAL={"e33-nixon-1971-07.jpg":(0.5,0.28),"e33-white-house-1971.jpg":(0.3,0.18),
      "e33-advisors-1971.jpg":(0.5,0.4),"e33-cabinet-1971.jpg":(0.5,0.4),

@@ -390,7 +390,7 @@
        "claim": "C04"
       }
      ],
-     "unit": "%",
+     "unit": "",
      "reveal": [
       0.1,
       4.5
@@ -970,7 +970,7 @@
      "E33_042"
     ]
    },
-   "template": "TimelineChart2",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
@@ -984,127 +984,12 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "chart": {
-     "axis": {
-      "from": "1971-08",
-      "to": "1973-01"
-     },
-     "events": [
-      {
-       "from": "1971-08",
-       "to": "1971-11",
-       "label": "NINETY DAYS EXPIRED",
-       "cue": "E33_040",
-       "anchor": "ninety days expired",
-       "anchor_onset_s": 0.235,
-       "sync": {
-        "cue": "E33_040",
-        "word": "ninety",
-        "onset_s": 0.235
-       },
-       "reveal": [
-        0.235,
-        0.93
-       ]
-      },
-      {
-       "from": "1971-08",
-       "to": "1971-11",
-       "label": "FREEZE CHANGED SHAPE",
-       "cue": "E33_040",
-       "anchor": "freeze changed shape",
-       "anchor_onset_s": 2.475,
-       "sync": {
-        "cue": "E33_040",
-        "word": "changed",
-        "onset_s": 2.475
-       },
-       "reveal": [
-        2.475,
-        3.17
-       ]
-      },
-      {
-       "from": "1971-11",
-       "to": "1973-01",
-       "label": "NEW SHAPE PHASE TWO",
-       "cue": "E33_041",
-       "anchor": "new shape was phase two",
-       "anchor_onset_s": 4.635,
-       "sync": {
-        "cue": "E33_041",
-        "word": "Phase",
-        "onset_s": 4.635
-       },
-       "reveal": [
-        4.635,
-        5.33
-       ]
-      },
-      {
-       "from": "1971-11",
-       "to": "1973-01",
-       "label": "WAGE INCREASES JUDGED",
-       "cue": "E33_042",
-       "anchor": "pay board would judge wage increases",
-       "anchor_onset_s": 6.135,
-       "sync": {
-        "cue": "E33_042",
-        "word": "Pay",
-        "onset_s": 6.135
-       },
-       "reveal": [
-        6.135,
-        6.83
-       ]
-      },
-      {
-       "from": "1971-11",
-       "to": "1973-01",
-       "label": "PRICE COMMISSION",
-       "cue": "E33_042",
-       "anchor": "price commission would judge price increases",
-       "anchor_onset_s": 8.255,
-       "sync": {
-        "cue": "E33_042",
-        "word": "Price",
-        "onset_s": 8.255
-       },
-       "reveal": [
-        8.255,
-        8.96
-       ]
-      },
-      {
-       "from": "1971-11",
-       "to": "1973-01",
-       "label": "COST OF LIVING COUNCIL",
-       "cue": "E33_042",
-       "anchor": "cost of living council",
-       "anchor_onset_s": 10.875,
-       "sync": {
-        "cue": "E33_042",
-        "word": "Cost",
-        "onset_s": 10.875
-       },
-       "reveal": [
-        10.875,
-        11.57
-       ]
-      }
-     ],
+    "card": {
+     "title": "PHASE TWO",
+     "subline": "NOVEMBER 1971 \u00b7 NEW SHAPE",
      "reveal": [
       0.1,
-      3.0
-     ],
-     "out": 12.35
-    },
-    "source": "Cost of Living Council",
-    "title": {
-     "text": "PHASE ONE \u00b7 PHASE TWO",
-     "reveal": [
-      0.1,
-      0.4
+      0.8
      ],
      "out": 12.35
     }
@@ -1112,7 +997,8 @@
    "asset_id": "e33-capitol-bldg",
    "asset": {
     "file": "e33-capitol-bldg.jpg"
-   }
+   },
+   "credit": "Noclip"
   },
   {
    "shot_id": "E33_21",
@@ -1260,8 +1146,8 @@
    "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.52,
-     "y": 0.35
+     "x": 0.5,
+     "y": 0.42
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1667,7 +1553,7 @@
      "E33_067"
     ]
    },
-   "template": "TimelineChart2",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
@@ -1681,110 +1567,12 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "chart": {
-     "axis": {
-      "from": "1973-06",
-      "to": "1973-08"
-     },
-     "events": [
-      {
-       "from": "1973-06",
-       "to": "1973-08",
-       "label": "SECOND FREEZE",
-       "cue": "E33_066",
-       "anchor": "second freeze",
-       "anchor_onset_s": 2.94,
-       "sync": {
-        "cue": "E33_066",
-        "word": "second",
-        "onset_s": 2.94
-       },
-       "reveal": [
-        2.94,
-        3.64
-       ]
-      },
-      {
-       "from": "1973-06",
-       "to": "1973-08",
-       "label": "UP TO SIXTY DAYS",
-       "cue": "E33_066",
-       "anchor": "sixty days",
-       "anchor_onset_s": 5.66,
-       "sync": {
-        "cue": "E33_066",
-        "word": "sixty",
-        "onset_s": 5.66
-       },
-       "reveal": [
-        5.66,
-        6.36
-       ]
-      },
-      {
-       "from": "1973-06",
-       "to": "1973-08",
-       "label": "WAGES NOT FROZEN",
-       "cue": "E33_067",
-       "anchor": "wages were not frozen",
-       "anchor_onset_s": 7.22,
-       "sync": {
-        "cue": "E33_067",
-        "word": "Wages",
-        "onset_s": 7.22
-       },
-       "reveal": [
-        7.22,
-        7.92
-       ]
-      },
-      {
-       "from": "1973-06",
-       "to": "1973-08",
-       "label": "RETAIL \u00b7 WHOLESALE",
-       "cue": "E33_067",
-       "anchor": "retail and wholesale prices",
-       "anchor_onset_s": 8.86,
-       "sync": {
-        "cue": "E33_067",
-        "word": "retail",
-        "onset_s": 8.86
-       },
-       "reveal": [
-        8.86,
-        9.56
-       ]
-      },
-      {
-       "from": "1973-06",
-       "to": "1973-08",
-       "label": "RAW FARM OUTSIDE",
-       "cue": "E33_067",
-       "anchor": "raw farm products again stood outside",
-       "anchor_onset_s": 10.98,
-       "sync": {
-        "cue": "E33_067",
-        "word": "raw",
-        "onset_s": 10.98
-       },
-       "reveal": [
-        10.98,
-        11.68
-       ]
-      }
-     ],
+    "card": {
+     "title": "SECOND FREEZE",
+     "subline": "JUNE 1973 \u00b7 SIXTY DAYS",
      "reveal": [
       0.1,
-      3.0
-     ],
-     "out": 13.76
-    },
-    "source": "Economic Stabilization Program",
-    "title": {
-     "text": "THE SECOND FREEZE",
-     "reveal": [
-      0.1,
-      0.4
+      0.8
      ],
      "out": 13.76
     }
@@ -1792,7 +1580,8 @@
    "asset_id": "e33-supermarket-exterior",
    "asset": {
     "file": "e33-supermarket-exterior.jpg"
-   }
+   },
+   "credit": "Werner Weiss / Orange County Archives"
   },
   {
    "shot_id": "E33_33",
@@ -1861,7 +1650,7 @@
      "tyTo": 6
     },
     "card": {
-     "title": "43,000 CHICKS",
+     "title": "43K CHICKS",
      "subline": "TEXAS HATCHERY \u00b7 TESTIMONY",
      "claim": "C17",
      "reveal": [
@@ -1945,7 +1734,7 @@
      "tyTo": 6
     },
     "caption": {
-     "text": "THE EMPTY SHELF",
+     "text": "PRODUCTION STOPS",
      "reveal": [
       0.1,
       0.5
@@ -2357,7 +2146,7 @@
     },
     "card": {
      "title": "PHASE FOUR",
-     "subline": "SECTOR BY SECTOR",
+     "subline": "SECTOR BY SECTOR \u00b7 STEEL, 1973",
      "reveal": [
       0.1,
       0.8
@@ -2365,11 +2154,11 @@
      "out": 6.54
     }
    },
-   "asset_id": "e33-baker-rosette",
+   "asset_id": "e33-steel-workers",
    "asset": {
-    "file": "e33-baker-rosette.jpg"
+    "file": "e33-steel-workers.jpg"
    },
-   "credit": "Flip Schulke"
+   "credit": "Paul Sequeira"
   },
   {
    "shot_id": "E33_45",
@@ -2383,7 +2172,7 @@
      "E33_088"
     ]
    },
-   "template": "TimelineChart2",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.5,
@@ -2397,110 +2186,11 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "chart": {
-     "axis": {
-      "from": "1971-08",
-      "to": "1974-04"
-     },
-     "events": [
-      {
-       "from": "1973-08",
-       "to": "1973-09",
-       "label": "BEEF CEILINGS OFF",
-       "cue": "E33_087",
-       "anchor": "beef ceilings finally came off",
-       "anchor_onset_s": 0.05,
-       "sync": {
-        "cue": "E33_087",
-        "word": "Beef",
-        "onset_s": 0.05
-       },
-       "reveal": [
-        0.05,
-        0.75
-       ]
-      },
-      {
-       "from": "1973-09",
-       "to": "1974-04",
-       "label": "PEELED AWAY WINTER",
-       "cue": "E33_087",
-       "anchor": "peeled away through the winter",
-       "anchor_onset_s": 3.477,
-       "sync": {
-        "cue": "E33_087",
-        "word": "peeled",
-        "onset_s": 3.477
-       },
-       "reveal": [
-        3.477,
-        4.18
-       ]
-      },
-      {
-       "from": "1971-08",
-       "to": "1974-04",
-       "label": "LEGAL AUTHORITY",
-       "cue": "E33_088",
-       "anchor": "legal authority for mandatory controls",
-       "anchor_onset_s": 6.457,
-       "sync": {
-        "cue": "E33_088",
-        "word": "legal",
-        "onset_s": 6.457
-       },
-       "reveal": [
-        6.457,
-        7.16
-       ]
-      },
-      {
-       "from": "1974-03",
-       "to": "1974-04",
-       "label": "EXPIRED AT MIDNIGHT",
-       "cue": "E33_088",
-       "anchor": "expired at midnight",
-       "anchor_onset_s": 8.337,
-       "sync": {
-        "cue": "E33_088",
-        "word": "expired",
-        "onset_s": 8.337
-       },
-       "reveal": [
-        8.337,
-        9.04
-       ]
-      },
-      {
-       "from": "1974-03",
-       "to": "1974-04",
-       "label": "APRIL SEVENTY FOUR",
-       "cue": "E33_088",
-       "anchor": "thirtieth of April nineteen seventy-four",
-       "anchor_onset_s": 10.217,
-       "sync": {
-        "cue": "E33_088",
-        "word": "April",
-        "onset_s": 10.217
-       },
-       "reveal": [
-        10.217,
-        10.92
-       ]
-      }
-     ],
-     "reveal": [
-      0.1,
-      3.0
-     ],
-     "out": 12.74
-    },
-    "source": "National Archives \u00b7 CLC records",
-    "title": {
+    "caption": {
      "text": "CONTROLS PEELED AWAY",
      "reveal": [
       0.1,
-      0.4
+      0.5
      ],
      "out": 12.74
     }
@@ -2508,7 +2198,8 @@
    "asset_id": "e33-dam-imperial",
    "asset": {
     "file": "e33-dam-imperial.jpg"
-   }
+   },
+   "credit": "Charles O'Rear"
   },
   {
    "shot_id": "E33_46",
@@ -2589,7 +2280,7 @@
        "claim": "C04"
       }
      ],
-     "unit": "%",
+     "unit": "",
      "reveal": [
       0.1,
       4.5

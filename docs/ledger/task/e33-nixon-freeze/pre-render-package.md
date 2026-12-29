@@ -48,3 +48,12 @@ STOP before render. Parent runs the 4-account pre-render review.
 - 480p proxy halves split at midpoint 301.237s: runtime/e33/render/proxy-r1/proxy-half1.mp4 (854x480, 301.266667s, 9038 frames, sha256 ad8109b8c701a30399e106eb674944cefd61f40743dc40e1eb04aec013485192); proxy-half2.mp4 (854x480, 301.237667s, 9036 frames, sha256 7e98bd8848108f3a2eaab83298075188dc430c4042ea2ad7a6ee14958c8759d4).
 - All 8 run artifacts deleted, verified count 0. Inputs prerelease deleted with tag, verified release not found.
 - No upload. No Render #2 dispatched (max-r2, owner decision needed on final_gates failures).
+
+## Render #2 fix sweep (2026-12-29, post-render 4/4 fix-first)
+- CPI AnimatedLineChart x2: axis unit prefix removed (was "%10"); axis plain numbers, point labels carry %.
+- TimelineChart2 placeholder class replaced class-wide (E33_20/32/45 -> PhotoCard Capitol / Alpha Beta supermarket / Imperial Dam with dated sublines). No TimelineChart2 remains.
+- "43,000 CHICKS" rendered 43.000 -> "43K CHICKS".
+- Watermelon cart no longer captioned THE EMPTY SHELF -> PRODUCTION STOPS (no period empty-shelf photo found; caption now matches narration/image).
+- Cake rosette Phase Four replaced with Inland Steel workers, May 1973 (Paul Sequeira, public domain, viewed).
+- Connally portrait cropped tighter + focal on face to clear zoom-framing engage gate.
+- Stills re-rendered (171), changed shots viewed, still_preflight PASS exit 0 all core layers.

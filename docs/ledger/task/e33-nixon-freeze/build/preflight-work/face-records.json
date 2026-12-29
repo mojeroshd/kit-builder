@@ -179,15 +179,6 @@
    "pool_face_record": "face_none",
    "review_band": 0
   },
-  "e33-baker-rosette.jpg": {
-   "asset_sha256": "0ea9d991cf90ffe7fc4762de768280f3f647dbbaf0583f1958897f70b04f62da",
-   "detector": "face_overlap/2.11",
-   "faces": [],
-   "file": "e33-baker-rosette.jpg",
-   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
-   "pool_face_record": null,
-   "review_band": 2
-  },
   "e33-bottles-store.jpg": {
    "asset_sha256": "501fc814cd5bd482da4fa686bdb6c10c0bfad322f384b0f5885caac75223656a",
    "detector": "face_overlap/2.11",
@@ -241,91 +232,84 @@
    "review_band": 38
   },
   "e33-boycott1973.jpg": {
-   "asset_sha256": "ad24bd6a92dc4da7a30baedee12d74dfa213812abde42c155870ec7c1b9010f3",
+   "asset_sha256": "ae83dfd590b0b2f71619dca629da73a89090567caa694c3204230326208071e8",
    "detector": "face_overlap/2.11",
    "faces": [
     {
-     "score": 0.7783,
-     "x0": 0.41612,
-     "x1": 0.42674,
-     "y0": 0.16497,
-     "y1": 0.19324
+     "score": 0.7933,
+     "x0": 0.41613,
+     "x1": 0.42679,
+     "y0": 0.16511,
+     "y1": 0.19348
     },
     {
-     "score": 0.705,
-     "x0": 0.55412,
-     "x1": 0.56477,
-     "y0": 0.15118,
-     "y1": 0.18457
+     "score": 0.7173,
+     "x0": 0.55427,
+     "x1": 0.56483,
+     "y0": 0.15129,
+     "y1": 0.18453
     },
     {
-     "score": 0.6391,
-     "x0": 0.54866,
-     "x1": 0.55636,
-     "y0": 0.14671,
-     "y1": 0.16856
+     "score": 0.6407,
+     "x0": 0.54836,
+     "x1": 0.55609,
+     "y0": 0.14663,
+     "y1": 0.16853
     },
     {
-     "score": 0.6089,
-     "x0": 0.45184,
-     "x1": 0.46016,
-     "y0": 0.16665,
-     "y1": 0.19044
+     "score": 0.6137,
+     "x0": 0.26,
+     "x1": 0.26991,
+     "y0": 0.10584,
+     "y1": 0.13299
     },
     {
-     "score": 0.6072,
-     "x0": 0.59881,
-     "x1": 0.60573,
-     "y0": 0.14568,
-     "y1": 0.16647
+     "score": 0.6048,
+     "x0": 0.33908,
+     "x1": 0.34752,
+     "y0": 0.17187,
+     "y1": 0.19575
     },
     {
-     "score": 0.5956,
-     "x0": 0.26007,
-     "x1": 0.26997,
-     "y0": 0.10633,
-     "y1": 0.13333
+     "score": 0.579,
+     "x0": 0.33056,
+     "x1": 0.34224,
+     "y0": 0.14504,
+     "y1": 0.17399
     },
     {
-     "score": 0.5851,
-     "x0": 0.33916,
-     "x1": 0.34737,
-     "y0": 0.17218,
-     "y1": 0.19545
+     "score": 0.5711,
+     "x0": 0.59858,
+     "x1": 0.60582,
+     "y0": 0.1478,
+     "y1": 0.16809
     },
     {
-     "score": 0.533,
-     "x0": 0.89264,
-     "x1": 0.9065,
-     "y0": 0.19344,
-     "y1": 0.23601
+     "score": 0.5685,
+     "x0": 0.60247,
+     "x1": 0.61019,
+     "y0": 0.10994,
+     "y1": 0.13291
     },
     {
-     "score": 0.5277,
-     "x0": 0.33357,
-     "x1": 0.34209,
-     "y0": 0.15105,
-     "y1": 0.17391
+     "score": 0.5533,
+     "x0": 0.45187,
+     "x1": 0.46002,
+     "y0": 0.16673,
+     "y1": 0.18999
     },
     {
-     "score": 0.5254,
-     "x0": 0.40031,
-     "x1": 0.40821,
-     "y0": 0.18874,
-     "y1": 0.21141
-    },
-    {
-     "score": 0.5162,
-     "x0": 0.6025,
-     "x1": 0.61022,
-     "y0": 0.1096,
-     "y1": 0.13277
+     "score": 0.5124,
+     "x0": 0.89303,
+     "x1": 0.90635,
+     "y0": 0.19503,
+     "y1": 0.23594
     }
    ],
    "file": "e33-boycott1973.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": null,
-   "review_band": 15
+   "review_band": 16
   },
   "e33-butcher-shelving.jpg": {
    "asset_sha256": "f85a386d3d406748b438e1899c17259a11a6f57716ecbdc2900fcd2b7d3f7fc9",
@@ -628,15 +612,15 @@
    "review_band": 13
   },
   "e33-connally.jpg": {
-   "asset_sha256": "8c3dc7b054b0d297a127f9eedacc14ab72891a02d78b89fd175182c120c84bda",
+   "asset_sha256": "79ad08d7e948621e47fe76971af43d23ab32aca5230b8b7b1a1af0a0bc52a618",
    "detector": "face_overlap/2.11",
    "faces": [
     {
-     "score": 0.8118,
-     "x0": 0.46424,
-     "x1": 0.57742,
-     "y0": 0.36043,
-     "y1": 0.64698
+     "score": 0.9227,
+     "x0": 0.44922,
+     "x1": 0.54634,
+     "y0": 0.43837,
+     "y1": 0.67593
     }
    ],
    "file": "e33-connally.jpg",
@@ -764,7 +748,7 @@
    "review_band": 0
   },
   "e33-gold.jpg": {
-   "asset_sha256": "bdff033a223205d9ba299956fb15f48848b41b412965b3e1efd941c6a33d5008",
+   "asset_sha256": "ef9c43adb36d249b83435d7f6aec47c86e11219a8d1e8ea6793b85fec29c077b",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "e33-gold.jpg",
@@ -897,21 +881,13 @@
    "review_band": 3
   },
   "e33-livechicks.jpg": {
-   "asset_sha256": "a83b679ea016c68aea95fa12fe92c725a788551b9f00016b340fe02183899ee3",
+   "asset_sha256": "d77f2a238964ef2992c815c4ffb16c32345a85d420737287fc78132aa8c0c86e",
    "detector": "face_overlap/2.11",
-   "faces": [
-    {
-     "score": 0.5159,
-     "x0": 0.25106,
-     "x1": 0.28303,
-     "y0": 0.32477,
-     "y1": 0.39333
-    }
-   ],
+   "faces": [],
    "file": "e33-livechicks.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": null,
-   "review_band": 3
+   "review_band": 4
   },
   "e33-living-room-tv.jpg": {
    "asset_sha256": "f606f97bb328fa0a68572eed5a0b1d6882476f35ac2ed85bb8f1eec70607a40c",
@@ -1429,6 +1405,30 @@
    "pool_face_record": null,
    "review_band": 2
   },
+  "e33-steel-workers.jpg": {
+   "asset_sha256": "9d6a9a631d5a136d6bb7b1df2604b10a638e0735048d314d333e87d138c5d126",
+   "detector": "face_overlap/2.11",
+   "faces": [
+    {
+     "score": 0.919,
+     "x0": 0.43869,
+     "x1": 0.47531,
+     "y0": 0.1656,
+     "y1": 0.24863
+    },
+    {
+     "score": 0.9012,
+     "x0": 0.50274,
+     "x1": 0.53808,
+     "y0": 0.23817,
+     "y1": 0.31729
+    }
+   ],
+   "file": "e33-steel-workers.jpg",
+   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "pool_face_record": null,
+   "review_band": 0
+  },
   "e33-street-shoppers.jpg": {
    "asset_sha256": "d756f5ef84408fb1aafe94385b1256b46734d96f98316d795576f429752a4352",
    "detector": "face_overlap/2.11",
@@ -1491,29 +1491,29 @@
    "review_band": 0
   },
   "e33-strike1972.jpg": {
-   "asset_sha256": "0d5cc0905daed5fe65d599c9a15effe604a2dbfd507469ef391e74182482507c",
+   "asset_sha256": "e292e5f012580e53bf5696ab0fef49d21a336e2fdfa944ac932f429526fa8db1",
    "detector": "face_overlap/2.11",
    "faces": [
     {
-     "score": 0.8629,
-     "x0": 0.71022,
-     "x1": 0.73487,
-     "y0": 0.2359,
-     "y1": 0.28988
+     "score": 0.8613,
+     "x0": 0.71052,
+     "x1": 0.73492,
+     "y0": 0.23634,
+     "y1": 0.28931
     },
     {
-     "score": 0.6206,
-     "x0": 0.74526,
-     "x1": 0.76955,
-     "y0": 0.24178,
-     "y1": 0.29718
+     "score": 0.6166,
+     "x0": 0.74562,
+     "x1": 0.76978,
+     "y0": 0.24147,
+     "y1": 0.29696
     },
     {
-     "score": 0.5924,
-     "x0": 0.75082,
-     "x1": 0.77053,
-     "y0": 0.2223,
-     "y1": 0.26512
+     "score": 0.5923,
+     "x0": 0.75087,
+     "x1": 0.77055,
+     "y0": 0.22209,
+     "y1": 0.26483
     }
    ],
    "file": "e33-strike1972.jpg",

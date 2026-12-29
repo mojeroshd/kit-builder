@@ -4711,7 +4711,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Photograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
    "subject": "Gold bars in vault (NARA)",
-   "sha256": "bdff033a223205d9ba299956fb15f48848b41b412965b3e1efd941c6a33d5008",
+   "sha256": "ef9c43adb36d249b83435d7f6aec47c86e11219a8d1e8ea6793b85fec29c077b",
    "width": 1920,
    "height": 1495
   },
@@ -13504,7 +13504,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Striking_workers_on_the_picket_line_at_Mead_Corp_plant_in_August_1972.jpg",
    "subject": "Striking workers on picket line, 1972",
-   "sha256": "0d5cc0905daed5fe65d599c9a15effe604a2dbfd507469ef391e74182482507c",
+   "sha256": "e292e5f012580e53bf5696ab0fef49d21a336e2fdfa944ac932f429526fa8db1",
    "width": 1200,
    "height": 1064
   },
@@ -13536,7 +13536,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Connally.jpg",
    "subject": "John Connally, Secretary of the Treasury portrait",
-   "sha256": "8c3dc7b054b0d297a127f9eedacc14ab72891a02d78b89fd175182c120c84bda",
+   "sha256": "79ad08d7e948621e47fe76971af43d23ab32aca5230b8b7b1a1af0a0bc52a618",
    "width": 1280,
    "height": 1928,
    "face_none": {
@@ -14294,7 +14294,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:GRAPE-LETTUCE_BOYCOTTERS_PICKET_THE_JEWEL_FOOD_STORE_-_NARA_-_551938.jpg",
    "subject": "Boycotters picket Jewel Food Store, August 1973 (EPA Documerica)",
-   "sha256": "ad24bd6a92dc4da7a30baedee12d74dfa213812abde42c155870ec7c1b9010f3",
+   "sha256": "ae83dfd590b0b2f71619dca629da73a89090567caa694c3204230326208071e8",
    "width": 1920,
    "height": 1296
   },
@@ -15330,7 +15330,7 @@
    "license_provenance": "original source page",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Fuzzy_yellow_chicks_in_a_brooder.jpg",
    "subject": "Yellow chicks in a brooder",
-   "sha256": "a83b679ea016c68aea95fa12fe92c725a788551b9f00016b340fe02183899ee3",
+   "sha256": "d77f2a238964ef2992c815c4ffb16c32345a85d420737287fc78132aa8c0c86e",
    "width": 1560,
    "height": 1560
   },
@@ -17072,21 +17072,304 @@
     "numeric": false
    }
   },
-  "e33-baker-rosette": {
-   "file": "e33-baker-rosette.jpg",
+  "e33-steel-workers": {
+   "file": "e33-steel-workers.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Decorated cake rosette at Madsen's supermarket, July 1974 \u2014 viewed on candidate contact sheet",
+   "identity_as_read": "Workers at Inland Steel plant, May 1973 \u2014 viewed on candidate contact sheet",
    "narration_line": "E33_44 \u2014 Phase Four loosened the rules sector by sector, trying to let prices rise without letting them explode.",
-   "credit": "Flip Schulke",
+   "credit": "Paul Sequeira",
    "content_class": "photograph",
    "license": "Public domain",
    "license_provenance": "original source page",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACLOSEUP_OF_A_ROSETTE_MADE_BY_GERMAN_IMMIGRANT_HANS_STRZYSO_WHO_IS_CHIEF_BAKER_AT_MADSENS_SUPERMARKET._HE_SPECIALIZES..._-_NARA_-_558348.jpg",
-   "subject": "Decorated cake rosette at Madsen's supermarket, July 1974",
-   "sha256": "0ea9d991cf90ffe7fc4762de768280f3f647dbbaf0583f1958897f70b04f62da",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AWORKERS_AT_INLAND_STEEL_PLANT_ON_LAKE_MICHIGAN_-_NARA_-_547160.jpg",
+   "subject": "Workers at Inland Steel plant, May 1973",
+   "sha256": "9d6a9a631d5a136d6bb7b1df2604b10a638e0735048d314d333e87d138c5d126",
    "width": 1920,
-   "height": 2832
+   "height": 2877,
+   "text_block": {
+    "x0": 0.3381,
+    "y0": 0.5678,
+    "x1": 0.665,
+    "y1": 0.6878,
+    "lines": 10,
+    "line_pitch": 0.01111,
+    "line_pitch_x": 0.00625,
+    "line_boxes": [
+     [
+      0.4356,
+      0.1344,
+      0.4788,
+      0.1967
+     ],
+     [
+      0.4406,
+      0.2078,
+      0.4419,
+      0.21
+     ],
+     [
+      0.4381,
+      0.2111,
+      0.47,
+      0.2144
+     ],
+     [
+      0.5019,
+      0.2111,
+      0.5413,
+      0.2644
+     ],
+     [
+      0.4288,
+      0.2267,
+      0.4625,
+      0.3856
+     ],
+     [
+      0.4956,
+      0.2778,
+      0.5731,
+      0.4256
+     ],
+     [
+      0.5062,
+      0.3344,
+      0.5175,
+      0.3622
+     ],
+     [
+      0.5525,
+      0.3522,
+      0.5819,
+      0.4622
+     ],
+     [
+      0.5281,
+      0.3911,
+      0.5431,
+      0.4289
+     ],
+     [
+      0.46,
+      0.4,
+      0.4619,
+      0.4044
+     ],
+     [
+      0.4425,
+      0.4078,
+      0.4512,
+      0.4178
+     ],
+     [
+      0.5394,
+      0.4211,
+      0.5444,
+      0.4711
+     ],
+     [
+      0.5256,
+      0.4356,
+      0.5269,
+      0.4389
+     ],
+     [
+      0.5219,
+      0.44,
+      0.5256,
+      0.4556
+     ],
+     [
+      0.3794,
+      0.4433,
+      0.3837,
+      0.4467
+     ],
+     [
+      0.5019,
+      0.4611,
+      0.5794,
+      0.4989
+     ],
+     [
+      0.5563,
+      0.4656,
+      0.5706,
+      0.4844
+     ],
+     [
+      0.5563,
+      0.4833,
+      0.5769,
+      0.5
+     ],
+     [
+      0.5312,
+      0.5,
+      0.575,
+      0.5067
+     ],
+     [
+      0.5537,
+      0.5078,
+      0.575,
+      0.5178
+     ],
+     [
+      0.5044,
+      0.5333,
+      0.6663,
+      0.7856
+     ],
+     [
+      0.6081,
+      0.5678,
+      0.6094,
+      0.57
+     ],
+     [
+      0.4975,
+      0.5778,
+      0.5,
+      0.5844
+     ],
+     [
+      0.5544,
+      0.5889,
+      0.5563,
+      0.5956
+     ],
+     [
+      0.4975,
+      0.5967,
+      0.4988,
+      0.6022
+     ],
+     [
+      0.4969,
+      0.6056,
+      0.6025,
+      0.6122
+     ],
+     [
+      0.4963,
+      0.6156,
+      0.5006,
+      0.6767
+     ],
+     [
+      0.6481,
+      0.6289,
+      0.65,
+      0.6311
+     ],
+     [
+      0.3625,
+      0.6411,
+      0.3825,
+      0.6444
+     ],
+     [
+      0.3381,
+      0.6467,
+      0.4844,
+      0.6589
+     ],
+     [
+      0.4194,
+      0.66,
+      0.665,
+      0.6756
+     ],
+     [
+      0.4969,
+      0.6767,
+      0.5056,
+      0.7056
+     ],
+     [
+      0.5731,
+      0.6856,
+      0.5769,
+      0.6878
+     ],
+     [
+      0.4669,
+      0.7056,
+      0.5056,
+      0.7667
+     ],
+     [
+      0.3331,
+      0.7422,
+      0.4387,
+      0.7567
+     ],
+     [
+      0.5225,
+      0.7622,
+      0.5281,
+      0.7667
+     ],
+     [
+      0.485,
+      0.7678,
+      0.4981,
+      0.7789
+     ],
+     [
+      0.53,
+      0.7733,
+      0.535,
+      0.7889
+     ],
+     [
+      0.35,
+      0.87,
+      0.4744,
+      0.88
+     ],
+     [
+      0.4037,
+      0.8767,
+      0.6663,
+      0.9133
+     ],
+     [
+      0.3344,
+      0.8944,
+      0.4844,
+      0.92
+     ],
+     [
+      0.5619,
+      0.94,
+      0.5863,
+      0.9489
+     ]
+    ],
+    "source_sha256": "9d6a9a631d5a136d6bb7b1df2604b10a638e0735048d314d333e87d138c5d126",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "extent_corrected": {
+     "from": [
+      0.3381,
+      0.5
+     ],
+     "to": [
+      0.3381,
+      0.665
+     ]
+    },
+    "ocr_text": "steel workers in hard hats, no printed numeric text",
+    "numeric": false
+   }
   },
   "e33-dam-imperial": {
    "file": "e33-dam-imperial.jpg",
