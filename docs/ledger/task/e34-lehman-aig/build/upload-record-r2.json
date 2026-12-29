@@ -1,0 +1,45 @@
+{
+ "caption_cues_local": 105,
+ "caption_cues_verified": 105,
+ "captions": [
+  {
+   "isDraft": false,
+   "language": "en",
+   "name": "English",
+   "status": "serving",
+   "trackKind": "standard"
+  }
+ ],
+ "channelId": "UC60bHFNe0g4hlUEC1dyTdog",
+ "channelTitle": "Time And Ledger",
+ "description": "On September 15, 2008, America let Lehman Brothers collapse \u2014 the next day, it committed $85 billion to save AIG. Why one, and not the other? From Bear Stearns and Fannie and Freddie to Lehman's leverage, AIG's web of credit-default swaps, Washington Mutual, and the $700 billion TARP, this is the bailout ledger in order \u2014 who was left to die, who was saved, what taxpayers got back, and what the precedent cost.\n\nChapters\n00:00 Left to die\n00:41 The first rescue\n01:39 The mortgage giants\n02:24 Lehman's leverage\n03:19 The weekend\n04:28 AIG's web\n05:29 Eighty-five billion\n06:19 The ledger widens\n07:17 Capital, not just assets\n08:05 What the ledger says\n\nSources: Federal Reserve releases on Bear Stearns (March 2008) and the AIG facility (16 September 2008); U.S. Treasury releases on Fannie Mae/Freddie Mac conservatorship, the Capital Purchase Program, and TARP lifetime accounting; Valukas Lehman Examiner Report; Financial Crisis Inquiry Commission; FDIC Washington Mutual receivership record.\n\n#LehmanBrothers #AIG #FinancialHistory",
+ "duration": "PT9M37S",
+ "duration_s": 576.22,
+ "link": "https://youtu.be/kqWYaiHw4zc",
+ "owner_approved": false,
+ "privacy": "private",
+ "publishAt": null,
+ "scheduled": false,
+ "sha256": "c5b68c24a6dd9b6a09dce8dc703ee5c050ff0cb46632b482d6b5ab6d7ccbe4c8",
+ "tags": [
+  "2008 financial crisis",
+  "AIG",
+  "Lehman Brothers",
+  "TARP",
+  "Time And Ledger",
+  "bailout",
+  "financial history",
+  "too big to fail"
+ ],
+ "thumbnail_text": "LEFT TO DIE",
+ "thumbnails": [
+  "default",
+  "high",
+  "maxres",
+  "medium",
+  "standard"
+ ],
+ "title": "Washington Let Lehman Die. Then It Saved AIG in a Day",
+ "uploadStatus": "processed",
+ "video_id": "kqWYaiHw4zc"
+}
