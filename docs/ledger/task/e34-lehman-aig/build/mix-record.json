@@ -1,0 +1,61 @@
+{
+ "mix": "mix-mastered.wav",
+ "sha256": "7150e8847a02115df94c509e9d6a1495b06c4c3125cae552dc417ee399aa5753",
+ "duration_s": 573.09,
+ "narration_sha256": "22ea2844d04a6b02846c15554949c6931b7518bafd550726924644cdb4cf3704",
+ "bed": "EBB - Density & Time (EBB-Density-and-Time.mp3, frozen bank), offset +0.80 s; picked track 880.38 s covers the whole episode, next rotation track AETHER - Density & Time not needed",
+ "picked_track_duration_s": 880.38,
+ "next_track": null,
+ "rotation_next_unused": {
+  "file": "AETHER-Density-and-Time.mp3",
+  "name": "AETHER - Density & Time",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e34/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/AETHER-Density-and-Time.mp3",
+  "sha256": "c7cb325db2715f38c0486a33b9930e7353e12df1829a39c46a459f0a5704ce3a"
+ },
+ "music_pick": {
+  "episode": "E34",
+  "track_file": "EBB-Density-and-Time.mp3",
+  "track_name": "EBB - Density & Time",
+  "track_sha256": "107b34b0728532172f1ea42dcb57aaff12f7e99322183dd6db7c41e001cf9135",
+  "bank": "TOOLCHAIN/FROZEN_FORMAT_V1/assets/music",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e34/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/EBB-Density-and-Time.mp3",
+  "seed": "music-bed:E34 rotation[1:] (next after E28 EBB)",
+  "rotation_size": 4,
+  "rotation_order": [
+   "EBB-Density-and-Time.mp3",
+   "AETHER-Density-and-Time.mp3",
+   "LITE-BRITE-Density-and-Time.mp3",
+   "Your-Suggestions-Unicorn-Heads.mp3"
+  ]
+ },
+ "leveling": {
+  "window_s": 15.0,
+  "clamp_db": 4.0,
+  "correction_min_db": -4.0,
+  "correction_max_db": 4.0
+ },
+ "iterations": [
+  {
+   "iter": 1,
+   "gain_db": -18.44,
+   "rel_on_mastered_wav": -15.39,
+   "lufs": -14.73,
+   "tp": -1.59
+  },
+  {
+   "iter": 2,
+   "gain_db": -16.88,
+   "rel_on_mastered_wav": -14.1,
+   "lufs": -14.74,
+   "tp": -1.59
+  }
+ ],
+ "stems": {
+  "narration-stem.wav": "b9373ddb8e823a8505b9b5e811a537ee67c70df024139c8544c267f23c307d48",
+  "bed-stem.wav": "08ef43da83fe88a2119e845df760d03682640ebee7266f096ce02b104203a824",
+  "bed_gain_db": -16.88
+ },
+ "seam_bridge": "bed +6dB swell over seam silence 267.46-268.88 duck by 271.28; P2 gain +0.7dB in narration master",
+ "rel_target_db": -13.83,
+ "loudnorm_target_lufs": -14.5
+}

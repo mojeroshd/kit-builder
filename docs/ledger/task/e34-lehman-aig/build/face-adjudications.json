@@ -1,0 +1,23 @@
+[
+ {
+  "shot_id": "E34_09",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still: assetless QuoteCard, dark ground, no backing image and no face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_14",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still: Lehman headquarters building and billboard, no real human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_40",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still: foreclosure auction sign and building, no human face; detector hit is sign graphics",
+  "expires": "2027-03-29"
+ }
+]

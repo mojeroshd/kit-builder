@@ -8,10 +8,10 @@
   }
  ],
  "incomplete": [],
- "inputs_sha256": "716578703841444f91c0cad5287b97c7a71ed077d1941695f3b48f0d7d3dafc6",
+ "inputs_sha256": "365b2833c9fc671853d07c713cb208b3831dbd5bec64cfef5229e11f3b6c8bcf",
  "kind": "validator_verdicts",
  "schema": 1,
- "tool_commit": "9c8b2b7a4b38e537f10adbd13e26ed31cb3f467e",
+ "tool_commit": "12cedb016a312f095968b739f3ddfd348035540f",
  "unmapped": [],
  "verdicts": {
   "focal_face.contract_focal_required": "PASS",

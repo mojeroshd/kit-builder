@@ -45,12 +45,12 @@
      "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -7,
+     "txTo": 7,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
     "card": {
      "title": "LEFT TO DIE",
@@ -60,28 +60,6 @@
       0.8
      ],
      "out": 12.02
-    },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0.0,
-       "scale": 1.05,
-       "x": -1.5,
-       "y": 0
-      },
-      {
-       "at": 7.21,
-       "scale": 1.18,
-       "x": 1.5,
-       "y": -1
-      },
-      {
-       "at": 11.92,
-       "scale": 1.12,
-       "x": 0,
-       "y": 0
-      }
-     ]
     }
    },
    "asset_id": "e34-lehman-20080915",
@@ -2384,16 +2362,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.42,
-     "y": 0.35
+     "x": 0.37,
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleTo": 1.12,
+     "txFrom": -7,
+     "txTo": 7,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
     "card": {
      "title": "PRIVATE PROFITS",
@@ -2777,16 +2755,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.55,
-     "y": 0.35
+     "x": 0.43,
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -7,
+     "txTo": 7,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
     "card": {
      "title": "PROFITS PRIVATE",

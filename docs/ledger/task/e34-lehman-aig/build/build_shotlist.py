@@ -26,7 +26,7 @@ def onset(cue_id, word, shot_start):
     return None
 
 assets_dir = RT / "assets"; assets_dir.mkdir(parents=True, exist_ok=True)
-CROPS = {}
+CROPS = {"e34-lehman-hq.jpg":(0,0,1,0.52),"e34-foreclosed.jpg":(0.16,0,1,1)}
 PAD = set()
 PAD16=set()
 def prep(local):
@@ -147,8 +147,9 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
     camera={"scaleFrom":sf,"scaleTo":st,"txFrom":txf,"txTo":txt,"tyFrom":0,"tyTo":6}
     fx,fy=(0.5,0.35)
     if asset and ("paulson" in asset or "bernanke" in asset): fx,fy=(0.5,0.3)
-    FOCAL={"e34-paulson.jpg":(0.5,0.32),"e34-bernanke.jpg":(0.5,0.35),"e34-bush-2008.jpg":(0.55,0.35),"e34-aig-protester.jpg":(0.42,0.35),"e34-lehman-20080915.jpg":(0.5,0.4),"e34-geithner.jpg":(0.15,0.12)}
+    FOCAL={"e34-paulson.jpg":(0.5,0.32),"e34-bernanke.jpg":(0.5,0.35),"e34-bush-2008.jpg":(0.43,0.5),"e34-aig-protester.jpg":(0.37,0.5),"e34-lehman-20080915.jpg":(0.5,0.4),"e34-geithner.jpg":(0.15,0.12)}
     if asset in FOCAL: fx,fy=FOCAL[asset]
+    if i in (1,44,53): camera={"scaleFrom":1.0,"scaleTo":1.12,"txFrom":-7,"txTo":7,"tyFrom":0,"tyTo":0}
     if template=="MapShot": camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":-3,"txTo":3,"tyFrom":0,"tyTo":6}
     if asset and (asset.startswith("map-") or asset.startswith("doc-")):
         dst=assets_dir/asset; aid="e34-"+asset[:-4]
@@ -305,7 +306,7 @@ for i,(a,b,template,asset,spec) in enumerate(P,1):
             elif isinstance(o,list):
                 for v in o: _delay(v)
         _delay(pr)
-    if i in (1,2): pr["camera_path"]={"keys":[{"at":0.0,"scale":1.05,"x":-1.5,"y":0},{"at":round(dur*0.6,2),"scale":1.18,"x":1.5,"y":-1},{"at":round(dur-0.1,2),"scale":1.12,"x":0,"y":0}]}
+    if i in (2,): pr["camera_path"]={"keys":[{"at":0.0,"scale":1.05,"x":-1.5,"y":0},{"at":round(dur*0.6,2),"scale":1.18,"x":1.5,"y":-1},{"at":round(dur-0.1,2),"scale":1.12,"x":0,"y":0}]}
     if i==28: pr["parallax"]={"layers":[{"file":"e34-bofa-l0.png","depth":0},{"file":"e34-bofa-l1.png","depth":1}],"move":"push","amount":0.7}
     shots.append(shot)
 
