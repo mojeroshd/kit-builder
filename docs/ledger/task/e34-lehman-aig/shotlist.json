@@ -290,7 +290,7 @@
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "NEARLY, IN ASSETS",
+     "text": "NEARLY IN ASSETS",
      "reveal": [
       0.1,
       0.4
@@ -311,7 +311,7 @@
      }
     },
     "label": {
-     "text": "NEARLY, IN ASSETS",
+     "text": "NEARLY IN ASSETS",
      "reveal": [
       4.21,
       4.41
@@ -335,7 +335,7 @@
    "asset": {
     "file": "e34-bear-sign.jpg"
    },
-   "credit": "The original uploader was David Shankbone at Eng"
+   "credit": "David Shankbone"
   },
   {
    "shot_id": "E34_06",
@@ -474,7 +474,7 @@
    "asset": {
     "file": "e34-bear-383.jpg"
    },
-   "credit": "CC BY-SA 2.0"
+   "credit": "C R (Flickr)"
   },
   {
    "shot_id": "E34_09",
@@ -569,7 +569,7 @@
    "asset": {
     "file": "e34-fannie-hq.jpg"
    },
-   "credit": "User:AgnosticPreachersKid",
+   "credit": "AgnosticPreachersKid",
    "transition_in": {
     "kind": "dissolve",
     "dur_s": 0.6,
@@ -776,7 +776,7 @@
    "asset": {
     "file": "e34-60-wall.jpg"
    },
-   "credit": "Mike Roberts from New York City, USA"
+   "credit": "Mike Roberts"
   },
   {
    "shot_id": "E34_14",
@@ -962,7 +962,7 @@
      "y": 0.35
     },
     "diagram": {
-     "layout": "loop",
+     "layout": "chain",
      "title": "REPO 105",
      "titleAt": 0.1,
      "purpose": "flow",
@@ -978,6 +978,11 @@
        "icon": "bank"
       },
       {
+       "text": "ASSETS OFF",
+       "sub": "THE BOOKS",
+       "icon": "bank"
+      },
+      {
        "text": "LEVERAGE",
        "sub": "SMALLER",
        "icon": "bank"
@@ -986,6 +991,7 @@
      "steps": [
       4.457,
       9.637,
+      13.097,
       18.497
      ],
      "step_anchors": [
@@ -998,6 +1004,11 @@
        "cue": "E34_034",
        "word": "sale",
        "onset_s": 9.637
+      },
+      {
+       "cue": "E34_035",
+       "word": "assets",
+       "onset_s": 13.097
       },
       {
        "cue": "E34_036",
@@ -1014,13 +1025,12 @@
       {
        "from": 1,
        "to": 2,
-       "at": 18.497
+       "at": 13.097
       },
       {
        "from": 2,
-       "to": 0,
-       "at": 18.497,
-       "fray": 19.097
+       "to": 3,
+       "at": 18.497
       }
      ],
      "out": 21.48
@@ -1194,7 +1204,7 @@
      }
     },
     "label": {
-     "text": "ASSETS AND DEBT",
+     "text": "IN ASSETS",
      "reveal": [
       8.4,
       8.6
@@ -1280,7 +1290,7 @@
    "asset": {
     "file": "e34-nyse-facade.jpg"
    },
-   "credit": "Jeffrey Zeldman from Manhattan, USA"
+   "credit": "Jeffrey Zeldman"
   },
   {
    "shot_id": "E34_23",
@@ -1318,7 +1328,7 @@
      "out": 14.38
     },
     "attribution": {
-     "text": "RESERVE PRIMARY FUND \u00b7 16 SEPTEMBER 2008",
+     "text": "RESERVE PRIMARY \u00b7 16 SEP 2008",
      "reveal": [
       1.8,
       2.2
@@ -1371,7 +1381,7 @@
    "asset": {
     "file": "e34-aig-dusk.jpg"
    },
-   "credit": "https://www.flickr.com/people/epicharmus/",
+   "credit": "epicharmus (Flickr)",
    "transition_in": {
     "kind": "dissolve",
     "dur_s": 0.6,
@@ -1395,9 +1405,9 @@
    "props": {
     "chart": {
      "before": {
-      "label": "OVER $400B COVER",
+      "label": "OVER $400B",
       "value": 400,
-      "valueText": "$400B",
+      "valueText": ">$400B",
       "claim": "C08"
      },
      "after": {
@@ -1532,7 +1542,7 @@
    "asset": {
     "file": "e34-map-atlantic.jpg"
    },
-   "credit": "user:Xfigpower"
+   "credit": "Xfigpower"
   },
   {
    "shot_id": "E34_28",
@@ -1878,7 +1888,7 @@
    "asset": {
     "file": "e34-wamu-tower.jpg"
    },
-   "credit": "Citiman at English Wikipedia"
+   "credit": "Citiman"
   },
   {
    "shot_id": "E34_35",
@@ -1964,7 +1974,7 @@
    "asset": {
     "file": "e34-house-chamber.jpg"
    },
-   "credit": "United States House of Representatives or Office",
+   "credit": "U.S. House of Representatives",
    "transition_in": {
     "kind": "dissolve",
     "dur_s": 0.6,
@@ -1983,49 +1993,43 @@
      "E34_079"
     ]
    },
-   "template": "AnimatedLineChart",
+   "template": "SlopeChart2",
    "props": {
     "chart": {
-     "points": [
+     "beforeLabel": "15 SEP",
+     "afterLabel": "29 SEP",
+     "highlight": "DOW CLOSE",
+     "lines": [
       {
-       "x": 15,
-       "label": "15 SEP",
-       "value": 10917.51,
-       "valueText": "10,918",
-       "claim": "C19"
-      },
-      {
-       "x": 17,
-       "label": "17 SEP",
-       "value": 10609.66,
-       "valueText": "10,610",
-       "claim": "C19"
-      },
-      {
-       "x": 26,
-       "label": "26 SEP",
-       "value": 11143.13,
-       "valueText": "11,143",
-       "claim": "C19"
-      },
-      {
-       "x": 29,
-       "label": "29 SEP",
+       "label": "DOW CLOSE",
+       "before": 10917.51,
+       "beforeText": "10,918",
+       "after": 10365.45,
+       "afterText": "10,365",
        "value": 10365.45,
        "valueText": "10,365",
        "claim": "C19"
+      },
+      {
+       "label": "26 SEP PEAK",
+       "before": 11143.13,
+       "beforeText": "11,143",
+       "after": 11143.13,
+       "afterText": "11,143",
+       "value": 11143.13,
+       "valueText": "11,143",
+       "claim": "C19"
       }
      ],
-     "unit": "points",
      "reveal": [
       0.1,
       4.5
      ],
      "out": 11.11
     },
-    "source": "Market record \u00b7 September 2008",
+    "source": "Market record \u00b7 26 Sep peak 11,143",
     "title": {
-     "text": "DOW JONES CLOSE \u00b7 SEPTEMBER 2008",
+     "text": "DOW JONES CLOSE (POINTS) \u00b7 SEP 2008",
      "reveal": [
       0.1,
       0.4
@@ -2226,7 +2230,7 @@
    "asset": {
     "file": "e34-foreclosed.jpg"
    },
-   "credit": "User:Brendel at en.wikipedia.org"
+   "credit": "Brendel"
   },
   {
    "shot_id": "E34_41",
@@ -2366,7 +2370,7 @@
      "E34_090"
     ]
    },
-   "template": "PhotoCard",
+   "template": "QuoteCard",
    "props": {
     "focal": {
      "x": 0.5,
@@ -2380,25 +2384,31 @@
      "tyFrom": 0,
      "tyTo": 0
     },
-    "card": {
-     "title": "PRIVATE PROFITS",
-     "subline": "PUBLIC BALANCE SHEET",
+    "caption": {
+     "text": "PRIVATE PROFITS",
      "reveal": [
-      0.8,
-      1.1
+      0.1,
+      0.4
+     ],
+     "out": 10.32
+    },
+    "quote": {
+     "text": "The losses of the bust were being carried, at least for a time, by the public balance sheet.",
+     "zone": "lower",
+     "reveal": [
+      0.117,
+      0.52
+     ],
+     "out": 10.32
+    },
+    "attribution": {
+     "text": "PRIVATE PROFITS \u00b7 PUBLIC BALANCE SHEET",
+     "reveal": [
+      0.117,
+      0.52
      ],
      "out": 10.32
     }
-   },
-   "asset_id": "e34-revbilly",
-   "asset": {
-    "file": "e34-revbilly.jpg"
-   },
-   "credit": "Jonathan McIntosh",
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.6,
-    "dir": "left"
    }
   },
   {
@@ -2492,58 +2502,134 @@
   {
    "shot_id": "E34_47",
    "start": 510.77,
-   "end": 521.93,
-   "duration_s": 11.16,
+   "end": 516.75,
+   "duration_s": 5.98,
    "narration": {
     "cue_id": "E34_095",
     "cue_ids": [
-     "E34_095",
-     "E34_096"
+     "E34_095"
     ]
    },
-   "template": "ShareDonut2",
+   "template": "UnitGrid2",
    "props": {
     "chart": {
-     "segments": [
+     "total": 100,
+     "valueText": "$31B",
+     "states": [
       {
-       "label": "FEDERAL RESERVE",
-       "value": 112.5,
-       "valueText": "$112.5B",
-       "claim": "C17"
-      },
-      {
-       "label": "TREASURY",
-       "value": 69.8,
-       "valueText": "$69.8B",
-       "claim": "C18"
+       "highlighted": 31,
+       "countText": "$31B",
+       "valueText": "$31B",
+       "claim": "C14",
+       "cue": "E34_095",
+       "anchor": "thirty-one point one billion",
+       "anchor_onset_s": 3.78,
+       "reveal": [
+        3.78,
+        4.78
+       ]
       }
      ],
-     "total": {
-      "label": "TOTAL",
-      "value": 182.3,
-      "valueText": "$182.3B",
-      "claim": "C09"
-     },
-     "highlight": "FEDERAL RESERVE",
      "reveal": [
-      0.0,
-      1.5
+      0.1,
+      3.68
      ],
-     "out": 11.16
+     "out": 5.98
     },
-    "source": "Treasury \u00b7 peak commitment",
+    "source": "Treasury \u00b7 lifetime to 2023",
+    "caption": {
+     "text": "NET COST",
+     "reveal": [
+      0.4,
+      0.9
+     ],
+     "out": 5.98
+    },
     "title": {
-     "text": "AIG COMMITMENT BY SOURCE",
+     "text": "TARP \u00b7 FINAL LEDGER",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 11.16
+     "out": 5.98
     }
    }
   },
   {
    "shot_id": "E34_48",
+   "start": 516.75,
+   "end": 521.93,
+   "duration_s": 5.18,
+   "narration": {
+    "cue_id": "E34_096",
+    "cue_ids": [
+     "E34_096"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "label": {
+     "text": "AIG SUPPORT \u00b7 REPAID",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 5.18
+    },
+    "path": {
+     "points": [
+      [
+       0.25,
+       0.45
+      ],
+      [
+       0.45,
+       0.4
+      ],
+      [
+       0.65,
+       0.38
+      ],
+      [
+       0.82,
+       0.35
+      ]
+     ],
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 5.18
+    },
+    "pathWindow": {
+     "reveal": [
+      0.8,
+      3.63
+     ],
+     "out": 5.18
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   },
+   "asset_id": "e34-map-usa",
+   "asset": {
+    "file": "e34-map-usa.jpg"
+   },
+   "credit": "Wikimedia Commons contributors",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E34_49",
    "start": 521.93,
    "end": 532.37,
    "duration_s": 10.44,
@@ -2554,25 +2640,26 @@
      "E34_098"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.35
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -4,
-     "txTo": 4,
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
      "tyTo": 6
     },
-    "caption": {
-     "text": "NOT THE WHOLE ACCOUNT",
+    "card": {
+     "title": "NOT THE WHOLE ACCOUNT",
+     "subline": "TAXPAYERS BORE THE RISK",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
      "out": 10.44
     }
@@ -2584,7 +2671,7 @@
    "credit": "Ingfbruno"
   },
   {
-   "shot_id": "E34_49",
+   "shot_id": "E34_50",
    "start": 532.37,
    "end": 539.15,
    "duration_s": 6.78,
@@ -2601,10 +2688,10 @@
      "y": 0.35
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 6
     },
@@ -2625,7 +2712,7 @@
    "credit": "respres"
   },
   {
-   "shot_id": "E34_50",
+   "shot_id": "E34_51",
    "start": 539.15,
    "end": 545.35,
    "duration_s": 6.2,
@@ -2633,48 +2720,6 @@
     "cue_id": "E34_100",
     "cue_ids": [
      "E34_100"
-    ]
-   },
-   "template": "PhotoCard",
-   "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 6
-    },
-    "card": {
-     "title": "COUNTERPARTIES MADE WHOLE",
-     "subline": "LEHMAN CREDITORS WAITED YEARS",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 6.2
-    }
-   },
-   "asset_id": "e34-goldman",
-   "asset": {
-    "file": "e34-goldman.jpg"
-   },
-   "credit": "CC BY-SA 3.0"
-  },
-  {
-   "shot_id": "E34_51",
-   "start": 545.35,
-   "end": 553.79,
-   "duration_s": 8.44,
-   "narration": {
-    "cue_id": "E34_101",
-    "cue_ids": [
-     "E34_101",
-     "E34_102"
     ]
    },
    "template": "PhotoFull",
@@ -2692,10 +2737,52 @@
      "tyTo": 6
     },
     "caption": {
-     "text": "TOO BIG TO FAIL",
+     "text": "COUNTERPARTIES MADE WHOLE",
      "reveal": [
       0.1,
       0.5
+     ],
+     "out": 6.2
+    }
+   },
+   "asset_id": "e34-goldman",
+   "asset": {
+    "file": "e34-goldman.jpg"
+   },
+   "credit": "Wikimedia Commons contributors"
+  },
+  {
+   "shot_id": "E34_52",
+   "start": 545.35,
+   "end": 553.79,
+   "duration_s": 8.44,
+   "narration": {
+    "cue_id": "E34_101",
+    "cue_ids": [
+     "E34_101",
+     "E34_102"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "TOO BIG TO FAIL",
+     "subline": "SELECTIVE, UNDER PANIC",
+     "reveal": [
+      0.1,
+      0.8
      ],
      "out": 8.44
     }
@@ -2707,7 +2794,7 @@
    "credit": "C R"
   },
   {
-   "shot_id": "E34_52",
+   "shot_id": "E34_53",
    "start": 553.79,
    "end": 559.81,
    "duration_s": 6.02,
@@ -2724,10 +2811,10 @@
      "y": 0.35
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 6
     },
@@ -2748,7 +2835,7 @@
    "credit": "United States Federal Reserve"
   },
   {
-   "shot_id": "E34_53",
+   "shot_id": "E34_54",
    "start": 559.81,
    "end": 571.22,
    "duration_s": 11.41,
@@ -2759,26 +2846,25 @@
      "E34_105"
     ]
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
     "focal": {
      "x": 0.15,
      "y": 0.12
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
      "tyFrom": 0,
      "tyTo": 6
     },
-    "card": {
-     "title": "PROFITS PRIVATE",
-     "subline": "CATASTROPHIC LOSS SOCIALIZED",
+    "caption": {
+     "text": "PROFITS PRIVATE",
      "reveal": [
       0.1,
-      0.8
+      0.5
      ],
      "out": 11.41
     }
@@ -2790,7 +2876,7 @@
    "credit": "United States Treasury Department"
   },
   {
-   "shot_id": "E34_54",
+   "shot_id": "E34_55",
    "start": 571.22,
    "end": 576.22,
    "duration_s": 5.0,

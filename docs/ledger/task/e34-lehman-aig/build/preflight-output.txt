@@ -1,17 +1,19 @@
+[ WARN:0@38.245] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@38.814] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
 preflight: asr-binding PASS (master: the consumed stream chains to the sealed master 4718efd961dc…)
-preflight: face stage enumerated 42 backing asset(s) before layout (46 face(s) recorded)
+preflight: face stage enumerated 42 backing asset(s) before layout (45 face(s) recorded)
 preflight: validator PASS
 preflight: layout PASS
 preflight: layout PASS at 960x540 (v2.10, D3)
 preflight: geometry PASS
-preflight: face adjudications bound (29 row(s), sha256 73c297d9bb0f…)
+preflight: face adjudications bound (31 row(s), sha256 8fb4052758e9…)
 preflight: acoustic onsets bound (master narration-master.wav, 244 measured silence(s))
 preflight: word-sync PASS (0 words in 0 words-mode shots, 0 reveal(s) verified against acoustic onsets)
 preflight: assembly PASS (0 statement(s))
 preflight: window-gates advisory FAIL (first_reveal) — recorded, not blocking (six-gate rule)
 preflight: window-gates PASS (plate_lead=pass, text_hold=pass, band_draw=pass, count_window=not_applicable, first_reveal=fail)
 preflight: chart-plate-margin PASS (0 enforced label(s) measured, margin 40px at 1080)
-preflight: photo-motion PASS (28 photo shot(s), floor path >= 0.14 / scale travel >= 0.1)
+preflight: photo-motion PASS (27 photo shot(s), floor path >= 0.14 / scale travel >= 0.1)
 preflight: spec-parity ADVISORY FAIL: 5 divergence(s) (episode 34 >= 15):
   - E34_11 (NumberCard2): carried field props.caption.text ('COMMITTED TO EACH') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
   - E34_16 (NumberCard2): carried field props.caption.text ('REPORTED LEVERAGE') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
@@ -28,9 +30,9 @@ preflight: spec-parity FINDINGS (5 divergence(s) on a pre-15 packet — recorded
 preflight: asset-mix measured (text-page flat backing 0.0% of runtime, subject 1.9%)
 preflight: stills pack PASS
 preflight: band-fit crops verified (2 banded shot(s), edge strips content-checked in the pack)
-preflight: face-overlap PASS (43 backed shot(s), 8 protected face(s), 0 adjudicated, 147 review record(s), 4 glance record(s))
+preflight: face-overlap PASS (44 backed shot(s), 8 protected face(s), 0 adjudicated, 151 review record(s), 4 glance record(s))
 preflight: zoom-framing PASS (3 engaged shot(s), 42 photo carrier(s) recorded)
-preflight: endcard PASS (state PASS, 21 titled card(s))
+preflight: endcard PASS (state PASS, 20 titled card(s))
 preflight: audio-denylist PASS (1 audio file(s) hashed, 0 banned)
-preflight record -> docs/ledger/task/e34-lehman-aig/build/preflight-record.json (54 probes bound; shotlist aa49a07e825d…)
+preflight record -> docs/ledger/task/e34-lehman-aig/build/preflight-record.json (55 probes bound; shotlist 1d66a710e845…)
 preflight: ADVISORY layers recorded: spec_parity=FAIL (5 finding(s)), window_gates_advisory=FAIL (2 finding(s)) — reported, not blocking

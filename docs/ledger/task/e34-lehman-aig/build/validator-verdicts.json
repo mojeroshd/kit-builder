@@ -1,17 +1,11 @@
 {
  "episode": 34,
- "findings": [
-  {
-   "check_id": "validator.camera_limits",
-   "kind": "blocking",
-   "text": "E34_39: DocPage camera move 'push-in' repeats the adjacent previous document shot E34_38 \u2014 consecutive document shots must vary the camera move (owner amendment 2026-11-24; docs/DECISIONS.md)"
-  }
- ],
+ "findings": [],
  "incomplete": [],
- "inputs_sha256": "365b2833c9fc671853d07c713cb208b3831dbd5bec64cfef5229e11f3b6c8bcf",
+ "inputs_sha256": "64af28255f4fc607f30503f21031ce644187889e02f3fe43c93df294283bc9d7",
  "kind": "validator_verdicts",
  "schema": 1,
- "tool_commit": "12cedb016a312f095968b739f3ddfd348035540f",
+ "tool_commit": "c1194b018f66e68590d617531f5b6afa8a22326a",
  "unmapped": [],
  "verdicts": {
   "focal_face.contract_focal_required": "PASS",
@@ -27,7 +21,7 @@
   "validator.asset_existence": "PASS",
   "validator.banned_claims_scan": "PASS",
   "validator.barchart_ban_superseded": "PASS",
-  "validator.camera_limits": "FAIL",
+  "validator.camera_limits": "PASS",
   "validator.claim_coverage": "PASS",
   "validator.claim_value_binding": "PASS",
   "validator.complexity_budgets": "PASS",

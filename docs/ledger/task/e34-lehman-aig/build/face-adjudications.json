@@ -182,24 +182,38 @@
   "expires": "2027-03-29"
  },
  {
-  "shot_id": "E34_49",
+  "shot_id": "E34_50",
   "kind": "no_face",
   "by": "e34 visual inspection",
   "note": "viewed still/sheet: e34-foreclosure-sign.jpg building/chart/map/document backing, no human face",
   "expires": "2027-03-29"
  },
  {
-  "shot_id": "E34_50",
+  "shot_id": "E34_51",
   "kind": "no_face",
   "by": "e34 visual inspection",
   "note": "viewed still/sheet: e34-goldman.jpg building/chart/map/document backing, no human face",
   "expires": "2027-03-29"
  },
  {
-  "shot_id": "E34_51",
+  "shot_id": "E34_52",
   "kind": "no_face",
   "by": "e34 visual inspection",
   "note": "viewed still/sheet: e34-40wall.jpg building/chart/map/document backing, no human face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_44",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still: assetless QuoteCard, dark ground, no face",
+  "expires": "2027-03-29"
+ },
+ {
+  "shot_id": "E34_48",
+  "kind": "no_face",
+  "by": "e34 visual inspection",
+  "note": "viewed still: United States map, no human face",
   "expires": "2027-03-29"
  }
 ]
