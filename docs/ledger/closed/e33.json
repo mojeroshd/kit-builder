@@ -1,0 +1,19 @@
+{
+ "archive_tag": "archive/e33-sealed",
+ "captions_cues": 106,
+ "captions_sha256": "215726e828c2040cc46e39e19a4f01131488f947997c04fe2a41dd944f7e4b1f",
+ "duration_s": 602.46,
+ "episode": 33,
+ "film_sha256": "36384b36a99ab968d3e335092907167dcafce3866259c78c18c19c9b4a409d29",
+ "owner_order": "E33 r2 _GA7HHwkos4 approved, NO Render #3; schedule next regular slot after E32 and close (2026-12-29)",
+ "publish_at": "2027-01-21T21:00:00Z",
+ "publish_at_local": "Thu 2027-01-21 16:00 America/New_York",
+ "recording_date": "2027-01-21",
+ "status": "CLOSED (owner-approved + scheduled)",
+ "sweep": "No superseded r1 private existed (same-title search: only _GA7HHwkos4); read-back: zero non-public unscheduled uploads remain (73 uploads).",
+ "thumbnail_sha256": "d32005c22aa59f488118e1cc0a3a9e2056e80301985ce321e44442f8efdfe000",
+ "thumbnail_text": "FROZEN BY LAW",
+ "title": "Nixon Froze Every Price in America. Then Shelves Went Empty",
+ "topic": "Nixon Wage and Price Freeze, 1971",
+ "video_id": "_GA7HHwkos4"
+}
