@@ -1,0 +1,10 @@
+# E34 Render #2 record (final, max-r2)
+- run: 52573171042 (plan + 6 chunk batches success; join still running at local assembly, E32/E33 pattern)
+- inputs: e34-r2-inputs-3fcbf3c6 prerelease verified live before dispatch, zip sha256 a98681253cd52b5b3ebabb5b73a36efd74bce5bea9446346c9e20b5d6ba6d40b; prerelease + 6 chunk artifacts deleted after local assembly, artifact total_count 0
+- fix commit: 3fcbf3c6
+- preflight: PASS exit 0 (validator/layout/geometry/word-sync/face-overlap/zoom/endcard PASS; advisory spec-parity 5 NumberCard captions, window first_reveal)
+- final: runtime/e34/render/final-r2/final.mp4 sha256 c5b68c24a6dd9b6a09dce8dc703ee5c050ff0cb46632b482d6b5ab6d7ccbe4c8 duration 576.22s, 626,407,945 bytes; 21 chunks concatenated + mix-mastered.wav AAC 192k; frames viewed 5/60/185/240/262/288/420/480/516/565s
+- proxy halves split 288.11s: runtime/e34/render/proxy-r2/proxy-half1.mp4 288.13s sha256 eb27410ce7a36746f01d81dce8d065694e1402459c1c29263af5f0b2bedc77d1; proxy-half2.mp4 288.11s sha256 e4134ce8ec42092274d1eb1f7875e82cbcf57d0c785d42b1f18b2497db845079
+- fixes: credits cleaned class-wide (no truncated/raw/URL/license-only/User: forms); $639B label IN ASSETS; broke-the-buck attribution shortened RESERVE PRIMARY · 16 SEP 2008; Dow AnimatedLine (glued points axis, flat 0-20k scale) replaced SlopeChart2 DOW JONES CLOSE (POINTS) 10,918->10,365 with 26 Sep peak 11,143 reference; screaming ATM RevBilly replaced asset-less black-gold QuoteCard public-balance-sheet; $400B phrasing NEARLY IN ASSETS and AIG OVER $400B / >$400B; Repo 105 loop -> 4-node chain TRANSFERRED/BOOKED/ASSETS OFF THE BOOKS/LEVERAGE SMALLER; donut desync replaced UnitGrid2 $31B NET COST synced to thirty-one point one billion + MapShot AIG SUPPORT REPAID
+- standards: photo 27/54=50.0% non-EndCard, Kinetic 3, transitions E34_10/24/36/48, camera_path E34_02, parallax E34_28, DocPage bands E34_38/39, asset-less QuoteCards E34_09/44, EndCard NEXT SOCIAL SECURITY
+- disclosures: UnitGrid count $31B (grid units) while narration says $31.1B; Dow slope shows 15->29 Sep endpoints + peak reference, not 17 Sep point; no upload, no r3
