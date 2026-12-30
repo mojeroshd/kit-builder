@@ -2476,45 +2476,14 @@
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
    "narration_line": "E35_08 \u2014 On August the fourteenth, nineteen thirty-five, in the middle of the Great Depression, President Franklin Roosevelt signed the Social Security Act.",
-   "identity_as_read": "Social Security Act as enacted, Statutes at Large p.637, Sec.804 excise tax on employers excerpt (1% rate 1937-1939), binarized crop of the govinfo page",
-   "subject": "Social Security Act Sec.804 employer tax excerpt",
+   "identity_as_read": "Social Security Act as enacted, Statutes at Large p.620 - 'AN ACT To provide for the general welfare by establishing a system of Federal old-age benefits...' Title I",
+   "subject": "Social Security Act as enacted, Statutes at Large p.620 - 'AN ACT To provide for the general welfare by establishing a system of Federal old-age benefits...' Title I",
    "depicted_period": "1935",
-   "line_year": 1937,
+   "line_year": 1935,
    "source_year": 1935,
-   "source_date_text": "August 14, 1935",
+   "source_date_text": "1935",
    "license_provenance": "original source page",
-   "content_class": "document",
-   "text_block": {
-    "x0": 0.1018,
-    "y0": 0.2042,
-    "x1": 0.9464,
-    "y1": 0.856,
-    "lines": 2,
-    "line_pitch": 0.10471,
-    "line_pitch_x": 0.03571,
-    "line_boxes": [
-     [
-      0.367,
-      0.2042,
-      0.9464,
-      0.2696
-     ],
-     [
-      0.1018,
-      0.3089,
-      0.9339,
-      0.856
-     ]
-    ],
-    "source_sha256": "2e9500eef78f39e027b06705374f15b1c73097729018388f895e8f8d2aa0999e",
-    "region": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "tool": "measure_text_block/2.11"
-   }
+   "content_class": "document"
   },
   "e35-witte": {
    "file": "e35-witte.jpg",
@@ -2707,6 +2676,38 @@
    "license_provenance": "original source page",
    "content_class": "photograph"
   },
+  "e35-soup-kitchen": {
+   "file": "e35-soup-kitchen.jpg",
+   "title": "File:Unemployed men queued outside a depression soup kitchen opened in Chicago by Al Capone, 02-1931 - NARA - 541927.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone,_02-1931_-_NARA_-_541927.jpg",
+   "license": "Public domain",
+   "credit": "Unknown author",
+   "date": "February 1931date QS:P571,+1931-02-00T00:00:00Z/10",
+   "period_label": "1931",
+   "caption": "Unemployed men queue for free soup/coffee/doughnuts, Chicago, Feb 1931",
+   "desc": "The storefront sign reads \"Free Soup Coffee &amp; Doughnuts for the Unemployed.\"",
+   "width": 1600,
+   "height": 900,
+   "sha256": "786041825540d7210973d6aa8fac7987a8253edb68de90c71543f6fa5b02e1f4",
+   "docpage_candidate": false,
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "identity_audit_ref": "e35-soup-kitchen",
+    "checked_by": "e35 visual inspection",
+    "checked_on": "2026-12-29",
+    "note": "viewed on labelled pool contact sheet; plate clear of any face"
+   },
+   "narration_line": "E35_14 \u2014 In nineteen forty, Social Security counted about thirty-five million covered workers and only about two hundred twenty-two thousand beneficiaries.",
+   "identity_as_read": "Unemployed men queue for free soup/coffee/doughnuts, Chicago, Feb 1931",
+   "subject": "Unemployed men queue for free soup/coffee/doughnuts, Chicago, Feb 1931",
+   "depicted_period": "1931",
+   "line_year": 1935,
+   "source_year": 1935,
+   "source_date_text": "February 1931date QS:P571,+1931-02-00T00:00:00Z/10",
+   "license_provenance": "original source page",
+   "content_class": "photograph"
+  },
   "e35-coal-miner": {
    "file": "e35-coal-miner.jpg",
    "title": "File:Coal miner (Polish). Capels, West Virginia.jpg",
@@ -2729,7 +2730,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_15 \u2014 A very large working population was paying in, and a very small retired population was drawing out.",
+   "narration_line": "E35_16 \u2014 A very large working population was paying in, and a very small retired population was drawing out.",
    "identity_as_read": "Polish coal miner, Capels, McDowell County WV, Sep 1938",
    "subject": "Polish coal miner, Capels, McDowell County WV, Sep 1938",
    "depicted_period": "1938",
@@ -2761,7 +2762,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_16 \u2014 The taxes collected from people working today pay the benefits of people receiving checks today.",
+   "narration_line": "E35_17 \u2014 The taxes collected from people working today pay the benefits of people receiving checks today.",
    "identity_as_read": "SSA cardpunch operators, 1940s - hundreds kept earnings records on punch cards (LOW RES 608px)",
    "subject": "SSA cardpunch operators, 1940s - hundreds kept earnings records on punch cards (LOW RES 608px)",
    "depicted_period": "1940s",
@@ -2793,7 +2794,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_17 \u2014 Money not needed right away goes into trust funds, held as reserves in United States Treasury securities, to help pay benefits when income falls short.",
+   "narration_line": "E35_18 \u2014 Money not needed right away goes into trust funds, held as reserves in United States Treasury securities, to help pay benefits when income falls short.",
    "identity_as_read": "John G. Winant, first Chairman of the Social Security Board, at his desk",
    "subject": "John G. Winant, first Chairman of the Social Security Board, at his desk",
    "depicted_period": "1937",
@@ -2825,7 +2826,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_18 \u2014 It pays for the generation already retired, on the understanding that the next generation will do the same.",
+   "narration_line": "E35_19 \u2014 It pays for the generation already retired, on the understanding that the next generation will do the same.",
    "identity_as_read": "Old couple on porch of shack home, Southeast Missouri Farms, 1938 (FSA)",
    "subject": "Old couple on porch of shack home, Southeast Missouri Farms, 1938 (FSA)",
    "depicted_period": "1938",
@@ -2857,7 +2858,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_19 \u2014 The system pools that risk across millions of workers, which is why one person's taxes and one person's benefits were never meant to match dollar for dollar.",
+   "narration_line": "E35_20 \u2014 The system pools that risk across millions of workers, which is why one person's taxes and one person's benefits were never meant to match dollar for dollar.",
    "identity_as_read": "Abe Lester, retired coal miner on UMW pension, Rhodell WV, Jun 1974",
    "subject": "Abe Lester, retired coal miner on UMW pension, Rhodell WV, Jun 1974",
    "depicted_period": "1974",
@@ -2889,7 +2890,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_20 \u2014 Her case looks extreme because she stood at the very start, when almost everyone was paying in and almost no one was yet collecting.",
+   "narration_line": "E35_21 \u2014 Her case looks extreme because she stood at the very start, when almost everyone was paying in and almost no one was yet collecting.",
    "identity_as_read": "Old couple receiving old-age pension assistance, Greene County GA, 1941 (FSA)",
    "subject": "Old couple receiving old-age pension assistance, Greene County GA, 1941 (FSA)",
    "depicted_period": "1941",
@@ -2921,7 +2922,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_22 \u2014 It was a young pay-as-you-go system, a benefit formula that started paying early, and a woman who lived to one hundred.",
+   "narration_line": "E35_23 \u2014 It was a young pay-as-you-go system, a benefit formula that started paying early, and a woman who lived to one hundred.",
    "identity_as_read": "Homeless family of seven walking US-99 near Brawley CA, Feb 1939",
    "subject": "Homeless family of seven walking US-99 near Brawley CA, Feb 1939",
    "depicted_period": "1939",
@@ -2953,7 +2954,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_24 \u2014 The question is no longer whether a tiny group of retirees can be supported by a huge group of workers.",
+   "narration_line": "E35_25 \u2014 The question is no longer whether a tiny group of retirees can be supported by a huge group of workers.",
    "identity_as_read": "1961 SSA brochure 'Social Security is Family Protection', pages 1 and 4",
    "subject": "1961 SSA brochure 'Social Security is Family Protection', pages 1 and 4",
    "depicted_period": "1961",
@@ -2985,13 +2986,45 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_26 \u2014 But every step down in that ratio means each worker's payroll tax has to carry more of each monthly check.",
+   "narration_line": "E35_27 \u2014 But every step down in that ratio means each worker's payroll tax has to carry more of each monthly check.",
    "identity_as_read": "SSA field office, 3971 South Research Park Drive, Ann Arbor MI, 2011",
    "subject": "SSA field office, 3971 South Research Park Drive, Ann Arbor MI, 2011",
    "depicted_period": "2011",
    "line_year": 1935,
    "source_year": 1935,
    "source_date_text": "Taken on 16 October 2011",
+   "license_provenance": "original source page",
+   "content_class": "photograph"
+  },
+  "e35-card-1961": {
+   "file": "e35-card-1961.jpg",
+   "title": "File:Social Security card (09-61).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Social_Security_card_(09-61).jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "N Giovannucci",
+   "date": "2020-04-10 08:23:38",
+   "period_label": "1961 form",
+   "caption": "Social Security card Form OA-702 rev. 9-61, front/back blank specimen",
+   "desc": "Social Security card, front and back, top and bottom, Form OA-702. Rev. (9-61)",
+   "width": 1600,
+   "height": 913,
+   "sha256": "c6499df6c059f868ee76438d02afcdada62c5f69681346fd911487de52e1e40d",
+   "docpage_candidate": false,
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "identity_audit_ref": "e35-card-1961",
+    "checked_by": "e35 visual inspection",
+    "checked_on": "2026-12-29",
+    "note": "viewed on labelled pool contact sheet; plate clear of any face"
+   },
+   "narration_line": "E35_29 \u2014 By November of twenty twenty-six, the beneficiary count had reached about seventy-one point eight million.",
+   "identity_as_read": "Social Security card Form OA-702 rev. 9-61, front/back blank specimen",
+   "subject": "Social Security card Form OA-702 rev. 9-61, front/back blank specimen",
+   "depicted_period": "1961 form",
+   "line_year": 2020,
+   "source_year": 2020,
+   "source_date_text": "2020-04-10 08:23:38",
    "license_provenance": "original source page",
    "content_class": "photograph"
   },
@@ -3017,7 +3050,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_31 \u2014 Fuller's one percent on the first three thousand dollars had become a much larger tax, on a much larger wage base, supporting a much larger retired population.",
+   "narration_line": "E35_33 \u2014 Fuller's one percent on the first three thousand dollars had become a much larger tax, on a much larger wage base, supporting a much larger retired population.",
    "identity_as_read": "Social Security Administration headquarters, Woodlawn/Baltimore, modern colour photo",
    "subject": "Social Security Administration headquarters, Woodlawn/Baltimore, modern colour photo",
    "depicted_period": "modern",
@@ -3026,6 +3059,38 @@
    "source_date_text": "",
    "license_provenance": "original source page",
    "content_class": "photograph"
+  },
+  "e35-doc-trustees-cover": {
+   "file": "e35-doc-trustees-cover.png",
+   "title": "2025 OASDI Trustees Report title page, House Document 119-62, 23 Jun 2025",
+   "source_page_url": "https://www.govinfo.gov/app/details/CDOC-119hdoc62/CDOC-119hdoc62",
+   "license": "Public domain",
+   "credit": "U.S. Government Publishing Office",
+   "date": "2025",
+   "period_label": "2025",
+   "caption": "2025 OASDI Trustees Report title page, House Document 119-62, 23 Jun 2025",
+   "desc": "2025 OASDI Trustees Report title page, House Document 119-62, 23 Jun 2025",
+   "width": 1600,
+   "height": 900,
+   "sha256": "7620563c4ebeec0d0b3e0dc47c6a1234f3a239b1857fbea22eb9c794f821f20d",
+   "docpage_candidate": true,
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "identity_audit_ref": "e35-doc-trustees-cover",
+    "checked_by": "e35 visual inspection",
+    "checked_on": "2026-12-29",
+    "note": "viewed on labelled pool contact sheet; plate clear of any face"
+   },
+   "narration_line": "E35_34 \u2014 For decades, the system often collected more than it paid out, and the surplus built up reserves.",
+   "identity_as_read": "2025 OASDI Trustees Report title page, House Document 119-62, 23 Jun 2025",
+   "subject": "2025 OASDI Trustees Report title page, House Document 119-62, 23 Jun 2025",
+   "depicted_period": "2025",
+   "line_year": 2025,
+   "source_year": 2025,
+   "source_date_text": "2025",
+   "license_provenance": "original source page",
+   "content_class": "document"
   },
   "e35-midatlantic": {
    "file": "e35-midatlantic.jpg",
@@ -3049,7 +3114,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_34 \u2014 In their twenty twenty-six report, the Social Security Trustees projected that the retirement and survivors trust fund, on its own, could pay full scheduled benefits until the fourth quarter of twenty thirty-two.",
+   "narration_line": "E35_37 \u2014 In their twenty twenty-six report, the Social Security Trustees projected that the retirement and survivors trust fund, on its own, could pay full scheduled benefits until the fourth quarter of twenty thirty-two.",
    "identity_as_read": "Mid-Atlantic Social Security Center sign and building, 2019",
    "subject": "Mid-Atlantic Social Security Center sign and building, 2019",
    "depicted_period": "2019",
@@ -3081,7 +3146,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_37 \u2014 The disability fund alone is projected to pay full benefits through at least twenty-one hundred.",
+   "narration_line": "E35_40 \u2014 The disability fund alone is projected to pay full benefits through at least twenty-one hundred.",
    "identity_as_read": "Frances Perkins with Eleanor Roosevelt, Triangle Fire 50th anniversary, Mar 1961",
    "subject": "Frances Perkins with Eleanor Roosevelt, Triangle Fire 50th anniversary, Mar 1961",
    "depicted_period": "1961",
@@ -3113,7 +3178,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_38 \u2014 Depletion does not mean the checks stop.",
+   "narration_line": "E35_41 \u2014 Depletion does not mean the checks stop.",
    "identity_as_read": "Car in Columbus, Kansas with Townsend Plan pension sign, May 1936",
    "subject": "Car in Columbus, Kansas with Townsend Plan pension sign, May 1936",
    "depicted_period": "1936",
@@ -3145,7 +3210,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_39 \u2014 It means the reserves run out, and the taxes still coming in from workers would cover most, but not all, of the benefits promised in law.",
+   "narration_line": "E35_42 \u2014 It means the reserves run out, and the taxes still coming in from workers would cover most, but not all, of the benefits promised in law.",
    "identity_as_read": "United Textile Workers leaders protest at Attorney General Cummings office, 1935",
    "subject": "United Textile Workers leaders protest at Attorney General Cummings office, 1935",
    "depicted_period": "1935",
@@ -3177,7 +3242,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_41 \u2014 Congress can change taxes, benefits, the retirement age, the wage cap, or the financing structure, as it has done before.",
+   "narration_line": "E35_44 \u2014 Congress can change taxes, benefits, the retirement age, the wage cap, or the financing structure, as it has done before.",
    "identity_as_read": "Reagan signs Social Security Amendments of 1983, South Lawn, 20 Apr 1983",
    "subject": "Reagan signs Social Security Amendments of 1983, South Lawn, 20 Apr 1983",
    "depicted_period": "1983",
@@ -3209,7 +3274,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_42 \u2014 What the Trustees are really saying is that the current schedule of taxes and benefits no longer balances over the long run.",
+   "narration_line": "E35_45 \u2014 What the Trustees are really saying is that the current schedule of taxes and benefits no longer balances over the long run.",
    "identity_as_read": "Franklin D. Roosevelt portrait, 1933",
    "subject": "Franklin D. Roosevelt portrait, 1933",
    "depicted_period": "1933",
@@ -3241,7 +3306,7 @@
     "checked_on": "2026-12-29",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E35_45 \u2014 Today, about two point six workers stand behind each beneficiary, and the same promise has to be financed by a very different country.",
+   "narration_line": "E35_48 \u2014 Today, about two point six workers stand behind each beneficiary, and the same promise has to be financed by a very different country.",
    "identity_as_read": "Older AFSCME supporter holds 'Hands Off Our Social Security' sign, Seattle rally 2013",
    "subject": "Older AFSCME supporter holds 'Hands Off Our Social Security' sign, Seattle rally 2013",
    "depicted_period": "2013",

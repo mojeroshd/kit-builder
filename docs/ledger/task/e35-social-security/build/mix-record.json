@@ -1,8 +1,8 @@
 {
  "mix": "mix-mastered.wav",
- "sha256": "c891cffaa207dec27806b127ca1714347c44d8ee7392aeca2f2f4791a22701ed",
- "duration_s": 551.43,
- "narration_sha256": "54f6bb7cb2e00f6f184e27bbc53bc958c24879396aef7aeaad16a32087f546c5",
+ "sha256": "b7804e33fdd34b6c3b37c3f3481bb9b00922c9c358ca4a82eba760f4fc95c91b",
+ "duration_s": 538.52,
+ "narration_sha256": "210aa2c1254a528d9c345aa7a486ccd6816b2827bcce80862dbfc052beeba31d",
  "bed": "AETHER - Density & Time (AETHER-Density-and-Time.mp3, frozen bank), offset +0.80 s, then next rotation track LITE BRITE - Density & Time (LITE-BRITE-Density-and-Time.mp3) crossfaded in over the picked track last 2 s (owner full-coverage rule from E21)",
  "picked_track_duration_s": 526.98,
  "next_track": {
@@ -31,24 +31,31 @@
  "leveling": {
   "window_s": 15.0,
   "clamp_db": 4.0,
-  "correction_min_db": -2.04,
+  "correction_min_db": -2.01,
   "correction_max_db": 4.0
  },
  "iterations": [
   {
    "iter": 1,
-   "gain_db": -24.67,
-   "rel_on_mastered_wav": -14.19,
+   "gain_db": -25.58,
+   "rel_on_mastered_wav": -14.72,
+   "lufs": -14.65,
+   "tp": -1.59
+  },
+  {
+   "iter": 2,
+   "gain_db": -24.68,
+   "rel_on_mastered_wav": -13.84,
    "lufs": -14.65,
    "tp": -1.59
   }
  ],
  "stems": {
-  "narration-stem.wav": "43e7f60992e1d6f3f19d9c80bfd84aa838acbb4802817ab8e72bcbaf5555b421",
-  "bed-stem.wav": "ae361bfb156c82c4d553385332a07c83b2eea987f442ffae9dd678d3df631536",
-  "bed_gain_db": -24.67
+  "narration-stem.wav": "0344be8b1b5523095827b01ceb66c91d533460a81cf4e28a7a1561a57b06ee1f",
+  "bed-stem.wav": "248ddd05ee6cace6bae444afcb14b06998a0f49e707ad5d72b0b3f5b18a6e88e",
+  "bed_gain_db": -24.68
  },
- "seam_bridge": "bed +6dB swell over seam silence 275.06-276.48 duck by 278.88",
+ "seam_bridge": "bed +6dB swell over seam silence 262.15-263.57 duck by 265.97",
  "rel_target_db": -13.83,
  "loudnorm_target_lufs": -14.5
 }

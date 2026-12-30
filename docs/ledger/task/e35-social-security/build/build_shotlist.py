@@ -81,7 +81,7 @@ def prep(local):
     if local == "e35-textile.jpg":
         im = im.crop((int(im.width * 0.30), int(im.height * 0.05),
                       im.width, int(im.height * 0.90)))
-    if local == "e35-card-poster.jpg":  # headline band only, no cartoon faces
+    if local == "e35-card-1943.png":  # headline band only, no cartoon faces
         im = im.crop((0, 0, im.width, int(im.height * 0.26)))
     if local == "e35-reagan-1983.jpg":  # drop edge faces the zoom would cut
         im = im.crop((int(im.width * 0.10), 0, int(im.width * 0.90), im.height))
@@ -114,7 +114,7 @@ add(7, 8, "KineticStatement", "e35-early-accounting.jpg",
 add(9, 10, "NumberCard2", None, value="$22.54", claim="C03",
     label="FIRST MONTHLY CHECK · 31 JAN 1940", sync=(9, "for"), caption=True)
 # green = collected (after/teal); gold = her tax paid in
-add(11, 12, "AreaCompare", None, title="NEARLY REPAID AT ONCE",
+add(11, 12, "AreaCompare", None, title="HER TAX: BARELY LARGER",
     source="SSA Historian Research Note #3",
     before=("HER TAX PAID IN", 24.75, "$24.75", "C04"),
     after=("FIRST CHECK", 22.54, "$22.54", "C03"))
@@ -138,7 +138,9 @@ add(23, 24, "PhotoCard", "e35-capitol-1936.jpg", title="THEN CONGRESS ACTED",
     sub="CAPITOL · 1936")
 add(25, 26, "PhotoCard", "e35-oldage-man.jpg", title="AT THE FRONT OF THE LINE",
     sub="OLD-AGE PENSIONER · 1941")
-add(27, 29, "NumberCard2", None, value="159.4", claim="C11",
+add(27, 27, "PhotoCard", "e35-soup-kitchen.jpg", title="COVERED WORKERS, 1940",
+    sub="FEW BENEFICIARIES YET · QUEUE, 1931")
+add(28, 29, "NumberCard2", None, value="159.4", claim="C11",
     label="ROUGHLY 159.4 PER BENEFICIARY · 1940", sync=(28, "roughly"), caption=True)
 add(30, 31, "PhotoCard", "e35-coal-miner.jpg", title="MANY PAYING IN",
     sub="FEW DRAWING OUT · WORKER, 1938", cam_scale=(1.0, 1.15))
@@ -182,7 +184,9 @@ add(61, 62, "AreaCompare", None, title="THE SCALE IN 2025",
     source="SSA Trustees Report 2026",
     before=("COVERED WORKERS", 185, "185M", "C18"),
     after=("BENEFICIARIES", 70, "70M", "C18"))
-add(63, 64, "NumberCard2", None, value="$2,093.06", claim="C19",
+add(63, 63, "PhotoCard", "e35-card-1961.jpg", title="BENEFICIARIES TODAY",
+    sub="SOCIAL SECURITY CARD · 1961 SPECIMEN")
+add(64, 64, "NumberCard2", None, value="$2,093.06", claim="C19",
     label="NOV 2026 · AVERAGE BENEFIT / MONTH", sync=(64, "average"), caption=True)
 add(65, 66, "AreaCompare", None, title="PAYROLL TAX TODAY · 12.4% COMBINED",
     source="SSA Trustees Report 2026",
@@ -192,21 +196,22 @@ add(67, 68, "NumberCard2", None, value="$184,500", claim="C21",
     label="2026 WAGE CAP · ABOVE IT, NOT TAXED", sync=(67, "cap"), caption=True)
 add(69, 69, "PhotoCard", "e35-hq.jpg", title="A MUCH LARGER SYSTEM",
     sub="SSA HEADQUARTERS · BALTIMORE")
-add(70, 71, "NumberCard2", None, value="$2.56", claim="C22",
-    label="TRILLION · RESERVES END OF 2025", sync=(70, "surplus"), caption=True)
+add(70, 70, "PhotoCard", "e35-doc-trustees-cover.png", title="RESERVES BUILT UP",
+    sub="TRUSTEES REPORT · TRUST FUNDS")
+add(71, 72, "NumberCard2", None, value="$2.56", claim="C22",
+    label="TRILLION · RESERVES END OF 2025", sync=(71, "about"), caption=True)
 # waterfall: income gold, spending step rust/red (cost only), gap total
-add(72, 74, "WaterfallChart2", None, title="2025: INCOME vs SPENDING",
+add(73, 74, "AreaCompare", None, title="2025: GAP -$160B",
     source="SSA Trustees Report 2026 · $ billions",
-    start=("INCOME", 1450, "$1,450B", "C23"),
-    steps=[("PAID OUT", -1610, "-$1,610B", "C23")],
-    total=("GAP", -160, "-$160B", "C32"))
+    before=("INCOME", 1450, "$1,450B", "C23"),
+    after=("PAID OUT", 1610, "$1,610B", "C23"))
 add(75, 76, "PhotoCard", "e35-midatlantic.jpg", title="THE LATEST PROJECTION",
     sub="2026 TRUSTEES REPORT")
 add(77, 77, "UnitGrid2", None, title="OASI RETIREMENT FUND",
     source="SSA Trustees Report 2026", total_units=100, highlighted=78,
     count_text="78%", claim="C25",
     caption="FULL TO Q4 2032 · THEN 78% STILL PAYABLE",
-    anchor_cue=77, anchor_word="78", anchor="seventy-eight percent of scheduled benefits")
+    anchor_cue=77, anchor_word="78", anchor="seventy-eight percent of scheduled benefits", fill_s=2.2)
 add(78, 78, "UnitGrid2", None, title="IF THE FUNDS WERE COMBINED",
     source="SSA Trustees Report 2026 · needs a change in law",
     total_units=100, highlighted=83, count_text="83%", claim="C26",
@@ -324,7 +329,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
             "credit": credit_clean,
             "content_class": "document" if asset.startswith("e35-doc-") else "photograph",
             "sha256": hashlib.sha256(dst.read_bytes()).hexdigest()}
-        if asset.startswith("e35-doc-"):
+        if asset == "e35-doc-act-p637.png":
             pool[aid]["text_block"] = json.load(
                 open(PKT / "build/e35-doc-act-p637-textblock.json"))
             pool[aid]["identity_as_read"] = ("Social Security Act as enacted, Statutes at Large "
@@ -386,7 +391,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
         lab_onsets = [x for k in range(a, b+1) for w in lab_words
                       if (x := onset(f"E35_{k:03d}", w, start)) is not None]
         lab_reveal = next((x for x in sorted(lab_onsets) if x >= o - 0.01), o)
-        if dur - lab_reveal < 1.6: lab_reveal = o  # label must hold with value
+        if dur - lab_reveal < 2.05: lab_reveal = o  # label must hold with value
         # no props.caption: layout never draws it on NumberCard2 (E34 spec-parity)
         pr.update({**({"caption": {"text": spec["label"], "reveal": [0.1, 0.4], "out": dur}}
                       if spec.get("caption") else {}),
@@ -407,7 +412,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
                    "band_derived": json.load(open(PKT / "build" / spec["band_file"]))})
     elif template == "QuoteCard":
         cue_n, word = spec["sync"]; o = onset(f"E35_{cue_n:03d}", word, start) or 0.35
-        if i in (38, 43): o = 0.4
+        if i in (41, 43, 46): o = 0.4
         pr.update({"focal": {"x": fx, "y": fy}, "camera": camera,
                    "quote": {"text": spec["quote"], "zone": "lower",
                              "reveal": [o, round(o+0.4, 2)], "out": dur},
@@ -437,7 +442,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
                    "valueText": spec["count_text"], "claim": spec["claim"],
                    "cue": f"E35_{spec['anchor_cue']:03d}", "anchor": spec["anchor"],
                    "anchor_onset_s": round(o, 2),
-                   "reveal": [round(max(0.1, o-0.2), 2), round(min(dur-0.1, o+2.2), 2)]}]
+                   "reveal": [round(max(0.1, o-0.2), 2), round(min(dur-1.2, o+spec.get("fill_s", 1.0)), 2)]}]
         if spec.get("anchor2_cue"):
             o2 = onset(f"E35_{spec['anchor2_cue']:03d}", spec["anchor2_word"], start) or round(dur-2.0, 2)
             states.append({"highlighted": spec["highlighted"], "countText": spec["count_text"],
@@ -469,8 +474,8 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
     if spec.get("band_none"):
         pr["band_none"] = spec["band_none"]
     # cinematic floor: transitions on section shifts
-    TRANS = {7: ("dissolve", "left"), 24: ("wipe", "left"),
-             34: ("dissolve", "right"), 45: ("wipe", "left")}
+    TRANS = {7: ("dissolve", "left"), 25: ("wipe", "left"),
+             37: ("dissolve", "right"), 48: ("wipe", "left")}
     if i in TRANS:
         kind, direction = TRANS[i]
         shot["transition_in"] = {"kind": kind, "dur_s": 0.6, "dir": direction}
@@ -511,7 +516,7 @@ doc = {"episode": "E35", "fps": 30,
            {"title": "Pay-as-you-go", "question": "Whose money paid Ida May Fuller?",
             "hero_shot": "E35_16"},
            {"title": "The arithmetic changes", "question": "What happens at 2.6 workers per beneficiary?",
-            "hero_shot": "E35_25"}],
+            "hero_shot": "E35_26"}],
            "seam": {"shot_id": "E35_22", "hold_s": 1.42}},
        "timing_status": f"master {total}s; seam {seam[0]}-{seam[1]}s; silent EndCard after last spoken word",
        "shots": shots}

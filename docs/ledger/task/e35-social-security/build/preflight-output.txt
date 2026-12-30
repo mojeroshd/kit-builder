@@ -1,24 +1,24 @@
-preflight: asr-binding PASS (master: the consumed stream chains to the sealed master c516a8e9356b…)
-preflight: face stage enumerated 28 backing asset(s) before layout (60 face(s) recorded)
+preflight: asr-binding PASS (master: the consumed stream chains to the sealed master 3a60b63ae47e…)
+preflight: face stage enumerated 31 backing asset(s) before layout (84 face(s) recorded)
 preflight: validator PASS
 preflight: layout PASS
 preflight: layout PASS at 960x540 (v2.10, D3)
 preflight: geometry PASS
-preflight: face adjudications bound (12 row(s), sha256 3523c9278b7d…)
-preflight: acoustic onsets bound (master narration-master.wav, 236 measured silence(s))
+preflight: face adjudications bound (14 row(s), sha256 cf16c000b34f…)
+preflight: acoustic onsets bound (master narration-master.wav, 234 measured silence(s))
 preflight: word-sync PASS (0 words in 0 words-mode shots, 0 reveal(s) verified against acoustic onsets)
 preflight: assembly PASS (0 statement(s))
 preflight: window-gates advisory FAIL (first_reveal) — recorded, not blocking (six-gate rule)
 preflight: window-gates PASS (plate_lead=pass, text_hold=pass, band_draw=pass, count_window=not_applicable, first_reveal=fail)
 preflight: chart-plate-margin PASS (0 enforced label(s) measured, margin 40px at 1080)
-preflight: photo-motion PASS (22 photo shot(s), floor path >= 0.14 / scale travel >= 0.1)
-preflight: spec-parity PASS (288 field(s)/element(s) judged, no divergence)
-preflight: asset-mix measured (text-page flat backing 1.5% of runtime, subject 2.2%)
+preflight: photo-motion PASS (25 photo shot(s), floor path >= 0.14 / scale travel >= 0.1)
+preflight: spec-parity PASS (306 field(s)/element(s) judged, no divergence)
+preflight: asset-mix measured (text-page flat backing 2.4% of runtime, subject 2.0%)
 preflight: stills pack PASS
 preflight: band-fit crops verified (1 banded shot(s), edge strips content-checked in the pack)
-preflight: face-overlap PASS (31 backed shot(s), 56 protected face(s), 0 adjudicated, 68 review record(s), 8 glance record(s))
-preflight: zoom-framing PASS (7 engaged shot(s), 28 photo carrier(s) recorded)
-preflight: endcard PASS (state PASS, 21 titled card(s))
-preflight: audio-denylist PASS (2 audio file(s) hashed, 0 banned)
-preflight record -> docs/ledger/task/e35-social-security/build/preflight-record.json (47 probes bound; shotlist b3c1c1f34d73…)
-preflight: ADVISORY layers recorded: window_gates_advisory=FAIL (4 finding(s)) — reported, not blocking
+preflight: face-overlap PASS (34 backed shot(s), 60 protected face(s), 0 adjudicated, 88 review record(s), 20 glance record(s))
+preflight: zoom-framing PASS (7 engaged shot(s), 31 photo carrier(s) recorded)
+preflight: endcard PASS (state PASS, 24 titled card(s))
+preflight: audio-denylist PASS (1 audio file(s) hashed, 0 banned)
+preflight record -> docs/ledger/task/e35-social-security/build/preflight-record.json (50 probes bound; shotlist 0ac79a97ad75…)
+preflight: ADVISORY layers recorded: window_gates_advisory=FAIL (3 finding(s)) — reported, not blocking
