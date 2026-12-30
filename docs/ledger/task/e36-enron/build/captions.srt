@@ -188,196 +188,196 @@ Investigators called it hedging with itself. The Securities and Exchange Commiss
 
 48
 00:04:34,560 --> 00:04:40,590
-More than a billion dollars of reported profit, the commission said, should never have been recognised.
+More than a billion dollars of reported profit, the commission said, should never have been recognized.
 
 49
-00:04:40,590 --> 00:04:48,150
+00:04:40,590 --> 00:04:47,510
 Inside Enron, the first public crack came on August fourteenth, 2001, when Skilling resigned.
 
 50
-00:04:48,150 --> 00:04:54,710
+00:04:47,510 --> 00:04:53,550
 The company said personal reasons. Lay took back the chief executive job and sounded confident.
 
 51
-00:04:54,710 --> 00:05:01,470
+00:04:53,550 --> 00:04:59,770
 The next day, executive Sherron Watkins warned Lay Enron might implode in accounting scandals.
 
 52
-00:05:01,470 --> 00:05:09,990
+00:04:59,770 --> 00:05:06,410
 Workers did not see that warning, and they were not shown the partnership books either. They heard reassurance, while the share price kept sliding.
 
 53
-00:05:09,990 --> 00:05:17,450
+00:05:06,410 --> 00:05:14,390
 On September twenty-sixth, Lay told employees the stock, around twenty-seven dollars, was an incredible bargain.
 
 54
-00:05:17,450 --> 00:05:23,010
+00:05:14,390 --> 00:05:19,710
 That same month, Skilling sold about fifteen and a half million dollars of Enron stock.
 
 55
-00:05:23,010 --> 00:05:29,990
+00:05:19,710 --> 00:05:26,370
 Since May 2000, his sales had passed seventy million dollars. He was already out the door.
 
 56
-00:05:29,990 --> 00:05:34,790
+00:05:26,370 --> 00:05:30,710
 Lay was selling too, in a way employees could not easily see at the time.
 
 57
-00:05:34,790 --> 00:05:41,370
+00:05:30,710 --> 00:05:35,810
 The Securities and Exchange Commission later put Lay's 2001 stock sales above ninety million dollars.
 
 58
-00:05:41,370 --> 00:05:48,150
+00:05:35,810 --> 00:05:41,690
 More than seventy million repaid cash advances on an unsecured company credit line, in stock.
 
 59
-00:05:48,150 --> 00:05:53,770
+00:05:41,690 --> 00:05:47,030
 Another twenty million, the commission said, was sold in the market under amended trading plans.
 
 60
-00:05:53,770 --> 00:05:59,590
+00:05:47,030 --> 00:05:53,070
 None of that proves every sale was a crime. It does prove the exits were not equal.
 
 61
-00:05:59,590 --> 00:06:05,890
+00:05:53,070 --> 00:05:59,180
 Executives held shares they could sell. Workers held retirement stock, part of it restricted until fifty.
 
 62
-00:06:05,890 --> 00:06:11,630
+00:05:59,180 --> 00:06:05,240
 On October sixteenth, Enron reported a six hundred eighteen million dollar quarterly loss.
 
 63
-00:06:11,630 --> 00:06:17,430
+00:06:05,240 --> 00:06:11,140
 It also cut shareholders' equity by one point two billion dollars, tied to Fastow's partnerships.
 
 64
-00:06:17,430 --> 00:06:23,750
+00:06:11,140 --> 00:06:17,660
 Within days, regulators were asking questions, and the story Enron told itself began to collapse.
 
 65
-00:06:23,750 --> 00:06:28,050
+00:06:17,660 --> 00:06:21,560
 Now the part everyone remembers, and the part most often told wrong.
 
 66
-00:06:28,050 --> 00:06:34,250
+00:06:21,560 --> 00:06:27,460
 In late October 2001, Enron froze changes in the 401(k) plan for at least two weeks.
 
 67
-00:06:34,250 --> 00:06:38,290
+00:06:27,460 --> 00:06:31,200
 Workers watched the stock fall and could not move their retirement money out of it.
 
 68
-00:06:38,290 --> 00:06:43,450
+00:06:31,200 --> 00:06:35,640
 That freeze was not invented that week to trap them. The record shows something colder.
 
 69
-00:06:43,450 --> 00:06:51,030
+00:06:35,640 --> 00:06:42,760
 Enron was switching plan administrators, from Northern Trust to Hewitt Associates, a change planned for months.
 
 70
-00:06:51,030 --> 00:06:56,930
+00:06:42,760 --> 00:06:47,900
 Hewitt was chosen in May, agreed in June, and the conversion work ran from July.
 
 71
-00:06:56,930 --> 00:07:01,790
+00:06:47,900 --> 00:06:52,760
 Employees were notified in September that a transition period was coming in the autumn.
 
 72
-00:07:01,790 --> 00:07:08,330
+00:06:52,760 --> 00:07:00,100
 Then October brought the loss, the equity cut, and a federal investigation, all before the freeze.
 
 73
-00:07:08,330 --> 00:07:14,790
+00:07:00,100 --> 00:07:05,960
 Workers begged for a delay. On October twenty-fifth, Enron asked about changing the schedule.
 
 74
-00:07:14,790 --> 00:07:20,510
+00:07:05,960 --> 00:07:12,500
 It went ahead anyway, citing administrative convenience, while confusing notices clouded the exact dates.
 
 75
-00:07:20,510 --> 00:07:27,290
+00:07:12,500 --> 00:07:18,480
 From the close on October twenty-sixth, fund transfers stopped, and the stock kept falling into November.
 
 76
-00:07:27,290 --> 00:07:34,630
+00:07:18,480 --> 00:07:25,180
 By mid-November it was under ten dollars. Workers were locked in, whatever the original intention.
 
 77
-00:07:34,630 --> 00:07:41,270
+00:07:25,180 --> 00:07:31,800
 On November eighth, Enron restated years of results, removing about five hundred eighty-six million in profit.
 
 78
-00:07:41,270 --> 00:07:47,850
+00:07:31,800 --> 00:07:38,140
 A rescue merger with rival Dynegy followed, then died on November twenty-eighth as ratings hit junk.
 
 79
-00:07:47,850 --> 00:07:54,210
+00:07:38,140 --> 00:07:44,580
 On December second, 2001, Enron filed for bankruptcy with sixty-three point four billion in assets.
 
 80
-00:07:54,210 --> 00:08:00,790
+00:07:44,580 --> 00:07:51,520
 It was then the largest corporate bankruptcy in American history. About four thousand jobs went immediately.
 
 81
-00:08:00,790 --> 00:08:07,450
+00:07:51,520 --> 00:07:57,840
 Congress later estimated some fifteen thousand employees lost more than a billion dollars in retirement savings.
 
 82
-00:08:07,450 --> 00:08:16,870
+00:07:57,840 --> 00:08:07,120
 No verdict could give those years back, or restore a retirement built over a working life. But the law did, eventually, assign names and numbers.
 
 83
-00:08:16,870 --> 00:08:24,890
+00:08:07,120 --> 00:08:15,180
 The board's Powers Report, in February 2002, found systematic misrepresentation and self-enrichment inside the partnerships.
 
 84
-00:08:24,890 --> 00:08:29,990
+00:08:15,180 --> 00:08:20,540
 Fastow alone, it found, took at least thirty million dollars he should never have received.
 
 85
-00:08:29,990 --> 00:08:35,500
+00:08:20,540 --> 00:08:26,310
 Fastow pleaded guilty in 2004, cooperated, and was sentenced to six years in prison.
 
 86
-00:08:35,500 --> 00:08:40,830
+00:08:26,310 --> 00:08:32,110
 In May 2006, a Houston jury convicted Lay and Skilling of fraud and conspiracy charges.
 
 87
-00:08:40,830 --> 00:08:46,780
+00:08:32,110 --> 00:08:38,370
 Lay died that July, before sentencing, and his conviction was vacated. He never served a day.
 
 88
-00:08:46,780 --> 00:08:52,540
+00:08:38,370 --> 00:08:44,950
 Skilling was first sentenced to twenty-four years and four months, then resentenced to fourteen years.
 
 89
-00:08:52,540 --> 00:08:58,870
+00:08:44,950 --> 00:08:51,750
 Auditor Arthur Andersen was convicted in 2002 of obstructing justice by destroying Enron documents.
 
 90
-00:08:58,870 --> 00:09:05,110
+00:08:51,750 --> 00:08:57,750
 In 2005, the Supreme Court unanimously reversed that conviction over flawed jury instructions.
 
 91
-00:09:05,110 --> 00:09:12,140
+00:08:57,750 --> 00:09:04,550
 By then Andersen was already gone. A legal correction arrived after the firm had died.
 
 92
-00:09:12,140 --> 00:09:18,880
+00:09:04,550 --> 00:09:10,970
 Congress answered in 2002 with Sarbanes-Oxley, forcing executives to certify their accounts personally.
 
 93
-00:09:18,880 --> 00:09:23,590
+00:09:10,970 --> 00:09:16,950
 It also barred executives from trading company stock during employee retirement blackouts.
 
 94
-00:09:23,590 --> 00:09:30,300
+00:09:16,950 --> 00:09:24,210
 That rule tells you exactly what Enron taught America: the exits must close for everyone, or no one.
 
 95
-00:09:30,300 --> 00:09:37,230
+00:09:24,210 --> 00:09:31,350
 And diversification stopped being advice for the cautious, and became the lesson written in other people's losses.
 
 96
-00:09:37,230 --> 00:09:45,950
+00:09:31,350 --> 00:09:40,140
 Enron's bosses sold. Workers were locked in. The trap was not one week. It was the design.

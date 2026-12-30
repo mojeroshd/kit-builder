@@ -29,7 +29,7 @@
    "hold_s": 1.42
   }
  },
- "timing_status": "master 585.95s; seam 279.17-280.59s; silent EndCard after last spoken word",
+ "timing_status": "master 580.14s; seam 279.17-280.59s; silent EndCard after last spoken word",
  "shots": [
   {
    "shot_id": "E36_01",
@@ -271,27 +271,8 @@
       }
      ],
      "out": 13.44
-    },
-    "parallax": {
-     "layers": [
-      {
-       "file": "pipeline-pigging-workers-l0.png",
-       "depth": 0
-      },
-      {
-       "file": "pipeline-pigging-workers-l1.png",
-       "depth": 1
-      }
-     ],
-     "move": "push",
-     "amount": 0.7
     }
-   },
-   "asset_id": "dabhol-rgppl-power-plant",
-   "asset": {
-    "file": "dabhol-rgppl-power-plant.jpg"
-   },
-   "credit": "Amrutamjoglekar"
+   }
   },
   {
    "shot_id": "E36_05",
@@ -322,7 +303,7 @@
     },
     "card": {
      "title": "89% EMPLOYEE-PURCHASED",
-     "subline": "ENRON CENTER SOUTH \u00b7 2005",
+     "subline": "OF THE STOCK \u00b7 CONGRESS ESTIMATE",
      "claim": "C03",
      "reveal": [
       0.1,
@@ -732,48 +713,35 @@
      "E36_028"
     ]
    },
-   "template": "NumberCard2",
+   "template": "AreaCompare",
    "props": {
-    "caption": {
-     "text": "CONTRACTS RAN 10-20 YEARS \u00b7 NO PUBLIC PRICE",
+    "chart": {
+     "before": {
+      "label": "SHORTER \u00b7 YEARS",
+      "value": 10,
+      "valueText": "10",
+      "claim": "C32"
+     },
+     "after": {
+      "label": "LONGER \u00b7 YEARS",
+      "value": 20,
+      "valueText": "20",
+      "claim": "C32"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 18.98
+    },
+    "source": "Contract terms \u00b7 years",
+    "title": {
+     "text": "CONTRACTS \u00b7 NO PUBLIC PRICE",
      "reveal": [
       0.1,
       0.4
      ],
      "out": 18.98
-    },
-    "value": {
-     "text": "20",
-     "claim": "C32",
-     "reveal": [
-      8.682,
-      8.88
-     ],
-     "out": 18.98,
-     "sync": {
-      "cue": "E36_027",
-      "word": "years"
-     }
-    },
-    "label": {
-     "text": "CONTRACTS RAN 10-20 YEARS \u00b7 NO PUBLIC PRICE",
-     "reveal": [
-      8.682,
-      8.88
-     ],
-     "out": 18.98
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 6
     }
    }
   },
@@ -1043,30 +1011,19 @@
      "text": "He negotiated for Enron, and he negotiated against Enron,",
      "zone": "lower",
      "reveal": [
-      13.342,
-      13.74
+      0.4,
+      0.8
      ],
      "out": 20.3
     },
     "attribution": {
      "text": "FASTOW \u00b7 BOTH SIDES OF THE DEAL",
      "reveal": [
-      13.342,
-      13.74
+      0.4,
+      0.8
      ],
      "out": 20.3
-    },
-    "band_none": "hearing title cover as dimmed backdrop; DocPage band is on the worker-retirement excerpt"
-   },
-   "asset_id": "california-manipulation-hearing-cover",
-   "asset": {
-    "file": "california-manipulation-hearing-cover.jpg"
-   },
-   "credit": "Committee on Commerce, Science, and",
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.6,
-    "dir": "right"
+    }
    }
   },
   {
@@ -1118,7 +1075,12 @@
    "asset": {
     "file": "moss-landing-power-plant-loc.jpg"
    },
-   "credit": "Carol M. Highsmith"
+   "credit": "Carol M. Highsmith",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "right"
+   }
   },
   {
    "shot_id": "E36_21",
@@ -1148,7 +1110,7 @@
     },
     "card": {
      "title": "OVER $1B FICTITIOUS",
-     "subline": "SEC \u00b7 EARNINGS NEVER RECOGNISED",
+     "subline": "SEC \u00b7 PROFIT THAT NEVER COUNTED",
      "claim": "C14",
      "reveal": [
       0.1,
@@ -1166,8 +1128,8 @@
   {
    "shot_id": "E36_22",
    "start": 280.59,
-   "end": 294.71,
-   "duration_s": 14.12,
+   "end": 293.55,
+   "duration_s": 12.96,
    "narration": {
     "cue_id": "E36_049",
     "cue_ids": [
@@ -1196,7 +1158,7 @@
       0.8,
       1.1
      ],
-     "out": 14.12
+     "out": 12.96
     },
     "camera_path": {
      "keys": [
@@ -1207,13 +1169,13 @@
        "y": 0
       },
       {
-       "at": 8.47,
+       "at": 7.78,
        "scale": 1.18,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 14.02,
+       "at": 12.86,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -1234,9 +1196,9 @@
   },
   {
    "shot_id": "E36_23",
-   "start": 294.71,
-   "end": 309.99,
-   "duration_s": 15.28,
+   "start": 293.55,
+   "end": 306.41,
+   "duration_s": 12.86,
    "narration": {
     "cue_id": "E36_051",
     "cue_ids": [
@@ -1265,7 +1227,7 @@
       0.1,
       0.8
      ],
-     "out": 15.28
+     "out": 12.86
     }
    },
    "asset_id": "sherron-watkins",
@@ -1276,9 +1238,9 @@
   },
   {
    "shot_id": "E36_24",
-   "start": 309.99,
-   "end": 317.45,
-   "duration_s": 7.46,
+   "start": 306.41,
+   "end": 314.39,
+   "duration_s": 7.98,
    "narration": {
     "cue_id": "E36_053",
     "cue_ids": [
@@ -1306,7 +1268,7 @@
       0.4,
       0.8
      ],
-     "out": 7.46
+     "out": 7.98
     },
     "attribution": {
      "text": "LAY \u00b7 SEPT 2001",
@@ -1314,15 +1276,15 @@
       0.4,
       0.8
      ],
-     "out": 7.46
+     "out": 7.98
     }
    }
   },
   {
    "shot_id": "E36_25",
-   "start": 317.45,
-   "end": 329.99,
-   "duration_s": 12.54,
+   "start": 314.39,
+   "end": 326.37,
+   "duration_s": 11.98,
    "narration": {
     "cue_id": "E36_054",
     "cue_ids": [
@@ -1349,7 +1311,7 @@
       0.1,
       0.8
      ],
-     "out": 12.54
+     "out": 11.98
     },
     "source": "Sales record \u00b7 $ millions",
     "title": {
@@ -1358,15 +1320,15 @@
       0.1,
       0.4
      ],
-     "out": 12.54
+     "out": 11.98
     }
    }
   },
   {
    "shot_id": "E36_26",
-   "start": 329.99,
-   "end": 353.77,
-   "duration_s": 23.78,
+   "start": 326.37,
+   "end": 347.03,
+   "duration_s": 20.66,
    "narration": {
     "cue_id": "E36_056",
     "cue_ids": [
@@ -1380,47 +1342,47 @@
    "props": {
     "chart": {
      "start": {
-      "label": "OVER $70M",
+      "label": "OVER",
       "value": 70,
-      "valueText": "$70M",
+      "valueText": ">$70M",
       "claim": "C18"
      },
      "steps": [
       {
-       "label": "OVER $20M",
+       "label": "OVER",
        "value": 20,
-       "valueText": "$20M",
+       "valueText": ">$20M",
        "claim": "C18"
       }
      ],
      "total": {
-      "label": "OVER $90M",
+      "label": "TOTAL OVER",
       "value": 90,
-      "valueText": "$90M",
+      "valueText": ">$90M",
       "claim": "C18"
      },
      "reveal": [
       0.1,
       4.5
      ],
-     "out": 23.78
+     "out": 20.66
     },
-    "source": "SEC Litigation Release 18776 \u00b7 $ millions",
+    "source": "SEC Litigation Release 18776 \u00b7 OVER $ millions",
     "title": {
-     "text": "LAY'S 2001 SALES \u00b7 OVER $90M",
+     "text": "LAY: CREDIT LINE + MARKET",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 23.78
+     "out": 20.66
     }
    }
   },
   {
    "shot_id": "E36_27",
-   "start": 353.77,
-   "end": 365.89,
-   "duration_s": 12.12,
+   "start": 347.03,
+   "end": 359.18,
+   "duration_s": 12.15,
    "narration": {
     "cue_id": "E36_060",
     "cue_ids": [
@@ -1428,8 +1390,37 @@
      "E36_061"
     ]
    },
-   "template": "QuoteCard",
+   "template": "NumberCard2",
    "props": {
+    "caption": {
+     "text": "RESTRICTED UNTIL FIFTY",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.15
+    },
+    "value": {
+     "text": "50",
+     "claim": "C02",
+     "reveal": [
+      10.666,
+      10.87
+     ],
+     "out": 12.15,
+     "sync": {
+      "cue": "E36_061",
+      "word": "restricted"
+     }
+    },
+    "label": {
+     "text": "RESTRICTED UNTIL FIFTY",
+     "reveal": [
+      10.666,
+      10.87
+     ],
+     "out": 12.15
+    },
     "focal": {
      "x": 0.5,
      "y": 0.35
@@ -1441,90 +1432,18 @@
      "txTo": 3,
      "tyFrom": 0,
      "tyTo": 6
-    },
-    "quote": {
-     "text": "the exits were not equal",
-     "zone": "lower",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 12.12
-    },
-    "attribution": {
-     "text": "RESTRICTED",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 12.12
     }
    }
   },
   {
    "shot_id": "E36_28",
-   "start": 365.89,
-   "end": 371.63,
-   "duration_s": 5.74,
+   "start": 359.18,
+   "end": 371.14,
+   "duration_s": 11.96,
    "narration": {
     "cue_id": "E36_062",
     "cue_ids": [
-     "E36_062"
-    ]
-   },
-   "template": "NumberCard2",
-   "props": {
-    "caption": {
-     "text": "QUARTERLY LOSS \u00b7 16 OCTOBER",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 5.74
-    },
-    "value": {
-     "text": "$618M",
-     "claim": "C19",
-     "reveal": [
-      3.758,
-      3.96
-     ],
-     "out": 5.74,
-     "sync": {
-      "cue": "E36_062",
-      "word": "quarterly"
-     }
-    },
-    "label": {
-     "text": "QUARTERLY LOSS \u00b7 16 OCTOBER",
-     "reveal": [
-      3.758,
-      3.96
-     ],
-     "out": 5.74
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 6
-    }
-   }
-  },
-  {
-   "shot_id": "E36_29",
-   "start": 371.63,
-   "end": 377.43,
-   "duration_s": 5.8,
-   "narration": {
-    "cue_id": "E36_063",
-    "cue_ids": [
+     "E36_062",
      "E36_063"
     ]
    },
@@ -1547,7 +1466,7 @@
       0.1,
       0.8
      ],
-     "out": 5.8
+     "out": 11.96
     },
     "source": "Q3 report \u00b7 $ millions",
     "title": {
@@ -1556,15 +1475,15 @@
       0.1,
       0.4
      ],
-     "out": 5.8
+     "out": 11.96
     }
    }
   },
   {
-   "shot_id": "E36_30",
-   "start": 377.43,
-   "end": 388.05,
-   "duration_s": 10.62,
+   "shot_id": "E36_29",
+   "start": 371.14,
+   "end": 381.56,
+   "duration_s": 10.42,
    "narration": {
     "cue_id": "E36_064",
     "cue_ids": [
@@ -1581,8 +1500,8 @@
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.12,
-     "txFrom": 0,
-     "txTo": 5,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1593,7 +1512,7 @@
       0.1,
       0.8
      ],
-     "out": 10.62
+     "out": 10.42
     }
    },
    "asset_id": "sec-levitt-enron-hearing",
@@ -1603,10 +1522,10 @@
    "credit": "Office of Senator Fred Thompson"
   },
   {
-   "shot_id": "E36_31",
-   "start": 388.05,
-   "end": 398.29,
-   "duration_s": 10.24,
+   "shot_id": "E36_30",
+   "start": 381.56,
+   "end": 391.2,
+   "duration_s": 9.64,
    "narration": {
     "cue_id": "E36_066",
     "cue_ids": [
@@ -1622,7 +1541,7 @@
       0.1,
       0.5
      ],
-     "out": 10.24
+     "out": 9.64
     },
     "camera_move": "push-in",
     "focus": {
@@ -1686,10 +1605,10 @@
    "credit": "Committee on Education and the Workforce"
   },
   {
-   "shot_id": "E36_32",
-   "start": 398.29,
-   "end": 416.93,
-   "duration_s": 18.64,
+   "shot_id": "E36_31",
+   "start": 391.2,
+   "end": 407.9,
+   "duration_s": 16.7,
    "narration": {
     "cue_id": "E36_068",
     "cue_ids": [
@@ -1710,10 +1629,10 @@
      ],
      "zone": "center",
      "reveal": [
-      0.8,
-      1.1
+      0.05,
+      0.5
      ],
-     "out": 18.64,
+     "out": 16.7,
      "headline": true
     },
     "focal": {
@@ -1743,40 +1662,40 @@
       }
      ],
      "steps": [
-      0.798,
-      7.978,
-      10.518
+      0.576,
+      7.016,
+      9.716
      ],
      "step_anchors": [
       {
        "cue": "E36_068",
        "word": "invented",
-       "onset_s": 0.798
+       "onset_s": 0.576
       },
       {
        "cue": "E36_069",
        "word": "Northern",
-       "onset_s": 7.978
+       "onset_s": 7.016
       },
       {
        "cue": "E36_069",
        "word": "change",
-       "onset_s": 10.518
+       "onset_s": 9.716
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 7.978
+       "at": 7.016
       },
       {
        "from": 1,
        "to": 2,
-       "at": 10.518
+       "at": 9.716
       }
      ],
-     "out": 18.64
+     "out": 16.7
     },
     "band_none": "hearing title cover as dimmed backdrop; DocPage band is on the worker-retirement excerpt"
    },
@@ -1784,18 +1703,13 @@
    "asset": {
     "file": "worker-retirement-hearing-cover.jpg"
    },
-   "credit": "Committee on Education and the Workforce",
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.6,
-    "dir": "left"
-   }
+   "credit": "Committee on Education and the Workforce"
   },
   {
-   "shot_id": "E36_33",
-   "start": 416.93,
-   "end": 428.33,
-   "duration_s": 11.4,
+   "shot_id": "E36_32",
+   "start": 407.9,
+   "end": 420.1,
+   "duration_s": 12.2,
    "narration": {
     "cue_id": "E36_071",
     "cue_ids": [
@@ -1812,8 +1726,8 @@
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.12,
-     "txFrom": 3,
-     "txTo": -3,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1821,23 +1735,28 @@
      "title": "NOTIFIED IN SEPTEMBER",
      "subline": "SENATE HEARING \u00b7 2002",
      "reveal": [
-      0.1,
-      0.8
+      0.8,
+      1.1
      ],
-     "out": 11.4
+     "out": 12.2
     }
    },
    "asset_id": "enron-hearing-subcommittee-2002",
    "asset": {
     "file": "enron-hearing-subcommittee-2002.jpg"
    },
-   "credit": "Not Listed"
+   "credit": "Not Listed",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
   },
   {
-   "shot_id": "E36_34",
-   "start": 428.33,
-   "end": 440.51,
-   "duration_s": 12.18,
+   "shot_id": "E36_33",
+   "start": 420.1,
+   "end": 432.5,
+   "duration_s": 12.4,
    "narration": {
     "cue_id": "E36_073",
     "cue_ids": [
@@ -1852,10 +1771,10 @@
      "y": 0.35
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
      "tyTo": 6
     },
@@ -1866,7 +1785,7 @@
       0.4,
       0.8
      ],
-     "out": 12.18
+     "out": 12.4
     },
     "attribution": {
      "text": "25 OCT \u00b7 WENT AHEAD",
@@ -1874,15 +1793,15 @@
       0.4,
       0.8
      ],
-     "out": 12.18
+     "out": 12.4
     }
    }
   },
   {
-   "shot_id": "E36_35",
-   "start": 440.51,
-   "end": 447.29,
-   "duration_s": 6.78,
+   "shot_id": "E36_34",
+   "start": 432.5,
+   "end": 438.48,
+   "duration_s": 5.98,
    "narration": {
     "cue_id": "E36_075",
     "cue_ids": [
@@ -1897,16 +1816,16 @@
       0.1,
       0.4
      ],
-     "out": 6.78
+     "out": 5.98
     },
     "value": {
      "text": "26",
      "claim": "C20",
      "reveal": [
-      1.817,
-      2.02
+      0.722,
+      0.92
      ],
-     "out": 6.78,
+     "out": 5.98,
      "sync": {
       "cue": "E36_075",
       "word": "October"
@@ -1915,30 +1834,30 @@
     "label": {
      "text": "OCTOBER \u00b7 TRANSFERS STOPPED",
      "reveal": [
-      1.817,
-      2.02
+      0.722,
+      0.92
      ],
-     "out": 6.78
+     "out": 5.98
     },
     "focal": {
      "x": 0.5,
      "y": 0.35
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 6
     }
    }
   },
   {
-   "shot_id": "E36_36",
-   "start": 447.29,
-   "end": 454.63,
-   "duration_s": 7.34,
+   "shot_id": "E36_35",
+   "start": 438.48,
+   "end": 445.18,
+   "duration_s": 6.7,
    "narration": {
     "cue_id": "E36_076",
     "cue_ids": [
@@ -1964,7 +1883,7 @@
       0.1,
       0.8
      ],
-     "out": 7.34
+     "out": 6.7
     },
     "source": "Share price \u00b7 $ per share",
     "title": {
@@ -1973,15 +1892,15 @@
       0.1,
       0.4
      ],
-     "out": 7.34
+     "out": 6.7
     }
    }
   },
   {
-   "shot_id": "E36_37",
-   "start": 454.63,
-   "end": 467.85,
-   "duration_s": 13.22,
+   "shot_id": "E36_36",
+   "start": 445.18,
+   "end": 458.14,
+   "duration_s": 12.96,
    "narration": {
     "cue_id": "E36_077",
     "cue_ids": [
@@ -1997,16 +1916,16 @@
       0.1,
       0.4
      ],
-     "out": 13.22
+     "out": 12.96
     },
     "value": {
      "text": "$586M",
      "claim": "C21",
      "reveal": [
-      4.897,
-      5.1
+      4.862,
+      5.06
      ],
-     "out": 13.22,
+     "out": 12.96,
      "sync": {
       "cue": "E36_077",
       "word": "million"
@@ -2015,10 +1934,67 @@
     "label": {
      "text": "PROFIT REMOVED \u00b7 8 NOV RESTATEMENT",
      "reveal": [
-      5.277,
-      5.48
+      5.482,
+      5.68
      ],
-     "out": 13.22
+     "out": 12.96
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E36_37",
+   "start": 458.14,
+   "end": 471.52,
+   "duration_s": 13.38,
+   "narration": {
+    "cue_id": "E36_079",
+    "cue_ids": [
+     "E36_079",
+     "E36_080"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "BANKRUPTCY \u00b7 2 DEC 2001",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 13.38
+    },
+    "value": {
+     "text": "$63.4B",
+     "claim": "C23",
+     "reveal": [
+      4.542,
+      4.74
+     ],
+     "out": 13.38,
+     "sync": {
+      "cue": "E36_079",
+      "word": "billion"
+     }
+    },
+    "label": {
+     "text": "BANKRUPTCY \u00b7 2 DEC 2001",
+     "reveal": [
+      8.022,
+      8.22
+     ],
+     "out": 13.38
     },
     "focal": {
      "x": 0.5,
@@ -2036,47 +2012,17 @@
   },
   {
    "shot_id": "E36_38",
-   "start": 467.85,
-   "end": 480.79,
-   "duration_s": 12.94,
+   "start": 471.52,
+   "end": 477.84,
+   "duration_s": 6.32,
    "narration": {
-    "cue_id": "E36_079",
+    "cue_id": "E36_081",
     "cue_ids": [
-     "E36_079",
-     "E36_080"
+     "E36_081"
     ]
    },
-   "template": "NumberCard2",
+   "template": "TimelineChart2",
    "props": {
-    "caption": {
-     "text": "BANKRUPTCY \u00b7 2 DEC 2001",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 12.94
-    },
-    "value": {
-     "text": "$63.4B",
-     "claim": "C23",
-     "reveal": [
-      4.757,
-      4.96
-     ],
-     "out": 12.94,
-     "sync": {
-      "cue": "E36_079",
-      "word": "billion"
-     }
-    },
-    "label": {
-     "text": "BANKRUPTCY \u00b7 2 DEC 2001",
-     "reveal": [
-      7.977,
-      8.18
-     ],
-     "out": 12.94
-    },
     "focal": {
      "x": 0.5,
      "y": 0.35
@@ -2088,52 +2034,78 @@
      "txTo": 5,
      "tyFrom": 0,
      "tyTo": 6
+    },
+    "chart": {
+     "axis": {
+      "from": 2001,
+      "to": 2003
+     },
+     "events": [
+      {
+       "from": 2001,
+       "to": 2002,
+       "label": "EMPLOYEES LOST SAVINGS",
+       "cue": "E36_081",
+       "anchor": "employees lost",
+       "anchor_onset_s": 2.282,
+       "sync": {
+        "cue": "E36_081",
+        "word": "employees lost",
+        "onset_s": 2.282
+       },
+       "reveal": [
+        2.282,
+        3.88
+       ]
+      },
+      {
+       "from": 2002,
+       "to": 2003,
+       "label": "BILLION DOLLARS LOST",
+       "cue": "E36_081",
+       "anchor": "billion dollars",
+       "anchor_onset_s": 3.682,
+       "sync": {
+        "cue": "E36_081",
+        "word": "billion dollars",
+        "onset_s": 3.682
+       },
+       "reveal": [
+        3.682,
+        5.28
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 6.32
+    },
+    "source": "Congress estimate",
+    "title": {
+     "text": "15,000 EMPLOYEES \u00b7 OVER $1B LOST",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.32
     }
    }
   },
   {
    "shot_id": "E36_39",
-   "start": 480.79,
-   "end": 496.87,
-   "duration_s": 16.08,
+   "start": 477.84,
+   "end": 487.12,
+   "duration_s": 9.28,
    "narration": {
-    "cue_id": "E36_081",
+    "cue_id": "E36_082",
     "cue_ids": [
-     "E36_081",
      "E36_082"
     ]
    },
-   "template": "NumberCard2",
+   "template": "QuoteCard",
    "props": {
-    "caption": {
-     "text": "EMPLOYEES LOST RETIREMENT SAVINGS",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 16.08
-    },
-    "value": {
-     "text": "15,000",
-     "claim": "C24",
-     "reveal": [
-      2.397,
-      2.6
-     ],
-     "out": 16.08,
-     "sync": {
-      "cue": "E36_081",
-      "word": "employees"
-     }
-    },
-    "label": {
-     "text": "EMPLOYEES LOST RETIREMENT SAVINGS",
-     "reveal": [
-      2.397,
-      2.6
-     ],
-     "out": 16.08
-    },
     "focal": {
      "x": 0.5,
      "y": 0.35
@@ -2145,14 +2117,31 @@
      "txTo": 0,
      "tyFrom": 0,
      "tyTo": 6
+    },
+    "quote": {
+     "text": "No verdict could give those years back,",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 9.28
+    },
+    "attribution": {
+     "text": "RETIREMENT SAVINGS",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 9.28
     }
    }
   },
   {
    "shot_id": "E36_40",
-   "start": 496.87,
-   "end": 509.99,
-   "duration_s": 13.12,
+   "start": 487.12,
+   "end": 500.54,
+   "duration_s": 13.42,
    "narration": {
     "cue_id": "E36_083",
     "cue_ids": [
@@ -2160,43 +2149,56 @@
      "E36_084"
     ]
    },
-   "template": "AreaCompare",
+   "template": "NumberCard2",
    "props": {
-    "chart": {
-     "before": {
-      "label": "FASTOW \u00b7 AT LEAST",
-      "value": 30,
-      "valueText": "$30M",
-      "claim": "C25"
-     },
-     "after": {
-      "label": "KOPPER \u00b7 AT LEAST",
-      "value": 10,
-      "valueText": "$10M",
-      "claim": "C33"
-     },
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 13.12
-    },
-    "source": "Powers Report \u00b7 $ millions, at least",
-    "title": {
-     "text": "POWERS REPORT \u00b7 FEB 2002",
+    "caption": {
+     "text": "AT LEAST THIRTY MILLION",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 13.12
+     "out": 13.42
+    },
+    "value": {
+     "text": "$30M",
+     "claim": "C25",
+     "reveal": [
+      10.382,
+      10.58
+     ],
+     "out": 13.42,
+     "sync": {
+      "cue": "E36_084",
+      "word": "thirty"
+     }
+    },
+    "label": {
+     "text": "AT LEAST THIRTY MILLION",
+     "reveal": [
+      10.382,
+      10.58
+     ],
+     "out": 13.42
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
     }
    }
   },
   {
    "shot_id": "E36_41",
-   "start": 509.99,
-   "end": 520.83,
-   "duration_s": 10.84,
+   "start": 500.54,
+   "end": 512.11,
+   "duration_s": 11.57,
    "narration": {
     "cue_id": "E36_085",
     "cue_ids": [
@@ -2225,7 +2227,7 @@
       0.1,
       0.8
      ],
-     "out": 10.84
+     "out": 11.57
     },
     "band_none": "indictment cover shown as document identity; DocPage band is on the worker-retirement hearing excerpt"
    },
@@ -2237,9 +2239,9 @@
   },
   {
    "shot_id": "E36_42",
-   "start": 520.83,
-   "end": 532.54,
-   "duration_s": 11.71,
+   "start": 512.11,
+   "end": 524.95,
+   "duration_s": 12.84,
    "narration": {
     "cue_id": "E36_087",
     "cue_ids": [
@@ -2251,7 +2253,7 @@
    "props": {
     "chart": {
      "beforeLabel": "FIRST",
-     "afterLabel": "RESENTENCED",
+     "afterLabel": "FINAL",
      "highlight": "SKILLING",
      "lines": [
       {
@@ -2279,7 +2281,7 @@
       0.1,
       4.5
      ],
-     "out": 11.71
+     "out": 12.84
     },
     "source": "Court record \u00b7 years",
     "title": {
@@ -2288,15 +2290,15 @@
       0.1,
       0.4
      ],
-     "out": 11.71
+     "out": 12.84
     }
    }
   },
   {
    "shot_id": "E36_43",
-   "start": 532.54,
-   "end": 545.11,
-   "duration_s": 12.57,
+   "start": 524.95,
+   "end": 537.75,
+   "duration_s": 12.8,
    "narration": {
     "cue_id": "E36_089",
     "cue_ids": [
@@ -2325,7 +2327,7 @@
       0.1,
       0.8
      ],
-     "out": 12.57
+     "out": 12.8
     }
    },
    "asset_id": "arthur-andersen-witnesses",
@@ -2336,9 +2338,9 @@
   },
   {
    "shot_id": "E36_44",
-   "start": 545.11,
-   "end": 558.88,
-   "duration_s": 13.77,
+   "start": 537.75,
+   "end": 550.97,
+   "duration_s": 13.22,
    "narration": {
     "cue_id": "E36_091",
     "cue_ids": [
@@ -2367,7 +2369,7 @@
       0.1,
       0.8
      ],
-     "out": 13.77
+     "out": 13.22
     },
     "band_none": "hearing title cover shown as document identity; DocPage band is on the worker-retirement hearing excerpt"
    },
@@ -2379,9 +2381,9 @@
   },
   {
    "shot_id": "E36_45",
-   "start": 558.88,
-   "end": 570.3,
-   "duration_s": 11.42,
+   "start": 550.97,
+   "end": 564.21,
+   "duration_s": 13.24,
    "narration": {
     "cue_id": "E36_093",
     "cue_ids": [
@@ -2410,7 +2412,7 @@
       0.4,
       0.8
      ],
-     "out": 11.42
+     "out": 13.24
     },
     "attribution": {
      "text": "SARBANES-OXLEY \u00b7 2002",
@@ -2418,15 +2420,15 @@
       0.4,
       0.8
      ],
-     "out": 11.42
+     "out": 13.24
     }
    }
   },
   {
    "shot_id": "E36_46",
-   "start": 570.3,
-   "end": 585.95,
-   "duration_s": 15.65,
+   "start": 564.21,
+   "end": 580.14,
+   "duration_s": 15.93,
    "narration": {
     "cue_id": "E36_095",
     "cue_ids": [
@@ -2455,7 +2457,7 @@
       0.4,
       0.8
      ],
-     "out": 15.65
+     "out": 15.93
     },
     "attribution": {
      "text": "THE TRAP WAS THE DESIGN",
@@ -2463,14 +2465,14 @@
       0.4,
       0.8
      ],
-     "out": 15.65
+     "out": 15.93
     }
    }
   },
   {
    "shot_id": "E36_47",
-   "start": 585.95,
-   "end": 590.95,
+   "start": 580.14,
+   "end": 585.14,
    "duration_s": 5.0,
    "narration": {
     "cue_ids": []

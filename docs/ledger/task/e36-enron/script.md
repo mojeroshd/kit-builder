@@ -58,7 +58,7 @@ Hook: verbatim cue 001. Narration cues: 96. Chapters: 6. All figures locked in c
 045. A hedge needs an outsider who pays when you lose. The Raptors were backed largely by Enron stock.
 046. When investments fell, Enron stock was supposed to cover it. When Enron stock fell, nothing did.
 047. Investigators called it hedging with itself. The Securities and Exchange Commission called the earnings fictitious.
-048. More than a billion dollars of reported profit, the commission said, should never have been recognised.
+048. More than a billion dollars of reported profit, the commission said, should never have been recognized.
 
 ## Chapter 4 — The Bosses Sell, Workers Are Told to Hold
 

@@ -1,9 +1,9 @@
 {
  "episode": "E36",
- "master_duration_s": 585.95,
- "master_sha256": "4aa4a8543225e3efda4d642bab5b52d4e4e41c20fc1108454c1eb65d47e1c65e",
- "narration_wav_sha256": "9666b322d87d9a1a7e08457f9386981326a5a589bba8923dbc6d21789eba88c0",
- "last_word_end_s": 584.26,
+ "master_duration_s": 580.14,
+ "master_sha256": "04f53a2676d41c286899925fc48fdf9daa58230fe9be6d6d4bde53b975b5964f",
+ "narration_wav_sha256": "79c4039dc65b67658c77171a93094c30563f3447a20f8ea2a8ed0995043afa7c",
+ "last_word_end_s": 578.23,
  "seam_s": [
   279.17,
   280.59
@@ -340,7 +340,7 @@
   },
   {
    "cue_id": "E36_048",
-   "text": "More than a billion dollars of reported profit, the commission said, should never have been recognised.",
+   "text": "More than a billion dollars of reported profit, the commission said, should never have been recognized.",
    "part": 1,
    "start": 274.56,
    "end": 280.59
@@ -350,336 +350,336 @@
    "text": "Inside Enron, the first public crack came on August fourteenth, 2001, when Skilling resigned.",
    "part": 2,
    "start": 280.59,
-   "end": 288.15
+   "end": 287.51
   },
   {
    "cue_id": "E36_050",
    "text": "The company said personal reasons. Lay took back the chief executive job and sounded confident.",
    "part": 2,
-   "start": 288.15,
-   "end": 294.71
+   "start": 287.51,
+   "end": 293.55
   },
   {
    "cue_id": "E36_051",
    "text": "The next day, executive Sherron Watkins warned Lay Enron might implode in accounting scandals.",
    "part": 2,
-   "start": 294.71,
-   "end": 301.47
+   "start": 293.55,
+   "end": 299.77
   },
   {
    "cue_id": "E36_052",
    "text": "Workers did not see that warning, and they were not shown the partnership books either. They heard reassurance, while the share price kept sliding.",
    "part": 2,
-   "start": 301.47,
-   "end": 309.99
+   "start": 299.77,
+   "end": 306.41
   },
   {
    "cue_id": "E36_053",
    "text": "On September twenty-sixth, Lay told employees the stock, around twenty-seven dollars, was an incredible bargain.",
    "part": 2,
-   "start": 309.99,
-   "end": 317.45
+   "start": 306.41,
+   "end": 314.39
   },
   {
    "cue_id": "E36_054",
    "text": "That same month, Skilling sold about fifteen and a half million dollars of Enron stock.",
    "part": 2,
-   "start": 317.45,
-   "end": 323.01
+   "start": 314.39,
+   "end": 319.71
   },
   {
    "cue_id": "E36_055",
    "text": "Since May 2000, his sales had passed seventy million dollars. He was already out the door.",
    "part": 2,
-   "start": 323.01,
-   "end": 329.99
+   "start": 319.71,
+   "end": 326.37
   },
   {
    "cue_id": "E36_056",
    "text": "Lay was selling too, in a way employees could not easily see at the time.",
    "part": 2,
-   "start": 329.99,
-   "end": 334.79
+   "start": 326.37,
+   "end": 330.71
   },
   {
    "cue_id": "E36_057",
    "text": "The Securities and Exchange Commission later put Lay's 2001 stock sales above ninety million dollars.",
    "part": 2,
-   "start": 334.79,
-   "end": 341.37
+   "start": 330.71,
+   "end": 335.81
   },
   {
    "cue_id": "E36_058",
    "text": "More than seventy million repaid cash advances on an unsecured company credit line, in stock.",
    "part": 2,
-   "start": 341.37,
-   "end": 348.15
+   "start": 335.81,
+   "end": 341.69
   },
   {
    "cue_id": "E36_059",
    "text": "Another twenty million, the commission said, was sold in the market under amended trading plans.",
    "part": 2,
-   "start": 348.15,
-   "end": 353.77
+   "start": 341.69,
+   "end": 347.03
   },
   {
    "cue_id": "E36_060",
    "text": "None of that proves every sale was a crime. It does prove the exits were not equal.",
    "part": 2,
-   "start": 353.77,
-   "end": 359.59
+   "start": 347.03,
+   "end": 353.07
   },
   {
    "cue_id": "E36_061",
    "text": "Executives held shares they could sell. Workers held retirement stock, part of it restricted until fifty.",
    "part": 2,
-   "start": 359.59,
-   "end": 365.89
+   "start": 353.07,
+   "end": 359.18
   },
   {
    "cue_id": "E36_062",
    "text": "On October sixteenth, Enron reported a six hundred eighteen million dollar quarterly loss.",
    "part": 2,
-   "start": 365.89,
-   "end": 371.63
+   "start": 359.18,
+   "end": 365.24
   },
   {
    "cue_id": "E36_063",
    "text": "It also cut shareholders' equity by one point two billion dollars, tied to Fastow's partnerships.",
    "part": 2,
-   "start": 371.63,
-   "end": 377.43
+   "start": 365.24,
+   "end": 371.14
   },
   {
    "cue_id": "E36_064",
    "text": "Within days, regulators were asking questions, and the story Enron told itself began to collapse.",
    "part": 2,
-   "start": 377.43,
-   "end": 383.75
+   "start": 371.14,
+   "end": 377.66
   },
   {
    "cue_id": "E36_065",
    "text": "Now the part everyone remembers, and the part most often told wrong.",
    "part": 2,
-   "start": 383.75,
-   "end": 388.05
+   "start": 377.66,
+   "end": 381.56
   },
   {
    "cue_id": "E36_066",
    "text": "In late October 2001, Enron froze changes in the 401(k) plan for at least two weeks.",
    "part": 2,
-   "start": 388.05,
-   "end": 394.25
+   "start": 381.56,
+   "end": 387.46
   },
   {
    "cue_id": "E36_067",
    "text": "Workers watched the stock fall and could not move their retirement money out of it.",
    "part": 2,
-   "start": 394.25,
-   "end": 398.29
+   "start": 387.46,
+   "end": 391.2
   },
   {
    "cue_id": "E36_068",
    "text": "That freeze was not invented that week to trap them. The record shows something colder.",
    "part": 2,
-   "start": 398.29,
-   "end": 403.45
+   "start": 391.2,
+   "end": 395.64
   },
   {
    "cue_id": "E36_069",
    "text": "Enron was switching plan administrators, from Northern Trust to Hewitt Associates, a change planned for months.",
    "part": 2,
-   "start": 403.45,
-   "end": 411.03
+   "start": 395.64,
+   "end": 402.76
   },
   {
    "cue_id": "E36_070",
    "text": "Hewitt was chosen in May, agreed in June, and the conversion work ran from July.",
    "part": 2,
-   "start": 411.03,
-   "end": 416.93
+   "start": 402.76,
+   "end": 407.9
   },
   {
    "cue_id": "E36_071",
    "text": "Employees were notified in September that a transition period was coming in the autumn.",
    "part": 2,
-   "start": 416.93,
-   "end": 421.79
+   "start": 407.9,
+   "end": 412.76
   },
   {
    "cue_id": "E36_072",
    "text": "Then October brought the loss, the equity cut, and a federal investigation, all before the freeze.",
    "part": 2,
-   "start": 421.79,
-   "end": 428.33
+   "start": 412.76,
+   "end": 420.1
   },
   {
    "cue_id": "E36_073",
    "text": "Workers begged for a delay. On October twenty-fifth, Enron asked about changing the schedule.",
    "part": 2,
-   "start": 428.33,
-   "end": 434.79
+   "start": 420.1,
+   "end": 425.96
   },
   {
    "cue_id": "E36_074",
    "text": "It went ahead anyway, citing administrative convenience, while confusing notices clouded the exact dates.",
    "part": 2,
-   "start": 434.79,
-   "end": 440.51
+   "start": 425.96,
+   "end": 432.5
   },
   {
    "cue_id": "E36_075",
    "text": "From the close on October twenty-sixth, fund transfers stopped, and the stock kept falling into November.",
    "part": 2,
-   "start": 440.51,
-   "end": 447.29
+   "start": 432.5,
+   "end": 438.48
   },
   {
    "cue_id": "E36_076",
    "text": "By mid-November it was under ten dollars. Workers were locked in, whatever the original intention.",
    "part": 2,
-   "start": 447.29,
-   "end": 454.63
+   "start": 438.48,
+   "end": 445.18
   },
   {
    "cue_id": "E36_077",
    "text": "On November eighth, Enron restated years of results, removing about five hundred eighty-six million in profit.",
    "part": 2,
-   "start": 454.63,
-   "end": 461.27
+   "start": 445.18,
+   "end": 451.8
   },
   {
    "cue_id": "E36_078",
    "text": "A rescue merger with rival Dynegy followed, then died on November twenty-eighth as ratings hit junk.",
    "part": 2,
-   "start": 461.27,
-   "end": 467.85
+   "start": 451.8,
+   "end": 458.14
   },
   {
    "cue_id": "E36_079",
    "text": "On December second, 2001, Enron filed for bankruptcy with sixty-three point four billion in assets.",
    "part": 2,
-   "start": 467.85,
-   "end": 474.21
+   "start": 458.14,
+   "end": 464.58
   },
   {
    "cue_id": "E36_080",
    "text": "It was then the largest corporate bankruptcy in American history. About four thousand jobs went immediately.",
    "part": 2,
-   "start": 474.21,
-   "end": 480.79
+   "start": 464.58,
+   "end": 471.52
   },
   {
    "cue_id": "E36_081",
    "text": "Congress later estimated some fifteen thousand employees lost more than a billion dollars in retirement savings.",
    "part": 2,
-   "start": 480.79,
-   "end": 487.45
+   "start": 471.52,
+   "end": 477.84
   },
   {
    "cue_id": "E36_082",
    "text": "No verdict could give those years back, or restore a retirement built over a working life. But the law did, eventually, assign names and numbers.",
    "part": 2,
-   "start": 487.45,
-   "end": 496.87
+   "start": 477.84,
+   "end": 487.12
   },
   {
    "cue_id": "E36_083",
    "text": "The board's Powers Report, in February 2002, found systematic misrepresentation and self-enrichment inside the partnerships.",
    "part": 2,
-   "start": 496.87,
-   "end": 504.89
+   "start": 487.12,
+   "end": 495.18
   },
   {
    "cue_id": "E36_084",
    "text": "Fastow alone, it found, took at least thirty million dollars he should never have received.",
    "part": 2,
-   "start": 504.89,
-   "end": 509.99
+   "start": 495.18,
+   "end": 500.54
   },
   {
    "cue_id": "E36_085",
    "text": "Fastow pleaded guilty in 2004, cooperated, and was sentenced to six years in prison.",
    "part": 2,
-   "start": 509.99,
-   "end": 515.5
+   "start": 500.54,
+   "end": 506.31
   },
   {
    "cue_id": "E36_086",
    "text": "In May 2006, a Houston jury convicted Lay and Skilling of fraud and conspiracy charges.",
    "part": 2,
-   "start": 515.5,
-   "end": 520.83
+   "start": 506.31,
+   "end": 512.11
   },
   {
    "cue_id": "E36_087",
    "text": "Lay died that July, before sentencing, and his conviction was vacated. He never served a day.",
    "part": 2,
-   "start": 520.83,
-   "end": 526.78
+   "start": 512.11,
+   "end": 518.37
   },
   {
    "cue_id": "E36_088",
    "text": "Skilling was first sentenced to twenty-four years and four months, then resentenced to fourteen years.",
    "part": 2,
-   "start": 526.78,
-   "end": 532.54
+   "start": 518.37,
+   "end": 524.95
   },
   {
    "cue_id": "E36_089",
    "text": "Auditor Arthur Andersen was convicted in 2002 of obstructing justice by destroying Enron documents.",
    "part": 2,
-   "start": 532.54,
-   "end": 538.87
+   "start": 524.95,
+   "end": 531.75
   },
   {
    "cue_id": "E36_090",
    "text": "In 2005, the Supreme Court unanimously reversed that conviction over flawed jury instructions.",
    "part": 2,
-   "start": 538.87,
-   "end": 545.11
+   "start": 531.75,
+   "end": 537.75
   },
   {
    "cue_id": "E36_091",
    "text": "By then Andersen was already gone. A legal correction arrived after the firm had died.",
    "part": 2,
-   "start": 545.11,
-   "end": 552.14
+   "start": 537.75,
+   "end": 544.55
   },
   {
    "cue_id": "E36_092",
    "text": "Congress answered in 2002 with Sarbanes-Oxley, forcing executives to certify their accounts personally.",
    "part": 2,
-   "start": 552.14,
-   "end": 558.88
+   "start": 544.55,
+   "end": 550.97
   },
   {
    "cue_id": "E36_093",
    "text": "It also barred executives from trading company stock during employee retirement blackouts.",
    "part": 2,
-   "start": 558.88,
-   "end": 563.59
+   "start": 550.97,
+   "end": 556.95
   },
   {
    "cue_id": "E36_094",
    "text": "That rule tells you exactly what Enron taught America: the exits must close for everyone, or no one.",
    "part": 2,
-   "start": 563.59,
-   "end": 570.3
+   "start": 556.95,
+   "end": 564.21
   },
   {
    "cue_id": "E36_095",
    "text": "And diversification stopped being advice for the cautious, and became the lesson written in other people's losses.",
    "part": 2,
-   "start": 570.3,
-   "end": 577.23
+   "start": 564.21,
+   "end": 571.35
   },
   {
    "cue_id": "E36_096",
    "text": "Enron's bosses sold. Workers were locked in. The trap was not one week. It was the design.",
    "part": 2,
-   "start": 577.23,
-   "end": 585.95
+   "start": 571.35,
+   "end": 580.14
   }
  ]
 }

@@ -117,7 +117,7 @@ add(2, 3, "PhotoCard", "enron-downtown-panoramio.jpg",
 add(4, 6, "PhotoCard", "enron-logo-1997.jpg",
     title="62% IN ENRON STOCK", sub="401(k) ASSETS · END OF 2000",
     claim="C01")
-add(7, 9, "KineticStatement", "dabhol-rgppl-power-plant.jpg",
+add(7, 9, "KineticStatement", None,
     statement="THE MATCH", layout="chain",
     nodes=[("MATCHED HALF", "EMPLOYEE SAVING"),
            ("UP TO 6% OF PAY", "IN STOCK ONLY"),
@@ -125,7 +125,7 @@ add(7, 9, "KineticStatement", "dabhol-rgppl-power-plant.jpg",
     anchors=[(7, "matched"), (8, "stock"), (9, "locked")],
     title="THE MATCH")
 add(10, 12, "PhotoCard", "enron-hq-1500-louisiana.jpg",
-    title="89% EMPLOYEE-PURCHASED", sub="ENRON CENTER SOUTH · 2005",
+    title="89% EMPLOYEE-PURCHASED", sub="OF THE STOCK · CONGRESS ESTIMATE",
     claim="C03")
 add(13, 13, "NumberCard2", None, value="6", claim="C04",
     label="YEARS MOST INNOVATIVE · FORTUNE", sync=(13, "six"),
@@ -153,10 +153,10 @@ add(24, 25, "AreaCompare", None, title="ENRON IN 2000",
     source="Reported figures · $ billions",
     before=("REVENUE", 100, "$100B", "C08"),
     after=("WORTH OVER", 60, "$60B", "C09"))
-add(26, 28, "NumberCard2", None,
-    value="20", claim="C32",
-    label="CONTRACTS RAN 10-20 YEARS · NO PUBLIC PRICE",
-    sync=(27, "years"), caption=True)
+add(26, 28, "AreaCompare", None, title="CONTRACTS · NO PUBLIC PRICE",
+    source="Contract terms · years",
+    before=("SHORTER · YEARS", 10, "10", "C32"),
+    after=("LONGER · YEARS", 20, "20", "C32"))
 add(29, 32, "PhotoCard", "sec-hq-building.jpg",
     title="SEC DID NOT OBJECT", sub="JANUARY 1992 · BUILDING PHOTO 2009")
 add(33, 34, "PhotoCard", "houston-skyline-2009.jpg",
@@ -174,15 +174,14 @@ add(38, 40, "AreaCompare", None,
     title="CHEWCO · 1997", source="Powers Report · % outside equity",
     before=("REQUIRED", 3, "3%", "C11"),
     after=("CHEWCO · UNDER", 1.5, "1.5%", "C12"))
-add(41, 43, "QuoteCard", "california-manipulation-hearing-cover.jpg",
+add(41, 43, "QuoteCard", None,
     quote="He negotiated for Enron, and he negotiated against Enron,",
-    attribution="FASTOW · BOTH SIDES OF THE DEAL", sync=(43, "negotiated"),
-    band_none="hearing title cover as dimmed backdrop; DocPage band is on the worker-retirement excerpt")
+    attribution="FASTOW · BOTH SIDES OF THE DEAL", sync=(43, "negotiated"), early=True)
 add(44, 46, "QuoteCard", "moss-landing-power-plant-loc.jpg",
     quote="A hedge needs an outsider who pays when you lose.",
     attribution="THE RAPTORS · BACKED BY ENRON STOCK", sync=(45, "hedge"))
 add(47, 48, "PhotoCard", "enron-code-of-ethics-fbi.jpg",
-    title="OVER $1B FICTITIOUS", sub="SEC · EARNINGS NEVER RECOGNISED",
+    title="OVER $1B FICTITIOUS", sub="SEC · PROFIT THAT NEVER COUNTED",
     claim="C14")
 add(49, 50, "PhotoCard", "houston-federal-courthouse-loc.jpg",
     title="SKILLING RESIGNS", sub="14 AUGUST 2001 · HOUSTON")
@@ -196,19 +195,15 @@ add(54, 55, "AreaCompare", None, title="SKILLING SOLD · OVER $70M",
     source="Sales record · $ millions",
     before=("SEPT 2001", 15.5, "$15.5M", "C17"),
     after=("SINCE MAY 2000", 70, "$70M", "C17"))
-add(56, 59, "WaterfallChart2", None, title="LAY'S 2001 SALES · OVER $90M",
-    source="SEC Litigation Release 18776 · $ millions",
-    start=("OVER $70M", 70, "$70M", "C18"),
-    steps=[("OVER $20M", 20, "$20M", "C18")],
-    total=("OVER $90M", 90, "$90M", "C18"))
-add(60, 61, "QuoteCard", None,
-    quote="the exits were not equal",
-    attribution="RESTRICTED",
-    sync=(60, "exits"), early=True)
-add(62, 62, "NumberCard2", None, value="$618M", claim="C19",
-    label="QUARTERLY LOSS · 16 OCTOBER", sync=(62, "quarterly"),
+add(56, 59, "WaterfallChart2", None, title="LAY: CREDIT LINE + MARKET",
+    source="SEC Litigation Release 18776 · OVER $ millions",
+    start=("OVER", 70, ">$70M", "C18"),
+    steps=[("OVER", 20, ">$20M", "C18")],
+    total=("TOTAL OVER", 90, ">$90M", "C18"))
+add(60, 61, "NumberCard2", None, value="50", claim="C02",
+    label="RESTRICTED UNTIL FIFTY", sync=(61, "restricted"),
     caption=True)
-add(63, 63, "AreaCompare", None, title="16 OCTOBER 2001",
+add(62, 63, "AreaCompare", None, title="16 OCTOBER 2001",
     source="Q3 report · $ millions",
     before=("QUARTERLY LOSS", 618, "$618M", "C19"),
     after=("EQUITY CUT", 1200, "$1,200M", "C19"))
@@ -245,19 +240,21 @@ add(77, 78, "NumberCard2", None, value="$586M", claim="C21",
     caption=True)
 add(79, 80, "NumberCard2", None, value="$63.4B", claim="C23",
     label="BANKRUPTCY · 2 DEC 2001", sync=(79, "billion"), caption=True)
-add(81, 82, "NumberCard2", None, value="15,000", claim="C24",
-    label="EMPLOYEES LOST RETIREMENT SAVINGS", sync=(81, "employees"),
+add(81, 81, "TimelineChart2", None, title="15,000 EMPLOYEES · OVER $1B LOST",
+    source="Congress estimate", axis=(2001, 2003),
+    events=[(2001, 2002, "EMPLOYEES LOST SAVINGS", 81, "employees lost"), (2002, 2003, "BILLION DOLLARS LOST", 81, "billion dollars")])
+add(82, 82, "QuoteCard", None,
+    quote="No verdict could give those years back,",
+    attribution="RETIREMENT SAVINGS", sync=(82, "verdict"), early=True)
+add(83, 84, "NumberCard2", None, value="$30M", claim="C25",
+    label="AT LEAST THIRTY MILLION", sync=(84, "thirty"),
     caption=True)
-add(83, 84, "AreaCompare", None, title="POWERS REPORT · FEB 2002",
-    source="Powers Report · $ millions, at least",
-    before=("FASTOW · AT LEAST", 30, "$30M", "C25"),
-    after=("KOPPER · AT LEAST", 10, "$10M", "C33"))
 add(85, 86, "PhotoCard", "skilling-indictment-cover.jpg",
     title="GUILTY PLEAS AND VERDICTS", sub="SKILLING INDICTMENT · 2004",
     band_none="indictment cover shown as document identity; DocPage band is on the worker-retirement hearing excerpt")
 add(87, 88, "SlopeChart2", None, title="SENTENCES · YEARS",
     source="Court record · years",
-    before_label="FIRST", after_label="RESENTENCED",
+    before_label="FIRST", after_label="FINAL",
     lines=[("SKILLING", 24, "24", 14, "14", "C28"),
            ("FASTOW", 6, "6", 6, "6", "C26")])
 add(89, 90, "PhotoCard", "arthur-andersen-witnesses.jpg",
@@ -434,7 +431,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
                       if (x := onset(f"E36_{k:03d}", w, start)) is not None]
         lab_reveal = next((x for x in sorted(lab_onsets) if x >= o - 0.01), o)
         if dur - lab_reveal < 2.05: lab_reveal = o  # label must hold with value
-        if spec.get("label_early"): lab_reveal = 0.1  # setup label, no blank hold
+        lab_reveal = next((x for x in sorted(lab_onsets) if x >= o - 0.01), o)
         # no props.caption: layout never draws it on NumberCard2 (E34 spec-parity)
         pr.update({**({"caption": {"text": spec["label"], "reveal": [0.1, 0.4], "out": dur}}
                       if spec.get("caption") else {}),
@@ -532,7 +529,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
         pr["band_none"] = spec["band_none"]
     # cinematic floor: transitions on section shifts
     TRANS = {8: ("dissolve", "left"), 14: ("wipe", "left"),
-             19: ("dissolve", "right"), 22: ("wipe", "left"),
+             20: ("dissolve", "right"), 22: ("wipe", "left"),
              32: ("dissolve", "left")}
     if i in TRANS:
         kind, direction = TRANS[i]
@@ -551,10 +548,6 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
             {"at": 0.0, "scale": 1.05, "x": -1.5, "y": 0},
             {"at": round(dur*0.6, 2), "scale": 1.18, "x": 1.5, "y": -1},
             {"at": round(dur-0.1, 2), "scale": 1.12, "x": 0, "y": 0}]}
-    if i == 4:  # parallax: pipeline equipment (match kinetic)
-        pr["parallax"] = {"layers": [{"file": "pipeline-pigging-workers-l0.png", "depth": 0},
-                                     {"file": "pipeline-pigging-workers-l1.png", "depth": 1}],
-                          "move": "push", "amount": 0.7}
     shots.append(shot)
 
 _align_doc = json.load(open(PKT / "build/alignment-cues.json"))

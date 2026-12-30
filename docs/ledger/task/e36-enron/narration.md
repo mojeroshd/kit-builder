@@ -104,7 +104,7 @@ When investments fell, Enron stock was supposed to cover it. When Enron stock fe
 
 Investigators called it hedging with itself. The Securities and Exchange Commission called the earnings fictitious.
 
-More than a billion dollars of reported profit, the commission said, should never have been recognised.
+More than a billion dollars of reported profit, the commission said, should never have been recognized.
 
 ## SEAM — CHAPTER CARD
 

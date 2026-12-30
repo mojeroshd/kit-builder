@@ -90,36 +90,6 @@
    "content_class": "photograph",
    "sha256": "2acc7bfbeb2d8c10d9dc7fdc587906e376d30d57436f2d177a97b61ba1b8e625"
   },
-  "dabhol-rgppl-power-plant": {
-   "file": "dabhol-rgppl-power-plant.jpg",
-   "title": "File:RGPPL near Dabhol in Ratnagiri District of Maharashtra of India.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:RGPPL_near_Dabhol_in_Ratnagiri_District_of_Maharashtra_of_India.jpg",
-   "license": "CC BY-SA 3.0",
-   "credit": "Amrutamjoglekar",
-   "date": "2010-10-06",
-   "period_label": "2010",
-   "caption": "Long low Dabhol/Ratnagiri power-plant building in haze, road and fence foreground, credit text bottom-left \u2014 2010, hazy; crop credit line; plant no longer Enron's",
-   "width": 1600,
-   "height": 770,
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "face_none": {
-    "identity_audit_ref": "dabhol-rgppl-power-plant",
-    "checked_by": "e36 visual inspection",
-    "checked_on": "2026-12-30",
-    "note": "viewed on labelled pool contact sheet; plate clear of any face"
-   },
-   "narration_line": "E36_04 \u2014 So part of every retirement account was locked in by design, long before the final blackout.",
-   "identity_as_read": "Long low Dabhol/Ratnagiri power-plant building in haze, road and fence foreground, credit text bottom-left \u2014 2010, hazy; crop credit line; plant no longer Enron's",
-   "subject": "Long low Dabhol/Ratnagiri power-plant building in haze, road and fence foreground, credit text bottom-left \u2014 2010, hazy; crop credit line; plant no longer Enron's",
-   "depicted_period": "2010",
-   "line_year": 2010,
-   "source_year": 2010,
-   "source_date_text": "2010-10-06",
-   "license_provenance": "original source page",
-   "content_class": "photograph",
-   "sha256": "e928f00410e84f617d17cc70bad6040312657d557cb0ec48c5a50350739cce56"
-  },
   "enron-hq-1500-louisiana": {
    "file": "enron-hq-1500-louisiana.jpg",
    "title": "File:1500 Louisiana, Downtown Houston (96477775).jpg",
@@ -360,36 +330,6 @@
    "content_class": "document",
    "sha256": "e0d0b93ac7c095ccda2ec13c74170db1b8e1e5a73258f7356656d417e7230a24"
   },
-  "california-manipulation-hearing-cover": {
-   "file": "california-manipulation-hearing-cover.jpg",
-   "title": "File:EXAMINING ENRON- DEVELOPMENTS REGARDING ELECTRICITY PRICE MANIPULATION IN CALIFORNIA (IA gov.gpo.fdsys.CHRG-107shrg84039).pdf",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:EXAMINING_ENRON-_DEVELOPMENTS_REGARDING_ELECTRICITY_PRICE_MANIPULATION_IN_CALIFORNIA_(IA_gov.gpo.fdsys.CHRG-107shrg84039).pdf",
-   "license": "Public domain",
-   "credit": "Committee on Commerce, Science, and",
-   "date": "",
-   "period_label": "",
-   "caption": "Senate hearing title page: 'Examining Enron: Electricity Price Manipulation in California', 15 May 2002 \u2014 Zoom title block",
-   "width": 1600,
-   "height": 742,
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "face_none": {
-    "identity_audit_ref": "california-manipulation-hearing-cover",
-    "checked_by": "e36 visual inspection",
-    "checked_on": "2026-12-30",
-    "note": "viewed on labelled pool contact sheet; plate clear of any face"
-   },
-   "narration_line": "E36_19 \u2014 Then came LJM1 and LJM2, private partnerships run by Fastow himself, Enron's own finance chief.",
-   "identity_as_read": "Senate hearing title page: 'Examining Enron: Electricity Price Manipulation in California', 15 May 2002 \u2014 Zoom title block",
-   "subject": "Senate hearing title page: 'Examining Enron: Electricity Price Manipulation in California', 15 May 2002 \u2014 Zoom title block",
-   "depicted_period": "",
-   "line_year": 2002,
-   "source_year": 2002,
-   "source_date_text": "",
-   "license_provenance": "original source page",
-   "content_class": "document",
-   "sha256": "b69797842ce032773046d28caf56543dc4dcec586836dbe2a3f28d7e58e1f7f1"
-  },
   "moss-landing-power-plant-loc": {
    "file": "moss-landing-power-plant-loc.jpg",
    "title": "File:Power Plant, Moss Landing, California LCCN2013630657.tif",
@@ -529,7 +469,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E36_30 \u2014 Within days, regulators were asking questions, and the story Enron told itself began to collapse.",
+   "narration_line": "E36_29 \u2014 Within days, regulators were asking questions, and the story Enron told itself began to collapse.",
    "identity_as_read": "Senators at dais, red cloth, marble wall, Jan 2002 Enron bankruptcy hearing (Thompson/Levitt per source) \u2014 510x296 low-res; do not caption individuals from this frame",
    "subject": "Senators at dais, red cloth, marble wall, Jan 2002 Enron bankruptcy hearing (Thompson/Levitt per source) \u2014 510x296 low-res; do not caption individuals from this frame",
    "depicted_period": "2002",
@@ -559,7 +499,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E36_31 \u2014 In late October 2001, Enron froze changes in the 401(k) plan for at least two weeks.",
+   "narration_line": "E36_30 \u2014 In late October 2001, Enron froze changes in the 401(k) plan for at least two weeks.",
    "identity_as_read": "House hearing title page excerpt: The Enron Collapse and Its Implications for Worker Retirement Security, Committee on Education and the Workforce, Feb 2002, binarized crop",
    "subject": "Worker retirement security hearing title",
    "depicted_period": "2002",
@@ -633,7 +573,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E36_32 \u2014 Enron was switching plan administrators, from Northern Trust to Hewitt Associates, a change planned for months.",
+   "narration_line": "E36_31 \u2014 Enron was switching plan administrators, from Northern Trust to Hewitt Associates, a change planned for months.",
    "identity_as_read": "House hearing title page: 'Enron Collapse and Its Implications for Worker Retirement Security', Feb 2002 \u2014 Zoom title block",
    "subject": "House hearing title page: 'Enron Collapse and Its Implications for Worker Retirement Security', Feb 2002 \u2014 Zoom title block",
    "depicted_period": "",
@@ -663,7 +603,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E36_33 \u2014 Then October brought the loss, the equity cut, and a federal investigation, all before the freeze.",
+   "narration_line": "E36_32 \u2014 Then October brought the loss, the equity cut, and a federal investigation, all before the freeze.",
    "identity_as_read": "Wide House subcommittee hearing room, curved dais, witnesses, cameras, 24 Jan 2002 \u2014 640x480 low-res",
    "subject": "Wide House subcommittee hearing room, curved dais, witnesses, cameras, 24 Jan 2002 \u2014 640x480 low-res",
    "depicted_period": "2002",
