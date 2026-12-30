@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-30T11:22:08.381929+00:00",
+ "created": "2026-12-30T12:05:16.304040+00:00",
  "episode": 36,
- "shotlist_sha256": "7a44105495907dea072a0d7cfbc65f1ff31fe5803fe0f193bc56a024133b1350",
- "data_sha256": "ca27c921412e79a1d59c89564d728bb64252e9c5e512c912cd4b7fa992b5ccc5",
+ "shotlist_sha256": "759fb9462e9b6cb3a9e1486b0a719a83038dddf72d7c26fb9e8954d0c671d7c4",
+ "data_sha256": "4ebab63628b483bb36c228bd68a009dce417fd9267d8a67e18179da36024a912",
  "pool_sha256": "47397ab10aae1abce70bb3652744ec099d48b0275833bcf04517af4bba4a8d8f",
  "cues_sha256": "c4574dbcbfcecfb0d89c4e0458faf2242b4c5b13402df1cb8df151deda8cbe15",
- "manifest_sha256": "a2ff679a8580a9fae4753f0d09b00c0a5adea4a3ed2be601d62fd90610c1b7a8",
- "manifest_540p_sha256": "8b1d5cbf8f33cd3351b0ca7948cd1b7e3b59c354f024ea275bc4c81b73d42844",
- "pack_sha256": "54d70ad4ec9209933a63932ec31679365ad85b4fb1e3b5bebc69e4cfe710cc1b",
+ "manifest_sha256": "2614d750832c628301b8376b5c74e650dc6c98567cfc584a2ba1e836b5963a3c",
+ "manifest_540p_sha256": "5d1a95e0c5ceab806b8542d63eef0d7311f90a740f46da0a3c86ad6cdf8d00fa",
+ "pack_sha256": "b65c157917568ee704dcb5d4365c6d214defae1e6f5a73ffa38b739af7dcdb42",
  "pack_dir": "/home/hatch/workspace/studio-work/kit-wt-e36/docs/ledger/task/e36-enron/build/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/kit-wt-e36/runtime/e36/scenes/stills",
  "fps": 30,
@@ -1465,6 +1465,31 @@
     "check_id": "validator.motion_checklist",
     "kind": "blocking",
     "text": "director pass: bare text-on-matte 15.2% of shots > 12% cap"
+   },
+   {
+    "check_id": "validator.motion_checklist",
+    "kind": "blocking",
+    "text": "E36_06: value label reveals at 0.54s, before its number at 3.12s \u2014 labels never precede the number they name"
+   },
+   {
+    "check_id": "validator.motion_checklist",
+    "kind": "blocking",
+    "text": "E36_27: value label reveals at 1.52s, before its number at 10.67s \u2014 labels never precede the number they name"
+   },
+   {
+    "check_id": "validator.motion_checklist",
+    "kind": "blocking",
+    "text": "E36_36: value label reveals at 0.12s, before its number at 4.86s \u2014 labels never precede the number they name"
+   },
+   {
+    "check_id": "validator.motion_checklist",
+    "kind": "blocking",
+    "text": "E36_37: value label reveals at 0.08s, before its number at 4.54s \u2014 labels never precede the number they name"
+   },
+   {
+    "check_id": "validator.motion_checklist",
+    "kind": "blocking",
+    "text": "E36_40: value label reveals at 0.50s, before its number at 10.38s \u2014 labels never precede the number they name"
    }
   ],
   "verdicts": {
@@ -1826,18 +1851,18 @@
    }
   ],
   "untitled_endcards": 0,
-  "catalogue": "docs/series-catalogue.json",
+  "catalogue": "/home/hatch/workspace/studio-work/kit-wt-e36/docs/series-catalogue.json",
   "catalogue_sha256": "7cfad40d40e2cdbec13dc002664990fbb86e848e2f821ab51f208cc47649b4b9"
  },
  "chart_plate_margin": {
   "margin_px_at_1080": 40,
   "labels_checked": 0,
-  "labels_other_kinds": 49
+  "labels_other_kinds": 43
  },
  "spec_parity": {
   "episode": 36,
   "parity_from_episode": 15,
-  "fields_checked": 277,
+  "fields_checked": 278,
   "divergences": [],
   "status": "PASS"
  },
@@ -1950,7 +1975,7 @@
   {
    "shot_id": "E36_06",
    "key_still": "E36_06__final.jpg",
-   "key_still_sha256": "5e718dd6dd58478e558282e2a4aed9cc627d0fd70c41096a9c8ba8838fb26672",
+   "key_still_sha256": "397fe347b2dbb7c21033d30998100c6233929d3104d81f13e599e9b0ff53c377",
    "frame_in_shot": 162,
    "fps": 30
   },
@@ -2090,14 +2115,14 @@
   {
    "shot_id": "E36_26",
    "key_still": "E36_26__final.jpg",
-   "key_still_sha256": "327f5cf654a31bba94b0aa8fb1f3ccc8cba08cfb57d389d6c5082ca1d8ac2fcb",
+   "key_still_sha256": "4bbcaa53a5e95ff9ade93b248d7f218151cff7a053933579e530c99049bbc463",
    "frame_in_shot": 619,
    "fps": 30
   },
   {
    "shot_id": "E36_27",
    "key_still": "E36_27__final.jpg",
-   "key_still_sha256": "9382fe843c95a875c2a37fa68eec0c7670d7a3413ff1fd27bc20da6b5e4b1681",
+   "key_still_sha256": "41c485489bb4bc4200c68414e53548608922de6b9de9e918aa59ab85b601f2ce",
    "frame_in_shot": 363,
    "fps": 30
   },
@@ -2160,21 +2185,21 @@
   {
    "shot_id": "E36_36",
    "key_still": "E36_36__final.jpg",
-   "key_still_sha256": "599dc841a6084248ee45808e84d1eb4633c734ab9c1c002d7f2e5043018495db",
+   "key_still_sha256": "64007a5dd4554f908243e497fd6818f6deff728f88d7dd9f1001292dcbd9f769",
    "frame_in_shot": 388,
    "fps": 30
   },
   {
    "shot_id": "E36_37",
    "key_still": "E36_37__final.jpg",
-   "key_still_sha256": "3a9608212483395b5a7de50042e14a0099ca9cd0dddae0d473b898f026ba22a7",
+   "key_still_sha256": "184fa22dfb5e6bb081c88095ad4b004779ab0c80dee404a88af1ebfa9e69d4e9",
    "frame_in_shot": 400,
    "fps": 30
   },
   {
    "shot_id": "E36_38",
    "key_still": "E36_38__final.jpg",
-   "key_still_sha256": "7626940e23e2ede68d237538ec0827ea111e07680a6e7439d8a9ec5641699564",
+   "key_still_sha256": "6f6fe934a88cac1a52c62d189310915cee77b1773f582d3fd9af9bfe8dc424dc",
    "frame_in_shot": 189,
    "fps": 30
   },
@@ -2188,7 +2213,7 @@
   {
    "shot_id": "E36_40",
    "key_still": "E36_40__final.jpg",
-   "key_still_sha256": "a1e83cd8e4c6823357367f8b2cf33519ee68eb99dcfbc389a966ad9d5c5c3dca",
+   "key_still_sha256": "4073b1585b22d7fa313f38bb0c46a4f6cf2dcaab320ae83c4c185a19fa4894f0",
    "frame_in_shot": 402,
    "fps": 30
   },
@@ -2565,7 +2590,7 @@
        "y": 259.3516845703125,
        "w": 203.07894897460938,
        "h": 307.3636779785156,
-       "score": 0.5734649896621704
+       "score": 0.5734650492668152
       },
       "stills": 1,
       "corroborated": false,
@@ -2580,7 +2605,7 @@
        "y": 245.20986938476562,
        "w": 217.87289428710938,
        "h": 360.3411865234375,
-       "score": 0.7605330944061279
+       "score": 0.7605331540107727
       },
       "stills": 1,
       "corroborated": false,
@@ -15128,7 +15153,7 @@
      "y": 259.3516845703125,
      "w": 203.07894897460938,
      "h": 307.3636779785156,
-     "score": 0.5734649896621704
+     "score": 0.5734650492668152
     },
     "stills": 1,
     "corroborated": false,
@@ -15143,7 +15168,7 @@
      "y": 245.20986938476562,
      "w": 217.87289428710938,
      "h": 360.3411865234375,
-     "score": 0.7605330944061279
+     "score": 0.7605331540107727
     },
     "stills": 1,
     "corroborated": false,
@@ -15158,7 +15183,7 @@
   "plate_lead": {
    "status": "pass",
    "limit_s": 0.3,
-   "checked_pairs": 50,
+   "checked_pairs": 52,
    "worst": {
     "shot_id": "E36_06",
     "plate": "E36_06:value-plate",
@@ -15212,6 +15237,11 @@
      "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
     },
     {
+     "shot_id": "E36_38",
+     "element": "E36_38:value",
+     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
+    },
+    {
      "shot_id": "E36_40",
      "element": "E36_40:value",
      "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
@@ -15223,21 +15253,21 @@
    "status": "fail",
    "limit_s": 0.5,
    "checked_shots": 25,
-   "worst_offset_s": 10.667,
+   "worst_offset_s": 1.533,
    "violations": [
     {
      "shot_id": "E36_06",
      "kind": "first_reveal",
-     "first_text_s": 3.133,
+     "first_text_s": 0.533,
      "limit_s": 0.5,
-     "detail": "shot has no real-image element and its first text lands at 3.13s, past the 0.50s offset"
+     "detail": "shot has no real-image element and its first text lands at 0.53s, past the 0.50s offset"
     },
     {
      "shot_id": "E36_27",
      "kind": "first_reveal",
-     "first_text_s": 10.667,
+     "first_text_s": 1.533,
      "limit_s": 0.5,
-     "detail": "shot has no real-image element and its first text lands at 10.67s, past the 0.50s offset"
+     "detail": "shot has no real-image element and its first text lands at 1.53s, past the 0.50s offset"
     },
     {
      "shot_id": "E36_34",
@@ -15247,25 +15277,11 @@
      "detail": "shot has no real-image element and its first text lands at 0.73s, past the 0.50s offset"
     },
     {
-     "shot_id": "E36_36",
+     "shot_id": "E36_38",
      "kind": "first_reveal",
-     "first_text_s": 4.867,
+     "first_text_s": 1.3,
      "limit_s": 0.5,
-     "detail": "shot has no real-image element and its first text lands at 4.87s, past the 0.50s offset"
-    },
-    {
-     "shot_id": "E36_37",
-     "kind": "first_reveal",
-     "first_text_s": 4.533,
-     "limit_s": 0.5,
-     "detail": "shot has no real-image element and its first text lands at 4.53s, past the 0.50s offset"
-    },
-    {
-     "shot_id": "E36_40",
-     "kind": "first_reveal",
-     "first_text_s": 10.367,
-     "limit_s": 0.5,
-     "detail": "shot has no real-image element and its first text lands at 10.37s, past the 0.50s offset"
+     "detail": "shot has no real-image element and its first text lands at 1.30s, past the 0.50s offset"
     }
    ]
   }
@@ -15310,18 +15326,17 @@
     "AreaCompare": 6,
     "DocPage": 1,
     "KineticStatement": 3,
-    "NumberCard2": 6,
+    "NumberCard2": 7,
     "PhotoCard": 17,
     "PhotoFull": 1,
     "QuoteCard": 7,
     "SlopeChart2": 1,
-    "TimelineChart2": 1,
     "UnitGrid2": 1,
     "WaterfallChart2": 2
    },
-   "slideshow_shots": 13,
-   "slideshow_pct": 28.261,
-   "slideshow_seconds_pct": 28.117,
+   "slideshow_shots": 14,
+   "slideshow_pct": 30.435,
+   "slideshow_seconds_pct": 29.207,
    "event_qualified_shots": 5,
    "diagram_qualified_shots": 3,
    "diagram_fake_shots": 0,
@@ -15340,7 +15355,7 @@
   "dir": "/home/hatch/workspace/studio-work/kit-wt-e36/runtime/e36/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 141,
-  "fingerprint": "3e80e48cc16158c45bc2d6dfc86d6811f6debba2bcae553217db3ee01633b35b",
+  "fingerprint": "19ff4d6bc1ce0b5ede036c36ec5386a05c62f0e943319690284e5ddef9a74f00",
   "files": [
    {
     "name": "E36_01__final.jpg",
@@ -15404,11 +15419,11 @@
    },
    {
     "name": "E36_06__final.jpg",
-    "sha256": "5e718dd6dd58478e558282e2a4aed9cc627d0fd70c41096a9c8ba8838fb26672"
+    "sha256": "397fe347b2dbb7c21033d30998100c6233929d3104d81f13e599e9b0ff53c377"
    },
    {
     "name": "E36_06__mid.jpg",
-    "sha256": "0d369bfb6e07464fbc41edfe06b55b23c5abebbb6864d37c97e8271d2e0e91a2"
+    "sha256": "bdf7065d795776901f23c7e8489cadb8fca01052fa49a88636674b14cfecd57d"
    },
    {
     "name": "E36_06__start.jpg",
@@ -15644,23 +15659,23 @@
    },
    {
     "name": "E36_26__final.jpg",
-    "sha256": "327f5cf654a31bba94b0aa8fb1f3ccc8cba08cfb57d389d6c5082ca1d8ac2fcb"
+    "sha256": "4bbcaa53a5e95ff9ade93b248d7f218151cff7a053933579e530c99049bbc463"
    },
    {
     "name": "E36_26__mid.jpg",
-    "sha256": "327f5cf654a31bba94b0aa8fb1f3ccc8cba08cfb57d389d6c5082ca1d8ac2fcb"
+    "sha256": "4bbcaa53a5e95ff9ade93b248d7f218151cff7a053933579e530c99049bbc463"
    },
    {
     "name": "E36_26__start.jpg",
-    "sha256": "187129d23898f8f0537efc956c9e1f43da03a4bf6d3611d8f11094ab8a66b5d7"
+    "sha256": "afb6c34fca91be09a616a27796b4f54ed2d5b40ce75486fbd73e079b64cfe6c6"
    },
    {
     "name": "E36_27__final.jpg",
-    "sha256": "9382fe843c95a875c2a37fa68eec0c7670d7a3413ff1fd27bc20da6b5e4b1681"
+    "sha256": "41c485489bb4bc4200c68414e53548608922de6b9de9e918aa59ab85b601f2ce"
    },
    {
     "name": "E36_27__mid.jpg",
-    "sha256": "0d369bfb6e07464fbc41edfe06b55b23c5abebbb6864d37c97e8271d2e0e91a2"
+    "sha256": "fb65d8051037e31f3c43367e8e81258cf87fcc1c529e83460fd1d438dcc39202"
    },
    {
     "name": "E36_27__start.jpg",
@@ -15764,39 +15779,39 @@
    },
    {
     "name": "E36_36__final.jpg",
-    "sha256": "599dc841a6084248ee45808e84d1eb4633c734ab9c1c002d7f2e5043018495db"
+    "sha256": "64007a5dd4554f908243e497fd6818f6deff728f88d7dd9f1001292dcbd9f769"
    },
    {
     "name": "E36_36__mid.jpg",
-    "sha256": "599dc841a6084248ee45808e84d1eb4633c734ab9c1c002d7f2e5043018495db"
+    "sha256": "64007a5dd4554f908243e497fd6818f6deff728f88d7dd9f1001292dcbd9f769"
    },
    {
     "name": "E36_36__start.jpg",
-    "sha256": "0d369bfb6e07464fbc41edfe06b55b23c5abebbb6864d37c97e8271d2e0e91a2"
+    "sha256": "006cebca56e4ef30a95b034b697b72a787712121d9717e38c732295a4d0fcfce"
    },
    {
     "name": "E36_37__final.jpg",
-    "sha256": "3a9608212483395b5a7de50042e14a0099ca9cd0dddae0d473b898f026ba22a7"
+    "sha256": "184fa22dfb5e6bb081c88095ad4b004779ab0c80dee404a88af1ebfa9e69d4e9"
    },
    {
     "name": "E36_37__mid.jpg",
-    "sha256": "cddb5d703920b659e88813515d2e086c37cd7ea7ffa1671f49a87e1e19159119"
+    "sha256": "184fa22dfb5e6bb081c88095ad4b004779ab0c80dee404a88af1ebfa9e69d4e9"
    },
    {
     "name": "E36_37__start.jpg",
-    "sha256": "0d369bfb6e07464fbc41edfe06b55b23c5abebbb6864d37c97e8271d2e0e91a2"
+    "sha256": "b5cc73667fa22f56cf3dc823320a1ccb8daa02e8e0d033080bffbeda47111eb7"
    },
    {
     "name": "E36_38__final.jpg",
-    "sha256": "7626940e23e2ede68d237538ec0827ea111e07680a6e7439d8a9ec5641699564"
+    "sha256": "6f6fe934a88cac1a52c62d189310915cee77b1773f582d3fd9af9bfe8dc424dc"
    },
    {
     "name": "E36_38__mid.jpg",
-    "sha256": "7e453cb6de0ede05f529a6361b5da94b54003625873f7158e77160e866f9f28d"
+    "sha256": "6f6fe934a88cac1a52c62d189310915cee77b1773f582d3fd9af9bfe8dc424dc"
    },
    {
     "name": "E36_38__start.jpg",
-    "sha256": "b7666166439fc5ca705e19859155460de8c4f352cecc31fa06f405c42b2f3312"
+    "sha256": "0d369bfb6e07464fbc41edfe06b55b23c5abebbb6864d37c97e8271d2e0e91a2"
    },
    {
     "name": "E36_39__final.jpg",
@@ -15812,15 +15827,15 @@
    },
    {
     "name": "E36_40__final.jpg",
-    "sha256": "a1e83cd8e4c6823357367f8b2cf33519ee68eb99dcfbc389a966ad9d5c5c3dca"
+    "sha256": "4073b1585b22d7fa313f38bb0c46a4f6cf2dcaab320ae83c4c185a19fa4894f0"
    },
    {
     "name": "E36_40__mid.jpg",
-    "sha256": "0d369bfb6e07464fbc41edfe06b55b23c5abebbb6864d37c97e8271d2e0e91a2"
+    "sha256": "b6ecad7d436877da17eff8097111a061d36ce76e9531c6fac2d4e698f0e9d19f"
    },
    {
     "name": "E36_40__start.jpg",
-    "sha256": "0d369bfb6e07464fbc41edfe06b55b23c5abebbb6864d37c97e8271d2e0e91a2"
+    "sha256": "a767242a589f0de11dffcda96cb2aa4e534c43a31c2b53bb04c16750840e9c7a"
    },
    {
     "name": "E36_41__final.jpg",
@@ -15909,7 +15924,7 @@
   ]
  },
  "receipt": {
-  "run_id": "9fafbb55451d261c",
+  "run_id": "07a745d6d1318d64",
   "tools": {
    "still_preflight.py": "1729081a1d9068fac9d629e862256731627a664f945f2648b6deee23e450d2e6",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -15933,7 +15948,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "108d72149886b354a6a998ed4a39c2822c8d7e59",
+   "commit": "821777be60534e0102e7547a130743b24a55c45c",
    "dirty": true
   },
   "exit_status": "complete"
@@ -15946,20 +15961,18 @@
   "layers": {
    "window_gates_advisory": {
     "findings": [
-     "first_reveal: E36_06: shot has no real-image element and its first text lands at 3.13s, past the 0.50s offset",
-     "first_reveal: E36_27: shot has no real-image element and its first text lands at 10.67s, past the 0.50s offset",
+     "first_reveal: E36_06: shot has no real-image element and its first text lands at 0.53s, past the 0.50s offset",
+     "first_reveal: E36_27: shot has no real-image element and its first text lands at 1.53s, past the 0.50s offset",
      "first_reveal: E36_34: shot has no real-image element and its first text lands at 0.73s, past the 0.50s offset",
-     "first_reveal: E36_36: shot has no real-image element and its first text lands at 4.87s, past the 0.50s offset",
-     "first_reveal: E36_37: shot has no real-image element and its first text lands at 4.53s, past the 0.50s offset",
-     "first_reveal: E36_40: shot has no real-image element and its first text lands at 10.37s, past the 0.50s offset"
+     "first_reveal: E36_38: shot has no real-image element and its first text lands at 1.30s, past the 0.50s offset"
     ],
-    "count": 6
+    "count": 4
    }
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "09414a6475776074175deded5205020e6e22aa6ac25a3506a28774ab52b62ce4",
- "tool_commit": "108d72149886b354a6a998ed4a39c2822c8d7e59",
+ "inputs_sha256": "fc5b67f635caa4b9f9263aea1807023655b41ef945171bc1935f0f59ae7f30fe",
+ "tool_commit": "821777be60534e0102e7547a130743b24a55c45c",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -16026,5 +16039,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "3f659924f694e0589757dca4f3cbde0f9738f12892418d3935da3b4b21c40b2d"
+ "record_sha256": "27cc13846371a7fec2a56da143ecc7bc9a08bef15cbfd1ad591499560de62b8d"
 }

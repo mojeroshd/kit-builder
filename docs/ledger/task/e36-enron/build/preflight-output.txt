@@ -1,4 +1,3 @@
-[ WARN:0@17.100] global net_impl_backend.cpp:345 setPreferableTarget Targets are not supported by the new graph engine for now
 preflight: asr-binding PASS (master: the consumed stream chains to the sealed master bda5dba92dc6…)
 preflight: face stage enumerated 22 backing asset(s) before layout (49 face(s) recorded)
 preflight: validator PASS
@@ -13,7 +12,7 @@ preflight: window-gates advisory FAIL (first_reveal) — recorded, not blocking 
 preflight: window-gates PASS (plate_lead=pass, text_hold=pass, band_draw=pass, count_window=not_applicable, first_reveal=fail)
 preflight: chart-plate-margin PASS (0 enforced label(s) measured, margin 40px at 1080)
 preflight: photo-motion PASS (18 photo shot(s), floor path >= 0.14 / scale travel >= 0.1)
-preflight: spec-parity PASS (277 field(s)/element(s) judged, no divergence)
+preflight: spec-parity PASS (278 field(s)/element(s) judged, no divergence)
 preflight: asset-mix measured (text-page flat backing 9.2% of runtime, subject 1.6%)
 preflight: stills pack PASS
 preflight: band-fit crops verified (1 banded shot(s), edge strips content-checked in the pack)
@@ -21,5 +20,5 @@ preflight: face-overlap PASS (28 backed shot(s), 24 protected face(s), 0 adjudic
 preflight: zoom-framing PASS (5 engaged shot(s), 22 photo carrier(s) recorded)
 preflight: endcard PASS (state PASS, 18 titled card(s))
 preflight: audio-denylist PASS (1 audio file(s) hashed, 0 banned)
-preflight record -> docs/ledger/task/e36-enron/build/preflight-record.json (47 probes bound; shotlist 7a4410549590…)
-preflight: ADVISORY layers recorded: window_gates_advisory=FAIL (6 finding(s)) — reported, not blocking
+preflight record -> docs/ledger/task/e36-enron/build/preflight-record.json (47 probes bound; shotlist 759fb9462e9b…)
+preflight: ADVISORY layers recorded: window_gates_advisory=FAIL (4 finding(s)) — reported, not blocking

@@ -128,7 +128,7 @@ add(10, 12, "PhotoCard", "enron-hq-1500-louisiana.jpg",
     title="89% EMPLOYEE-PURCHASED", sub="OF THE STOCK · CONGRESS ESTIMATE",
     claim="C03")
 add(13, 13, "NumberCard2", None, value="6", claim="C04",
-    label="YEARS MOST INNOVATIVE · FORTUNE", sync=(13, "six"),
+    label="NUMBERS SAID · MOST INNOVATIVE", sync=(13, "six"),
     caption=True)
 add(14, 15, "WaterfallChart2", None, title="ENRON SHARE PRICE",
     source="Share price record · $ per share",
@@ -196,12 +196,12 @@ add(54, 55, "AreaCompare", None, title="SKILLING SOLD · OVER $70M",
     before=("SEPT 2001", 15.5, "$15.5M", "C17"),
     after=("SINCE MAY 2000", 70, "$70M", "C17"))
 add(56, 59, "WaterfallChart2", None, title="LAY: CREDIT LINE + MARKET",
-    source="SEC Litigation Release 18776 · OVER $ millions",
-    start=("OVER", 70, ">$70M", "C18"),
-    steps=[("OVER", 20, ">$20M", "C18")],
-    total=("TOTAL OVER", 90, ">$90M", "C18"))
+    source="SEC Litigation Release 18776 · $ millions",
+    start=("CREDIT LINE", 70, ">$70M", "C18"),
+    steps=[("MARKET", 20, ">$20M", "C18")],
+    total=("OVER TOTAL", 90, ">$90M", "C18"))
 add(60, 61, "NumberCard2", None, value="50", claim="C02",
-    label="RESTRICTED UNTIL FIFTY", sync=(61, "restricted"),
+    label="PROVES · RESTRICTED UNTIL FIFTY", sync=(61, "restricted"),
     caption=True)
 add(62, 63, "AreaCompare", None, title="16 OCTOBER 2001",
     source="Q3 report · $ millions",
@@ -236,18 +236,18 @@ add(76, 76, "AreaCompare", None, title="LOCKED IN AS IT FELL",
     before=("LAY'S BARGAIN", 27, "$27", "C16"),
     after=("MID-NOVEMBER · UNDER", 10, "$10", "C20"))
 add(77, 78, "NumberCard2", None, value="$586M", claim="C21",
-    label="PROFIT REMOVED · 8 NOV RESTATEMENT", sync=(77, "million"),
+    label="NOVEMBER EIGHTH · PROFIT REMOVED", sync=(77, "million"),
     caption=True)
 add(79, 80, "NumberCard2", None, value="$63.4B", claim="C23",
-    label="BANKRUPTCY · 2 DEC 2001", sync=(79, "billion"), caption=True)
-add(81, 81, "TimelineChart2", None, title="15,000 EMPLOYEES · OVER $1B LOST",
-    source="Congress estimate", axis=(2001, 2003),
-    events=[(2001, 2002, "EMPLOYEES LOST SAVINGS", 81, "employees lost"), (2002, 2003, "BILLION DOLLARS LOST", 81, "billion dollars")])
+    label="DECEMBER SECOND · BANKRUPTCY", sync=(79, "billion"), caption=True)
+add(81, 81, "NumberCard2", None, value="15,000", claim="C24",
+    label="EMPLOYEES · OVER $1B LOST", sync=(81, "fifteen"),
+    caption=True)
 add(82, 82, "QuoteCard", None,
     quote="No verdict could give those years back,",
     attribution="RETIREMENT SAVINGS", sync=(82, "verdict"), early=True)
 add(83, 84, "NumberCard2", None, value="$30M", claim="C25",
-    label="AT LEAST THIRTY MILLION", sync=(84, "thirty"),
+    label="POWERS REPORT · AT LEAST", sync=(84, "thirty"),
     caption=True)
 add(85, 86, "PhotoCard", "skilling-indictment-cover.jpg",
     title="GUILTY PLEAS AND VERDICTS", sub="SKILLING INDICTMENT · 2004",
@@ -429,9 +429,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
                      if w.lower() not in ("in", "at", "a", "the", "of", "per", "on", "to", "with")]
         lab_onsets = [x for k in range(a, b+1) for w in lab_words
                       if (x := onset(f"E36_{k:03d}", w, start)) is not None]
-        lab_reveal = next((x for x in sorted(lab_onsets) if x >= o - 0.01), o)
-        if dur - lab_reveal < 2.05: lab_reveal = o  # label must hold with value
-        lab_reveal = next((x for x in sorted(lab_onsets) if x >= o - 0.01), o)
+        lab_reveal = min(lab_onsets) if lab_onsets else o  # setup label on its earliest spoken word: no blank hold
         # no props.caption: layout never draws it on NumberCard2 (E34 spec-parity)
         pr.update({**({"caption": {"text": spec["label"], "reveal": [0.1, 0.4], "out": dur}}
                       if spec.get("caption") else {}),
