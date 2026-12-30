@@ -1,0 +1,202 @@
+{
+ "as_of": "2026-12-30",
+ "episode": "E36 Enron",
+ "rule": "None of the following may appear in narration, on-screen text, title, thumbnail, description, or Shorts. Each entry gives the correct replacement.",
+ "banned": [
+  {
+   "claim": "The blackout was a plot invented to trap workers while bosses sold during it",
+   "use_instead": "Recordkeeper change pre-scheduled May-Sept 2001; dispute is failure to postpone / confusing notice. Executive sales dated before/during the slide, not claimed inside the blackout window.",
+   "why": "Northern Trust to Hewitt record (claims.md #16)."
+  },
+  {
+   "claim": "All workers were forced to put all savings in Enron stock",
+   "use_instead": "~89% employee-purchased; the match was restricted Enron stock until age 50, culture pushed concentration.",
+   "why": "CRS RS21115."
+  },
+  {
+   "claim": "A single hidden-debt total ($30B/$40B) as settled fact",
+   "use_instead": "Audited restatement figures: $618M loss, $1.2B equity cut, $586M profit removed.",
+   "why": "No single settled total in record."
+  },
+  {
+   "claim": "Lay was convicted and sentenced / served time; Andersen was finally guilty",
+   "use_instead": "Lay died before sentencing, conviction vacated. Andersen conviction unanimously reversed 2005, firm already gone.",
+   "why": "claims.md #22/#24."
+  },
+  {
+   "claim": "Skilling got 24 years (final)",
+   "use_instead": "First 24 years 4 months, resentenced 2013 to 14 years.",
+   "why": "claims.md #23."
+  },
+  {
+   "claim": "Mark-to-market itself was illegal",
+   "use_instead": "SEC did not object Jan 1992; abuse was booking model-estimated present value of illiquid long contracts up front.",
+   "why": "claims.md #3."
+  },
+  {
+   "claim": "20,000 jobs lost on bankruptcy day",
+   "use_instead": "About 4,000 jobs went immediately; roughly 20,000 employed in 2000.",
+   "why": "claims.md #13."
+  }
+ ],
+ "patterns": [
+  {
+   "id": "B1",
+   "match": "invented that week to trap",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "isn't",
+    "wasn't"
+   ]
+  },
+  {
+   "id": "B2",
+   "match": "all workers were forced",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "isn't",
+    "wasn't"
+   ]
+  },
+  {
+   "id": "B3",
+   "match": "hidden debt",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "isn't",
+    "wasn't"
+   ]
+  },
+  {
+   "id": "B4",
+   "match": "lay was sentenced",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "isn't",
+    "wasn't"
+   ]
+  },
+  {
+   "id": "B5",
+   "match": "lay served",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "isn't",
+    "wasn't"
+   ]
+  },
+  {
+   "id": "B6",
+   "match": "andersen was finally guilty",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "isn't",
+    "wasn't"
+   ]
+  },
+  {
+   "id": "B7",
+   "match": "mark-to-market was illegal",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "isn't",
+    "wasn't"
+   ]
+  },
+  {
+   "id": "B8",
+   "match": "mark-to-market is illegal",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "isn't",
+    "wasn't"
+   ]
+  },
+  {
+   "id": "B9",
+   "match": "20,000 jobs lost",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "isn't",
+    "wasn't"
+   ]
+  },
+  {
+   "id": "B10",
+   "match": "twenty thousand jobs lost",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "isn't",
+    "wasn't"
+   ]
+  },
+  {
+   "id": "B11",
+   "match": "sold during the blackout",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "isn't",
+    "wasn't"
+   ]
+  },
+  {
+   "id": "B12",
+   "match": "bosses sold during it",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "isn't",
+    "wasn't"
+   ]
+  }
+ ],
+ "refutations": [],
+ "patterns_note": "Blackout-invention pattern is refuted verbatim in narration cue 068 (negated)."
+}

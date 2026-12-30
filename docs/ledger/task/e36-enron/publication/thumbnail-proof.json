@@ -1,0 +1,23 @@
+{
+ "schema": "timeledger.thumbnail-proof.v1",
+ "producer": "interim typeset (not Flow)",
+ "image_file": "thumbnail.jpg",
+ "image_sha256": "182b81ff608181b0a81f747740abae2096df66e6b3bac443a2c9c01cba626c6e",
+ "format": "JPEG",
+ "width": 1280,
+ "height": 720,
+ "bytes": 245730,
+ "prompt": "YouTube Thumbnail (interim): typeset 'LOCKED IN' over pool image enron-hq-complex.jpg (Enron HQ towers at night, Houston, CC BY 2.0, photo 2008); not a Flow generation, Flow Nano Banana 3 x4 still to produce before publishing",
+ "title": "Enron's Bosses Sold. Workers Were Locked In.",
+ "thumbnail_text": "LOCKED IN",
+ "mobile_previews": {
+  "320x180": {
+   "file": "thumbnail-preview-320x180.png",
+   "sha256": "d651e435379883f1bd96f58a266f7d21536f70ff638742a1ae1a591023216a81"
+  },
+  "160x90": {
+   "file": "thumbnail-preview-160x90.png",
+   "sha256": "c0d4e7695cb867049579031be9d7520412e3069cb157f06fb0c5e5b3a3e4017d"
+  }
+ }
+}
