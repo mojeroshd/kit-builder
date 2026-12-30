@@ -1,0 +1,383 @@
+1
+00:00:00,000 --> 00:00:09,460
+Enron workers were locked into crashing stock for their retirement, while executives had already sold. How did America's most admired company trap its own people?
+
+2
+00:00:09,460 --> 00:00:15,300
+That question sounds simple. The honest answer is worse, because nobody needed one secret plot.
+
+3
+00:00:15,300 --> 00:00:24,720
+The trap was built in plain sight, over years, one rule, one match, and one confident promise at a time, while the people inside trusted the story.
+
+4
+00:00:24,720 --> 00:00:30,780
+By the end of 2000, sixty-two percent of Enron's 401(k) plan assets sat in Enron stock.
+
+5
+00:00:30,780 --> 00:00:36,240
+That is not a retirement portfolio. That is one company, holding your job and your savings.
+
+6
+00:00:36,240 --> 00:00:42,280
+If the company rose, workers felt rich. If it fell, both paycheck and pension fell together.
+
+7
+00:00:42,280 --> 00:00:46,080
+Enron matched half of what employees saved, up to six percent of pay.
+
+8
+00:00:46,080 --> 00:00:50,900
+But the match came only in Enron stock, and workers could not move it until age fifty.
+
+9
+00:00:50,900 --> 00:00:55,720
+So part of every retirement account was locked in by design, long before the final blackout.
+
+10
+00:00:55,720 --> 00:01:01,600
+Most of the stock, though, employees had bought themselves, encouraged by a culture that celebrated loyalty.
+
+11
+00:01:01,600 --> 00:01:06,420
+Congress later estimated about eighty-nine percent of that stock was employee purchased, not the match.
+
+12
+00:01:06,420 --> 00:01:11,300
+That matters. These were not all forced buyers. They believed the numbers they were given.
+
+13
+00:01:11,300 --> 00:01:16,720
+And the numbers said Enron was America's most innovative company, six years running, according to Fortune.
+
+14
+00:01:16,720 --> 00:01:20,860
+Its shares had peaked at ninety dollars and seventy-five cents in August 2000.
+
+15
+00:01:20,860 --> 00:01:25,240
+Fifteen months later, they closed at twenty-six cents. The retirement money went with them.
+
+16
+00:01:25,240 --> 00:01:30,700
+To see how, start with what Enron actually did, before it learned to sell paper.
+
+17
+00:01:30,700 --> 00:01:36,520
+Enron began in 1985, when Houston Natural Gas merged with InterNorth, another pipeline company.
+
+18
+00:01:36,520 --> 00:01:40,780
+Chairman Kenneth Lay ran a heavily indebted pipeline business from Houston, Texas.
+
+19
+00:01:40,780 --> 00:01:45,320
+Pipelines are slow money. You own steel in the ground and charge for moving gas.
+
+20
+00:01:45,320 --> 00:01:51,020
+Jeffrey Skilling, a former consultant, sold Lay a faster idea: trade energy like a financial market.
+
+21
+00:01:51,020 --> 00:01:56,640
+As gas and electricity deregulated, Enron became a market maker between buyers and sellers.
+
+22
+00:01:56,640 --> 00:02:02,340
+It promised power and gas years ahead, managed the price risk, and kept the spread.
+
+23
+00:02:02,340 --> 00:02:08,580
+Done honestly, that is a real business, and for a while Enron genuinely dominated that market in America.
+
+24
+00:02:08,580 --> 00:02:13,680
+By 2000 it reported about one hundred billion dollars in revenue, seventh in America.
+
+25
+00:02:13,680 --> 00:02:18,800
+It employed roughly twenty thousand people and was worth more than sixty billion dollars.
+
+26
+00:02:18,800 --> 00:02:25,360
+But trading revenue is not profit, and a trading book is only as good as its prices.
+
+27
+00:02:25,360 --> 00:02:30,460
+Many Enron contracts ran ten or twenty years, with no public market price to check.
+
+28
+00:02:30,460 --> 00:02:37,780
+So Enron estimated future prices, volumes and costs itself, then valued the whole contract today.
+
+29
+00:02:37,780 --> 00:02:43,460
+In January 1992, the Securities and Exchange Commission did not object to mark-to-market accounting.
+
+30
+00:02:43,460 --> 00:02:49,020
+For traded securities, marking to market is normal. You use today's price, not yesterday's hope.
+
+31
+00:02:49,020 --> 00:02:54,740
+For a unique twenty-year deal, the mark was a model, and the model belonged to Enron.
+
+32
+00:02:54,740 --> 00:02:59,860
+Book the estimated profit at signing, and growth could arrive before a single dollar of cash.
+
+33
+00:02:59,860 --> 00:03:05,260
+That created a hunger. Every quarter, Wall Street expected earnings to rise on schedule.
+
+34
+00:03:05,260 --> 00:03:13,160
+Real contracts, with real cash and real risk, could not always deliver on that timetable. So the accounting had to help them along.
+
+35
+00:03:13,160 --> 00:03:19,700
+Chief financial officer Andrew Fastow built special purpose entities, separate vehicles for assets and debt.
+
+36
+00:03:19,700 --> 00:03:25,340
+Used honestly, those entities are routine finance. The rules required real outside money at risk.
+
+37
+00:03:25,340 --> 00:03:29,580
+At least three percent of the equity had to come from an independent investor.
+
+38
+00:03:29,580 --> 00:03:35,520
+Enron's vehicles repeatedly failed that test, because the independence was more costume than fact.
+
+39
+00:03:35,520 --> 00:03:40,740
+Chewco, created in 1997, bought out a partner's stake in an Enron joint venture.
+
+40
+00:03:40,740 --> 00:03:46,400
+The board's later investigation found Chewco short of the required outside equity by more than half.
+
+41
+00:03:46,400 --> 00:03:53,640
+Then came LJM1 and LJM2, private partnerships run by Fastow himself, Enron's own finance chief.
+
+42
+00:03:53,640 --> 00:03:59,660
+In 1999, the board waived its ethics rules so Fastow could sit on both sides.
+
+43
+00:03:59,660 --> 00:04:06,700
+He negotiated for Enron, and he negotiated against Enron, in deals worth hundreds of millions.
+
+44
+00:04:06,700 --> 00:04:13,120
+From those partnerships came the Raptors, four vehicles meant to hedge Enron's falling investments.
+
+45
+00:04:13,120 --> 00:04:19,600
+A hedge needs an outsider who pays when you lose. The Raptors were backed largely by Enron stock.
+
+46
+00:04:19,600 --> 00:04:27,380
+When investments fell, Enron stock was supposed to cover it. When Enron stock fell, nothing did.
+
+47
+00:04:27,380 --> 00:04:34,560
+Investigators called it hedging with itself. The Securities and Exchange Commission called the earnings fictitious.
+
+48
+00:04:34,560 --> 00:04:40,590
+More than a billion dollars of reported profit, the commission said, should never have been recognised.
+
+49
+00:04:40,590 --> 00:04:48,150
+Inside Enron, the first public crack came on August fourteenth, 2001, when Skilling resigned.
+
+50
+00:04:48,150 --> 00:04:54,710
+The company said personal reasons. Lay took back the chief executive job and sounded confident.
+
+51
+00:04:54,710 --> 00:05:01,470
+The next day, executive Sherron Watkins warned Lay Enron might implode in accounting scandals.
+
+52
+00:05:01,470 --> 00:05:09,990
+Workers did not see that warning, and they were not shown the partnership books either. They heard reassurance, while the share price kept sliding.
+
+53
+00:05:09,990 --> 00:05:17,450
+On September twenty-sixth, Lay told employees the stock, around twenty-seven dollars, was an incredible bargain.
+
+54
+00:05:17,450 --> 00:05:23,010
+That same month, Skilling sold about fifteen and a half million dollars of Enron stock.
+
+55
+00:05:23,010 --> 00:05:29,990
+Since May 2000, his sales had passed seventy million dollars. He was already out the door.
+
+56
+00:05:29,990 --> 00:05:34,790
+Lay was selling too, in a way employees could not easily see at the time.
+
+57
+00:05:34,790 --> 00:05:41,370
+The Securities and Exchange Commission later put Lay's 2001 stock sales above ninety million dollars.
+
+58
+00:05:41,370 --> 00:05:48,150
+More than seventy million repaid cash advances on an unsecured company credit line, in stock.
+
+59
+00:05:48,150 --> 00:05:53,770
+Another twenty million, the commission said, was sold in the market under amended trading plans.
+
+60
+00:05:53,770 --> 00:05:59,590
+None of that proves every sale was a crime. It does prove the exits were not equal.
+
+61
+00:05:59,590 --> 00:06:05,890
+Executives held shares they could sell. Workers held retirement stock, part of it restricted until fifty.
+
+62
+00:06:05,890 --> 00:06:11,630
+On October sixteenth, Enron reported a six hundred eighteen million dollar quarterly loss.
+
+63
+00:06:11,630 --> 00:06:17,430
+It also cut shareholders' equity by one point two billion dollars, tied to Fastow's partnerships.
+
+64
+00:06:17,430 --> 00:06:23,750
+Within days, regulators were asking questions, and the story Enron told itself began to collapse.
+
+65
+00:06:23,750 --> 00:06:28,050
+Now the part everyone remembers, and the part most often told wrong.
+
+66
+00:06:28,050 --> 00:06:34,250
+In late October 2001, Enron froze changes in the 401(k) plan for at least two weeks.
+
+67
+00:06:34,250 --> 00:06:38,290
+Workers watched the stock fall and could not move their retirement money out of it.
+
+68
+00:06:38,290 --> 00:06:43,450
+That freeze was not invented that week to trap them. The record shows something colder.
+
+69
+00:06:43,450 --> 00:06:51,030
+Enron was switching plan administrators, from Northern Trust to Hewitt Associates, a change planned for months.
+
+70
+00:06:51,030 --> 00:06:56,930
+Hewitt was chosen in May, agreed in June, and the conversion work ran from July.
+
+71
+00:06:56,930 --> 00:07:01,790
+Employees were notified in September that a transition period was coming in the autumn.
+
+72
+00:07:01,790 --> 00:07:08,330
+Then October brought the loss, the equity cut, and a federal investigation, all before the freeze.
+
+73
+00:07:08,330 --> 00:07:14,790
+Workers begged for a delay. On October twenty-fifth, Enron asked about changing the schedule.
+
+74
+00:07:14,790 --> 00:07:20,510
+It went ahead anyway, citing administrative convenience, while confusing notices clouded the exact dates.
+
+75
+00:07:20,510 --> 00:07:27,290
+From the close on October twenty-sixth, fund transfers stopped, and the stock kept falling into November.
+
+76
+00:07:27,290 --> 00:07:34,630
+By mid-November it was under ten dollars. Workers were locked in, whatever the original intention.
+
+77
+00:07:34,630 --> 00:07:41,270
+On November eighth, Enron restated years of results, removing about five hundred eighty-six million in profit.
+
+78
+00:07:41,270 --> 00:07:47,850
+A rescue merger with rival Dynegy followed, then died on November twenty-eighth as ratings hit junk.
+
+79
+00:07:47,850 --> 00:07:54,210
+On December second, 2001, Enron filed for bankruptcy with sixty-three point four billion in assets.
+
+80
+00:07:54,210 --> 00:08:00,790
+It was then the largest corporate bankruptcy in American history. About four thousand jobs went immediately.
+
+81
+00:08:00,790 --> 00:08:07,450
+Congress later estimated some fifteen thousand employees lost more than a billion dollars in retirement savings.
+
+82
+00:08:07,450 --> 00:08:16,870
+No verdict could give those years back, or restore a retirement built over a working life. But the law did, eventually, assign names and numbers.
+
+83
+00:08:16,870 --> 00:08:24,890
+The board's Powers Report, in February 2002, found systematic misrepresentation and self-enrichment inside the partnerships.
+
+84
+00:08:24,890 --> 00:08:29,990
+Fastow alone, it found, took at least thirty million dollars he should never have received.
+
+85
+00:08:29,990 --> 00:08:35,500
+Fastow pleaded guilty in 2004, cooperated, and was sentenced to six years in prison.
+
+86
+00:08:35,500 --> 00:08:40,830
+In May 2006, a Houston jury convicted Lay and Skilling of fraud and conspiracy charges.
+
+87
+00:08:40,830 --> 00:08:46,780
+Lay died that July, before sentencing, and his conviction was vacated. He never served a day.
+
+88
+00:08:46,780 --> 00:08:52,540
+Skilling was first sentenced to twenty-four years and four months, then resentenced to fourteen years.
+
+89
+00:08:52,540 --> 00:08:58,870
+Auditor Arthur Andersen was convicted in 2002 of obstructing justice by destroying Enron documents.
+
+90
+00:08:58,870 --> 00:09:05,110
+In 2005, the Supreme Court unanimously reversed that conviction over flawed jury instructions.
+
+91
+00:09:05,110 --> 00:09:12,140
+By then Andersen was already gone. A legal correction arrived after the firm had died.
+
+92
+00:09:12,140 --> 00:09:18,880
+Congress answered in 2002 with Sarbanes-Oxley, forcing executives to certify their accounts personally.
+
+93
+00:09:18,880 --> 00:09:23,590
+It also barred executives from trading company stock during employee retirement blackouts.
+
+94
+00:09:23,590 --> 00:09:30,300
+That rule tells you exactly what Enron taught America: the exits must close for everyone, or no one.
+
+95
+00:09:30,300 --> 00:09:37,230
+And diversification stopped being advice for the cautious, and became the lesson written in other people's losses.
+
+96
+00:09:37,230 --> 00:09:45,950
+Enron's bosses sold. Workers were locked in. The trap was not one week. It was the design.
