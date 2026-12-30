@@ -1,0 +1,20 @@
+{
+ "archive_tag": "archive/e37-sealed",
+ "captions_cues": 96,
+ "captions_sha256": "494cb9b44ff705a2bc8d8400f26d7c04d8c77f790e30868f23d7def672816e30",
+ "duration_s": 577.26,
+ "episode": 37,
+ "film_sha256": "8d18a8e44c1304dc0a93f5d43ec52c2ee388b238b67faf9a32b7efea7b59e598",
+ "owner_order": "E37 r2 fzM3XKURpe8 approved as-is; schedule Wed 2027-01-13 daily slot and close; new episodes paused (2026-12-30)",
+ "publish_at": "2027-01-13T21:00:00Z",
+ "publish_at_local": "Wed 2027-01-13 16:00 America/New_York",
+ "recording_date": "2027-01-13",
+ "status": "CLOSED (owner-approved + scheduled)",
+ "sweep": "Zero non-public unscheduled uploads remain (77 uploads).",
+ "thumbnail_note": "$65B NEVER EXISTED interim 1280x720, all sizes present, identity pass PSNR 62.07 dB.",
+ "thumbnail_sha256": "b0930f295004dfa8d8326fa4dac9340df98f9b079bc73afa8854a802336f3a3f",
+ "thumbnail_text": "$65B NEVER EXISTED",
+ "title": "Bernie Madoff: The $65 Billion That Never Existed",
+ "topic": "Bernie Madoff Ponzi scheme",
+ "video_id": "fzM3XKURpe8"
+}

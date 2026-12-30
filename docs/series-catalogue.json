@@ -1,9 +1,5 @@
 {
- "in_production": {
-  "n": 37,
-  "topic": "Bernie Madoff",
-  "card_title": "MADOFF"
- },
+ "in_production": null,
  "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed — that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the شورا 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
   {
@@ -214,7 +210,8 @@
   },
   {
    "current_film": {
-    "note": "Owner approved 2026-12-22 exact hash 7288a316; API read-back Scheduled Dec 31 2026 4:00 PM America/New_York. Episode closed."
+    "note": "Owner approved 2026-12-22 exact hash 7288a316; API read-back Scheduled Dec 31 2026 4:00 PM America/New_York. Episode closed.",
+    "publish_at": "2026-12-31T21:00:00Z"
    },
    "n": 24,
    "publish_at": "2026-12-31T21:00:00Z",
@@ -226,8 +223,8 @@
    "n": 25,
    "note": "E25 sealed at archive/e25-sealed; video_id not in Stage A hand-off, do not invent",
    "owner_approved": true,
-   "publish_at": "2027-01-02T21:00:00Z",
-   "publish_date": "2027-01-02",
+   "publish_at": "2027-01-01T21:00:00Z",
+   "publish_date": "2027-01-01",
    "scheduled": true,
    "status": "closed",
    "topic": "Bretton Woods, 1944",
@@ -236,8 +233,8 @@
   {
    "n": 26,
    "owner_approved": true,
-   "publish_at": "2027-01-05T21:00:00Z",
-   "publish_date": "2027-01-05",
+   "publish_at": "2027-01-02T21:00:00Z",
+   "publish_date": "2027-01-02",
    "scheduled": true,
    "topic": "Marshall Plan, 1948",
    "video_id": "9-XYQpDZ9rk"
@@ -246,7 +243,7 @@
    "current_film": {
     "note": "Owner approved 2026-12-25; scheduled Thu Jan 7 2027 16:00 America/New_York, API read-back verified. Episode closed.",
     "owner_approved": true,
-    "publish_at": "2027-01-07T21:00:00Z",
+    "publish_at": "2027-01-03T21:00:00Z",
     "scheduled": true,
     "sha256": "a57584ee9a576f4239c59765dcc0f860d0ca245667248950648c5169778feb11",
     "video_id": "f7QDDKmEiUs",
@@ -254,8 +251,8 @@
    },
    "n": 27,
    "owner_approved": true,
-   "publish_at": "2027-01-07T21:00:00Z",
-   "publish_date": "2027-01-07",
+   "publish_at": "2027-01-03T21:00:00Z",
+   "publish_date": "2027-01-03",
    "scheduled": true,
    "topic": "1929 Crash, Charles Mitchell",
    "video_id": "f7QDDKmEiUs"
@@ -264,7 +261,7 @@
    "current_film": {
     "note": "Owner approved 2026-12-25; scheduled Sat 2027-01-09 16:00 America/New_York. Episode closed.",
     "owner_approved": true,
-    "publish_at": "2027-01-09T21:00:00Z",
+    "publish_at": "2027-01-04T21:00:00Z",
     "scheduled": true,
     "sha256": "5e74b95e2f34c3f61c9cf27af511bb2168f9def9337ce70118f5c059bdc761e5",
     "video_id": "eeuMdk4OrYU",
@@ -272,8 +269,8 @@
    },
    "n": 28,
    "owner_approved": true,
-   "publish_at": "2027-01-09T21:00:00Z",
-   "publish_date": "2027-01-09",
+   "publish_at": "2027-01-04T21:00:00Z",
+   "publish_date": "2027-01-04",
    "scheduled": true,
    "topic": "1913 Income Tax",
    "video_id": "eeuMdk4OrYU"
@@ -282,7 +279,7 @@
    "current_film": {
     "note": "Owner approved r2 as-is 2026-12-26; scheduled Tue 2027-01-12 16:00 America/New_York, API read-back verified. Episode closed.",
     "owner_approved": true,
-    "publish_at": "2027-01-12T21:00:00Z",
+    "publish_at": "2027-01-05T21:00:00Z",
     "scheduled": true,
     "sha256": "73dba503ce3395f58406c54dacab10c39cc225039447ada194da426169395c5c",
     "video_id": "ul56MiYOJ84",
@@ -290,8 +287,8 @@
    },
    "n": 29,
    "owner_approved": true,
-   "publish_at": "2027-01-12T21:00:00Z",
-   "publish_date": "2027-01-12",
+   "publish_at": "2027-01-05T21:00:00Z",
+   "publish_date": "2027-01-05",
    "scheduled": true,
    "topic": "Bonus Army, 1932",
    "video_id": "ul56MiYOJ84"
@@ -300,7 +297,7 @@
    "current_film": {
     "note": "Owner approved r3 as-is 2026-12-27; scheduled Thu 2027-01-14 16:00 America/New_York, API read-back verified. Episode closed.",
     "owner_approved": true,
-    "publish_at": "2027-01-14T21:00:00Z",
+    "publish_at": "2027-01-06T21:00:00Z",
     "scheduled": true,
     "sha256": "69dc01a2c4de0188a64b353097061670534348b303f0f6a184fa63a9e9e3afd1",
     "video_id": "RnC-pkEYpoU",
@@ -308,8 +305,8 @@
    },
    "n": 30,
    "owner_approved": true,
-   "publish_at": "2027-01-14T21:00:00Z",
-   "publish_date": "2027-01-14",
+   "publish_at": "2027-01-06T21:00:00Z",
+   "publish_date": "2027-01-06",
    "scheduled": true,
    "topic": "Ponzi, 1920",
    "video_id": "RnC-pkEYpoU"
@@ -318,7 +315,7 @@
    "current_film": {
     "note": "Owner approved r3 2026-12-28; scheduled Sat 2027-01-16 16:00 America/New_York, API read-back verified. Episode closed.",
     "owner_approved": true,
-    "publish_at": "2027-01-16T21:00:00Z",
+    "publish_at": "2027-01-07T21:00:00Z",
     "scheduled": true,
     "sha256": "676b1cd5f04d6aedada9c7dc22af8e836bfe3b368eb2573d4794e0b47c090997",
     "video_id": "MqOGW6HP9B0",
@@ -326,8 +323,8 @@
    },
    "n": 31,
    "owner_approved": true,
-   "publish_at": "2027-01-16T21:00:00Z",
-   "publish_date": "2027-01-16",
+   "publish_at": "2027-01-07T21:00:00Z",
+   "publish_date": "2027-01-07",
    "scheduled": true,
    "topic": "Plaza Accord, 1985",
    "video_id": "MqOGW6HP9B0"
@@ -336,7 +333,7 @@
    "current_film": {
     "note": "Owner approved r2 2026-12-28, no r3; scheduled Tue 2027-01-19 16:00 America/New_York, API read-back verified. Episode closed.",
     "owner_approved": true,
-    "publish_at": "2027-01-19T21:00:00Z",
+    "publish_at": "2027-01-08T21:00:00Z",
     "scheduled": true,
     "sha256": "391c7fb68046266ae0f9fd83a62882d4a0d9148f2135283655b5fa531d057ea8",
     "video_id": "GudpKBeSeLM",
@@ -344,8 +341,8 @@
    },
    "n": 32,
    "owner_approved": true,
-   "publish_at": "2027-01-19T21:00:00Z",
-   "publish_date": "2027-01-19",
+   "publish_at": "2027-01-08T21:00:00Z",
+   "publish_date": "2027-01-08",
    "scheduled": true,
    "topic": "Black Monday, 1987",
    "video_id": "GudpKBeSeLM"
@@ -354,7 +351,7 @@
    "current_film": {
     "note": "Owner approved r2 2026-12-29, no r3; scheduled Thu 2027-01-21 16:00 America/New_York, API read-back verified. Episode closed.",
     "owner_approved": true,
-    "publish_at": "2027-01-21T21:00:00Z",
+    "publish_at": "2027-01-09T21:00:00Z",
     "scheduled": true,
     "sha256": "36384b36a99ab968d3e335092907167dcafce3866259c78c18c19c9b4a409d29",
     "video_id": "_GA7HHwkos4",
@@ -362,8 +359,8 @@
    },
    "n": 33,
    "owner_approved": true,
-   "publish_at": "2027-01-21T21:00:00Z",
-   "publish_date": "2027-01-21",
+   "publish_at": "2027-01-09T21:00:00Z",
+   "publish_date": "2027-01-09",
    "scheduled": true,
    "topic": "Nixon Wage and Price Freeze, 1971",
    "video_id": "_GA7HHwkos4"
@@ -372,7 +369,7 @@
    "current_film": {
     "note": "Owner approved r3 2026-12-29, no r4; scheduled Sat 2027-01-23 16:00 America/New_York, API read-back verified. Episode closed.",
     "owner_approved": true,
-    "publish_at": "2027-01-23T21:00:00Z",
+    "publish_at": "2027-01-10T21:00:00Z",
     "scheduled": true,
     "sha256": "6b91a646c0ff3b548883e405f5004fbbeccf16e5831c74603a256e37ec0edcbe",
     "video_id": "Z8N5XvOJOL0",
@@ -380,8 +377,8 @@
    },
    "n": 34,
    "owner_approved": true,
-   "publish_at": "2027-01-23T21:00:00Z",
-   "publish_date": "2027-01-23",
+   "publish_at": "2027-01-10T21:00:00Z",
+   "publish_date": "2027-01-10",
    "scheduled": true,
    "topic": "Lehman and AIG, 2008",
    "video_id": "Z8N5XvOJOL0"
@@ -390,7 +387,7 @@
    "current_film": {
     "note": "Owner approved final 2026-12-30; scheduled Tue 2027-01-26 16:00 America/New_York, API read-back verified. Episode closed.",
     "owner_approved": true,
-    "publish_at": "2027-01-26T21:00:00Z",
+    "publish_at": "2027-01-11T21:00:00Z",
     "scheduled": true,
     "sha256": "0d3c27abbbbb3cddfea078fdea3d4ef678ae1d26077cc1a645e78fefa587ec51",
     "video_id": "pJMqMA6vT0E",
@@ -398,8 +395,8 @@
    },
    "n": 35,
    "owner_approved": true,
-   "publish_at": "2027-01-26T21:00:00Z",
-   "publish_date": "2027-01-26",
+   "publish_at": "2027-01-11T21:00:00Z",
+   "publish_date": "2027-01-11",
    "scheduled": true,
    "topic": "Social Security",
    "video_id": "pJMqMA6vT0E"
@@ -408,7 +405,7 @@
    "current_film": {
     "note": "Owner approved r2 2026-12-30 (9.3/10); scheduled Thu 2027-01-28 16:00 America/New_York, API read-back verified. Episode closed.",
     "owner_approved": true,
-    "publish_at": "2027-01-28T21:00:00Z",
+    "publish_at": "2027-01-12T21:00:00Z",
     "scheduled": true,
     "sha256": "b21a9d8c097484db7b3a62a4da5f1028dfc9e74649f774118e4f2f7b441f2da2",
     "video_id": "WapzUbKKdo4",
@@ -416,11 +413,29 @@
    },
    "n": 36,
    "owner_approved": true,
-   "publish_at": "2027-01-28T21:00:00Z",
-   "publish_date": "2027-01-28",
+   "publish_at": "2027-01-12T21:00:00Z",
+   "publish_date": "2027-01-12",
    "scheduled": true,
    "topic": "Enron collapse, 2001",
    "video_id": "WapzUbKKdo4"
+  },
+  {
+   "current_film": {
+    "note": "Owner approved as-is 2026-12-30; scheduled Wed 2027-01-13 16:00 America/New_York (daily cadence), API read-back verified. Episode closed. New episodes paused by owner.",
+    "owner_approved": true,
+    "publish_at": "2027-01-13T21:00:00Z",
+    "scheduled": true,
+    "sha256": "8d18a8e44c1304dc0a93f5d43ec52c2ee388b238b67faf9a32b7efea7b59e598",
+    "video_id": "fzM3XKURpe8",
+    "visibility": "scheduled"
+   },
+   "n": 37,
+   "owner_approved": true,
+   "publish_at": "2027-01-13T21:00:00Z",
+   "publish_date": "2027-01-13",
+   "scheduled": true,
+   "topic": "Bernie Madoff Ponzi scheme, 2008",
+   "video_id": "fzM3XKURpe8"
   }
  ],
  "updated": "2026-12-30",
