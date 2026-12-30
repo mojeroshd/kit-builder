@@ -4948,6 +4948,14 @@ export function assertPaintedText(shotId, elements, ctx) {
   }
 }
 
+// Scan chip (RULES S23 document quote format, owner 2026-12-30):
+// the provenance thumbnail of a document scan on a QuoteCard —
+// 13% of frame width (250 px at 1080p), letter-page proportion,
+// top-right inside the safe area. Small on purpose: it is shown
+// as provenance, not to be read.
+const SCAN_CHIP_WIDTH_FRAC = 0.13;
+const SCAN_CHIP_H_OVER_W = 1.29;
+
 export function layoutShot(shot, env) {
   if (shot.props && shot.props.icons !== undefined && shot.props.icons !== null) {
     throw new LimitError(`${shot.shot_id}: props.icons is deleted — floating icons are decoration, not motion; rebuild the line as a connected diagram (>=3 nodes, complete edges), a chart/map/number comparison, or the real named asset (diagram node icons inside a node remain legal)`);
@@ -5930,12 +5938,25 @@ export function layoutShot(shot, env) {
       break;
     }
     case 'QuoteCard': {
-      if (shot.asset) {
+      // Document quote format (RULES S23 amendment, owner
+      // 2026-12-30): props.scan_chip shows the document scan
+      // (shot.asset) SMALL, top-right, as provenance only — the
+      // verbatim line is typeset large in code over the banked
+      // backdrop. The scan is never the full-frame backing.
+      const chip = !!(shot.asset && shot.props.scan_chip);
+      const photoBacked = !!shot.asset && !chip;
+      if (photoBacked) {
         elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       } else {
         // No asset of its own: the standard banked backdrop
         // (root-fix build, 2026-11-23) replaces the flat matte.
-        elements.push({ id: `${shot.shot_id}:backdrop`, shot_id: shot.shot_id, kind: 'backdrop', bbox: full, frames: allFrames, plate: false, file: quoteBackdropFor(shot) });
+        const bd = { id: `${shot.shot_id}:backdrop`, shot_id: shot.shot_id, kind: 'backdrop', bbox: full, frames: allFrames, plate: false, file: quoteBackdropFor(shot) };
+        if (chip) {
+          const cw = round2(W * SCAN_CHIP_WIDTH_FRAC);
+          const ch = round2(cw * SCAN_CHIP_H_OVER_W);
+          bd.chip = { file: shot.asset.file, bbox: { x: round2(safe.right - cw), y: round2(safe.y), w: cw, h: ch } };
+        }
+        elements.push(bd);
       }
       const q = shot.props.quote;
       if (!q) throw new LimitError(`${shot.shot_id}: QuoteCard requires props.quote`);
@@ -5966,7 +5987,7 @@ export function layoutShot(shot, env) {
           fontKey: 'garamond700', startSize: L.attribution_font_px_at_1080 * s, minSize: G.credit_text_min_px_at_1080 * s,
           maxWidth: blockW, maxLines: 1, letterSpacing: 0.08 * L.attribution_font_px_at_1080 * s,
         });
-        attrH = (shot.asset ? 52 : 14) * s + attrFit.height; // asset plates pad 22 each side + 8 gap
+        attrH = (photoBacked ? 52 : 14) * s + attrFit.height; // asset plates pad 22 each side + 8 gap
         // The attribution carries its OWN window when the data
         // declares one (every E8 QuoteCard does: quote at 0.3 s,
         // attribution at 1.2 s) — layout used to ignore it and
@@ -5985,7 +6006,7 @@ export function layoutShot(shot, env) {
       // horizon line at ~0.68 H, and a lower seat would put the
       // quote on/under that line — so an asset-less card always
       // centres at 0.47 H, above the horizon (owner 2026-12-27).
-      const by = (q.zone === 'lower' && shot.asset)
+      const by = (q.zone === 'lower' && photoBacked)
         ? H * 0.68 - totalH / 2
         : H * 0.47 - totalH / 2;
       // PER-ELEMENT PLATES (plate trilogy part 1; post-E8 fix
@@ -5995,7 +6016,7 @@ export function layoutShot(shot, env) {
       // union plate timed to the quote. Plates still exist only
       // over a photo asset (a bare QuoteCard rides its banked
       // backdrop plateless, unchanged).
-      if (shot.asset) {
+      if (photoBacked) {
         elements.push({
           id: `${shot.shot_id}:quote-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
           bbox: { x: round2((W - blockW) / 2 - 26 * s), y: round2(by - 22 * s), w: round2(blockW + 52 * s), h: round2(fit.height + 44 * s) },
@@ -6004,12 +6025,12 @@ export function layoutShot(shot, env) {
       }
       elements.push({
         id: `${shot.shot_id}:quote`, shot_id: shot.shot_id, kind: 'text', role: 'quote',
-        text: q.text, fontKey: 'garamond400i', fontSize: round2(fit.size), plate: !!shot.asset,
+        text: q.text, fontKey: 'garamond400i', fontSize: round2(fit.size), plate: photoBacked,
         bbox: { x: round2((W - blockW) / 2), y: round2(by), w: round2(blockW), h: round2(fit.height) },
         frames: frames(env.fps, win.rs, win.out),
       });
       if (attrFit) {
-        if (shot.asset) {
+        if (photoBacked) {
           elements.push({
             id: `${shot.shot_id}:attribution-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
             bbox: { x: round2((W + blockW) / 2 - attrFit.width - 26 * s), y: round2(by + fit.height + 52 * s - 22 * s), w: round2(attrFit.width + 52 * s), h: round2(attrFit.height + 44 * s) },
@@ -6018,10 +6039,20 @@ export function layoutShot(shot, env) {
         }
         elements.push({
           id: `${shot.shot_id}:attribution`, shot_id: shot.shot_id, kind: 'text', role: 'attribution',
-          text: shot.props.attribution.text, fontKey: 'garamond700', fontSize: round2(attrFit.size), plate: !!shot.asset,
-          bbox: { x: round2((W + blockW) / 2 - attrFit.width), y: round2(by + fit.height + (shot.asset ? 52 : 14) * s), w: round2(attrFit.width), h: round2(attrFit.height) },
+          text: shot.props.attribution.text, fontKey: 'garamond700', fontSize: round2(attrFit.size), plate: photoBacked,
+          bbox: { x: round2((W + blockW) / 2 - attrFit.width), y: round2(by + fit.height + (photoBacked ? 52 : 14) * s), w: round2(attrFit.width), h: round2(attrFit.height) },
           frames: frames(env.fps, attrWin.rs, attrWin.out),
         });
+      }
+      if (chip) {
+        const cb = elements.find((e) => e.id === `${shot.shot_id}:backdrop`).chip.bbox;
+        for (const e of elements) {
+          if (e.kind !== 'text' && e.kind !== 'credit') continue;
+          const b = e.bbox;
+          if (b.x < cb.x + cb.w && cb.x < b.x + b.w && b.y < cb.y + cb.h && cb.y < b.y + b.h) {
+            throw new LimitError(`${shot.shot_id}: scan chip overlaps ${e.id} — the provenance chip may never cover typeset text`);
+          }
+        }
       }
       break;
     }

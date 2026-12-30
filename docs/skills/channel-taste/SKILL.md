@@ -63,6 +63,22 @@ fails is fixed in the work, not argued away.
 - [ ] Does the **final value hold for its reading time** — long enough to be read —
       instead of vanishing or cutting away the instant it lands?
 
+## Document quotes — typeset verbatim line + small scan chip (from Episode 38)
+
+Owner 2026-12-30 (docs/RULES.md S23): a document is evidence as the
+verbatim quoted line typeset large and crisp in code — an exact match
+to the proof-checked source quote — with the source scan as a small
+provenance chip beside its citation (QuoteCard `props.scan_chip`).
+
+- [ ] Is the quoted line **typeset, large and crisp**, word for word
+      the source quote — never read off the scan?
+- [ ] Is the scan **small, a provenance chip** with its citation —
+      shown as provenance, not to be read?
+- [ ] Is there **no full-frame or reading-size PDF/document page
+      scan** anywhere in the film?
+
+The DocPage zoom and highlight checks below apply to Episodes before 38.
+
 ## DocPage zooms — visible push-in, centre, readable throughout
 
 - [ ] Is the zoom **visibly a push-in of about 1.6–2×** — a real zoom the viewer

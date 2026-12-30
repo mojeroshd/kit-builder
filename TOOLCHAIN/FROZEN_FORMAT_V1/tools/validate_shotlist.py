@@ -126,6 +126,20 @@ Episode 34, closed episodes never re-judged):
     with props.parallax or a multi-key props.camera_path; with any
     DocPage, at least one carries props.passage / band_derived
 
+Visual spec (owner order 2026-12-30; hard from Episode 38, closed
+and in-production episodes never re-judged):
+  * DOCUMENT QUOTE FORMAT (check_document_quote_format): no DocPage;
+    a document-class asset only as a QuoteCard scan chip
+    (props.scan_chip) under the typeset verbatim line
+  * PACING (check_visual_pacing): max 6.0 s between consecutive
+    visual events (shot starts + in-shot beats); the opening shot
+    is animated and the next event lands before 5.0 s
+  * HERO PHOTO QUALITY (check_hero_photo_quality, --assets-dir):
+    PhotoCard/PhotoFull files >=1200 px wide, >=32 populated gray
+    levels, >=15% midtones
+  * PHOTO CAP 40% of non-EndCard shots (55% for Episodes 34-37);
+    the director pass's asset-backed runtime >=55% floor retired
+
 Usage:
   python3 tools/validate_shotlist.py --shotlist S.json --pool P.json \
       --cues cue-timings.json [--assets-dir DIR] [--limits src/limits.json]
@@ -1919,6 +1933,9 @@ PHOTO_TEMPLATES = frozenset({"PhotoCard", "PhotoFull"})
 #: they were judged under (closed episodes are never re-judged).
 PHOTO_SHARE_CAP_PCT = 55.0
 PHOTO_SHARE_CAP_PCT_LEGACY = 70.0
+#: From VISUAL_SPEC_FROM_EPISODE (owner 2026-12-30): target ~65-70%
+#: coded visuals / ~30-35% hero archival photos; hard cap 40%.
+PHOTO_SHARE_CAP_PCT_V2 = 40.0
 #: The animated Remotion templates of src/templates.tsx
 #: TEMPLATES that a new episode may use (verified against the
 #: registry by template_diversity_tests.py): every kept or
@@ -2019,7 +2036,8 @@ def check_template_diversity(v, shots, ep_num,
     from TEMPLATE_DIVERSITY_FROM_EPISODE (closed episodes are
     never re-judged). Over the non-EndCard shots:
       1. PhotoCard/PhotoFull shots are at most 70% (55% from
-         CINEMATIC_FLOOR_FROM_EPISODE);
+         CINEMATIC_FLOOR_FROM_EPISODE, 40% from
+         VISUAL_SPEC_FROM_EPISODE);
       2. at least one shot uses an animated template;
       3. no single animated template is used more than 8 times
          (KineticStatement and TimelineChart2: 3 times from
@@ -2042,7 +2060,9 @@ def check_template_diversity(v, shots, ep_num,
     photo = sum(1 for s in body
                 if s.get("template") in PHOTO_TEMPLATES)
     photo_pct = 100.0 * photo / n
-    photo_cap = (PHOTO_SHARE_CAP_PCT
+    photo_cap = (PHOTO_SHARE_CAP_PCT_V2
+                 if ep_num >= VISUAL_SPEC_FROM_EPISODE
+                 else PHOTO_SHARE_CAP_PCT
                  if ep_num >= CINEMATIC_FLOOR_FROM_EPISODE
                  else PHOTO_SHARE_CAP_PCT_LEGACY)
     if photo_pct > photo_cap + 1e-9:
@@ -2302,6 +2322,11 @@ def visual_photo_role(shot, pool_assets=None):
         return None
     if Path(name).suffix.lower() == ".svg":
         return None
+    # A QuoteCard scan chip (RULES S23 document quote format) shows
+    # its document scan small as provenance, never as a photo.
+    if tpl == "QuoteCard" and isinstance(shot.get("props"), dict) \
+            and shot["props"].get("scan_chip") is True:
+        return None
     if tpl not in VISUAL_PHOTO_TEMPLATES and str(
             entry.get("visual_type") or "").strip().lower() \
             in VISUAL_NONPHOTO_TYPES:
@@ -2365,7 +2390,7 @@ def check_visual_allowlist(v, shots, ep_num, pool_assets=None,
             v.add(f"{sid}: {era}: {tpl} photo {name}: {why} — "
                   f"re-source a high-resolution continuous-tone "
                   f"photograph, or use an explicit non-photo "
-                  f"component (DocPage / chart / diagram)",
+                  f"component (QuoteCard scan chip / chart / diagram)",
                   check_id=cid_photo)
 
     # 3. opening 90 s pacing
@@ -2393,6 +2418,371 @@ def check_visual_allowlist(v, shots, ep_num, pool_assets=None,
             v.add(f"{era}: opening 0:00-1:30 has no non-photo "
                   f"visual (diagram / data / quote / document) shot "
                   f"— at least 1 is required", check_id=cid_type)
+# VISUAL SPEC (owner order 2026-12-30; hard from Episode 38 —
+# E37 is the highest episode already in production on its
+# episode branch, so Episodes 1-37 are never re-judged). One
+# pre-render block, validator-only (check_render and the
+# Actions join are unchanged):
+#   1. DOCUMENT QUOTE FORMAT (RULES S23 amendment): a document
+#      scan is never shown full-frame or at reading size. No
+#      DocPage shot; a pool asset of content_class 'document'
+#      appears only on a QuoteCard with props.scan_chip true —
+#      the verbatim line typeset large in code (props.quote,
+#      proof-checked by X5/X7 like every quote) and the scan
+#      drawn small top-right as provenance (layout.mjs
+#      SCAN_CHIP_*), with its credit (the citation) on screen.
+#   2. PACING (check_visual_pacing): the gap between
+#      consecutive visual events is at most PACING_MAX_GAP_S
+#      over the whole film, and the opening carries an animated
+#      event (see _visual_event_times / check_visual_pacing).
+#   3. HERO PHOTO QUALITY (check_hero_photo_quality): every
+#      PhotoCard/PhotoFull asset is a continuous-tone photo at
+#      least HERO_PHOTO_MIN_WIDTH wide (needs --assets-dir).
+#   4. PHOTO CAP: PhotoCard/PhotoFull at most
+#      PHOTO_SHARE_CAP_PCT_V2 (40%) of non-EndCard shots —
+#      check_template_diversity (55% stays for Episodes 34-37);
+#      the director pass's asset-backed runtime >=55% floor
+#      (check_direction) no longer applies from this episode.
+# check_id validator.template_contracts (core): a miss blocks.
+VISUAL_SPEC_FROM_EPISODE = 38
+PACING_MAX_GAP_S = 6.0
+OPENING_EVENT_BEFORE_S = 5.0
+HERO_PHOTO_MIN_WIDTH = 1200
+HERO_PHOTO_MIN_GRAY_LEVELS = 32
+HERO_PHOTO_LEVEL_MIN_SHARE = 0.001   # a level is populated at >=0.1% of pixels
+HERO_PHOTO_MIDTONE_RANGE = (64, 191)  # inclusive, luminance 0..255
+HERO_PHOTO_MIN_MIDTONE_FRAC = 0.15
+
+
+def _beat_seconds(at, props):
+    """Shot-local seconds of one event beat: a number, or
+    {word: i} resolved through props.words / statement.words
+    (events.mjs resolveAt). None when it cannot be resolved."""
+    if isinstance(at, bool):
+        return None
+    if isinstance(at, (int, float)):
+        return float(at)
+    if isinstance(at, dict) and isinstance(at.get("word"), int):
+        words = props.get("words") or (
+            props.get("statement") or {}).get("words")
+        if isinstance(words, list) and 0 <= at["word"] < len(words) \
+                and isinstance(words[at["word"]], dict):
+            t = words[at["word"]].get("at")
+            if isinstance(t, (int, float)) and not isinstance(t, bool):
+                return float(t)
+    return None
+
+
+def _synced_reveal_beats(node, out):
+    """Every element anywhere in props that carries a word-sync
+    binding (`sync`) and a reveal window — the per-element
+    reveals the word-sync checks already bind to the narration
+    (chart events, number values, labels)."""
+    if isinstance(node, dict):
+        rv = node.get("reveal")
+        if isinstance(node.get("sync"), dict) and isinstance(rv, list) \
+                and rv and isinstance(rv[0], (int, float)) \
+                and not isinstance(rv[0], bool):
+            out.append(float(rv[0]))
+        for val in node.values():
+            _synced_reveal_beats(val, out)
+    elif isinstance(node, list):
+        for val in node:
+            _synced_reveal_beats(val, out)
+
+
+def in_shot_event_beats(shot):
+    """Shot-local seconds of the meaningful in-shot visual
+    events of one shot (SCENE-AS-EVENT props), each strictly
+    inside (0, duration):
+      * a qualified diagram (asset_mix.diagram_quality): each
+        node step and each edge `at`;
+      * a qualifying compare (>=2 items, >=2 distinct values):
+        each item `at`;
+      * a qualifying camera_path (asset_mix.has_qualifying_event
+        thresholds): each key `at` whose pose differs from the
+        previous key;
+      * any word-synced element reveal (an element with `sync`
+        and `reveal`): its reveal start.
+    Parallax, a single-move props.camera (Ken Burns) and
+    transitions are continuous motion, not beats."""
+    props = shot.get("props") if isinstance(shot, dict) else None
+    if not isinstance(props, dict):
+        return []
+    try:
+        dur = float(_asset_mix._duration(shot))
+    except (KeyError, TypeError, ValueError):
+        return []
+    beats = []
+    if _asset_mix.diagram_quality(shot) == "qualified":
+        dg = props["diagram"]
+        for st in dg.get("steps") or []:
+            beats.append(_beat_seconds(st, props))
+        for ed in dg.get("edges") or []:
+            if isinstance(ed, dict):
+                beats.append(_beat_seconds(ed.get("at"), props))
+    cmp_ = props.get("compare")
+    if isinstance(cmp_, dict) and isinstance(cmp_.get("items"), list):
+        items = [i for i in cmp_["items"] if isinstance(i, dict)]
+        if len(items) >= 2 and len({i.get("value") for i in items}) >= 2:
+            for it in items:
+                beats.append(_beat_seconds(it.get("at"), props))
+    if _cinematic_motion_kind({"camera_path": props.get("camera_path")}):
+        prev = None
+        for k in props["camera_path"]["keys"]:
+            if not isinstance(k, dict):
+                continue
+            pose = (k.get("scale"), k.get("x"), k.get("y"))
+            if prev is not None and pose != prev:
+                beats.append(_beat_seconds(k.get("at"), props))
+            prev = pose
+    synced = []
+    _synced_reveal_beats(props, synced)
+    beats.extend(synced)
+    return sorted({round(b, 3) for b in beats
+                   if b is not None and 0.0 < b < dur})
+
+
+def _visual_event_times(shots):
+    """(sorted absolute event times, film body end) over the
+    film: every shot start (EndCard included — its start closes
+    the last body gap) plus every in-shot beat of a non-EndCard
+    shot. The EndCard itself is exempt (no beats measured in
+    it). Body end = the EndCard's start, else the last shot's
+    end."""
+    times = []
+    body_end = None
+    for s in shots:
+        if not isinstance(s, dict):
+            continue
+        try:
+            start = float(s["start"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        times.append(start)
+        if s.get("template") == "EndCard":
+            body_end = start if body_end is None else min(body_end, start)
+            continue
+        for b in in_shot_event_beats(s):
+            times.append(start + b)
+    if body_end is None:
+        ends = []
+        for s in shots:
+            try:
+                ends.append(float(s["end"]))
+            except (KeyError, TypeError, ValueError):
+                pass
+        body_end = max(ends) if ends else None
+    times = sorted({round(t, 3) for t in times
+                    if body_end is None or t <= body_end + 1e-6})
+    return times, body_end
+
+
+def opening_shot_is_animated(shot):
+    """The first shot opens on an animated outcome/tension
+    event: it carries a qualifying scene-as-event layer
+    (asset_mix.has_qualifying_event: qualified diagram,
+    compare, parallax, multi-key camera_path), or it is an
+    animated non-photo template that is not a slide
+    (asset_mix.is_slideshow false — a chart, map, counting
+    number). A PhotoFull/PhotoCard with only its props.camera
+    Ken Burns move, a slideshow Kinetic/Quote card and a
+    DocPage never qualify."""
+    if not isinstance(shot, dict):
+        return False
+    if _asset_mix.has_qualifying_event(shot):
+        return True
+    tpl = shot.get("template")
+    if tpl in PHOTO_TEMPLATES or tpl in ("DocPage", "EndCard"):
+        return False
+    return not _asset_mix.is_slideshow(shot)
+
+
+def check_visual_pacing(v, shots, ep_num):
+    """From VISUAL_SPEC_FROM_EPISODE (closed episodes never
+    re-judged):
+      (a) no gap between consecutive visual events (a shot
+          start or an in_shot_event_beats beat) exceeds
+          PACING_MAX_GAP_S (6.0 s) anywhere in the film body —
+          the last body event to the EndCard start included;
+      (b) the opening: the first shot passes
+          opening_shot_is_animated, and the next visual event
+          after 0:00 (a cut or an in-shot beat) lands before
+          OPENING_EVENT_BEFORE_S (5.0 s)."""
+    if ep_num is None or ep_num < VISUAL_SPEC_FROM_EPISODE:
+        return
+    cid = 'validator.template_contracts'
+    seq = [s for s in shots or [] if isinstance(s, dict)]
+    if not seq:
+        return
+    era = (f"visual pacing (owner 2026-12-30, from episode "
+           f"{VISUAL_SPEC_FROM_EPISODE})")
+    times, body_end = _visual_event_times(seq)
+    if body_end is None or not times:
+        v.add(f"{era}: the shots carry no readable start/end "
+              f"times — pacing cannot be measured", check_id=cid)
+        return
+    marks = times if times[-1] >= body_end - 1e-6 \
+        else times + [body_end]
+    for a, b in zip(marks, marks[1:]):
+        if b - a > PACING_MAX_GAP_S + 1e-6:
+            hit = [s.get("shot_id") for s in seq
+                   if isinstance(s.get("start"), (int, float))
+                   and s["start"] <= a + 1e-6
+                   and s.get("end", 0) > a + 1e-6]
+            v.add(f"{era}: {b - a:.2f}s with no visual event "
+                  f"between {a:.2f}s and {b:.2f}s "
+                  f"({', '.join(map(str, hit)) or 'film'}) — "
+                  f"over the {PACING_MAX_GAP_S:.1f}s cap; cut, or "
+                  f"add a word-synced reveal, diagram step, compare "
+                  f"item or camera_path key inside the shot",
+                  check_id=cid)
+    first = seq[0]
+    if not opening_shot_is_animated(first):
+        v.add(f"{era}: the opening shot {first.get('shot_id')} "
+              f"({first.get('template')}) is not an animated "
+              f"outcome/tension event — open on a chart, map, "
+              f"counting number or a shot with a qualifying "
+              f"event (diagram, compare, parallax, multi-key "
+              f"camera_path), never a static photo with only a "
+              f"Ken Burns move", check_id=cid)
+    t0 = times[0]
+    nxt = [t for t in times if t > t0 + 1e-6]
+    if not nxt or nxt[0] - t0 >= OPENING_EVENT_BEFORE_S - 1e-9:
+        at = f"{nxt[0] - t0:.2f}s" if nxt else "never"
+        v.add(f"{era}: the first visual event after 0:00 lands at "
+              f"{at} — the opening needs a cut or in-shot event "
+              f"before {OPENING_EVENT_BEFORE_S:.1f}s", check_id=cid)
+
+
+def _pool_entry(pool, shot):
+    assets = (pool or {}).get("assets") or {} \
+        if isinstance(pool, dict) else {}
+    aid = shot.get("asset_id")
+    entry = assets.get(aid) if aid else None
+    if entry is None and isinstance(shot.get("asset"), dict):
+        f = shot["asset"].get("file")
+        for e in assets.values():
+            if isinstance(e, dict) and f and e.get("file") == f:
+                return e
+    return entry if isinstance(entry, dict) else None
+
+
+def check_document_quote_format(v, shots, ep_num, pool):
+    """RULES S23 document quote format from
+    VISUAL_SPEC_FROM_EPISODE: no DocPage; a document-class
+    asset only as a QuoteCard scan chip; a scan chip needs a
+    document scan, a quote and a credit."""
+    if ep_num is None or ep_num < VISUAL_SPEC_FROM_EPISODE:
+        return
+    cid = 'validator.template_contracts'
+    era = (f"document quote format (RULES S23, from episode "
+           f"{VISUAL_SPEC_FROM_EPISODE})")
+    for s in shots or []:
+        if not isinstance(s, dict):
+            continue
+        sid, tpl = s.get("shot_id"), s.get("template")
+        props = s.get("props") if isinstance(s.get("props"), dict) else {}
+        entry = _pool_entry(pool, s)
+        is_doc = bool(entry and entry.get("content_class") == "document")
+        chip = tpl == "QuoteCard" and props.get("scan_chip") is True
+        if tpl == "DocPage":
+            v.add(f"{sid}: {era}: DocPage shows the scan full-frame — "
+                  f"a document is evidence as a QuoteCard with the "
+                  f"verbatim line typeset (props.quote) and the scan "
+                  f"as a small chip (props.scan_chip: true)",
+                  check_id=cid)
+        elif is_doc and not chip:
+            v.add(f"{sid}: {era}: document scan "
+                  f"{s.get('asset_id') or (s.get('asset') or {}).get('file')!r} "
+                  f"is the backing of a {tpl} — never full-frame or "
+                  f"reading size; show it only as a QuoteCard scan "
+                  f"chip (props.scan_chip: true) under the typeset "
+                  f"verbatim line", check_id=cid)
+        if chip:
+            if not is_doc:
+                v.add(f"{sid}: {era}: props.scan_chip needs a "
+                      f"shot.asset whose pool entry is "
+                      f"content_class 'document' (the source scan)",
+                      check_id=cid)
+            q = props.get("quote")
+            if not (isinstance(q, dict) and str(q.get("text") or "").strip()):
+                v.add(f"{sid}: {era}: a scan-chip QuoteCard must "
+                      f"typeset the verbatim line in props.quote",
+                      check_id=cid)
+            if not str(s.get("credit") or "").strip():
+                v.add(f"{sid}: {era}: a scan-chip QuoteCard must "
+                      f"carry the scan's citation as its credit",
+                      check_id=cid)
+        elif props.get("scan_chip") is not None and tpl != "QuoteCard":
+            v.add(f"{sid}: {era}: props.scan_chip is a QuoteCard "
+                  f"prop; {tpl} does not draw it", check_id=cid)
+
+
+def hero_photo_problems(path):
+    """Problems (empty = passes) for one hero archival photo
+    file: width >= HERO_PHOTO_MIN_WIDTH px; at least
+    HERO_PHOTO_MIN_GRAY_LEVELS populated gray levels, a level
+    being one of the 256 luminance values (Pillow 'L') held by
+    at least HERO_PHOTO_LEVEL_MIN_SHARE (0.1%) of the pixels;
+    and at least HERO_PHOTO_MIN_MIDTONE_FRAC (15%) of pixels
+    with luminance in HERO_PHOTO_MIDTONE_RANGE (64..191). A
+    1-bit photocopy blob fails the last two."""
+    from PIL import Image, ImageOps
+    try:
+        with Image.open(path) as im:
+            im = ImageOps.exif_transpose(im)
+            width = im.width
+            hist = im.convert("L").histogram()
+    except Exception as exc:  # noqa: BLE001 — reported, never passed
+        return [f"not a decodable image ({type(exc).__name__})"]
+    out = []
+    total = float(sum(hist)) or 1.0
+    if width < HERO_PHOTO_MIN_WIDTH:
+        out.append(f"{width} px wide, under {HERO_PHOTO_MIN_WIDTH} px")
+    levels = sum(1 for c in hist if c / total >= HERO_PHOTO_LEVEL_MIN_SHARE)
+    if levels < HERO_PHOTO_MIN_GRAY_LEVELS:
+        out.append(f"{levels} populated gray levels (>=0.1% of pixels "
+                   f"each), under {HERO_PHOTO_MIN_GRAY_LEVELS}")
+    lo, hi = HERO_PHOTO_MIDTONE_RANGE
+    mid = sum(hist[lo:hi + 1]) / total
+    if mid < HERO_PHOTO_MIN_MIDTONE_FRAC:
+        out.append(f"{100 * mid:.1f}% midtone pixels (luminance "
+                   f"{lo}-{hi}), under {100 * HERO_PHOTO_MIN_MIDTONE_FRAC:.0f}%")
+    return out
+
+
+def check_hero_photo_quality(v, shots, ep_num, pool, assets_dir):
+    """From VISUAL_SPEC_FROM_EPISODE, with --assets-dir: every
+    PhotoCard/PhotoFull asset file passes hero_photo_problems;
+    a missing file blocks. Without --assets-dir the file cannot
+    be read and the check does not run (the pool-asset checks'
+    convention)."""
+    if ep_num is None or ep_num < VISUAL_SPEC_FROM_EPISODE \
+            or not assets_dir:
+        return
+    cid = 'validator.template_contracts'
+    seen = {}
+    for s in shots or []:
+        if not isinstance(s, dict) or s.get("template") not in PHOTO_TEMPLATES:
+            continue
+        f = (s.get("asset") or {}).get("file") \
+            if isinstance(s.get("asset"), dict) else None
+        if not f:
+            entry = _pool_entry(pool, s)
+            f = entry.get("file") if entry else None
+        if not f:
+            continue  # asset existence is validator.asset_existence's
+        if f not in seen:
+            p = Path(assets_dir) / f
+            seen[f] = (hero_photo_problems(p) if p.is_file()
+                       else [f"file not found in --assets-dir"])
+        for prob in seen[f]:
+            v.add(f"{s.get('shot_id')}: hero photo {f!r}: {prob} — "
+                  f"hero archival photos must be continuous-tone "
+                  f"(owner 2026-12-30, from episode "
+                  f"{VISUAL_SPEC_FROM_EPISODE}); find a better scan "
+                  f"or rebuild the line in code", check_id=cid)
 
 
 # Silent EndCard HARD gate (Phase 2 section 5, EndCard part,
@@ -3425,7 +3815,11 @@ def check_direction(v, shots, ep_num, director=None,
                       f"direction images must exist "
                       f"before pool seal", check_id=cid)
     m = _asset_mix.director_metrics(shots)
-    if m["asset_backed_runtime_pct"] < 55.0:
+    # The asset-backed runtime >=55% floor is retired from
+    # VISUAL_SPEC_FROM_EPISODE (owner 2026-12-30: ~65-70% coded
+    # visuals, photo cap 40%); earlier episodes keep it.
+    if m["asset_backed_runtime_pct"] < 55.0 \
+            and ep_num < VISUAL_SPEC_FROM_EPISODE:
         v.add(f"director pass: asset-backed runtime "
               f"{m['asset_backed_runtime_pct']:.1f}% < 55% "
               f"— real photo/document is the base, motion "
@@ -7636,6 +8030,12 @@ def _main_inner(v: Violations) -> int:
         # Owner 2026-12-29: hard pre-render cinematic floor from
         # episode 34 (closed episodes never re-judged).
         check_cinematic_floor(v, shots, _ep_num)
+        # Owner 2026-12-30: visual spec, hard from episode 38
+        # (closed and in-production episodes never re-judged).
+        check_document_quote_format(v, shots, _ep_num, pool)
+        check_visual_pacing(v, shots, _ep_num)
+        check_hero_photo_quality(v, shots, _ep_num, pool,
+                                 args.assets_dir)
     with v.check('validator.motion_checklist'):
         _director = shotlist.get("director_pass")
         if _director is None:
@@ -8123,7 +8523,12 @@ def _main_inner(v: Violations) -> int:
                 # declare props.band_none with the reason — the
                 # DocPage declaration discipline, extended to
                 # document-class assets everywhere.
-                if entry.get("content_class") == "document" and tpl != "DocPage":
+                _scan_chip = (tpl == "QuoteCard"
+                              and props.get("scan_chip") is True
+                              and _ep_num is not None
+                              and _ep_num >= VISUAL_SPEC_FROM_EPISODE)
+                if entry.get("content_class") == "document" and tpl != "DocPage" \
+                        and not _scan_chip:
                     if not (props.get("band_none") or "").strip():
                         v.add(f"{sid}: asset {asset_id} is document-class content shown "
                               f"in {tpl} with no highlight declaration — declare "

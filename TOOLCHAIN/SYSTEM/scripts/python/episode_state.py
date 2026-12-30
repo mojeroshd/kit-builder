@@ -4507,7 +4507,8 @@ def _producer_problems(item, evidences, entry, base,
                         image_raw=images[0][1]
                         if len(images) == 1 else None,
                         preview_dir=_pfile.parent
-                        if _pfile is not None else None))
+                        if _pfile is not None else None,
+                        ep_num=ep_num))
             return problems
         need(len(evidences) == 1,
              'thumbnail binds ' + str(len(evidences))

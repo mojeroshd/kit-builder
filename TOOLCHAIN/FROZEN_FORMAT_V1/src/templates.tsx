@@ -768,6 +768,24 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   );
 };
 
+// Scan chip (RULES S23 document quote format, owner 2026-12-30):
+// the document scan drawn small, top-right, as provenance — the
+// verbatim line is typeset large by the QuoteCard itself. Same
+// image grade as every other image layer; geometry from layout.
+const ScanChip: React.FC<{ chip: { file: string; bbox: { x: number; y: number; w: number; h: number } } }> = ({ chip }) => {
+  const frame = useCurrentFrame();
+  const o = interpolate(frame, [0, 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return (
+    <div style={{
+      position: 'absolute', left: chip.bbox.x, top: chip.bbox.y, width: chip.bbox.w, height: chip.bbox.h,
+      background: '#0e0d0b', border: `2px solid ${GOLD}`, borderRadius: 4, overflow: 'hidden',
+      boxShadow: '0 12px 30px rgba(0,0,0,0.55)', opacity: o, boxSizing: 'border-box',
+    }}>
+      <Img src={staticFile(`img/${chip.file}`)} style={{ width: '100%', height: '100%', objectFit: 'contain', filter: GRADE_FILTER }} />
+    </div>
+  );
+};
+
 export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const { elements } = useLayout(shot);
   // Per-element plates (post-E8 fix build): quote and attribution
@@ -777,11 +795,14 @@ export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const quote = pick(elements, 'text', 'quote');
   const attr = pick(elements, 'text', 'attribution');
   const credit = pick(elements, 'credit');
+  const photo = pick(elements, 'photo');
+  const chip = (backdrop as any)?.chip as { file: string; bbox: { x: number; y: number; w: number; h: number } } | undefined;
   return (
     <AbsoluteFill>
-      {shot.asset ? <PhotoBg shot={shot} dim={0.8} />
+      {photo ? <PhotoBg shot={shot} dim={0.8} />
         : backdrop?.file ? <BackdropBg file={backdrop.file} dim={0.8} />
         : <MatteBg />}
+      {chip ? <ScanChip chip={chip} /> : null}
       {plates.map((p) => <PlateEl key={p.id} el={p} radius={8} />)}
       {quote ? <TextEl el={quote} color={INK} /> : null}
       {attr ? <TextEl el={attr} color={GOLD} align="right" letterSpacing={attr.fontSize ? attr.fontSize * 0.08 : 0} /> : null}
