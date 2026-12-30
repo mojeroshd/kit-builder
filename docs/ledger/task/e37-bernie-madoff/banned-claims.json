@@ -19,6 +19,82 @@
    "why": "record"
   }
  ],
- "patterns": [],
+ "patterns": [
+  {
+   "id": "B1",
+   "match": "stole sixty-five billion",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "did not",
+    "isn't",
+    "wasn't",
+    "none"
+   ]
+  },
+  {
+   "id": "B2",
+   "match": "stole $65",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "did not",
+    "isn't",
+    "wasn't",
+    "none"
+   ]
+  },
+  {
+   "id": "B3",
+   "match": "employees were fired",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "did not",
+    "isn't",
+    "wasn't",
+    "none"
+   ]
+  },
+  {
+   "id": "B5",
+   "match": "sons were charged",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "did not",
+    "isn't",
+    "wasn't",
+    "none"
+   ]
+  },
+  {
+   "id": "B6",
+   "match": "sons were criminally charged",
+   "negated_by": [
+    "not",
+    "never",
+    "no",
+    "nor",
+    "does not",
+    "did not",
+    "isn't",
+    "wasn't",
+    "none"
+   ]
+  }
+ ],
  "refutations": []
 }

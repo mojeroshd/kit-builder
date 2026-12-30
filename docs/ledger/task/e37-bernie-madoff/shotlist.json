@@ -1,0 +1,2767 @@
+{
+ "episode": "E37",
+ "fps": 30,
+ "director_pass": {
+  "chapters": [
+   {
+    "title": "One big lie",
+    "question": "How much of the $65 billion ever existed?",
+    "hero_shot": "E37_01"
+   },
+   {
+    "title": "Paper money",
+    "question": "What was real, and what was invented profit?",
+    "hero_shot": "E37_16"
+   },
+   {
+    "title": "The man who did the math",
+    "question": "Why did the SEC never check?",
+    "hero_shot": "E37_21"
+   },
+   {
+    "title": "The money that came back",
+    "question": "How did victims recover so much?",
+    "hero_shot": "E37_39"
+   }
+  ],
+  "seam": {
+   "shot_id": "E37_20",
+   "hold_s": 1.42
+  }
+ },
+ "timing_status": "master 562.5s; seam 291.16-292.58s; silent EndCard after last spoken word",
+ "shots": [
+  {
+   "shot_id": "E37_01",
+   "start": 0.0,
+   "end": 11.9,
+   "duration_s": 11.9,
+   "narration": {
+    "cue_id": "E37_001",
+    "cue_ids": [
+     "E37_001"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "ONE BIG LIE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 11.9
+    }
+   },
+   "asset_id": "madoff-mugshot",
+   "asset": {
+    "file": "madoff-mugshot.jpg"
+   },
+   "credit": "U.S. Department of Justice"
+  },
+  {
+   "shot_id": "E37_02",
+   "start": 11.9,
+   "end": 24.64,
+   "duration_s": 12.74,
+   "narration": {
+    "cue_id": "E37_002",
+    "cue_ids": [
+     "E37_002",
+     "E37_003"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.45,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "ARRESTED IN NEW YORK",
+     "subline": "PRESS OUTSIDE HIS APARTMENT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 12.74
+    }
+   },
+   "asset_id": "house-arrest-press",
+   "asset": {
+    "file": "house-arrest-press.jpg"
+   },
+   "credit": "Wikimedia Commons contributor"
+  },
+  {
+   "shot_id": "E37_03",
+   "start": 24.64,
+   "end": 34.2,
+   "duration_s": 9.56,
+   "narration": {
+    "cue_id": "E37_004",
+    "cue_ids": [
+     "E37_004",
+     "E37_005"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "CLIENT ACCOUNTS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 9.56
+    },
+    "value": {
+     "text": "4,800",
+     "claim": "C02",
+     "reveal": [
+      2.94,
+      3.14
+     ],
+     "out": 9.56,
+     "sync": {
+      "cue": "E37_004",
+      "word": "four"
+     }
+    },
+    "label": {
+     "text": "CLIENT ACCOUNTS",
+     "reveal": [
+      4.08,
+      4.28
+     ],
+     "out": 9.56
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E37_04",
+   "start": 34.2,
+   "end": 46.52,
+   "duration_s": 12.32,
+   "narration": {
+    "cue_id": "E37_006",
+    "cue_ids": [
+     "E37_006",
+     "E37_007"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "PAPER BALANCE",
+      "value": 64.8,
+      "valueText": "$64.8B",
+      "claim": "C01"
+     },
+     "after": {
+      "label": "ABOUT REAL CASH",
+      "value": 20,
+      "valueText": "$20B",
+      "claim": "C03"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 12.32
+    },
+    "source": "Statement balance vs principal \u00b7 $ billions",
+    "title": {
+     "text": "PAPER VS REAL",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.32
+    }
+   }
+  },
+  {
+   "shot_id": "E37_05",
+   "start": 46.52,
+   "end": 56.86,
+   "duration_s": 10.34,
+   "narration": {
+    "cue_id": "E37_008",
+    "cue_ids": [
+     "E37_008",
+     "E37_009"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "some of that real money, against every expectation, eventually came back.",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 10.34
+    },
+    "attribution": {
+     "text": "THE RECOVERY",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 10.34
+    }
+   },
+   "asset_id": "palm-detail",
+   "asset": {
+    "file": "palm-detail.jpg"
+   },
+   "credit": "Wikimedia Commons contributor"
+  },
+  {
+   "shot_id": "E37_06",
+   "start": 56.86,
+   "end": 80.28,
+   "duration_s": 23.42,
+   "narration": {
+    "cue_id": "E37_010",
+    "cue_ids": [
+     "E37_010",
+     "E37_011",
+     "E37_012",
+     "E37_013"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "THE LEGITIMATE COVER",
+     "subline": "NYSE FACADE \u00b7 PHOTO 2024",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 23.42
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 14.05,
+       "scale": 1.18,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 23.32,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "nyse",
+   "asset": {
+    "file": "nyse.jpg"
+   },
+   "credit": "Wikimedia Commons contributor"
+  },
+  {
+   "shot_id": "E37_07",
+   "start": 80.28,
+   "end": 97.2,
+   "duration_s": 16.92,
+   "narration": {
+    "cue_id": "E37_014",
+    "cue_ids": [
+     "E37_014",
+     "E37_015",
+     "E37_016"
+    ]
+   },
+   "template": "UnitGrid2",
+   "props": {
+    "chart": {
+     "total": 100,
+     "valueText": "12%",
+     "states": [
+      {
+       "highlighted": 12,
+       "countText": "12%",
+       "valueText": "12%",
+       "claim": "C14",
+       "cue": "E37_016",
+       "anchor": "ten to twelve percent",
+       "anchor_onset_s": 13.64,
+       "reveal": [
+        13.44,
+        15.72
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 16.92
+    },
+    "source": "Claimed returns \u00b7 % a year",
+    "caption": {
+     "text": "WEALTHY CLIENTS \u00b7 EVERY YEAR",
+     "reveal": [
+      0.4,
+      0.9
+     ],
+     "out": 16.92
+    },
+    "title": {
+     "text": "STEADY RETURNS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 16.92
+    }
+   }
+  },
+  {
+   "shot_id": "E37_08",
+   "start": 97.2,
+   "end": 110.74,
+   "duration_s": 13.54,
+   "narration": {
+    "cue_id": "E37_017",
+    "cue_ids": [
+     "E37_017",
+     "E37_018"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "SPLIT-STRIKE CONVERSION",
+     "groups": [
+      {
+       "text": "SPLIT-STRIKE CONVERSION",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 13.54,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE CLAIMED STRATEGY",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "BASKET OF STOCKS",
+       "sub": "BIG COMPANIES",
+       "icon": "bank"
+      },
+      {
+       "text": "SELL OPTIONS",
+       "sub": "CAP YOUR GAINS",
+       "icon": "bank"
+      },
+      {
+       "text": "BUY OPTIONS",
+       "sub": "LIMIT YOUR LOSSES",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      7.198,
+      9.158,
+      11.918
+     ],
+     "step_anchors": [
+      {
+       "cue": "E37_018",
+       "word": "basket",
+       "onset_s": 7.198
+      },
+      {
+       "cue": "E37_018",
+       "word": "Sell",
+       "onset_s": 9.158
+      },
+      {
+       "cue": "E37_018",
+       "word": "limit",
+       "onset_s": 11.918
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 9.158
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 11.918
+      }
+     ],
+     "out": 13.54
+    }
+   },
+   "asset_id": "nyse-detail",
+   "asset": {
+    "file": "nyse-detail.jpg"
+   },
+   "credit": "Wikimedia Commons contributor",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E37_09",
+   "start": 110.74,
+   "end": 125.86,
+   "duration_s": 15.12,
+   "narration": {
+    "cue_id": "E37_019",
+    "cue_ids": [
+     "E37_019",
+     "E37_020",
+     "E37_021"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "DOWN MONTHS \u00b7 FEEDER FUND",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 15.12
+    },
+    "value": {
+     "text": "4",
+     "claim": "C15",
+     "reveal": [
+      7.758,
+      7.96
+     ],
+     "out": 15.12,
+     "sync": {
+      "cue": "E37_020",
+      "word": "four"
+     }
+    },
+    "label": {
+     "text": "DOWN MONTHS \u00b7 FEEDER FUND",
+     "reveal": [
+      8.118,
+      8.32
+     ],
+     "out": 15.12
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E37_10",
+   "start": 125.86,
+   "end": 139.82,
+   "duration_s": 13.96,
+   "narration": {
+    "cue_id": "E37_022",
+    "cue_ids": [
+     "E37_022",
+     "E37_023"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "REAL MARKETS FALL",
+     "subline": "LEHMAN BROTHERS \u00b7 15 SEPT 2008",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.96
+    }
+   },
+   "asset_id": "lehman-2008",
+   "asset": {
+    "file": "lehman-2008.jpg"
+   },
+   "credit": "Wikimedia Commons contributor"
+  },
+  {
+   "shot_id": "E37_11",
+   "start": 139.82,
+   "end": 160.98,
+   "duration_s": 21.16,
+   "narration": {
+    "cue_id": "E37_024",
+    "cue_ids": [
+     "E37_024",
+     "E37_025",
+     "E37_026"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "BOUGHT ESSENTIALLY NOTHING",
+     "groups": [
+      {
+       "text": "BOUGHT ESSENTIALLY NOTHING",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.5
+     ],
+     "out": 21.16,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE EMPTY MACHINE",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "NO BASKET",
+       "sub": "NO STOCKS BOUGHT",
+       "icon": "bank"
+      },
+      {
+       "text": "NO OPTIONS",
+       "sub": "NO TRADES AT ALL",
+       "icon": "bank"
+      },
+      {
+       "text": "FAKE STATEMENTS",
+       "sub": "MANUFACTURED IN BACK OFFICE",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      5.318,
+      6.097,
+      17.297
+     ],
+     "step_anchors": [
+      {
+       "cue": "E37_024",
+       "word": "basket",
+       "onset_s": 5.318
+      },
+      {
+       "cue": "E37_024",
+       "word": "options",
+       "onset_s": 6.097
+      },
+      {
+       "cue": "E37_026",
+       "word": "manufactured",
+       "onset_s": 17.297
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 6.097
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 17.297
+      }
+     ],
+     "out": 21.16
+    }
+   },
+   "asset_id": "lipstick-detail",
+   "asset": {
+    "file": "lipstick-detail.jpg"
+   },
+   "credit": "Wikimedia Commons contributor"
+  },
+  {
+   "shot_id": "E37_12",
+   "start": 160.98,
+   "end": 180.18,
+   "duration_s": 19.2,
+   "narration": {
+    "cue_id": "E37_027",
+    "cue_ids": [
+     "E37_027",
+     "E37_028",
+     "E37_029"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "WITH HIM",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 19.2
+    },
+    "value": {
+     "text": "$7.5B",
+     "claim": "C13",
+     "reveal": [
+      3.837,
+      4.04
+     ],
+     "out": 19.2,
+     "sync": {
+      "cue": "E37_027",
+      "word": "seven"
+     }
+    },
+    "label": {
+     "text": "WITH HIM",
+     "reveal": [
+      5.317,
+      5.52
+     ],
+     "out": 19.2
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E37_13",
+   "start": 180.18,
+   "end": 199.74,
+   "duration_s": 19.56,
+   "narration": {
+    "cue_id": "E37_030",
+    "cue_ids": [
+     "E37_030",
+     "E37_031",
+     "E37_032"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "EXCLUSIVITY DID THE MARKETING",
+     "subline": "WORTH AVENUE, PALM BEACH \u00b7 2012",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 19.56
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 11.74,
+       "scale": 1.18,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 19.46,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "palm-beach",
+   "asset": {
+    "file": "palm-beach.jpg"
+   },
+   "credit": "Wikimedia Commons contributor"
+  },
+  {
+   "shot_id": "E37_14",
+   "start": 199.74,
+   "end": 218.0,
+   "duration_s": 18.26,
+   "narration": {
+    "cue_id": "E37_033",
+    "cue_ids": [
+     "E37_033",
+     "E37_034",
+     "E37_035"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "Madoff had no assets to sell, only other clients' deposits.",
+     "zone": "lower",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 18.26
+    },
+    "attribution": {
+     "text": "WHEN THE CRISIS HIT",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 18.26
+    }
+   },
+   "asset_id": "lehman-detail",
+   "asset": {
+    "file": "lehman-detail.jpg"
+   },
+   "credit": "Wikimedia Commons contributor",
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E37_15",
+   "start": 218.0,
+   "end": 228.34,
+   "duration_s": 10.34,
+   "narration": {
+    "cue_id": "E37_036",
+    "cue_ids": [
+     "E37_036",
+     "E37_037"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "chart": {
+     "axis": {
+      "from": "2008-01",
+      "to": "2009-06"
+     },
+     "events": [
+      {
+       "from": "2008-12",
+       "to": "2009-01",
+       "label": "CONFESSED TO SONS",
+       "cue": "E37_036",
+       "anchor": "confessed to his sons",
+       "anchor_onset_s": 1.275,
+       "sync": {
+        "cue": "E37_036",
+        "word": "confessed to his sons",
+        "onset_s": 1.275
+       },
+       "reveal": [
+        1.275,
+        2.88
+       ]
+      },
+      {
+       "from": "2008-12",
+       "to": "2009-01",
+       "label": "MARK AND ANDREW",
+       "cue": "E37_036",
+       "anchor": "Mark and Andrew",
+       "anchor_onset_s": 2.535,
+       "sync": {
+        "cue": "E37_036",
+        "word": "Mark and Andrew",
+        "onset_s": 2.535
+       },
+       "reveal": [
+        2.535,
+        4.13
+       ]
+      },
+      {
+       "from": "2008-12",
+       "to": "2009-01",
+       "label": "FEDERAL BUREAU ARREST",
+       "cue": "E37_037",
+       "anchor": "Federal Bureau of Investigation",
+       "anchor_onset_s": 6.975,
+       "sync": {
+        "cue": "E37_037",
+        "word": "Federal Bureau of Investigation",
+        "onset_s": 6.975
+       },
+       "reveal": [
+        6.975,
+        8.57
+       ]
+      },
+      {
+       "from": "2008-12",
+       "to": "2009-01",
+       "label": "ARRESTED THEIR FATHER",
+       "cue": "E37_037",
+       "anchor": "arrested their father",
+       "anchor_onset_s": 8.235,
+       "sync": {
+        "cue": "E37_037",
+        "word": "arrested their father",
+        "onset_s": 8.235
+       },
+       "reveal": [
+        8.235,
+        9.83
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 10.34
+    },
+    "source": "December 2008",
+    "title": {
+     "text": "CONFESSION, THEN ARREST",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.34
+    }
+   }
+  },
+  {
+   "shot_id": "E37_16",
+   "start": 228.34,
+   "end": 244.06,
+   "duration_s": 15.72,
+   "narration": {
+    "cue_id": "E37_038",
+    "cue_ids": [
+     "E37_038",
+     "E37_039",
+     "E37_040"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "BILLION DOLLARS \u00b7 PAPER",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 15.72
+    },
+    "value": {
+     "text": "$64.8B",
+     "claim": "C01",
+     "reveal": [
+      13.755,
+      13.96
+     ],
+     "out": 15.72,
+     "sync": {
+      "cue": "E37_040",
+      "word": "sixty-four"
+     }
+    },
+    "label": {
+     "text": "BILLION DOLLARS \u00b7 PAPER",
+     "reveal": [
+      13.755,
+      13.96
+     ],
+     "out": 15.72
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E37_17",
+   "start": 244.06,
+   "end": 254.56,
+   "duration_s": 10.5,
+   "narration": {
+    "cue_id": "E37_041",
+    "cue_ids": [
+     "E37_041",
+     "E37_042"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "LOST IN TOTAL",
+      "value": 20,
+      "valueText": "OVER $20B",
+      "claim": "C03"
+     },
+     "after": {
+      "label": "FILED CLAIMS",
+      "value": 17.5,
+      "valueText": "$17.5B",
+      "claim": "C04"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.5
+    },
+    "source": "Trustee accounting \u00b7 $ billions",
+    "title": {
+     "text": "REAL PRINCIPAL",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.5
+    }
+   }
+  },
+  {
+   "shot_id": "E37_18",
+   "start": 254.56,
+   "end": 267.51,
+   "duration_s": 12.95,
+   "narration": {
+    "cue_id": "E37_043",
+    "cue_ids": [
+     "E37_043",
+     "E37_044"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "INVENTED GAP",
+      "value": 40,
+      "valueText": ">$40B",
+      "claim": "C20"
+     },
+     "after": {
+      "label": "REAL PRINCIPAL",
+      "value": 20,
+      "valueText": "$20B",
+      "claim": "C03"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 12.95
+    },
+    "source": "Paper gap vs principal \u00b7 $ billions",
+    "title": {
+     "text": "INVENTED VS REAL",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.95
+    }
+   }
+  },
+  {
+   "shot_id": "E37_19",
+   "start": 267.51,
+   "end": 280.77,
+   "duration_s": 13.26,
+   "narration": {
+    "cue_id": "E37_045",
+    "cue_ids": [
+     "E37_045",
+     "E37_046"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "claims meant cash in minus cash out, not statement balances.",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 13.26
+    },
+    "attribution": {
+     "text": "TRUSTEE IRVING PICARD",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 13.26
+    }
+   },
+   "asset_id": "courthouse-detail",
+   "asset": {
+    "file": "courthouse-detail.jpg"
+   },
+   "credit": "Wikimedia Commons contributor"
+  },
+  {
+   "shot_id": "E37_20",
+   "start": 280.77,
+   "end": 292.58,
+   "duration_s": 11.81,
+   "narration": {
+    "cue_id": "E37_047",
+    "cue_ids": [
+     "E37_047",
+     "E37_048"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "THE CLAWBACK",
+     "subline": "MOYNIHAN COURTHOUSE \u00b7 PHOTO 2012",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.81
+    }
+   },
+   "asset_id": "courthouse",
+   "asset": {
+    "file": "courthouse.jpg"
+   },
+   "credit": "Wikimedia Commons contributor"
+  },
+  {
+   "shot_id": "E37_21",
+   "start": 292.58,
+   "end": 303.3,
+   "duration_s": 10.72,
+   "narration": {
+    "cue_id": "E37_049",
+    "cue_ids": [
+     "E37_049",
+     "E37_050"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "MARKOPOLOS WARNED THE SEC",
+     "subline": "SEC HEADQUARTERS \u00b7 PHOTO 2009",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 10.72
+    }
+   },
+   "asset_id": "sec-hq",
+   "asset": {
+    "file": "sec-hq.jpg"
+   },
+   "credit": "Wikimedia Commons contributor",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "right"
+   }
+  },
+  {
+   "shot_id": "E37_22",
+   "start": 303.3,
+   "end": 319.6,
+   "duration_s": 16.3,
+   "narration": {
+    "cue_id": "E37_051",
+    "cue_ids": [
+     "E37_051",
+     "E37_052",
+     "E37_053"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "chart": {
+     "axis": {
+      "from": "2000-01",
+      "to": "2002-06"
+     },
+     "events": [
+      {
+       "from": "2000-05",
+       "to": "2000-06",
+       "label": "EIGHT PAGE COMPLAINT",
+       "cue": "E37_051",
+       "anchor": "eight-page complaint",
+       "anchor_onset_s": 0.1,
+       "sync": {
+        "cue": "E37_051",
+        "word": "eight-page complaint",
+        "onset_s": 0.1
+       },
+       "reveal": [
+        0.1,
+        1.7
+       ]
+      },
+      {
+       "from": "2000-05",
+       "to": "2000-06",
+       "label": "POSSIBILITIES OFFERED",
+       "cue": "E37_051",
+       "anchor": "offered two possibilities",
+       "anchor_onset_s": 0.94,
+       "sync": {
+        "cue": "E37_051",
+        "word": "offered two possibilities",
+        "onset_s": 0.94
+       },
+       "reveal": [
+        0.94,
+        2.54
+       ]
+      },
+      {
+       "from": "2000-05",
+       "to": "2000-06",
+       "label": "OR A PONZI SCHEME",
+       "cue": "E37_051",
+       "anchor": "or it was a Ponzi scheme",
+       "anchor_onset_s": 4.08,
+       "sync": {
+        "cue": "E37_051",
+        "word": "or it was a Ponzi scheme",
+        "onset_s": 4.08
+       },
+       "reveal": [
+        4.08,
+        5.68
+       ]
+      },
+      {
+       "from": "2001-01",
+       "to": "2002-01",
+       "label": "MADOFF HAD THREE",
+       "cue": "E37_052",
+       "anchor": "Madoff had three",
+       "anchor_onset_s": 7.34,
+       "sync": {
+        "cue": "E37_052",
+        "word": "Madoff had three",
+        "onset_s": 7.34
+       },
+       "reveal": [
+        7.34,
+        8.94
+       ]
+      },
+      {
+       "from": "2001-01",
+       "to": "2002-01",
+       "label": "DOWN MONTHS COMPARED",
+       "cue": "E37_052",
+       "anchor": "three down months",
+       "anchor_onset_s": 7.86,
+       "sync": {
+        "cue": "E37_052",
+        "word": "three down months",
+        "onset_s": 7.86
+       },
+       "reveal": [
+        7.86,
+        9.46
+       ]
+      },
+      {
+       "from": "2001-01",
+       "to": "2002-01",
+       "label": "WORST MONTH DOWN",
+       "cue": "E37_053",
+       "anchor": "worst month was down",
+       "anchor_onset_s": 11.3,
+       "sync": {
+        "cue": "E37_053",
+        "word": "worst month was down",
+        "onset_s": 11.3
+       },
+       "reveal": [
+        11.3,
+        12.9
+       ]
+      },
+      {
+       "from": "2001-01",
+       "to": "2002-01",
+       "label": "FOURTEEN POINT FIVE",
+       "cue": "E37_053",
+       "anchor": "fourteen point five",
+       "anchor_onset_s": 14.74,
+       "sync": {
+        "cue": "E37_053",
+        "word": "fourteen point five",
+        "onset_s": 14.74
+       },
+       "reveal": [
+        14.74,
+        16.34
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 16.3
+    },
+    "source": "Markopolos complaints",
+    "title": {
+     "text": "THE WARNINGS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 16.3
+    }
+   }
+  },
+  {
+   "shot_id": "E37_23",
+   "start": 319.6,
+   "end": 330.52,
+   "duration_s": 10.92,
+   "narration": {
+    "cue_id": "E37_054",
+    "cue_ids": [
+     "E37_054",
+     "E37_055"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "The options Madoff claimed to trade did not exist in enough volume.",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 10.92
+    },
+    "attribution": {
+     "text": "MARKOPOLOS \u00b7 THE SIMPLEST PROOF",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 10.92
+    }
+   },
+   "asset_id": "sec-detail",
+   "asset": {
+    "file": "sec-detail.jpg"
+   },
+   "credit": "Wikimedia Commons contributor"
+  },
+  {
+   "shot_id": "E37_24",
+   "start": 330.52,
+   "end": 341.0,
+   "duration_s": 10.48,
+   "narration": {
+    "cue_id": "E37_056",
+    "cue_ids": [
+     "E37_056",
+     "E37_057"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "HOUSE HEARING \u00b7 MADOFF PONZI SCHEME 2009",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.48
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 2.4467,
+    "passage": {
+     "lines": [
+      0,
+      1
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "6e4c024646eea7f76879d7b97b5980780b697dc5693b1e04146c56c8b6c8c29a",
+     "passage": [
+      0,
+      1
+     ],
+     "view": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "lines": [
+      [
+       0.2065,
+       0.055,
+       0.7942,
+       0.1942
+      ],
+      [
+       0.2858,
+       0.1942,
+       0.7149,
+       0.3316
+      ]
+     ],
+     "rect": [
+      0.2065,
+      0.055,
+      0.7942,
+      0.3316
+     ]
+    }
+   },
+   "asset_id": "e37-doc-hearing-title",
+   "asset": {
+    "file": "e37-doc-hearing-title.jpg"
+   },
+   "credit": "U.S. House of Representatives"
+  },
+  {
+   "shot_id": "E37_25",
+   "start": 341.0,
+   "end": 346.76,
+   "duration_s": 5.76,
+   "narration": {
+    "cue_id": "E37_058",
+    "cue_ids": [
+     "E37_058"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "6 COMPLAINTS",
+     "subline": "SEC OIG-509 COVER \u00b7 2009",
+     "claim": "C17",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.76
+    },
+    "band_none": "report cover shown as document identity; DocPage bands are on the hearing title and OIG findings excerpts"
+   },
+   "asset_id": "oig-cover-001",
+   "asset": {
+    "file": "oig-cover-001.jpg"
+   },
+   "credit": "SEC Office of Investigations"
+  },
+  {
+   "shot_id": "E37_26",
+   "start": 346.76,
+   "end": 353.16,
+   "duration_s": 6.4,
+   "narration": {
+    "cue_id": "E37_059",
+    "cue_ids": [
+     "E37_059"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "NEVER VERIFIED",
+     "subline": "OIG-509 FINDINGS PAGE \u00b7 2009",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.4
+    },
+    "band_none": "findings page shown full; the banded DocPage excerpt of this page follows"
+   },
+   "asset_id": "oig-findings-043",
+   "asset": {
+    "file": "oig-findings-043.jpg"
+   },
+   "credit": "SEC Office of Investigations"
+  },
+  {
+   "shot_id": "E37_27",
+   "start": 353.16,
+   "end": 369.78,
+   "duration_s": 16.62,
+   "narration": {
+    "cue_id": "E37_060",
+    "cue_ids": [
+     "E37_060",
+     "E37_061",
+     "E37_062"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "SEC OIG-509 \u00b7 DTC FINDINGS 2009",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 16.62
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 2.4537,
+    "passage": {
+     "lines": [
+      10,
+      13
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "36ae0ebdab488a2082b611b2ba615ae848963ddc0f80496a7844dedc0aa9e346",
+     "passage": [
+      10,
+      13
+     ],
+     "view": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "lines": [
+      [
+       0.0699,
+       0.612,
+       0.8884,
+       0.6763
+      ],
+      [
+       0.0705,
+       0.6763,
+       0.8816,
+       0.74
+      ],
+      [
+       0.0705,
+       0.74,
+       0.8681,
+       0.8029
+      ],
+      [
+       0.0705,
+       0.8029,
+       0.9036,
+       0.9461
+      ]
+     ],
+     "rect": [
+      0.0699,
+      0.612,
+      0.9036,
+      0.9461
+     ]
+    }
+   },
+   "asset_id": "e37-doc-oig-dtc",
+   "asset": {
+    "file": "e37-doc-oig-dtc.jpg"
+   },
+   "credit": "SEC Office of Investigations"
+  },
+  {
+   "shot_id": "E37_28",
+   "start": 369.78,
+   "end": 380.56,
+   "duration_s": 10.78,
+   "narration": {
+    "cue_id": "E37_063",
+    "cue_ids": [
+     "E37_063",
+     "E37_064"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "NO FOLLOW-UP",
+     "subline": "SEC MUI CLOSING FORM \u00b7 2001",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.78
+    },
+    "band_none": "closing form shown as document identity; DocPage bands are on the hearing title and OIG findings excerpts"
+   },
+   "asset_id": "mui-closing",
+   "asset": {
+    "file": "mui-closing.jpg"
+   },
+   "credit": "U.S. Securities and Exchange Commission"
+  },
+  {
+   "shot_id": "E37_29",
+   "start": 380.56,
+   "end": 390.38,
+   "duration_s": 9.82,
+   "narration": {
+    "cue_id": "E37_065",
+    "cue_ids": [
+     "E37_065",
+     "E37_066"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "NOT ALONE",
+     "subline": "LIPSTICK BUILDING \u00b7 PHOTO 2015",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 9.82
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 5.89,
+       "scale": 1.18,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 9.72,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "lipstick-building",
+   "asset": {
+    "file": "lipstick-building.jpg"
+   },
+   "credit": "Wikimedia Commons contributor",
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E37_30",
+   "start": 390.38,
+   "end": 405.1,
+   "duration_s": 14.72,
+   "narration": {
+    "cue_id": "E37_067",
+    "cue_ids": [
+     "E37_067",
+     "E37_068",
+     "E37_069"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "chart": {
+     "axis": {
+      "from": "2009-01",
+      "to": "2016-01"
+     },
+     "events": [
+      {
+       "from": "2009-08",
+       "to": "2009-09",
+       "label": "PLEADED GUILTY",
+       "cue": "E37_067",
+       "anchor": "pleaded guilty",
+       "anchor_onset_s": 2.058,
+       "sync": {
+        "cue": "E37_067",
+        "word": "pleaded guilty",
+        "onset_s": 2.058
+       },
+       "reveal": [
+        2.058,
+        3.66
+       ]
+      },
+      {
+       "from": "2015-05",
+       "to": "2015-06",
+       "label": "DIED OF CANCER",
+       "cue": "E37_068",
+       "anchor": "died of cancer",
+       "anchor_onset_s": 5.398,
+       "sync": {
+        "cue": "E37_068",
+        "word": "died of cancer",
+        "onset_s": 5.398
+       },
+       "reveal": [
+        5.398,
+        7.0
+       ]
+      },
+      {
+       "from": "2014-03",
+       "to": "2014-04",
+       "label": "FIVE EMPLOYEES",
+       "cue": "E37_069",
+       "anchor": "Five back-office employees",
+       "anchor_onset_s": 8.498,
+       "sync": {
+        "cue": "E37_069",
+        "word": "Five back-office employees",
+        "onset_s": 8.498
+       },
+       "reveal": [
+        8.498,
+        10.1
+       ]
+      },
+      {
+       "from": "2014-03",
+       "to": "2014-04",
+       "label": "CONVICTED AT TRIAL",
+       "cue": "E37_069",
+       "anchor": "convicted at trial",
+       "anchor_onset_s": 10.238,
+       "sync": {
+        "cue": "E37_069",
+        "word": "convicted at trial",
+        "onset_s": 10.238
+       },
+       "reveal": [
+        10.238,
+        11.84
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 14.72
+    },
+    "source": "Court record",
+    "title": {
+     "text": "THE INNER CIRCLE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 14.72
+    }
+   }
+  },
+  {
+   "shot_id": "E37_31",
+   "start": 405.1,
+   "end": 423.62,
+   "duration_s": 18.52,
+   "narration": {
+    "cue_id": "E37_070",
+    "cue_ids": [
+     "E37_070",
+     "E37_071",
+     "E37_072"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "who built the fake statement systems",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 18.52
+    },
+    "attribution": {
+     "text": "THE PROGRAMMERS \u00b7 CONVICTED",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 18.52
+    },
+    "band_none": "MUI form detail as dimmed quote backing; DocPage bands are on the hearing title and OIG findings excerpts"
+   },
+   "asset_id": "mui-detail",
+   "asset": {
+    "file": "mui-detail.jpg"
+   },
+   "credit": "U.S. Securities and Exchange Commission"
+  },
+  {
+   "shot_id": "E37_32",
+   "start": 423.62,
+   "end": 439.44,
+   "duration_s": 15.82,
+   "narration": {
+    "cue_id": "E37_073",
+    "cue_ids": [
+     "E37_073",
+     "E37_074",
+     "E37_075"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "WHO PAID",
+     "groups": [
+      {
+       "text": "WHO PAID",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.5
+     ],
+     "out": 15.82,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "WHO PAID",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "AUDITOR NEVER AUDITED",
+       "sub": "PROSECUTORS SAID",
+       "icon": "bank"
+      },
+      {
+       "text": "HOME DETENTION",
+       "sub": "NOT PRISON",
+       "icon": "bank"
+      },
+      {
+       "text": "SONS NEVER CHARGED",
+       "sub": "THEY REPORTED HIM",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      2.777,
+      8.277,
+      14.057
+     ],
+     "step_anchors": [
+      {
+       "cue": "E37_073",
+       "word": "audited",
+       "onset_s": 2.777
+      },
+      {
+       "cue": "E37_074",
+       "word": "home",
+       "onset_s": 8.277
+      },
+      {
+       "cue": "E37_075",
+       "word": "charged",
+       "onset_s": 14.057
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 8.277
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 14.057
+      }
+     ],
+     "out": 15.82
+    }
+   },
+   "asset_id": "sec-flags",
+   "asset": {
+    "file": "sec-flags.jpg"
+   },
+   "credit": "Wikimedia Commons contributor"
+  },
+  {
+   "shot_id": "E37_33",
+   "start": 439.44,
+   "end": 449.76,
+   "duration_s": 10.32,
+   "narration": {
+    "cue_id": "E37_076",
+    "cue_ids": [
+     "E37_076",
+     "E37_077"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "YEARS \u00b7 THE MAXIMUM",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.32
+    },
+    "value": {
+     "text": "150",
+     "claim": "C16",
+     "reveal": [
+      7.157,
+      7.36
+     ],
+     "out": 10.32,
+     "sync": {
+      "cue": "E37_077",
+      "word": "fifty"
+     }
+    },
+    "label": {
+     "text": "YEARS \u00b7 THE MAXIMUM",
+     "reveal": [
+      7.797,
+      8.0
+     ],
+     "out": 10.32
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E37_34",
+   "start": 449.76,
+   "end": 467.26,
+   "duration_s": 17.5,
+   "narration": {
+    "cue_id": "E37_078",
+    "cue_ids": [
+     "E37_078",
+     "E37_079",
+     "E37_080"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "DISCIPLINED \u00b7 NONE FIRED",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 17.5
+    },
+    "value": {
+     "text": "8",
+     "claim": "C18",
+     "reveal": [
+      11.497,
+      11.7
+     ],
+     "out": 17.5,
+     "sync": {
+      "cue": "E37_080",
+      "word": "eight"
+     }
+    },
+    "label": {
+     "text": "DISCIPLINED \u00b7 NONE FIRED",
+     "reveal": [
+      11.837,
+      12.04
+     ],
+     "out": 17.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E37_35",
+   "start": 467.26,
+   "end": 476.96,
+   "duration_s": 9.7,
+   "narration": {
+    "cue_id": "E37_081",
+    "cue_ids": [
+     "E37_081",
+     "E37_082"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "The recovery, though, became the story nobody expected",
+     "zone": "lower",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 9.7
+    },
+    "attribution": {
+     "text": "DECEMBER 2008",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 9.7
+    }
+   },
+   "asset_id": "courthouse-detail2",
+   "asset": {
+    "file": "courthouse-detail2.jpg"
+   },
+   "credit": "Wikimedia Commons contributor",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E37_36",
+   "start": 476.96,
+   "end": 483.88,
+   "duration_s": 6.92,
+   "narration": {
+    "cue_id": "E37_083",
+    "cue_ids": [
+     "E37_083"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "PICOWER ESTATE",
+      "value": 7.2,
+      "valueText": "OVER $7.2B",
+      "claim": "C07"
+     },
+     "after": {
+      "label": "PICARD FUND",
+      "value": 5,
+      "valueText": "$5B",
+      "claim": "C08"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.92
+    },
+    "source": "Picower estate \u00b7 $ billions",
+    "title": {
+     "text": "FORFEITURE TO FUND",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.92
+    }
+   }
+  },
+  {
+   "shot_id": "E37_37",
+   "start": 483.88,
+   "end": 487.5,
+   "duration_s": 3.62,
+   "narration": {
+    "cue_id": "E37_084",
+    "cue_ids": [
+     "E37_084"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "SETTLEMENT FUND",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 3.62
+    },
+    "value": {
+     "text": "$5B",
+     "claim": "C08",
+     "reveal": [
+      1.597,
+      1.8
+     ],
+     "out": 3.62,
+     "sync": {
+      "cue": "E37_084",
+      "word": "fund"
+     }
+    },
+    "label": {
+     "text": "SETTLEMENT FUND",
+     "reveal": [
+      1.597,
+      1.8
+     ],
+     "out": 3.62
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E37_38",
+   "start": 487.5,
+   "end": 493.74,
+   "duration_s": 6.24,
+   "narration": {
+    "cue_id": "E37_085",
+    "cue_ids": [
+     "E37_085"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "BILLION \u00b7 DEFERRED PROSECUTION",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.24
+    },
+    "value": {
+     "text": "$1.7B",
+     "claim": "C09",
+     "reveal": [
+      3.217,
+      3.42
+     ],
+     "out": 6.24,
+     "sync": {
+      "cue": "E37_085",
+      "word": "seven"
+     }
+    },
+    "label": {
+     "text": "BILLION \u00b7 DEFERRED PROSECUTION",
+     "reveal": [
+      3.217,
+      3.42
+     ],
+     "out": 6.24
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E37_39",
+   "start": 493.74,
+   "end": 511.98,
+   "duration_s": 18.24,
+   "narration": {
+    "cue_id": "E37_086",
+    "cue_ids": [
+     "E37_086",
+     "E37_087",
+     "E37_088"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "PICARD RECOVERED",
+      "value": 15.5,
+      "valueText": "$15.5B",
+      "claim": "C05"
+     },
+     "after": {
+      "label": "JUSTICE FUND PAID",
+      "value": 4.3,
+      "valueText": "OVER $4.3B",
+      "claim": "C10"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 18.24
+    },
+    "source": "Recovered vs paid \u00b7 $ billions",
+    "title": {
+     "text": "TWO RECOVERY FUNDS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 18.24
+    }
+   }
+  },
+  {
+   "shot_id": "E37_40",
+   "start": 511.98,
+   "end": 526.05,
+   "duration_s": 14.07,
+   "narration": {
+    "cue_id": "E37_089",
+    "cue_ids": [
+     "E37_089",
+     "E37_090",
+     "E37_091"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "INDIRECT VICTIMS",
+      "value": 93.7,
+      "valueText": "93.7%",
+      "claim": "C12"
+     },
+     "after": {
+      "label": "DIRECT VICTIMS",
+      "value": 72.8,
+      "valueText": "72.8%",
+      "claim": "C06"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 14.07
+    },
+    "source": "Different denominators \u00b7 %",
+    "title": {
+     "text": "DIFFERENT GROUPS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 14.07
+    }
+   }
+  },
+  {
+   "shot_id": "E37_41",
+   "start": 526.05,
+   "end": 536.96,
+   "duration_s": 10.91,
+   "narration": {
+    "cue_id": "E37_092",
+    "cue_ids": [
+     "E37_092",
+     "E37_093"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "the paper fortune was fake, but the real cash had left a trail.",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 10.91
+    },
+    "attribution": {
+     "text": "WHY RECOVERY WORKED",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 10.91
+    },
+    "band_none": "findings paragraph detail as dimmed quote backing; the banded DocPage excerpt is E37_27"
+   },
+   "asset_id": "findings-detail",
+   "asset": {
+    "file": "findings-detail.jpg"
+   },
+   "credit": "SEC Office of Investigations"
+  },
+  {
+   "shot_id": "E37_42",
+   "start": 536.96,
+   "end": 544.29,
+   "duration_s": 7.33,
+   "narration": {
+    "cue_id": "E37_094",
+    "cue_ids": [
+     "E37_094"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "DIED IN FEDERAL PRISON",
+     "subline": "FMC BUTNER \u00b7 BOP PHOTO",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.33
+    }
+   },
+   "asset_id": "butner",
+   "asset": {
+    "file": "butner.jpg"
+   },
+   "credit": "U.S. Government"
+  },
+  {
+   "shot_id": "E37_43",
+   "start": 544.29,
+   "end": 552.13,
+   "duration_s": 7.84,
+   "narration": {
+    "cue_id": "E37_095",
+    "cue_ids": [
+     "E37_095"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "PAPER MIRAGE",
+      "value": 64.8,
+      "valueText": "$64.8B",
+      "claim": "C01"
+     },
+     "after": {
+      "label": "REAL PRINCIPAL",
+      "value": 20,
+      "valueText": "$20B",
+      "claim": "C03"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.84
+    },
+    "source": "Paper vs principal \u00b7 $ billions",
+    "title": {
+     "text": "MIRAGE VS REAL",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.84
+    }
+   }
+  },
+  {
+   "shot_id": "E37_44",
+   "start": 552.13,
+   "end": 562.5,
+   "duration_s": 10.37,
+   "narration": {
+    "cue_id": "E37_096",
+    "cue_ids": [
+     "E37_096"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "steady, secret, unverifiable returns are not investing. They are a warning.",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 10.37
+    },
+    "attribution": {
+     "text": "THE LESSON",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 10.37
+    }
+   },
+   "asset_id": "butner-detail",
+   "asset": {
+    "file": "butner-detail.jpg"
+   },
+   "credit": "U.S. Government"
+  },
+  {
+   "shot_id": "E37_45",
+   "start": 562.5,
+   "end": 567.5,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "FTX",
+     "subline": "TIME AND LEDGER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.0
+    }
+   },
+   "asset_id": null
+  }
+ ]
+}

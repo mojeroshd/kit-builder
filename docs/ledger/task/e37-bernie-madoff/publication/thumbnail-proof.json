@@ -1,0 +1,23 @@
+{
+ "schema": "timeledger.thumbnail-proof.v1",
+ "producer": "interim typeset (not Flow)",
+ "image_file": "thumbnail.jpg",
+ "image_sha256": "b0930f295004dfa8d8326fa4dac9340df98f9b079bc73afa8854a802336f3a3f",
+ "format": "JPEG",
+ "width": 1280,
+ "height": 720,
+ "bytes": 187270,
+ "prompt": "YouTube Thumbnail (interim): typeset '$65B NEVER EXISTED' over pool image madoff-mugshot.jpg (Bernard Madoff mugshot, DOJ 2009, public domain); not a Flow generation, Flow Nano Banana 3 x4 still to produce before publishing",
+ "title": "Bernie Madoff: The $65 Billion That Never Existed",
+ "thumbnail_text": "$65B NEVER EXISTED",
+ "mobile_previews": {
+  "320x180": {
+   "file": "thumbnail-preview-320x180.png",
+   "sha256": "4bf361c1e1e0f23f69d54f648776b391d06e208a30c809d56c9c8f54211b651f"
+  },
+  "160x90": {
+   "file": "thumbnail-preview-160x90.png",
+   "sha256": "b9c980b02074a6929de48d69375d329395ff7469e01597dd4ea81dd58b0181ea"
+  }
+ }
+}
