@@ -278,6 +278,7 @@ Data-to-template map — which data goes to which template:
 | shares of one whole | ShareDonut2 |
 | an x-of-100 proportion in units | UnitGrid2 |
 | money moving between named parties | MoneyFlow2 |
+| who paid, who profited, who bore the cost — the episode's running account | HeroObject `ledger` (one `ledger_id`, cumulative `stage`s) |
 | a total built up or drawn down step by step | WaterfallChart2 |
 | how a period or total splits over time | TimeBreakdown2 |
 | two magnitudes compared as areas | AreaCompare |

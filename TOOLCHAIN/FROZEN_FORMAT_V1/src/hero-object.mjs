@@ -48,9 +48,13 @@ const PROP_KEYS = new Set(['source', 'title', 'chart', 'focal', 'camera', 'band_
 const CS_KEYS = new Set(['kind', 'reveal', 'out', 'member', 'stages', 'crack_at']);
 const MEMBER_KEYS = new Set(['label', 'profile']);
 const STAGE_KEYS = new Set(['phase', 'at', 'label', 'value', 'valueText', 'claim']);
-const LEDGER_KEYS = new Set(['kind', 'reveal', 'out', 'accounts', 'entries']);
+const LEDGER_KEYS = new Set(['kind', 'reveal', 'out', 'accounts', 'entries', 'ledger_id', 'stage']);
 const ACCOUNT_KEYS = new Set(['label']);
-const ENTRY_KEYS = new Set(['at', 'from', 'to', 'label', 'value', 'valueText', 'claim']);
+const ENTRY_KEYS = new Set(['at', 'from', 'to', 'label', 'value', 'valueText', 'claim', 'carried']);
+// An amount no source states is written as this word, never
+// estimated: the row and its flow still paint, the amount cell
+// reads "unknown" (muted), and no value or claim rides it.
+export const LEDGER_UNKNOWN = 'unknown';
 
 // Beat ramp: how long one stage / entry takes to play out,
 // clipped by the next beat (and by the reveal end for the last).
@@ -305,17 +309,41 @@ export function createHeroObjectBuilder({ measureText, LimitError, chartLabel })
     if (!Array.isArray(ents) || ents.length < L.min_entries || ents.length > L.max_entries) {
       fail(shot, `ledger needs ${L.min_entries}..${L.max_entries} entries`);
     }
+    // Growing across the episode (owner 2026-12-30): a ledger
+    // with ledger_id + stage is one appearance of the episode's
+    // recurring hero object; entries carried from an earlier
+    // stage stand from the first frame (carried: true, no `at`),
+    // the stage's new entries play on their beats. The
+    // validator proves the stages cumulative across shots.
+    const staged = chart.ledger_id !== undefined || chart.stage !== undefined;
+    if (staged) {
+      if (typeof chart.ledger_id !== 'string' || !chart.ledger_id.trim()) fail(shot, 'ledger_id must be a non-empty string (the hero object\'s identity across the episode)');
+      if (!Number.isInteger(chart.stage) || chart.stage < 1) fail(shot, 'stage must be an integer >= 1 (declared with ledger_id)');
+    }
     ents.forEach((e, i) => {
       strict(shot, e, ENTRY_KEYS, `entry ${i}`);
+      if (e.carried !== undefined) {
+        if (e.carried !== true) fail(shot, `entry ${i} carried must be true when present`);
+        if (!staged) fail(shot, `entry ${i} is carried but the ledger declares no ledger_id/stage`);
+        if (e.at !== undefined) fail(shot, `entry ${i} is carried from an earlier stage — it stands from the first frame and carries no at`);
+      }
       for (const k of ['from', 'to']) {
         if (!Number.isInteger(e[k]) || e[k] < 0 || e[k] >= acc.length) fail(shot, `entry ${i} ${k} must be an account index 0..${acc.length - 1}`);
       }
       if (e.from === e.to) fail(shot, `entry ${i} moves money from an account to itself`);
       reqLabel(shot, e.label, L.label_max_chars, `entry ${i} label`);
+      if (e.valueText === LEDGER_UNKNOWN && e.value === undefined && e.claim === undefined) return;
       boundValue(shot, e, L, `entry ${i}`, true);
       if (!(e.value > 0)) fail(shot, `entry ${i} value must be > 0 (direction is from -> to)`);
     });
-    const bts = beats(shot, ents, rs, re, L, 'entry');
+    const fresh = ents.map((e, i) => [e, i]).filter(([e]) => e.carried !== true);
+    if (!fresh.length) fail(shot, 'every entry is carried — each appearance adds at least one new entry on its beat');
+    const freshBts = beats(shot, fresh.map(([e]) => e), rs, re, L, 'entry');
+    // One beat per ROW (the painter indexes rows, flows and labels
+    // by entry): a carried row is a zero-ramp beat at 0 s — on
+    // screen from the first frame — a new row its declared beat.
+    const bts = ents.map(() => ({ at: 0, ramp: 0, carried: true }));
+    fresh.forEach(([, i], k) => { bts[i] = freshBts[k]; });
 
     const labelSize = L.label_font_px_at_1080 * s;
     const valueSize = L.value_font_px_at_1080 * s;
@@ -363,7 +391,7 @@ export function createHeroObjectBuilder({ measureText, LimitError, chartLabel })
       if (vw > colW - 12 * s) fail(shot, `entry ${i} valueText does not fit its column`);
       const tc = cols[e.to];
       const vx = tc.cx - vw / 2;
-      const vl = chartLabel(e.valueText, vx, ry + (rowH - valH) / 2, vw, 'playfair700', valueSize, CH.gold, 'left', 'value-label');
+      const vl = chartLabel(e.valueText, vx, ry + (rowH - valH) / 2, vw, 'playfair700', valueSize, e.valueText === LEDGER_UNKNOWN ? CH.muted : CH.gold, 'left', 'value-label');
       vl.heroBeat = i;
       labels.push(vl);
       rows.push({ y: r2(ry), h: r2(rowH), rule: r2(ry + rowH) });
@@ -381,6 +409,7 @@ export function createHeroObjectBuilder({ measureText, LimitError, chartLabel })
     });
     return {
       kind: 'ledger', page, edges, cols, ruleY: r2(ruleY), leftX: r2(px + leftW), rows, flows,
+      ...(staged ? { ledgerId: chart.ledger_id, stage: chart.stage } : {}),
       body: { x: r2(px), y: r2(py), w: r2(pw + thick), h: r2(ph + thick) },
       beats: bts.map((b, i) => ({ ...b, entry: i })),
       labels, movers: 2,

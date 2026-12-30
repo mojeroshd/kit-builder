@@ -264,6 +264,7 @@ add('HeroObject', 'stage-labels-max', 'stage labels at max_chars in spaced wides
 add('HeroObject', 'ledger-base', 'Living Ledger kind: 3 accounts, 3 entries', (p) => { p.chart = HERO_LEDGER(); }, 1.6, 'pass', 9);
 add('HeroObject', 'ledger-max', 'Living Ledger at max_accounts and max_entries', (p) => { p.chart = HERO_LEDGER(); p.chart.accounts = [{ label: 'SAVERS' }, { label: 'BANK' }, { label: 'BORROWERS' }, { label: 'TREASURY' }]; p.chart.entries = [0.8, 1.8, 2.8, 3.8, 4.8].map((at, i) => ({ at, from: i % 4, to: (i + 1) % 4, label: `ENTRY ${i + 1}`, value: 10 * (i + 1), valueText: `$${10 * (i + 1)}M`, claim: 'EG' })); }, 1.6, 'pass', 9);
 add('HeroObject', 'ledger-accounts-min', 'Living Ledger at min_accounts and min_entries', (p) => { p.chart = HERO_LEDGER(); p.chart.accounts = p.chart.accounts.slice(0, 2); p.chart.entries = [{ at: 1.0, from: 0, to: 1, label: 'NEW DEPOSITS', value: 5, valueText: '$5B', claim: 'EG' }]; }, 1.6, 'pass', 9);
+add('HeroObject', 'ledger-staged-unknown', 'Living Ledger as stage 1 of a growing hero object (ledger_id + stage) with an amount no source states (unknown, no value/claim)', (p, shot) => { p.chart = HERO_LEDGER(); p.chart.ledger_id = shot.shot_id; p.chart.stage = 1; p.chart.entries[2] = { at: 4.4, from: 2, to: 0, label: 'LOST SAVINGS', valueText: 'unknown' }; }, 1.6, 'pass', 9);
 
 const missing = Object.keys(contracts.templates).filter((t) => !cases.some((c) => c.template === t));
 if (missing.length) throw new Error(`grid does not cover templates: ${missing.join(', ')}`);

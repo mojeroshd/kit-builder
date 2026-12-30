@@ -2503,7 +2503,9 @@ def in_shot_event_beats(shot):
         thresholds): each key `at` whose pose differs from the
         previous key;
       * any word-synced element reveal (an element with `sync`
-        and `reveal`): its reveal start.
+        and `reveal`): its reveal start;
+      * a HeroObject stage or new (not carried) ledger entry:
+        its `at`.
     Parallax, a single-move props.camera (Ken Burns) and
     transitions are continuous motion, not beats."""
     props = shot.get("props") if isinstance(shot, dict) else None
@@ -2539,6 +2541,14 @@ def in_shot_event_beats(shot):
     synced = []
     _synced_reveal_beats(props, synced)
     beats.extend(synced)
+    if shot.get("template") == "HeroObject":
+        # The hero object's stages / new ledger entries play on
+        # their own declared beats (carried rows stand).
+        ch = props.get("chart")
+        if isinstance(ch, dict):
+            for item in (ch.get("stages") or []) + (ch.get("entries") or []):
+                if isinstance(item, dict) and item.get("carried") is not True:
+                    beats.append(_beat_seconds(item.get("at"), props))
     return sorted({round(b, 3) for b in beats
                    if b is not None and 0.0 < b < dur})
 
@@ -2783,6 +2793,71 @@ def check_hero_photo_quality(v, shots, ep_num, pool, assets_dir):
                   f"(owner 2026-12-30, from episode "
                   f"{VISUAL_SPEC_FROM_EPISODE}); find a better scan "
                   f"or rebuild the line in code", check_id=cid)
+
+
+# HERO LEDGER STAGES (owner order 2026-12-30): a HeroObject ledger
+# that declares chart.ledger_id + chart.stage is one appearance of
+# the episode's recurring hero object. Over the shotlist (shot
+# order) the appearances of one ledger_id carry stages 1, 2, 3 ...,
+# keep the same accounts, and are CUMULATIVE: every entry of an
+# earlier appearance is carried unchanged (same from/to/label/
+# amount, marked carried: true, no beat) into each later one;
+# each appearance adds at least one new entry on its own beat (the
+# scene-as-event beat). Amounts stay claim-bound or "unknown"
+# (the template-caps mirror checks each row).
+def _hero_entry_key(e):
+    return (e.get("from"), e.get("to"), e.get("label"),
+            e.get("valueText"), e.get("claim"))
+
+
+def check_hero_ledger_stages(v, shots):
+    cid = 'validator.template_caps_totals'
+    seen = {}
+    for s in shots or []:
+        if not isinstance(s, dict) or s.get("template") != "HeroObject":
+            continue
+        chart = (s.get("props") or {}).get("chart")
+        if not isinstance(chart, dict) or chart.get("kind") != "ledger":
+            continue
+        lid, stage = chart.get("ledger_id"), chart.get("stage")
+        if lid is None and stage is None:
+            continue
+        sid = s.get("shot_id")
+        if not (isinstance(lid, str) and lid.strip()) or not (
+                isinstance(stage, int) and not isinstance(stage, bool)
+                and stage >= 1):
+            v.add(f"{sid}: HeroObject ledger_id (non-empty string) and "
+                  f"stage (integer >= 1) are declared together",
+                  check_id=cid)
+            continue
+        entries = [e for e in chart.get("entries") or []
+                   if isinstance(e, dict)]
+        accounts = [(a or {}).get("label") for a in chart.get("accounts") or []]
+        prev = seen.get(lid)
+        want = prev["stage"] + 1 if prev else 1
+        if stage != want:
+            v.add(f"{sid}: ledger {lid!r} appears at stage {stage}; its "
+                  f"appearances run 1, 2, 3 ... in shot order, so this "
+                  f"one is stage {want}", check_id=cid)
+        if prev and accounts != prev["accounts"]:
+            v.add(f"{sid}: ledger {lid!r} stage {stage} changes the "
+                  f"accounts {prev['accounts']} -> {accounts} — one hero "
+                  f"object keeps its columns", check_id=cid)
+        carried = {_hero_entry_key(e) for e in entries
+                   if e.get("carried") is True}
+        old = prev["entries"] if prev else set()
+        for k in sorted(old - carried, key=str):
+            v.add(f"{sid}: ledger {lid!r} stage {stage} drops or changes "
+                  f"entry {k[2]!r} ({k[3]}) from {prev['shot']} — every "
+                  f"earlier entry is carried unchanged (carried: true)",
+                  check_id=cid)
+        for k in sorted(carried - old, key=str):
+            v.add(f"{sid}: ledger {lid!r} stage {stage} marks entry "
+                  f"{k[2]!r} carried, but no earlier stage wrote it — a "
+                  f"new entry plays on its own beat", check_id=cid)
+        seen[lid] = {"stage": stage, "accounts": accounts,
+                     "entries": {_hero_entry_key(e) for e in entries},
+                     "shot": sid}
 
 
 # Silent EndCard HARD gate (Phase 2 section 5, EndCard part,
@@ -8036,6 +8111,10 @@ def _main_inner(v: Violations) -> int:
         check_visual_pacing(v, shots, _ep_num)
         check_hero_photo_quality(v, shots, _ep_num, pool,
                                  args.assets_dir)
+    with v.check('validator.template_caps_totals'):
+        # Owner 2026-12-30: the HeroObject ledger grows
+        # cumulatively across its staged appearances.
+        check_hero_ledger_stages(v, shots)
     with v.check('validator.motion_checklist'):
         _director = shotlist.get("director_pass")
         if _director is None:
@@ -8948,7 +9027,7 @@ def _main_inner(v: Violations) -> int:
                         _ho_beats(stages, "stage")
                     elif kind == "ledger":
                         for k in chart:
-                            if k not in ("kind", "reveal", "out", "accounts", "entries"):
+                            if k not in ("kind", "reveal", "out", "accounts", "entries", "ledger_id", "stage"):
                                 v.add(f"{sid}: {_ho} ledger undeclared chart key {k!r} (no running balance: every figure is a declared, claim-bound entry)", check_id='validator.template_caps_totals')
                         accounts = chart.get("accounts") or []
                         if not (L["min_accounts"] <= len(accounts) <= L["max_accounts"]):
@@ -8968,10 +9047,23 @@ def _main_inner(v: Violations) -> int:
                             elif idx[0] == idx[1]:
                                 v.add(f"{sid}: {_ho} entry {i} moves money from an account to itself", check_id='validator.template_caps_totals')
                             _str_check(v, sid, e.get("label"), L["label_max_chars"], f"{_ho} entry {i} label")
-                            _ho_value(e, f"entry {i}", True)
+                            if e.get("carried") is not None:
+                                if e.get("carried") is not True:
+                                    v.add(f"{sid}: {_ho} entry {i} carried must be true when present", check_id='validator.template_caps_totals')
+                                if "ledger_id" not in chart:
+                                    v.add(f"{sid}: {_ho} entry {i} is carried but the ledger declares no ledger_id/stage", check_id='validator.template_caps_totals')
+                                if e.get("at") is not None:
+                                    v.add(f"{sid}: {_ho} entry {i} is carried — it stands from the first frame and carries no at", check_id='validator.template_caps_totals')
+                            # An amount no source states is the word
+                            # "unknown" with no value and no claim.
+                            if not (e.get("valueText") == "unknown" and e.get("value") is None and e.get("claim") is None):
+                                _ho_value(e, f"entry {i}", True)
                             if isinstance(e.get("value"), (int, float)) and e["value"] <= 0:
                                 v.add(f"{sid}: {_ho} entry {i} value must be > 0", check_id='validator.template_caps_totals')
-                        _ho_beats(entries, "entry")
+                        _fresh = [e for e in entries if isinstance(e, dict) and e.get("carried") is not True]
+                        if entries and not _fresh:
+                            v.add(f"{sid}: {_ho} every ledger entry is carried — each appearance adds at least one new entry on its beat", check_id='validator.template_caps_totals')
+                        _ho_beats(_fresh, "entry")
                     else:
                         v.add(f"{sid}: {_ho} chart.kind must be cross_section | ledger", check_id='validator.template_caps_totals')
                 elif tpl == "AnimatedLineChart":

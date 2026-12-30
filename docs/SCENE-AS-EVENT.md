@@ -162,3 +162,19 @@ Beats (`stage.at` / `entry.at`) are shot-local seconds inside
 reveal end; the completed object holds >= 1.5 s. A figure carries
 value + valueText + claim together. This channel's primary kind:
 `ledger`.
+
+Growing across the episode (owner order 2026-12-30): the ledger is
+the episode's recurring hero object, the STORY_FORMAT Ledger card
+made visible — accounts such as `PAID` / `PROFITED` /
+`BORE THE COST` and the money flows between them. A ledger that
+declares `chart.ledger_id` + `chart.stage` is one appearance of that
+object (`validate_shotlist.check_hero_ledger_stages`): per
+`ledger_id`, stages run 1, 2, 3 ... in shot order with the same
+accounts, and every earlier entry is carried unchanged into each
+later appearance as `{..., carried: true}` with no `at` — it stands
+from the first frame — while the appearance's new entries (at least
+one) play on their own beats, the scene-as-event beats the pacing
+gate counts. An amount no source states is written `valueText:
+"unknown"` with no value and no claim (muted; its flow still
+paints); every other amount stays value + valueText + claim. Proof
+suite: `tools/hero_ledger_stages_tests.py` (CI).
