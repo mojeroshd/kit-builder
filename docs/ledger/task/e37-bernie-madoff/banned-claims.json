@@ -1,0 +1,24 @@
+{
+ "as_of": "2026-12-30",
+ "episode": "E37",
+ "rule": "banned inaccuracies",
+ "banned": [
+  {
+   "claim": "Madoff stole $65 billion",
+   "use_instead": "$64.8B paper balance, ~$20B principal",
+   "why": "fictitious"
+  },
+  {
+   "claim": "SEC employees were fired",
+   "use_instead": "8 disciplined none fired",
+   "why": "record"
+  },
+  {
+   "claim": "sons were charged",
+   "use_instead": "never criminally charged",
+   "why": "record"
+  }
+ ],
+ "patterns": [],
+ "refutations": []
+}
