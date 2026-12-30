@@ -171,10 +171,8 @@ add(41, 42, "AreaCompare", None, title="REAL PRINCIPAL",
     source="Trustee accounting Dec 2026 · $ billions",
     before=("ABOUT LOST", 20, "$20B", "C03"),
     after=("ALLOWED CLAIMS", 20.3, "$20.3B", "C04"))
-add(43, 44, "AreaCompare", None, title="INVENTED VS REAL",
-    source="Paper gap vs principal · $ billions",
-    before=("INVENTED GAP", 40, ">$40B", "C20"),
-    after=("REAL PRINCIPAL", 20, "$20B", "C03"))
+add(43, 44, "NumberCard2", None, value="$40B", claim="C20",
+    label="MORE THAN · INVENTED", sync=(43, "forty"), caption=True)
 add(45, 46, "QuoteCard", "courthouse-detail.jpg",
     quote="measured claims as cash in minus cash out, not statement balances.",
     attribution="TRUSTEE IRVING PICARD", sync=(45, "cash"), early=True)
@@ -208,22 +206,29 @@ add(63, 64, "PhotoCard", "mui-closing.jpg",
     band_none="closing form shown as document identity; DocPage bands are on the hearing title and OIG findings excerpts")
 add(65, 66, "PhotoCard", "lipstick-building.jpg",
     title="NOT ALONE", sub="LIPSTICK BUILDING · PHOTO 2015")
-add(67, 69, "TimelineChart2", None, title="THE INNER CIRCLE",
+add(67, 69, "TimelineChart2", None, title="DIPASCALI & THE FIVE",
     source="Court record",
     axis=("2009-01", "2016-01"),
     events=[("2009-08", "2009-09", "PLEADED GUILTY", 67, "pleaded", "pleaded guilty"),
             ("2015-05", "2015-06", "DIED OF CANCER", 68, "died", "died of cancer"),
             ("2014-03", "2014-04", "FIVE EMPLOYEES", 69, "Five", "Five back-office employees"),
             ("2014-03", "2014-04", "CONVICTED AT TRIAL", 69, "convicted", "convicted at trial"),
-            ("2014-03", "2014-04", "MANUFACTURING RECORDS", 69, "manufacturing", "manufacturing the false records")])
-add(70, 72, "PhotoCard", "mui-detail.jpg",
-    title="THE PROGRAMMERS", sub="SEC MUI FORM DETAIL · 2001",
-    band_none="MUI form detail as document identity; DocPage bands are on the hearing title and OIG findings excerpts")
+            ("2014-03", "2014-04", "FALSE RECORDS", 69, "manufacturing", "manufacturing the false records")])
+add(70, 72, "SlopeChart2", None, title="SENTENCES · YEARS",
+    source="Court record · years in prison",
+    before_label="SENTENCED", after_label="YEARS",
+    lines=[("BONVENTRE", 10, "10", 10, "10", "C30"),
+           ("BONGIORNO", 6, "6", 6, "6", "C31"),
+           ("CRUPI", 6, "6", 6, "6", "C31"),
+           ("CODERS", 2.5, "2.5", 2.5, "2.5", "C32"),
+           ("PETER", 10, "10", 10, "10", "C33")])
 add(73, 76, "PhotoCard", "sec-detail.jpg",
     title="WHO PAID", sub="SEC HEADQUARTERS · PHOTO 2009")
-add(77, 77, "NumberCard2", None, value="150", claim="C16",
-    label="SENTENCED · YEARS", sync=(77, "fifty"),
-    caption=True)
+add(77, 77, "SlopeChart2", None, title="MADOFF SENTENCE",
+    source="Court record · years in prison",
+    before_label="SENTENCED", after_label="YEARS",
+    lines=[("MADOFF", 150, "150", 150, "150", "C16"),
+           ("MAXIMUM", 150, "150", 150, "150", "C16")])
 add(78, 79, "PhotoCard", "courthouse-detail2.jpg",
     title="VICTIMS SPOKE", sub="MOYNIHAN COURTHOUSE · PHOTO 2012")
 add(80, 80, "NumberCard2", None, value="8", claim="C18",
@@ -231,17 +236,12 @@ add(80, 80, "NumberCard2", None, value="8", claim="C18",
     caption=True)
 add(81, 82, "PhotoCard", "courthouse-detail4.jpg",
     title="THE RECOVERY", sub="MOYNIHAN COURTHOUSE · PHOTO 2012")
-add(83, 83, "WaterfallChart2", None, title="FORFEITURE TO FUND",
-    source="Picower estate · $ billions",
-    start=("ESTATE", 7.2, "OVER $7.2B", "C07"),
-    steps=[("PICARD", -5, "-$5B", "C24")],
-    total=("JUSTICE", 2.2, "$2.2B", "C23"))
-add(84, 84, "NumberCard2", None, value="$5B", claim="C08",
-    label="PICARD SETTLEMENT FUND", sync=(84, "fund"),
-    caption=True)
-add(85, 85, "QuoteCard", None,
-    quote="forfeited one point seven billion dollars to that Justice Department fund",
-    attribution="JPMORGAN", sync=(85, "forfeited"), early=True)
+add(83, 84, "AreaCompare", None, title="PICOWER ESTATE SPLIT",
+    source="Estate forfeiture over $7.2B · $ billions",
+    before=("PICARD FUND", 5, "$5B", "C08"),
+    after=("JUSTICE FUND", 2.2, "$2.2B", "C23"))
+add(85, 85, "NumberCard2", None, value="$1.7B", claim="C09",
+    label="ONE POINT SEVEN", sync=(85, "seven"), caption=True)
 add(86, 88, "AreaCompare", None, title="SEPARATE FUNDS · DO NOT ADD",
     source="Picard recovered/agreed vs Justice paid · $ billions",
     before=("PICARD RECOVERED", 15.5, "$15.5B", "C05"),
@@ -250,22 +250,22 @@ add(89, 91, "AreaCompare", None, title="DIFFERENT GROUPS",
     source="Different denominators · %",
     before=("PICARD ACCOUNTS", 72.8, "72.8%", "C06"),
     after=("JUSTICE RECIPIENTS", 93.7, "93.7%", "C12"))
-add(92, 93, "PhotoCard", "findings-detail.jpg",
-    title="WHY RECOVERY WORKED", sub="OIG-509 FINDINGS DETAIL · 2009",
-    band_none="findings paragraph detail as document identity; the banded DocPage excerpt is in this episode")
+add(92, 93, "KineticStatement", None,
+    statement="WHY IT WORKED", layout="chain",
+    nodes=[("RECOVERING", "MOST PRINCIPAL"),
+           ("PAPER FORTUNE", "FAKE"),
+           ("REAL CASH", "LEFT A TRAIL")],
+    anchors=[(92, "recovering"), (93, "paper"), (93, "cash")],
+    title="WHY RECOVERY WORKED")
 add(94, 94, "PhotoCard", "butner.jpg",
     title="DIED IN FEDERAL PRISON", sub="FMC BUTNER · BOP PHOTO")
 add(95, 95, "AreaCompare", None, title="MIRAGE VS REAL",
     source="Paper vs principal · $ billions",
     before=("PAPER MIRAGE", 64.8, "$64.8B", "C01"),
     after=("REAL PRINCIPAL", 20, "$20B", "C03"))
-add(96, 96, "KineticStatement", None,
-    statement="THE LESSON", layout="chain",
-    nodes=[("STEADY", "SECRET"),
-           ("UNVERIFIABLE", "RETURNS"),
-           ("A WARNING", "NOT INVESTING")],
-    anchors=[(96, "steady"), (96, "unverifiable"), (96, "investing")],
-    title="THE LESSON")
+add(96, 96, "QuoteCard", None,
+    quote="steady, secret, unverifiable returns are not investing. They are a warning.",
+    attribution="THE LESSON", sync=(96, "steady"), early=True)
 
 counts = Counter(t for _, _, t, _, _ in P)
 print(counts, "total", len(P))

@@ -789,36 +789,6 @@
    "content_class": "photograph",
    "sha256": "730480b6c033f90ea2157f375e6ac8958a3bc688760c03f8dc8bc59243086fd2"
   },
-  "mui-detail": {
-   "caption": "SEC MUI form status block detail crop - SEC Matter Under Inquiry closing form, handwritten case entries and closed status circled, 2001 exhibit",
-   "credit": "U.S. Securities and Exchange Commission",
-   "date": "2001",
-   "file": "mui-detail.jpg",
-   "license": "Public domain",
-   "period_label": "2001",
-   "source_page_url": "",
-   "title": "SEC MUI form status block detail crop",
-   "width": 1600,
-   "height": 863,
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "face_none": {
-    "identity_audit_ref": "mui-detail",
-    "checked_by": "e37 visual inspection",
-    "checked_on": "2026-12-30",
-    "note": "viewed on labelled pool contact sheet; plate clear of any face"
-   },
-   "narration_line": "E37_35 \u2014 Programmers Jerome O'Hara and George Perez, who built the fake statement systems, received two and a half years each.",
-   "identity_as_read": "SEC MUI form status block detail crop - SEC Matter Under Inquiry closing form, handwritten case entries and closed status circled, 2001 exhibit",
-   "subject": "SEC MUI form status block detail crop - SEC Matter Under Inquiry closing form, handwritten case entries and closed status circled, 2001 exhibit",
-   "depicted_period": "2001",
-   "line_year": 2001,
-   "source_year": 2001,
-   "source_date_text": "2001",
-   "license_provenance": "original source page",
-   "content_class": "document",
-   "sha256": "968b0927aa4f7cc17e4240a06136f4ec8fdca81cab0bd151c4b0e278beb6c606"
-  },
   "sec-detail": {
    "caption": "SEC headquarters facade detail crop - Glass facade of the U.S. Securities and Exchange Commission headquarters with flags - photo 2009",
    "credit": "AgnosticPreachersKid, CC BY-SA 3.0, via",
@@ -909,36 +879,6 @@
    "license_provenance": "original source page",
    "content_class": "photograph"
   },
-  "findings-detail": {
-   "caption": "OIG-509 findings paragraph detail crop - Findings page of SEC OIG-509 stating the SEC never verified Madoff's trading through an independent third party",
-   "credit": "SEC Office of Investigations",
-   "date": "2009-08-31",
-   "file": "findings-detail.jpg",
-   "license": "Public domain",
-   "period_label": "2009",
-   "source_page_url": "https://www.sec.gov/files/oig-509-exec-summary.pdf",
-   "title": "OIG-509 findings paragraph detail crop",
-   "width": 1600,
-   "height": 727,
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "face_none": {
-    "identity_audit_ref": "findings-detail",
-    "checked_by": "e37 visual inspection",
-    "checked_on": "2026-12-30",
-    "note": "viewed on labelled pool contact sheet; plate clear of any face"
-   },
-   "narration_line": "E37_46 \u2014 Still, for a Ponzi scheme, recovering most of the real principal was extraordinary.",
-   "identity_as_read": "OIG-509 findings paragraph detail crop - Findings page of SEC OIG-509 stating the SEC never verified Madoff's trading through an independent third party",
-   "subject": "OIG-509 findings paragraph detail crop - Findings page of SEC OIG-509 stating the SEC never verified Madoff's trading through an independent third party",
-   "depicted_period": "2009",
-   "line_year": 2009,
-   "source_year": 2009,
-   "source_date_text": "2009-08-31",
-   "license_provenance": "original source page",
-   "content_class": "document",
-   "sha256": "00307f869793bacf13dfa417f4a7b2ba75bea34532651b149ad65e3f52060b6e"
-  },
   "butner": {
    "caption": "Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated",
    "credit": "U.S. Government",
@@ -958,7 +898,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_47 \u2014 Madoff died in federal prison in April 2021, aged eighty-two, still serving his one hundred fifty years.",
+   "narration_line": "E37_46 \u2014 Madoff died in federal prison in April 2021, aged eighty-two, still serving his one hundred fifty years.",
    "identity_as_read": "Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated",
    "subject": "Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated",
    "depicted_period": "undated",

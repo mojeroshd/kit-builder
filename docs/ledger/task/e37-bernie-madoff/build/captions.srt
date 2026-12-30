@@ -191,193 +191,193 @@ And clients who had withdrawn more than they deposited could be sued to return t
 That clawback power, unpopular and painful, is how so much real money was recovered.
 
 49
-00:04:42,000 --> 00:04:47,700
+00:04:42,000 --> 00:04:48,260
 None of this should have survived scrutiny, because one man had done the arithmetic years earlier.
 
 50
-00:04:47,700 --> 00:04:54,120
+00:04:48,260 --> 00:04:54,860
 Harry Markopolos, a financial analyst, first warned the Securities and Exchange Commission in May 2000.
 
 51
-00:04:54,120 --> 00:05:01,100
+00:04:54,860 --> 00:05:01,740
 His eight-page complaint offered two possibilities: the returns came from somewhere else, or it was a Ponzi scheme.
 
 52
-00:05:01,100 --> 00:05:06,560
+00:05:01,740 --> 00:05:07,200
 In 2001 he showed Madoff had three down months while the market had twenty-six.
 
 53
-00:05:06,560 --> 00:05:13,060
+00:05:07,200 --> 00:05:14,060
 Madoff's worst month was down one point four four percent. The market's was down fourteen point five eight.
 
 54
-00:05:13,060 --> 00:05:19,720
+00:05:14,060 --> 00:05:20,400
 His strongest proof was simpler. The options Madoff claimed to trade did not exist in enough volume.
 
 55
-00:05:19,720 --> 00:05:26,020
+00:05:20,400 --> 00:05:26,340
 Markopolos estimated Madoff would have needed many times more index options than the entire market held.
 
 56
-00:05:26,020 --> 00:05:31,500
+00:05:26,340 --> 00:05:32,520
 In 2005 he sent the commission a report titled, The World's Largest Hedge Fund is a Fraud.
 
 57
-00:05:31,500 --> 00:05:36,000
+00:05:32,520 --> 00:05:38,220
 It listed about thirty red flags. Still, the scheme ran for three more years.
 
 58
-00:05:36,000 --> 00:05:43,560
+00:05:38,220 --> 00:05:44,500
 The commission's own inspector general later counted six substantive complaints, starting in 1992.
 
 59
-00:05:43,560 --> 00:05:50,580
+00:05:44,500 --> 00:05:51,640
 Three examinations and two investigations followed. Not one verified his trading with an independent third party.
 
 60
-00:05:50,580 --> 00:05:56,440
+00:05:51,640 --> 00:05:57,500
 In 1992, examiners wanted records from the Depository Trust Company, where securities are held.
 
 61
-00:05:56,440 --> 00:06:03,060
+00:05:57,500 --> 00:06:03,700
 Instead of asking the depository, they asked Madoff himself. He handed them paper, and they left.
 
 62
-00:06:03,060 --> 00:06:08,920
+00:06:03,700 --> 00:06:09,620
 The inspector general said asking the depository directly could have uncovered the fraud in 1992.
 
 63
-00:06:08,920 --> 00:06:14,620
+00:06:09,620 --> 00:06:15,320
 A draft letter to check trades independently was never sent, because it was considered too time-consuming.
 
 64
-00:06:14,620 --> 00:06:19,880
+00:06:15,320 --> 00:06:20,760
 When a regulator finally saw no options positions on a checked date, nobody followed up.
 
 65
-00:06:19,880 --> 00:06:25,800
+00:06:20,760 --> 00:06:27,100
 After the collapse, many victims asked the obvious question: did Bernie really do this alone?
 
 66
-00:06:25,800 --> 00:06:30,980
+00:06:27,100 --> 00:06:32,420
 He did not. The fraud ran from the seventeenth floor of the Lipstick Building in Manhattan.
 
 67
-00:06:30,980 --> 00:06:36,360
+00:06:32,420 --> 00:06:38,320
 Frank DiPascali, his right-hand man, pleaded guilty in 2009 and cooperated with prosecutors.
 
 68
-00:06:36,360 --> 00:06:39,220
+00:06:38,320 --> 00:06:41,780
 He died of cancer in 2015, before he could be sentenced.
 
 69
-00:06:39,220 --> 00:06:45,780
+00:06:41,780 --> 00:06:48,840
 Five back-office employees were convicted at trial in 2014, for manufacturing the false records.
 
 70
-00:06:45,780 --> 00:06:52,280
+00:06:48,840 --> 00:06:55,320
 Daniel Bonventre received ten years. Annette Bongiorno and JoAnn Crupi received six years each.
 
 71
-00:06:52,280 --> 00:06:58,400
+00:06:55,320 --> 00:07:01,560
 Programmers Jerome O'Hara and George Perez, who built the fake statement systems, received two and a half years each.
 
 72
-00:06:58,400 --> 00:07:03,150
+00:07:01,560 --> 00:07:06,430
 Madoff's brother Peter, the firm's compliance chief, pleaded guilty and received ten years.
 
 73
-00:07:03,150 --> 00:07:08,330
+00:07:06,430 --> 00:07:11,630
 His outside auditor, David Friehling, never actually audited anything, prosecutors said.
 
 74
-00:07:08,330 --> 00:07:12,450
+00:07:11,630 --> 00:07:16,210
 Friehling pleaded guilty, cooperated, and received home detention, not prison.
 
 75
-00:07:12,450 --> 00:07:17,310
+00:07:16,210 --> 00:07:21,090
 But Mark and Andrew Madoff, who reported their father, were never criminally charged.
 
 76
-00:07:17,310 --> 00:07:21,930
+00:07:21,090 --> 00:07:25,930
 Madoff himself pleaded guilty in March 2009 to eleven felony counts.
 
 77
-00:07:21,930 --> 00:07:27,110
+00:07:25,930 --> 00:07:31,370
 That June, Judge Denny Chin sentenced him to one hundred fifty years, the maximum allowed.
 
 78
-00:07:27,110 --> 00:07:32,390
+00:07:31,370 --> 00:07:37,070
 Nine victims spoke in court that day, describing savings, charities and retirements erased.
 
 79
-00:07:32,390 --> 00:07:37,610
+00:07:37,070 --> 00:07:42,610
 And the regulators? No Securities and Exchange Commission employee was criminally prosecuted.
 
 80
-00:07:37,610 --> 00:07:43,250
+00:07:42,610 --> 00:07:48,330
 Eight were disciplined, none was fired, and the worst punishment was a thirty-day suspension with a pay cut.
 
 81
-00:07:43,250 --> 00:07:47,650
+00:07:48,330 --> 00:07:52,850
 The recovery, though, became the story nobody expected in December 2008.
 
 82
-00:07:47,650 --> 00:07:52,350
+00:07:52,850 --> 00:07:57,810
 Picard sued feeder funds, banks and early winners who had taken out more than they put in.
 
 83
-00:07:52,350 --> 00:07:58,870
+00:07:57,810 --> 00:08:04,610
 The estate of investor Jeffry Picower, who had withdrawn billions, forfeited over seven point two billion dollars.
 
 84
-00:07:58,870 --> 00:08:03,870
+00:08:04,610 --> 00:08:09,830
 Five billion went through Picard's fund. The remaining two point two billion went to the Justice Department fund.
 
 85
-00:08:03,870 --> 00:08:10,110
+00:08:09,830 --> 00:08:16,910
 JPMorgan, Madoff's main bank, forfeited one point seven billion dollars to that Justice Department fund, not Picard's.
 
 86
-00:08:10,110 --> 00:08:16,130
+00:08:16,910 --> 00:08:22,950
 By December 2026, Picard had recovered or agreed to recover about fifteen point five billion dollars.
 
 87
-00:08:16,130 --> 00:08:21,710
+00:08:22,950 --> 00:08:29,650
 Accounts not already fully satisfied had received at least seventy-two point eight percent, plus SIPC advances.
 
 88
-00:08:21,710 --> 00:08:26,850
+00:08:29,650 --> 00:08:36,290
 A separate Justice Department fund paid over four point three billion dollars to nearly forty-one thousand victims.
 
 89
-00:08:26,850 --> 00:08:32,490
+00:08:36,290 --> 00:08:42,510
 That fund reached underlying investors in one hundred twenty-seven countries, whom Picard generally could not pay directly.
 
 90
-00:08:32,490 --> 00:08:37,530
+00:08:42,510 --> 00:08:47,850
 Those recipients had recovered about ninety-three point seven percent of their fraud losses.
 
 91
-00:08:37,530 --> 00:08:44,970
+00:08:47,850 --> 00:08:55,890
 Those percentages use different groups, and the Picower and JPMorgan dollars are already inside the totals. They cannot simply be added.
 
 92
-00:08:44,970 --> 00:08:50,610
+00:08:55,890 --> 00:09:01,690
 Still, for a Ponzi scheme, recovering most of the real principal was extraordinary.
 
 93
-00:08:50,610 --> 00:08:56,450
+00:09:01,690 --> 00:09:07,070
 It happened because the paper fortune was fake, but the real cash had left a trail.
 
 94
-00:08:56,450 --> 00:09:04,310
+00:09:07,070 --> 00:09:14,430
 Madoff died in federal prison in April 2021, aged eighty-two, still serving his one hundred fifty years.
 
 95
-00:09:04,310 --> 00:09:11,990
+00:09:14,430 --> 00:09:21,670
 The sixty-five billion was a mirage. The twenty billion was real, and much of it, remarkably, came home.
 
 96
-00:09:11,990 --> 00:09:22,500
+00:09:21,670 --> 00:09:32,260
 The lesson is not that fraud pays. It is that steady, secret, unverifiable returns are not investing. They are a warning.

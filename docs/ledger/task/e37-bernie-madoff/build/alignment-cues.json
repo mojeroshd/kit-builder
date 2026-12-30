@@ -1,9 +1,9 @@
 {
  "episode": "E37",
- "master_duration_s": 562.5,
- "master_sha256": "67e680674d036836b88d69b67eee33e85c218b70753b0b4ee115ec4dad7c06ca",
- "narration_wav_sha256": "b6347bfdaa438790283e58b7de70556ba5c733232b9dbf7ca2651cc3bf1ce9c2",
- "last_word_end_s": 560.69,
+ "master_duration_s": 572.26,
+ "master_sha256": "807f4b201626270d4cf39ca6a03acead9d750da9feb9f194a6d6da1291674863",
+ "narration_wav_sha256": "885135363be7ee3d9c3e4f4506ad96d86961aec8725b51ff0b7e78d8484424d6",
+ "last_word_end_s": 570.43,
  "seam_s": [
   280.58,
   282.0
@@ -350,336 +350,336 @@
    "text": "None of this should have survived scrutiny, because one man had done the arithmetic years earlier.",
    "part": 2,
    "start": 282.0,
-   "end": 287.7
+   "end": 288.26
   },
   {
    "cue_id": "E37_050",
    "text": "Harry Markopolos, a financial analyst, first warned the Securities and Exchange Commission in May 2000.",
    "part": 2,
-   "start": 287.7,
-   "end": 294.12
+   "start": 288.26,
+   "end": 294.86
   },
   {
    "cue_id": "E37_051",
    "text": "His eight-page complaint offered two possibilities: the returns came from somewhere else, or it was a Ponzi scheme.",
    "part": 2,
-   "start": 294.12,
-   "end": 301.1
+   "start": 294.86,
+   "end": 301.74
   },
   {
    "cue_id": "E37_052",
    "text": "In 2001 he showed Madoff had three down months while the market had twenty-six.",
    "part": 2,
-   "start": 301.1,
-   "end": 306.56
+   "start": 301.74,
+   "end": 307.2
   },
   {
    "cue_id": "E37_053",
    "text": "Madoff's worst month was down one point four four percent. The market's was down fourteen point five eight.",
    "part": 2,
-   "start": 306.56,
-   "end": 313.06
+   "start": 307.2,
+   "end": 314.06
   },
   {
    "cue_id": "E37_054",
    "text": "His strongest proof was simpler. The options Madoff claimed to trade did not exist in enough volume.",
    "part": 2,
-   "start": 313.06,
-   "end": 319.72
+   "start": 314.06,
+   "end": 320.4
   },
   {
    "cue_id": "E37_055",
    "text": "Markopolos estimated Madoff would have needed many times more index options than the entire market held.",
    "part": 2,
-   "start": 319.72,
-   "end": 326.02
+   "start": 320.4,
+   "end": 326.34
   },
   {
    "cue_id": "E37_056",
    "text": "In 2005 he sent the commission a report titled, The World's Largest Hedge Fund is a Fraud.",
    "part": 2,
-   "start": 326.02,
-   "end": 331.5
+   "start": 326.34,
+   "end": 332.52
   },
   {
    "cue_id": "E37_057",
    "text": "It listed about thirty red flags. Still, the scheme ran for three more years.",
    "part": 2,
-   "start": 331.5,
-   "end": 336.0
+   "start": 332.52,
+   "end": 338.22
   },
   {
    "cue_id": "E37_058",
    "text": "The commission's own inspector general later counted six substantive complaints, starting in 1992.",
    "part": 2,
-   "start": 336.0,
-   "end": 343.56
+   "start": 338.22,
+   "end": 344.5
   },
   {
    "cue_id": "E37_059",
    "text": "Three examinations and two investigations followed. Not one verified his trading with an independent third party.",
    "part": 2,
-   "start": 343.56,
-   "end": 350.58
+   "start": 344.5,
+   "end": 351.64
   },
   {
    "cue_id": "E37_060",
    "text": "In 1992, examiners wanted records from the Depository Trust Company, where securities are held.",
    "part": 2,
-   "start": 350.58,
-   "end": 356.44
+   "start": 351.64,
+   "end": 357.5
   },
   {
    "cue_id": "E37_061",
    "text": "Instead of asking the depository, they asked Madoff himself. He handed them paper, and they left.",
    "part": 2,
-   "start": 356.44,
-   "end": 363.06
+   "start": 357.5,
+   "end": 363.7
   },
   {
    "cue_id": "E37_062",
    "text": "The inspector general said asking the depository directly could have uncovered the fraud in 1992.",
    "part": 2,
-   "start": 363.06,
-   "end": 368.92
+   "start": 363.7,
+   "end": 369.62
   },
   {
    "cue_id": "E37_063",
    "text": "A draft letter to check trades independently was never sent, because it was considered too time-consuming.",
    "part": 2,
-   "start": 368.92,
-   "end": 374.62
+   "start": 369.62,
+   "end": 375.32
   },
   {
    "cue_id": "E37_064",
    "text": "When a regulator finally saw no options positions on a checked date, nobody followed up.",
    "part": 2,
-   "start": 374.62,
-   "end": 379.88
+   "start": 375.32,
+   "end": 380.76
   },
   {
    "cue_id": "E37_065",
    "text": "After the collapse, many victims asked the obvious question: did Bernie really do this alone?",
    "part": 2,
-   "start": 379.88,
-   "end": 385.8
+   "start": 380.76,
+   "end": 387.1
   },
   {
    "cue_id": "E37_066",
    "text": "He did not. The fraud ran from the seventeenth floor of the Lipstick Building in Manhattan.",
    "part": 2,
-   "start": 385.8,
-   "end": 390.98
+   "start": 387.1,
+   "end": 392.42
   },
   {
    "cue_id": "E37_067",
    "text": "Frank DiPascali, his right-hand man, pleaded guilty in 2009 and cooperated with prosecutors.",
    "part": 2,
-   "start": 390.98,
-   "end": 396.36
+   "start": 392.42,
+   "end": 398.32
   },
   {
    "cue_id": "E37_068",
    "text": "He died of cancer in 2015, before he could be sentenced.",
    "part": 2,
-   "start": 396.36,
-   "end": 399.22
+   "start": 398.32,
+   "end": 401.78
   },
   {
    "cue_id": "E37_069",
    "text": "Five back-office employees were convicted at trial in 2014, for manufacturing the false records.",
    "part": 2,
-   "start": 399.22,
-   "end": 405.78
+   "start": 401.78,
+   "end": 408.84
   },
   {
    "cue_id": "E37_070",
    "text": "Daniel Bonventre received ten years. Annette Bongiorno and JoAnn Crupi received six years each.",
    "part": 2,
-   "start": 405.78,
-   "end": 412.28
+   "start": 408.84,
+   "end": 415.32
   },
   {
    "cue_id": "E37_071",
    "text": "Programmers Jerome O'Hara and George Perez, who built the fake statement systems, received two and a half years each.",
    "part": 2,
-   "start": 412.28,
-   "end": 418.4
+   "start": 415.32,
+   "end": 421.56
   },
   {
    "cue_id": "E37_072",
    "text": "Madoff's brother Peter, the firm's compliance chief, pleaded guilty and received ten years.",
    "part": 2,
-   "start": 418.4,
-   "end": 423.15
+   "start": 421.56,
+   "end": 426.43
   },
   {
    "cue_id": "E37_073",
    "text": "His outside auditor, David Friehling, never actually audited anything, prosecutors said.",
    "part": 2,
-   "start": 423.15,
-   "end": 428.33
+   "start": 426.43,
+   "end": 431.63
   },
   {
    "cue_id": "E37_074",
    "text": "Friehling pleaded guilty, cooperated, and received home detention, not prison.",
    "part": 2,
-   "start": 428.33,
-   "end": 432.45
+   "start": 431.63,
+   "end": 436.21
   },
   {
    "cue_id": "E37_075",
    "text": "But Mark and Andrew Madoff, who reported their father, were never criminally charged.",
    "part": 2,
-   "start": 432.45,
-   "end": 437.31
+   "start": 436.21,
+   "end": 441.09
   },
   {
    "cue_id": "E37_076",
    "text": "Madoff himself pleaded guilty in March 2009 to eleven felony counts.",
    "part": 2,
-   "start": 437.31,
-   "end": 441.93
+   "start": 441.09,
+   "end": 445.93
   },
   {
    "cue_id": "E37_077",
    "text": "That June, Judge Denny Chin sentenced him to one hundred fifty years, the maximum allowed.",
    "part": 2,
-   "start": 441.93,
-   "end": 447.11
+   "start": 445.93,
+   "end": 451.37
   },
   {
    "cue_id": "E37_078",
    "text": "Nine victims spoke in court that day, describing savings, charities and retirements erased.",
    "part": 2,
-   "start": 447.11,
-   "end": 452.39
+   "start": 451.37,
+   "end": 457.07
   },
   {
    "cue_id": "E37_079",
    "text": "And the regulators? No Securities and Exchange Commission employee was criminally prosecuted.",
    "part": 2,
-   "start": 452.39,
-   "end": 457.61
+   "start": 457.07,
+   "end": 462.61
   },
   {
    "cue_id": "E37_080",
    "text": "Eight were disciplined, none was fired, and the worst punishment was a thirty-day suspension with a pay cut.",
    "part": 2,
-   "start": 457.61,
-   "end": 463.25
+   "start": 462.61,
+   "end": 468.33
   },
   {
    "cue_id": "E37_081",
    "text": "The recovery, though, became the story nobody expected in December 2008.",
    "part": 2,
-   "start": 463.25,
-   "end": 467.65
+   "start": 468.33,
+   "end": 472.85
   },
   {
    "cue_id": "E37_082",
    "text": "Picard sued feeder funds, banks and early winners who had taken out more than they put in.",
    "part": 2,
-   "start": 467.65,
-   "end": 472.35
+   "start": 472.85,
+   "end": 477.81
   },
   {
    "cue_id": "E37_083",
    "text": "The estate of investor Jeffry Picower, who had withdrawn billions, forfeited over seven point two billion dollars.",
    "part": 2,
-   "start": 472.35,
-   "end": 478.87
+   "start": 477.81,
+   "end": 484.61
   },
   {
    "cue_id": "E37_084",
    "text": "Five billion went through Picard's fund. The remaining two point two billion went to the Justice Department fund.",
    "part": 2,
-   "start": 478.87,
-   "end": 483.87
+   "start": 484.61,
+   "end": 489.83
   },
   {
    "cue_id": "E37_085",
    "text": "JPMorgan, Madoff's main bank, forfeited one point seven billion dollars to that Justice Department fund, not Picard's.",
    "part": 2,
-   "start": 483.87,
-   "end": 490.11
+   "start": 489.83,
+   "end": 496.91
   },
   {
    "cue_id": "E37_086",
    "text": "By December 2026, Picard had recovered or agreed to recover about fifteen point five billion dollars.",
    "part": 2,
-   "start": 490.11,
-   "end": 496.13
+   "start": 496.91,
+   "end": 502.95
   },
   {
    "cue_id": "E37_087",
    "text": "Accounts not already fully satisfied had received at least seventy-two point eight percent, plus SIPC advances.",
    "part": 2,
-   "start": 496.13,
-   "end": 501.71
+   "start": 502.95,
+   "end": 509.65
   },
   {
    "cue_id": "E37_088",
    "text": "A separate Justice Department fund paid over four point three billion dollars to nearly forty-one thousand victims.",
    "part": 2,
-   "start": 501.71,
-   "end": 506.85
+   "start": 509.65,
+   "end": 516.29
   },
   {
    "cue_id": "E37_089",
    "text": "That fund reached underlying investors in one hundred twenty-seven countries, whom Picard generally could not pay directly.",
    "part": 2,
-   "start": 506.85,
-   "end": 512.49
+   "start": 516.29,
+   "end": 522.51
   },
   {
    "cue_id": "E37_090",
    "text": "Those recipients had recovered about ninety-three point seven percent of their fraud losses.",
    "part": 2,
-   "start": 512.49,
-   "end": 517.53
+   "start": 522.51,
+   "end": 527.85
   },
   {
    "cue_id": "E37_091",
    "text": "Those percentages use different groups, and the Picower and JPMorgan dollars are already inside the totals. They cannot simply be added.",
    "part": 2,
-   "start": 517.53,
-   "end": 524.97
+   "start": 527.85,
+   "end": 535.89
   },
   {
    "cue_id": "E37_092",
    "text": "Still, for a Ponzi scheme, recovering most of the real principal was extraordinary.",
    "part": 2,
-   "start": 524.97,
-   "end": 530.61
+   "start": 535.89,
+   "end": 541.69
   },
   {
    "cue_id": "E37_093",
    "text": "It happened because the paper fortune was fake, but the real cash had left a trail.",
    "part": 2,
-   "start": 530.61,
-   "end": 536.45
+   "start": 541.69,
+   "end": 547.07
   },
   {
    "cue_id": "E37_094",
    "text": "Madoff died in federal prison in April 2021, aged eighty-two, still serving his one hundred fifty years.",
    "part": 2,
-   "start": 536.45,
-   "end": 544.31
+   "start": 547.07,
+   "end": 554.43
   },
   {
    "cue_id": "E37_095",
    "text": "The sixty-five billion was a mirage. The twenty billion was real, and much of it, remarkably, came home.",
    "part": 2,
-   "start": 544.31,
-   "end": 551.99
+   "start": 554.43,
+   "end": 561.67
   },
   {
    "cue_id": "E37_096",
    "text": "The lesson is not that fraud pays. It is that steady, secret, unverifiable returns are not investing. They are a warning.",
    "part": 2,
-   "start": 551.99,
-   "end": 562.5
+   "start": 561.67,
+   "end": 572.26
   }
  ]
 }

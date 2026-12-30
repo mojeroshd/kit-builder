@@ -29,7 +29,7 @@
    "hold_s": 1.42
   }
  },
- "timing_status": "master 562.5s; seam 280.58-282.0s; silent EndCard after last spoken word",
+ "timing_status": "master 572.26s; seam 280.58-282.0s; silent EndCard after last spoken word",
  "shots": [
   {
    "shot_id": "E37_01",
@@ -1128,35 +1128,48 @@
      "E37_044"
     ]
    },
-   "template": "AreaCompare",
+   "template": "NumberCard2",
    "props": {
-    "chart": {
-     "before": {
-      "label": "INVENTED GAP",
-      "value": 40,
-      "valueText": ">$40B",
-      "claim": "C20"
-     },
-     "after": {
-      "label": "REAL PRINCIPAL",
-      "value": 20,
-      "valueText": "$20B",
-      "claim": "C03"
-     },
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 11.86
-    },
-    "source": "Paper gap vs principal \u00b7 $ billions",
-    "title": {
-     "text": "INVENTED VS REAL",
+    "caption": {
+     "text": "MORE THAN \u00b7 INVENTED",
      "reveal": [
       0.1,
       0.4
      ],
      "out": 11.86
+    },
+    "value": {
+     "text": "$40B",
+     "claim": "C20",
+     "reveal": [
+      2.08,
+      2.28
+     ],
+     "out": 11.86,
+     "sync": {
+      "cue": "E37_043",
+      "word": "forty"
+     }
+    },
+    "label": {
+     "text": "MORE THAN \u00b7 INVENTED",
+     "reveal": [
+      5.1,
+      5.3
+     ],
+     "out": 11.86
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
     }
    }
   },
@@ -1255,8 +1268,8 @@
   {
    "shot_id": "E37_24",
    "start": 282.0,
-   "end": 294.12,
-   "duration_s": 12.12,
+   "end": 294.86,
+   "duration_s": 12.86,
    "narration": {
     "cue_id": "E37_049",
     "cue_ids": [
@@ -1285,7 +1298,7 @@
       0.8,
       1.1
      ],
-     "out": 12.12
+     "out": 12.86
     }
    },
    "asset_id": "sec-hq",
@@ -1301,9 +1314,9 @@
   },
   {
    "shot_id": "E37_25",
-   "start": 294.12,
-   "end": 306.56,
-   "duration_s": 12.44,
+   "start": 294.86,
+   "end": 307.2,
+   "duration_s": 12.34,
    "narration": {
     "cue_id": "E37_051",
     "cue_ids": [
@@ -1332,7 +1345,7 @@
       0.4,
       0.8
      ],
-     "out": 12.44
+     "out": 12.34
     },
     "attribution": {
      "text": "MARKOPOLOS \u00b7 MAY 2000",
@@ -1340,7 +1353,7 @@
       0.4,
       0.8
      ],
-     "out": 12.44
+     "out": 12.34
     }
    },
    "asset_id": "sec-flags",
@@ -1351,9 +1364,9 @@
   },
   {
    "shot_id": "E37_26",
-   "start": 306.56,
-   "end": 313.06,
-   "duration_s": 6.5,
+   "start": 307.2,
+   "end": 314.06,
+   "duration_s": 6.86,
    "narration": {
     "cue_id": "E37_053",
     "cue_ids": [
@@ -1379,7 +1392,7 @@
       0.1,
       0.8
      ],
-     "out": 6.5
+     "out": 6.86
     },
     "source": "Worst month \u00b7 % down",
     "title": {
@@ -1388,15 +1401,15 @@
       0.1,
       0.4
      ],
-     "out": 6.5
+     "out": 6.86
     }
    }
   },
   {
    "shot_id": "E37_27",
-   "start": 313.06,
-   "end": 326.02,
-   "duration_s": 12.96,
+   "start": 314.06,
+   "end": 326.34,
+   "duration_s": 12.28,
    "narration": {
     "cue_id": "E37_054",
     "cue_ids": [
@@ -1425,7 +1438,7 @@
       0.1,
       0.8
      ],
-     "out": 12.96
+     "out": 12.28
     }
    },
    "asset_id": "nyse-lettering",
@@ -1436,9 +1449,9 @@
   },
   {
    "shot_id": "E37_28",
-   "start": 326.02,
-   "end": 336.0,
-   "duration_s": 9.98,
+   "start": 326.34,
+   "end": 338.22,
+   "duration_s": 11.88,
    "narration": {
     "cue_id": "E37_056",
     "cue_ids": [
@@ -1454,7 +1467,7 @@
       0.1,
       0.5
      ],
-     "out": 9.98
+     "out": 11.88
     },
     "camera_move": "push-in",
     "focus": {
@@ -1519,9 +1532,9 @@
   },
   {
    "shot_id": "E37_29",
-   "start": 336.0,
-   "end": 343.56,
-   "duration_s": 7.56,
+   "start": 338.22,
+   "end": 344.5,
+   "duration_s": 6.28,
    "narration": {
     "cue_id": "E37_058",
     "cue_ids": [
@@ -1550,7 +1563,7 @@
       0.1,
       0.8
      ],
-     "out": 7.56
+     "out": 6.28
     },
     "band_none": "report cover shown as document identity; DocPage bands are on the hearing title and OIG findings excerpts"
    },
@@ -1562,9 +1575,9 @@
   },
   {
    "shot_id": "E37_30",
-   "start": 343.56,
-   "end": 350.58,
-   "duration_s": 7.02,
+   "start": 344.5,
+   "end": 351.64,
+   "duration_s": 7.14,
    "narration": {
     "cue_id": "E37_059",
     "cue_ids": [
@@ -1592,7 +1605,7 @@
       0.1,
       0.8
      ],
-     "out": 7.02
+     "out": 7.14
     },
     "band_none": "findings page shown full; the banded DocPage excerpt of this page follows"
    },
@@ -1604,9 +1617,9 @@
   },
   {
    "shot_id": "E37_31",
-   "start": 350.58,
-   "end": 368.92,
-   "duration_s": 18.34,
+   "start": 351.64,
+   "end": 369.62,
+   "duration_s": 17.98,
    "narration": {
     "cue_id": "E37_060",
     "cue_ids": [
@@ -1623,7 +1636,7 @@
       0.1,
       0.5
      ],
-     "out": 18.34
+     "out": 17.98
     },
     "camera_move": "push-in",
     "focus": {
@@ -1700,9 +1713,9 @@
   },
   {
    "shot_id": "E37_32",
-   "start": 368.92,
-   "end": 379.88,
-   "duration_s": 10.96,
+   "start": 369.62,
+   "end": 380.76,
+   "duration_s": 11.14,
    "narration": {
     "cue_id": "E37_063",
     "cue_ids": [
@@ -1731,7 +1744,7 @@
       0.8,
       1.1
      ],
-     "out": 10.96
+     "out": 11.14
     },
     "band_none": "closing form shown as document identity; DocPage bands are on the hearing title and OIG findings excerpts"
    },
@@ -1748,9 +1761,9 @@
   },
   {
    "shot_id": "E37_33",
-   "start": 379.88,
-   "end": 390.98,
-   "duration_s": 11.1,
+   "start": 380.76,
+   "end": 392.42,
+   "duration_s": 11.66,
    "narration": {
     "cue_id": "E37_065",
     "cue_ids": [
@@ -1779,7 +1792,7 @@
       0.1,
       0.8
      ],
-     "out": 11.1
+     "out": 11.66
     },
     "camera_path": {
      "keys": [
@@ -1790,13 +1803,13 @@
        "y": 0
       },
       {
-       "at": 6.66,
+       "at": 7.0,
        "scale": 1.18,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 11.0,
+       "at": 11.56,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -1812,9 +1825,9 @@
   },
   {
    "shot_id": "E37_34",
-   "start": 390.98,
-   "end": 405.78,
-   "duration_s": 14.8,
+   "start": 392.42,
+   "end": 408.84,
+   "duration_s": 16.42,
    "narration": {
     "cue_id": "E37_067",
     "cue_ids": [
@@ -1849,15 +1862,15 @@
        "label": "PLEADED GUILTY",
        "cue": "E37_067",
        "anchor": "pleaded guilty",
-       "anchor_onset_s": 1.903,
+       "anchor_onset_s": 1.963,
        "sync": {
         "cue": "E37_067",
         "word": "pleaded guilty",
-        "onset_s": 1.903
+        "onset_s": 1.963
        },
        "reveal": [
-        1.903,
-        3.5
+        1.963,
+        3.56
        ]
       },
       {
@@ -1866,15 +1879,15 @@
        "label": "DIED OF CANCER",
        "cue": "E37_068",
        "anchor": "died of cancer",
-       "anchor_onset_s": 5.483,
+       "anchor_onset_s": 6.003,
        "sync": {
         "cue": "E37_068",
         "word": "died of cancer",
-        "onset_s": 5.483
+        "onset_s": 6.003
        },
        "reveal": [
-        5.483,
-        7.08
+        6.003,
+        7.6
        ]
       },
       {
@@ -1883,15 +1896,15 @@
        "label": "FIVE EMPLOYEES",
        "cue": "E37_069",
        "anchor": "Five back-office employees",
-       "anchor_onset_s": 8.243,
+       "anchor_onset_s": 9.363,
        "sync": {
         "cue": "E37_069",
         "word": "Five back-office employees",
-        "onset_s": 8.243
+        "onset_s": 9.363
        },
        "reveal": [
-        8.243,
-        9.84
+        9.363,
+        10.96
        ]
       },
       {
@@ -1900,32 +1913,32 @@
        "label": "CONVICTED AT TRIAL",
        "cue": "E37_069",
        "anchor": "convicted at trial",
-       "anchor_onset_s": 10.563,
+       "anchor_onset_s": 11.443,
        "sync": {
         "cue": "E37_069",
         "word": "convicted at trial",
-        "onset_s": 10.563
+        "onset_s": 11.443
        },
        "reveal": [
-        10.563,
-        12.16
+        11.443,
+        13.04
        ]
       },
       {
        "from": "2014-03",
        "to": "2014-04",
-       "label": "MANUFACTURING RECORDS",
+       "label": "FALSE RECORDS",
        "cue": "E37_069",
        "anchor": "manufacturing the false records",
-       "anchor_onset_s": 12.943,
+       "anchor_onset_s": 14.103,
        "sync": {
         "cue": "E37_069",
         "word": "manufacturing the false records",
-        "onset_s": 12.943
+        "onset_s": 14.103
        },
        "reveal": [
-        12.943,
-        14.54
+        14.103,
+        15.7
        ]
       }
      ],
@@ -1933,24 +1946,24 @@
       0.1,
       3.0
      ],
-     "out": 14.8
+     "out": 16.42
     },
     "source": "Court record",
     "title": {
-     "text": "THE INNER CIRCLE",
+     "text": "DIPASCALI & THE FIVE",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 14.8
+     "out": 16.42
     }
    }
   },
   {
    "shot_id": "E37_35",
-   "start": 405.78,
-   "end": 423.15,
-   "duration_s": 17.37,
+   "start": 408.84,
+   "end": 426.43,
+   "duration_s": 17.59,
    "narration": {
     "cue_id": "E37_070",
     "cue_ids": [
@@ -1959,42 +1972,86 @@
      "E37_072"
     ]
    },
-   "template": "PhotoCard",
+   "template": "SlopeChart2",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 6
-    },
-    "card": {
-     "title": "THE PROGRAMMERS",
-     "subline": "SEC MUI FORM DETAIL \u00b7 2001",
+    "chart": {
+     "beforeLabel": "SENTENCED",
+     "afterLabel": "YEARS",
+     "highlight": "BONVENTRE",
+     "lines": [
+      {
+       "label": "BONVENTRE",
+       "before": 10,
+       "beforeText": "10",
+       "after": 10,
+       "afterText": "10",
+       "value": 10,
+       "valueText": "10",
+       "claim": "C30"
+      },
+      {
+       "label": "BONGIORNO",
+       "before": 6,
+       "beforeText": "6",
+       "after": 6,
+       "afterText": "6",
+       "value": 6,
+       "valueText": "6",
+       "claim": "C31"
+      },
+      {
+       "label": "CRUPI",
+       "before": 6,
+       "beforeText": "6",
+       "after": 6,
+       "afterText": "6",
+       "value": 6,
+       "valueText": "6",
+       "claim": "C31"
+      },
+      {
+       "label": "CODERS",
+       "before": 2.5,
+       "beforeText": "2.5",
+       "after": 2.5,
+       "afterText": "2.5",
+       "value": 2.5,
+       "valueText": "2.5",
+       "claim": "C32"
+      },
+      {
+       "label": "PETER",
+       "before": 10,
+       "beforeText": "10",
+       "after": 10,
+       "afterText": "10",
+       "value": 10,
+       "valueText": "10",
+       "claim": "C33"
+      }
+     ],
      "reveal": [
       0.1,
-      0.8
+      4.5
      ],
-     "out": 17.37
+     "out": 17.59
     },
-    "band_none": "MUI form detail as document identity; DocPage bands are on the hearing title and OIG findings excerpts"
-   },
-   "asset_id": "mui-detail",
-   "asset": {
-    "file": "mui-detail.jpg"
-   },
-   "credit": "U.S. Securities and Exchange Commission"
+    "source": "Court record \u00b7 years in prison",
+    "title": {
+     "text": "SENTENCES \u00b7 YEARS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 17.59
+    }
+   }
   },
   {
    "shot_id": "E37_36",
-   "start": 423.15,
-   "end": 441.93,
-   "duration_s": 18.78,
+   "start": 426.43,
+   "end": 445.93,
+   "duration_s": 19.5,
    "narration": {
     "cue_id": "E37_073",
     "cue_ids": [
@@ -2025,7 +2082,7 @@
       0.1,
       0.8
      ],
-     "out": 18.78
+     "out": 19.5
     }
    },
    "asset_id": "sec-detail",
@@ -2036,65 +2093,65 @@
   },
   {
    "shot_id": "E37_37",
-   "start": 441.93,
-   "end": 447.11,
-   "duration_s": 5.18,
+   "start": 445.93,
+   "end": 451.37,
+   "duration_s": 5.44,
    "narration": {
     "cue_id": "E37_077",
     "cue_ids": [
      "E37_077"
     ]
    },
-   "template": "NumberCard2",
+   "template": "SlopeChart2",
    "props": {
-    "caption": {
-     "text": "SENTENCED \u00b7 YEARS",
+    "chart": {
+     "beforeLabel": "SENTENCED",
+     "afterLabel": "YEARS",
+     "highlight": "MADOFF",
+     "lines": [
+      {
+       "label": "MADOFF",
+       "before": 150,
+       "beforeText": "150",
+       "after": 150,
+       "afterText": "150",
+       "value": 150,
+       "valueText": "150",
+       "claim": "C16"
+      },
+      {
+       "label": "MAXIMUM",
+       "before": 150,
+       "beforeText": "150",
+       "after": 150,
+       "afterText": "150",
+       "value": 150,
+       "valueText": "150",
+       "claim": "C16"
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.14
+     ],
+     "out": 5.44
+    },
+    "source": "Court record \u00b7 years in prison",
+    "title": {
+     "text": "MADOFF SENTENCE",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 5.18
-    },
-    "value": {
-     "text": "150",
-     "claim": "C16",
-     "reveal": [
-      2.477,
-      2.68
-     ],
-     "out": 5.18,
-     "sync": {
-      "cue": "E37_077",
-      "word": "fifty"
-     }
-    },
-    "label": {
-     "text": "SENTENCED \u00b7 YEARS",
-     "reveal": [
-      2.877,
-      3.08
-     ],
-     "out": 5.18
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 6
+     "out": 5.44
     }
    }
   },
   {
    "shot_id": "E37_38",
-   "start": 447.11,
-   "end": 457.61,
-   "duration_s": 10.5,
+   "start": 451.37,
+   "end": 462.61,
+   "duration_s": 11.24,
    "narration": {
     "cue_id": "E37_078",
     "cue_ids": [
@@ -2123,7 +2180,7 @@
       0.1,
       0.8
      ],
-     "out": 10.5
+     "out": 11.24
     }
    },
    "asset_id": "courthouse-detail2",
@@ -2134,9 +2191,9 @@
   },
   {
    "shot_id": "E37_39",
-   "start": 457.61,
-   "end": 463.25,
-   "duration_s": 5.64,
+   "start": 462.61,
+   "end": 468.33,
+   "duration_s": 5.72,
    "narration": {
     "cue_id": "E37_080",
     "cue_ids": [
@@ -2151,7 +2208,7 @@
       0.1,
       0.4
      ],
-     "out": 5.64
+     "out": 5.72
     },
     "value": {
      "text": "8",
@@ -2160,7 +2217,7 @@
       0.05,
       0.25
      ],
-     "out": 5.64,
+     "out": 5.72,
      "sync": {
       "cue": "E37_080",
       "word": "eight"
@@ -2172,7 +2229,7 @@
       0.297,
       0.5
      ],
-     "out": 5.64
+     "out": 5.72
     },
     "focal": {
      "x": 0.5,
@@ -2190,9 +2247,9 @@
   },
   {
    "shot_id": "E37_40",
-   "start": 463.25,
-   "end": 472.35,
-   "duration_s": 9.1,
+   "start": 468.33,
+   "end": 477.81,
+   "duration_s": 9.48,
    "narration": {
     "cue_id": "E37_081",
     "cue_ids": [
@@ -2221,7 +2278,7 @@
       0.1,
       0.8
      ],
-     "out": 9.1
+     "out": 9.48
     }
    },
    "asset_id": "courthouse-detail4",
@@ -2232,96 +2289,89 @@
   },
   {
    "shot_id": "E37_41",
-   "start": 472.35,
-   "end": 478.87,
-   "duration_s": 6.52,
+   "start": 477.81,
+   "end": 489.83,
+   "duration_s": 12.02,
    "narration": {
     "cue_id": "E37_083",
     "cue_ids": [
-     "E37_083"
+     "E37_083",
+     "E37_084"
     ]
    },
-   "template": "WaterfallChart2",
+   "template": "AreaCompare",
    "props": {
     "chart": {
-     "start": {
-      "label": "ESTATE",
-      "value": 7.2,
-      "valueText": "OVER $7.2B",
-      "claim": "C07"
+     "before": {
+      "label": "PICARD FUND",
+      "value": 5,
+      "valueText": "$5B",
+      "claim": "C08"
      },
-     "steps": [
-      {
-       "label": "PICARD",
-       "value": -5,
-       "valueText": "-$5B",
-       "claim": "C24"
-      }
-     ],
-     "total": {
-      "label": "JUSTICE",
+     "after": {
+      "label": "JUSTICE FUND",
       "value": 2.2,
       "valueText": "$2.2B",
       "claim": "C23"
      },
      "reveal": [
       0.1,
-      4.22
+      0.8
      ],
-     "out": 6.52
+     "out": 12.02
     },
-    "source": "Picower estate \u00b7 $ billions",
+    "source": "Estate forfeiture over $7.2B \u00b7 $ billions",
     "title": {
-     "text": "FORFEITURE TO FUND",
+     "text": "PICOWER ESTATE SPLIT",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 6.52
+     "out": 12.02
     }
    }
   },
   {
    "shot_id": "E37_42",
-   "start": 478.87,
-   "end": 483.87,
-   "duration_s": 5.0,
+   "start": 489.83,
+   "end": 496.91,
+   "duration_s": 7.08,
    "narration": {
-    "cue_id": "E37_084",
+    "cue_id": "E37_085",
     "cue_ids": [
-     "E37_084"
+     "E37_085"
     ]
    },
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "PICARD SETTLEMENT FUND",
+     "text": "ONE POINT SEVEN",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 5.0
+     "out": 7.08
     },
     "value": {
-     "text": "$5B",
-     "claim": "C08",
+     "text": "$1.7B",
+     "claim": "C09",
      "reveal": [
-      1.017,
-      1.22
+      3.357,
+      3.56
      ],
-     "out": 5.0,
+     "out": 7.08,
      "sync": {
-      "cue": "E37_084",
-      "word": "fund"
+      "cue": "E37_085",
+      "word": "seven"
      }
     },
     "label": {
-     "text": "PICARD SETTLEMENT FUND",
+     "text": "ONE POINT SEVEN",
      "reveal": [
-      1.017,
-      1.22
+      3.357,
+      3.56
      ],
-     "out": 5.0
+     "out": 7.08
     },
     "focal": {
      "x": 0.5,
@@ -2339,53 +2389,9 @@
   },
   {
    "shot_id": "E37_43",
-   "start": 483.87,
-   "end": 490.11,
-   "duration_s": 6.24,
-   "narration": {
-    "cue_id": "E37_085",
-    "cue_ids": [
-     "E37_085"
-    ]
-   },
-   "template": "QuoteCard",
-   "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 6
-    },
-    "quote": {
-     "text": "forfeited one point seven billion dollars to that Justice Department fund",
-     "zone": "lower",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 6.24
-    },
-    "attribution": {
-     "text": "JPMORGAN",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 6.24
-    }
-   }
-  },
-  {
-   "shot_id": "E37_44",
-   "start": 490.11,
-   "end": 506.85,
-   "duration_s": 16.74,
+   "start": 496.91,
+   "end": 516.29,
+   "duration_s": 19.38,
    "narration": {
     "cue_id": "E37_086",
     "cue_ids": [
@@ -2413,7 +2419,7 @@
       0.1,
       0.8
      ],
-     "out": 16.74
+     "out": 19.38
     },
     "source": "Picard recovered/agreed vs Justice paid \u00b7 $ billions",
     "title": {
@@ -2422,15 +2428,15 @@
       0.1,
       0.4
      ],
-     "out": 16.74
+     "out": 19.38
     }
    }
   },
   {
-   "shot_id": "E37_45",
-   "start": 506.85,
-   "end": 524.97,
-   "duration_s": 18.12,
+   "shot_id": "E37_44",
+   "start": 516.29,
+   "end": 535.89,
+   "duration_s": 19.6,
    "narration": {
     "cue_id": "E37_089",
     "cue_ids": [
@@ -2458,7 +2464,7 @@
       0.1,
       0.8
      ],
-     "out": 18.12
+     "out": 19.6
     },
     "source": "Different denominators \u00b7 %",
     "title": {
@@ -2467,15 +2473,15 @@
       0.1,
       0.4
      ],
-     "out": 18.12
+     "out": 19.6
     }
    }
   },
   {
-   "shot_id": "E37_46",
-   "start": 524.97,
-   "end": 536.45,
-   "duration_s": 11.48,
+   "shot_id": "E37_45",
+   "start": 535.89,
+   "end": 547.07,
+   "duration_s": 11.18,
    "narration": {
     "cue_id": "E37_092",
     "cue_ids": [
@@ -2483,47 +2489,93 @@
      "E37_093"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "WHY IT WORKED",
+     "groups": [
+      {
+       "text": "WHY IT WORKED",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.5
+     ],
+     "out": 11.18,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
      "y": 0.35
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
-     "tyFrom": 0,
-     "tyTo": 6
-    },
-    "card": {
+    "diagram": {
+     "layout": "chain",
      "title": "WHY RECOVERY WORKED",
-     "subline": "OIG-509 FINDINGS DETAIL \u00b7 2009",
-     "reveal": [
-      0.8,
-      1.1
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "RECOVERING",
+       "sub": "MOST PRINCIPAL",
+       "icon": "bank"
+      },
+      {
+       "text": "PAPER FORTUNE",
+       "sub": "FAKE",
+       "icon": "bank"
+      },
+      {
+       "text": "REAL CASH",
+       "sub": "LEFT A TRAIL",
+       "icon": "bank"
+      }
      ],
-     "out": 11.48
-    },
-    "band_none": "findings paragraph detail as document identity; the banded DocPage excerpt is in this episode"
-   },
-   "asset_id": "findings-detail",
-   "asset": {
-    "file": "findings-detail.jpg"
-   },
-   "credit": "SEC Office of Investigations",
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.6,
-    "dir": "left"
+     "steps": [
+      1.92,
+      6.7,
+      8.88
+     ],
+     "step_anchors": [
+      {
+       "cue": "E37_092",
+       "word": "recovering",
+       "onset_s": 1.92
+      },
+      {
+       "cue": "E37_093",
+       "word": "paper",
+       "onset_s": 6.7
+      },
+      {
+       "cue": "E37_093",
+       "word": "cash",
+       "onset_s": 8.88
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 6.7
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 8.88
+      }
+     ],
+     "out": 11.18
+    }
    }
   },
   {
-   "shot_id": "E37_47",
-   "start": 536.45,
-   "end": 544.31,
-   "duration_s": 7.86,
+   "shot_id": "E37_46",
+   "start": 547.07,
+   "end": 554.43,
+   "duration_s": 7.36,
    "narration": {
     "cue_id": "E37_094",
     "cue_ids": [
@@ -2537,10 +2589,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
      "tyFrom": 0,
      "tyTo": 6
     },
@@ -2548,23 +2600,28 @@
      "title": "DIED IN FEDERAL PRISON",
      "subline": "FMC BUTNER \u00b7 BOP PHOTO",
      "reveal": [
-      0.1,
-      0.8
+      0.8,
+      1.1
      ],
-     "out": 7.86
+     "out": 7.36
     }
    },
    "asset_id": "butner",
    "asset": {
     "file": "butner.jpg"
    },
-   "credit": "U.S. Government"
+   "credit": "U.S. Government",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
   },
   {
-   "shot_id": "E37_48",
-   "start": 544.31,
-   "end": 551.99,
-   "duration_s": 7.68,
+   "shot_id": "E37_47",
+   "start": 554.43,
+   "end": 561.67,
+   "duration_s": 7.24,
    "narration": {
     "cue_id": "E37_095",
     "cue_ids": [
@@ -2590,7 +2647,7 @@
       0.1,
       0.8
      ],
-     "out": 7.68
+     "out": 7.24
     },
     "source": "Paper vs principal \u00b7 $ billions",
     "title": {
@@ -2599,107 +2656,58 @@
       0.1,
       0.4
      ],
-     "out": 7.68
+     "out": 7.24
     }
    }
   },
   {
-   "shot_id": "E37_49",
-   "start": 551.99,
-   "end": 562.5,
-   "duration_s": 10.51,
+   "shot_id": "E37_48",
+   "start": 561.67,
+   "end": 572.26,
+   "duration_s": 10.59,
    "narration": {
     "cue_id": "E37_096",
     "cue_ids": [
      "E37_096"
     ]
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "THE LESSON",
-     "groups": [
-      {
-       "text": "THE LESSON",
-       "at": 0.35
-      }
-     ],
-     "zone": "center",
-     "reveal": [
-      0.05,
-      0.5
-     ],
-     "out": 10.51,
-     "headline": true
-    },
     "focal": {
      "x": 0.5,
      "y": 0.35
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE LESSON",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "STEADY",
-       "sub": "SECRET",
-       "icon": "bank"
-      },
-      {
-       "text": "UNVERIFIABLE",
-       "sub": "RETURNS",
-       "icon": "bank"
-      },
-      {
-       "text": "A WARNING",
-       "sub": "NOT INVESTING",
-       "icon": "bank"
-      }
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "steady, secret, unverifiable returns are not investing. They are a warning.",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
      ],
-     "steps": [
-      2.76,
-      4.54,
-      6.2
+     "out": 10.59
+    },
+    "attribution": {
+     "text": "THE LESSON",
+     "reveal": [
+      0.4,
+      0.8
      ],
-     "step_anchors": [
-      {
-       "cue": "E37_096",
-       "word": "steady",
-       "onset_s": 2.76
-      },
-      {
-       "cue": "E37_096",
-       "word": "unverifiable",
-       "onset_s": 4.54
-      },
-      {
-       "cue": "E37_096",
-       "word": "investing",
-       "onset_s": 6.2
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 4.54
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 6.2
-      }
-     ],
-     "out": 10.51
+     "out": 10.59
     }
    }
   },
   {
-   "shot_id": "E37_50",
-   "start": 562.5,
-   "end": 567.5,
+   "shot_id": "E37_49",
+   "start": 572.26,
+   "end": 577.26,
    "duration_s": 5.0,
    "narration": {
     "cue_ids": []

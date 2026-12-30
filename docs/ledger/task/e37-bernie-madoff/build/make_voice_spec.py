@@ -18,7 +18,7 @@ parts = [clean(p1), clean(p2)]
 RESPELL = [("Madoff", "MAY-doff"), ("Picard", "pick-ARD"), ("Markopolos", "mar-KOP-oh-loss"),
            ("DiPascali", "dee-puh-SKAH-lee"), ("Bonventre", "bon-VEN-tray"),
            ("Bongiorno", "bon-JOR-no"), ("Crupi", "KROO-pee"), ("Friehling", "FREE-ling"),
-           ("Picower", "PICK-ow-er"), ("JPMorgan", "J P Morgan"), ("Nasdaq", "NAZ-dak"),
+           ("Picower", "PICK-ow-er"), ("SIPC", "S I P C"), ("JPMorgan", "J P Morgan"), ("Nasdaq", "NAZ-dak"),
            ("sixty-four point eight billion", "64.8 billion"), ("twenty point three billion", "20.3 billion"), ("two point two billion", "2.2 billion"),
            ("fifteen point five billion", "15.5 billion"), ("seven point two billion", "7.2 billion"),
            ("one point seven billion", "1.7 billion"), ("four point three billion", "4.3 billion"),
