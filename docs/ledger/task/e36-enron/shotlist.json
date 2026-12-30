@@ -212,7 +212,7 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.35
     },
     "diagram": {
      "layout": "chain",
@@ -222,12 +222,12 @@
      "nodes": [
       {
        "text": "MATCHED HALF",
-       "sub": "WHAT EMPLOYEES SAVED",
+       "sub": "EMPLOYEE SAVING",
        "icon": "bank"
       },
       {
        "text": "UP TO 6% OF PAY",
-       "sub": "IN ENRON STOCK ONLY",
+       "sub": "IN STOCK ONLY",
        "icon": "bank"
       },
       {
@@ -287,11 +287,11 @@
      "amount": 0.7
     }
    },
-   "asset_id": "pipeline-pigging-workers",
+   "asset_id": "dabhol-rgppl-power-plant",
    "asset": {
-    "file": "pipeline-pigging-workers.jpg"
+    "file": "dabhol-rgppl-power-plant.jpg"
    },
-   "credit": "Own work by Dexcel"
+   "credit": "Amrutamjoglekar"
   },
   {
    "shot_id": "E36_05",
@@ -310,7 +310,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -322,7 +322,7 @@
     },
     "card": {
      "title": "89% EMPLOYEE-PURCHASED",
-     "subline": "HOUSTON SKYLINE \u00b7 2009",
+     "subline": "ENRON CENTER SOUTH \u00b7 2005",
      "claim": "C03",
      "reveal": [
       0.1,
@@ -331,11 +331,11 @@
      "out": 15.58
     }
    },
-   "asset_id": "houston-skyline-2009",
+   "asset_id": "enron-hq-1500-louisiana",
    "asset": {
-    "file": "houston-skyline-2009.jpg"
+    "file": "enron-hq-1500-louisiana.jpg"
    },
-   "credit": "Hequals2henry"
+   "credit": "Jonathan Cutrer from San Angelo, United"
   },
   {
    "shot_id": "E36_06",
@@ -405,33 +405,29 @@
      "E36_015"
     ]
    },
-   "template": "AnimatedLineChart",
+   "template": "WaterfallChart2",
    "props": {
     "chart": {
-     "points": [
+     "start": {
+      "label": "AUG 2000",
+      "value": 90.75,
+      "valueText": "$90.75",
+      "claim": "C05"
+     },
+     "steps": [
       {
-       "x": 2000.64,
-       "label": "AUG 2000",
-       "value": 90.75,
-       "valueText": "$90.75",
-       "claim": "C05"
-      },
-      {
-       "x": 2000.99,
-       "label": "DEC 2000",
-       "value": 83.13,
-       "valueText": "$83.13",
-       "claim": "C05"
-      },
-      {
-       "x": 2001.91,
-       "label": "NOV 2001",
-       "value": 0.26,
-       "valueText": "$0.26",
-       "claim": "C06"
+       "label": "THE FALL",
+       "value": -90.49,
+       "valueText": "-$90.49",
+       "claim": "C34"
       }
      ],
-     "unit": "$",
+     "total": {
+      "label": "NOV 2001",
+      "value": 0.26,
+      "valueText": "$0.26",
+      "claim": "C06"
+     },
      "reveal": [
       0.1,
       4.5
@@ -465,7 +461,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.35
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -477,7 +473,7 @@
     },
     "card": {
      "title": "FROM PIPELINES TO POWER",
-     "subline": "DABHOL PLANT \u00b7 ENRON-BUILT, PHOTO 2010",
+     "subline": "PIPELINE EQUIPMENT",
      "reveal": [
       0.8,
       1.1
@@ -485,11 +481,11 @@
      "out": 11.28
     }
    },
-   "asset_id": "dabhol-rgppl-power-plant",
+   "asset_id": "pipeline-pigging-workers",
    "asset": {
-    "file": "dabhol-rgppl-power-plant.jpg"
+    "file": "pipeline-pigging-workers.jpg"
    },
-   "credit": "Amrutamjoglekar",
+   "credit": "Own work by Dexcel",
    "transition_in": {
     "kind": "dissolve",
     "dur_s": 0.6,
@@ -511,16 +507,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.42
+     "x": 0.51,
+     "y": 0.4
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
      "txFrom": 3,
      "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
     "card": {
      "title": "KENNETH LAY",
@@ -570,7 +566,7 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.38
+     "y": 0.4
     },
     "diagram": {
      "layout": "chain",
@@ -580,17 +576,17 @@
      "nodes": [
       {
        "text": "JEFFREY SKILLING",
-       "sub": "FORMER CONSULTANT",
+       "sub": "CONSULTANT",
        "icon": "bank"
       },
       {
        "text": "TRADE ENERGY",
-       "sub": "LIKE A FINANCIAL MARKET",
+       "sub": "LIKE A MARKET",
        "icon": "bank"
       },
       {
        "text": "MARKET MAKER",
-       "sub": "BETWEEN BUYERS AND SELLERS",
+       "sub": "BUYERS/SELLERS",
        "icon": "bank"
       }
      ],
@@ -631,11 +627,11 @@
      "out": 11.32
     }
    },
-   "asset_id": "jeff-skilling-mugshot",
+   "asset_id": "nyse-trading-floor-loc",
    "asset": {
-    "file": "jeff-skilling-mugshot.jpg"
+    "file": "nyse-trading-floor-loc.jpg"
    },
-   "credit": "United States Marshals Service"
+   "credit": "Carol M. Highsmith"
   },
   {
    "shot_id": "E36_11",
@@ -653,19 +649,19 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.38
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
     "card": {
      "title": "DOMINATED THE MARKET",
-     "subline": "NYSE FLOOR \u00b7 NOT ENRON'S",
+     "subline": "JEFFREY SKILLING \u00b7 2004 MUGSHOT",
      "reveal": [
       0.1,
       0.8
@@ -673,11 +669,11 @@
      "out": 11.94
     }
    },
-   "asset_id": "nyse-trading-floor-loc",
+   "asset_id": "jeff-skilling-mugshot",
    "asset": {
-    "file": "nyse-trading-floor-loc.jpg"
+    "file": "jeff-skilling-mugshot.jpg"
    },
-   "credit": "Carol M. Highsmith"
+   "credit": "United States Marshals Service"
   },
   {
    "shot_id": "E36_12",
@@ -846,7 +842,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.35
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.1,
@@ -858,7 +854,7 @@
     },
     "card": {
      "title": "EARNINGS ON SCHEDULE",
-     "subline": "ENRON CENTER SOUTH \u00b7 2005",
+     "subline": "HOUSTON SKYLINE \u00b7 2009",
      "reveal": [
       0.1,
       0.8
@@ -866,11 +862,11 @@
      "out": 13.3
     }
    },
-   "asset_id": "enron-hq-1500-louisiana",
+   "asset_id": "houston-skyline-2009",
    "asset": {
-    "file": "enron-hq-1500-louisiana.jpg"
+    "file": "houston-skyline-2009.jpg"
    },
-   "credit": "Jonathan Cutrer from San Angelo, United"
+   "credit": "Hequals2henry"
   },
   {
    "shot_id": "E36_16",
@@ -1251,16 +1247,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.72,
-     "y": 0.42
+     "x": 0.47,
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
      "txFrom": -5,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
     "card": {
      "title": "SHERRON WATKINS WARNS LAY",
@@ -1313,7 +1309,7 @@
      "out": 7.46
     },
     "attribution": {
-     "text": "LAY TO EMPLOYEES \u00b7 26 SEPT 2001 \u00b7 $27",
+     "text": "LAY \u00b7 SEPT 2001",
      "reveal": [
       0.4,
       0.8
@@ -1334,27 +1330,24 @@
      "E36_055"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "AreaCompare",
    "props": {
     "chart": {
-     "beforeLabel": "SEPT 2001",
-     "afterLabel": "SINCE MAY 2000",
-     "highlight": "SKILLING SALES",
-     "lines": [
-      {
-       "label": "SKILLING SALES",
-       "before": 15.5,
-       "beforeText": "$15.5M",
-       "after": 70,
-       "afterText": "$70M",
-       "value": 70,
-       "valueText": "$70M",
-       "claim": "C17"
-      }
-     ],
+     "before": {
+      "label": "SEPT 2001",
+      "value": 15.5,
+      "valueText": "$15.5M",
+      "claim": "C17"
+     },
+     "after": {
+      "label": "SINCE MAY 2000",
+      "value": 70,
+      "valueText": "$70M",
+      "claim": "C17"
+     },
      "reveal": [
       0.1,
-      4.5
+      0.8
      ],
      "out": 12.54
     },
@@ -1387,21 +1380,21 @@
    "props": {
     "chart": {
      "start": {
-      "label": "REPAYED IN STOCK \u00b7 OVER",
+      "label": "OVER $70M",
       "value": 70,
       "valueText": "$70M",
       "claim": "C18"
      },
      "steps": [
       {
-       "label": "SOLD IN MARKET \u00b7 OVER",
+       "label": "OVER $20M",
        "value": 20,
        "valueText": "$20M",
        "claim": "C18"
       }
      ],
      "total": {
-      "label": "TOTAL 2001 \u00b7 OVER",
+      "label": "OVER $90M",
       "value": 90,
       "valueText": "$90M",
       "claim": "C18"
@@ -1459,7 +1452,7 @@
      "out": 12.12
     },
     "attribution": {
-     "text": "EXECUTIVES COULD SELL \u00b7 WORKERS RESTRICTED",
+     "text": "RESTRICTED",
      "reveal": [
       0.4,
       0.8
@@ -1582,16 +1575,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.65,
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleTo": 1.12,
      "txFrom": 0,
      "txTo": 5,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
     "card": {
      "title": "REGULATORS ASK QUESTIONS",
@@ -1725,7 +1718,7 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.35
     },
     "diagram": {
      "layout": "chain",
@@ -1739,8 +1732,8 @@
        "icon": "bank"
       },
       {
-       "text": "NORTHERN TRUST TO HEWITT",
-       "sub": "RECORDKEEPER CHANGE",
+       "text": "TO HEWITT",
+       "sub": "NORTHERN TRUST",
        "icon": "bank"
       },
       {
@@ -1784,13 +1777,14 @@
       }
      ],
      "out": 18.64
-    }
+    },
+    "band_none": "hearing title cover as dimmed backdrop; DocPage band is on the worker-retirement excerpt"
    },
-   "asset_id": "enron-hearing-subcommittee-2002",
+   "asset_id": "worker-retirement-hearing-cover",
    "asset": {
-    "file": "enron-hearing-subcommittee-2002.jpg"
+    "file": "worker-retirement-hearing-cover.jpg"
    },
-   "credit": "Not Listed",
+   "credit": "Committee on Education and the Workforce",
    "transition_in": {
     "kind": "dissolve",
     "dur_s": 0.6,
@@ -1813,32 +1807,31 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.35
+     "y": 0.53
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
      "txFrom": 3,
      "txTo": -3,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
     "card": {
      "title": "NOTIFIED IN SEPTEMBER",
-     "subline": "HOUSE HEARING COVER \u00b7 2002",
+     "subline": "SENATE HEARING \u00b7 2002",
      "reveal": [
       0.1,
       0.8
      ],
      "out": 11.4
-    },
-    "band_none": "hearing title cover shown as document identity; DocPage band is on the excerpt of this cover"
+    }
    },
-   "asset_id": "worker-retirement-hearing-cover",
+   "asset_id": "enron-hearing-subcommittee-2002",
    "asset": {
-    "file": "worker-retirement-hearing-cover.jpg"
+    "file": "enron-hearing-subcommittee-2002.jpg"
    },
-   "credit": "Committee on Education and the Workforce"
+   "credit": "Not Listed"
   },
   {
    "shot_id": "E36_34",
@@ -1876,7 +1869,7 @@
      "out": 12.18
     },
     "attribution": {
-     "text": "25 OCTOBER \u00b7 IT WENT AHEAD ANYWAY",
+     "text": "25 OCT \u00b7 WENT AHEAD",
      "reveal": [
       0.4,
       0.8
@@ -2270,6 +2263,16 @@
        "value": 14,
        "valueText": "14",
        "claim": "C28"
+      },
+      {
+       "label": "FASTOW",
+       "before": 6,
+       "beforeText": "6",
+       "after": 6,
+       "afterText": "6",
+       "value": 6,
+       "valueText": "6",
+       "claim": "C26"
       }
      ],
      "reveal": [
@@ -2280,7 +2283,7 @@
     },
     "source": "Court record \u00b7 years",
     "title": {
-     "text": "SKILLING'S SENTENCE",
+     "text": "SENTENCES \u00b7 YEARS",
      "reveal": [
       0.1,
       0.4
@@ -2304,16 +2307,16 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.6,
-     "y": 0.35
+     "x": 0.53,
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
     "card": {
      "title": "ARTHUR ANDERSEN",
@@ -2329,7 +2332,7 @@
    "asset": {
     "file": "arthur-andersen-witnesses.jpg"
    },
-   "credit": "http://gopher.house.gov/stearns/Issues/E"
+   "credit": "U.S. House of Representatives"
   },
   {
    "shot_id": "E36_44",

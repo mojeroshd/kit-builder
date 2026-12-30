@@ -1,0 +1,282 @@
+[
+ {
+  "shot_id": "E36_01",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: enron-hq-complex.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_02",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: enron-downtown-panoramio.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_03",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: enron-logo-1997.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_05",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: houston-skyline-2009.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_06",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless NumberCard2, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_07",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless WaterfallChart2, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_08",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: dabhol-rgppl-power-plant.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_12",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless AreaCompare, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_13",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless NumberCard2, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_14",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: sec-hq-building.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_15",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: enron-hq-1500-louisiana.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_16",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: enron-collapse-hearing-cover.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_17",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless UnitGrid2, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_18",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless AreaCompare, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_21",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: enron-code-of-ethics-fbi.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_22",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: houston-federal-courthouse-loc.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_24",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless QuoteCard, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_25",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless AreaCompare, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_26",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless WaterfallChart2, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_27",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless QuoteCard, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_28",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless NumberCard2, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_29",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless AreaCompare, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_31",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: e36-doc-worker-retirement.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_33",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: worker-retirement-hearing-cover.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_34",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless QuoteCard, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_35",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless NumberCard2, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_36",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless AreaCompare, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_37",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless NumberCard2, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_38",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless NumberCard2, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_39",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless NumberCard2, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_40",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless AreaCompare, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_41",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: skilling-indictment-cover.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_42",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless SlopeChart2, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_44",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: andersen-documents-hearing-cover.jpg, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_45",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless QuoteCard, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_46",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: assetless QuoteCard, dark ground, no backing image and no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_04",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: Dabhol plant backdrop, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_19",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: California hearing title cover backdrop, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_20",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: Moss Landing power plant backdrop, no human face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E36_32",
+  "kind": "no_face",
+  "by": "e36 visual inspection",
+  "note": "viewed still: worker retirement hearing title cover backdrop, no human face",
+  "expires": "2027-03-30"
+ }
+]

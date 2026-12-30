@@ -39,8 +39,8 @@
    "date": "Taken on\u00a023 June 2009",
    "period_label": "2009",
    "caption": "Glass skybridge linking the HQ towers over a downtown Houston street, vans below \u2014 2009; do not use as generic architecture filler",
-   "width": 1280,
-   "height": 960,
+   "width": 1600,
+   "height": 1200,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
@@ -58,7 +58,7 @@
    "source_date_text": "Taken on\u00a023 June 2009",
    "license_provenance": "original source page",
    "content_class": "photograph",
-   "sha256": "4a1d2000488a9d950ff58e77d68b52f78331c856b087d9d7af902a505abc985c"
+   "sha256": "32d62de14d0f82dc51cb13a4f2ae66e2032c806aa573d00bfb49c30430003928"
   },
   "enron-logo-1997": {
    "file": "enron-logo-1997.jpg",
@@ -90,66 +90,6 @@
    "content_class": "photograph",
    "sha256": "2acc7bfbeb2d8c10d9dc7fdc587906e376d30d57436f2d177a97b61ba1b8e625"
   },
-  "pipeline-pigging-workers": {
-   "file": "pipeline-pigging-workers.jpg",
-   "title": "File:Pigging-inserting pig into line.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Pigging-inserting_pig_into_line.jpg",
-   "license": "Public domain",
-   "credit": "Own work by Dexcel",
-   "date": "21 October 2006 (original upload date)",
-   "period_label": "2006",
-   "caption": "Close-up of open natural-gas pipeline pig launcher, valves and flanges, forest behind; no people \u2014 Northern British Columbia, Canada, 2006; NOT Enron, NOT US - label generically",
-   "width": 1600,
-   "height": 900,
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "face_none": {
-    "identity_audit_ref": "pipeline-pigging-workers",
-    "checked_by": "e36 visual inspection",
-    "checked_on": "2026-12-30",
-    "note": "viewed on labelled pool contact sheet; plate clear of any face"
-   },
-   "narration_line": "E36_04 \u2014 So part of every retirement account was locked in by design, long before the final blackout.",
-   "identity_as_read": "Close-up of open natural-gas pipeline pig launcher, valves and flanges, forest behind; no people \u2014 Northern British Columbia, Canada, 2006; NOT Enron, NOT US - label generically",
-   "subject": "Close-up of open natural-gas pipeline pig launcher, valves and flanges, forest behind; no people \u2014 Northern British Columbia, Canada, 2006; NOT Enron, NOT US - label generically",
-   "depicted_period": "2006",
-   "line_year": 2006,
-   "source_year": 2006,
-   "source_date_text": "21 October 2006 (original upload date)",
-   "license_provenance": "original source page",
-   "content_class": "photograph",
-   "sha256": "8c8d369731ed607d843823230079820e758eafc67866b32f3ba0861b23fd17f6"
-  },
-  "houston-skyline-2009": {
-   "file": "houston-skyline-2009.jpg",
-   "title": "File:Downtown Houston Skyline; 2009.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Downtown_Houston_Skyline;_2009.jpg",
-   "license": "CC BY-SA 3.0",
-   "credit": "Hequals2henry",
-   "date": "",
-   "period_label": "",
-   "caption": "Downtown Houston skyline at golden hour from freeway, Wells Fargo/JPMorgan towers \u2014 2009, not 2000; no Enron tower identified in frame",
-   "width": 1600,
-   "height": 1200,
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "face_none": {
-    "identity_audit_ref": "houston-skyline-2009",
-    "checked_by": "e36 visual inspection",
-    "checked_on": "2026-12-30",
-    "note": "viewed on labelled pool contact sheet; plate clear of any face"
-   },
-   "narration_line": "E36_05 \u2014 Most of the stock, though, employees had bought themselves, encouraged by a culture that celebrated loyalty.",
-   "identity_as_read": "Downtown Houston skyline at golden hour from freeway, Wells Fargo/JPMorgan towers \u2014 2009, not 2000; no Enron tower identified in frame",
-   "subject": "Downtown Houston skyline at golden hour from freeway, Wells Fargo/JPMorgan towers \u2014 2009, not 2000; no Enron tower identified in frame",
-   "depicted_period": "",
-   "line_year": 2002,
-   "source_year": 2002,
-   "source_date_text": "",
-   "license_provenance": "original source page",
-   "content_class": "photograph",
-   "sha256": "85c2920ff9765efbc700fa7ffc8b11a0a5a6f3aaf595639a391bd58e726439b8"
-  },
   "dabhol-rgppl-power-plant": {
    "file": "dabhol-rgppl-power-plant.jpg",
    "title": "File:RGPPL near Dabhol in Ratnagiri District of Maharashtra of India.jpg",
@@ -169,7 +109,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E36_08 \u2014 Enron began in 1985, when Houston Natural Gas merged with InterNorth, another pipeline company.",
+   "narration_line": "E36_04 \u2014 So part of every retirement account was locked in by design, long before the final blackout.",
    "identity_as_read": "Long low Dabhol/Ratnagiri power-plant building in haze, road and fence foreground, credit text bottom-left \u2014 2010, hazy; crop credit line; plant no longer Enron's",
    "subject": "Long low Dabhol/Ratnagiri power-plant building in haze, road and fence foreground, credit text bottom-left \u2014 2010, hazy; crop credit line; plant no longer Enron's",
    "depicted_period": "2010",
@@ -179,6 +119,66 @@
    "license_provenance": "original source page",
    "content_class": "photograph",
    "sha256": "e928f00410e84f617d17cc70bad6040312657d557cb0ec48c5a50350739cce56"
+  },
+  "enron-hq-1500-louisiana": {
+   "file": "enron-hq-1500-louisiana.jpg",
+   "title": "File:1500 Louisiana, Downtown Houston (96477775).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:1500_Louisiana,_Downtown_Houston_(96477775).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Jonathan Cutrer from San Angelo, United",
+   "date": "2005-06-28 01:59",
+   "period_label": "2005",
+   "caption": "Daytime full-height curved glass tower (1500 Louisiana, Enron Center South) from street, METRO stop in foreground \u2014 Photo 2005; street clutter at bottom, crop",
+   "width": 1600,
+   "height": 900,
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "identity_audit_ref": "enron-hq-1500-louisiana",
+    "checked_by": "e36 visual inspection",
+    "checked_on": "2026-12-30",
+    "note": "viewed on labelled pool contact sheet; plate clear of any face"
+   },
+   "narration_line": "E36_05 \u2014 Most of the stock, though, employees had bought themselves, encouraged by a culture that celebrated loyalty.",
+   "identity_as_read": "Daytime full-height curved glass tower (1500 Louisiana, Enron Center South) from street, METRO stop in foreground \u2014 Photo 2005; street clutter at bottom, crop",
+   "subject": "Daytime full-height curved glass tower (1500 Louisiana, Enron Center South) from street, METRO stop in foreground \u2014 Photo 2005; street clutter at bottom, crop",
+   "depicted_period": "2005",
+   "line_year": 2005,
+   "source_year": 2005,
+   "source_date_text": "2005-06-28 01:59",
+   "license_provenance": "original source page",
+   "content_class": "photograph",
+   "sha256": "35e293c52b0051b7ba3ffad5333614c245c68b3dd5f2d062b88c081317bde388"
+  },
+  "pipeline-pigging-workers": {
+   "file": "pipeline-pigging-workers.jpg",
+   "title": "File:Pigging-inserting pig into line.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Pigging-inserting_pig_into_line.jpg",
+   "license": "Public domain",
+   "credit": "Own work by Dexcel",
+   "date": "21 October 2006 (original upload date)",
+   "period_label": "2006",
+   "caption": "Close-up of open natural-gas pipeline pig launcher, valves and flanges, forest behind; no people \u2014 Northern British Columbia, Canada, 2006; NOT Enron, NOT US - label generically",
+   "width": 1600,
+   "height": 900,
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "identity_audit_ref": "pipeline-pigging-workers",
+    "checked_by": "e36 visual inspection",
+    "checked_on": "2026-12-30",
+    "note": "viewed on labelled pool contact sheet; plate clear of any face"
+   },
+   "narration_line": "E36_08 \u2014 Enron began in 1985, when Houston Natural Gas merged with InterNorth, another pipeline company.",
+   "identity_as_read": "Close-up of open natural-gas pipeline pig launcher, valves and flanges, forest behind; no people \u2014 Northern British Columbia, Canada, 2006; NOT Enron, NOT US - label generically",
+   "subject": "Close-up of open natural-gas pipeline pig launcher, valves and flanges, forest behind; no people \u2014 Northern British Columbia, Canada, 2006; NOT Enron, NOT US - label generically",
+   "depicted_period": "2006",
+   "line_year": 2006,
+   "source_year": 2006,
+   "source_date_text": "21 October 2006 (original upload date)",
+   "license_provenance": "original source page",
+   "content_class": "photograph",
+   "sha256": "b1045092a50153b6c451de2994ceb2c3dfe524294153a66ecfdb572866bc37f3"
   },
   "ken-lay": {
    "file": "ken-lay.jpg",
@@ -208,37 +208,7 @@
    "source_date_text": "2004-07",
    "license_provenance": "original source page",
    "content_class": "photograph",
-   "sha256": "7f180e1f6ae7cca7563c496340fb0388a1d90e5fde556382efc751125708b787"
-  },
-  "jeff-skilling-mugshot": {
-   "file": "jeff-skilling-mugshot.jpg",
-   "title": "File:Jeffrey Skilling mug shot.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Jeffrey_Skilling_mug_shot.jpg",
-   "license": "Public domain",
-   "credit": "United States Marshals Service",
-   "date": "2004-02-19",
-   "period_label": "2004",
-   "caption": "Head-and-shoulders mug-shot portrait of Jeff Skilling, grey background \u2014 US Marshals 2004; 585x650, card use",
-   "width": 1600,
-   "height": 900,
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "face_none": {
-    "identity_audit_ref": "jeff-skilling-mugshot",
-    "checked_by": "e36 visual inspection",
-    "checked_on": "2026-12-30",
-    "note": "viewed on labelled pool contact sheet; plate clear of any face"
-   },
-   "narration_line": "E36_10 \u2014 Jeffrey Skilling, a former consultant, sold Lay a faster idea: trade energy like a financial market.",
-   "identity_as_read": "Head-and-shoulders mug-shot portrait of Jeff Skilling, grey background \u2014 US Marshals 2004; 585x650, card use",
-   "subject": "Head-and-shoulders mug-shot portrait of Jeff Skilling, grey background \u2014 US Marshals 2004; 585x650, card use",
-   "depicted_period": "2004",
-   "line_year": 2004,
-   "source_year": 2004,
-   "source_date_text": "2004-02-19",
-   "license_provenance": "original source page",
-   "content_class": "photograph",
-   "sha256": "2253d809b5d4984982341c03bc482e41974db5b120fdaedf81830550b09f2bf2"
+   "sha256": "a6b067f546a92f5c6a7928ebbe8f951a70652dc65f4073ae836521a71de4245a"
   },
   "nyse-trading-floor-loc": {
    "file": "nyse-trading-floor-loc.jpg",
@@ -259,7 +229,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E36_11 \u2014 Done honestly, that is a real business, and for a while Enron genuinely dominated that market in America.",
+   "narration_line": "E36_10 \u2014 Jeffrey Skilling, a former consultant, sold Lay a faster idea: trade energy like a financial market.",
    "identity_as_read": "Crowded NYSE trading floor, posts, monitors, US flags, big NYSE banner \u2014 NYSE, NOT Enron's trading floor; Highsmith, dated 1980-2006 in metadata",
    "subject": "Crowded NYSE trading floor, posts, monitors, US flags, big NYSE banner \u2014 NYSE, NOT Enron's trading floor; Highsmith, dated 1980-2006 in metadata",
    "depicted_period": "1980",
@@ -269,6 +239,36 @@
    "license_provenance": "original source page",
    "content_class": "photograph",
    "sha256": "cbe0b512aa75c024b81599f22948a4280232f4021c272aae3ff2a35983a09750"
+  },
+  "jeff-skilling-mugshot": {
+   "file": "jeff-skilling-mugshot.jpg",
+   "title": "File:Jeffrey Skilling mug shot.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Jeffrey_Skilling_mug_shot.jpg",
+   "license": "Public domain",
+   "credit": "United States Marshals Service",
+   "date": "2004-02-19",
+   "period_label": "2004",
+   "caption": "Head-and-shoulders mug-shot portrait of Jeff Skilling, grey background \u2014 US Marshals 2004; 585x650, card use",
+   "width": 1600,
+   "height": 900,
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "identity_audit_ref": "jeff-skilling-mugshot",
+    "checked_by": "e36 visual inspection",
+    "checked_on": "2026-12-30",
+    "note": "viewed on labelled pool contact sheet; plate clear of any face"
+   },
+   "narration_line": "E36_11 \u2014 Done honestly, that is a real business, and for a while Enron genuinely dominated that market in America.",
+   "identity_as_read": "Head-and-shoulders mug-shot portrait of Jeff Skilling, grey background \u2014 US Marshals 2004; 585x650, card use",
+   "subject": "Head-and-shoulders mug-shot portrait of Jeff Skilling, grey background \u2014 US Marshals 2004; 585x650, card use",
+   "depicted_period": "2004",
+   "line_year": 2004,
+   "source_year": 2004,
+   "source_date_text": "2004-02-19",
+   "license_provenance": "original source page",
+   "content_class": "photograph",
+   "sha256": "2352f66df443c912589606f700f238159a6c45c3a3215c1d3cf1259127be714a"
   },
   "sec-hq-building": {
    "file": "sec-hq-building.jpg",
@@ -300,35 +300,35 @@
    "content_class": "photograph",
    "sha256": "6ff49a579235cbe73b59a2913a4211bdba2a57205d11c879a8cd3993de53693c"
   },
-  "enron-hq-1500-louisiana": {
-   "file": "enron-hq-1500-louisiana.jpg",
-   "title": "File:1500 Louisiana, Downtown Houston (96477775).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:1500_Louisiana,_Downtown_Houston_(96477775).jpg",
-   "license": "CC BY 2.0",
-   "credit": "Jonathan Cutrer from San Angelo, United",
-   "date": "2005-06-28 01:59",
-   "period_label": "2005",
-   "caption": "Daytime full-height curved glass tower (1500 Louisiana, Enron Center South) from street, METRO stop in foreground \u2014 Photo 2005; street clutter at bottom, crop",
+  "houston-skyline-2009": {
+   "file": "houston-skyline-2009.jpg",
+   "title": "File:Downtown Houston Skyline; 2009.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Downtown_Houston_Skyline;_2009.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Hequals2henry",
+   "date": "",
+   "period_label": "",
+   "caption": "Downtown Houston skyline at golden hour from freeway, Wells Fargo/JPMorgan towers \u2014 2009, not 2000; no Enron tower identified in frame",
    "width": 1600,
-   "height": 900,
+   "height": 1200,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "identity_audit_ref": "enron-hq-1500-louisiana",
+    "identity_audit_ref": "houston-skyline-2009",
     "checked_by": "e36 visual inspection",
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
    "narration_line": "E36_15 \u2014 Real contracts, with real cash and real risk, could not always deliver on that timetable. So the accounting had to help them along.",
-   "identity_as_read": "Daytime full-height curved glass tower (1500 Louisiana, Enron Center South) from street, METRO stop in foreground \u2014 Photo 2005; street clutter at bottom, crop",
-   "subject": "Daytime full-height curved glass tower (1500 Louisiana, Enron Center South) from street, METRO stop in foreground \u2014 Photo 2005; street clutter at bottom, crop",
-   "depicted_period": "2005",
-   "line_year": 2005,
-   "source_year": 2005,
-   "source_date_text": "2005-06-28 01:59",
+   "identity_as_read": "Downtown Houston skyline at golden hour from freeway, Wells Fargo/JPMorgan towers \u2014 2009, not 2000; no Enron tower identified in frame",
+   "subject": "Downtown Houston skyline at golden hour from freeway, Wells Fargo/JPMorgan towers \u2014 2009, not 2000; no Enron tower identified in frame",
+   "depicted_period": "",
+   "line_year": 2002,
+   "source_year": 2002,
+   "source_date_text": "",
    "license_provenance": "original source page",
    "content_class": "photograph",
-   "sha256": "7c788a0ca86751e474bee929c7936d60a51c6c68e7087257d7b75c81b9cfdaf9"
+   "sha256": "85c2920ff9765efbc700fa7ffc8b11a0a5a6f3aaf595639a391bd58e726439b8"
   },
   "enron-collapse-hearing-cover": {
    "file": "enron-collapse-hearing-cover.jpg",
@@ -339,8 +339,8 @@
    "date": "",
    "period_label": "",
    "caption": "Senate hearing title page: 'Collapse of the Enron Corporation', 26 Feb 2002 \u2014 Zoom title/date lines, not blank lower half",
-   "width": 883,
-   "height": 410,
+   "width": 1600,
+   "height": 742,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
@@ -358,7 +358,7 @@
    "source_date_text": "",
    "license_provenance": "original source page",
    "content_class": "document",
-   "sha256": "9898a845d324897c750aa7689c485d6e6fc2bb5d4e6ffe4b0b775750b305cb23"
+   "sha256": "e0d0b93ac7c095ccda2ec13c74170db1b8e1e5a73258f7356656d417e7230a24"
   },
   "california-manipulation-hearing-cover": {
    "file": "california-manipulation-hearing-cover.jpg",
@@ -369,8 +369,8 @@
    "date": "",
    "period_label": "",
    "caption": "Senate hearing title page: 'Examining Enron: Electricity Price Manipulation in California', 15 May 2002 \u2014 Zoom title block",
-   "width": 883,
-   "height": 410,
+   "width": 1600,
+   "height": 742,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
@@ -388,7 +388,7 @@
    "source_date_text": "",
    "license_provenance": "original source page",
    "content_class": "document",
-   "sha256": "ee22707e5a9b80582a0349f8e6f4e8fc8f4fe4c99c45385a19a863b79b28f848"
+   "sha256": "b69797842ce032773046d28caf56543dc4dcec586836dbe2a3f28d7e58e1f7f1"
   },
   "moss-landing-power-plant-loc": {
    "file": "moss-landing-power-plant-loc.jpg",
@@ -430,7 +430,7 @@
    "period_label": "2017",
    "caption": "Physical Enron Code of Ethics booklet, July 2000, logo on cover, FBI artifact photo \u2014 FBI photo 2017 of 2000 booklet",
    "width": 1600,
-   "height": 1142,
+   "height": 900,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
@@ -448,7 +448,7 @@
    "source_date_text": "2017-08-08 13:14:08",
    "license_provenance": "original source page",
    "content_class": "photograph",
-   "sha256": "522edaa41be65edd8f07bf5592ff89f94116aad7cc9b9ee281d0eab4e97339dd"
+   "sha256": "ee251a7ef4c991fe4c4693680dd3b6dd0195b81472a271cbed1ad7bd2cce4372"
   },
   "houston-federal-courthouse-loc": {
    "file": "houston-federal-courthouse-loc.jpg",
@@ -490,7 +490,7 @@
    "period_label": "2004",
    "caption": "Sherron Watkins speaking into a microphone at a 2004 ISC symposium, blue banner behind \u2014 2004, not 2001; banner text cropped",
    "width": 1600,
-   "height": 1042,
+   "height": 750,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
@@ -508,7 +508,7 @@
    "source_date_text": "2004",
    "license_provenance": "original source page",
    "content_class": "photograph",
-   "sha256": "1801267f46b103a79aebef8f919c6196fce82a725a84fe17e5f4d007cfb5b94f"
+   "sha256": "4af36af6018ef8afd40522f218373d22dc9b08f78c42d2b176889f4a0ff6bce8"
   },
   "sec-levitt-enron-hearing": {
    "file": "sec-levitt-enron-hearing.jpg",
@@ -519,8 +519,8 @@
    "date": "2002-01-24",
    "period_label": "2002",
    "caption": "Senators at dais, red cloth, marble wall, Jan 2002 Enron bankruptcy hearing (Thompson/Levitt per source) \u2014 510x296 low-res; do not caption individuals from this frame",
-   "width": 510,
-   "height": 296,
+   "width": 1600,
+   "height": 900,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
@@ -538,7 +538,7 @@
    "source_date_text": "2002-01-24",
    "license_provenance": "original source page",
    "content_class": "photograph",
-   "sha256": "d393c32a32b2a117775e3e42b1a0736a0283187f0afb303832045d616902ff11"
+   "sha256": "5963eb2022d5c1d6333d9e8ba4b8138da1cedaf2dd541732ab568af641744f2e"
   },
   "e36-doc-worker-retirement": {
    "file": "e36-doc-worker-retirement.jpg",
@@ -614,36 +614,6 @@
     "furniture_px": 8766
    }
   },
-  "enron-hearing-subcommittee-2002": {
-   "file": "enron-hearing-subcommittee-2002.jpg",
-   "title": "File:Sub-Committee on Energy and Commerce 012402.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Sub-Committee_on_Energy_and_Commerce_012402.jpg",
-   "license": "Public domain",
-   "credit": "Not Listed",
-   "date": "2002-01-24",
-   "period_label": "2002",
-   "caption": "Wide House subcommittee hearing room, curved dais, witnesses, cameras, 24 Jan 2002 \u2014 640x480 low-res",
-   "width": 640,
-   "height": 480,
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "face_none": {
-    "identity_audit_ref": "enron-hearing-subcommittee-2002",
-    "checked_by": "e36 visual inspection",
-    "checked_on": "2026-12-30",
-    "note": "viewed on labelled pool contact sheet; plate clear of any face"
-   },
-   "narration_line": "E36_32 \u2014 Enron was switching plan administrators, from Northern Trust to Hewitt Associates, a change planned for months.",
-   "identity_as_read": "Wide House subcommittee hearing room, curved dais, witnesses, cameras, 24 Jan 2002 \u2014 640x480 low-res",
-   "subject": "Wide House subcommittee hearing room, curved dais, witnesses, cameras, 24 Jan 2002 \u2014 640x480 low-res",
-   "depicted_period": "2002",
-   "line_year": 2002,
-   "source_year": 2002,
-   "source_date_text": "2002-01-24",
-   "license_provenance": "original source page",
-   "content_class": "photograph",
-   "sha256": "2c47a8a791fde03c7afc46a930098420b201d09df8f929484d6b4abc5050fdcf"
-  },
   "worker-retirement-hearing-cover": {
    "file": "worker-retirement-hearing-cover.jpg",
    "title": "File:THE ENRON COLLAPSE AND ITS IMPLICATIONS FOR WORKER RETIREMENT SECURITY (IA gov.gpo.fdsys.CHRG-107hhrg81198).pdf",
@@ -653,8 +623,8 @@
    "date": "",
    "period_label": "",
    "caption": "House hearing title page: 'Enron Collapse and Its Implications for Worker Retirement Security', Feb 2002 \u2014 Zoom title block",
-   "width": 460,
-   "height": 270,
+   "width": 1600,
+   "height": 939,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
@@ -663,7 +633,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E36_33 \u2014 Then October brought the loss, the equity cut, and a federal investigation, all before the freeze.",
+   "narration_line": "E36_32 \u2014 Enron was switching plan administrators, from Northern Trust to Hewitt Associates, a change planned for months.",
    "identity_as_read": "House hearing title page: 'Enron Collapse and Its Implications for Worker Retirement Security', Feb 2002 \u2014 Zoom title block",
    "subject": "House hearing title page: 'Enron Collapse and Its Implications for Worker Retirement Security', Feb 2002 \u2014 Zoom title block",
    "depicted_period": "",
@@ -672,7 +642,37 @@
    "source_date_text": "",
    "license_provenance": "original source page",
    "content_class": "document",
-   "sha256": "4a1d63c75531e689096b98322ea139bd4980465e5ad817eebe72504a3aaa879f"
+   "sha256": "e31ecfc4579ee513283c8a819f75e0fb945c91de4cfcd09a5161942ad6526f77"
+  },
+  "enron-hearing-subcommittee-2002": {
+   "file": "enron-hearing-subcommittee-2002.jpg",
+   "title": "File:Sub-Committee on Energy and Commerce 012402.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Sub-Committee_on_Energy_and_Commerce_012402.jpg",
+   "license": "Public domain",
+   "credit": "Not Listed",
+   "date": "2002-01-24",
+   "period_label": "2002",
+   "caption": "Wide House subcommittee hearing room, curved dais, witnesses, cameras, 24 Jan 2002 \u2014 640x480 low-res",
+   "width": 1600,
+   "height": 900,
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "identity_audit_ref": "enron-hearing-subcommittee-2002",
+    "checked_by": "e36 visual inspection",
+    "checked_on": "2026-12-30",
+    "note": "viewed on labelled pool contact sheet; plate clear of any face"
+   },
+   "narration_line": "E36_33 \u2014 Then October brought the loss, the equity cut, and a federal investigation, all before the freeze.",
+   "identity_as_read": "Wide House subcommittee hearing room, curved dais, witnesses, cameras, 24 Jan 2002 \u2014 640x480 low-res",
+   "subject": "Wide House subcommittee hearing room, curved dais, witnesses, cameras, 24 Jan 2002 \u2014 640x480 low-res",
+   "depicted_period": "2002",
+   "line_year": 2002,
+   "source_year": 2002,
+   "source_date_text": "2002-01-24",
+   "license_provenance": "original source page",
+   "content_class": "photograph",
+   "sha256": "ca39fd2876d4f6f237e6364922f619010b27d43e3118462e27fc69f2b1d16e8c"
   },
   "skilling-indictment-cover": {
    "file": "skilling-indictment-cover.jpg",
@@ -683,8 +683,8 @@
    "date": "2004-02-18",
    "period_label": "2004",
    "caption": "Superseding indictment p.1, USA v Jeffrey K. Skilling, S.D. Tex. Houston, filed 18 Feb 2004; text states HQ Houston, pipelines, bankruptcy 2 Dec 2001, seventh-largest US corp \u2014 Zoom caption + para 1; 'Sealed' stamp at top",
-   "width": 883,
-   "height": 509,
+   "width": 1600,
+   "height": 922,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
@@ -702,19 +702,19 @@
    "source_date_text": "2004-02-18",
    "license_provenance": "original source page",
    "content_class": "document",
-   "sha256": "e62229c919e325f1737e647d883f2cf996a3019ad2a4dd0ed09a801518231e12"
+   "sha256": "900435bc7a77be6ae4d0fb99f1ba990e858ae6376b38c0ffeee8e5b47165617f"
   },
   "arthur-andersen-witnesses": {
    "file": "arthur-andersen-witnesses.jpg",
    "title": "File:Arthur Andersen Witnesses.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Arthur_Andersen_Witnesses.jpg",
    "license": "Public domain",
-   "credit": "http://gopher.house.gov/stearns/Issues/E",
+   "credit": "U.S. House of Representatives",
    "date": "2002-01-24",
    "period_label": "2002",
    "caption": "Four Andersen witnesses at a House subcommittee table with microphones, 24 Jan 2002 \u2014 640x428 low-res; individuals not name-captioned in pool",
-   "width": 640,
-   "height": 428,
+   "width": 1600,
+   "height": 900,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
@@ -732,7 +732,7 @@
    "source_date_text": "2002-01-24",
    "license_provenance": "original source page",
    "content_class": "photograph",
-   "sha256": "462a06030a61d654de280c88acab1cd02e2e1f2632e004f3c8ef72d3e3fb833f"
+   "sha256": "ac1eb218b937a5ccf8eb417a987dc5b7b2c4b7e997999be138d02c889637e94a"
   },
   "andersen-documents-hearing-cover": {
    "file": "andersen-documents-hearing-cover.jpg",
@@ -743,8 +743,8 @@
    "date": "",
    "period_label": "",
    "caption": "House hearing title page: 'Destruction of Enron-Related Documents by Andersen Personnel', 24 Jan 2002 \u2014 Zoom title block",
-   "width": 883,
-   "height": 410,
+   "width": 1600,
+   "height": 742,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
@@ -762,7 +762,7 @@
    "source_date_text": "",
    "license_provenance": "original source page",
    "content_class": "document",
-   "sha256": "8cee53d3b10d6b98acb4f402697e4a44b28e0ff05aba951184669e4242fdeacc"
+   "sha256": "faecda6d078a026715eb4f00e05de24ebacb9d2f2bb8ff320a12017a9a591ea4"
   }
  }
 }

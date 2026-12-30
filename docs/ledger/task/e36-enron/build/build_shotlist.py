@@ -80,11 +80,30 @@ def prep(local):
                       int(im.width*0.96), int(im.height*0.42)))
     if local == "dabhol-rgppl-power-plant.jpg":
         im = im.crop((0, 0, im.width, int(im.height*0.94)))
+    if local == "enron-code-of-ethics-fbi.jpg":  # book cover right, break false-face pattern
+        im = im.crop((int(im.width*0.30), 0, im.width, im.height))
+    if local == "arthur-andersen-witnesses.jpg":
+        im = im.crop((int(im.width*0.42), 0, im.width, int(im.height*0.72)))
+    if local == "sherron-watkins.jpg":
+        im = im.crop((0, 0, im.width, int(im.height*0.72)))
+    if local == "pipeline-pigging-workers.jpg":
+        im = im.crop((0, int(im.height*0.45), int(im.width*0.48), im.height))
+    if local == "sec-levitt-enron-hearing.jpg":
+        im = im.crop((int(im.width*0.38), 0, int(im.width*0.70), int(im.height*0.75)))
+    if local == "enron-hearing-subcommittee-2002.jpg":
+        im = im.crop((int(im.width*0.15), 0, int(im.width*0.85), im.height))
+    if im.width < 1600 and local not in ("ken-lay.jpg", "jeff-skilling-mugshot.jpg"):
+        im = im.resize((1600, int(im.height*1600/im.width)), Image.LANCZOS)
+    if local == "sec-levitt-enron-hearing.jpg":
+        fg = im.resize((int(im.width*800/im.height), 800), Image.LANCZOS)
+        bg = Image.new("RGB", (1600, 900), (26, 23, 18))
+        bg.paste(fg, (80, 180)); im = bg
     if im.width / im.height < 1.25:
-        fg_h = 880; scale = fg_h / im.height
+        fg_h = 720 if local == "jeff-skilling-mugshot.jpg" else 760 if local == "ken-lay.jpg" else 880
+        scale = fg_h / im.height
         fg = im.resize((int(im.width*scale), fg_h))
         bg = Image.new("RGB", (1600, 900), (26, 23, 18))
-        bg.paste(fg, ((1600-fg.width)//2, 10)); im = bg
+        bg.paste(fg, ((1600-fg.width)//2, (900-fg_h)//2)); im = bg
     if im.width > 1600:
         im = im.resize((1600, int(im.height*1600/im.width)))
     im.save(dst, quality=90)
@@ -98,38 +117,38 @@ add(2, 3, "PhotoCard", "enron-downtown-panoramio.jpg",
 add(4, 6, "PhotoCard", "enron-logo-1997.jpg",
     title="62% IN ENRON STOCK", sub="401(k) ASSETS · END OF 2000",
     claim="C01")
-add(7, 9, "KineticStatement", "pipeline-pigging-workers.jpg",
+add(7, 9, "KineticStatement", "dabhol-rgppl-power-plant.jpg",
     statement="THE MATCH", layout="chain",
-    nodes=[("MATCHED HALF", "WHAT EMPLOYEES SAVED"),
-           ("UP TO 6% OF PAY", "IN ENRON STOCK ONLY"),
+    nodes=[("MATCHED HALF", "EMPLOYEE SAVING"),
+           ("UP TO 6% OF PAY", "IN STOCK ONLY"),
            ("LOCKED UNTIL 50", "COULD NOT MOVE IT")],
     anchors=[(7, "matched"), (8, "stock"), (9, "locked")],
     title="THE MATCH")
-add(10, 12, "PhotoCard", "houston-skyline-2009.jpg",
-    title="89% EMPLOYEE-PURCHASED", sub="HOUSTON SKYLINE · 2009",
+add(10, 12, "PhotoCard", "enron-hq-1500-louisiana.jpg",
+    title="89% EMPLOYEE-PURCHASED", sub="ENRON CENTER SOUTH · 2005",
     claim="C03")
 add(13, 13, "NumberCard2", None, value="6", claim="C04",
     label="YEARS MOST INNOVATIVE · FORTUNE", sync=(13, "six"),
     caption=True)
-add(14, 15, "AnimatedLineChart", None, title="ENRON SHARE PRICE",
-    source="Share price record · $ per share", unit="$",
-    points=[(2000.64, "AUG 2000", 90.75, "$90.75", "C05"),
-            (2000.99, "DEC 2000", 83.13, "$83.13", "C05"),
-            (2001.91, "NOV 2001", 0.26, "$0.26", "C06")])
-add(16, 17, "PhotoCard", "dabhol-rgppl-power-plant.jpg",
+add(14, 15, "WaterfallChart2", None, title="ENRON SHARE PRICE",
+    source="Share price record · $ per share",
+    start=("AUG 2000", 90.75, "$90.75", "C05"),
+    steps=[("THE FALL", -90.49, "-$90.49", "C34")],
+    total=("NOV 2001", 0.26, "$0.26", "C06"))
+add(16, 17, "PhotoCard", "pipeline-pigging-workers.jpg",
     title="FROM PIPELINES TO POWER",
-    sub="DABHOL PLANT · ENRON-BUILT, PHOTO 2010")
+    sub="PIPELINE EQUIPMENT")
 add(18, 19, "PhotoCard", "ken-lay.jpg", title="KENNETH LAY",
-    sub="CHAIRMAN · 2004 MUGSHOT")
-add(20, 21, "KineticStatement", "jeff-skilling-mugshot.jpg",
+    sub="CHAIRMAN · 2004 MUGSHOT", cam_scale=(1.0, 1.12))
+add(20, 21, "KineticStatement", "nyse-trading-floor-loc.jpg",
     statement="A FASTER IDEA", layout="chain",
-    nodes=[("JEFFREY SKILLING", "FORMER CONSULTANT"),
-           ("TRADE ENERGY", "LIKE A FINANCIAL MARKET"),
-           ("MARKET MAKER", "BETWEEN BUYERS AND SELLERS")],
+    nodes=[("JEFFREY SKILLING", "CONSULTANT"),
+           ("TRADE ENERGY", "LIKE A MARKET"),
+           ("MARKET MAKER", "BUYERS/SELLERS")],
     anchors=[(20, "Skilling"), (20, "trade"), (21, "maker")],
     title="A FASTER IDEA")
-add(22, 23, "PhotoCard", "nyse-trading-floor-loc.jpg",
-    title="DOMINATED THE MARKET", sub="NYSE FLOOR · NOT ENRON'S")
+add(22, 23, "PhotoCard", "jeff-skilling-mugshot.jpg",
+    title="DOMINATED THE MARKET", sub="JEFFREY SKILLING · 2004 MUGSHOT", cam_scale=(1.0, 1.12))
 add(24, 25, "AreaCompare", None, title="ENRON IN 2000",
     source="Reported figures · $ billions",
     before=("REVENUE", 100, "$100B", "C08"),
@@ -140,8 +159,8 @@ add(26, 28, "NumberCard2", None,
     sync=(27, "years"), caption=True)
 add(29, 32, "PhotoCard", "sec-hq-building.jpg",
     title="SEC DID NOT OBJECT", sub="JANUARY 1992 · BUILDING PHOTO 2009")
-add(33, 34, "PhotoCard", "enron-hq-1500-louisiana.jpg",
-    title="EARNINGS ON SCHEDULE", sub="ENRON CENTER SOUTH · 2005")
+add(33, 34, "PhotoCard", "houston-skyline-2009.jpg",
+    title="EARNINGS ON SCHEDULE", sub="HOUSTON SKYLINE · 2009")
 add(35, 36, "PhotoCard", "enron-collapse-hearing-cover.jpg",
     title="SPECIAL PURPOSE ENTITIES", sub="SENATE HEARING COVER · 2002",
     band_none="hearing title cover shown as document identity; DocPage band is on the worker-retirement hearing excerpt")
@@ -168,23 +187,23 @@ add(47, 48, "PhotoCard", "enron-code-of-ethics-fbi.jpg",
 add(49, 50, "PhotoCard", "houston-federal-courthouse-loc.jpg",
     title="SKILLING RESIGNS", sub="14 AUGUST 2001 · HOUSTON")
 add(51, 52, "PhotoCard", "sherron-watkins.jpg",
-    title="SHERRON WATKINS WARNS LAY", sub="PHOTO 2004 · WARNED AUG 2001")
+    title="SHERRON WATKINS WARNS LAY", sub="PHOTO 2004 · WARNED AUG 2001", cam_scale=(1.0, 1.12))
 add(53, 53, "QuoteCard", None,
     quote="an incredible bargain",
-    attribution="LAY TO EMPLOYEES · 26 SEPT 2001 · $27",
+    attribution="LAY · SEPT 2001",
     sync=(53, "bargain"), early=True)
-add(54, 55, "SlopeChart2", None, title="SKILLING SOLD · OVER $70M",
+add(54, 55, "AreaCompare", None, title="SKILLING SOLD · OVER $70M",
     source="Sales record · $ millions",
-    before_label="SEPT 2001", after_label="SINCE MAY 2000",
-    lines=[("SKILLING SALES", 15.5, "$15.5M", 70, "$70M", "C17")])
+    before=("SEPT 2001", 15.5, "$15.5M", "C17"),
+    after=("SINCE MAY 2000", 70, "$70M", "C17"))
 add(56, 59, "WaterfallChart2", None, title="LAY'S 2001 SALES · OVER $90M",
     source="SEC Litigation Release 18776 · $ millions",
-    start=("REPAYED IN STOCK · OVER", 70, "$70M", "C18"),
-    steps=[("SOLD IN MARKET · OVER", 20, "$20M", "C18")],
-    total=("TOTAL 2001 · OVER", 90, "$90M", "C18"))
+    start=("OVER $70M", 70, "$70M", "C18"),
+    steps=[("OVER $20M", 20, "$20M", "C18")],
+    total=("OVER $90M", 90, "$90M", "C18"))
 add(60, 61, "QuoteCard", None,
     quote="the exits were not equal",
-    attribution="EXECUTIVES COULD SELL · WORKERS RESTRICTED",
+    attribution="RESTRICTED",
     sync=(60, "exits"), early=True)
 add(62, 62, "NumberCard2", None, value="$618M", claim="C19",
     label="QUARTERLY LOSS · 16 OCTOBER", sync=(62, "quarterly"),
@@ -195,23 +214,24 @@ add(63, 63, "AreaCompare", None, title="16 OCTOBER 2001",
     after=("EQUITY CUT", 1200, "$1,200M", "C19"))
 add(64, 65, "PhotoCard", "sec-levitt-enron-hearing.jpg",
     title="REGULATORS ASK QUESTIONS",
-    sub="SENATE ENRON HEARING · JAN 2002")
+    sub="SENATE ENRON HEARING · JAN 2002", cam_scale=(1.0, 1.12))
 add(66, 67, "DocPage", "e36-doc-worker-retirement.jpg",
     caption="WORKER RETIREMENT SECURITY · HOUSE HEARING 2002",
     passage=[0, 1], band_file="doc-band-worker.json", cam="push-in")
-add(68, 70, "KineticStatement", "enron-hearing-subcommittee-2002.jpg",
+add(68, 70, "KineticStatement", "worker-retirement-hearing-cover.jpg",
     statement="NOT INVENTED THAT WEEK", layout="chain",
     nodes=[("NOT INVENTED", "THAT WEEK"),
-           ("NORTHERN TRUST TO HEWITT", "RECORDKEEPER CHANGE"),
+           ("TO HEWITT", "NORTHERN TRUST"),
            ("A CHANGE PLANNED", "FOR MONTHS")],
     anchors=[(68, "invented"), (69, "Northern"), (69, "change")],
-    title="THE BLACKOUT")
-add(71, 72, "PhotoCard", "worker-retirement-hearing-cover.jpg",
-    title="NOTIFIED IN SEPTEMBER", sub="HOUSE HEARING COVER · 2002",
-    band_none="hearing title cover shown as document identity; DocPage band is on the excerpt of this cover")
+    title="THE BLACKOUT",
+    band_none="hearing title cover as dimmed backdrop; DocPage band is on the worker-retirement excerpt")
+add(71, 72, "PhotoCard", "enron-hearing-subcommittee-2002.jpg",
+    title="NOTIFIED IN SEPTEMBER", sub="SENATE HEARING · 2002",
+    cam_scale=(1.0, 1.12))
 add(73, 74, "QuoteCard", None,
     quote="Workers begged for a delay.",
-    attribution="25 OCTOBER · IT WENT AHEAD ANYWAY",
+    attribution="25 OCT · WENT AHEAD",
     sync=(73, "delay"), early=True)
 add(75, 75, "NumberCard2", None, value="26", claim="C20",
     label="OCTOBER · TRANSFERS STOPPED", sync=(75, "October"),
@@ -235,12 +255,13 @@ add(83, 84, "AreaCompare", None, title="POWERS REPORT · FEB 2002",
 add(85, 86, "PhotoCard", "skilling-indictment-cover.jpg",
     title="GUILTY PLEAS AND VERDICTS", sub="SKILLING INDICTMENT · 2004",
     band_none="indictment cover shown as document identity; DocPage band is on the worker-retirement hearing excerpt")
-add(87, 88, "SlopeChart2", None, title="SKILLING'S SENTENCE",
+add(87, 88, "SlopeChart2", None, title="SENTENCES · YEARS",
     source="Court record · years",
     before_label="FIRST", after_label="RESENTENCED",
-    lines=[("SKILLING", 24, "24", 14, "14", "C28")])
+    lines=[("SKILLING", 24, "24", 14, "14", "C28"),
+           ("FASTOW", 6, "6", 6, "6", "C26")])
 add(89, 90, "PhotoCard", "arthur-andersen-witnesses.jpg",
-    title="ARTHUR ANDERSEN", sub="HOUSE HEARING · 24 JAN 2002")
+    title="ARTHUR ANDERSEN", sub="HOUSE HEARING · 24 JAN 2002", cam_scale=(1.0, 1.12))
 add(91, 92, "PhotoCard", "andersen-documents-hearing-cover.jpg",
     title="ANDERSEN ALREADY GONE", sub="DOCUMENT HEARING COVER · 2002",
     band_none="hearing title cover shown as document identity; DocPage band is on the worker-retirement hearing excerpt")
@@ -277,18 +298,18 @@ FOCAL = {"enron-hq-complex.jpg": (0.5, 0.45),
          "enron-downtown-panoramio.jpg": (0.5, 0.4),
          "enron-logo-1997.jpg": (0.5, 0.5),
          "pipeline-pigging-workers.jpg": (0.5, 0.4),
-         "ken-lay.jpg": (0.5, 0.42), "jeff-skilling-mugshot.jpg": (0.5, 0.38),
+         "ken-lay.jpg": (0.51, 0.40), "jeff-skilling-mugshot.jpg": (0.50, 0.38),
          "nyse-trading-floor-loc.jpg": (0.5, 0.4),
          "moss-landing-power-plant-loc.jpg": (0.5, 0.35),
          "sec-hq-building.jpg": (0.5, 0.4),
          "enron-hq-1500-louisiana.jpg": (0.5, 0.35),
          "enron-code-of-ethics-fbi.jpg": (0.45, 0.5),
          "houston-skyline-2009.jpg": (0.5, 0.4),
-         "sherron-watkins.jpg": (0.72, 0.42),
-         "sec-levitt-enron-hearing.jpg": (0.5, 0.4),
-         "enron-hearing-subcommittee-2002.jpg": (0.5, 0.4),
+         "sherron-watkins.jpg": (0.47, 0.5),
+         "sec-levitt-enron-hearing.jpg": (0.65, 0.45),
+         "enron-hearing-subcommittee-2002.jpg": (0.5, 0.53),
          "houston-federal-courthouse-loc.jpg": (0.5, 0.4),
-         "arthur-andersen-witnesses.jpg": (0.6, 0.35)}
+         "arthur-andersen-witnesses.jpg": (0.53, 0.5)}
 shots, pool = [], {}
 for i, (a, b, template, asset, spec) in enumerate(P, 1):
     start = by_id[f"E36_{a:03d}"]["start"]; end = by_id[f"E36_{b:03d}"]["end"]
@@ -321,6 +342,8 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
             credit_clean = "U.S. Government"
         if credit_clean.startswith("U.S. Government Publishing Office"):
             credit_clean = "U.S. Government Publishing Office"
+        if credit_clean.startswith("http"):
+            credit_clean = "U.S. House of Representatives"
         if credit_clean.startswith("Protests textile"):
             credit_clean = "Photographer not credited"
         if len(credit_clean) > 40:
@@ -558,6 +581,10 @@ doc = {"episode": "E36", "fps": 30,
        "shots": shots}
 (PKT / "shotlist.json").write_text(json.dumps(doc, indent=1) + "\n")
 (PKT / "pool.json").write_text(json.dumps({"assets": pool}, indent=1) + "\n")
+for _bd in ("quote-bg-04-low-thinline.jpg", "quote-bg-05-low-softglow.jpg",
+            "quote-bg-06-low-dust.jpg"):
+    shutil.copy2(ROOT / "TOOLCHAIN/FROZEN_FORMAT_V1/assets/quote-backdrops" / _bd,
+                 PREP / _bd)
 print("shots", len(shots), "pool", len(pool))
 assigned = [s["asset"]["file"] for s in shots if s.get("asset")]
 print("assigned", len(assigned), "unique", len(set(assigned)))

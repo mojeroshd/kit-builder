@@ -32,3 +32,4 @@ C30,Sarbanes-Oxley 2002: executives certify accounts personally; barred from tra
 C31,"Derived: maximum Enron match = 50% of 6% of pay = 3% of pay, in Enron stock","matched half, up to six percent",3% of pay max,Derived from C02,,Derived arithmetic,MoneyFlow target only,3;3%
 C32,Many Enron contracts ran 10 or 20 years with no public market price,ten or twenty years,10-20 years,claims.md mark-to-market section,,secondary,,10;20
 C33,Powers Report: Kopper enriched at least $10 million from partnerships,not spoken - chart compare only,>=$10M,Powers Report via claims.md #7,https://picker.uchicago.edu/Enron/Class6.pdf,Powers Report,Compare bar beside Fastow $30M,10;$10M
+C34,Derived: share price fall $90.75 - $0.26 = $90.49,not spoken - waterfall step only,$90.49,Derived from C05 and C06,,Derived arithmetic,,90.49;$90.49;-$90.49
