@@ -1,8 +1,8 @@
 claim_id,claim,spoken_form,value_or_date,source_name,source_url,source_type,notes,claim_value
 C01,Fictitious balance,sixty-four point eight billion,$64.8B,SDNY,https://www.dol.gov/sites/dolgov/files/EBSA/about-ebsa/our-activities/newsroom/criminal-releases/03-10-2009.pdf,court,30 Nov 2008,64.8;$64.8B
 C02,Direct accounts,four thousand eight hundred,4800,SDNY,,court,,"4800;4,800"
-C03,Principal lost total,over twenty billion,$20B,Picard,https://www.madofftrustee.com/trustee-message-02.html,trustee,,20;$20B
-C04,Filed principal,seventeen and a half billion,$17.5B,Picard,,trustee,,17.5;$17.5B
+C03,Principal lost total,about twenty billion,$20B,Picard,https://www.madofftrustee.com/trustee-message-02.html,trustee,,20;$20B
+C04,Allowed claims Dec 2026,twenty point three billion,$20.3B,Picard,https://www.madofftrustee.com/trustee-message-02.html,trustee,20.315 allowed,20.3;$20.3B
 C05,Recovered Dec 2026,fifteen point five billion,$15.5B,Picard,,trustee,15.543,15.5;$15.5B
 C06,Picard percent,seventy-two point eight percent,72.8%,Picard,,trustee,72.848,72.8;72.8%
 C07,Picower forfeiture,over seven point two billion,$7.2B,DOJ,,court,,7.2;$7.2B
@@ -19,3 +19,12 @@ C17,SEC complaints,six substantive complaints,6,SEC OIG,https://www.sec.gov/file
 C18,SEC disciplined,eight disciplined,8,SEC,,gov,,8;8
 C19,Countries,one hundred twenty-seven countries,127,DOJ,,gov,,127;127
 C20,Gap invented,more than forty billion,$40B,derived,,derived,64.8-20,40;$40B
+C21,Madoff worst month,one point four four percent,-1.44%,Markopolos,,secondary,,-1.44;-1.44%
+C22,Market worst month,fourteen point five eight percent,-14.58%,Markopolos,,secondary,,-14.58;-14.58%
+C23,Picower to Justice fund,two point two billion,$2.2B,DOJ,,court,,2.2;$2.2B
+C24,Picower to Picard outflow,five billion,-$5B,DOJ,,court,,-5;-$5B
+C25,Fairfield Sentry with Madoff,about seven and a half billion,$7.5B,SEC,,court,,7.5;$7.5B
+C26,Claimed return low,ten percent,10%,SEC,,court,,10;10%
+C27,Down months feeder,four down months,4,SEC,,court,,4
+C28,Madoff worst month down,one point four four percent,1.44%,Markopolos,,secondary,,1.44;1.44%
+C29,Market worst month down,fourteen point five eight percent,14.58%,Markopolos,,secondary,,14.58;14.58%

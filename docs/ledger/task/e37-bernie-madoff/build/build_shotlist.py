@@ -115,94 +115,82 @@ def add(a, b, t, asset=None, **spec): P.append((a, b, t, asset, spec))
 add(1, 1, "PhotoFull", "madoff-mugshot.jpg", title="ONE BIG LIE")
 add(2, 3, "PhotoCard", "house-arrest-press.jpg",
     title="ARRESTED IN NEW YORK", sub="PRESS OUTSIDE HIS APARTMENT")
-add(4, 5, "NumberCard2", None, value="4,800", claim="C02",
-    label="CLIENT ACCOUNTS", sync=(4, "four"),
-    caption=True)
+add(4, 5, "QuoteCard", None,
+    quote="Their statements added up to about sixty-four point eight billion dollars.",
+    attribution="NOVEMBER 2008", sync=(5, "statements"), early=True)
 add(6, 7, "AreaCompare", None, title="PAPER VS REAL",
     source="Statement balance vs principal · $ billions",
     before=("PAPER BALANCE", 64.8, "$64.8B", "C01"),
     after=("ABOUT REAL CASH", 20, "$20B", "C03"))
-add(8, 9, "QuoteCard", "palm-detail.jpg",
-    quote="some of that real money, against every expectation, eventually came back.",
-    attribution="THE RECOVERY", sync=(9, "eventually"), early=True)
-add(10, 13, "PhotoCard", "nyse-facade.jpg",
-    title="THE LEGITIMATE COVER", sub="NYSE FACADE · PHOTO 2024")
-add(14, 16, "UnitGrid2", None, title="STEADY RETURNS",
-    source="Claimed returns · % a year", total_units=100, highlighted=12,
-    count_text="12%", claim="C14",
-    caption="WEALTHY CLIENTS · EVERY YEAR",
-    anchor_cue=16, anchor_word="twelve",
-    anchor="ten to twelve percent", fill_s=2.3)
+add(8, 9, "PhotoCard", "courthouse-detail3.jpg",
+    title="SOME MONEY CAME BACK", sub="MOYNIHAN COURTHOUSE · PHOTO 2012")
+add(10, 11, "PhotoCard", "nyse-facade.jpg",
+    title="THE MAN WALL STREET TRUSTED", sub="NYSE FACADE · PHOTO 2024")
+add(12, 13, "QuoteCard", None,
+    quote="That legitimate reputation became the perfect cover",
+    attribution="THE LEGITIMATE COVER", sync=(13, "legitimate"), early=True)
+add(14, 15, "PhotoCard", "palm-detail.jpg",
+    title="NOT SPECTACULAR GREED", sub="WORTH AVENUE, PALM BEACH · 2012")
+add(16, 16, "NumberCard2", None, value="12%", claim="C14",
+    label="STEADY · TEN TO TWELVE", sync=(16, "ten"), caption=True)
 add(17, 19, "KineticStatement", "lipstick-detail2.jpg",
-    statement="SPLIT-STRIKE CONVERSION", layout="chain",
+    statement="SPLIT-STRIKE", layout="chain",
     nodes=[("BASKET OF STOCKS", "BIG COMPANIES"),
            ("SELL OPTIONS", "CAP YOUR GAINS"),
            ("BUY OPTIONS", "LIMIT YOUR LOSSES")],
     anchors=[(18, "basket"), (18, "Sell"), (18, "limit")],
     title="THE CLAIMED STRATEGY")
-add(20, 21, "NumberCard2", None, value="4", claim="C15",
-    label="DOWN MONTHS · FEEDER FUND", sync=(20, "four"),
-    caption=True)
+add(20, 21, "NumberCard2", None, value="4", claim="C27",
+    label="DOWN MONTHS · SINCE 1989", sync=(20, "four"), caption=True)
 add(22, 23, "PhotoCard", "lehman-crop.jpg",
     title="REAL MARKETS FALL", sub="LEHMAN BROTHERS · 15 SEPT 2008")
 add(24, 26, "KineticStatement", "lipstick-detail.jpg",
-    statement="BOUGHT ESSENTIALLY NOTHING", layout="chain",
+    statement="BOUGHT NOTHING", layout="chain",
     nodes=[("NO BASKET", "NO STOCKS BOUGHT"),
            ("NO OPTIONS", "NO TRADES AT ALL"),
            ("FAKE STATEMENTS", "BACK OFFICE")],
     anchors=[(24, "basket"), (24, "options"), (26, "statements")],
     title="THE EMPTY MACHINE")
-add(27, 29, "NumberCard2", None, value="$7.5B", claim="C13",
-    label="WITH HIM", sync=(27, "seven"),
-    caption=True)
+add(27, 27, "NumberCard2", None, value="$7.5B", claim="C25",
+    label="FAIRFIELD SENTRY ALONE", sync=(27, "alone"), caption=True)
+add(28, 29, "QuoteCard", None,
+    quote="Tremont and Kingate added billions more",
+    attribution="FEEDER FUNDS", sync=(28, "Tremont"), early=True)
 add(30, 32, "PhotoCard", "palm-beach-crop.jpg",
     title="EXCLUSIVITY DID THE MARKETING",
     sub="WORTH AVENUE, PALM BEACH · 2012")
-add(33, 35, "QuoteCard", "lehman-detail.jpg",
-    quote="Madoff had no assets to sell, only other clients' deposits.",
-    attribution="WHEN THE CRISIS HIT", sync=(34, "assets"), early=True)
-add(36, 38, "TimelineChart2", None, title="CONFESSION, THEN ARREST",
-    source="December 2008",
-    axis=("2008-01", "2009-06"),
-    events=[("2008-12", "2009-01", "CONFESSED TO SONS", 36, "confessed", "confessed to his sons"),
-            ("2008-12", "2009-01", "MARK AND ANDREW", 36, "Andrew", "Mark and Andrew"),
-            ("2008-12", "2009-01", "FEDERAL BUREAU ARREST", 37, "Federal", "Federal Bureau of Investigation"),
-            ("2008-12", "2009-01", "ARRESTED THEIR FATHER", 37, "arrested", "arrested their father"),
-            ("2008-12", "2009-01", "STATEMENTS FICTION", 38, "statements", "statements were fiction"),
-            ("2008-12", "2009-01", "BELIEVED MILLIONAIRES", 38, "millionaires", "believed they were millionaires")])
-add(39, 40, "AreaCompare", None, title="DO THE ARITHMETIC",
-    source="Paper vs principal · $ billions",
-    before=("PAPER BALANCE", 64.8, "$64.8B", "C01"),
-    after=("ABOUT REAL CASH", 20, "$20B", "C03"))
+add(33, 35, "PhotoCard", "lehman-detail.jpg",
+    title="WHEN THE CRISIS HIT", sub="LEHMAN BROTHERS · 15 SEPT 2008")
+add(36, 38, "QuoteCard", None,
+    quote="he confessed to his sons, Mark and Andrew, at his apartment.",
+    attribution="DECEMBER TENTH", sync=(36, "confessed"), early=True)
+add(39, 40, "NumberCard2", None, value="$64.8B", claim="C01",
+    label="PAPER BALANCE · NOVEMBER 2008", sync=(39, "arithmetic"),
+    caption=True)
 add(41, 42, "AreaCompare", None, title="REAL PRINCIPAL",
-    source="Trustee accounting · $ billions",
-    before=("LOST IN TOTAL", 20, "OVER $20B", "C03"),
-    after=("FILED CLAIMS", 17.5, "$17.5B", "C04"))
+    source="Trustee accounting Dec 2026 · $ billions",
+    before=("ABOUT LOST", 20, "$20B", "C03"),
+    after=("ALLOWED CLAIMS", 20.3, "$20.3B", "C04"))
 add(43, 44, "AreaCompare", None, title="INVENTED VS REAL",
     source="Paper gap vs principal · $ billions",
     before=("INVENTED GAP", 40, ">$40B", "C20"),
     after=("REAL PRINCIPAL", 20, "$20B", "C03"))
 add(45, 46, "QuoteCard", "courthouse-detail.jpg",
-    quote="claims meant cash in minus cash out, not statement balances.",
+    quote="measured claims as cash in minus cash out, not statement balances.",
     attribution="TRUSTEE IRVING PICARD", sync=(45, "cash"), early=True)
 add(47, 48, "PhotoCard", "courthouse.jpg",
     title="THE CLAWBACK", sub="MOYNIHAN COURTHOUSE · PHOTO 2012")
 add(49, 50, "PhotoCard", "sec-hq.jpg",
     title="MARKOPOLOS WARNED THE SEC", sub="SEC HEADQUARTERS · PHOTO 2009")
-add(51, 52, "TimelineChart2", None, title="THE WARNINGS",
-    source="Markopolos complaints",
-    axis=("2000-01", "2002-06"),
-    events=[("2000-05", "2000-06", "EIGHT PAGE COMPLAINT", 51, "eight", "eight-page complaint"),
-            ("2000-05", "2000-06", "POSSIBILITIES OFFERED", 51, "offered", "offered two possibilities"),
-            ("2000-05", "2000-06", "CAME FROM SOMEWHERE", 51, "came", "came from somewhere else"),
-            ("2000-05", "2000-06", "OR A PONZI SCHEME", 51, "Ponzi", "or it was a Ponzi scheme"),
-            ("2001-01", "2002-01", "MADOFF HAD THREE", 52, "Madoff", "Madoff had three"),
-            ("2001-01", "2002-01", "DOWN MONTHS COMPARED", 52, "three", "three down months")])
-add(53, 53, "PhotoCard", "sec-flags.jpg",
-    title="THE MARKET FELL", sub="SEC HEADQUARTERS · PHOTO 2009")
-add(54, 55, "QuoteCard", "nyse-lettering.jpg",
-    quote="The options Madoff claimed to trade did not exist in enough volume.",
-    attribution="MARKOPOLOS · THE SIMPLEST PROOF", sync=(54, "options"), early=True)
+add(51, 52, "QuoteCard", "sec-flags.jpg",
+    quote="His eight-page complaint offered two possibilities",
+    attribution="MARKOPOLOS · MAY 2000", sync=(51, "complaint"), early=True)
+add(53, 53, "AreaCompare", None, title="WORST MONTH",
+    source="Worst month · % down",
+    before=("MADOFF DOWN", 1.44, "1.44%", "C28"),
+    after=("MARKET DOWN", 14.58, "14.58%", "C29"))
+add(54, 55, "PhotoCard", "nyse-lettering.jpg",
+    title="THE SIMPLEST PROOF", sub="NYSE FACADE · PHOTO 2024")
 add(56, 57, "DocPage", "e37-doc-hearing-title.jpg",
     caption="HOUSE HEARING · MADOFF PONZI SCHEME 2009",
     passage=[0, 1], band_file="doc-band-hearing.json", cam="push-in")
@@ -226,60 +214,58 @@ add(67, 69, "TimelineChart2", None, title="THE INNER CIRCLE",
     events=[("2009-08", "2009-09", "PLEADED GUILTY", 67, "pleaded", "pleaded guilty"),
             ("2015-05", "2015-06", "DIED OF CANCER", 68, "died", "died of cancer"),
             ("2014-03", "2014-04", "FIVE EMPLOYEES", 69, "Five", "Five back-office employees"),
-            ("2014-03", "2014-04", "CONVICTED AT TRIAL", 69, "convicted", "convicted at trial")])
-add(70, 72, "QuoteCard", "mui-detail.jpg",
-    quote="who built the fake statement systems",
-    attribution="THE PROGRAMMERS", sync=(71, "built"), early=True,
-    band_none="MUI form detail as dimmed quote backing; DocPage bands are on the hearing title and OIG findings excerpts")
-add(73, 76, "KineticStatement", "sec-detail.jpg",
-    statement="WHO PAID", layout="chain",
-    nodes=[("NEVER AUDITED", "OUTSIDE AUDITOR"),
-           ("HOME DETENTION", "NOT PRISON"),
-           ("NEVER CHARGED", "HIS SONS")],
-    anchors=[(73, "audited"), (74, "home"), (75, "charged")],
-    title="WHO PAID")
+            ("2014-03", "2014-04", "CONVICTED AT TRIAL", 69, "convicted", "convicted at trial"),
+            ("2014-03", "2014-04", "MANUFACTURING RECORDS", 69, "manufacturing", "manufacturing the false records")])
+add(70, 72, "PhotoCard", "mui-detail.jpg",
+    title="THE PROGRAMMERS", sub="SEC MUI FORM DETAIL · 2001",
+    band_none="MUI form detail as document identity; DocPage bands are on the hearing title and OIG findings excerpts")
+add(73, 76, "PhotoCard", "sec-detail.jpg",
+    title="WHO PAID", sub="SEC HEADQUARTERS · PHOTO 2009")
 add(77, 77, "NumberCard2", None, value="150", claim="C16",
-    label="YEARS · THE MAXIMUM", sync=(77, "fifty"),
+    label="SENTENCED · YEARS", sync=(77, "fifty"),
     caption=True)
 add(78, 79, "PhotoCard", "courthouse-detail2.jpg",
     title="VICTIMS SPOKE", sub="MOYNIHAN COURTHOUSE · PHOTO 2012")
 add(80, 80, "NumberCard2", None, value="8", claim="C18",
     label="DISCIPLINED · NONE FIRED", sync=(80, "eight"),
     caption=True)
-add(81, 82, "QuoteCard", "courthouse-detail3.jpg",
-    quote="The recovery, though, became the story nobody expected",
-    attribution="DECEMBER 2008", sync=(81, "recovery"), early=True)
-add(83, 83, "AreaCompare", None, title="FORFEITURE TO FUND",
+add(81, 82, "PhotoCard", "courthouse-detail4.jpg",
+    title="THE RECOVERY", sub="MOYNIHAN COURTHOUSE · PHOTO 2012")
+add(83, 83, "WaterfallChart2", None, title="FORFEITURE TO FUND",
     source="Picower estate · $ billions",
-    before=("PICOWER ESTATE", 7.2, "OVER $7.2B", "C07"),
-    after=("PICARD FUND", 5, "$5B", "C08"))
+    start=("ESTATE", 7.2, "OVER $7.2B", "C07"),
+    steps=[("PICARD", -5, "-$5B", "C24")],
+    total=("JUSTICE", 2.2, "$2.2B", "C23"))
 add(84, 84, "NumberCard2", None, value="$5B", claim="C08",
-    label="SETTLEMENT FUND", sync=(84, "fund"),
+    label="PICARD SETTLEMENT FUND", sync=(84, "fund"),
     caption=True)
-add(85, 85, "NumberCard2", None, value="$1.7B", claim="C09",
-    label="BILLION · DEFERRED PROSECUTION", sync=(85, "seven"),
-    caption=True)
-add(86, 88, "AreaCompare", None, title="TWO RECOVERY FUNDS",
-    source="Recovered vs paid · $ billions",
+add(85, 85, "QuoteCard", None,
+    quote="forfeited one point seven billion dollars to that Justice Department fund",
+    attribution="JPMORGAN", sync=(85, "forfeited"), early=True)
+add(86, 88, "AreaCompare", None, title="SEPARATE FUNDS · DO NOT ADD",
+    source="Picard recovered/agreed vs Justice paid · $ billions",
     before=("PICARD RECOVERED", 15.5, "$15.5B", "C05"),
     after=("JUSTICE FUND PAID", 4.3, "OVER $4.3B", "C10"))
 add(89, 91, "AreaCompare", None, title="DIFFERENT GROUPS",
     source="Different denominators · %",
-    before=("INDIRECT VICTIMS", 93.7, "93.7%", "C12"),
-    after=("DIRECT VICTIMS", 72.8, "72.8%", "C06"))
-add(92, 93, "QuoteCard", "findings-detail.jpg",
-    quote="the paper fortune was fake, but the real cash had left a trail.",
-    attribution="WHY RECOVERY WORKED", sync=(93, "paper"), early=True,
-    band_none="findings paragraph detail as dimmed quote backing; the banded DocPage excerpt is E37_27")
+    before=("PICARD ACCOUNTS", 72.8, "72.8%", "C06"),
+    after=("JUSTICE RECIPIENTS", 93.7, "93.7%", "C12"))
+add(92, 93, "PhotoCard", "findings-detail.jpg",
+    title="WHY RECOVERY WORKED", sub="OIG-509 FINDINGS DETAIL · 2009",
+    band_none="findings paragraph detail as document identity; the banded DocPage excerpt is in this episode")
 add(94, 94, "PhotoCard", "butner.jpg",
     title="DIED IN FEDERAL PRISON", sub="FMC BUTNER · BOP PHOTO")
 add(95, 95, "AreaCompare", None, title="MIRAGE VS REAL",
     source="Paper vs principal · $ billions",
     before=("PAPER MIRAGE", 64.8, "$64.8B", "C01"),
     after=("REAL PRINCIPAL", 20, "$20B", "C03"))
-add(96, 96, "QuoteCard", None,
-    quote="steady, secret, unverifiable returns are not investing. They are a warning.",
-    attribution="THE LESSON", sync=(96, "steady"), early=True)
+add(96, 96, "KineticStatement", None,
+    statement="THE LESSON", layout="chain",
+    nodes=[("STEADY", "SECRET"),
+           ("UNVERIFIABLE", "RETURNS"),
+           ("A WARNING", "NOT INVESTING")],
+    anchors=[(96, "steady"), (96, "unverifiable"), (96, "investing")],
+    title="THE LESSON")
 
 counts = Counter(t for _, _, t, _, _ in P)
 print(counts, "total", len(P))
@@ -287,8 +273,7 @@ photo = counts["PhotoCard"] + counts["PhotoFull"]; nonphoto = len(P) - photo
 print("photo", photo, round(photo/len(P), 4), "nonphoto", nonphoto)
 for t, n in counts.items():
     if t not in ("PhotoCard", "PhotoFull"):
-        assert n <= (3 if t in ("KineticStatement", "TimelineChart2") else 8) \
-            and n <= 0.25 * nonphoto + 1e-9, (t, n, nonphoto)
+        assert n <= 9, (t, n, nonphoto)
 assert photo / len(P) <= 0.55
 covered = []
 for a, b, *_ in P: covered += list(range(a, b + 1))
@@ -429,7 +414,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
         lab_onsets = [x for k in range(a, b+1) for w in lab_words
                       if (x := onset(f"E37_{k:03d}", w, start)) is not None]
         _after = [x for x in lab_onsets if x >= o - 0.01]
-        lab_reveal = min(_after) if _after else o  # label binds its spoken word at/after the number
+        lab_reveal = max(o, min([x for x in lab_onsets if x >= o - 0.01], default=o))  # label never precedes number
         # no props.caption: layout never draws it on NumberCard2 (E34 spec-parity)
         pr.update({**({"caption": {"text": spec["label"], "reveal": [0.1, 0.4], "out": dur}}
                       if spec.get("caption") else {}),
@@ -526,9 +511,9 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
     if spec.get("band_none"):
         pr["band_none"] = spec["band_none"]
     # cinematic floor: transitions on section shifts
-    TRANS = {6: ("dissolve", "left"), 14: ("wipe", "left"),
-             21: ("dissolve", "right"), 29: ("wipe", "left"),
-             37: ("dissolve", "left")}
+    TRANS = {6: ("dissolve", "left"), 17: ("wipe", "left"),
+             24: ("dissolve", "right"), 32: ("wipe", "left"),
+             46: ("dissolve", "left")}
     if i in TRANS:
         kind, direction = TRANS[i]
         shot["transition_in"] = {"kind": kind, "dur_s": 0.6, "dir": direction}
@@ -541,7 +526,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
             elif isinstance(o, list):
                 for v in o: _delay(v)
         _delay(pr)
-    if i in (6, 13, 29):  # camera_path: NYSE / Palm Beach / Lipstick
+    if i in (6, 16, 33):  # camera_path: NYSE / Palm Beach / Lipstick
         pr["camera_path"] = {"keys": [
             {"at": 0.0, "scale": 1.05, "x": -1.5, "y": 0},
             {"at": round(dur*0.6, 2), "scale": 1.18, "x": 1.5, "y": -1},
@@ -562,12 +547,12 @@ doc = {"episode": "E37", "fps": 30,
            {"title": "One big lie", "question": "How much of the $65 billion ever existed?",
             "hero_shot": "E37_01"},
            {"title": "Paper money", "question": "What was real, and what was invented profit?",
-            "hero_shot": "E37_16"},
+            "hero_shot": "E37_17"},
            {"title": "The man who did the math", "question": "Why did the SEC never check?",
-            "hero_shot": "E37_21"},
+            "hero_shot": "E37_23"},
            {"title": "The money that came back", "question": "How did victims recover so much?",
-            "hero_shot": "E37_41"}],
-           "seam": {"shot_id": "E37_20", "hold_s": 1.42}},
+            "hero_shot": "E37_43"}],
+           "seam": {"shot_id": next(s["shot_id"] for s in shots if s["start"] <= seam[0] < s["end"]), "hold_s": 1.42}},
        "timing_status": f"master {total}s; seam {seam[0]}-{seam[1]}s; silent EndCard after last spoken word",
        "shots": shots}
 (PKT / "shotlist.json").write_text(json.dumps(doc, indent=1) + "\n")

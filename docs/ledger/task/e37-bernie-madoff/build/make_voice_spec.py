@@ -19,7 +19,7 @@ RESPELL = [("Madoff", "MAY-doff"), ("Picard", "pick-ARD"), ("Markopolos", "mar-K
            ("DiPascali", "dee-puh-SKAH-lee"), ("Bonventre", "bon-VEN-tray"),
            ("Bongiorno", "bon-JOR-no"), ("Crupi", "KROO-pee"), ("Friehling", "FREE-ling"),
            ("Picower", "PICK-ow-er"), ("JPMorgan", "J P Morgan"), ("Nasdaq", "NAZ-dak"),
-           ("sixty-four point eight billion", "64.8 billion"), ("seventeen and a half billion", "17.5 billion"),
+           ("sixty-four point eight billion", "64.8 billion"), ("twenty point three billion", "20.3 billion"), ("two point two billion", "2.2 billion"),
            ("fifteen point five billion", "15.5 billion"), ("seven point two billion", "7.2 billion"),
            ("one point seven billion", "1.7 billion"), ("four point three billion", "4.3 billion"),
            ("seventy-two point eight percent", "72.8 percent"), ("ninety-three point seven percent", "93.7 percent"),

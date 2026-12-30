@@ -68,3 +68,28 @@ pre-render review (script, narration audio, visual contact sheet).
   author strings/URLs before publishing.
 - Detail crops derive from the kept sources; they are not
   independent sources.
+
+## Neon High pre-render FIX FIRST — fix sweep (2026-12-30)
+- Confession location corrected: apartment, not office (cue 36);
+  both narration parts regenerated, Charon, master 562.5s,
+  mp3 sha256 67e680674d036836b88d69b67eee33e85c218b70753b0b4ee115ec4dad7c06ca,
+  seam 280.58-282.0s, ASR 96/96 cues. Picard respelling pick-ARD
+  retained; voice pitch medians 94.7-119.4 Hz gradual, no speaker switch.
+- Figures reconciled: allowed claims $20.3B (2,659 claims, Dec 2026)
+  replaces stale $17.5B; Picower $5B inside Picard total, $2.2B +
+  JPMorgan $1.7B inside Justice/MVF total, percentages different
+  denominators, never added (claims.md, claim-ledger C01-C29).
+- Blank cards / labels / visuals swept class-wide: 49 narration
+  shots + EndCard FTX; PhotoCard 20, PhotoFull 1, AreaCompare 7,
+  QuoteCard 7, NumberCard2 7, KineticStatement 3, DocPage 2,
+  TimelineChart2 1, WaterfallChart2 1; flat photo 21/49 = 42.9%;
+  27 unique assigned assets; transitions E37_06/17/24/32/46;
+  camera_path E37_06/16/33.
+- CC credits tightened: all 7 Commons sources verified by
+  byte/pixel identity (Red Carlisle, Robert Scoble, Choinowski,
+  Ryan Schwark, Volkan Yuksel, AgnosticPreachersKid, Ken Lund);
+  exact author + licence + source_page_url in pool.json/pool.md.
+- still_preflight PASS exit 0 (validator PASS, all layers PASS;
+  advisory first_reveal only). Contact sheets all47-sheet-0..4
+  viewed (150 stills). Next: Render #1 540p draft, halves-small
+  for Neon High; no upload of the draft.

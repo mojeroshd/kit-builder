@@ -3,9 +3,9 @@
 Hook verbatim cue 001. Thumbnail: $65B NEVER EXISTED. EndCard NEXT: FTX (unproduced E1–E36).
 
 ## Banned / corrected inaccuracies
-- Never "Madoff stole/lost $65B" — $64.8B fictitious statement balance; principal lost ~$20B total / ~$17.5B filed.
+- Never "Madoff stole/lost $65B" — $64.8B fictitious statement balance; principal ~$20B; $20.315B allowed claims 23 Dec 2026; $17.5B superseded early estimate, do not use.
 - Never add Picard $15.543B + MVF $4.3B + Picower $7.2B + JPMorgan $1.7B (double-count).
-- Picard 72.848% allowed claims ≠ MVF 93.71% its recipients; different denominators.
+- Picard 72.848% pro-rata rate for accounts not fully satisfied (1,547 fully satisfied), through 17th distribution Dec 2026 ≠ MVF 93.71% its recipients; different denominators.
 - SEC: 8 disciplined, none fired, none criminally prosecuted; OIG found no improper ties. DTC not DTCC.
 - Sons never criminally charged; DiPascali died pre-sentencing; Friehling home detention not prison.
 - Fraud start disputed; no fixed year scripted. $170.799B forfeiture not scripted as losses. 46% not standard return.
@@ -14,9 +14,9 @@ Hook verbatim cue 001. Thumbnail: $65B NEVER EXISTED. EndCard NEXT: FTX (unprodu
 ## Locked claims
 1. 10 Dec 2008 confession "one big lie" to sons; arrested 11 Dec. DOJ/SDNY.
 2. 30 Nov 2008 ~4,800 accounts, ~$64.8B statement balance. SDNY Criminal Information 10 Mar 2009. https://www.dol.gov/sites/dolgov/files/EBSA/about-ebsa/our-activities/newsroom/criminal-releases/03-10-2009.pdf
-3. Principal: over $20B total lost; ~$17.5B filed claims. Picard filing. https://www.madofftrustee.com/trustee-message-02.html
+3. Principal: ~$20B defrauded; $20.315B allowed net-equity claims (2,659) at 23 Dec 2026. Picard filing. https://www.madofftrustee.com/trustee-message-02.html
 4. Recovery as of 23 Dec 2026: ~$15.543B recovered/agreed, ~$14.526B distributed, 72.848% allowed claims, SIPC ~$850.9M. https://www.madofftrustee.com/trustee-message-02.html
-5. Picower forfeiture $7,209,742,817; $5B Picard, >$2.2B Victim Fund. DOJ.
+5. Picower forfeiture $7,206,157,717; $5B Picard, >$2.2B Victim Fund. DOJ.
 6. JPMorgan $1.7B forfeiture DPA 7 Jan 2014 (plus civil settlements not scripted in detail).
 7. MVF: >$4.3B, 40,930 victims, 127 countries, 93.71%. DOJ Dec 2024.
 8. Split-strike claimed; Fairfield 4 down months since 1989, ≥11% 1990s years. Barron's/OIG exhibit.

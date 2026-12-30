@@ -46,16 +46,16 @@ Hook: verbatim cue 001. Narration cues: 96. Chapters: 6. All figures locked in c
 033. When the financial crisis hit in 2008, clients needed cash, and redemption requests surged.
 034. A real fund sells assets. Madoff had no assets to sell, only other clients' deposits.
 035. By December, he could not meet the demands. The machine that needed new money was running dry.
-036. So on December tenth, he confessed to his sons, Mark and Andrew, in his office.
+036. So on December tenth, he confessed to his sons, Mark and Andrew, at his apartment.
 037. They reported him. The next morning, the Federal Bureau of Investigation arrested their father.
 038. Investors who believed they were millionaires learned their statements were fiction, in a single day.
 039. Now do the arithmetic the headlines skipped, because it changes who lost what.
 040. Paper balance, November 2008: about sixty-four point eight billion dollars.
-041. Real principal lost: over twenty billion dollars in total, by the trustee's later accounting.
-042. Of that, about seventeen and a half billion belonged to victims who filed claims.
+041. Real principal lost: about twenty billion dollars in total, by the trustee's later accounting.
+042. By December 2026, the trustee had allowed about twenty point three billion dollars in net-equity claims.
 043. The gap between those numbers, more than forty billion dollars, never existed. It was invented profit.
 044. That distinction decided everything afterward, including who would be paid, and how much.
-045. Trustee Irving Picard ruled that claims meant cash in minus cash out, not statement balances.
+045. Trustee Irving Picard measured claims as cash in minus cash out, not statement balances.
 046. Courts upheld that method. Imaginary profits could not be paid with other victims' real money.
 047. And clients who had withdrawn more than they deposited could be sued to return the excess.
 048. That clawback power, unpopular and painful, is how so much real money was recovered.
@@ -103,14 +103,14 @@ Hook: verbatim cue 001. Narration cues: 96. Chapters: 6. All figures locked in c
 081. The recovery, though, became the story nobody expected in December 2008.
 082. Picard sued feeder funds, banks and early winners who had taken out more than they put in.
 083. The estate of investor Jeffry Picower, who had withdrawn billions, forfeited over seven point two billion dollars.
-084. Five billion of that went into Picard's settlement fund for direct victims.
-085. JPMorgan, Madoff's main bank, forfeited one point seven billion dollars in a deferred prosecution agreement.
+084. Five billion went through Picard's fund. The remaining two point two billion went to the Justice Department fund.
+085. JPMorgan, Madoff's main bank, forfeited one point seven billion dollars to that Justice Department fund, not Picard's.
 086. By December 2026, Picard had recovered or agreed to recover about fifteen point five billion dollars.
-087. Direct victims had received about seventy-two point eight percent of their allowed claims, plus insurance advances.
+087. Accounts not already fully satisfied had received at least seventy-two point eight percent, plus SIPC advances.
 088. A separate Justice Department fund paid over four point three billion dollars to nearly forty-one thousand victims.
-089. That fund reached indirect investors in one hundred twenty-seven countries, whom Picard could not pay.
-090. It covered about ninety-three point seven percent of those victims' fraud losses.
-091. Those two percentages measure different groups, so they cannot simply be added together.
+089. That fund reached underlying investors in one hundred twenty-seven countries, whom Picard generally could not pay directly.
+090. Those recipients had recovered about ninety-three point seven percent of their fraud losses.
+091. Those percentages use different groups, and the Picower and JPMorgan dollars are already inside the totals. They cannot simply be added.
 092. Still, for a Ponzi scheme, recovering most of the real principal was extraordinary.
 093. It happened because the paper fortune was fake, but the real cash had left a trail.
 094. Madoff died in federal prison in April 2021, aged eighty-two, still serving his one hundred fifty years.

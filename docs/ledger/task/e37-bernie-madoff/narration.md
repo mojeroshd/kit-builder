@@ -76,7 +76,7 @@ A real fund sells assets. Madoff had no assets to sell, only other clients' depo
 
 By December, he could not meet the demands. The machine that needed new money was running dry.
 
-So on December tenth, he confessed to his sons, Mark and Andrew, in his office.
+So on December tenth, he confessed to his sons, Mark and Andrew, at his apartment.
 
 They reported him. The next morning, the Federal Bureau of Investigation arrested their father.
 
@@ -86,15 +86,15 @@ Now do the arithmetic the headlines skipped, because it changes who lost what.
 
 Paper balance, November 2008: about sixty-four point eight billion dollars.
 
-Real principal lost: over twenty billion dollars in total, by the trustee's later accounting.
+Real principal lost: about twenty billion dollars in total, by the trustee's later accounting.
 
-Of that, about seventeen and a half billion belonged to victims who filed claims.
+By December 2026, the trustee had allowed about twenty point three billion dollars in net-equity claims.
 
 The gap between those numbers, more than forty billion dollars, never existed. It was invented profit.
 
 That distinction decided everything afterward, including who would be paid, and how much.
 
-Trustee Irving Picard ruled that claims meant cash in minus cash out, not statement balances.
+Trustee Irving Picard measured claims as cash in minus cash out, not statement balances.
 
 Courts upheld that method. Imaginary profits could not be paid with other victims' real money.
 
@@ -180,21 +180,21 @@ Picard sued feeder funds, banks and early winners who had taken out more than th
 
 The estate of investor Jeffry Picower, who had withdrawn billions, forfeited over seven point two billion dollars.
 
-Five billion of that went into Picard's settlement fund for direct victims.
+Five billion went through Picard's fund. The remaining two point two billion went to the Justice Department fund.
 
-JPMorgan, Madoff's main bank, forfeited one point seven billion dollars in a deferred prosecution agreement.
+JPMorgan, Madoff's main bank, forfeited one point seven billion dollars to that Justice Department fund, not Picard's.
 
 By December 2026, Picard had recovered or agreed to recover about fifteen point five billion dollars.
 
-Direct victims had received about seventy-two point eight percent of their allowed claims, plus insurance advances.
+Accounts not already fully satisfied had received at least seventy-two point eight percent, plus SIPC advances.
 
 A separate Justice Department fund paid over four point three billion dollars to nearly forty-one thousand victims.
 
-That fund reached indirect investors in one hundred twenty-seven countries, whom Picard could not pay.
+That fund reached underlying investors in one hundred twenty-seven countries, whom Picard generally could not pay directly.
 
-It covered about ninety-three point seven percent of those victims' fraud losses.
+Those recipients had recovered about ninety-three point seven percent of their fraud losses.
 
-Those two percentages measure different groups, so they cannot simply be added together.
+Those percentages use different groups, and the Picower and JPMorgan dollars are already inside the totals. They cannot simply be added.
 
 Still, for a Ponzi scheme, recovering most of the real principal was extraordinary.
 

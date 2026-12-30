@@ -1,12 +1,12 @@
 {
  "episode": "E37",
  "master_duration_s": 562.5,
- "master_sha256": "be838e5c5e60435f5d41c0e899e9b103680ec475d59d1893d3105ea3a331d85a",
- "narration_wav_sha256": "a95b88b7184ae7dbbfa4564423cf958bd23414c35a8c1b04f352c29da2c78ad4",
- "last_word_end_s": 560.67,
+ "master_sha256": "67e680674d036836b88d69b67eee33e85c218b70753b0b4ee115ec4dad7c06ca",
+ "narration_wav_sha256": "b6347bfdaa438790283e58b7de70556ba5c733232b9dbf7ca2651cc3bf1ce9c2",
+ "last_word_end_s": 560.69,
  "seam_s": [
-  291.16,
-  292.58
+  280.58,
+  282.0
  ],
  "cues": [
   {
@@ -14,671 +14,671 @@
    "text": "On December 10, 2008, Bernie Madoff told his sons his $65 billion empire was 'one big lie' \u2014 because most of that money had never existed.",
    "part": 1,
    "start": 0.0,
-   "end": 11.9
+   "end": 10.56
   },
   {
    "cue_id": "E37_002",
    "text": "The next day, federal agents arrested him in New York. By then, the statements were already worthless.",
    "part": 1,
-   "start": 11.9,
-   "end": 18.04
+   "start": 10.56,
+   "end": 17.4
   },
   {
    "cue_id": "E37_003",
    "text": "Here is the part the headlines still get wrong. Madoff did not steal sixty-five billion dollars in cash.",
    "part": 1,
-   "start": 18.04,
-   "end": 24.64
+   "start": 17.4,
+   "end": 24.18
   },
   {
    "cue_id": "E37_004",
    "text": "On November thirtieth, 2008, his firm reported about four thousand eight hundred client accounts.",
    "part": 1,
-   "start": 24.64,
-   "end": 30.22
+   "start": 24.18,
+   "end": 29.78
   },
   {
    "cue_id": "E37_005",
    "text": "Their statements added up to about sixty-four point eight billion dollars.",
    "part": 1,
-   "start": 30.22,
-   "end": 34.2
+   "start": 29.78,
+   "end": 33.48
   },
   {
    "cue_id": "E37_006",
    "text": "That was paper. Printed profits, year after year, on money that was never invested at all.",
    "part": 1,
-   "start": 34.2,
-   "end": 40.36
+   "start": 33.48,
+   "end": 39.3
   },
   {
    "cue_id": "E37_007",
    "text": "The real cash victims put in, minus what some took back out, was roughly twenty billion dollars.",
    "part": 1,
-   "start": 40.36,
-   "end": 46.52
+   "start": 39.3,
+   "end": 44.86
   },
   {
    "cue_id": "E37_008",
    "text": "Still an enormous theft. But a different crime, with a different ending, than the headline suggests.",
    "part": 1,
-   "start": 46.52,
-   "end": 52.42
+   "start": 44.86,
+   "end": 50.36
   },
   {
    "cue_id": "E37_009",
    "text": "Because some of that real money, against every expectation, eventually came back.",
    "part": 1,
-   "start": 52.42,
-   "end": 56.86
+   "start": 50.36,
+   "end": 55.52
   },
   {
    "cue_id": "E37_010",
    "text": "To see how, start with the man Wall Street trusted for almost half a century.",
    "part": 1,
-   "start": 56.86,
-   "end": 62.72
+   "start": 55.52,
+   "end": 60.58
   },
   {
    "cue_id": "E37_011",
    "text": "Bernard Madoff founded his firm in 1960, with money saved from jobs including lifeguarding.",
    "part": 1,
-   "start": 62.72,
-   "end": 68.56
+   "start": 60.58,
+   "end": 65.78
   },
   {
    "cue_id": "E37_012",
    "text": "His market-making business was real. He helped build electronic trading, and chaired Nasdaq's board.",
    "part": 1,
-   "start": 68.56,
-   "end": 74.5
+   "start": 65.78,
+   "end": 71.51
   },
   {
    "cue_id": "E37_013",
    "text": "That legitimate reputation became the perfect cover for a second, secret business upstairs.",
    "part": 1,
-   "start": 74.5,
-   "end": 80.28
+   "start": 71.51,
+   "end": 77.01
   },
   {
    "cue_id": "E37_014",
    "text": "Wealthy clients, charities and feeder funds handed him billions, and asked remarkably few questions.",
    "part": 1,
-   "start": 80.28,
-   "end": 86.7
+   "start": 77.01,
+   "end": 83.61
   },
   {
    "cue_id": "E37_015",
    "text": "What he sold them was not spectacular greed. It was something rarer, and far more believable.",
    "part": 1,
-   "start": 86.7,
-   "end": 92.74
+   "start": 83.61,
+   "end": 89.11
   },
   {
    "cue_id": "E37_016",
    "text": "Steady returns, about ten to twelve percent a year, almost never a losing month.",
    "part": 1,
-   "start": 92.74,
-   "end": 97.2
+   "start": 89.11,
+   "end": 94.67
   },
   {
    "cue_id": "E37_017",
    "text": "Madoff claimed a strategy called split-strike conversion, a name that sounded technical enough to end conversations.",
    "part": 1,
-   "start": 97.2,
-   "end": 104.22
+   "start": 94.67,
+   "end": 100.85
   },
   {
    "cue_id": "E37_018",
    "text": "Buy a basket of big-company stocks. Sell options that cap your gains. Buy options that limit your losses.",
    "part": 1,
-   "start": 104.22,
-   "end": 110.74
+   "start": 100.85,
+   "end": 106.77
   },
   {
    "cue_id": "E37_019",
    "text": "Done honestly, that can smooth returns. It cannot erase risk, month after month, for decades.",
    "part": 1,
-   "start": 110.74,
-   "end": 117.24
+   "start": 106.77,
+   "end": 113.51
   },
   {
    "cue_id": "E37_020",
    "text": "One feeder fund reported only four down months from 1989 into the next decade.",
    "part": 1,
-   "start": 117.24,
-   "end": 122.22
+   "start": 113.51,
+   "end": 118.91
   },
   {
    "cue_id": "E37_021",
    "text": "In the nineteen-nineties, it never returned less than eleven percent in any year.",
    "part": 1,
-   "start": 122.22,
-   "end": 125.86
+   "start": 118.91,
+   "end": 123.21
   },
   {
    "cue_id": "E37_022",
    "text": "Real markets do not behave like that. Real markets fall, sometimes hard, and stay down.",
    "part": 1,
-   "start": 125.86,
-   "end": 132.54
+   "start": 123.21,
+   "end": 129.29
   },
   {
    "cue_id": "E37_023",
    "text": "Madoff's statements barely noticed. That smoothness was not genius. It was the fingerprint of fraud.",
    "part": 1,
-   "start": 132.54,
-   "end": 139.82
+   "start": 129.29,
+   "end": 136.35
   },
   {
    "cue_id": "E37_024",
    "text": "In truth, for his advisory clients, he bought essentially nothing. No basket. No options. No trades.",
    "part": 1,
-   "start": 139.82,
-   "end": 147.98
+   "start": 136.35,
+   "end": 143.51
   },
   {
    "cue_id": "E37_025",
    "text": "New deposits paid old clients who wanted their money out. That is a Ponzi scheme, plain and simple.",
    "part": 1,
-   "start": 147.98,
-   "end": 154.46
+   "start": 143.51,
+   "end": 149.69
   },
   {
    "cue_id": "E37_026",
    "text": "The rest sat in a bank account, while a back office manufactured statements showing trades that never happened.",
    "part": 1,
-   "start": 154.46,
-   "end": 160.98
+   "start": 149.69,
+   "end": 156.03
   },
   {
    "cue_id": "E37_027",
    "text": "Feeder funds made it bigger. Fairfield Sentry alone had about seven and a half billion dollars with him.",
    "part": 1,
-   "start": 160.98,
-   "end": 167.26
+   "start": 156.03,
+   "end": 161.89
   },
   {
    "cue_id": "E37_028",
    "text": "Tremont and Kingate added billions more, sending other people's savings into the same empty machine.",
    "part": 1,
-   "start": 167.26,
-   "end": 173.18
+   "start": 161.89,
+   "end": 167.69
   },
   {
    "cue_id": "E37_029",
    "text": "Each feeder took its fees for access to Madoff, and for due diligence that somehow never found the hole.",
    "part": 1,
-   "start": 173.18,
-   "end": 180.18
+   "start": 167.69,
+   "end": 174.01
   },
   {
    "cue_id": "E37_030",
    "text": "Exclusivity did the marketing. If Bernie accepted your money, you were told, you were one of the fortunate few.",
    "part": 1,
-   "start": 180.18,
-   "end": 187.36
+   "start": 174.01,
+   "end": 180.43
   },
   {
    "cue_id": "E37_031",
    "text": "Charities, retirees and universities trusted the statements, and planned real lives around imaginary balances.",
    "part": 1,
-   "start": 187.36,
-   "end": 194.32
+   "start": 180.43,
+   "end": 187.25
   },
   {
    "cue_id": "E37_032",
    "text": "Some clients withdrew more than they deposited, spending profits that had never existed.",
    "part": 1,
-   "start": 194.32,
-   "end": 199.74
+   "start": 187.25,
+   "end": 192.29
   },
   {
    "cue_id": "E37_033",
    "text": "When the financial crisis hit in 2008, clients needed cash, and redemption requests surged.",
    "part": 1,
-   "start": 199.74,
-   "end": 206.14
+   "start": 192.29,
+   "end": 198.45
   },
   {
    "cue_id": "E37_034",
    "text": "A real fund sells assets. Madoff had no assets to sell, only other clients' deposits.",
    "part": 1,
-   "start": 206.14,
-   "end": 212.54
+   "start": 198.45,
+   "end": 204.53
   },
   {
    "cue_id": "E37_035",
    "text": "By December, he could not meet the demands. The machine that needed new money was running dry.",
    "part": 1,
-   "start": 212.54,
-   "end": 218.0
+   "start": 204.53,
+   "end": 209.77
   },
   {
    "cue_id": "E37_036",
-   "text": "So on December tenth, he confessed to his sons, Mark and Andrew, in his office.",
+   "text": "So on December tenth, he confessed to his sons, Mark and Andrew, at his apartment.",
    "part": 1,
-   "start": 218.0,
-   "end": 222.69
+   "start": 209.77,
+   "end": 214.6
   },
   {
    "cue_id": "E37_037",
    "text": "They reported him. The next morning, the Federal Bureau of Investigation arrested their father.",
    "part": 1,
-   "start": 222.69,
-   "end": 228.34
+   "start": 214.6,
+   "end": 220.08
   },
   {
    "cue_id": "E37_038",
    "text": "Investors who believed they were millionaires learned their statements were fiction, in a single day.",
    "part": 1,
-   "start": 228.34,
-   "end": 233.5
+   "start": 220.08,
+   "end": 225.08
   },
   {
    "cue_id": "E37_039",
    "text": "Now do the arithmetic the headlines skipped, because it changes who lost what.",
    "part": 1,
-   "start": 233.5,
-   "end": 238.29
+   "start": 225.08,
+   "end": 229.62
   },
   {
    "cue_id": "E37_040",
    "text": "Paper balance, November 2008: about sixty-four point eight billion dollars.",
    "part": 1,
-   "start": 238.29,
-   "end": 244.06
+   "start": 229.62,
+   "end": 234.38
   },
   {
    "cue_id": "E37_041",
-   "text": "Real principal lost: over twenty billion dollars in total, by the trustee's later accounting.",
+   "text": "Real principal lost: about twenty billion dollars in total, by the trustee's later accounting.",
    "part": 1,
-   "start": 244.06,
-   "end": 250.16
+   "start": 234.38,
+   "end": 240.12
   },
   {
    "cue_id": "E37_042",
-   "text": "Of that, about seventeen and a half billion belonged to victims who filed claims.",
+   "text": "By December 2026, the trustee had allowed about twenty point three billion dollars in net-equity claims.",
    "part": 1,
-   "start": 250.16,
-   "end": 254.56
+   "start": 240.12,
+   "end": 246.96
   },
   {
    "cue_id": "E37_043",
    "text": "The gap between those numbers, more than forty billion dollars, never existed. It was invented profit.",
    "part": 1,
-   "start": 254.56,
-   "end": 261.83
+   "start": 246.96,
+   "end": 253.82
   },
   {
    "cue_id": "E37_044",
    "text": "That distinction decided everything afterward, including who would be paid, and how much.",
    "part": 1,
-   "start": 261.83,
-   "end": 267.51
+   "start": 253.82,
+   "end": 258.82
   },
   {
    "cue_id": "E37_045",
-   "text": "Trustee Irving Picard ruled that claims meant cash in minus cash out, not statement balances.",
+   "text": "Trustee Irving Picard measured claims as cash in minus cash out, not statement balances.",
    "part": 1,
-   "start": 267.51,
-   "end": 274.44
+   "start": 258.82,
+   "end": 264.54
   },
   {
    "cue_id": "E37_046",
    "text": "Courts upheld that method. Imaginary profits could not be paid with other victims' real money.",
    "part": 1,
-   "start": 274.44,
-   "end": 280.77
+   "start": 264.54,
+   "end": 270.22
   },
   {
    "cue_id": "E37_047",
    "text": "And clients who had withdrawn more than they deposited could be sued to return the excess.",
    "part": 1,
-   "start": 280.77,
-   "end": 285.89
+   "start": 270.22,
+   "end": 274.98
   },
   {
    "cue_id": "E37_048",
    "text": "That clawback power, unpopular and painful, is how so much real money was recovered.",
    "part": 1,
-   "start": 285.89,
-   "end": 292.58
+   "start": 274.98,
+   "end": 282.0
   },
   {
    "cue_id": "E37_049",
    "text": "None of this should have survived scrutiny, because one man had done the arithmetic years earlier.",
    "part": 2,
-   "start": 292.58,
-   "end": 297.86
+   "start": 282.0,
+   "end": 287.7
   },
   {
    "cue_id": "E37_050",
    "text": "Harry Markopolos, a financial analyst, first warned the Securities and Exchange Commission in May 2000.",
    "part": 2,
-   "start": 297.86,
-   "end": 303.3
+   "start": 287.7,
+   "end": 294.12
   },
   {
    "cue_id": "E37_051",
    "text": "His eight-page complaint offered two possibilities: the returns came from somewhere else, or it was a Ponzi scheme.",
    "part": 2,
-   "start": 303.3,
-   "end": 309.66
+   "start": 294.12,
+   "end": 301.1
   },
   {
    "cue_id": "E37_052",
    "text": "In 2001 he showed Madoff had three down months while the market had twenty-six.",
    "part": 2,
-   "start": 309.66,
-   "end": 314.2
+   "start": 301.1,
+   "end": 306.56
   },
   {
    "cue_id": "E37_053",
    "text": "Madoff's worst month was down one point four four percent. The market's was down fourteen point five eight.",
    "part": 2,
-   "start": 314.2,
-   "end": 319.6
+   "start": 306.56,
+   "end": 313.06
   },
   {
    "cue_id": "E37_054",
    "text": "His strongest proof was simpler. The options Madoff claimed to trade did not exist in enough volume.",
    "part": 2,
-   "start": 319.6,
-   "end": 325.26
+   "start": 313.06,
+   "end": 319.72
   },
   {
    "cue_id": "E37_055",
    "text": "Markopolos estimated Madoff would have needed many times more index options than the entire market held.",
    "part": 2,
-   "start": 325.26,
-   "end": 330.52
+   "start": 319.72,
+   "end": 326.02
   },
   {
    "cue_id": "E37_056",
    "text": "In 2005 he sent the commission a report titled, The World's Largest Hedge Fund is a Fraud.",
    "part": 2,
-   "start": 330.52,
-   "end": 335.82
+   "start": 326.02,
+   "end": 331.5
   },
   {
    "cue_id": "E37_057",
    "text": "It listed about thirty red flags. Still, the scheme ran for three more years.",
    "part": 2,
-   "start": 335.82,
-   "end": 341.0
+   "start": 331.5,
+   "end": 336.0
   },
   {
    "cue_id": "E37_058",
    "text": "The commission's own inspector general later counted six substantive complaints, starting in 1992.",
    "part": 2,
-   "start": 341.0,
-   "end": 346.76
+   "start": 336.0,
+   "end": 343.56
   },
   {
    "cue_id": "E37_059",
    "text": "Three examinations and two investigations followed. Not one verified his trading with an independent third party.",
    "part": 2,
-   "start": 346.76,
-   "end": 353.16
+   "start": 343.56,
+   "end": 350.58
   },
   {
    "cue_id": "E37_060",
    "text": "In 1992, examiners wanted records from the Depository Trust Company, where securities are held.",
    "part": 2,
-   "start": 353.16,
-   "end": 358.84
+   "start": 350.58,
+   "end": 356.44
   },
   {
    "cue_id": "E37_061",
    "text": "Instead of asking the depository, they asked Madoff himself. He handed them paper, and they left.",
    "part": 2,
-   "start": 358.84,
-   "end": 364.34
+   "start": 356.44,
+   "end": 363.06
   },
   {
    "cue_id": "E37_062",
    "text": "The inspector general said asking the depository directly could have uncovered the fraud in 1992.",
    "part": 2,
-   "start": 364.34,
-   "end": 369.78
+   "start": 363.06,
+   "end": 368.92
   },
   {
    "cue_id": "E37_063",
    "text": "A draft letter to check trades independently was never sent, because it was considered too time-consuming.",
    "part": 2,
-   "start": 369.78,
-   "end": 375.24
+   "start": 368.92,
+   "end": 374.62
   },
   {
    "cue_id": "E37_064",
    "text": "When a regulator finally saw no options positions on a checked date, nobody followed up.",
    "part": 2,
-   "start": 375.24,
-   "end": 380.56
+   "start": 374.62,
+   "end": 379.88
   },
   {
    "cue_id": "E37_065",
    "text": "After the collapse, many victims asked the obvious question: did Bernie really do this alone?",
    "part": 2,
-   "start": 380.56,
-   "end": 385.68
+   "start": 379.88,
+   "end": 385.8
   },
   {
    "cue_id": "E37_066",
    "text": "He did not. The fraud ran from the seventeenth floor of the Lipstick Building in Manhattan.",
    "part": 2,
-   "start": 385.68,
-   "end": 390.38
+   "start": 385.8,
+   "end": 390.98
   },
   {
    "cue_id": "E37_067",
    "text": "Frank DiPascali, his right-hand man, pleaded guilty in 2009 and cooperated with prosecutors.",
    "part": 2,
-   "start": 390.38,
-   "end": 395.68
+   "start": 390.98,
+   "end": 396.36
   },
   {
    "cue_id": "E37_068",
    "text": "He died of cancer in 2015, before he could be sentenced.",
    "part": 2,
-   "start": 395.68,
-   "end": 398.88
+   "start": 396.36,
+   "end": 399.22
   },
   {
    "cue_id": "E37_069",
    "text": "Five back-office employees were convicted at trial in 2014, for manufacturing the false records.",
    "part": 2,
-   "start": 398.88,
-   "end": 405.1
+   "start": 399.22,
+   "end": 405.78
   },
   {
    "cue_id": "E37_070",
    "text": "Daniel Bonventre received ten years. Annette Bongiorno and JoAnn Crupi received six years each.",
    "part": 2,
-   "start": 405.1,
-   "end": 411.42
+   "start": 405.78,
+   "end": 412.28
   },
   {
    "cue_id": "E37_071",
    "text": "Programmers Jerome O'Hara and George Perez, who built the fake statement systems, received two and a half years each.",
    "part": 2,
-   "start": 411.42,
-   "end": 417.82
+   "start": 412.28,
+   "end": 418.4
   },
   {
    "cue_id": "E37_072",
    "text": "Madoff's brother Peter, the firm's compliance chief, pleaded guilty and received ten years.",
    "part": 2,
-   "start": 417.82,
-   "end": 423.62
+   "start": 418.4,
+   "end": 423.15
   },
   {
    "cue_id": "E37_073",
    "text": "His outside auditor, David Friehling, never actually audited anything, prosecutors said.",
    "part": 2,
-   "start": 423.62,
-   "end": 429.2
+   "start": 423.15,
+   "end": 428.33
   },
   {
    "cue_id": "E37_074",
    "text": "Friehling pleaded guilty, cooperated, and received home detention, not prison.",
    "part": 2,
-   "start": 429.2,
-   "end": 434.22
+   "start": 428.33,
+   "end": 432.45
   },
   {
    "cue_id": "E37_075",
    "text": "But Mark and Andrew Madoff, who reported their father, were never criminally charged.",
    "part": 2,
-   "start": 434.22,
-   "end": 439.44
+   "start": 432.45,
+   "end": 437.31
   },
   {
    "cue_id": "E37_076",
    "text": "Madoff himself pleaded guilty in March 2009 to eleven felony counts.",
    "part": 2,
-   "start": 439.44,
-   "end": 444.2
+   "start": 437.31,
+   "end": 441.93
   },
   {
    "cue_id": "E37_077",
    "text": "That June, Judge Denny Chin sentenced him to one hundred fifty years, the maximum allowed.",
    "part": 2,
-   "start": 444.2,
-   "end": 449.76
+   "start": 441.93,
+   "end": 447.11
   },
   {
    "cue_id": "E37_078",
    "text": "Nine victims spoke in court that day, describing savings, charities and retirements erased.",
    "part": 2,
-   "start": 449.76,
-   "end": 455.4
+   "start": 447.11,
+   "end": 452.39
   },
   {
    "cue_id": "E37_079",
    "text": "And the regulators? No Securities and Exchange Commission employee was criminally prosecuted.",
    "part": 2,
-   "start": 455.4,
-   "end": 461.26
+   "start": 452.39,
+   "end": 457.61
   },
   {
    "cue_id": "E37_080",
    "text": "Eight were disciplined, none was fired, and the worst punishment was a thirty-day suspension with a pay cut.",
    "part": 2,
-   "start": 461.26,
-   "end": 467.26
+   "start": 457.61,
+   "end": 463.25
   },
   {
    "cue_id": "E37_081",
    "text": "The recovery, though, became the story nobody expected in December 2008.",
    "part": 2,
-   "start": 467.26,
-   "end": 472.16
+   "start": 463.25,
+   "end": 467.65
   },
   {
    "cue_id": "E37_082",
    "text": "Picard sued feeder funds, banks and early winners who had taken out more than they put in.",
    "part": 2,
-   "start": 472.16,
-   "end": 476.96
+   "start": 467.65,
+   "end": 472.35
   },
   {
    "cue_id": "E37_083",
    "text": "The estate of investor Jeffry Picower, who had withdrawn billions, forfeited over seven point two billion dollars.",
    "part": 2,
-   "start": 476.96,
-   "end": 483.88
+   "start": 472.35,
+   "end": 478.87
   },
   {
    "cue_id": "E37_084",
-   "text": "Five billion of that went into Picard's settlement fund for direct victims.",
+   "text": "Five billion went through Picard's fund. The remaining two point two billion went to the Justice Department fund.",
    "part": 2,
-   "start": 483.88,
-   "end": 487.5
+   "start": 478.87,
+   "end": 483.87
   },
   {
    "cue_id": "E37_085",
-   "text": "JPMorgan, Madoff's main bank, forfeited one point seven billion dollars in a deferred prosecution agreement.",
+   "text": "JPMorgan, Madoff's main bank, forfeited one point seven billion dollars to that Justice Department fund, not Picard's.",
    "part": 2,
-   "start": 487.5,
-   "end": 493.74
+   "start": 483.87,
+   "end": 490.11
   },
   {
    "cue_id": "E37_086",
    "text": "By December 2026, Picard had recovered or agreed to recover about fifteen point five billion dollars.",
    "part": 2,
-   "start": 493.74,
-   "end": 500.36
+   "start": 490.11,
+   "end": 496.13
   },
   {
    "cue_id": "E37_087",
-   "text": "Direct victims had received about seventy-two point eight percent of their allowed claims, plus insurance advances.",
+   "text": "Accounts not already fully satisfied had received at least seventy-two point eight percent, plus SIPC advances.",
    "part": 2,
-   "start": 500.36,
-   "end": 506.21
+   "start": 496.13,
+   "end": 501.71
   },
   {
    "cue_id": "E37_088",
    "text": "A separate Justice Department fund paid over four point three billion dollars to nearly forty-one thousand victims.",
    "part": 2,
-   "start": 506.21,
-   "end": 511.98
+   "start": 501.71,
+   "end": 506.85
   },
   {
    "cue_id": "E37_089",
-   "text": "That fund reached indirect investors in one hundred twenty-seven countries, whom Picard could not pay.",
+   "text": "That fund reached underlying investors in one hundred twenty-seven countries, whom Picard generally could not pay directly.",
    "part": 2,
-   "start": 511.98,
-   "end": 517.2
+   "start": 506.85,
+   "end": 512.49
   },
   {
    "cue_id": "E37_090",
-   "text": "It covered about ninety-three point seven percent of those victims' fraud losses.",
+   "text": "Those recipients had recovered about ninety-three point seven percent of their fraud losses.",
    "part": 2,
-   "start": 517.2,
-   "end": 521.22
+   "start": 512.49,
+   "end": 517.53
   },
   {
    "cue_id": "E37_091",
-   "text": "Those two percentages measure different groups, so they cannot simply be added together.",
+   "text": "Those percentages use different groups, and the Picower and JPMorgan dollars are already inside the totals. They cannot simply be added.",
    "part": 2,
-   "start": 521.22,
-   "end": 526.05
+   "start": 517.53,
+   "end": 524.97
   },
   {
    "cue_id": "E37_092",
    "text": "Still, for a Ponzi scheme, recovering most of the real principal was extraordinary.",
    "part": 2,
-   "start": 526.05,
-   "end": 531.32
+   "start": 524.97,
+   "end": 530.61
   },
   {
    "cue_id": "E37_093",
    "text": "It happened because the paper fortune was fake, but the real cash had left a trail.",
    "part": 2,
-   "start": 531.32,
-   "end": 536.96
+   "start": 530.61,
+   "end": 536.45
   },
   {
    "cue_id": "E37_094",
    "text": "Madoff died in federal prison in April 2021, aged eighty-two, still serving his one hundred fifty years.",
    "part": 2,
-   "start": 536.96,
-   "end": 544.29
+   "start": 536.45,
+   "end": 544.31
   },
   {
    "cue_id": "E37_095",
    "text": "The sixty-five billion was a mirage. The twenty billion was real, and much of it, remarkably, came home.",
    "part": 2,
-   "start": 544.29,
-   "end": 552.13
+   "start": 544.31,
+   "end": 551.99
   },
   {
    "cue_id": "E37_096",
    "text": "The lesson is not that fraud pays. It is that steady, secret, unverifiable returns are not investing. They are a warning.",
    "part": 2,
-   "start": 552.13,
+   "start": 551.99,
    "end": 562.5
   }
  ]

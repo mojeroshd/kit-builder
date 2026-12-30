@@ -1,383 +1,383 @@
 1
-00:00:00,000 --> 00:00:11,900
+00:00:00,000 --> 00:00:10,560
 On December 10, 2008, Bernie Madoff told his sons his $65 billion empire was 'one big lie' — because most of that money had never existed.
 
 2
-00:00:11,900 --> 00:00:18,040
+00:00:10,560 --> 00:00:17,400
 The next day, federal agents arrested him in New York. By then, the statements were already worthless.
 
 3
-00:00:18,040 --> 00:00:24,640
+00:00:17,400 --> 00:00:24,180
 Here is the part the headlines still get wrong. Madoff did not steal sixty-five billion dollars in cash.
 
 4
-00:00:24,640 --> 00:00:30,220
+00:00:24,180 --> 00:00:29,780
 On November thirtieth, 2008, his firm reported about four thousand eight hundred client accounts.
 
 5
-00:00:30,220 --> 00:00:34,200
+00:00:29,780 --> 00:00:33,480
 Their statements added up to about sixty-four point eight billion dollars.
 
 6
-00:00:34,200 --> 00:00:40,360
+00:00:33,480 --> 00:00:39,300
 That was paper. Printed profits, year after year, on money that was never invested at all.
 
 7
-00:00:40,360 --> 00:00:46,520
+00:00:39,300 --> 00:00:44,860
 The real cash victims put in, minus what some took back out, was roughly twenty billion dollars.
 
 8
-00:00:46,520 --> 00:00:52,420
+00:00:44,860 --> 00:00:50,360
 Still an enormous theft. But a different crime, with a different ending, than the headline suggests.
 
 9
-00:00:52,420 --> 00:00:56,860
+00:00:50,360 --> 00:00:55,520
 Because some of that real money, against every expectation, eventually came back.
 
 10
-00:00:56,860 --> 00:01:02,720
+00:00:55,520 --> 00:01:00,580
 To see how, start with the man Wall Street trusted for almost half a century.
 
 11
-00:01:02,720 --> 00:01:08,560
+00:01:00,580 --> 00:01:05,780
 Bernard Madoff founded his firm in 1960, with money saved from jobs including lifeguarding.
 
 12
-00:01:08,560 --> 00:01:14,500
+00:01:05,780 --> 00:01:11,510
 His market-making business was real. He helped build electronic trading, and chaired Nasdaq's board.
 
 13
-00:01:14,500 --> 00:01:20,280
+00:01:11,510 --> 00:01:17,010
 That legitimate reputation became the perfect cover for a second, secret business upstairs.
 
 14
-00:01:20,280 --> 00:01:26,700
+00:01:17,010 --> 00:01:23,610
 Wealthy clients, charities and feeder funds handed him billions, and asked remarkably few questions.
 
 15
-00:01:26,700 --> 00:01:32,740
+00:01:23,610 --> 00:01:29,110
 What he sold them was not spectacular greed. It was something rarer, and far more believable.
 
 16
-00:01:32,740 --> 00:01:37,200
+00:01:29,110 --> 00:01:34,670
 Steady returns, about ten to twelve percent a year, almost never a losing month.
 
 17
-00:01:37,200 --> 00:01:44,220
+00:01:34,670 --> 00:01:40,850
 Madoff claimed a strategy called split-strike conversion, a name that sounded technical enough to end conversations.
 
 18
-00:01:44,220 --> 00:01:50,740
+00:01:40,850 --> 00:01:46,770
 Buy a basket of big-company stocks. Sell options that cap your gains. Buy options that limit your losses.
 
 19
-00:01:50,740 --> 00:01:57,240
+00:01:46,770 --> 00:01:53,510
 Done honestly, that can smooth returns. It cannot erase risk, month after month, for decades.
 
 20
-00:01:57,240 --> 00:02:02,220
+00:01:53,510 --> 00:01:58,910
 One feeder fund reported only four down months from 1989 into the next decade.
 
 21
-00:02:02,220 --> 00:02:05,860
+00:01:58,910 --> 00:02:03,210
 In the nineteen-nineties, it never returned less than eleven percent in any year.
 
 22
-00:02:05,860 --> 00:02:12,540
+00:02:03,210 --> 00:02:09,290
 Real markets do not behave like that. Real markets fall, sometimes hard, and stay down.
 
 23
-00:02:12,540 --> 00:02:19,820
+00:02:09,290 --> 00:02:16,350
 Madoff's statements barely noticed. That smoothness was not genius. It was the fingerprint of fraud.
 
 24
-00:02:19,820 --> 00:02:27,980
+00:02:16,350 --> 00:02:23,510
 In truth, for his advisory clients, he bought essentially nothing. No basket. No options. No trades.
 
 25
-00:02:27,980 --> 00:02:34,460
+00:02:23,510 --> 00:02:29,690
 New deposits paid old clients who wanted their money out. That is a Ponzi scheme, plain and simple.
 
 26
-00:02:34,460 --> 00:02:40,980
+00:02:29,690 --> 00:02:36,030
 The rest sat in a bank account, while a back office manufactured statements showing trades that never happened.
 
 27
-00:02:40,980 --> 00:02:47,260
+00:02:36,030 --> 00:02:41,890
 Feeder funds made it bigger. Fairfield Sentry alone had about seven and a half billion dollars with him.
 
 28
-00:02:47,260 --> 00:02:53,180
+00:02:41,890 --> 00:02:47,690
 Tremont and Kingate added billions more, sending other people's savings into the same empty machine.
 
 29
-00:02:53,180 --> 00:03:00,180
+00:02:47,690 --> 00:02:54,010
 Each feeder took its fees for access to Madoff, and for due diligence that somehow never found the hole.
 
 30
-00:03:00,180 --> 00:03:07,360
+00:02:54,010 --> 00:03:00,430
 Exclusivity did the marketing. If Bernie accepted your money, you were told, you were one of the fortunate few.
 
 31
-00:03:07,360 --> 00:03:14,320
+00:03:00,430 --> 00:03:07,250
 Charities, retirees and universities trusted the statements, and planned real lives around imaginary balances.
 
 32
-00:03:14,320 --> 00:03:19,740
+00:03:07,250 --> 00:03:12,290
 Some clients withdrew more than they deposited, spending profits that had never existed.
 
 33
-00:03:19,740 --> 00:03:26,140
+00:03:12,290 --> 00:03:18,450
 When the financial crisis hit in 2008, clients needed cash, and redemption requests surged.
 
 34
-00:03:26,140 --> 00:03:32,540
+00:03:18,450 --> 00:03:24,530
 A real fund sells assets. Madoff had no assets to sell, only other clients' deposits.
 
 35
-00:03:32,540 --> 00:03:38,000
+00:03:24,530 --> 00:03:29,770
 By December, he could not meet the demands. The machine that needed new money was running dry.
 
 36
-00:03:38,000 --> 00:03:42,690
-So on December tenth, he confessed to his sons, Mark and Andrew, in his office.
+00:03:29,770 --> 00:03:34,600
+So on December tenth, he confessed to his sons, Mark and Andrew, at his apartment.
 
 37
-00:03:42,690 --> 00:03:48,340
+00:03:34,600 --> 00:03:40,080
 They reported him. The next morning, the Federal Bureau of Investigation arrested their father.
 
 38
-00:03:48,340 --> 00:03:53,500
+00:03:40,080 --> 00:03:45,080
 Investors who believed they were millionaires learned their statements were fiction, in a single day.
 
 39
-00:03:53,500 --> 00:03:58,290
+00:03:45,080 --> 00:03:49,620
 Now do the arithmetic the headlines skipped, because it changes who lost what.
 
 40
-00:03:58,290 --> 00:04:04,060
+00:03:49,620 --> 00:03:54,380
 Paper balance, November 2008: about sixty-four point eight billion dollars.
 
 41
-00:04:04,060 --> 00:04:10,160
-Real principal lost: over twenty billion dollars in total, by the trustee's later accounting.
+00:03:54,380 --> 00:04:00,120
+Real principal lost: about twenty billion dollars in total, by the trustee's later accounting.
 
 42
-00:04:10,160 --> 00:04:14,560
-Of that, about seventeen and a half billion belonged to victims who filed claims.
+00:04:00,120 --> 00:04:06,960
+By December 2026, the trustee had allowed about twenty point three billion dollars in net-equity claims.
 
 43
-00:04:14,560 --> 00:04:21,830
+00:04:06,960 --> 00:04:13,820
 The gap between those numbers, more than forty billion dollars, never existed. It was invented profit.
 
 44
-00:04:21,830 --> 00:04:27,510
+00:04:13,820 --> 00:04:18,820
 That distinction decided everything afterward, including who would be paid, and how much.
 
 45
-00:04:27,510 --> 00:04:34,440
-Trustee Irving Picard ruled that claims meant cash in minus cash out, not statement balances.
+00:04:18,820 --> 00:04:24,540
+Trustee Irving Picard measured claims as cash in minus cash out, not statement balances.
 
 46
-00:04:34,440 --> 00:04:40,770
+00:04:24,540 --> 00:04:30,220
 Courts upheld that method. Imaginary profits could not be paid with other victims' real money.
 
 47
-00:04:40,770 --> 00:04:45,890
+00:04:30,220 --> 00:04:34,980
 And clients who had withdrawn more than they deposited could be sued to return the excess.
 
 48
-00:04:45,890 --> 00:04:52,580
+00:04:34,980 --> 00:04:42,000
 That clawback power, unpopular and painful, is how so much real money was recovered.
 
 49
-00:04:52,580 --> 00:04:57,860
+00:04:42,000 --> 00:04:47,700
 None of this should have survived scrutiny, because one man had done the arithmetic years earlier.
 
 50
-00:04:57,860 --> 00:05:03,300
+00:04:47,700 --> 00:04:54,120
 Harry Markopolos, a financial analyst, first warned the Securities and Exchange Commission in May 2000.
 
 51
-00:05:03,300 --> 00:05:09,660
+00:04:54,120 --> 00:05:01,100
 His eight-page complaint offered two possibilities: the returns came from somewhere else, or it was a Ponzi scheme.
 
 52
-00:05:09,660 --> 00:05:14,200
+00:05:01,100 --> 00:05:06,560
 In 2001 he showed Madoff had three down months while the market had twenty-six.
 
 53
-00:05:14,200 --> 00:05:19,600
+00:05:06,560 --> 00:05:13,060
 Madoff's worst month was down one point four four percent. The market's was down fourteen point five eight.
 
 54
-00:05:19,600 --> 00:05:25,260
+00:05:13,060 --> 00:05:19,720
 His strongest proof was simpler. The options Madoff claimed to trade did not exist in enough volume.
 
 55
-00:05:25,260 --> 00:05:30,520
+00:05:19,720 --> 00:05:26,020
 Markopolos estimated Madoff would have needed many times more index options than the entire market held.
 
 56
-00:05:30,520 --> 00:05:35,820
+00:05:26,020 --> 00:05:31,500
 In 2005 he sent the commission a report titled, The World's Largest Hedge Fund is a Fraud.
 
 57
-00:05:35,820 --> 00:05:41,000
+00:05:31,500 --> 00:05:36,000
 It listed about thirty red flags. Still, the scheme ran for three more years.
 
 58
-00:05:41,000 --> 00:05:46,760
+00:05:36,000 --> 00:05:43,560
 The commission's own inspector general later counted six substantive complaints, starting in 1992.
 
 59
-00:05:46,760 --> 00:05:53,160
+00:05:43,560 --> 00:05:50,580
 Three examinations and two investigations followed. Not one verified his trading with an independent third party.
 
 60
-00:05:53,160 --> 00:05:58,840
+00:05:50,580 --> 00:05:56,440
 In 1992, examiners wanted records from the Depository Trust Company, where securities are held.
 
 61
-00:05:58,840 --> 00:06:04,340
+00:05:56,440 --> 00:06:03,060
 Instead of asking the depository, they asked Madoff himself. He handed them paper, and they left.
 
 62
-00:06:04,340 --> 00:06:09,780
+00:06:03,060 --> 00:06:08,920
 The inspector general said asking the depository directly could have uncovered the fraud in 1992.
 
 63
-00:06:09,780 --> 00:06:15,240
+00:06:08,920 --> 00:06:14,620
 A draft letter to check trades independently was never sent, because it was considered too time-consuming.
 
 64
-00:06:15,240 --> 00:06:20,560
+00:06:14,620 --> 00:06:19,880
 When a regulator finally saw no options positions on a checked date, nobody followed up.
 
 65
-00:06:20,560 --> 00:06:25,680
+00:06:19,880 --> 00:06:25,800
 After the collapse, many victims asked the obvious question: did Bernie really do this alone?
 
 66
-00:06:25,680 --> 00:06:30,380
+00:06:25,800 --> 00:06:30,980
 He did not. The fraud ran from the seventeenth floor of the Lipstick Building in Manhattan.
 
 67
-00:06:30,380 --> 00:06:35,680
+00:06:30,980 --> 00:06:36,360
 Frank DiPascali, his right-hand man, pleaded guilty in 2009 and cooperated with prosecutors.
 
 68
-00:06:35,680 --> 00:06:38,880
+00:06:36,360 --> 00:06:39,220
 He died of cancer in 2015, before he could be sentenced.
 
 69
-00:06:38,880 --> 00:06:45,100
+00:06:39,220 --> 00:06:45,780
 Five back-office employees were convicted at trial in 2014, for manufacturing the false records.
 
 70
-00:06:45,100 --> 00:06:51,420
+00:06:45,780 --> 00:06:52,280
 Daniel Bonventre received ten years. Annette Bongiorno and JoAnn Crupi received six years each.
 
 71
-00:06:51,420 --> 00:06:57,820
+00:06:52,280 --> 00:06:58,400
 Programmers Jerome O'Hara and George Perez, who built the fake statement systems, received two and a half years each.
 
 72
-00:06:57,820 --> 00:07:03,620
+00:06:58,400 --> 00:07:03,150
 Madoff's brother Peter, the firm's compliance chief, pleaded guilty and received ten years.
 
 73
-00:07:03,620 --> 00:07:09,200
+00:07:03,150 --> 00:07:08,330
 His outside auditor, David Friehling, never actually audited anything, prosecutors said.
 
 74
-00:07:09,200 --> 00:07:14,220
+00:07:08,330 --> 00:07:12,450
 Friehling pleaded guilty, cooperated, and received home detention, not prison.
 
 75
-00:07:14,220 --> 00:07:19,440
+00:07:12,450 --> 00:07:17,310
 But Mark and Andrew Madoff, who reported their father, were never criminally charged.
 
 76
-00:07:19,440 --> 00:07:24,200
+00:07:17,310 --> 00:07:21,930
 Madoff himself pleaded guilty in March 2009 to eleven felony counts.
 
 77
-00:07:24,200 --> 00:07:29,760
+00:07:21,930 --> 00:07:27,110
 That June, Judge Denny Chin sentenced him to one hundred fifty years, the maximum allowed.
 
 78
-00:07:29,760 --> 00:07:35,400
+00:07:27,110 --> 00:07:32,390
 Nine victims spoke in court that day, describing savings, charities and retirements erased.
 
 79
-00:07:35,400 --> 00:07:41,260
+00:07:32,390 --> 00:07:37,610
 And the regulators? No Securities and Exchange Commission employee was criminally prosecuted.
 
 80
-00:07:41,260 --> 00:07:47,260
+00:07:37,610 --> 00:07:43,250
 Eight were disciplined, none was fired, and the worst punishment was a thirty-day suspension with a pay cut.
 
 81
-00:07:47,260 --> 00:07:52,160
+00:07:43,250 --> 00:07:47,650
 The recovery, though, became the story nobody expected in December 2008.
 
 82
-00:07:52,160 --> 00:07:56,960
+00:07:47,650 --> 00:07:52,350
 Picard sued feeder funds, banks and early winners who had taken out more than they put in.
 
 83
-00:07:56,960 --> 00:08:03,880
+00:07:52,350 --> 00:07:58,870
 The estate of investor Jeffry Picower, who had withdrawn billions, forfeited over seven point two billion dollars.
 
 84
-00:08:03,880 --> 00:08:07,500
-Five billion of that went into Picard's settlement fund for direct victims.
+00:07:58,870 --> 00:08:03,870
+Five billion went through Picard's fund. The remaining two point two billion went to the Justice Department fund.
 
 85
-00:08:07,500 --> 00:08:13,740
-JPMorgan, Madoff's main bank, forfeited one point seven billion dollars in a deferred prosecution agreement.
+00:08:03,870 --> 00:08:10,110
+JPMorgan, Madoff's main bank, forfeited one point seven billion dollars to that Justice Department fund, not Picard's.
 
 86
-00:08:13,740 --> 00:08:20,360
+00:08:10,110 --> 00:08:16,130
 By December 2026, Picard had recovered or agreed to recover about fifteen point five billion dollars.
 
 87
-00:08:20,360 --> 00:08:26,210
-Direct victims had received about seventy-two point eight percent of their allowed claims, plus insurance advances.
+00:08:16,130 --> 00:08:21,710
+Accounts not already fully satisfied had received at least seventy-two point eight percent, plus SIPC advances.
 
 88
-00:08:26,210 --> 00:08:31,980
+00:08:21,710 --> 00:08:26,850
 A separate Justice Department fund paid over four point three billion dollars to nearly forty-one thousand victims.
 
 89
-00:08:31,980 --> 00:08:37,200
-That fund reached indirect investors in one hundred twenty-seven countries, whom Picard could not pay.
+00:08:26,850 --> 00:08:32,490
+That fund reached underlying investors in one hundred twenty-seven countries, whom Picard generally could not pay directly.
 
 90
-00:08:37,200 --> 00:08:41,220
-It covered about ninety-three point seven percent of those victims' fraud losses.
+00:08:32,490 --> 00:08:37,530
+Those recipients had recovered about ninety-three point seven percent of their fraud losses.
 
 91
-00:08:41,220 --> 00:08:46,050
-Those two percentages measure different groups, so they cannot simply be added together.
+00:08:37,530 --> 00:08:44,970
+Those percentages use different groups, and the Picower and JPMorgan dollars are already inside the totals. They cannot simply be added.
 
 92
-00:08:46,050 --> 00:08:51,320
+00:08:44,970 --> 00:08:50,610
 Still, for a Ponzi scheme, recovering most of the real principal was extraordinary.
 
 93
-00:08:51,320 --> 00:08:56,960
+00:08:50,610 --> 00:08:56,450
 It happened because the paper fortune was fake, but the real cash had left a trail.
 
 94
-00:08:56,960 --> 00:09:04,290
+00:08:56,450 --> 00:09:04,310
 Madoff died in federal prison in April 2021, aged eighty-two, still serving his one hundred fifty years.
 
 95
-00:09:04,290 --> 00:09:12,130
+00:09:04,310 --> 00:09:11,990
 The sixty-five billion was a mirage. The twenty billion was real, and much of it, remarkably, came home.
 
 96
-00:09:12,130 --> 00:09:22,500
+00:09:11,990 --> 00:09:22,500
 The lesson is not that fraud pays. It is that steady, secret, unverifiable returns are not investing. They are a warning.
