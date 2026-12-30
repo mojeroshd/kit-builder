@@ -135,8 +135,8 @@
  ],
  "queue": [
   {
-   "card_title": "SOCIAL SECURITY",
-   "topic": "Social Security"
+   "card_title": "ENRON",
+   "topic": "Enron collapse"
   }
  ],
  "record": "series-catalogue",
@@ -381,8 +381,26 @@
    "scheduled": true,
    "topic": "Lehman and AIG, 2008",
    "video_id": "Z8N5XvOJOL0"
+  },
+  {
+   "current_film": {
+    "note": "Owner approved final 2026-12-30; scheduled Tue 2027-01-26 16:00 America/New_York, API read-back verified. Episode closed.",
+    "owner_approved": true,
+    "publish_at": "2027-01-26T21:00:00Z",
+    "scheduled": true,
+    "sha256": "0d3c27abbbbb3cddfea078fdea3d4ef678ae1d26077cc1a645e78fefa587ec51",
+    "video_id": "pJMqMA6vT0E",
+    "visibility": "scheduled"
+   },
+   "n": 35,
+   "owner_approved": true,
+   "publish_at": "2027-01-26T21:00:00Z",
+   "publish_date": "2027-01-26",
+   "scheduled": true,
+   "topic": "Social Security",
+   "video_id": "pJMqMA6vT0E"
   }
  ],
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "version": 1
 }
