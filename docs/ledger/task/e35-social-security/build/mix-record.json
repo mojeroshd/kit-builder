@@ -1,0 +1,61 @@
+{
+ "mix": "mix-mastered.wav",
+ "sha256": "0247b0e324745aa6e56dec5cf14ea519f915640064de0a84926c96eb90d23b3a",
+ "duration_s": 543.17,
+ "narration_sha256": "4c6004ba2bcc888aff009b25bea264660b1cbafde3ae4f2c25de702cd9637a10",
+ "bed": "AETHER - Density & Time (AETHER-Density-and-Time.mp3, frozen bank), offset +0.80 s, then next rotation track LITE BRITE - Density & Time (LITE-BRITE-Density-and-Time.mp3) crossfaded in over the picked track last 2 s (owner full-coverage rule from E21)",
+ "picked_track_duration_s": 526.98,
+ "next_track": {
+  "file": "LITE-BRITE-Density-and-Time.mp3",
+  "name": "LITE BRITE - Density & Time",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e35/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/LITE-BRITE-Density-and-Time.mp3",
+  "sha256": "6bc332b02198f6b3599eb0d4ee1914b5feab41f26556b3b627c6a5a5d59f795a"
+ },
+ "rotation_next_unused": null,
+ "music_pick": {
+  "episode": "E35",
+  "track_file": "AETHER-Density-and-Time.mp3",
+  "track_name": "AETHER - Density & Time",
+  "track_sha256": "c7cb325db2715f38c0486a33b9930e7353e12df1829a39c46a459f0a5704ce3a",
+  "bank": "TOOLCHAIN/FROZEN_FORMAT_V1/assets/music",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e35/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/AETHER-Density-and-Time.mp3",
+  "seed": "music-bed:E35 rotation_order(E35)",
+  "rotation_size": 4,
+  "rotation_order": [
+   "AETHER-Density-and-Time.mp3",
+   "LITE-BRITE-Density-and-Time.mp3",
+   "EBB-Density-and-Time.mp3",
+   "Your-Suggestions-Unicorn-Heads.mp3"
+  ]
+ },
+ "leveling": {
+  "window_s": 15.0,
+  "clamp_db": 4.0,
+  "correction_min_db": -2.03,
+  "correction_max_db": 4.0
+ },
+ "iterations": [
+  {
+   "iter": 1,
+   "gain_db": -24.75,
+   "rel_on_mastered_wav": -16.1,
+   "lufs": -14.62,
+   "tp": -1.6
+  },
+  {
+   "iter": 2,
+   "gain_db": -22.48,
+   "rel_on_mastered_wav": -13.86,
+   "lufs": -14.63,
+   "tp": -1.6
+  }
+ ],
+ "stems": {
+  "narration-stem.wav": "994d43909ff3f831f53a6e8c6968abd84c9f2c267a81e0dab3f2f5dc69d66016",
+  "bed-stem.wav": "79f8b383b931d19b4a826d49afd15deee3925293be095b1f8188dff0de4287a8",
+  "bed_gain_db": -22.48
+ },
+ "seam_bridge": "bed +6dB swell over seam silence 266.8-268.22 duck by 270.62",
+ "rel_target_db": -13.83,
+ "loudnorm_target_lufs": -14.5
+}
