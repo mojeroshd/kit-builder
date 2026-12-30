@@ -1,10 +1,6 @@
 {
- "in_production": {
-  "aliases": [],
-  "card_title": "ENRON",
-  "topic": "Enron collapse"
- },
- "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed \u2014 that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the \u0634\u0648\u0631\u0627 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
+ "in_production": null,
+ "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed — that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the شورا 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
   {
    "aliases": [
@@ -403,6 +399,24 @@
    "scheduled": true,
    "topic": "Social Security",
    "video_id": "pJMqMA6vT0E"
+  },
+  {
+   "current_film": {
+    "note": "Owner approved r2 2026-12-30 (9.3/10); scheduled Thu 2027-01-28 16:00 America/New_York, API read-back verified. Episode closed.",
+    "owner_approved": true,
+    "publish_at": "2027-01-28T21:00:00Z",
+    "scheduled": true,
+    "sha256": "b21a9d8c097484db7b3a62a4da5f1028dfc9e74649f774118e4f2f7b441f2da2",
+    "video_id": "WapzUbKKdo4",
+    "visibility": "scheduled"
+   },
+   "n": 36,
+   "owner_approved": true,
+   "publish_at": "2027-01-28T21:00:00Z",
+   "publish_date": "2027-01-28",
+   "scheduled": true,
+   "topic": "Enron collapse, 2001",
+   "video_id": "WapzUbKKdo4"
   }
  ],
  "updated": "2026-12-30",

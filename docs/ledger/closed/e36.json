@@ -1,0 +1,20 @@
+{
+ "archive_tag": "archive/e36-sealed",
+ "captions_cues": 96,
+ "captions_sha256": "6cc766ce7d171483fbbc0815501d4f5ac4aa48e052a7cd88b734bcb8361cfa9c",
+ "duration_s": 585.13,
+ "episode": 36,
+ "film_sha256": "b21a9d8c097484db7b3a62a4da5f1028dfc9e74649f774118e4f2f7b441f2da2",
+ "owner_order": "E36 r2 WapzUbKKdo4 approved 9.3/10; schedule Thu 2027-01-28 and close (2026-12-30)",
+ "publish_at": "2027-01-28T21:00:00Z",
+ "publish_at_local": "Thu 2027-01-28 16:00 America/New_York",
+ "recording_date": "2027-01-28",
+ "status": "CLOSED (owner-approved + scheduled)",
+ "sweep": "No superseded private upload existed; zero non-public unscheduled uploads remain (76 uploads).",
+ "thumbnail_note": "LOCKED IN interim 1280x720, all sizes present, identity pass PSNR 55.88 dB.",
+ "thumbnail_sha256": "182b81ff608181b0a81f747740abae2096df66e6b3bac443a2c9c01cba626c6e",
+ "thumbnail_text": "LOCKED IN",
+ "title": "Enron's Bosses Sold. Workers Were Locked In",
+ "topic": "Enron collapse",
+ "video_id": "WapzUbKKdo4"
+}
