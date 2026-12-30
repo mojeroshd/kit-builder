@@ -953,8 +953,18 @@ class RulesDocumentation(unittest.TestCase):
                        'No tiny props', 'no signage'):
             self.assertIn(clause, taste)
         handoff = (ROOT / 'HANDOFF.md').read_text(encoding='utf-8')
-        self.assertIn('Run the 4-account cold review on the final '
-                      'rendered film', handoff)
+        # Owner ruling 2026-12-29: one reviewer, Gemini web Neon
+        # (Thinking level: High); the 4-account panel is retired.
+        self.assertIn('Run the single-reviewer cold review with Gemini '
+                      'web (`Neon`, `Thinking level: High`)', handoff)
+        self.assertNotIn('4-account cold review', handoff)
+        for doc in ('docs/RULES.md', 'docs/STAGE_RULES.md',
+                    'docs/RUNBOOK.md', 'docs/PRODUCTION-LINE.md',
+                    'docs/skills/cold-review/SKILL.md'):
+            text = (ROOT / doc).read_text(encoding='utf-8')
+            self.assertIn('`Thinking level: High`', text, doc)
+            self.assertNotIn('Qwen web (short windows)', text, doc)
+        self.assertNotIn('mandatory 4-account review', stage)
 
     def test_reversal_template_line_per_entry(self):
         # The real register passes under the documented scope
