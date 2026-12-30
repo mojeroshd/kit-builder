@@ -736,7 +736,7 @@
     },
     "card": {
      "title": "THEN CONGRESS ACTED",
-     "subline": "CAPITOL \u00b7 1936",
+     "subline": "NATIONAL ARCHIVES \u00b7 CAPITOL BEHIND",
      "reveal": [
       0.1,
       0.8
@@ -806,8 +806,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.35
+     "x": 0.52,
+     "y": 0.3
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -819,7 +819,7 @@
     },
     "card": {
      "title": "COVERED WORKERS, 1940",
-     "subline": "FEW BENEFICIARIES YET \u00b7 QUEUE, 1931",
+     "subline": "FACTORY WORKER \u00b7 1942",
      "reveal": [
       0.1,
       0.8
@@ -827,11 +827,11 @@
      "out": 8.26
     }
    },
-   "asset_id": "e35-soup-kitchen",
+   "asset_id": "e35-woman-factory",
    "asset": {
-    "file": "e35-soup-kitchen.jpg"
+    "file": "e35-woman-factory.jpg"
    },
-   "credit": "Unknown author"
+   "credit": "Howard R. Hollem"
   },
   {
    "shot_id": "E35_15",
@@ -1828,7 +1828,7 @@
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "TRILLION \u00b7 RESERVES END OF 2025",
+     "text": "RESERVES END OF 2025 \u00b7 $ TRILLION",
      "reveal": [
       0.1,
       0.4
@@ -1849,10 +1849,10 @@
      }
     },
     "label": {
-     "text": "TRILLION \u00b7 RESERVES END OF 2025",
+     "text": "RESERVES END OF 2025 \u00b7 $ TRILLION",
      "reveal": [
-      6.116,
-      6.32
+      0.1,
+      0.3
      ],
      "out": 15.26
     },

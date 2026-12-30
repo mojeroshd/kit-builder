@@ -53,6 +53,15 @@ def prep(local):
     if local == "e35-signing.jpg":  # central group around FDR
         im = im.crop((int(im.width * 0.40), int(im.height * 0.35),
                       int(im.width * 0.62), int(im.height * 0.85)))
+    if local == "e35-woman-factory.jpg":
+        # head-and-torso crop padded so the eye line sits at frame centre
+        im = im.crop((int(im.width * 0.15), 0, int(im.width * 0.88), int(im.height * 0.78)))
+        fg_h = 880; scale = fg_h / im.height
+        fg = im.resize((int(im.width * scale), fg_h))
+        bg = Image.new("RGB", (1600, 900), (26, 23, 18))
+        bg.paste(fg, ((1600 - fg.width) // 2, 220))
+        bg.save(dst, quality=90)
+        return dst
     if local in ("e35-perkins.jpg", "e35-retired-miner.jpg", "e35-witte.jpg"):
         # portrait pad shifted so the eye line sits at frame centre
         # (zoom-framing eye target); offset measured on the stills
@@ -135,11 +144,11 @@ add(19, 20, "DocPage", "e35-doc-act-p637.png",
 add(21, 22, "PhotoCard", "e35-perkins.jpg", title="TAXES FIRST, BENEFITS LATER",
     sub="1% + 1% · FIRST $3,000 OF WAGES", claim="C07", cam_scale=(1.0, 1.11))
 add(23, 24, "PhotoCard", "e35-capitol-1936.jpg", title="THEN CONGRESS ACTED",
-    sub="CAPITOL · 1936")
+    sub="NATIONAL ARCHIVES · CAPITOL BEHIND")
 add(25, 26, "PhotoCard", "e35-oldage-man.jpg", title="AT THE FRONT OF THE LINE",
     sub="OLD-AGE PENSIONER · 1941")
-add(27, 27, "PhotoCard", "e35-soup-kitchen.jpg", title="COVERED WORKERS, 1940",
-    sub="FEW BENEFICIARIES YET · QUEUE, 1931")
+add(27, 27, "PhotoCard", "e35-woman-factory.jpg", title="COVERED WORKERS, 1940",
+    sub="FACTORY WORKER · 1942")
 add(28, 29, "NumberCard2", None, value="159.4", claim="C11",
     label="ROUGHLY 159.4 PER BENEFICIARY · 1940", sync=(28, "roughly"), caption=True)
 add(30, 31, "PhotoCard", "e35-coal-miner.jpg", title="MANY PAYING IN",
@@ -199,7 +208,7 @@ add(69, 69, "PhotoCard", "e35-hq.jpg", title="A MUCH LARGER SYSTEM",
 add(70, 70, "PhotoCard", "e35-doc-trustees-cover.png", title="RESERVES BUILT UP",
     sub="TRUSTEES REPORT · TRUST FUNDS")
 add(71, 72, "NumberCard2", None, value="$2.56", claim="C22",
-    label="TRILLION · RESERVES END OF 2025", sync=(71, "about"), caption=True)
+    label="RESERVES END OF 2025 · $ TRILLION", sync=(71, "about"), caption=True, label_early=True)
 # waterfall: income gold, spending step rust/red (cost only), gap total
 add(73, 74, "AreaCompare", None, title="2025: GAP -$160B",
     source="SSA Trustees Report 2026 · $ billions",
@@ -272,7 +281,7 @@ FOCAL = {"e35-ludlow.jpg": (0.5, 0.45), "e35-switchboard.jpg": (0.65, 0.55),
          "e35-winant.jpg": (0.62, 0.45), "e35-retired-miner.jpg": (0.47, 0.36), "e35-witte.jpg": (0.62, 0.22), "e35-perkins.jpg": (0.5, 0.34),
          "e35-oldage-couple.jpg": (0.42, 0.37), "e35-bigge-oath.jpg": (0.45, 0.4), "e35-textile.jpg": (0.6, 0.5),
          "e35-reagan-1983.jpg": (0.37, 0.34), "e35-fdr-1933.jpg": (0.5, 0.32),
-         "e35-protest.jpg": (0.5, 0.3), "e35-woman-factory.jpg": (0.42, 0.28),
+         "e35-protest.jpg": (0.5, 0.3), "e35-woman-factory.jpg": (0.52, 0.30),
          "e35-elderly-reading.jpg": (0.5, 0.4), "e35-dust-storm.jpg": (0.5, 0.5),
          "e35-midatlantic.jpg": (0.35, 0.4), "e35-perkins-eleanor.jpg": (0.5, 0.45)}
 shots, pool = [], {}
@@ -392,6 +401,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
                       if (x := onset(f"E35_{k:03d}", w, start)) is not None]
         lab_reveal = next((x for x in sorted(lab_onsets) if x >= o - 0.01), o)
         if dur - lab_reveal < 2.05: lab_reveal = o  # label must hold with value
+        if spec.get("label_early"): lab_reveal = 0.1  # setup label, no blank hold
         # no props.caption: layout never draws it on NumberCard2 (E34 spec-parity)
         pr.update({**({"caption": {"text": spec["label"], "reveal": [0.1, 0.4], "out": dur}}
                       if spec.get("caption") else {}),

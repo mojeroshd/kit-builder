@@ -1,5 +1,7 @@
+[ WARN:0@0.504] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@16.295] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
 preflight: asr-binding PASS (master: the consumed stream chains to the sealed master 3a60b63ae47e…)
-preflight: face stage enumerated 31 backing asset(s) before layout (84 face(s) recorded)
+preflight: face stage enumerated 31 backing asset(s) before layout (61 face(s) recorded)
 preflight: validator PASS
 preflight: layout PASS
 preflight: layout PASS at 960x540 (v2.10, D3)
@@ -16,9 +18,9 @@ preflight: spec-parity PASS (306 field(s)/element(s) judged, no divergence)
 preflight: asset-mix measured (text-page flat backing 2.4% of runtime, subject 2.0%)
 preflight: stills pack PASS
 preflight: band-fit crops verified (1 banded shot(s), edge strips content-checked in the pack)
-preflight: face-overlap PASS (34 backed shot(s), 60 protected face(s), 0 adjudicated, 88 review record(s), 20 glance record(s))
-preflight: zoom-framing PASS (7 engaged shot(s), 31 photo carrier(s) recorded)
+preflight: face-overlap PASS (34 backed shot(s), 57 protected face(s), 0 adjudicated, 68 review record(s), 8 glance record(s))
+preflight: zoom-framing PASS (8 engaged shot(s), 31 photo carrier(s) recorded)
 preflight: endcard PASS (state PASS, 24 titled card(s))
-preflight: audio-denylist PASS (1 audio file(s) hashed, 0 banned)
-preflight record -> docs/ledger/task/e35-social-security/build/preflight-record.json (50 probes bound; shotlist 0ac79a97ad75…)
-preflight: ADVISORY layers recorded: window_gates_advisory=FAIL (3 finding(s)) — reported, not blocking
+preflight: audio-denylist PASS (2 audio file(s) hashed, 0 banned)
+preflight record -> docs/ledger/task/e35-social-security/build/preflight-record.json (50 probes bound; shotlist 4a67c35c7fd4…)
+preflight: ADVISORY layers recorded: window_gates_advisory=FAIL (2 finding(s)) — reported, not blocking
