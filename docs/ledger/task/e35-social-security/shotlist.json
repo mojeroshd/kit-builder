@@ -1,0 +1,2517 @@
+{
+ "episode": "E35",
+ "fps": 30,
+ "director_pass": {
+  "chapters": [
+   {
+    "title": "The first check",
+    "question": "How could $24.75 buy 35 years of checks?",
+    "hero_shot": "E35_01"
+   },
+   {
+    "title": "Pay-as-you-go",
+    "question": "Whose money paid Ida May Fuller?",
+    "hero_shot": "E35_16"
+   },
+   {
+    "title": "The arithmetic changes",
+    "question": "What happens at 2.6 workers per beneficiary?",
+    "hero_shot": "E35_25"
+   }
+  ],
+  "seam": {
+   "shot_id": "E35_22",
+   "hold_s": 1.42
+  }
+ },
+ "timing_status": "master 538.17s; seam 266.8-268.22s; silent EndCard after last spoken word",
+ "shots": [
+  {
+   "shot_id": "E35_01",
+   "start": 0.0,
+   "end": 13.78,
+   "duration_s": 13.78,
+   "narration": {
+    "cue_id": "E35_001",
+    "cue_ids": [
+     "E35_001"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$24.75",
+     "claim": "C01",
+     "reveal": [
+      6.64,
+      6.84
+     ],
+     "out": 13.78,
+     "sync": {
+      "cue": "E35_001",
+      "word": "just"
+     }
+    },
+    "label": {
+     "text": "CHECKS FOR 35 YEARS \u00b7 PAID IN",
+     "reveal": [
+      9.78,
+      9.98
+     ],
+     "out": 13.78
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   },
+   "asset_id": "e35-hooverville",
+   "asset": {
+    "file": "e35-hooverville.jpg"
+   },
+   "credit": "Berenice Abbott"
+  },
+  {
+   "shot_id": "E35_02",
+   "start": 13.78,
+   "end": 23.86,
+   "duration_s": 10.08,
+   "narration": {
+    "cue_id": "E35_002",
+    "cue_ids": [
+     "E35_002",
+     "E35_003"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "LUDLOW, VERMONT",
+     "subline": "IDA MAY FULLER'S HOMETOWN \u00b7 TODAY",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.08
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 6.05,
+       "scale": 1.18,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 9.98,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "e35-ludlow",
+   "asset": {
+    "file": "e35-ludlow.jpg"
+   },
+   "credit": "Ascended Dreamer"
+  },
+  {
+   "shot_id": "E35_03",
+   "start": 23.86,
+   "end": 36.2,
+   "duration_s": 12.34,
+   "narration": {
+    "cue_id": "E35_004",
+    "cue_ids": [
+     "E35_004",
+     "E35_005",
+     "E35_006"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.65,
+     "y": 0.55
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "A LEGAL SECRETARY'S WORLD",
+     "subline": "WORKING WOMEN \u00b7 c.1930",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 12.34
+    }
+   },
+   "asset_id": "e35-switchboard",
+   "asset": {
+    "file": "e35-switchboard.jpg"
+   },
+   "credit": "Norton & Peel"
+  },
+  {
+   "shot_id": "E35_04",
+   "start": 36.2,
+   "end": 53.82,
+   "duration_s": 17.62,
+   "narration": {
+    "cue_id": "E35_007",
+    "cue_ids": [
+     "E35_007",
+     "E35_008"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE FIRST MONTHLY CHECK",
+     "groups": [
+      {
+       "text": "THE FIRST MONTHLY CHECK",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.5
+     ],
+     "out": 17.62,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "FIRST CHECK",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "FIRST ON THE LIST",
+       "sub": "CERTIFICATION",
+       "icon": "bank"
+      },
+      {
+       "text": "CHECK 00-000-001",
+       "sub": "FIRST MONTHLY",
+       "icon": "bank"
+      },
+      {
+       "text": "31 JANUARY 1940",
+       "sub": "ISSUED TO FULLER",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      1.04,
+      8.3,
+      14.76
+     ],
+     "step_anchors": [
+      {
+       "cue": "E35_007",
+       "word": "first",
+       "onset_s": 1.04
+      },
+      {
+       "cue": "E35_008",
+       "word": "number",
+       "onset_s": 8.3
+      },
+      {
+       "cue": "E35_008",
+       "word": "January",
+       "onset_s": 14.76
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 8.3
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 14.76
+      }
+     ],
+     "out": 17.62
+    }
+   },
+   "asset_id": "e35-early-accounting",
+   "asset": {
+    "file": "e35-early-accounting.jpg"
+   },
+   "credit": "US Social Security Administration"
+  },
+  {
+   "shot_id": "E35_05",
+   "start": 53.82,
+   "end": 62.64,
+   "duration_s": 8.82,
+   "narration": {
+    "cue_id": "E35_009",
+    "cue_ids": [
+     "E35_009",
+     "E35_010"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "FIRST MONTHLY CHECK \u00b7 31 JAN 1940",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.82
+    },
+    "value": {
+     "text": "$22.54",
+     "claim": "C03",
+     "reveal": [
+      0.26,
+      0.46
+     ],
+     "out": 8.82,
+     "sync": {
+      "cue": "E35_009",
+      "word": "for"
+     }
+    },
+    "label": {
+     "text": "FIRST MONTHLY CHECK \u00b7 31 JAN 1940",
+     "reveal": [
+      3.78,
+      3.98
+     ],
+     "out": 8.82
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E35_06",
+   "start": 62.64,
+   "end": 77.93,
+   "duration_s": 15.29,
+   "narration": {
+    "cue_id": "E35_011",
+    "cue_ids": [
+     "E35_011",
+     "E35_012"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "HER TAX PAID IN",
+      "value": 24.75,
+      "valueText": "$24.75",
+      "claim": "C04"
+     },
+     "after": {
+      "label": "FIRST CHECK",
+      "value": 22.54,
+      "valueText": "$22.54",
+      "claim": "C03"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 15.29
+    },
+    "source": "SSA Historian Research Note #3",
+    "title": {
+     "text": "NEARLY REPAID AT ONCE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 15.29
+    }
+   }
+  },
+  {
+   "shot_id": "E35_07",
+   "start": 77.93,
+   "end": 85.07,
+   "duration_s": 7.14,
+   "narration": {
+    "cue_id": "E35_013",
+    "cue_ids": [
+     "E35_013",
+     "E35_014",
+     "E35_015"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "GO BACK FIVE YEARS",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 7.14
+    },
+    "parallax": {
+     "layers": [
+      {
+       "file": "e35-dust-storm-l0.png",
+       "depth": 0
+      },
+      {
+       "file": "e35-dust-storm-l1.png",
+       "depth": 1
+      }
+     ],
+     "move": "push",
+     "amount": 0.7
+    }
+   },
+   "asset_id": "e35-dust-storm",
+   "asset": {
+    "file": "e35-dust-storm.jpg"
+   },
+   "credit": "George Everett Marsh Jr.",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E35_08",
+   "start": 85.07,
+   "end": 93.37,
+   "duration_s": 8.3,
+   "narration": {
+    "cue_id": "E35_016",
+    "cue_ids": [
+     "E35_016"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "14 AUGUST 1935",
+     "groups": [
+      {
+       "text": "14 AUGUST 1935",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.5
+     ],
+     "out": 8.3,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE ACT SIGNED",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "AUGUST 1935",
+       "sub": "FOURTEENTH",
+       "icon": "bank"
+      },
+      {
+       "text": "GREAT DEPRESSION",
+       "sub": "MIDDLE OF IT",
+       "icon": "bank"
+      },
+      {
+       "text": "ACT SIGNED",
+       "sub": "SOCIAL SECURITY",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.118,
+      3.518,
+      5.458
+     ],
+     "step_anchors": [
+      {
+       "cue": "E35_016",
+       "word": "August",
+       "onset_s": 0.118
+      },
+      {
+       "cue": "E35_016",
+       "word": "Depression",
+       "onset_s": 3.518
+      },
+      {
+       "cue": "E35_016",
+       "word": "signed",
+       "onset_s": 5.458
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.518
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 5.458
+      }
+     ],
+     "out": 8.3
+    },
+    "band_none": "Act title page is dimmed backdrop only; Sec.804 passage is highlighted in E35_10 DocPage"
+   },
+   "asset_id": "e35-doc-act-p620",
+   "asset": {
+    "file": "e35-doc-act-p620.png"
+   },
+   "credit": "U.S. Government Publishing Office"
+  },
+  {
+   "shot_id": "E35_09",
+   "start": 93.37,
+   "end": 103.69,
+   "duration_s": 10.32,
+   "narration": {
+    "cue_id": "E35_017",
+    "cue_ids": [
+     "E35_017",
+     "E35_018"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "NOT A SAVINGS ACCOUNT",
+     "subline": "SOCIAL INSURANCE \u00b7 PAYROLL TAX",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.32
+    }
+   },
+   "asset_id": "e35-card-1961",
+   "asset": {
+    "file": "e35-card-1961.jpg"
+   },
+   "credit": "N Giovannucci"
+  },
+  {
+   "shot_id": "E35_10",
+   "start": 103.69,
+   "end": 115.19,
+   "duration_s": 11.5,
+   "narration": {
+    "cue_id": "E35_019",
+    "cue_ids": [
+     "E35_019",
+     "E35_020"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "SOCIAL SECURITY ACT \u00b7 SEC. 804, EMPLOYER TAX 1%",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 11.5
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 2.9319,
+    "passage": {
+     "lines": [
+      1,
+      1
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "2e9500eef78f39e027b06705374f15b1c73097729018388f895e8f8d2aa0999e",
+     "passage": [
+      1,
+      1
+     ],
+     "view": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "lines": [
+      [
+       0.0839,
+       0.2893,
+       0.9518,
+       0.9084
+      ]
+     ],
+     "rect": [
+      0.0839,
+      0.2893,
+      0.9518,
+      0.9084
+     ]
+    }
+   },
+   "asset_id": "e35-doc-act-p637",
+   "asset": {
+    "file": "e35-doc-act-p637.png"
+   },
+   "credit": "U.S. Government Publishing Office"
+  },
+  {
+   "shot_id": "E35_11",
+   "start": 115.19,
+   "end": 128.33,
+   "duration_s": 13.14,
+   "narration": {
+    "cue_id": "E35_021",
+    "cue_ids": [
+     "E35_021",
+     "E35_022"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "chart": {
+     "axis": {
+      "from": 1937,
+      "to": 1943
+     },
+     "events": [
+      {
+       "from": "1941-07",
+       "to": "1942",
+       "label": "MONTHLY BENEFITS",
+       "cue": "E35_021",
+       "anchor": "monthly retirement benefits",
+       "anchor_onset_s": 0.778,
+       "sync": {
+        "cue": "E35_021",
+        "word": "monthly retirement benefits",
+        "onset_s": 0.778
+       },
+       "reveal": [
+        0.778,
+        2.38
+       ]
+      },
+      {
+       "from": "1942",
+       "to": "1942-07",
+       "label": "SCHEDULED TO BEGIN",
+       "cue": "E35_021",
+       "anchor": "scheduled to begin",
+       "anchor_onset_s": 2.418,
+       "sync": {
+        "cue": "E35_021",
+        "word": "scheduled to begin",
+        "onset_s": 2.418
+       },
+       "reveal": [
+        2.418,
+        4.02
+       ]
+      },
+      {
+       "from": "1937",
+       "to": "1939",
+       "label": "LUMP SUMS PAID",
+       "cue": "E35_022",
+       "anchor": "paid one-time lump sums",
+       "anchor_onset_s": 6.598,
+       "sync": {
+        "cue": "E35_022",
+        "word": "paid one-time lump sums",
+        "onset_s": 6.598
+       },
+       "reveal": [
+        6.598,
+        8.2
+       ]
+      },
+      {
+       "from": "1940",
+       "to": "1940-07",
+       "label": "FIRST BENEFICIARY",
+       "cue": "E35_022",
+       "anchor": "beneficiary, not the first person",
+       "anchor_onset_s": 10.278,
+       "sync": {
+        "cue": "E35_022",
+        "word": "beneficiary, not the first person",
+        "onset_s": 10.278
+       },
+       "reveal": [
+        10.278,
+        11.88
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 13.14
+    },
+    "source": "SSA history",
+    "title": {
+     "text": "TAXES FIRST, BENEFITS LATER",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 13.14
+    }
+   }
+  },
+  {
+   "shot_id": "E35_12",
+   "start": 128.33,
+   "end": 143.78,
+   "duration_s": 15.45,
+   "narration": {
+    "cue_id": "E35_023",
+    "cue_ids": [
+     "E35_023",
+     "E35_024"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "THEN CONGRESS ACTED",
+     "subline": "CAPITOL \u00b7 1936",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 15.45
+    }
+   },
+   "asset_id": "e35-capitol-1936",
+   "asset": {
+    "file": "e35-capitol-1936.jpg"
+   },
+   "credit": "U.S. National Archives"
+  },
+  {
+   "shot_id": "E35_13",
+   "start": 143.78,
+   "end": 152.04,
+   "duration_s": 8.26,
+   "narration": {
+    "cue_id": "E35_025",
+    "cue_ids": [
+     "E35_025",
+     "E35_026"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "AT THE FRONT OF THE LINE",
+     "subline": "OLD-AGE PENSIONER \u00b7 1941",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.26
+    }
+   },
+   "asset_id": "e35-oldage-man",
+   "asset": {
+    "file": "e35-oldage-man.jpg"
+   },
+   "credit": "FSA/OWI, Library of Congress"
+  },
+  {
+   "shot_id": "E35_14",
+   "start": 152.04,
+   "end": 169.68,
+   "duration_s": 17.64,
+   "narration": {
+    "cue_id": "E35_027",
+    "cue_ids": [
+     "E35_027",
+     "E35_028",
+     "E35_029"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "ROUGHLY 159.4 PER BENEFICIARY \u00b7 1940",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 17.64
+    },
+    "value": {
+     "text": "159.4",
+     "claim": "C11",
+     "reveal": [
+      8.177,
+      8.38
+     ],
+     "out": 17.64,
+     "sync": {
+      "cue": "E35_028",
+      "word": "roughly"
+     }
+    },
+    "label": {
+     "text": "ROUGHLY 159.4 PER BENEFICIARY \u00b7 1940",
+     "reveal": [
+      8.177,
+      8.38
+     ],
+     "out": 17.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E35_15",
+   "start": 169.68,
+   "end": 177.56,
+   "duration_s": 7.88,
+   "narration": {
+    "cue_id": "E35_030",
+    "cue_ids": [
+     "E35_030",
+     "E35_031"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.52,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.15,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "MANY PAYING IN",
+     "subline": "FEW DRAWING OUT \u00b7 WORKER, 1938",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.88
+    }
+   },
+   "asset_id": "e35-coal-miner",
+   "asset": {
+    "file": "e35-coal-miner.jpg"
+   },
+   "credit": "Marion Post Wolcott"
+  },
+  {
+   "shot_id": "E35_16",
+   "start": 177.56,
+   "end": 187.4,
+   "duration_s": 9.84,
+   "narration": {
+    "cue_id": "E35_032",
+    "cue_ids": [
+     "E35_032",
+     "E35_033",
+     "E35_034"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "PAY-AS-YOU-GO",
+     "subline": "EARNINGS RECORDS \u00b7 1940s",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.84
+    }
+   },
+   "asset_id": "e35-cardpunching",
+   "asset": {
+    "file": "e35-cardpunching.jpg"
+   },
+   "credit": "Photographer not credited"
+  },
+  {
+   "shot_id": "E35_17",
+   "start": 187.4,
+   "end": 199.2,
+   "duration_s": 11.8,
+   "narration": {
+    "cue_id": "E35_035",
+    "cue_ids": [
+     "E35_035",
+     "E35_036"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.62,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "TRUST FUNDS, NOT PERSONAL ACCOUNTS",
+     "subline": "JOHN G. WINANT \u00b7 BOARD CHAIRMAN",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.8
+    }
+   },
+   "asset_id": "e35-winant",
+   "asset": {
+    "file": "e35-winant.jpg"
+   },
+   "credit": "Harris & Ewing"
+  },
+  {
+   "shot_id": "E35_18",
+   "start": 199.2,
+   "end": 209.41,
+   "duration_s": 10.21,
+   "narration": {
+    "cue_id": "E35_037",
+    "cue_ids": [
+     "E35_037",
+     "E35_038"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "INSURANCE, NOT A BANK BALANCE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.21
+    }
+   },
+   "asset_id": "e35-old-couple-porch",
+   "asset": {
+    "file": "e35-old-couple-porch.jpg"
+   },
+   "credit": "FSA/OWI, Library of Congress"
+  },
+  {
+   "shot_id": "E35_19",
+   "start": 209.41,
+   "end": 222.69,
+   "duration_s": 13.28,
+   "narration": {
+    "cue_id": "E35_039",
+    "cue_ids": [
+     "E35_039",
+     "E35_040",
+     "E35_041"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "SOME COLLECT FOR DECADES",
+     "subline": "RETIRED COUPLE \u00b7 LISBON, 2011",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.28
+    }
+   },
+   "asset_id": "e35-elderly-reading",
+   "asset": {
+    "file": "e35-elderly-reading.jpg"
+   },
+   "credit": "Pedro Ribeiro Sim\u00f5es from Lisboa"
+  },
+  {
+   "shot_id": "E35_20",
+   "start": 222.69,
+   "end": 236.32,
+   "duration_s": 13.63,
+   "narration": {
+    "cue_id": "E35_042",
+    "cue_ids": [
+     "E35_042",
+     "E35_043",
+     "E35_044"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.42,
+     "y": 0.37
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "SHE KEPT LIVING",
+     "subline": "OLD-AGE PENSIONERS \u00b7 1941",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.63
+    }
+   },
+   "asset_id": "e35-oldage-couple",
+   "asset": {
+    "file": "e35-oldage-couple.jpg"
+   },
+   "credit": "FSA/OWI, Library of Congress"
+  },
+  {
+   "shot_id": "E35_21",
+   "start": 236.32,
+   "end": 257.38,
+   "duration_s": 21.06,
+   "narration": {
+    "cue_id": "E35_045",
+    "cue_ids": [
+     "E35_045",
+     "E35_046",
+     "E35_047"
+    ]
+   },
+   "template": "WaterfallChart2",
+   "props": {
+    "chart": {
+     "start": {
+      "label": "PAID IN",
+      "value": 24.75,
+      "valueText": "$24.75",
+      "claim": "C04"
+     },
+     "steps": [
+      {
+       "label": "COLLECTED",
+       "value": 22864.17,
+       "valueText": "$22,864.17",
+       "claim": "C31"
+      }
+     ],
+     "total": {
+      "label": "LIFETIME",
+      "value": 22888.92,
+      "valueText": "$22,888.92",
+      "claim": "C14"
+     },
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 21.06
+    },
+    "source": "SSA Historian Research Note #3",
+    "title": {
+     "text": "PAID IN vs COLLECTED",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 21.06
+    }
+   }
+  },
+  {
+   "shot_id": "E35_22",
+   "start": 257.38,
+   "end": 268.22,
+   "duration_s": 10.84,
+   "narration": {
+    "cue_id": "E35_048",
+    "cue_ids": [
+     "E35_048",
+     "E35_049"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "It was not a trick, and it was not an investment return.",
+     "zone": "lower",
+     "reveal": [
+      0.625,
+      1.02
+     ],
+     "out": 10.84
+    },
+    "attribution": {
+     "text": "A YOUNG PAY-AS-YOU-GO SYSTEM",
+     "reveal": [
+      0.625,
+      1.02
+     ],
+     "out": 10.84
+    }
+   },
+   "asset_id": "e35-homeless-family",
+   "asset": {
+    "file": "e35-homeless-family.jpg"
+   },
+   "credit": "Dorothea Lange"
+  },
+  {
+   "shot_id": "E35_23",
+   "start": 268.22,
+   "end": 285.6,
+   "duration_s": 17.38,
+   "narration": {
+    "cue_id": "E35_050",
+    "cue_ids": [
+     "E35_050",
+     "E35_051",
+     "E35_052"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE SYSTEM MATURED",
+     "groups": [
+      {
+       "text": "THE SYSTEM MATURED",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.5
+     ],
+     "out": 17.38,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE SYSTEM MATURED",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "ARITHMETIC",
+       "sub": "HER CHECK",
+       "icon": "bank"
+      },
+      {
+       "text": "CHANGING",
+       "sub": "EVER SINCE",
+       "icon": "bank"
+      },
+      {
+       "text": "SYSTEM MATURED",
+       "sub": "MORE COVERED",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.2,
+      3.52,
+      5.74
+     ],
+     "step_anchors": [
+      {
+       "cue": "E35_050",
+       "word": "arithmetic",
+       "onset_s": 0.2
+      },
+      {
+       "cue": "E35_050",
+       "word": "changing",
+       "onset_s": 3.52
+      },
+      {
+       "cue": "E35_051",
+       "word": "matured",
+       "onset_s": 5.74
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.52
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 5.74
+      }
+     ],
+     "out": 17.38
+    }
+   }
+  },
+  {
+   "shot_id": "E35_24",
+   "start": 285.6,
+   "end": 296.5,
+   "duration_s": 10.9,
+   "narration": {
+    "cue_id": "E35_053",
+    "cue_ids": [
+     "E35_053",
+     "E35_054"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "BENEFITS EXTENDED",
+     "subline": "FAMILY PROTECTION \u00b7 1961",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 10.9
+    }
+   },
+   "asset_id": "e35-card-brochure",
+   "asset": {
+    "file": "e35-card-brochure.jpg"
+   },
+   "credit": "Unknown author",
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E35_25",
+   "start": 296.5,
+   "end": 313.38,
+   "duration_s": 16.88,
+   "narration": {
+    "cue_id": "E35_055",
+    "cue_ids": [
+     "E35_055",
+     "E35_056",
+     "E35_057"
+    ]
+   },
+   "template": "AnimatedLineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "x": 1950,
+       "label": "1950",
+       "value": 16.5,
+       "valueText": "16.5",
+       "claim": "C16"
+      },
+      {
+       "x": 1960,
+       "label": "1960",
+       "value": 5.1,
+       "valueText": "5.1",
+       "claim": "C16"
+      },
+      {
+       "x": 2025,
+       "label": "2025",
+       "value": 2.6,
+       "valueText": "2.6",
+       "claim": "C17"
+      }
+     ],
+     "unit": "",
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 16.88
+    },
+    "source": "SSA ratios",
+    "title": {
+     "text": "WORKERS PER BENEFICIARY",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 16.88
+    }
+   }
+  },
+  {
+   "shot_id": "E35_26",
+   "start": 313.38,
+   "end": 323.76,
+   "duration_s": 10.38,
+   "narration": {
+    "cue_id": "E35_058",
+    "cue_ids": [
+     "E35_058",
+     "E35_059",
+     "E35_060"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "EACH WORKER CARRIES MORE",
+     "subline": "SOCIAL SECURITY OFFICE \u00b7 2011",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.38
+    }
+   },
+   "asset_id": "e35-ssa-office",
+   "asset": {
+    "file": "e35-ssa-office.jpg"
+   },
+   "credit": "Dwight Burdette"
+  },
+  {
+   "shot_id": "E35_27",
+   "start": 323.76,
+   "end": 339.49,
+   "duration_s": 15.73,
+   "narration": {
+    "cue_id": "E35_061",
+    "cue_ids": [
+     "E35_061",
+     "E35_062"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "COVERED WORKERS",
+      "value": 185,
+      "valueText": "185M",
+      "claim": "C18"
+     },
+     "after": {
+      "label": "BENEFICIARIES",
+      "value": 70,
+      "valueText": "70M",
+      "claim": "C18"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 15.73
+    },
+    "source": "SSA Trustees Report 2026",
+    "title": {
+     "text": "THE SCALE IN 2025",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 15.73
+    }
+   }
+  },
+  {
+   "shot_id": "E35_28",
+   "start": 339.49,
+   "end": 350.67,
+   "duration_s": 11.18,
+   "narration": {
+    "cue_id": "E35_063",
+    "cue_ids": [
+     "E35_063",
+     "E35_064"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "AVERAGE RETIRED-WORKER BENEFIT / MONTH",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.18
+    },
+    "value": {
+     "text": "$2,093.06",
+     "claim": "C19",
+     "reveal": [
+      1.896,
+      2.1
+     ],
+     "out": 11.18,
+     "sync": {
+      "cue": "E35_063",
+      "word": "beneficiary"
+     }
+    },
+    "label": {
+     "text": "AVERAGE RETIRED-WORKER BENEFIT / MONTH",
+     "reveal": [
+      6.136,
+      6.34
+     ],
+     "out": 11.18
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E35_29",
+   "start": 350.67,
+   "end": 360.91,
+   "duration_s": 10.24,
+   "narration": {
+    "cue_id": "E35_065",
+    "cue_ids": [
+     "E35_065",
+     "E35_066"
+    ]
+   },
+   "template": "MoneyFlow2",
+   "props": {
+    "flow": {
+     "sources": [
+      {
+       "label": "WORKER",
+       "value": 6.2,
+       "valueText": "6.2%",
+       "claim": "C20"
+      },
+      {
+       "label": "EMPLOYER",
+       "value": 6.2,
+       "valueText": "6.2%",
+       "claim": "C20"
+      }
+     ],
+     "target": {
+      "label": "COMBINED",
+      "value": 12.4,
+      "valueText": "12.4%",
+      "claim": "C20"
+     },
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 10.24
+    },
+    "source": "SSA Trustees Report 2026",
+    "title": {
+     "text": "PAYROLL TAX TODAY",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.24
+    }
+   },
+   "asset_id": "e35-card-poster",
+   "asset": {
+    "file": "e35-card-poster.jpg"
+   }
+  },
+  {
+   "shot_id": "E35_30",
+   "start": 360.91,
+   "end": 371.89,
+   "duration_s": 10.98,
+   "narration": {
+    "cue_id": "E35_067",
+    "cue_ids": [
+     "E35_067",
+     "E35_068"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "2026 WAGE CAP \u00b7 ABOVE IT, NOT TAXED",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.98
+    },
+    "value": {
+     "text": "$184,500",
+     "claim": "C21",
+     "reveal": [
+      1.356,
+      1.56
+     ],
+     "out": 10.98,
+     "sync": {
+      "cue": "E35_067",
+      "word": "cap"
+     }
+    },
+    "label": {
+     "text": "2026 WAGE CAP \u00b7 ABOVE IT, NOT TAXED",
+     "reveal": [
+      1.356,
+      1.56
+     ],
+     "out": 10.98
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E35_31",
+   "start": 371.89,
+   "end": 381.91,
+   "duration_s": 10.02,
+   "narration": {
+    "cue_id": "E35_069",
+    "cue_ids": [
+     "E35_069"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "A MUCH LARGER SYSTEM",
+     "subline": "SSA HEADQUARTERS \u00b7 BALTIMORE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.02
+    }
+   },
+   "asset_id": "e35-hq",
+   "asset": {
+    "file": "e35-hq.jpg"
+   },
+   "credit": "Coolcaesar"
+  },
+  {
+   "shot_id": "E35_32",
+   "start": 381.91,
+   "end": 396.35,
+   "duration_s": 14.44,
+   "narration": {
+    "cue_id": "E35_070",
+    "cue_ids": [
+     "E35_070",
+     "E35_071"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "RESERVES HELD \u00b7 END OF 2025",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 14.44
+    },
+    "value": {
+     "text": "$2.56",
+     "claim": "C22",
+     "reveal": [
+      0.156,
+      0.36
+     ],
+     "out": 14.44,
+     "sync": {
+      "cue": "E35_070",
+      "word": "decades"
+     }
+    },
+    "label": {
+     "text": "RESERVES HELD \u00b7 END OF 2025",
+     "reveal": [
+      5.016,
+      5.22
+     ],
+     "out": 14.44
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E35_33",
+   "start": 396.35,
+   "end": 408.73,
+   "duration_s": 12.38,
+   "narration": {
+    "cue_id": "E35_072",
+    "cue_ids": [
+     "E35_072",
+     "E35_073",
+     "E35_074"
+    ]
+   },
+   "template": "WaterfallChart2",
+   "props": {
+    "chart": {
+     "start": {
+      "label": "INCOME",
+      "value": 1450,
+      "valueText": "$1,450B",
+      "claim": "C23"
+     },
+     "steps": [
+      {
+       "label": "SPENDING",
+       "value": -1610,
+       "valueText": "-$1,610B",
+       "claim": "C23"
+      }
+     ],
+     "total": {
+      "label": "GAP",
+      "value": -160,
+      "valueText": "-$160B",
+      "claim": "C32"
+     },
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 12.38
+    },
+    "source": "SSA Trustees Report 2026 \u00b7 $ billions",
+    "title": {
+     "text": "2025: INCOME vs SPENDING",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.38
+    }
+   }
+  },
+  {
+   "shot_id": "E35_34",
+   "start": 408.73,
+   "end": 422.01,
+   "duration_s": 13.28,
+   "narration": {
+    "cue_id": "E35_075",
+    "cue_ids": [
+     "E35_075",
+     "E35_076"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.35,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "THE LATEST PROJECTION",
+     "subline": "2026 TRUSTEES REPORT",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 13.28
+    }
+   },
+   "asset_id": "e35-midatlantic",
+   "asset": {
+    "file": "e35-midatlantic.jpg"
+   },
+   "credit": "Jonathan Schilling",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "right"
+   }
+  },
+  {
+   "shot_id": "E35_35",
+   "start": 422.01,
+   "end": 430.67,
+   "duration_s": 8.66,
+   "narration": {
+    "cue_id": "E35_077",
+    "cue_ids": [
+     "E35_077"
+    ]
+   },
+   "template": "UnitGrid2",
+   "props": {
+    "chart": {
+     "total": 100,
+     "valueText": "78%",
+     "states": [
+      {
+       "highlighted": 78,
+       "countText": "78%",
+       "valueText": "78%",
+       "claim": "C25",
+       "cue": "E35_077",
+       "anchor": "seventy-eight percent of scheduled benefits",
+       "anchor_onset_s": 4.32,
+       "reveal": [
+        4.32,
+        6.72
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 8.66
+    },
+    "source": "SSA Trustees Report 2026",
+    "caption": {
+     "text": "FULL TO Q4 2032 \u00b7 THEN 78% STILL PAYABLE",
+     "reveal": [
+      0.4,
+      0.9
+     ],
+     "out": 8.66
+    },
+    "title": {
+     "text": "OASI RETIREMENT FUND",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.66
+    }
+   }
+  },
+  {
+   "shot_id": "E35_36",
+   "start": 430.67,
+   "end": 441.89,
+   "duration_s": 11.22,
+   "narration": {
+    "cue_id": "E35_078",
+    "cue_ids": [
+     "E35_078"
+    ]
+   },
+   "template": "UnitGrid2",
+   "props": {
+    "chart": {
+     "total": 100,
+     "valueText": "83%",
+     "states": [
+      {
+       "highlighted": 83,
+       "countText": "83%",
+       "valueText": "83%",
+       "claim": "C26",
+       "cue": "E35_078",
+       "anchor": "eighty-three percent after that",
+       "anchor_onset_s": 9.14,
+       "reveal": [
+        9.14,
+        11.12
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 11.22
+    },
+    "source": "SSA Trustees Report 2026 \u00b7 needs a change in law",
+    "caption": {
+     "text": "FULL TO Q3 2034 \u00b7 THEN 83% STILL PAYABLE",
+     "reveal": [
+      0.4,
+      0.9
+     ],
+     "out": 11.22
+    },
+    "title": {
+     "text": "IF THE FUNDS WERE COMBINED",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.22
+    }
+   }
+  },
+  {
+   "shot_id": "E35_37",
+   "start": 441.89,
+   "end": 447.33,
+   "duration_s": 5.44,
+   "narration": {
+    "cue_id": "E35_079",
+    "cue_ids": [
+     "E35_079"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "DISABILITY FUND",
+     "subline": "FULL BENEFITS THROUGH AT LEAST 2100",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.44
+    }
+   },
+   "asset_id": "e35-perkins-eleanor",
+   "asset": {
+    "file": "e35-perkins-eleanor.jpg"
+   },
+   "credit": "Kheel Center"
+  },
+  {
+   "shot_id": "E35_38",
+   "start": 447.33,
+   "end": 452.55,
+   "duration_s": 5.22,
+   "narration": {
+    "cue_id": "E35_080",
+    "cue_ids": [
+     "E35_080",
+     "E35_081",
+     "E35_082"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "It does not mean zero.",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 5.22
+    },
+    "attribution": {
+     "text": "2026 TRUSTEES",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 5.22
+    }
+   },
+   "asset_id": "e35-townsend-car",
+   "asset": {
+    "file": "e35-townsend-car.jpg"
+   },
+   "credit": "Arthur Rothstein"
+  },
+  {
+   "shot_id": "E35_39",
+   "start": 452.55,
+   "end": 469.16,
+   "duration_s": 16.61,
+   "narration": {
+    "cue_id": "E35_083",
+    "cue_ids": [
+     "E35_083",
+     "E35_084",
+     "E35_085"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.6,
+     "y": 0.5
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "TAXES STILL COME IN",
+     "subline": "TEXTILE WORKERS' LEADERS \u00b7 1935",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 16.61
+    }
+   },
+   "asset_id": "e35-textile",
+   "asset": {
+    "file": "e35-textile.jpg"
+   },
+   "credit": "Photographer not credited"
+  },
+  {
+   "shot_id": "E35_40",
+   "start": 469.16,
+   "end": 481.48,
+   "duration_s": 12.32,
+   "narration": {
+    "cue_id": "E35_086",
+    "cue_ids": [
+     "E35_086",
+     "E35_087"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "quote": {
+     "text": "These are projections, not prophecies.",
+     "zone": "lower",
+     "reveal": [
+      0.337,
+      0.74
+     ],
+     "out": 12.32
+    },
+    "attribution": {
+     "text": "UPDATED EVERY YEAR",
+     "reveal": [
+      0.337,
+      0.74
+     ],
+     "out": 12.32
+    }
+   }
+  },
+  {
+   "shot_id": "E35_41",
+   "start": 481.48,
+   "end": 492.68,
+   "duration_s": 11.2,
+   "narration": {
+    "cue_id": "E35_088",
+    "cue_ids": [
+     "E35_088",
+     "E35_089"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.37,
+     "y": 0.34
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "card": {
+     "title": "CONGRESS CAN CHANGE IT",
+     "subline": "SOCIAL SECURITY AMENDMENTS \u00b7 1983",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.2
+    }
+   },
+   "asset_id": "e35-reagan-1983",
+   "asset": {
+    "file": "e35-reagan-1983.jpg"
+   },
+   "credit": "White House Photographic Office"
+  },
+  {
+   "shot_id": "E35_42",
+   "start": 492.68,
+   "end": 499.22,
+   "duration_s": 6.54,
+   "narration": {
+    "cue_id": "E35_090",
+    "cue_ids": [
+     "E35_090"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "NO LONGER BALANCES",
+     "subline": "TAXES vs PROMISED BENEFITS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.54
+    }
+   },
+   "asset_id": "e35-fdr-1933",
+   "asset": {
+    "file": "e35-fdr-1933.jpg"
+   },
+   "credit": "Elias Goldensky"
+  },
+  {
+   "shot_id": "E35_43",
+   "start": 499.22,
+   "end": 512.32,
+   "duration_s": 13.1,
+   "narration": {
+    "cue_id": "E35_091",
+    "cue_ids": [
+     "E35_091",
+     "E35_092"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "It is a window into how the system was designed.",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 13.1
+    },
+    "attribution": {
+     "text": "NEITHER BARGAIN NOR FRAUD",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 13.1
+    }
+   }
+  },
+  {
+   "shot_id": "E35_44",
+   "start": 512.32,
+   "end": 523.7,
+   "duration_s": 11.38,
+   "narration": {
+    "cue_id": "E35_093",
+    "cue_ids": [
+     "E35_093"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "1940",
+      "value": 159.4,
+      "valueText": "159.4",
+      "claim": "C11"
+     },
+     "after": {
+      "label": "2025",
+      "value": 2.6,
+      "valueText": "2.6",
+      "claim": "C17"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.38
+    },
+    "source": "SSA \u00b7 1940 approximate",
+    "title": {
+     "text": "WORKERS PER BENEFICIARY",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.38
+    }
+   }
+  },
+  {
+   "shot_id": "E35_45",
+   "start": 523.7,
+   "end": 531.04,
+   "duration_s": 7.34,
+   "narration": {
+    "cue_id": "E35_094",
+    "cue_ids": [
+     "E35_094"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.3
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "A DIFFERENT COUNTRY",
+     "subline": "SEATTLE RALLY \u00b7 2013",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 7.34
+    }
+   },
+   "asset_id": "e35-protest",
+   "asset": {
+    "file": "e35-protest.jpg"
+   },
+   "credit": "Djembayz",
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E35_46",
+   "start": 531.04,
+   "end": 538.17,
+   "duration_s": 7.13,
+   "narration": {
+    "cue_id": "E35_095",
+    "cue_ids": [
+     "E35_095",
+     "E35_096"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "The first check was easy to pay. Keeping the promise, in full, is the harder arithmetic.",
+     "zone": "lower",
+     "reveal": [
+      0.117,
+      0.52
+     ],
+     "out": 7.13
+    },
+    "attribution": {
+     "text": "TIME AND LEDGER",
+     "reveal": [
+      0.117,
+      0.52
+     ],
+     "out": 7.13
+    }
+   }
+  },
+  {
+   "shot_id": "E35_47",
+   "start": 538.17,
+   "end": 543.17,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "ENRON",
+     "subline": "TIME AND LEDGER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.0
+    }
+   },
+   "asset_id": null
+  }
+ ]
+}

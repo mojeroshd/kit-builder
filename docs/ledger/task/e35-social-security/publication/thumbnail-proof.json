@@ -1,0 +1,23 @@
+{
+ "schema": "timeledger.thumbnail-proof.v1",
+ "producer": "thumbnail_contract.py proof",
+ "image_file": "thumbnail.jpg",
+ "image_sha256": "5466e2dafee6d37bcce6a258b429ef27fda175e68155850bb9bdae268237561c",
+ "format": "JPEG",
+ "width": 1280,
+ "height": 720,
+ "bytes": 170866,
+ "prompt": "YouTube Thumbnail (interim): typeset '$24 -> $22,888' over pool image runtime/e35/assets/e35-signing.jpg, FDR signing the Social Security Act 14 Aug 1935, public domain, Frances Perkins behind him; not a Flow generation, no stand-in for Ida May Fuller",
+ "title": "She Paid $24 Into Social Security. It Paid Her for 35 Years.",
+ "thumbnail_text": "$24 \u2192 $22,888",
+ "mobile_previews": {
+  "320x180": {
+   "file": "thumbnail-preview-320x180.png",
+   "sha256": "c1721959521c30f5351a34c985d6b62a14f61358cf000e3e871b3fbfe3045f71"
+  },
+  "160x90": {
+   "file": "thumbnail-preview-160x90.png",
+   "sha256": "bef4ba3c02102e3af7ba1cb9a1a4d650a187b977d3933365c936afcf256ead16"
+  }
+ }
+}
