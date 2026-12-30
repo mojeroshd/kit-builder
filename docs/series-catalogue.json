@@ -1,5 +1,5 @@
 {
- "in_production": {},
+ "in_production": null,
  "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed \u2014 that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the \u0634\u0648\u0631\u0627 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
   {
