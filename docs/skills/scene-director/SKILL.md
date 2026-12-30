@@ -39,15 +39,26 @@ film (frames + timing), before owner viewing.
 7. **Juxtaposition meaning.** Adjacent shots must argue: claim ->
    document, price -> payer, secrecy -> grouped table -> breakout.
    If a shot could move unchanged into another episode, cut it.
-8. **Real base, motion layered.** Period photo/document/person/place
-   is the base for the majority of runtime; diagrams/charts only for
-   mechanism/numbers/comparisons; floating icons and decorative
-   stock banned; present-day imagery only for present-day lines.
+8. **Coded visuals lead, hero photos punctuate** (owner 2026-12-30,
+   from Episode 38). Target about 65-70% coded visuals (charts,
+   maps, counting numbers, diagrams, typeset quotes, the living
+   ledger) and 30-35% hero archival photos; PhotoCard/PhotoFull at
+   most 40% of non-EndCard shots (validator), each hero photo a
+   continuous-tone scan (>=1200 px wide, >=32 gray levels, >=15%
+   midtones). Documents appear as the typeset verbatim line with a
+   small scan chip (QuoteCard `props.scan_chip`), never full-frame.
+   A new visual event at least every 6.0 s (cut or in-shot beat), and
+   the film opens on an animated outcome/tension event with the next
+   event before 5.0 s. Floating icons and decorative stock banned;
+   present-day imagery only for present-day lines. (Episodes 21-37:
+   period photo/document base for the majority of runtime.)
 
 ## Gate (deliberate violation must block)
 Director checklist in production line: chapters declared, seam beat
 present, hero holds listed, transition vocabulary respected,
-asset-backed runtime share >=55%, same-template run <=3. A shotlist
+asset-backed runtime share >=55% (Episodes 21-37 only; retired from
+Episode 38 for the 40% photo cap and the 6.0 s pacing gate),
+same-template run <=3. A shotlist
 without a director pass does not seal scene_sample.
 
 Prior art: documentary editing practice — split edits (J/L) hide

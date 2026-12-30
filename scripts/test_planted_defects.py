@@ -861,6 +861,8 @@ class ProducerDefects(unittest.TestCase):
         self.assertTrue(any("FAIL" in p for p in problems))
 
     def test_thumbnail_proof_prompt_and_vertical_refuse(self):
+        hook = {"anchor": "Fort Knox",
+                "focal_bbox": [0.1, 0.1, 0.8, 0.8]}
         with tempfile.TemporaryDirectory() as td:
             from PIL import Image
             vertical = Path(td) / "v.png"
@@ -868,15 +870,16 @@ class ProducerDefects(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "16:9|below"):
                 TC.build_proof(vertical,
                                "YouTube Thumbnail, gold coins",
-                               "A title")
+                               "Fort Knox: 1974 Audit", **hook)
             good = Path(td) / "g.png"
             Image.new("RGB", (1280, 720), "red").save(good)
             with self.assertRaisesRegex(ValueError,
                                         "YouTube Thumbnail"):
                 TC.build_proof(good, "gold coins falling",
-                               "A title")
+                               "Fort Knox: 1974 Audit", **hook)
             proof = TC.build_proof(
-                good, "YouTube Thumbnail, gold coins", "A title")
+                good, "YouTube Thumbnail, gold coins",
+                "Fort Knox: 1974 Audit", **hook)
             self.assertEqual(
                 TC.validate_proof(proof, good.read_bytes()), [])
             self.assertTrue(TC.validate_proof(
