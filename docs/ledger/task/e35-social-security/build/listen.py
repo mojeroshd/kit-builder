@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Groq whisper-large-v3 word timestamps for E35 parts."""
-import json, os, pathlib, subprocess, urllib.request, uuid
+import json, os, pathlib, subprocess, sys, urllib.request, uuid
 for line in (pathlib.Path.home()/"workspace/studio-work/.kit-builder-secrets/api-keys.env").read_text().splitlines():
     if "=" in line:
         k,v=line.split("=",1); os.environ.setdefault(k.strip(),v.strip())
 V=pathlib.Path.home()/"workspace/studio-work/kit-wt-e35/runtime/e35/voice"
-for part in (1,2):
+for part in ([int(sys.argv[1])] if len(sys.argv)>1 else (1,2)):
     wav=V/"candidates"/f"P{part}.wav"
     mp3=wav.with_suffix(".asr.mp3")
     subprocess.run(["ffmpeg","-y","-v","error","-i",str(wav),"-ac","1","-ar","16000","-b:a","64k",str(mp3)],check=True)

@@ -14,11 +14,11 @@ Ida May Fuller was a legal secretary from Ludlow, Vermont. She retired in Novemb
 
 [CUE: check number 00-000-001, January 31, 1940, $22.54 — document close-up]
 
-Her claim happened to be first on the first certification list sent to the Treasury. So the first recurring monthly Social Security check, check number zero zero, zero zero zero, zero zero one, was issued to Ida May Fuller on January the thirty-first, nineteen forty. It was for twenty-two dollars and fifty-four cents.
+Her claim happened to be first on the first certification list sent to the Treasury. So the first recurring monthly Social Security check, check number double-zero, triple-zero, zero-zero-one, was issued to Ida May Fuller on January the thirty-first, nineteen forty. It was for twenty-two dollars and fifty-four cents.
 
 [CUE: ledger compare — $24.75 in, $22.54 first check]
 
-That first check nearly repaid everything she herself had paid in. Over three years, on two thousand four hundred seventy-five dollars of covered wages, her payroll tax came to twenty-four dollars and seventy-five cents. Her employer paid a matching share, but her own share was smaller than one month of the benefit she was about to receive. And that check was not the end. It was the beginning.
+That first check nearly repaid everything she herself had paid in. Over three years, on two thousand four hundred seventy-five dollars of covered wages, her payroll tax came to twenty-four dollars and seventy-five cents. Her employer paid a matching share, but her own share was larger than one month of the benefit she was about to receive. And that check was not the end. It was the beginning.
 
 [CUE: timeline back — Social Security Act, August 14, 1935]
 

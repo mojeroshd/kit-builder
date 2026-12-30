@@ -24,13 +24,13 @@
    "hold_s": 1.42
   }
  },
- "timing_status": "master 538.17s; seam 266.8-268.22s; silent EndCard after last spoken word",
+ "timing_status": "master 546.43s; seam 275.06-276.48s; silent EndCard after last spoken word",
  "shots": [
   {
    "shot_id": "E35_01",
    "start": 0.0,
-   "end": 13.78,
-   "duration_s": 13.78,
+   "end": 13.16,
+   "duration_s": 13.16,
    "narration": {
     "cue_id": "E35_001",
     "cue_ids": [
@@ -43,22 +43,22 @@
      "text": "$24.75",
      "claim": "C01",
      "reveal": [
-      6.64,
-      6.84
+      6.44,
+      6.64
      ],
-     "out": 13.78,
+     "out": 13.16,
      "sync": {
       "cue": "E35_001",
       "word": "just"
      }
     },
     "label": {
-     "text": "CHECKS FOR 35 YEARS \u00b7 PAID IN",
+     "text": "PAID IN \u00b7 CHECKS FOR 35 YEARS",
      "reveal": [
-      9.78,
-      9.98
+      9.48,
+      9.68
      ],
-     "out": 13.78
+     "out": 13.16
     },
     "focal": {
      "x": 0.5,
@@ -81,9 +81,9 @@
   },
   {
    "shot_id": "E35_02",
-   "start": 13.78,
-   "end": 23.86,
-   "duration_s": 10.08,
+   "start": 13.16,
+   "end": 23.3,
+   "duration_s": 10.14,
    "narration": {
     "cue_id": "E35_002",
     "cue_ids": [
@@ -112,7 +112,7 @@
       0.1,
       0.8
      ],
-     "out": 10.08
+     "out": 10.14
     },
     "camera_path": {
      "keys": [
@@ -123,13 +123,13 @@
        "y": 0
       },
       {
-       "at": 6.05,
+       "at": 6.08,
        "scale": 1.18,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 9.98,
+       "at": 10.04,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -145,9 +145,9 @@
   },
   {
    "shot_id": "E35_03",
-   "start": 23.86,
-   "end": 36.2,
-   "duration_s": 12.34,
+   "start": 23.3,
+   "end": 35.94,
+   "duration_s": 12.64,
    "narration": {
     "cue_id": "E35_004",
     "cue_ids": [
@@ -177,7 +177,7 @@
       0.1,
       0.8
      ],
-     "out": 12.34
+     "out": 12.64
     }
    },
    "asset_id": "e35-switchboard",
@@ -188,9 +188,9 @@
   },
   {
    "shot_id": "E35_04",
-   "start": 36.2,
-   "end": 53.82,
-   "duration_s": 17.62,
+   "start": 35.94,
+   "end": 52.14,
+   "duration_s": 16.2,
    "narration": {
     "cue_id": "E35_007",
     "cue_ids": [
@@ -213,7 +213,7 @@
       0.05,
       0.5
      ],
-     "out": 17.62,
+     "out": 16.2,
      "headline": true
     },
     "focal": {
@@ -243,40 +243,40 @@
       }
      ],
      "steps": [
-      1.04,
-      8.3,
-      14.76
+      1.02,
+      8.22,
+      13.38
      ],
      "step_anchors": [
       {
        "cue": "E35_007",
        "word": "first",
-       "onset_s": 1.04
+       "onset_s": 1.02
       },
       {
        "cue": "E35_008",
        "word": "number",
-       "onset_s": 8.3
+       "onset_s": 8.22
       },
       {
        "cue": "E35_008",
        "word": "January",
-       "onset_s": 14.76
+       "onset_s": 13.38
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 8.3
+       "at": 8.22
       },
       {
        "from": 1,
        "to": 2,
-       "at": 14.76
+       "at": 13.38
       }
      ],
-     "out": 17.62
+     "out": 16.2
     }
    },
    "asset_id": "e35-early-accounting",
@@ -287,9 +287,9 @@
   },
   {
    "shot_id": "E35_05",
-   "start": 53.82,
-   "end": 62.64,
-   "duration_s": 8.82,
+   "start": 52.14,
+   "end": 60.0,
+   "duration_s": 7.86,
    "narration": {
     "cue_id": "E35_009",
     "cue_ids": [
@@ -305,16 +305,16 @@
       0.1,
       0.4
      ],
-     "out": 8.82
+     "out": 7.86
     },
     "value": {
      "text": "$22.54",
      "claim": "C03",
      "reveal": [
-      0.26,
-      0.46
+      0.24,
+      0.44
      ],
-     "out": 8.82,
+     "out": 7.86,
      "sync": {
       "cue": "E35_009",
       "word": "for"
@@ -323,10 +323,10 @@
     "label": {
      "text": "FIRST MONTHLY CHECK \u00b7 31 JAN 1940",
      "reveal": [
-      3.78,
-      3.98
+      3.6,
+      3.8
      ],
-     "out": 8.82
+     "out": 7.86
     },
     "focal": {
      "x": 0.5,
@@ -344,9 +344,9 @@
   },
   {
    "shot_id": "E35_06",
-   "start": 62.64,
-   "end": 77.93,
-   "duration_s": 15.29,
+   "start": 60.0,
+   "end": 74.33,
+   "duration_s": 14.33,
    "narration": {
     "cue_id": "E35_011",
     "cue_ids": [
@@ -373,7 +373,7 @@
       0.1,
       0.8
      ],
-     "out": 15.29
+     "out": 14.33
     },
     "source": "SSA Historian Research Note #3",
     "title": {
@@ -382,15 +382,15 @@
       0.1,
       0.4
      ],
-     "out": 15.29
+     "out": 14.33
     }
    }
   },
   {
    "shot_id": "E35_07",
-   "start": 77.93,
-   "end": 85.07,
-   "duration_s": 7.14,
+   "start": 74.33,
+   "end": 82.35,
+   "duration_s": 8.02,
    "narration": {
     "cue_id": "E35_013",
     "cue_ids": [
@@ -419,7 +419,7 @@
       0.8,
       1.1
      ],
-     "out": 7.14
+     "out": 8.02
     },
     "parallax": {
      "layers": [
@@ -449,9 +449,9 @@
   },
   {
    "shot_id": "E35_08",
-   "start": 85.07,
-   "end": 93.37,
-   "duration_s": 8.3,
+   "start": 82.35,
+   "end": 90.59,
+   "duration_s": 8.24,
    "narration": {
     "cue_id": "E35_016",
     "cue_ids": [
@@ -473,7 +473,7 @@
       0.05,
       0.5
      ],
-     "out": 8.3,
+     "out": 8.24,
      "headline": true
     },
     "focal": {
@@ -503,40 +503,40 @@
       }
      ],
      "steps": [
-      0.118,
-      3.518,
-      5.458
+      0.083,
+      3.523,
+      5.623
      ],
      "step_anchors": [
       {
        "cue": "E35_016",
        "word": "August",
-       "onset_s": 0.118
+       "onset_s": 0.083
       },
       {
        "cue": "E35_016",
        "word": "Depression",
-       "onset_s": 3.518
+       "onset_s": 3.523
       },
       {
        "cue": "E35_016",
        "word": "signed",
-       "onset_s": 5.458
+       "onset_s": 5.623
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 3.518
+       "at": 3.523
       },
       {
        "from": 1,
        "to": 2,
-       "at": 5.458
+       "at": 5.623
       }
      ],
-     "out": 8.3
+     "out": 8.24
     },
     "band_none": "Act title page is dimmed backdrop only; Sec.804 passage is highlighted in E35_10 DocPage"
    },
@@ -548,9 +548,9 @@
   },
   {
    "shot_id": "E35_09",
-   "start": 93.37,
-   "end": 103.69,
-   "duration_s": 10.32,
+   "start": 90.59,
+   "end": 101.47,
+   "duration_s": 10.88,
    "narration": {
     "cue_id": "E35_017",
     "cue_ids": [
@@ -561,8 +561,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.35
+     "x": 0.62,
+     "y": 0.22
     },
     "camera": {
      "scaleFrom": 1.1,
@@ -574,25 +574,25 @@
     },
     "card": {
      "title": "NOT A SAVINGS ACCOUNT",
-     "subline": "SOCIAL INSURANCE \u00b7 PAYROLL TAX",
+     "subline": "EDWIN WITTE \u00b7 JANUARY 1935",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 10.32
+     "out": 10.88
     }
    },
-   "asset_id": "e35-card-1961",
+   "asset_id": "e35-witte",
    "asset": {
-    "file": "e35-card-1961.jpg"
+    "file": "e35-witte.jpg"
    },
-   "credit": "N Giovannucci"
+   "credit": "Unknown author"
   },
   {
    "shot_id": "E35_10",
-   "start": 103.69,
-   "end": 115.19,
-   "duration_s": 11.5,
+   "start": 101.47,
+   "end": 113.45,
+   "duration_s": 11.98,
    "narration": {
     "cue_id": "E35_019",
     "cue_ids": [
@@ -608,7 +608,7 @@
       0.1,
       0.5
      ],
-     "out": 11.5
+     "out": 11.98
     },
     "camera_move": "push-in",
     "focus": {
@@ -667,9 +667,9 @@
   },
   {
    "shot_id": "E35_11",
-   "start": 115.19,
-   "end": 128.33,
-   "duration_s": 13.14,
+   "start": 113.45,
+   "end": 128.43,
+   "duration_s": 14.98,
    "narration": {
     "cue_id": "E35_021",
     "cue_ids": [
@@ -677,117 +677,42 @@
      "E35_022"
     ]
    },
-   "template": "TimelineChart2",
+   "template": "PhotoCard",
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.35
+     "y": 0.34
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
-    "chart": {
-     "axis": {
-      "from": 1937,
-      "to": 1943
-     },
-     "events": [
-      {
-       "from": "1941-07",
-       "to": "1942",
-       "label": "MONTHLY BENEFITS",
-       "cue": "E35_021",
-       "anchor": "monthly retirement benefits",
-       "anchor_onset_s": 0.778,
-       "sync": {
-        "cue": "E35_021",
-        "word": "monthly retirement benefits",
-        "onset_s": 0.778
-       },
-       "reveal": [
-        0.778,
-        2.38
-       ]
-      },
-      {
-       "from": "1942",
-       "to": "1942-07",
-       "label": "SCHEDULED TO BEGIN",
-       "cue": "E35_021",
-       "anchor": "scheduled to begin",
-       "anchor_onset_s": 2.418,
-       "sync": {
-        "cue": "E35_021",
-        "word": "scheduled to begin",
-        "onset_s": 2.418
-       },
-       "reveal": [
-        2.418,
-        4.02
-       ]
-      },
-      {
-       "from": "1937",
-       "to": "1939",
-       "label": "LUMP SUMS PAID",
-       "cue": "E35_022",
-       "anchor": "paid one-time lump sums",
-       "anchor_onset_s": 6.598,
-       "sync": {
-        "cue": "E35_022",
-        "word": "paid one-time lump sums",
-        "onset_s": 6.598
-       },
-       "reveal": [
-        6.598,
-        8.2
-       ]
-      },
-      {
-       "from": "1940",
-       "to": "1940-07",
-       "label": "FIRST BENEFICIARY",
-       "cue": "E35_022",
-       "anchor": "beneficiary, not the first person",
-       "anchor_onset_s": 10.278,
-       "sync": {
-        "cue": "E35_022",
-        "word": "beneficiary, not the first person",
-        "onset_s": 10.278
-       },
-       "reveal": [
-        10.278,
-        11.88
-       ]
-      }
-     ],
+    "card": {
+     "title": "TAXES FIRST, BENEFITS LATER",
+     "subline": "1% + 1% \u00b7 FIRST $3,000 OF WAGES",
+     "claim": "C07",
      "reveal": [
       0.1,
-      3.0
+      0.8
      ],
-     "out": 13.14
-    },
-    "source": "SSA history",
-    "title": {
-     "text": "TAXES FIRST, BENEFITS LATER",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 13.14
+     "out": 14.98
     }
-   }
+   },
+   "asset_id": "e35-perkins",
+   "asset": {
+    "file": "e35-perkins.jpg"
+   },
+   "credit": "Harris & Ewing"
   },
   {
    "shot_id": "E35_12",
-   "start": 128.33,
-   "end": 143.78,
-   "duration_s": 15.45,
+   "start": 128.43,
+   "end": 144.13,
+   "duration_s": 15.7,
    "narration": {
     "cue_id": "E35_023",
     "cue_ids": [
@@ -816,7 +741,7 @@
       0.1,
       0.8
      ],
-     "out": 15.45
+     "out": 15.7
     }
    },
    "asset_id": "e35-capitol-1936",
@@ -827,9 +752,9 @@
   },
   {
    "shot_id": "E35_13",
-   "start": 143.78,
-   "end": 152.04,
-   "duration_s": 8.26,
+   "start": 144.13,
+   "end": 153.35,
+   "duration_s": 9.22,
    "narration": {
     "cue_id": "E35_025",
     "cue_ids": [
@@ -858,7 +783,7 @@
       0.1,
       0.8
      ],
-     "out": 8.26
+     "out": 9.22
     }
    },
    "asset_id": "e35-oldage-man",
@@ -869,9 +794,9 @@
   },
   {
    "shot_id": "E35_14",
-   "start": 152.04,
-   "end": 169.68,
-   "duration_s": 17.64,
+   "start": 153.35,
+   "end": 172.23,
+   "duration_s": 18.88,
    "narration": {
     "cue_id": "E35_027",
     "cue_ids": [
@@ -888,16 +813,16 @@
       0.1,
       0.4
      ],
-     "out": 17.64
+     "out": 18.88
     },
     "value": {
      "text": "159.4",
      "claim": "C11",
      "reveal": [
-      8.177,
-      8.38
+      8.717,
+      8.92
      ],
-     "out": 17.64,
+     "out": 18.88,
      "sync": {
       "cue": "E35_028",
       "word": "roughly"
@@ -906,10 +831,10 @@
     "label": {
      "text": "ROUGHLY 159.4 PER BENEFICIARY \u00b7 1940",
      "reveal": [
-      8.177,
-      8.38
+      8.717,
+      8.92
      ],
-     "out": 17.64
+     "out": 18.88
     },
     "focal": {
      "x": 0.5,
@@ -927,9 +852,9 @@
   },
   {
    "shot_id": "E35_15",
-   "start": 169.68,
-   "end": 177.56,
-   "duration_s": 7.88,
+   "start": 172.23,
+   "end": 181.65,
+   "duration_s": 9.42,
    "narration": {
     "cue_id": "E35_030",
     "cue_ids": [
@@ -958,7 +883,7 @@
       0.1,
       0.8
      ],
-     "out": 7.88
+     "out": 9.42
     }
    },
    "asset_id": "e35-coal-miner",
@@ -969,9 +894,9 @@
   },
   {
    "shot_id": "E35_16",
-   "start": 177.56,
-   "end": 187.4,
-   "duration_s": 9.84,
+   "start": 181.65,
+   "end": 191.83,
+   "duration_s": 10.18,
    "narration": {
     "cue_id": "E35_032",
     "cue_ids": [
@@ -1001,7 +926,7 @@
       0.1,
       0.8
      ],
-     "out": 9.84
+     "out": 10.18
     }
    },
    "asset_id": "e35-cardpunching",
@@ -1012,9 +937,9 @@
   },
   {
    "shot_id": "E35_17",
-   "start": 187.4,
-   "end": 199.2,
-   "duration_s": 11.8,
+   "start": 191.83,
+   "end": 205.13,
+   "duration_s": 13.3,
    "narration": {
     "cue_id": "E35_035",
     "cue_ids": [
@@ -1043,7 +968,7 @@
       0.1,
       0.8
      ],
-     "out": 11.8
+     "out": 13.3
     }
    },
    "asset_id": "e35-winant",
@@ -1054,9 +979,9 @@
   },
   {
    "shot_id": "E35_18",
-   "start": 199.2,
-   "end": 209.41,
-   "duration_s": 10.21,
+   "start": 205.13,
+   "end": 215.84,
+   "duration_s": 10.71,
    "narration": {
     "cue_id": "E35_037",
     "cue_ids": [
@@ -1084,7 +1009,7 @@
       0.1,
       0.5
      ],
-     "out": 10.21
+     "out": 10.71
     }
    },
    "asset_id": "e35-old-couple-porch",
@@ -1095,9 +1020,9 @@
   },
   {
    "shot_id": "E35_19",
-   "start": 209.41,
-   "end": 222.69,
-   "duration_s": 13.28,
+   "start": 215.84,
+   "end": 230.0,
+   "duration_s": 14.16,
    "narration": {
     "cue_id": "E35_039",
     "cue_ids": [
@@ -1109,8 +1034,8 @@
    "template": "PhotoCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.47,
+     "y": 0.36
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1122,25 +1047,25 @@
     },
     "card": {
      "title": "SOME COLLECT FOR DECADES",
-     "subline": "RETIRED COUPLE \u00b7 LISBON, 2011",
+     "subline": "RETIRED MINER \u00b7 WEST VIRGINIA, 1974",
      "reveal": [
       0.1,
       0.8
      ],
-     "out": 13.28
+     "out": 14.16
     }
    },
-   "asset_id": "e35-elderly-reading",
+   "asset_id": "e35-retired-miner",
    "asset": {
-    "file": "e35-elderly-reading.jpg"
+    "file": "e35-retired-miner.jpg"
    },
-   "credit": "Pedro Ribeiro Sim\u00f5es from Lisboa"
+   "credit": "Jack Corn"
   },
   {
    "shot_id": "E35_20",
-   "start": 222.69,
-   "end": 236.32,
-   "duration_s": 13.63,
+   "start": 230.0,
+   "end": 242.8,
+   "duration_s": 12.8,
    "narration": {
     "cue_id": "E35_042",
     "cue_ids": [
@@ -1170,7 +1095,7 @@
       0.1,
       0.8
      ],
-     "out": 13.63
+     "out": 12.8
     }
    },
    "asset_id": "e35-oldage-couple",
@@ -1181,9 +1106,9 @@
   },
   {
    "shot_id": "E35_21",
-   "start": 236.32,
-   "end": 257.38,
-   "duration_s": 21.06,
+   "start": 242.8,
+   "end": 265.06,
+   "duration_s": 22.26,
    "narration": {
     "cue_id": "E35_045",
     "cue_ids": [
@@ -1203,7 +1128,7 @@
      },
      "steps": [
       {
-       "label": "COLLECTED",
+       "label": "THE REST",
        "value": 22864.17,
        "valueText": "$22,864.17",
        "claim": "C31"
@@ -1219,24 +1144,24 @@
       0.1,
       4.5
      ],
-     "out": 21.06
+     "out": 22.26
     },
     "source": "SSA Historian Research Note #3",
     "title": {
-     "text": "PAID IN vs COLLECTED",
+     "text": "PAID IN vs LIFETIME COLLECTED",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 21.06
+     "out": 22.26
     }
    }
   },
   {
    "shot_id": "E35_22",
-   "start": 257.38,
-   "end": 268.22,
-   "duration_s": 10.84,
+   "start": 265.06,
+   "end": 276.48,
+   "duration_s": 11.42,
    "narration": {
     "cue_id": "E35_048",
     "cue_ids": [
@@ -1262,18 +1187,18 @@
      "text": "It was not a trick, and it was not an investment return.",
      "zone": "lower",
      "reveal": [
-      0.625,
-      1.02
+      0.46,
+      0.86
      ],
-     "out": 10.84
+     "out": 11.42
     },
     "attribution": {
      "text": "A YOUNG PAY-AS-YOU-GO SYSTEM",
      "reveal": [
-      0.625,
-      1.02
+      0.46,
+      0.86
      ],
-     "out": 10.84
+     "out": 11.42
     }
    },
    "asset_id": "e35-homeless-family",
@@ -1284,8 +1209,8 @@
   },
   {
    "shot_id": "E35_23",
-   "start": 268.22,
-   "end": 285.6,
+   "start": 276.48,
+   "end": 293.86,
    "duration_s": 17.38,
    "narration": {
     "cue_id": "E35_050",
@@ -1379,8 +1304,8 @@
   },
   {
    "shot_id": "E35_24",
-   "start": 285.6,
-   "end": 296.5,
+   "start": 293.86,
+   "end": 304.76,
    "duration_s": 10.9,
    "narration": {
     "cue_id": "E35_053",
@@ -1426,8 +1351,8 @@
   },
   {
    "shot_id": "E35_25",
-   "start": 296.5,
-   "end": 313.38,
+   "start": 304.76,
+   "end": 321.64,
    "duration_s": 16.88,
    "narration": {
     "cue_id": "E35_055",
@@ -1483,8 +1408,8 @@
   },
   {
    "shot_id": "E35_26",
-   "start": 313.38,
-   "end": 323.76,
+   "start": 321.64,
+   "end": 332.02,
    "duration_s": 10.38,
    "narration": {
     "cue_id": "E35_058",
@@ -1526,8 +1451,8 @@
   },
   {
    "shot_id": "E35_27",
-   "start": 323.76,
-   "end": 339.49,
+   "start": 332.02,
+   "end": 347.75,
    "duration_s": 15.73,
    "narration": {
     "cue_id": "E35_061",
@@ -1570,8 +1495,8 @@
   },
   {
    "shot_id": "E35_28",
-   "start": 339.49,
-   "end": 350.67,
+   "start": 347.75,
+   "end": 358.93,
    "duration_s": 11.18,
    "narration": {
     "cue_id": "E35_063",
@@ -1583,7 +1508,7 @@
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "AVERAGE RETIRED-WORKER BENEFIT / MONTH",
+     "text": "NOV 2026 \u00b7 AVERAGE BENEFIT / MONTH",
      "reveal": [
       0.1,
       0.4
@@ -1594,17 +1519,17 @@
      "text": "$2,093.06",
      "claim": "C19",
      "reveal": [
-      1.896,
-      2.1
+      6.136,
+      6.34
      ],
      "out": 11.18,
      "sync": {
-      "cue": "E35_063",
-      "word": "beneficiary"
+      "cue": "E35_064",
+      "word": "average"
      }
     },
     "label": {
-     "text": "AVERAGE RETIRED-WORKER BENEFIT / MONTH",
+     "text": "NOV 2026 \u00b7 AVERAGE BENEFIT / MONTH",
      "reveal": [
       6.136,
       6.34
@@ -1627,8 +1552,8 @@
   },
   {
    "shot_id": "E35_29",
-   "start": 350.67,
-   "end": 360.91,
+   "start": 358.93,
+   "end": 369.17,
    "duration_s": 10.24,
    "narration": {
     "cue_id": "E35_065",
@@ -1637,54 +1562,42 @@
      "E35_066"
     ]
    },
-   "template": "MoneyFlow2",
+   "template": "AreaCompare",
    "props": {
-    "flow": {
-     "sources": [
-      {
-       "label": "WORKER",
-       "value": 6.2,
-       "valueText": "6.2%",
-       "claim": "C20"
-      },
-      {
-       "label": "EMPLOYER",
-       "value": 6.2,
-       "valueText": "6.2%",
-       "claim": "C20"
-      }
-     ],
-     "target": {
-      "label": "COMBINED",
-      "value": 12.4,
-      "valueText": "12.4%",
+    "chart": {
+     "before": {
+      "label": "WORKER",
+      "value": 6.2,
+      "valueText": "6.2%",
+      "claim": "C20"
+     },
+     "after": {
+      "label": "EMPLOYER",
+      "value": 6.2,
+      "valueText": "6.2%",
       "claim": "C20"
      },
      "reveal": [
       0.1,
-      4.5
+      0.8
      ],
      "out": 10.24
     },
     "source": "SSA Trustees Report 2026",
     "title": {
-     "text": "PAYROLL TAX TODAY",
+     "text": "PAYROLL TAX TODAY \u00b7 12.4% COMBINED",
      "reveal": [
       0.1,
       0.4
      ],
      "out": 10.24
     }
-   },
-   "asset_id": "e35-card-poster",
-   "asset": {
-    "file": "e35-card-poster.jpg"
    }
   },
   {
    "shot_id": "E35_30",
-   "start": 360.91,
-   "end": 371.89,
+   "start": 369.17,
+   "end": 380.15,
    "duration_s": 10.98,
    "narration": {
     "cue_id": "E35_067",
@@ -1740,8 +1653,8 @@
   },
   {
    "shot_id": "E35_31",
-   "start": 371.89,
-   "end": 381.91,
+   "start": 380.15,
+   "end": 390.17,
    "duration_s": 10.02,
    "narration": {
     "cue_id": "E35_069",
@@ -1781,8 +1694,8 @@
   },
   {
    "shot_id": "E35_32",
-   "start": 381.91,
-   "end": 396.35,
+   "start": 390.17,
+   "end": 404.61,
    "duration_s": 14.44,
    "narration": {
     "cue_id": "E35_070",
@@ -1794,7 +1707,7 @@
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "RESERVES HELD \u00b7 END OF 2025",
+     "text": "TRILLION \u00b7 RESERVES END OF 2025",
      "reveal": [
       0.1,
       0.4
@@ -1805,17 +1718,17 @@
      "text": "$2.56",
      "claim": "C22",
      "reveal": [
-      0.156,
-      0.36
+      3.956,
+      4.16
      ],
      "out": 14.44,
      "sync": {
       "cue": "E35_070",
-      "word": "decades"
+      "word": "surplus"
      }
     },
     "label": {
-     "text": "RESERVES HELD \u00b7 END OF 2025",
+     "text": "TRILLION \u00b7 RESERVES END OF 2025",
      "reveal": [
       5.016,
       5.22
@@ -1838,8 +1751,8 @@
   },
   {
    "shot_id": "E35_33",
-   "start": 396.35,
-   "end": 408.73,
+   "start": 404.61,
+   "end": 416.99,
    "duration_s": 12.38,
    "narration": {
     "cue_id": "E35_072",
@@ -1860,7 +1773,7 @@
      },
      "steps": [
       {
-       "label": "SPENDING",
+       "label": "PAID OUT",
        "value": -1610,
        "valueText": "-$1,610B",
        "claim": "C23"
@@ -1891,8 +1804,8 @@
   },
   {
    "shot_id": "E35_34",
-   "start": 408.73,
-   "end": 422.01,
+   "start": 416.99,
+   "end": 430.27,
    "duration_s": 13.28,
    "narration": {
     "cue_id": "E35_075",
@@ -1938,8 +1851,8 @@
   },
   {
    "shot_id": "E35_35",
-   "start": 422.01,
-   "end": 430.67,
+   "start": 430.27,
+   "end": 438.93,
    "duration_s": 8.66,
    "narration": {
     "cue_id": "E35_077",
@@ -1962,8 +1875,8 @@
        "anchor": "seventy-eight percent of scheduled benefits",
        "anchor_onset_s": 4.32,
        "reveal": [
-        4.32,
-        6.72
+        4.12,
+        6.52
        ]
       }
      ],
@@ -1994,8 +1907,8 @@
   },
   {
    "shot_id": "E35_36",
-   "start": 430.67,
-   "end": 441.89,
+   "start": 438.93,
+   "end": 450.15,
    "duration_s": 11.22,
    "narration": {
     "cue_id": "E35_078",
@@ -2018,7 +1931,7 @@
        "anchor": "eighty-three percent after that",
        "anchor_onset_s": 9.14,
        "reveal": [
-        9.14,
+        8.94,
         11.12
        ]
       }
@@ -2050,8 +1963,8 @@
   },
   {
    "shot_id": "E35_37",
-   "start": 441.89,
-   "end": 447.33,
+   "start": 450.15,
+   "end": 455.59,
    "duration_s": 5.44,
    "narration": {
     "cue_id": "E35_079",
@@ -2091,8 +2004,8 @@
   },
   {
    "shot_id": "E35_38",
-   "start": 447.33,
-   "end": 452.55,
+   "start": 455.59,
+   "end": 460.81,
    "duration_s": 5.22,
    "narration": {
     "cue_id": "E35_080",
@@ -2142,8 +2055,8 @@
   },
   {
    "shot_id": "E35_39",
-   "start": 452.55,
-   "end": 469.16,
+   "start": 460.81,
+   "end": 477.42,
    "duration_s": 16.61,
    "narration": {
     "cue_id": "E35_083",
@@ -2185,8 +2098,8 @@
   },
   {
    "shot_id": "E35_40",
-   "start": 469.16,
-   "end": 481.48,
+   "start": 477.42,
+   "end": 489.74,
    "duration_s": 12.32,
    "narration": {
     "cue_id": "E35_086",
@@ -2230,8 +2143,8 @@
   },
   {
    "shot_id": "E35_41",
-   "start": 481.48,
-   "end": 492.68,
+   "start": 489.74,
+   "end": 500.94,
    "duration_s": 11.2,
    "narration": {
     "cue_id": "E35_088",
@@ -2272,8 +2185,8 @@
   },
   {
    "shot_id": "E35_42",
-   "start": 492.68,
-   "end": 499.22,
+   "start": 500.94,
+   "end": 507.48,
    "duration_s": 6.54,
    "narration": {
     "cue_id": "E35_090",
@@ -2313,8 +2226,8 @@
   },
   {
    "shot_id": "E35_43",
-   "start": 499.22,
-   "end": 512.32,
+   "start": 507.48,
+   "end": 520.58,
    "duration_s": 13.1,
    "narration": {
     "cue_id": "E35_091",
@@ -2358,8 +2271,8 @@
   },
   {
    "shot_id": "E35_44",
-   "start": 512.32,
-   "end": 523.7,
+   "start": 520.58,
+   "end": 531.96,
    "duration_s": 11.38,
    "narration": {
     "cue_id": "E35_093",
@@ -2401,8 +2314,8 @@
   },
   {
    "shot_id": "E35_45",
-   "start": 523.7,
-   "end": 531.04,
+   "start": 531.96,
+   "end": 539.3,
    "duration_s": 7.34,
    "narration": {
     "cue_id": "E35_094",
@@ -2447,8 +2360,8 @@
   },
   {
    "shot_id": "E35_46",
-   "start": 531.04,
-   "end": 538.17,
+   "start": 539.3,
+   "end": 546.43,
    "duration_s": 7.13,
    "narration": {
     "cue_id": "E35_095",
@@ -2492,8 +2405,8 @@
   },
   {
    "shot_id": "E35_47",
-   "start": 538.17,
-   "end": 543.17,
+   "start": 546.43,
+   "end": 551.43,
    "duration_s": 5.0,
    "narration": {
     "cue_ids": []

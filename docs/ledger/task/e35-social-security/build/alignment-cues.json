@@ -1,12 +1,12 @@
 {
  "episode": "E35",
- "master_duration_s": 538.17,
- "master_sha256": "a388cfdf58237fb0aafa26a1155dbf7010277b255a2065e445c5ecb07683b888",
- "narration_wav_sha256": "4c6004ba2bcc888aff009b25bea264660b1cbafde3ae4f2c25de702cd9637a10",
- "last_word_end_s": 536.3,
+ "master_duration_s": 546.43,
+ "master_sha256": "614805277bf9c3127d61a95306dbe1ceb6d0288b9dbd5ca80fdae34fa0049fb8",
+ "narration_wav_sha256": "54f6bb7cb2e00f6f184e27bbc53bc958c24879396aef7aeaad16a32087f546c5",
+ "last_word_end_s": 544.56,
  "seam_s": [
-  266.8,
-  268.22
+  275.06,
+  276.48
  ],
  "cues": [
   {
@@ -14,672 +14,672 @@
    "text": "In 1940, Ida May Fuller got America's first Social Security check \u2014 she had paid in just $24.75, and the checks kept coming for thirty-five years.",
    "part": 1,
    "start": 0.0,
-   "end": 13.78
+   "end": 13.16
   },
   {
    "cue_id": "E35_002",
    "text": "Ida May Fuller was a legal secretary from Ludlow, Vermont.",
    "part": 1,
-   "start": 13.78,
-   "end": 17.16
+   "start": 13.16,
+   "end": 16.7
   },
   {
    "cue_id": "E35_003",
    "text": "She retired in November of nineteen thirty-nine, at sixty-five, and filed her retirement claim on November the fourth.",
    "part": 1,
-   "start": 17.16,
-   "end": 23.86
+   "start": 16.7,
+   "end": 23.3
   },
   {
    "cue_id": "E35_004",
    "text": "She had worked under Social Security for a little less than three years.",
    "part": 1,
-   "start": 23.86,
-   "end": 28.1
+   "start": 23.3,
+   "end": 27.38
   },
   {
    "cue_id": "E35_005",
    "text": "She later said she had not expected anything.",
    "part": 1,
-   "start": 28.1,
-   "end": 30.62
+   "start": 27.38,
+   "end": 30.02
   },
   {
    "cue_id": "E35_006",
    "text": "She only knew she had been paying for something called Social Security, and she wanted to ask about it.",
    "part": 1,
-   "start": 30.62,
-   "end": 36.2
+   "start": 30.02,
+   "end": 35.94
   },
   {
    "cue_id": "E35_007",
    "text": "Her claim happened to be first on the first certification list sent to the Treasury.",
    "part": 1,
-   "start": 36.2,
-   "end": 41.22
+   "start": 35.94,
+   "end": 40.88
   },
   {
    "cue_id": "E35_008",
-   "text": "So the first recurring monthly Social Security check, check number zero zero, zero zero zero, zero zero one, was issued to Ida May Fuller on January the thirty-first, nineteen forty.",
+   "text": "So the first recurring monthly Social Security check, check number double-zero, triple-zero, zero-zero-one, was issued to Ida May Fuller on January the thirty-first, nineteen forty.",
    "part": 1,
-   "start": 41.22,
-   "end": 53.82
+   "start": 40.88,
+   "end": 52.14
   },
   {
    "cue_id": "E35_009",
    "text": "It was for twenty-two dollars and fifty-four cents.",
    "part": 1,
-   "start": 53.82,
-   "end": 57.18
+   "start": 52.14,
+   "end": 55.62
   },
   {
    "cue_id": "E35_010",
    "text": "That first check nearly repaid everything she herself had paid in.",
    "part": 1,
-   "start": 57.18,
-   "end": 62.64
+   "start": 55.62,
+   "end": 60.0
   },
   {
    "cue_id": "E35_011",
    "text": "Over three years, on two thousand four hundred seventy-five dollars of covered wages, her payroll tax came to twenty-four dollars and seventy-five cents.",
    "part": 1,
-   "start": 62.64,
-   "end": 70.77
+   "start": 60.0,
+   "end": 68.14
   },
   {
    "cue_id": "E35_012",
-   "text": "Her employer paid a matching share, but her own share was smaller than one month of the benefit she was about to receive.",
+   "text": "Her employer paid a matching share, but her own share was larger than one month of the benefit she was about to receive.",
    "part": 1,
-   "start": 70.77,
-   "end": 77.93
+   "start": 68.14,
+   "end": 74.33
   },
   {
    "cue_id": "E35_013",
    "text": "And that check was not the end.",
    "part": 1,
-   "start": 77.93,
-   "end": 79.65
+   "start": 74.33,
+   "end": 76.75
   },
   {
    "cue_id": "E35_014",
    "text": "It was the beginning.",
    "part": 1,
-   "start": 79.65,
-   "end": 81.51
+   "start": 76.75,
+   "end": 78.65
   },
   {
    "cue_id": "E35_015",
    "text": "To understand how that was possible, go back five years.",
    "part": 1,
-   "start": 81.51,
-   "end": 85.07
+   "start": 78.65,
+   "end": 82.35
   },
   {
    "cue_id": "E35_016",
    "text": "On August the fourteenth, nineteen thirty-five, in the middle of the Great Depression, President Franklin Roosevelt signed the Social Security Act.",
    "part": 1,
-   "start": 85.07,
-   "end": 93.37
+   "start": 82.35,
+   "end": 90.59
   },
   {
    "cue_id": "E35_017",
    "text": "The new old-age insurance program was not a savings account with your name on it.",
    "part": 1,
-   "start": 93.37,
-   "end": 97.41
+   "start": 90.59,
+   "end": 94.79
   },
   {
    "cue_id": "E35_018",
    "text": "It was social insurance, financed by a payroll tax, and built to pay a monthly income when work stopped.",
    "part": 1,
-   "start": 97.41,
-   "end": 103.69
+   "start": 94.79,
+   "end": 101.47
   },
   {
    "cue_id": "E35_019",
    "text": "The taxes began in January of nineteen thirty-seven.",
    "part": 1,
-   "start": 103.69,
-   "end": 106.95
+   "start": 101.47,
+   "end": 104.77
   },
   {
    "cue_id": "E35_020",
    "text": "Workers paid one percent of wages, employers paid another one percent, and the tax applied only to the first three thousand dollars a worker earned in a year.",
    "part": 1,
-   "start": 106.95,
-   "end": 115.19
+   "start": 104.77,
+   "end": 113.45
   },
   {
    "cue_id": "E35_021",
    "text": "At first, monthly retirement benefits were not scheduled to begin until nineteen forty-two.",
    "part": 1,
-   "start": 115.19,
-   "end": 120.09
+   "start": 113.45,
+   "end": 118.01
   },
   {
    "cue_id": "E35_022",
    "text": "In the meantime, the program paid one-time lump sums, which is why Fuller was the first monthly beneficiary, not the first person ever paid.",
    "part": 1,
-   "start": 120.09,
-   "end": 128.33
+   "start": 118.01,
+   "end": 128.43
   },
   {
    "cue_id": "E35_023",
    "text": "Then Congress changed the design before it fully began.",
    "part": 1,
-   "start": 128.33,
-   "end": 131.79
+   "start": 128.43,
+   "end": 131.57
   },
   {
    "cue_id": "E35_024",
    "text": "The amendments of nineteen thirty-nine moved monthly benefits forward from nineteen forty-two to nineteen forty, added benefits for dependents, and replaced one-time death payments with monthly survivors benefits.",
    "part": 1,
-   "start": 131.79,
-   "end": 143.78
+   "start": 131.57,
+   "end": 144.13
   },
   {
    "cue_id": "E35_025",
    "text": "That single change put Ida May Fuller at the front of the line in January of nineteen forty.",
    "part": 1,
-   "start": 143.78,
-   "end": 148.06
+   "start": 144.13,
+   "end": 150.15
   },
   {
    "cue_id": "E35_026",
    "text": "The arithmetic of that first year was extraordinary.",
    "part": 1,
-   "start": 148.06,
-   "end": 152.04
+   "start": 150.15,
+   "end": 153.35
   },
   {
    "cue_id": "E35_027",
    "text": "In nineteen forty, Social Security counted about thirty-five million covered workers and only about two hundred twenty-two thousand beneficiaries.",
    "part": 1,
-   "start": 152.04,
-   "end": 159.98
+   "start": 153.35,
+   "end": 161.93
   },
   {
    "cue_id": "E35_028",
    "text": "That is roughly one hundred fifty-nine covered workers for every person receiving a monthly benefit.",
    "part": 1,
-   "start": 159.98,
-   "end": 164.92
+   "start": 161.93,
+   "end": 167.45
   },
   {
    "cue_id": "E35_029",
    "text": "The ratio is only approximately comparable with later years, because the program had just started.",
    "part": 1,
-   "start": 164.92,
-   "end": 169.68
+   "start": 167.45,
+   "end": 172.23
   },
   {
    "cue_id": "E35_030",
    "text": "But the direction is unmistakable.",
    "part": 1,
-   "start": 169.68,
-   "end": 171.82
+   "start": 172.23,
+   "end": 175.17
   },
   {
    "cue_id": "E35_031",
    "text": "A very large working population was paying in, and a very small retired population was drawing out.",
    "part": 1,
-   "start": 171.82,
-   "end": 177.56
+   "start": 175.17,
+   "end": 181.65
   },
   {
    "cue_id": "E35_032",
    "text": "That is the heart of the system.",
    "part": 1,
-   "start": 177.56,
-   "end": 179.78
+   "start": 181.65,
+   "end": 183.81
   },
   {
    "cue_id": "E35_033",
    "text": "Social Security is basically pay-as-you-go.",
    "part": 1,
-   "start": 179.78,
-   "end": 182.46
+   "start": 183.81,
+   "end": 186.09
   },
   {
    "cue_id": "E35_034",
    "text": "The taxes collected from people working today pay the benefits of people receiving checks today.",
    "part": 1,
-   "start": 182.46,
-   "end": 187.4
+   "start": 186.09,
+   "end": 191.83
   },
   {
    "cue_id": "E35_035",
    "text": "Money not needed right away goes into trust funds, held as reserves in United States Treasury securities, to help pay benefits when income falls short.",
    "part": 1,
-   "start": 187.4,
-   "end": 195.42
+   "start": 191.83,
+   "end": 200.79
   },
   {
    "cue_id": "E35_036",
    "text": "Your payroll tax is not stored in a personal account for your own retirement.",
    "part": 1,
-   "start": 195.42,
-   "end": 199.2
+   "start": 200.79,
+   "end": 205.13
   },
   {
    "cue_id": "E35_037",
    "text": "It pays for the generation already retired, on the understanding that the next generation will do the same.",
    "part": 1,
-   "start": 199.2,
-   "end": 204.81
+   "start": 205.13,
+   "end": 211.38
   },
   {
    "cue_id": "E35_038",
    "text": "Think of it as insurance against outliving your income, not as a bank balance.",
    "part": 1,
-   "start": 204.81,
-   "end": 209.41
+   "start": 211.38,
+   "end": 215.84
   },
   {
    "cue_id": "E35_039",
    "text": "Some people will collect for only a few years.",
    "part": 1,
-   "start": 209.41,
-   "end": 211.76
+   "start": 215.84,
+   "end": 218.26
   },
   {
    "cue_id": "E35_040",
    "text": "Some, like Fuller, will collect for decades.",
    "part": 1,
-   "start": 211.76,
-   "end": 214.32
+   "start": 218.26,
+   "end": 221.26
   },
   {
    "cue_id": "E35_041",
    "text": "The system pools that risk across millions of workers, which is why one person's taxes and one person's benefits were never meant to match dollar for dollar.",
    "part": 1,
-   "start": 214.32,
-   "end": 222.69
+   "start": 221.26,
+   "end": 230.0
   },
   {
    "cue_id": "E35_042",
    "text": "Her case looks extreme because she stood at the very start, when almost everyone was paying in and almost no one was yet collecting.",
    "part": 1,
-   "start": 222.69,
-   "end": 230.97
+   "start": 230.0,
+   "end": 237.52
   },
   {
    "cue_id": "E35_043",
    "text": "Fuller then did the one thing no actuary could promise.",
    "part": 1,
-   "start": 230.97,
-   "end": 234.69
+   "start": 237.52,
+   "end": 241.02
   },
   {
    "cue_id": "E35_044",
    "text": "She kept living.",
    "part": 1,
-   "start": 234.69,
-   "end": 236.32
+   "start": 241.02,
+   "end": 242.8
   },
   {
    "cue_id": "E35_045",
    "text": "She collected benefits from age sixty-five to age one hundred, dying in nineteen seventy-five.",
    "part": 1,
-   "start": 236.32,
-   "end": 241.91
+   "start": 242.8,
+   "end": 248.92
   },
   {
    "cue_id": "E35_046",
    "text": "Over her lifetime, she received twenty-two thousand eight hundred eighty-eight dollars and ninety-two cents.",
    "part": 1,
-   "start": 241.91,
-   "end": 246.5
+   "start": 248.92,
+   "end": 253.46
   },
   {
    "cue_id": "E35_047",
    "text": "That is more than nine hundred times her own twenty-four dollars and seventy-five cents in payroll tax, not counting her employer's matching share, and not adjusted for inflation.",
    "part": 1,
-   "start": 246.5,
-   "end": 257.38
+   "start": 253.46,
+   "end": 265.06
   },
   {
    "cue_id": "E35_048",
    "text": "It was not a trick, and it was not an investment return.",
    "part": 1,
-   "start": 257.38,
-   "end": 260.44
+   "start": 265.06,
+   "end": 268.58
   },
   {
    "cue_id": "E35_049",
    "text": "It was a young pay-as-you-go system, a benefit formula that started paying early, and a woman who lived to one hundred.",
    "part": 1,
-   "start": 260.44,
-   "end": 268.22
+   "start": 268.58,
+   "end": 276.48
   },
   {
    "cue_id": "E35_050",
    "text": "The arithmetic that made Ida May Fuller's check possible has been changing ever since.",
    "part": 2,
-   "start": 268.22,
-   "end": 273.54
+   "start": 276.48,
+   "end": 281.8
   },
   {
    "cue_id": "E35_051",
    "text": "The system matured.",
    "part": 2,
-   "start": 273.54,
-   "end": 274.46
+   "start": 281.8,
+   "end": 282.72
   },
   {
    "cue_id": "E35_052",
    "text": "More workers became covered, more retirees qualified, benefits were extended to families and to disabled workers, and people lived longer in retirement.",
    "part": 2,
-   "start": 274.46,
-   "end": 285.6
+   "start": 282.72,
+   "end": 293.86
   },
   {
    "cue_id": "E35_053",
    "text": "The question is no longer whether a tiny group of retirees can be supported by a huge group of workers.",
    "part": 2,
-   "start": 285.6,
-   "end": 291.74
+   "start": 293.86,
+   "end": 300.0
   },
   {
    "cue_id": "E35_054",
    "text": "The question is how many workers stand behind each beneficiary now.",
    "part": 2,
-   "start": 291.74,
-   "end": 296.5
+   "start": 300.0,
+   "end": 304.76
   },
   {
    "cue_id": "E35_055",
    "text": "By nineteen fifty, the ratio had fallen to about sixteen and a half covered workers per beneficiary.",
    "part": 2,
-   "start": 296.5,
-   "end": 302.54
+   "start": 304.76,
+   "end": 310.8
   },
   {
    "cue_id": "E35_056",
    "text": "By nineteen sixty, it was about five point one.",
    "part": 2,
-   "start": 302.54,
-   "end": 306.1
+   "start": 310.8,
+   "end": 314.36
   },
   {
    "cue_id": "E35_057",
    "text": "In twenty twenty-five, according to the Social Security Trustees, there were about two point six workers for every beneficiary.",
    "part": 2,
-   "start": 306.1,
-   "end": 313.38
+   "start": 314.36,
+   "end": 321.64
   },
   {
    "cue_id": "E35_058",
    "text": "The program did not fail.",
    "part": 2,
-   "start": 313.38,
-   "end": 315.36
+   "start": 321.64,
+   "end": 323.62
   },
   {
    "cue_id": "E35_059",
    "text": "It grew up.",
    "part": 2,
-   "start": 315.36,
-   "end": 316.7
+   "start": 323.62,
+   "end": 324.96
   },
   {
    "cue_id": "E35_060",
    "text": "But every step down in that ratio means each worker's payroll tax has to carry more of each monthly check.",
    "part": 2,
-   "start": 316.7,
-   "end": 323.76
+   "start": 324.96,
+   "end": 332.02
   },
   {
    "cue_id": "E35_061",
    "text": "The scale today would be unrecognizable to Fuller.",
    "part": 2,
-   "start": 323.76,
-   "end": 327.5
+   "start": 332.02,
+   "end": 335.76
   },
   {
    "cue_id": "E35_062",
    "text": "In twenty twenty-five, an estimated one hundred eighty-five million people had earnings covered by Social Security and paid payroll taxes, and about seventy million people were receiving benefits at the end of that year.",
    "part": 2,
-   "start": 327.5,
-   "end": 339.49
+   "start": 335.76,
+   "end": 347.75
   },
   {
    "cue_id": "E35_063",
    "text": "By November of twenty twenty-six, the beneficiary count had reached about seventy-one point eight million.",
    "part": 2,
-   "start": 339.49,
-   "end": 344.93
+   "start": 347.75,
+   "end": 353.19
   },
   {
    "cue_id": "E35_064",
    "text": "The average retired worker received about two thousand ninety-three dollars a month that month.",
    "part": 2,
-   "start": 344.93,
-   "end": 350.67
+   "start": 353.19,
+   "end": 358.93
   },
   {
    "cue_id": "E35_065",
    "text": "The tax changed too.",
    "part": 2,
-   "start": 350.67,
-   "end": 352.67
+   "start": 358.93,
+   "end": 360.93
   },
   {
    "cue_id": "E35_066",
    "text": "Workers and employers now each pay six point two percent for Social Security, twelve point four percent combined, on earnings up to a yearly cap.",
    "part": 2,
-   "start": 352.67,
-   "end": 360.91
+   "start": 360.93,
+   "end": 369.17
   },
   {
    "cue_id": "E35_067",
    "text": "In twenty twenty-six, that cap was one hundred eighty-four thousand five hundred dollars.",
    "part": 2,
-   "start": 360.91,
-   "end": 365.75
+   "start": 369.17,
+   "end": 374.01
   },
   {
    "cue_id": "E35_068",
    "text": "Earnings above the cap are not taxed for Social Security, and they do not raise the worker's future benefit either.",
    "part": 2,
-   "start": 365.75,
-   "end": 371.89
+   "start": 374.01,
+   "end": 380.15
   },
   {
    "cue_id": "E35_069",
    "text": "Fuller's one percent on the first three thousand dollars had become a much larger tax, on a much larger wage base, supporting a much larger retired population.",
    "part": 2,
-   "start": 371.89,
-   "end": 381.91
+   "start": 380.15,
+   "end": 390.17
   },
   {
    "cue_id": "E35_070",
    "text": "For decades, the system often collected more than it paid out, and the surplus built up reserves.",
    "part": 2,
-   "start": 381.91,
-   "end": 388.05
+   "start": 390.17,
+   "end": 396.31
   },
   {
    "cue_id": "E35_071",
    "text": "At the end of twenty twenty-five, the combined retirement, survivors, and disability trust funds held about two point five six trillion dollars in reserves.",
    "part": 2,
-   "start": 388.05,
-   "end": 396.35
+   "start": 396.31,
+   "end": 404.61
   },
   {
    "cue_id": "E35_072",
    "text": "But that year the program took in about one point four five trillion dollars and spent about one point six one trillion.",
    "part": 2,
-   "start": 396.35,
-   "end": 403.31
+   "start": 404.61,
+   "end": 411.57
   },
   {
    "cue_id": "E35_073",
    "text": "The reserves are now covering the gap.",
    "part": 2,
-   "start": 403.31,
-   "end": 405.27
+   "start": 411.57,
+   "end": 413.53
   },
   {
    "cue_id": "E35_074",
    "text": "They are a buffer, not a bottomless fund.",
    "part": 2,
-   "start": 405.27,
-   "end": 408.73
+   "start": 413.53,
+   "end": 416.99
   },
   {
    "cue_id": "E35_075",
    "text": "That brings us to the latest official projection.",
    "part": 2,
-   "start": 408.73,
-   "end": 411.63
+   "start": 416.99,
+   "end": 419.89
   },
   {
    "cue_id": "E35_076",
    "text": "In their twenty twenty-six report, the Social Security Trustees projected that the retirement and survivors trust fund, on its own, could pay full scheduled benefits until the fourth quarter of twenty thirty-two.",
    "part": 2,
-   "start": 411.63,
-   "end": 422.01
+   "start": 419.89,
+   "end": 430.27
   },
   {
    "cue_id": "E35_077",
    "text": "After that, continuing payroll tax income would be enough to pay about seventy-eight percent of scheduled benefits, if Congress made no change.",
    "part": 2,
-   "start": 422.01,
-   "end": 430.67
+   "start": 430.27,
+   "end": 438.93
   },
   {
    "cue_id": "E35_078",
    "text": "If the retirement and disability funds were combined, which would require a change in law, full benefits could be paid until the third quarter of twenty thirty-four, and about eighty-three percent after that.",
    "part": 2,
-   "start": 430.67,
-   "end": 441.89
+   "start": 438.93,
+   "end": 450.15
   },
   {
    "cue_id": "E35_079",
    "text": "The disability fund alone is projected to pay full benefits through at least twenty-one hundred.",
    "part": 2,
-   "start": 441.89,
-   "end": 447.33
+   "start": 450.15,
+   "end": 455.59
   },
   {
    "cue_id": "E35_080",
    "text": "Read that carefully.",
    "part": 2,
-   "start": 447.33,
-   "end": 448.87
+   "start": 455.59,
+   "end": 457.13
   },
   {
    "cue_id": "E35_081",
    "text": "Depletion does not mean the checks stop.",
    "part": 2,
-   "start": 448.87,
-   "end": 450.89
+   "start": 457.13,
+   "end": 459.15
   },
   {
    "cue_id": "E35_082",
    "text": "It does not mean zero.",
    "part": 2,
-   "start": 450.89,
-   "end": 452.55
+   "start": 459.15,
+   "end": 460.81
   },
   {
    "cue_id": "E35_083",
    "text": "It means the reserves run out, and the taxes still coming in from workers would cover most, but not all, of the benefits promised in law.",
    "part": 2,
-   "start": 452.55,
-   "end": 460.95
+   "start": 460.81,
+   "end": 469.21
   },
   {
    "cue_id": "E35_084",
    "text": "Seventy-eight cents on the dollar, or eighty-three cents combined, is a serious cut if it ever happens.",
    "part": 2,
-   "start": 460.95,
-   "end": 465.71
+   "start": 469.21,
+   "end": 473.97
   },
   {
    "cue_id": "E35_085",
    "text": "But it is not the disappearance of Social Security.",
    "part": 2,
-   "start": 465.71,
-   "end": 469.16
+   "start": 473.97,
+   "end": 477.42
   },
   {
    "cue_id": "E35_086",
    "text": "These are projections, not prophecies.",
    "part": 2,
-   "start": 469.16,
-   "end": 471.72
+   "start": 477.42,
+   "end": 479.98
   },
   {
    "cue_id": "E35_087",
    "text": "They rest on the Trustees' best-estimate assumptions about births, immigration, wages, disability, and how long people live, and they are updated every year.",
    "part": 2,
-   "start": 471.72,
-   "end": 481.48
+   "start": 479.98,
+   "end": 489.74
   },
   {
    "cue_id": "E35_088",
    "text": "Congress can change taxes, benefits, the retirement age, the wage cap, or the financing structure, as it has done before.",
    "part": 2,
-   "start": 481.48,
-   "end": 488.92
+   "start": 489.74,
+   "end": 497.18
   },
   {
    "cue_id": "E35_089",
    "text": "The earlier it acts, the more gradual any change can be.",
    "part": 2,
-   "start": 488.92,
-   "end": 492.68
+   "start": 497.18,
+   "end": 500.94
   },
   {
    "cue_id": "E35_090",
    "text": "What the Trustees are really saying is that the current schedule of taxes and benefits no longer balances over the long run.",
    "part": 2,
-   "start": 492.68,
-   "end": 499.22
+   "start": 500.94,
+   "end": 507.48
   },
   {
    "cue_id": "E35_091",
    "text": "So Ida May Fuller's twenty-four dollars and seventy-five cents is not proof that Social Security was a bargain that must last forever, and it is not proof that the program was a fraud.",
    "part": 2,
-   "start": 499.22,
-   "end": 509.66
+   "start": 507.48,
+   "end": 517.92
   },
   {
    "cue_id": "E35_092",
    "text": "It is a window into how the system was designed.",
    "part": 2,
-   "start": 509.66,
-   "end": 512.32
+   "start": 517.92,
+   "end": 520.58
   },
   {
    "cue_id": "E35_093",
    "text": "In nineteen forty, one hundred fifty-nine workers stood behind each beneficiary, and a retired legal secretary in Vermont could receive a check almost equal to everything she had paid in.",
    "part": 2,
-   "start": 512.32,
-   "end": 523.7
+   "start": 520.58,
+   "end": 531.96
   },
   {
    "cue_id": "E35_094",
    "text": "Today, about two point six workers stand behind each beneficiary, and the same promise has to be financed by a very different country.",
    "part": 2,
-   "start": 523.7,
-   "end": 531.04
+   "start": 531.96,
+   "end": 539.3
   },
   {
    "cue_id": "E35_095",
    "text": "The first check was easy to pay.",
    "part": 2,
-   "start": 531.04,
-   "end": 533.24
+   "start": 539.3,
+   "end": 541.5
   },
   {
    "cue_id": "E35_096",
    "text": "Keeping the promise, in full, is the harder arithmetic.",
    "part": 2,
-   "start": 533.24,
-   "end": 538.17
+   "start": 541.5,
+   "end": 546.43
   }
  ]
 }

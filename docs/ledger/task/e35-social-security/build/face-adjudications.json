@@ -42,13 +42,6 @@
   "expires": "2027-03-29"
  },
  {
-  "shot_id": "E35_09",
-  "kind": "no_face",
-  "by": "e35 visual inspection",
-  "note": "viewed still: Social Security card document, no human face",
-  "expires": "2027-03-29"
- },
- {
   "shot_id": "E35_12",
   "kind": "no_face",
   "by": "e35 visual inspection",
@@ -66,7 +59,7 @@
   "shot_id": "E35_29",
   "kind": "no_face",
   "by": "e35 visual inspection",
-  "note": "viewed still: poster headline band text only, no human face",
+  "note": "viewed still: assetless AreaCompare WORKER 6.2% vs EMPLOYER 6.2%, no backing image and no face",
   "expires": "2027-03-29"
  },
  {

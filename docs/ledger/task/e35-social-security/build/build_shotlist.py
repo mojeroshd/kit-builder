@@ -53,6 +53,26 @@ def prep(local):
     if local == "e35-signing.jpg":  # central group around FDR
         im = im.crop((int(im.width * 0.40), int(im.height * 0.35),
                       int(im.width * 0.62), int(im.height * 0.85)))
+    if local in ("e35-perkins.jpg", "e35-retired-miner.jpg", "e35-witte.jpg"):
+        # portrait pad shifted so the eye line sits at frame centre
+        # (zoom-framing eye target); offset measured on the stills
+        if local == "e35-witte.jpg":
+            # tighter crop so the face engages the zoom gate
+            im = im.crop((int(im.width * 0.35), 0, im.width,
+                          int(im.height * 0.62)))
+        if local == "e35-retired-miner.jpg":
+            # tighter head-and-shoulders crop: the full frame's hair
+            # mass draws a second false face that hijacks the zoom target
+            im = im.crop((int(im.width * 0.16), int(im.height * 0.18),
+                          int(im.width * 0.70), int(im.height * 0.65)))
+        y_off = {"e35-perkins.jpg": 175, "e35-witte.jpg": 250}.get(local, 174)
+        fg_h = 680 if local == "e35-retired-miner.jpg" else 880
+        scale = fg_h / im.height
+        fg = im.resize((int(im.width * scale), fg_h))
+        bg = Image.new("RGB", (1600, 900), (26, 23, 18))
+        bg.paste(fg, ((1600 - fg.width) // 2, y_off))
+        bg.save(dst, quality=90)
+        return dst
     if local == "e35-coal-miner.jpg":
         im = im.crop((int(im.width * 0.15), 0, im.width, int(im.height * 0.65)))
     if local == "e35-bigge-oath.jpg":
@@ -79,7 +99,7 @@ P = []
 def add(a, b, t, asset=None, **spec): P.append((a, b, t, asset, spec))
 # 1 hook: exact $24.75, assetless black-gold number
 add(1, 1, "NumberCard2", "e35-hooverville.jpg", value="$24.75", claim="C01",
-    label="CHECKS FOR 35 YEARS · PAID IN", sync=(1, "just"))
+    label="PAID IN · CHECKS FOR 35 YEARS", sync=(1, "just"))
 add(2, 3, "PhotoCard", "e35-ludlow.jpg", title="LUDLOW, VERMONT",
     sub="IDA MAY FULLER'S HOMETOWN · TODAY")
 add(4, 6, "PhotoCard", "e35-switchboard.jpg", title="A LEGAL SECRETARY'S WORLD",
@@ -107,17 +127,13 @@ add(16, 16, "KineticStatement", "e35-doc-act-p620.png",
     anchors=[(16, "August"), (16, "Depression"), (16, "signed")],
     title="THE ACT SIGNED",
     band_none="Act title page is dimmed backdrop only; Sec.804 passage is highlighted in E35_10 DocPage")
-add(17, 18, "PhotoCard", "e35-card-1961.jpg", title="NOT A SAVINGS ACCOUNT",
-    sub="SOCIAL INSURANCE · PAYROLL TAX")
+add(17, 18, "PhotoCard", "e35-witte.jpg", title="NOT A SAVINGS ACCOUNT",
+    sub="EDWIN WITTE · JANUARY 1935")
 add(19, 20, "DocPage", "e35-doc-act-p637.png",
     caption="SOCIAL SECURITY ACT · SEC. 804, EMPLOYER TAX 1%",
     passage=[1, 1], band_file="doc-band-p637.json", cam="push-in")
-add(21, 22, "TimelineChart2", None, title="TAXES FIRST, BENEFITS LATER",
-    source="SSA history", axis=[1937, 1943],
-    events=[("1941-07", "1942", "MONTHLY BENEFITS", 21, "monthly retirement benefits"),
-            ("1942", "1942-07", "SCHEDULED TO BEGIN", 21, "scheduled to begin"),
-            ("1937", "1939", "LUMP SUMS PAID", 22, "paid one-time lump sums"),
-            ("1940", "1940-07", "FIRST BENEFICIARY", 22, "beneficiary, not the first person")])
+add(21, 22, "PhotoCard", "e35-perkins.jpg", title="TAXES FIRST, BENEFITS LATER",
+    sub="1% + 1% · FIRST $3,000 OF WAGES", claim="C07", cam_scale=(1.0, 1.11))
 add(23, 24, "PhotoCard", "e35-capitol-1936.jpg", title="THEN CONGRESS ACTED",
     sub="CAPITOL · 1936")
 add(25, 26, "PhotoCard", "e35-oldage-man.jpg", title="AT THE FRONT OF THE LINE",
@@ -132,15 +148,15 @@ add(35, 36, "PhotoCard", "e35-winant.jpg", title="TRUST FUNDS, NOT PERSONAL ACCO
     sub="JOHN G. WINANT · BOARD CHAIRMAN")
 add(37, 38, "PhotoFull", "e35-old-couple-porch.jpg",
     title="INSURANCE, NOT A BANK BALANCE")
-add(39, 41, "PhotoCard", "e35-elderly-reading.jpg", title="SOME COLLECT FOR DECADES",
-    sub="RETIRED COUPLE · LISBON, 2011", cam_scale=(1.0, 1.11))
+add(39, 41, "PhotoCard", "e35-retired-miner.jpg", title="SOME COLLECT FOR DECADES",
+    sub="RETIRED MINER · WEST VIRGINIA, 1974", cam_scale=(1.0, 1.11))
 add(42, 44, "PhotoCard", "e35-oldage-couple.jpg", title="SHE KEPT LIVING",
     sub="OLD-AGE PENSIONERS · 1941", cam_scale=(1.0, 1.11))
 # waterfall: start gold, collected step teal/green, total gold; scale honest
-add(45, 47, "WaterfallChart2", None, title="PAID IN vs COLLECTED",
+add(45, 47, "WaterfallChart2", None, title="PAID IN vs LIFETIME COLLECTED",
     source="SSA Historian Research Note #3",
     start=("PAID IN", 24.75, "$24.75", "C04"),
-    steps=[("COLLECTED", 22864.17, "$22,864.17", "C31")],
+    steps=[("THE REST", 22864.17, "$22,864.17", "C31")],
     total=("LIFETIME", 22888.92, "$22,888.92", "C14"))
 add(48, 49, "QuoteCard", "e35-homeless-family.jpg",
     quote="It was not a trick, and it was not an investment return.",
@@ -167,22 +183,22 @@ add(61, 62, "AreaCompare", None, title="THE SCALE IN 2025",
     before=("COVERED WORKERS", 185, "185M", "C18"),
     after=("BENEFICIARIES", 70, "70M", "C18"))
 add(63, 64, "NumberCard2", None, value="$2,093.06", claim="C19",
-    label="AVERAGE RETIRED-WORKER BENEFIT / MONTH", sync=(63, "beneficiary"), caption=True)
-add(65, 66, "MoneyFlow2", "e35-card-poster.jpg", title="PAYROLL TAX TODAY",
+    label="NOV 2026 · AVERAGE BENEFIT / MONTH", sync=(64, "average"), caption=True)
+add(65, 66, "AreaCompare", None, title="PAYROLL TAX TODAY · 12.4% COMBINED",
     source="SSA Trustees Report 2026",
-    sources=[("WORKER", 6.2, "6.2%", "C20"), ("EMPLOYER", 6.2, "6.2%", "C20")],
-    target=("COMBINED", 12.4, "12.4%", "C20"))
+    before=("WORKER", 6.2, "6.2%", "C20"),
+    after=("EMPLOYER", 6.2, "6.2%", "C20"))
 add(67, 68, "NumberCard2", None, value="$184,500", claim="C21",
     label="2026 WAGE CAP · ABOVE IT, NOT TAXED", sync=(67, "cap"), caption=True)
 add(69, 69, "PhotoCard", "e35-hq.jpg", title="A MUCH LARGER SYSTEM",
     sub="SSA HEADQUARTERS · BALTIMORE")
 add(70, 71, "NumberCard2", None, value="$2.56", claim="C22",
-    label="RESERVES HELD · END OF 2025", sync=(70, "decades"), caption=True)
+    label="TRILLION · RESERVES END OF 2025", sync=(70, "surplus"), caption=True)
 # waterfall: income gold, spending step rust/red (cost only), gap total
 add(72, 74, "WaterfallChart2", None, title="2025: INCOME vs SPENDING",
     source="SSA Trustees Report 2026 · $ billions",
     start=("INCOME", 1450, "$1,450B", "C23"),
-    steps=[("SPENDING", -1610, "-$1,610B", "C23")],
+    steps=[("PAID OUT", -1610, "-$1,610B", "C23")],
     total=("GAP", -160, "-$160B", "C32"))
 add(75, 76, "PhotoCard", "e35-midatlantic.jpg", title="THE LATEST PROJECTION",
     sub="2026 TRUSTEES REPORT")
@@ -248,11 +264,10 @@ CAM = [(1.0, 1.1, -4, 4), (1.1, 1.0, 3, -3), (1.0, 1.11, 4, -4), (1.04, 1.15, -3
 FOCAL = {"e35-ludlow.jpg": (0.5, 0.45), "e35-switchboard.jpg": (0.65, 0.55),
          "e35-signing.jpg": (0.53, 0.62), "e35-fdr-congress.jpg": (0.5, 0.5),
          "e35-oldage-man.jpg": (0.5, 0.4), "e35-coal-miner.jpg": (0.52, 0.35),
-         "e35-winant.jpg": (0.62, 0.45), "e35-retired-miner.jpg": (0.47, 0.45),
+         "e35-winant.jpg": (0.62, 0.45), "e35-retired-miner.jpg": (0.47, 0.36), "e35-witte.jpg": (0.62, 0.22), "e35-perkins.jpg": (0.5, 0.34),
          "e35-oldage-couple.jpg": (0.42, 0.37), "e35-bigge-oath.jpg": (0.45, 0.4), "e35-textile.jpg": (0.6, 0.5),
          "e35-reagan-1983.jpg": (0.37, 0.34), "e35-fdr-1933.jpg": (0.5, 0.32),
-         "e35-protest.jpg": (0.5, 0.3), "e35-woman-factory.jpg": (0.55, 0.4),
-         "e35-perkins.jpg": (0.5, 0.40),
+         "e35-protest.jpg": (0.5, 0.3), "e35-woman-factory.jpg": (0.42, 0.28),
          "e35-elderly-reading.jpg": (0.5, 0.4), "e35-dust-storm.jpg": (0.5, 0.5),
          "e35-midatlantic.jpg": (0.35, 0.4), "e35-perkins-eleanor.jpg": (0.5, 0.45)}
 shots, pool = [], {}
@@ -371,6 +386,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
         lab_onsets = [x for k in range(a, b+1) for w in lab_words
                       if (x := onset(f"E35_{k:03d}", w, start)) is not None]
         lab_reveal = next((x for x in sorted(lab_onsets) if x >= o - 0.01), o)
+        if dur - lab_reveal < 1.6: lab_reveal = o  # label must hold with value
         # no props.caption: layout never draws it on NumberCard2 (E34 spec-parity)
         pr.update({**({"caption": {"text": spec["label"], "reveal": [0.1, 0.4], "out": dur}}
                       if spec.get("caption") else {}),
@@ -421,7 +437,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
                    "valueText": spec["count_text"], "claim": spec["claim"],
                    "cue": f"E35_{spec['anchor_cue']:03d}", "anchor": spec["anchor"],
                    "anchor_onset_s": round(o, 2),
-                   "reveal": [round(o, 2), round(min(o+2.4, dur-0.1), 2)]}]
+                   "reveal": [round(max(0.1, o-0.2), 2), round(min(dur-0.1, o+2.2), 2)]}]
         if spec.get("anchor2_cue"):
             o2 = onset(f"E35_{spec['anchor2_cue']:03d}", spec["anchor2_word"], start) or round(dur-2.0, 2)
             states.append({"highlighted": spec["highlighted"], "countText": spec["count_text"],

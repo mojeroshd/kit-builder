@@ -105,3 +105,44 @@ agent's call (Neon pre-render review, then Render #1).
 - Thumbnail is interim typeset, not Flow; produce Flow thumbnail
   before publishing.
 - Advisory first_reveal findings remain (non-blocking).
+
+## Neon pre-render fix sweep (2026-12-29, fix-first 11 items)
+Verified each item on script/audio/stills; real defects fixed class-wide:
+- Check number now spoken "double-zero, triple-zero, zero-zero-one"
+  (was ambiguous grouping); arithmetic corrected: her $24.75 share was
+  LARGER than one month of the $22.54 benefit (was "smaller").
+  Part 1 narration regenerated once (275.06s, ASR-verified, no prompt
+  leak); Part 2 unchanged. New master 546.43s, seam 275.06-276.48s,
+  master wav sha256 54f6bb7cb2e00f6f…; mix 551.43s, REL -14.19 dB,
+  -14.65 LUFS, mix sha256 c891cffaa207dec2…. No trailing bleep/artifact
+  measured at either part end; part loudness matched (-0.18 dB P2 gain).
+- $2.56 card: value "$2.56", label "TRILLION · RESERVES END OF 2025",
+  reveal on "surplus" (was unit-less and revealed on "decades").
+- Waterfalls: E35_21 title "PAID IN vs LIFETIME COLLECTED", step
+  "THE REST $22,864.17"; E35_33 step "PAID OUT -$1,610B" (formatter
+  binds the signed delta; label now says money out).
+- MoneyFlow Sankey (disconnected target) replaced: E35_29 AreaCompare
+  "PAYROLL TAX TODAY · 12.4% COMBINED", WORKER 6.2% / EMPLOYER 6.2%.
+- Taxes TimelineChart (empty placeholder boxes) replaced: E35_11
+  Frances Perkins PhotoCard "TAXES FIRST, BENEFITS LATER",
+  "1% + 1% · FIRST $3,000 OF WAGES", claim C07 bound.
+- UnitGrids 78/83: final states verified exact (78/100, 83/100);
+  reveal stays word-synced to the spoken percent (early reveal fails
+  the word-sync core gate), fill completes ~2.2s after the word.
+- $2,093.06: label "NOV 2026 · AVERAGE BENEFIT / MONTH", reveal on
+  spoken "average".
+- Lisbon 2011 couple replaced: E35_19 retired coal miner, Rhodell WV
+  1974 (Jack Corn, public domain), captioned as such.
+- 1961 SS card replaced: E35_09 Edwin E. Witte, January 1935
+  (public domain), "NOT A SAVINGS ACCOUNT".
+- E35_01 label order fixed: "PAID IN · CHECKS FOR 35 YEARS".
+- Portrait pad offsets for Witte/Perkins/miner put eye lines at frame
+  centre (zoom-framing gate); stale face-adjudication rows removed/
+  corrected. Templates now: PhotoCard 20, PhotoFull 2 (22/46 = 47.8%),
+  NumberCard2 6, QuoteCard 5, AreaCompare 4, KineticStatement 3,
+  WaterfallChart2 2, UnitGrid2 2, DocPage 1, AnimatedLineChart 1.
+  28 unique assets, no repeats. Captions regenerated from locked text.
+- still_preflight PASS exit 0 (`--source production`), all core layers
+  PASS; only advisory window_gates first_reveal (4 assetless
+  NumberCard holds: E35_14/28/30/32), non-blocking. 141 stills
+  re-rendered, contact sheets viewed in full.
