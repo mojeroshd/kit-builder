@@ -1,0 +1,2491 @@
+{
+ "episode": "E36",
+ "fps": 30,
+ "director_pass": {
+  "chapters": [
+   {
+    "title": "Locked in",
+    "question": "How did the most admired company trap its own people?",
+    "hero_shot": "E36_01"
+   },
+   {
+    "title": "Paper profits",
+    "question": "Where did the profit come from if not cash?",
+    "hero_shot": "E36_13"
+   },
+   {
+    "title": "The bosses sell",
+    "question": "Who could get out, and who was locked in?",
+    "hero_shot": "E36_27"
+   },
+   {
+    "title": "The blackout",
+    "question": "Was the freeze a plot, or something colder?",
+    "hero_shot": "E36_32"
+   }
+  ],
+  "seam": {
+   "shot_id": "E36_21",
+   "hold_s": 1.42
+  }
+ },
+ "timing_status": "master 585.95s; seam 279.17-280.59s; silent EndCard after last spoken word",
+ "shots": [
+  {
+   "shot_id": "E36_01",
+   "start": 0.0,
+   "end": 9.46,
+   "duration_s": 9.46,
+   "narration": {
+    "cue_id": "E36_001",
+    "cue_ids": [
+     "E36_001"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "caption": {
+     "text": "LOCKED IN",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.46
+    }
+   },
+   "asset_id": "enron-hq-complex",
+   "asset": {
+    "file": "enron-hq-complex.jpg"
+   },
+   "credit": "Alex"
+  },
+  {
+   "shot_id": "E36_02",
+   "start": 9.46,
+   "end": 24.72,
+   "duration_s": 15.26,
+   "narration": {
+    "cue_id": "E36_002",
+    "cue_ids": [
+     "E36_002",
+     "E36_003"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "BUILT IN PLAIN SIGHT",
+     "subline": "ENRON HQ SKYBRIDGE \u00b7 2009",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 15.26
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 9.16,
+       "scale": 1.18,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 15.16,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "enron-downtown-panoramio",
+   "asset": {
+    "file": "enron-downtown-panoramio.jpg"
+   },
+   "credit": "Chanilim714"
+  },
+  {
+   "shot_id": "E36_03",
+   "start": 24.72,
+   "end": 42.28,
+   "duration_s": 17.56,
+   "narration": {
+    "cue_id": "E36_004",
+    "cue_ids": [
+     "E36_004",
+     "E36_005",
+     "E36_006"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "62% IN ENRON STOCK",
+     "subline": "401(k) ASSETS \u00b7 END OF 2000",
+     "claim": "C01",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 17.56
+    }
+   },
+   "asset_id": "enron-logo-1997",
+   "asset": {
+    "file": "enron-logo-1997.jpg"
+   },
+   "credit": "Paul Rand"
+  },
+  {
+   "shot_id": "E36_04",
+   "start": 42.28,
+   "end": 55.72,
+   "duration_s": 13.44,
+   "narration": {
+    "cue_id": "E36_007",
+    "cue_ids": [
+     "E36_007",
+     "E36_008",
+     "E36_009"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE MATCH",
+     "groups": [
+      {
+       "text": "THE MATCH",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.5
+     ],
+     "out": 13.44,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE MATCH",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "MATCHED HALF",
+       "sub": "WHAT EMPLOYEES SAVED",
+       "icon": "bank"
+      },
+      {
+       "text": "UP TO 6% OF PAY",
+       "sub": "IN ENRON STOCK ONLY",
+       "icon": "bank"
+      },
+      {
+       "text": "LOCKED UNTIL 50",
+       "sub": "COULD NOT MOVE IT",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.26,
+      5.16,
+      10.1
+     ],
+     "step_anchors": [
+      {
+       "cue": "E36_007",
+       "word": "matched",
+       "onset_s": 0.26
+      },
+      {
+       "cue": "E36_008",
+       "word": "stock",
+       "onset_s": 5.16
+      },
+      {
+       "cue": "E36_009",
+       "word": "locked",
+       "onset_s": 10.1
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 5.16
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 10.1
+      }
+     ],
+     "out": 13.44
+    },
+    "parallax": {
+     "layers": [
+      {
+       "file": "pipeline-pigging-workers-l0.png",
+       "depth": 0
+      },
+      {
+       "file": "pipeline-pigging-workers-l1.png",
+       "depth": 1
+      }
+     ],
+     "move": "push",
+     "amount": 0.7
+    }
+   },
+   "asset_id": "pipeline-pigging-workers",
+   "asset": {
+    "file": "pipeline-pigging-workers.jpg"
+   },
+   "credit": "Own work by Dexcel"
+  },
+  {
+   "shot_id": "E36_05",
+   "start": 55.72,
+   "end": 71.3,
+   "duration_s": 15.58,
+   "narration": {
+    "cue_id": "E36_010",
+    "cue_ids": [
+     "E36_010",
+     "E36_011",
+     "E36_012"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "89% EMPLOYEE-PURCHASED",
+     "subline": "HOUSTON SKYLINE \u00b7 2009",
+     "claim": "C03",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 15.58
+    }
+   },
+   "asset_id": "houston-skyline-2009",
+   "asset": {
+    "file": "houston-skyline-2009.jpg"
+   },
+   "credit": "Hequals2henry"
+  },
+  {
+   "shot_id": "E36_06",
+   "start": 71.3,
+   "end": 76.72,
+   "duration_s": 5.42,
+   "narration": {
+    "cue_id": "E36_013",
+    "cue_ids": [
+     "E36_013"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "YEARS MOST INNOVATIVE \u00b7 FORTUNE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 5.42
+    },
+    "value": {
+     "text": "6",
+     "claim": "C04",
+     "reveal": [
+      3.121,
+      3.32
+     ],
+     "out": 5.42,
+     "sync": {
+      "cue": "E36_013",
+      "word": "six"
+     }
+    },
+    "label": {
+     "text": "YEARS MOST INNOVATIVE \u00b7 FORTUNE",
+     "reveal": [
+      3.341,
+      3.54
+     ],
+     "out": 5.42
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E36_07",
+   "start": 76.72,
+   "end": 85.24,
+   "duration_s": 8.52,
+   "narration": {
+    "cue_id": "E36_014",
+    "cue_ids": [
+     "E36_014",
+     "E36_015"
+    ]
+   },
+   "template": "AnimatedLineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "x": 2000.64,
+       "label": "AUG 2000",
+       "value": 90.75,
+       "valueText": "$90.75",
+       "claim": "C05"
+      },
+      {
+       "x": 2000.99,
+       "label": "DEC 2000",
+       "value": 83.13,
+       "valueText": "$83.13",
+       "claim": "C05"
+      },
+      {
+       "x": 2001.91,
+       "label": "NOV 2001",
+       "value": 0.26,
+       "valueText": "$0.26",
+       "claim": "C06"
+      }
+     ],
+     "unit": "$",
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 8.52
+    },
+    "source": "Share price record \u00b7 $ per share",
+    "title": {
+     "text": "ENRON SHARE PRICE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.52
+    }
+   }
+  },
+  {
+   "shot_id": "E36_08",
+   "start": 85.24,
+   "end": 96.52,
+   "duration_s": 11.28,
+   "narration": {
+    "cue_id": "E36_016",
+    "cue_ids": [
+     "E36_016",
+     "E36_017"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "FROM PIPELINES TO POWER",
+     "subline": "DABHOL PLANT \u00b7 ENRON-BUILT, PHOTO 2010",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 11.28
+    }
+   },
+   "asset_id": "dabhol-rgppl-power-plant",
+   "asset": {
+    "file": "dabhol-rgppl-power-plant.jpg"
+   },
+   "credit": "Amrutamjoglekar",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E36_09",
+   "start": 96.52,
+   "end": 105.32,
+   "duration_s": 8.8,
+   "narration": {
+    "cue_id": "E36_018",
+    "cue_ids": [
+     "E36_018",
+     "E36_019"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.42
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "KENNETH LAY",
+     "subline": "CHAIRMAN \u00b7 2004 MUGSHOT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.8
+    }
+   },
+   "asset_id": "ken-lay",
+   "asset": {
+    "file": "ken-lay.jpg"
+   },
+   "credit": "United States Marshals Service"
+  },
+  {
+   "shot_id": "E36_10",
+   "start": 105.32,
+   "end": 116.64,
+   "duration_s": 11.32,
+   "narration": {
+    "cue_id": "E36_020",
+    "cue_ids": [
+     "E36_020",
+     "E36_021"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A FASTER IDEA",
+     "groups": [
+      {
+       "text": "A FASTER IDEA",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.5
+     ],
+     "out": 11.32,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "A FASTER IDEA",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "JEFFREY SKILLING",
+       "sub": "FORMER CONSULTANT",
+       "icon": "bank"
+      },
+      {
+       "text": "TRADE ENERGY",
+       "sub": "LIKE A FINANCIAL MARKET",
+       "icon": "bank"
+      },
+      {
+       "text": "MARKET MAKER",
+       "sub": "BETWEEN BUYERS AND SELLERS",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.241,
+      3.501,
+      9.261
+     ],
+     "step_anchors": [
+      {
+       "cue": "E36_020",
+       "word": "Skilling",
+       "onset_s": 0.241
+      },
+      {
+       "cue": "E36_020",
+       "word": "trade",
+       "onset_s": 3.501
+      },
+      {
+       "cue": "E36_021",
+       "word": "maker",
+       "onset_s": 9.261
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.501
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 9.261
+      }
+     ],
+     "out": 11.32
+    }
+   },
+   "asset_id": "jeff-skilling-mugshot",
+   "asset": {
+    "file": "jeff-skilling-mugshot.jpg"
+   },
+   "credit": "United States Marshals Service"
+  },
+  {
+   "shot_id": "E36_11",
+   "start": 116.64,
+   "end": 128.58,
+   "duration_s": 11.94,
+   "narration": {
+    "cue_id": "E36_022",
+    "cue_ids": [
+     "E36_022",
+     "E36_023"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "DOMINATED THE MARKET",
+     "subline": "NYSE FLOOR \u00b7 NOT ENRON'S",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.94
+    }
+   },
+   "asset_id": "nyse-trading-floor-loc",
+   "asset": {
+    "file": "nyse-trading-floor-loc.jpg"
+   },
+   "credit": "Carol M. Highsmith"
+  },
+  {
+   "shot_id": "E36_12",
+   "start": 128.58,
+   "end": 138.8,
+   "duration_s": 10.22,
+   "narration": {
+    "cue_id": "E36_024",
+    "cue_ids": [
+     "E36_024",
+     "E36_025"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "REVENUE",
+      "value": 100,
+      "valueText": "$100B",
+      "claim": "C08"
+     },
+     "after": {
+      "label": "WORTH OVER",
+      "value": 60,
+      "valueText": "$60B",
+      "claim": "C09"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.22
+    },
+    "source": "Reported figures \u00b7 $ billions",
+    "title": {
+     "text": "ENRON IN 2000",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.22
+    }
+   }
+  },
+  {
+   "shot_id": "E36_13",
+   "start": 138.8,
+   "end": 157.78,
+   "duration_s": 18.98,
+   "narration": {
+    "cue_id": "E36_026",
+    "cue_ids": [
+     "E36_026",
+     "E36_027",
+     "E36_028"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "CONTRACTS RAN 10-20 YEARS \u00b7 NO PUBLIC PRICE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 18.98
+    },
+    "value": {
+     "text": "20",
+     "claim": "C32",
+     "reveal": [
+      8.682,
+      8.88
+     ],
+     "out": 18.98,
+     "sync": {
+      "cue": "E36_027",
+      "word": "years"
+     }
+    },
+    "label": {
+     "text": "CONTRACTS RAN 10-20 YEARS \u00b7 NO PUBLIC PRICE",
+     "reveal": [
+      8.682,
+      8.88
+     ],
+     "out": 18.98
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E36_14",
+   "start": 157.78,
+   "end": 179.86,
+   "duration_s": 22.08,
+   "narration": {
+    "cue_id": "E36_029",
+    "cue_ids": [
+     "E36_029",
+     "E36_030",
+     "E36_031",
+     "E36_032"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "SEC DID NOT OBJECT",
+     "subline": "JANUARY 1992 \u00b7 BUILDING PHOTO 2009",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 22.08
+    }
+   },
+   "asset_id": "sec-hq-building",
+   "asset": {
+    "file": "sec-hq-building.jpg"
+   },
+   "credit": "AgnosticPreachersKid",
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E36_15",
+   "start": 179.86,
+   "end": 193.16,
+   "duration_s": 13.3,
+   "narration": {
+    "cue_id": "E36_033",
+    "cue_ids": [
+     "E36_033",
+     "E36_034"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "EARNINGS ON SCHEDULE",
+     "subline": "ENRON CENTER SOUTH \u00b7 2005",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.3
+    }
+   },
+   "asset_id": "enron-hq-1500-louisiana",
+   "asset": {
+    "file": "enron-hq-1500-louisiana.jpg"
+   },
+   "credit": "Jonathan Cutrer from San Angelo, United"
+  },
+  {
+   "shot_id": "E36_16",
+   "start": 193.16,
+   "end": 205.34,
+   "duration_s": 12.18,
+   "narration": {
+    "cue_id": "E36_035",
+    "cue_ids": [
+     "E36_035",
+     "E36_036"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "SPECIAL PURPOSE ENTITIES",
+     "subline": "SENATE HEARING COVER \u00b7 2002",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 12.18
+    },
+    "band_none": "hearing title cover shown as document identity; DocPage band is on the worker-retirement hearing excerpt"
+   },
+   "asset_id": "enron-collapse-hearing-cover",
+   "asset": {
+    "file": "enron-collapse-hearing-cover.jpg"
+   },
+   "credit": "Committee on Commerce, Science, and"
+  },
+  {
+   "shot_id": "E36_17",
+   "start": 205.34,
+   "end": 209.58,
+   "duration_s": 4.24,
+   "narration": {
+    "cue_id": "E36_037",
+    "cue_ids": [
+     "E36_037"
+    ]
+   },
+   "template": "UnitGrid2",
+   "props": {
+    "chart": {
+     "total": 100,
+     "valueText": "3%",
+     "states": [
+      {
+       "highlighted": 3,
+       "countText": "3%",
+       "valueText": "3%",
+       "claim": "C11",
+       "cue": "E36_037",
+       "anchor": "three percent of the equity",
+       "anchor_onset_s": 0.22,
+       "reveal": [
+        0.1,
+        2.52
+       ]
+      }
+     ],
+     "reveal": [
+      0.1,
+      1.94
+     ],
+     "out": 4.24
+    },
+    "source": "Powers Report",
+    "caption": {
+     "text": "AT LEAST 3% FROM A REAL OUTSIDER",
+     "reveal": [
+      0.4,
+      0.9
+     ],
+     "out": 4.24
+    },
+    "title": {
+     "text": "AT LEAST 3% OUTSIDE EQUITY",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 4.24
+    }
+   }
+  },
+  {
+   "shot_id": "E36_18",
+   "start": 209.58,
+   "end": 226.4,
+   "duration_s": 16.82,
+   "narration": {
+    "cue_id": "E36_038",
+    "cue_ids": [
+     "E36_038",
+     "E36_039",
+     "E36_040"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "REQUIRED",
+      "value": 3,
+      "valueText": "3%",
+      "claim": "C11"
+     },
+     "after": {
+      "label": "CHEWCO \u00b7 UNDER",
+      "value": 1.5,
+      "valueText": "1.5%",
+      "claim": "C12"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 16.82
+    },
+    "source": "Powers Report \u00b7 % outside equity",
+    "title": {
+     "text": "CHEWCO \u00b7 1997",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 16.82
+    }
+   }
+  },
+  {
+   "shot_id": "E36_19",
+   "start": 226.4,
+   "end": 246.7,
+   "duration_s": 20.3,
+   "narration": {
+    "cue_id": "E36_041",
+    "cue_ids": [
+     "E36_041",
+     "E36_042",
+     "E36_043"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "He negotiated for Enron, and he negotiated against Enron,",
+     "zone": "lower",
+     "reveal": [
+      13.342,
+      13.74
+     ],
+     "out": 20.3
+    },
+    "attribution": {
+     "text": "FASTOW \u00b7 BOTH SIDES OF THE DEAL",
+     "reveal": [
+      13.342,
+      13.74
+     ],
+     "out": 20.3
+    },
+    "band_none": "hearing title cover as dimmed backdrop; DocPage band is on the worker-retirement excerpt"
+   },
+   "asset_id": "california-manipulation-hearing-cover",
+   "asset": {
+    "file": "california-manipulation-hearing-cover.jpg"
+   },
+   "credit": "Committee on Commerce, Science, and",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "right"
+   }
+  },
+  {
+   "shot_id": "E36_20",
+   "start": 246.7,
+   "end": 267.38,
+   "duration_s": 20.68,
+   "narration": {
+    "cue_id": "E36_044",
+    "cue_ids": [
+     "E36_044",
+     "E36_045",
+     "E36_046"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "A hedge needs an outsider who pays when you lose.",
+     "zone": "lower",
+     "reveal": [
+      6.622,
+      7.02
+     ],
+     "out": 20.68
+    },
+    "attribution": {
+     "text": "THE RAPTORS \u00b7 BACKED BY ENRON STOCK",
+     "reveal": [
+      6.622,
+      7.02
+     ],
+     "out": 20.68
+    }
+   },
+   "asset_id": "moss-landing-power-plant-loc",
+   "asset": {
+    "file": "moss-landing-power-plant-loc.jpg"
+   },
+   "credit": "Carol M. Highsmith"
+  },
+  {
+   "shot_id": "E36_21",
+   "start": 267.38,
+   "end": 280.59,
+   "duration_s": 13.21,
+   "narration": {
+    "cue_id": "E36_047",
+    "cue_ids": [
+     "E36_047",
+     "E36_048"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.45,
+     "y": 0.5
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "OVER $1B FICTITIOUS",
+     "subline": "SEC \u00b7 EARNINGS NEVER RECOGNISED",
+     "claim": "C14",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.21
+    }
+   },
+   "asset_id": "enron-code-of-ethics-fbi",
+   "asset": {
+    "file": "enron-code-of-ethics-fbi.jpg"
+   },
+   "credit": "U.S. Government"
+  },
+  {
+   "shot_id": "E36_22",
+   "start": 280.59,
+   "end": 294.71,
+   "duration_s": 14.12,
+   "narration": {
+    "cue_id": "E36_049",
+    "cue_ids": [
+     "E36_049",
+     "E36_050"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "SKILLING RESIGNS",
+     "subline": "14 AUGUST 2001 \u00b7 HOUSTON",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 14.12
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 8.47,
+       "scale": 1.18,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 14.02,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "houston-federal-courthouse-loc",
+   "asset": {
+    "file": "houston-federal-courthouse-loc.jpg"
+   },
+   "credit": "Carol M. Highsmith",
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E36_23",
+   "start": 294.71,
+   "end": 309.99,
+   "duration_s": 15.28,
+   "narration": {
+    "cue_id": "E36_051",
+    "cue_ids": [
+     "E36_051",
+     "E36_052"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.72,
+     "y": 0.42
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "SHERRON WATKINS WARNS LAY",
+     "subline": "PHOTO 2004 \u00b7 WARNED AUG 2001",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 15.28
+    }
+   },
+   "asset_id": "sherron-watkins",
+   "asset": {
+    "file": "sherron-watkins.jpg"
+   },
+   "credit": "Regina K\u00fchne"
+  },
+  {
+   "shot_id": "E36_24",
+   "start": 309.99,
+   "end": 317.45,
+   "duration_s": 7.46,
+   "narration": {
+    "cue_id": "E36_053",
+    "cue_ids": [
+     "E36_053"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "an incredible bargain",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 7.46
+    },
+    "attribution": {
+     "text": "LAY TO EMPLOYEES \u00b7 26 SEPT 2001 \u00b7 $27",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 7.46
+    }
+   }
+  },
+  {
+   "shot_id": "E36_25",
+   "start": 317.45,
+   "end": 329.99,
+   "duration_s": 12.54,
+   "narration": {
+    "cue_id": "E36_054",
+    "cue_ids": [
+     "E36_054",
+     "E36_055"
+    ]
+   },
+   "template": "SlopeChart2",
+   "props": {
+    "chart": {
+     "beforeLabel": "SEPT 2001",
+     "afterLabel": "SINCE MAY 2000",
+     "highlight": "SKILLING SALES",
+     "lines": [
+      {
+       "label": "SKILLING SALES",
+       "before": 15.5,
+       "beforeText": "$15.5M",
+       "after": 70,
+       "afterText": "$70M",
+       "value": 70,
+       "valueText": "$70M",
+       "claim": "C17"
+      }
+     ],
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 12.54
+    },
+    "source": "Sales record \u00b7 $ millions",
+    "title": {
+     "text": "SKILLING SOLD \u00b7 OVER $70M",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.54
+    }
+   }
+  },
+  {
+   "shot_id": "E36_26",
+   "start": 329.99,
+   "end": 353.77,
+   "duration_s": 23.78,
+   "narration": {
+    "cue_id": "E36_056",
+    "cue_ids": [
+     "E36_056",
+     "E36_057",
+     "E36_058",
+     "E36_059"
+    ]
+   },
+   "template": "WaterfallChart2",
+   "props": {
+    "chart": {
+     "start": {
+      "label": "REPAYED IN STOCK \u00b7 OVER",
+      "value": 70,
+      "valueText": "$70M",
+      "claim": "C18"
+     },
+     "steps": [
+      {
+       "label": "SOLD IN MARKET \u00b7 OVER",
+       "value": 20,
+       "valueText": "$20M",
+       "claim": "C18"
+      }
+     ],
+     "total": {
+      "label": "TOTAL 2001 \u00b7 OVER",
+      "value": 90,
+      "valueText": "$90M",
+      "claim": "C18"
+     },
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 23.78
+    },
+    "source": "SEC Litigation Release 18776 \u00b7 $ millions",
+    "title": {
+     "text": "LAY'S 2001 SALES \u00b7 OVER $90M",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 23.78
+    }
+   }
+  },
+  {
+   "shot_id": "E36_27",
+   "start": 353.77,
+   "end": 365.89,
+   "duration_s": 12.12,
+   "narration": {
+    "cue_id": "E36_060",
+    "cue_ids": [
+     "E36_060",
+     "E36_061"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "the exits were not equal",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 12.12
+    },
+    "attribution": {
+     "text": "EXECUTIVES COULD SELL \u00b7 WORKERS RESTRICTED",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 12.12
+    }
+   }
+  },
+  {
+   "shot_id": "E36_28",
+   "start": 365.89,
+   "end": 371.63,
+   "duration_s": 5.74,
+   "narration": {
+    "cue_id": "E36_062",
+    "cue_ids": [
+     "E36_062"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "QUARTERLY LOSS \u00b7 16 OCTOBER",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 5.74
+    },
+    "value": {
+     "text": "$618M",
+     "claim": "C19",
+     "reveal": [
+      3.758,
+      3.96
+     ],
+     "out": 5.74,
+     "sync": {
+      "cue": "E36_062",
+      "word": "quarterly"
+     }
+    },
+    "label": {
+     "text": "QUARTERLY LOSS \u00b7 16 OCTOBER",
+     "reveal": [
+      3.758,
+      3.96
+     ],
+     "out": 5.74
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E36_29",
+   "start": 371.63,
+   "end": 377.43,
+   "duration_s": 5.8,
+   "narration": {
+    "cue_id": "E36_063",
+    "cue_ids": [
+     "E36_063"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "QUARTERLY LOSS",
+      "value": 618,
+      "valueText": "$618M",
+      "claim": "C19"
+     },
+     "after": {
+      "label": "EQUITY CUT",
+      "value": 1200,
+      "valueText": "$1,200M",
+      "claim": "C19"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.8
+    },
+    "source": "Q3 report \u00b7 $ millions",
+    "title": {
+     "text": "16 OCTOBER 2001",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 5.8
+    }
+   }
+  },
+  {
+   "shot_id": "E36_30",
+   "start": 377.43,
+   "end": 388.05,
+   "duration_s": 10.62,
+   "narration": {
+    "cue_id": "E36_064",
+    "cue_ids": [
+     "E36_064",
+     "E36_065"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "REGULATORS ASK QUESTIONS",
+     "subline": "SENATE ENRON HEARING \u00b7 JAN 2002",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.62
+    }
+   },
+   "asset_id": "sec-levitt-enron-hearing",
+   "asset": {
+    "file": "sec-levitt-enron-hearing.jpg"
+   },
+   "credit": "Office of Senator Fred Thompson"
+  },
+  {
+   "shot_id": "E36_31",
+   "start": 388.05,
+   "end": 398.29,
+   "duration_s": 10.24,
+   "narration": {
+    "cue_id": "E36_066",
+    "cue_ids": [
+     "E36_066",
+     "E36_067"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "WORKER RETIREMENT SECURITY \u00b7 HOUSE HEARING 2002",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.24
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "crop": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 1
+    },
+    "docAspect": 1.9344,
+    "passage": {
+     "lines": [
+      0,
+      1
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "659d1a760c33871d770d4cdbb1924fd80eb70a1cc8af9d9f46219a71926e16f4",
+     "passage": [
+      0,
+      1
+     ],
+     "view": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "lines": [
+      [
+       0.0536,
+       0.3092,
+       0.9446,
+       0.4473
+      ],
+      [
+       0.133,
+       0.4473,
+       0.8679,
+       0.5872
+      ]
+     ],
+     "rect": [
+      0.0536,
+      0.3092,
+      0.9446,
+      0.5872
+     ]
+    }
+   },
+   "asset_id": "e36-doc-worker-retirement",
+   "asset": {
+    "file": "e36-doc-worker-retirement.jpg"
+   },
+   "credit": "Committee on Education and the Workforce"
+  },
+  {
+   "shot_id": "E36_32",
+   "start": 398.29,
+   "end": 416.93,
+   "duration_s": 18.64,
+   "narration": {
+    "cue_id": "E36_068",
+    "cue_ids": [
+     "E36_068",
+     "E36_069",
+     "E36_070"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NOT INVENTED THAT WEEK",
+     "groups": [
+      {
+       "text": "NOT INVENTED THAT WEEK",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.8,
+      1.1
+     ],
+     "out": 18.64,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE BLACKOUT",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "NOT INVENTED",
+       "sub": "THAT WEEK",
+       "icon": "bank"
+      },
+      {
+       "text": "NORTHERN TRUST TO HEWITT",
+       "sub": "RECORDKEEPER CHANGE",
+       "icon": "bank"
+      },
+      {
+       "text": "A CHANGE PLANNED",
+       "sub": "FOR MONTHS",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.798,
+      7.978,
+      10.518
+     ],
+     "step_anchors": [
+      {
+       "cue": "E36_068",
+       "word": "invented",
+       "onset_s": 0.798
+      },
+      {
+       "cue": "E36_069",
+       "word": "Northern",
+       "onset_s": 7.978
+      },
+      {
+       "cue": "E36_069",
+       "word": "change",
+       "onset_s": 10.518
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 7.978
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 10.518
+      }
+     ],
+     "out": 18.64
+    }
+   },
+   "asset_id": "enron-hearing-subcommittee-2002",
+   "asset": {
+    "file": "enron-hearing-subcommittee-2002.jpg"
+   },
+   "credit": "Not Listed",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E36_33",
+   "start": 416.93,
+   "end": 428.33,
+   "duration_s": 11.4,
+   "narration": {
+    "cue_id": "E36_071",
+    "cue_ids": [
+     "E36_071",
+     "E36_072"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "NOTIFIED IN SEPTEMBER",
+     "subline": "HOUSE HEARING COVER \u00b7 2002",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.4
+    },
+    "band_none": "hearing title cover shown as document identity; DocPage band is on the excerpt of this cover"
+   },
+   "asset_id": "worker-retirement-hearing-cover",
+   "asset": {
+    "file": "worker-retirement-hearing-cover.jpg"
+   },
+   "credit": "Committee on Education and the Workforce"
+  },
+  {
+   "shot_id": "E36_34",
+   "start": 428.33,
+   "end": 440.51,
+   "duration_s": 12.18,
+   "narration": {
+    "cue_id": "E36_073",
+    "cue_ids": [
+     "E36_073",
+     "E36_074"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "Workers begged for a delay.",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 12.18
+    },
+    "attribution": {
+     "text": "25 OCTOBER \u00b7 IT WENT AHEAD ANYWAY",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 12.18
+    }
+   }
+  },
+  {
+   "shot_id": "E36_35",
+   "start": 440.51,
+   "end": 447.29,
+   "duration_s": 6.78,
+   "narration": {
+    "cue_id": "E36_075",
+    "cue_ids": [
+     "E36_075"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "OCTOBER \u00b7 TRANSFERS STOPPED",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.78
+    },
+    "value": {
+     "text": "26",
+     "claim": "C20",
+     "reveal": [
+      1.817,
+      2.02
+     ],
+     "out": 6.78,
+     "sync": {
+      "cue": "E36_075",
+      "word": "October"
+     }
+    },
+    "label": {
+     "text": "OCTOBER \u00b7 TRANSFERS STOPPED",
+     "reveal": [
+      1.817,
+      2.02
+     ],
+     "out": 6.78
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E36_36",
+   "start": 447.29,
+   "end": 454.63,
+   "duration_s": 7.34,
+   "narration": {
+    "cue_id": "E36_076",
+    "cue_ids": [
+     "E36_076"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "LAY'S BARGAIN",
+      "value": 27,
+      "valueText": "$27",
+      "claim": "C16"
+     },
+     "after": {
+      "label": "MID-NOVEMBER \u00b7 UNDER",
+      "value": 10,
+      "valueText": "$10",
+      "claim": "C20"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.34
+    },
+    "source": "Share price \u00b7 $ per share",
+    "title": {
+     "text": "LOCKED IN AS IT FELL",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.34
+    }
+   }
+  },
+  {
+   "shot_id": "E36_37",
+   "start": 454.63,
+   "end": 467.85,
+   "duration_s": 13.22,
+   "narration": {
+    "cue_id": "E36_077",
+    "cue_ids": [
+     "E36_077",
+     "E36_078"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "PROFIT REMOVED \u00b7 8 NOV RESTATEMENT",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 13.22
+    },
+    "value": {
+     "text": "$586M",
+     "claim": "C21",
+     "reveal": [
+      4.897,
+      5.1
+     ],
+     "out": 13.22,
+     "sync": {
+      "cue": "E36_077",
+      "word": "million"
+     }
+    },
+    "label": {
+     "text": "PROFIT REMOVED \u00b7 8 NOV RESTATEMENT",
+     "reveal": [
+      5.277,
+      5.48
+     ],
+     "out": 13.22
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E36_38",
+   "start": 467.85,
+   "end": 480.79,
+   "duration_s": 12.94,
+   "narration": {
+    "cue_id": "E36_079",
+    "cue_ids": [
+     "E36_079",
+     "E36_080"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "BANKRUPTCY \u00b7 2 DEC 2001",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.94
+    },
+    "value": {
+     "text": "$63.4B",
+     "claim": "C23",
+     "reveal": [
+      4.757,
+      4.96
+     ],
+     "out": 12.94,
+     "sync": {
+      "cue": "E36_079",
+      "word": "billion"
+     }
+    },
+    "label": {
+     "text": "BANKRUPTCY \u00b7 2 DEC 2001",
+     "reveal": [
+      7.977,
+      8.18
+     ],
+     "out": 12.94
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E36_39",
+   "start": 480.79,
+   "end": 496.87,
+   "duration_s": 16.08,
+   "narration": {
+    "cue_id": "E36_081",
+    "cue_ids": [
+     "E36_081",
+     "E36_082"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "EMPLOYEES LOST RETIREMENT SAVINGS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 16.08
+    },
+    "value": {
+     "text": "15,000",
+     "claim": "C24",
+     "reveal": [
+      2.397,
+      2.6
+     ],
+     "out": 16.08,
+     "sync": {
+      "cue": "E36_081",
+      "word": "employees"
+     }
+    },
+    "label": {
+     "text": "EMPLOYEES LOST RETIREMENT SAVINGS",
+     "reveal": [
+      2.397,
+      2.6
+     ],
+     "out": 16.08
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E36_40",
+   "start": 496.87,
+   "end": 509.99,
+   "duration_s": 13.12,
+   "narration": {
+    "cue_id": "E36_083",
+    "cue_ids": [
+     "E36_083",
+     "E36_084"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "FASTOW \u00b7 AT LEAST",
+      "value": 30,
+      "valueText": "$30M",
+      "claim": "C25"
+     },
+     "after": {
+      "label": "KOPPER \u00b7 AT LEAST",
+      "value": 10,
+      "valueText": "$10M",
+      "claim": "C33"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.12
+    },
+    "source": "Powers Report \u00b7 $ millions, at least",
+    "title": {
+     "text": "POWERS REPORT \u00b7 FEB 2002",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 13.12
+    }
+   }
+  },
+  {
+   "shot_id": "E36_41",
+   "start": 509.99,
+   "end": 520.83,
+   "duration_s": 10.84,
+   "narration": {
+    "cue_id": "E36_085",
+    "cue_ids": [
+     "E36_085",
+     "E36_086"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "GUILTY PLEAS AND VERDICTS",
+     "subline": "SKILLING INDICTMENT \u00b7 2004",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.84
+    },
+    "band_none": "indictment cover shown as document identity; DocPage band is on the worker-retirement hearing excerpt"
+   },
+   "asset_id": "skilling-indictment-cover",
+   "asset": {
+    "file": "skilling-indictment-cover.jpg"
+   },
+   "credit": "US Justice Department"
+  },
+  {
+   "shot_id": "E36_42",
+   "start": 520.83,
+   "end": 532.54,
+   "duration_s": 11.71,
+   "narration": {
+    "cue_id": "E36_087",
+    "cue_ids": [
+     "E36_087",
+     "E36_088"
+    ]
+   },
+   "template": "SlopeChart2",
+   "props": {
+    "chart": {
+     "beforeLabel": "FIRST",
+     "afterLabel": "RESENTENCED",
+     "highlight": "SKILLING",
+     "lines": [
+      {
+       "label": "SKILLING",
+       "before": 24,
+       "beforeText": "24",
+       "after": 14,
+       "afterText": "14",
+       "value": 14,
+       "valueText": "14",
+       "claim": "C28"
+      }
+     ],
+     "reveal": [
+      0.1,
+      4.5
+     ],
+     "out": 11.71
+    },
+    "source": "Court record \u00b7 years",
+    "title": {
+     "text": "SKILLING'S SENTENCE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.71
+    }
+   }
+  },
+  {
+   "shot_id": "E36_43",
+   "start": 532.54,
+   "end": 545.11,
+   "duration_s": 12.57,
+   "narration": {
+    "cue_id": "E36_089",
+    "cue_ids": [
+     "E36_089",
+     "E36_090"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.6,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "ARTHUR ANDERSEN",
+     "subline": "HOUSE HEARING \u00b7 24 JAN 2002",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 12.57
+    }
+   },
+   "asset_id": "arthur-andersen-witnesses",
+   "asset": {
+    "file": "arthur-andersen-witnesses.jpg"
+   },
+   "credit": "http://gopher.house.gov/stearns/Issues/E"
+  },
+  {
+   "shot_id": "E36_44",
+   "start": 545.11,
+   "end": 558.88,
+   "duration_s": 13.77,
+   "narration": {
+    "cue_id": "E36_091",
+    "cue_ids": [
+     "E36_091",
+     "E36_092"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "ANDERSEN ALREADY GONE",
+     "subline": "DOCUMENT HEARING COVER \u00b7 2002",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.77
+    },
+    "band_none": "hearing title cover shown as document identity; DocPage band is on the worker-retirement hearing excerpt"
+   },
+   "asset_id": "andersen-documents-hearing-cover",
+   "asset": {
+    "file": "andersen-documents-hearing-cover.jpg"
+   },
+   "credit": "Committee on Energy and Commerce"
+  },
+  {
+   "shot_id": "E36_45",
+   "start": 558.88,
+   "end": 570.3,
+   "duration_s": 11.42,
+   "narration": {
+    "cue_id": "E36_093",
+    "cue_ids": [
+     "E36_093",
+     "E36_094"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "the exits must close for everyone, or no one",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 11.42
+    },
+    "attribution": {
+     "text": "SARBANES-OXLEY \u00b7 2002",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 11.42
+    }
+   }
+  },
+  {
+   "shot_id": "E36_46",
+   "start": 570.3,
+   "end": 585.95,
+   "duration_s": 15.65,
+   "narration": {
+    "cue_id": "E36_095",
+    "cue_ids": [
+     "E36_095",
+     "E36_096"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "quote": {
+     "text": "Enron's bosses sold. Workers were locked in.",
+     "zone": "lower",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 15.65
+    },
+    "attribution": {
+     "text": "THE TRAP WAS THE DESIGN",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 15.65
+    }
+   }
+  },
+  {
+   "shot_id": "E36_47",
+   "start": 585.95,
+   "end": 590.95,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "MADOFF",
+     "subline": "TIME AND LEDGER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.0
+    }
+   },
+   "asset_id": null
+  }
+ ]
+}

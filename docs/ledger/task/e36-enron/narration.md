@@ -72,7 +72,7 @@ For a unique twenty-year deal, the mark was a model, and the model belonged to E
 
 Book the estimated profit at signing, and growth could arrive before a single dollar of cash.
 
-[CUE: chapter — Paper Profits, Hidden Debt]
+[CUE: chapter — Paper Profits]
 
 That created a hunger. Every quarter, Wall Street expected earnings to rise on schedule.
 

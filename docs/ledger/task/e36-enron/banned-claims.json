@@ -42,7 +42,7 @@
  "patterns": [
   {
    "id": "B1",
-   "match": "invented that week to trap",
+   "match": "plot invented to trap",
    "negated_by": [
     "not",
     "never",

@@ -1,5 +1,5 @@
 {
- "alignment_sha256": "97a25a77386b77bf968fac7e46833cbf17ac149e238945fdd839fce95bf5f347",
+ "alignment_sha256": "2db5c4867edda9b57fd0468ee227aa03b572978431f0a8a3e94e877e36d4f772",
  "asr_sha256": "458307c4a986fbecb6f2c7cd652c864c05e1835099141f1b297922fa7255c270",
  "atom_count": 1445,
  "atoms": [
@@ -5784,9 +5784,9 @@
    "start": 583.485
   }
  ],
- "narration_sha256": "23eea5966e7e7004a8bab8739136e131196d2f402396461a39566d43aef7e8e1",
+ "narration_sha256": "0ff7a06cb72ec703b7ff8ac3505d4c28e43e627cf43748b74f7b827de1476a5c",
  "schema": "narration-alignment/1",
- "token_count": 1593,
+ "token_count": 1591,
  "tokens": [
   {
    "atom_first": null,
@@ -11511,27 +11511,7 @@
    "onset": null,
    "token": "profits",
    "words": [
-    "Profits,"
-   ]
-  },
-  {
-   "atom_first": null,
-   "atom_last": null,
-   "end": null,
-   "onset": null,
-   "token": "hidden",
-   "words": [
-    "Hidden"
-   ]
-  },
-  {
-   "atom_first": null,
-   "atom_last": null,
-   "end": null,
-   "onset": null,
-   "token": "debt",
-   "words": [
-    "Debt]"
+    "Profits]"
    ]
   },
   {
