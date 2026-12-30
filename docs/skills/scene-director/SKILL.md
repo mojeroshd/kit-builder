@@ -53,6 +53,16 @@ film (frames + timing), before owner viewing.
    present-day imagery only for present-day lines. (Episodes 21-37:
    period photo/document base for the majority of runtime.)
 
+## Hero object: the Living Ledger (owner 2026-12-30)
+Give the episode one recurring hero object: a `HeroObject` ledger
+(accounts such as PAID / PROFITED / BORE THE COST, flows between
+them) with one `ledger_id`, placed at each argument turn where the
+account changes (typically 3-5 appearances). It grows: each
+appearance raises `stage`, carries every earlier entry
+(`carried: true`) and adds the new ones on their spoken beats.
+Amounts are claim-bound or `unknown`. Shape: docs/SCENE-AS-EVENT.md
+(Hero Object template).
+
 ## Gate (deliberate violation must block)
 Director checklist in production line: chapters declared, seam beat
 present, hero holds listed, transition vocabulary respected,
