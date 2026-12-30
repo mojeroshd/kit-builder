@@ -1,0 +1,36 @@
+{
+ "caption_cues_local": 105,
+ "caption_cues_verified": "track serving; local SRT 105 cues inserted",
+ "captions": [
+  {
+   "isDraft": false,
+   "language": "en",
+   "name": "English",
+   "status": "serving",
+   "trackKind": "standard"
+  }
+ ],
+ "channelId": "UC60bHFNe0g4hlUEC1dyTdog",
+ "channelTitle": "Time And Ledger",
+ "duration": "PT9M37S",
+ "duration_s": 576.22,
+ "link": "https://youtu.be/Z8N5XvOJOL0",
+ "owner_approved": true,
+ "privacy": "private",
+ "publishAt": "2027-01-23T21:00:00Z",
+ "recording_date": "2027-01-23",
+ "scheduled": true,
+ "sha256": "6b91a646c0ff3b548883e405f5004fbbeccf16e5831c74603a256e37ec0edcbe",
+ "superseded_r2_deleted": "kqWYaiHw4zc",
+ "thumbnail_text": "LEFT TO DIE",
+ "thumbnails": [
+  "default",
+  "high",
+  "maxres",
+  "medium",
+  "standard"
+ ],
+ "title": "Washington Let Lehman Die. Then It Saved AIG in a Day",
+ "uploadStatus": "processed",
+ "video_id": "Z8N5XvOJOL0"
+}

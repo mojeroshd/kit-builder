@@ -1,0 +1,20 @@
+{
+ "archive_tag": "archive/e34-sealed",
+ "captions_cues": 105,
+ "captions_sha256": "8a9f58dda51f178fe631070b779b418dafe8d64dd6d2e12f19c25e1a530d52c2",
+ "duration_s": 576.22,
+ "episode": 34,
+ "film_sha256": "6b91a646c0ff3b548883e405f5004fbbeccf16e5831c74603a256e37ec0edcbe",
+ "owner_order": "E34 r3 Z8N5XvOJOL0 approved as-is, NO Render #4; schedule Sat 2027-01-23 and close (2026-12-29)",
+ "publish_at": "2027-01-23T21:00:00Z",
+ "publish_at_local": "Sat 2027-01-23 16:00 America/New_York",
+ "recording_date": "2027-01-23",
+ "status": "CLOSED (owner-approved + scheduled)",
+ "sweep": "Superseded r2 kqWYaiHw4zc deleted (204, read-back absent); zero non-public unscheduled uploads remain (75 uploads).",
+ "thumbnail_note": "Verified interim 1280x720 re-set via API, all sizes present; Flow final not generated so closing did not stall.",
+ "thumbnail_sha256": "90318ecfbfc05f599926e2109704ca030eb7211283b1900cb8a48a6cb62008c7",
+ "thumbnail_text": "LEFT TO DIE",
+ "title": "Washington Let Lehman Die. Then It Saved AIG in a Day",
+ "topic": "Lehman and AIG, 2008",
+ "video_id": "Z8N5XvOJOL0"
+}

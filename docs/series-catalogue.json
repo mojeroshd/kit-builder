@@ -1,9 +1,5 @@
 {
- "in_production": {
-  "n": 34,
-  "topic": "Lehman and AIG, 2008",
-  "card_title": "LEFT TO DIE"
- },
+ "in_production": {},
  "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed \u2014 that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the \u0634\u0648\u0631\u0627 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
   {
@@ -367,6 +363,24 @@
    "scheduled": true,
    "topic": "Nixon Wage and Price Freeze, 1971",
    "video_id": "_GA7HHwkos4"
+  },
+  {
+   "current_film": {
+    "note": "Owner approved r3 2026-12-29, no r4; scheduled Sat 2027-01-23 16:00 America/New_York, API read-back verified. Episode closed.",
+    "owner_approved": true,
+    "publish_at": "2027-01-23T21:00:00Z",
+    "scheduled": true,
+    "sha256": "6b91a646c0ff3b548883e405f5004fbbeccf16e5831c74603a256e37ec0edcbe",
+    "video_id": "Z8N5XvOJOL0",
+    "visibility": "scheduled"
+   },
+   "n": 34,
+   "owner_approved": true,
+   "publish_at": "2027-01-23T21:00:00Z",
+   "publish_date": "2027-01-23",
+   "scheduled": true,
+   "topic": "Lehman and AIG, 2008",
+   "video_id": "Z8N5XvOJOL0"
   }
  ],
  "updated": "2026-12-29",
