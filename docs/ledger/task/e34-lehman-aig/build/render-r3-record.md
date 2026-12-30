@@ -1,0 +1,11 @@
+# E34 surgical Render #3 record (owner-authorized, 3 defects only)
+- run: 52641100864 (plan + 6 chunk batches success; join still running at local assembly, E32/E33 pattern)
+- inputs: e34-r3-inputs-2f8a6825 prerelease verified live before dispatch, zip sha256 0c2961e6f12ae820dff85ee8bc56d65185f1c2993ac03c4bf337335c8a10da82; prerelease + 6 chunk artifacts deleted after local assembly, artifact total_count 0, release not found on re-check
+- fix commit: 2f8a6825
+- preflight: PASS exit 0 (validator/layout/geometry/word-sync/face-overlap/zoom/endcard PASS; advisory spec-parity 6 captions incl. E34_48, window first_reveal)
+- final: runtime/e34/render/final-r3/final.mp4 sha256 6b91a646c0ff3b548883e405f5004fbbeccf16e5831c74603a256e37ec0edcbe duration 576.22s, 619,372,053 bytes; 21 chunks concatenated + mix-mastered.wav AAC 192k; final-file frames viewed 420/513/519s plus E34_37/E34_47/E34_48/E34_49 stills
+- proxy halves split 288.11s: runtime/e34/render/proxy-r3/proxy-half1.mp4 288.13s sha256 850cb2397db8250dc9adae3620e11a5624eee1762c9d4bd28419c0c0f863bb3d; proxy-half2.mp4 288.11s sha256 2646b8078fd2cafed26c9f2b542bbd35db55f179a1c734ea70a37bf212b2902e
+- fixes (only the 3 owner-named defects): E34_37 Dow SlopeChart2 replaced WaterfallChart2 DOW JONES · ONE-DAY DROP, 26 SEP 11,143 -> DROP -778 -> 29 SEP 10,365, no peak line, no 15 Sep plot; E34_47 TARP UnitGrid2 replaced WaterfallChart2 TARP · FINAL LEDGER, DISBURSED $443.5B, COLLECTED -$425.5B, INTEREST +$13.1B, NET COST $31.1B; E34_48 Utah MapShot replaced asset-less black-gold QuoteCard "repaid, with a positive return" / AIG SUPPORT · REPAID synced to cue E34_096 word "repaid"
+- untouched: E34_23 broke-the-buck, audio, all timings, every other shot content
+- standards: photo 27/54=50.0% non-EndCard, Kinetic 3, transitions E34_10/24/36/49, camera_path E34_02, parallax E34_28, DocPage bands E34_38/39, asset-less QuoteCards E34_09/44/48, EndCard NEXT SOCIAL SECURITY
+- disclosures: dissolve transition moved E34_48 -> E34_49 (asset-less quote first-reveal validator conflict; 4-transition floor kept); Dow drop displayed -778 rounded, plotted -777.68; E34_48 quote reveals at 2.26s on the spoken word "repaid" so the card opens on the black-gold ground (same pattern as E34_09); no upload, no Render #4
