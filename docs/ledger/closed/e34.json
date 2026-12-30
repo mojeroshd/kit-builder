@@ -1,5 +1,6 @@
 {
  "archive_tag": "archive/e34-sealed",
+ "seal_commit": "d1ed014d75d162ca404cbc2c80a3d9a3a789c783",
  "captions_cues": 105,
  "captions_sha256": "8a9f58dda51f178fe631070b779b418dafe8d64dd6d2e12f19c25e1a530d52c2",
  "duration_s": 576.22,
