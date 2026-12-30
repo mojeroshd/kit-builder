@@ -1,0 +1,70 @@
+{
+  "video_id": "fzM3XKURpe8",
+  "url": "https://youtu.be/fzM3XKURpe8",
+  "title": "Bernie Madoff: The $65 Billion That Never Existed",
+  "privacy": "private",
+  "publishAt": null,
+  "video_sha256": "8d18a8e44c1304dc0a93f5d43ec52c2ee388b238b67faf9a32b7efea7b59e598",
+  "duration_s": 577.26,
+  "thumbnail": "$65B NEVER EXISTED",
+  "thumbnail_sha256": "b0930f295004dfa8d8326fa4dac9340df98f9b079bc73afa8854a802336f3a3f",
+  "captions_cues": 96,
+  "captions_sha256": "494cb9b44ff705a2bc8d8400f26d7c04d8c77f790e30868f23d7def672816e30",
+  "readback": {
+    "kind": "youtube_studio_readback",
+    "video_id": "fzM3XKURpe8",
+    "title": "Bernie Madoff: The $65 Billion That Never Existed",
+    "channel_id": "UC60bHFNe0g4hlUEC1dyTdog",
+    "privacyStatus": "private",
+    "publishAt": null,
+    "recordingDate": null,
+    "thumbnails": {
+      "default": {
+        "url": "https://i9.ytimg.com/vi/fzM3XKURpe8/default.jpg?sqp=COCy1dkG&rs=AOn4CLB70G-szNR8HE1O_LgPuscIvuj0_g",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i9.ytimg.com/vi/fzM3XKURpe8/mqdefault.jpg?sqp=COCy1dkG&rs=AOn4CLC-uz7PPyJwjZzon02q7SeBRflygg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i9.ytimg.com/vi/fzM3XKURpe8/hqdefault.jpg?sqp=COCy1dkG&rs=AOn4CLBJgAflgSdxoMzFp0YuMws1v2sjGw",
+        "width": 480,
+        "height": 360
+      },
+      "standard": {
+        "url": "https://i9.ytimg.com/vi/fzM3XKURpe8/sddefault.jpg?sqp=COCy1dkG&rs=AOn4CLBmPNimk9oG0GkzTpErWieENmzHIw",
+        "width": 640,
+        "height": 480
+      },
+      "maxres": {
+        "url": "https://i9.ytimg.com/vi/fzM3XKURpe8/maxresdefault.jpg?sqp=COCy1dkG&rs=AOn4CLB2NxCKTf1YjLgbaJXCcQCsvTMHQQ",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "captions": [
+      {
+        "id": "AUieDaYgafSVXv6sqelLRwqqV2VmrvvX7AIS3Nk79DiNtPgZUba9dRI-",
+        "language": "en",
+        "trackKind": "standard",
+        "isDraft": false
+      }
+    ],
+    "duration_seconds": 578.0,
+    "served_thumbnail_sha256": "5002a0dcaa7105f59c616845bf04d5dc2a5509fb6d796849f5aecc9e7f1f3d54",
+    "served_thumbnail_url": "https://i9.ytimg.com/vi/fzM3XKURpe8/maxresdefault.jpg?sqp=COCy1dkG&rs=AOn4CLB2NxCKTf1YjLgbaJXCcQCsvTMHQQ",
+    "served_thumbnail_size": "maxres",
+    "bound_thumbnail_sha256": "b0930f295004dfa8d8326fa4dac9340df98f9b079bc73afa8854a802336f3a3f",
+    "thumbnail_identity": {
+      "psnr_db": 62.07,
+      "psnr_min_db": 24.0,
+      "ahash_hamming": 0,
+      "ahash_max_hamming": 8,
+      "verdict": "pass"
+    },
+    "problems": []
+  }
+}
