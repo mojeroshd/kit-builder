@@ -1,0 +1,211 @@
+{
+ "episode": "E37 Bernie Madoff",
+ "count": 26,
+ "source_images_kept": 13,
+ "detail_crops": 12,
+ "document_excerpts": 2,
+ "inspected_candidates": 15,
+ "rejected_after_inspection": 2,
+ "gaps": [
+  "No licence-clear period portrait of Harry Markopolos, Frank DiPascali, Irving Picard or feeder-fund principals - documents/cards carry those beats",
+  "No licence-clear 1960s Madoff firm or Nasdaq board photo - NYSE facade 2024 labelled substitute",
+  "House-arrest press and BOP Butner photos undated in pool; captions carry no photo date",
+  "Detail crops are reframings of kept sources used as dimmed Quote/Kinetic backings, not independent sources"
+ ],
+ "rejected": [
+  {
+   "slug": "nasdaq",
+   "file": "nasdaq.jpg",
+   "reason": "modern Nasdaq advertisement, anachronistic"
+  },
+  {
+   "slug": "markopolos-1981",
+   "file": "markopolos-1981.jpg",
+   "reason": "1981 yearbook portrait, wrong era"
+  }
+ ],
+ "kept": [
+  {
+   "slug": "butner",
+   "file": "butner.jpg",
+   "license": "Public domain",
+   "credit": "U.S. Government",
+   "date": ""
+  },
+  {
+   "slug": "courthouse",
+   "file": "courthouse.jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2012"
+  },
+  {
+   "slug": "e37-doc-hearing-title",
+   "file": "e37-doc-hearing-title.jpg",
+   "license": "Public domain",
+   "credit": "U.S. House of Representatives",
+   "date": "2009"
+  },
+  {
+   "slug": "e37-doc-oig-dtc",
+   "file": "e37-doc-oig-dtc.jpg",
+   "license": "Public domain",
+   "credit": "SEC Office of Investigations",
+   "date": "2009-08-31"
+  },
+  {
+   "slug": "hearing-cover-001",
+   "file": "hearing-cover-001.jpg",
+   "license": "Public domain",
+   "credit": "U.S. House of Representatives",
+   "date": "2009"
+  },
+  {
+   "slug": "house-arrest-press",
+   "file": "house-arrest-press.jpg",
+   "license": "CC BY 2.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": ""
+  },
+  {
+   "slug": "lehman-2008",
+   "file": "lehman-2008.jpg",
+   "license": "CC BY 2.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2008-09-15"
+  },
+  {
+   "slug": "lipstick-building",
+   "file": "lipstick-building.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2015"
+  },
+  {
+   "slug": "madoff-mugshot",
+   "file": "madoff-mugshot.jpg",
+   "license": "Public domain",
+   "credit": "U.S. Department of Justice",
+   "date": "2009"
+  },
+  {
+   "slug": "mui-closing",
+   "file": "mui-closing.jpg",
+   "license": "Public domain",
+   "credit": "U.S. Securities and Exchange Commission",
+   "date": "2001"
+  },
+  {
+   "slug": "nyse",
+   "file": "nyse.jpg",
+   "license": "CC0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2024"
+  },
+  {
+   "slug": "oig-cover-001",
+   "file": "oig-cover-001.jpg",
+   "license": "Public domain",
+   "credit": "SEC Office of Investigations",
+   "date": "2009-08-31"
+  },
+  {
+   "slug": "oig-findings-043",
+   "file": "oig-findings-043.jpg",
+   "license": "Public domain",
+   "credit": "SEC Office of Investigations",
+   "date": "2009-08-31"
+  },
+  {
+   "slug": "palm-beach",
+   "file": "palm-beach.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2012"
+  },
+  {
+   "slug": "sec-hq",
+   "file": "sec-hq.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2009"
+  },
+  {
+   "slug": "palm-detail",
+   "file": "palm-detail.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2012"
+  },
+  {
+   "slug": "nyse-detail",
+   "file": "nyse-detail.jpg",
+   "license": "CC0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2024"
+  },
+  {
+   "slug": "lipstick-detail",
+   "file": "lipstick-detail.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2015"
+  },
+  {
+   "slug": "lehman-detail",
+   "file": "lehman-detail.jpg",
+   "license": "CC BY 2.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2008-09-15"
+  },
+  {
+   "slug": "courthouse-detail",
+   "file": "courthouse-detail.jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2012"
+  },
+  {
+   "slug": "sec-detail",
+   "file": "sec-detail.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2009"
+  },
+  {
+   "slug": "mui-detail",
+   "file": "mui-detail.jpg",
+   "license": "Public domain",
+   "credit": "U.S. Securities and Exchange Commission",
+   "date": "2001"
+  },
+  {
+   "slug": "sec-flags",
+   "file": "sec-flags.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2009"
+  },
+  {
+   "slug": "courthouse-detail2",
+   "file": "courthouse-detail2.jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2012"
+  },
+  {
+   "slug": "findings-detail",
+   "file": "findings-detail.jpg",
+   "license": "Public domain",
+   "credit": "SEC Office of Investigations",
+   "date": "2009-08-31"
+  },
+  {
+   "slug": "butner-detail",
+   "file": "butner-detail.jpg",
+   "license": "Public domain",
+   "credit": "U.S. Government",
+   "date": ""
+  }
+ ]
+}

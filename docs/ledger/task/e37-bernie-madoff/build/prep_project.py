@@ -130,7 +130,7 @@ export const GoldenComp: React.FC<{ shot: any }> = ({ shot }) => (
 );
 """)
 pkg = json.loads((ROOT / "front-projects/e29-bonus-army/06_FROZEN_PILOT/package.json").read_text())
-pkg["name"] = "e36-frozen-pilot"
+pkg["name"] = "e37-frozen-pilot"
 (PILOT / "package.json").write_text(json.dumps(pkg, indent=2) + "\n")
 if (E6PILOT / "package-lock.json").exists():
     shutil.copy2(E6PILOT / "package-lock.json", PILOT / "package-lock.json")

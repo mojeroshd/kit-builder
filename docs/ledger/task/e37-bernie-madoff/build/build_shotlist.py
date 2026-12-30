@@ -186,17 +186,18 @@ add(47, 48, "PhotoCard", "courthouse.jpg",
     title="THE CLAWBACK", sub="MOYNIHAN COURTHOUSE · PHOTO 2012")
 add(49, 50, "PhotoCard", "sec-hq.jpg",
     title="MARKOPOLOS WARNED THE SEC", sub="SEC HEADQUARTERS · PHOTO 2009")
-add(51, 53, "TimelineChart2", None, title="THE WARNINGS",
+add(51, 52, "TimelineChart2", None, title="THE WARNINGS",
     source="Markopolos complaints",
     axis=("2000-01", "2002-06"),
     events=[("2000-05", "2000-06", "EIGHT PAGE COMPLAINT", 51, "eight", "eight-page complaint"),
             ("2000-05", "2000-06", "POSSIBILITIES OFFERED", 51, "offered", "offered two possibilities"),
+            ("2000-05", "2000-06", "CAME FROM SOMEWHERE", 51, "came", "came from somewhere else"),
             ("2000-05", "2000-06", "OR A PONZI SCHEME", 51, "Ponzi", "or it was a Ponzi scheme"),
             ("2001-01", "2002-01", "MADOFF HAD THREE", 52, "Madoff", "Madoff had three"),
-            ("2001-01", "2002-01", "DOWN MONTHS COMPARED", 52, "three", "three down months"),
-            ("2001-01", "2002-01", "WORST MONTH DOWN", 53, "worst", "worst month was down"),
-            ("2001-01", "2002-01", "FOURTEEN POINT FIVE", 53, "fourteen", "fourteen point five")])
-add(54, 55, "QuoteCard", "sec-detail.jpg",
+            ("2001-01", "2002-01", "DOWN MONTHS COMPARED", 52, "three", "three down months")])
+add(53, 53, "PhotoCard", "sec-flags.jpg",
+    title="THE MARKET FELL", sub="SEC HEADQUARTERS · PHOTO 2009")
+add(54, 55, "QuoteCard", "nyse-lettering.jpg",
     quote="The options Madoff claimed to trade did not exist in enough volume.",
     attribution="MARKOPOLOS · THE SIMPLEST PROOF", sync=(54, "options"), early=True)
 add(56, 57, "DocPage", "e37-doc-hearing-title.jpg",
@@ -225,11 +226,11 @@ add(67, 69, "TimelineChart2", None, title="THE INNER CIRCLE",
             ("2014-03", "2014-04", "CONVICTED AT TRIAL", 69, "convicted", "convicted at trial")])
 add(70, 72, "QuoteCard", "mui-detail.jpg",
     quote="who built the fake statement systems",
-    attribution="THE PROGRAMMERS · CONVICTED", sync=(71, "built"), early=True,
+    attribution="THE PROGRAMMERS", sync=(71, "built"), early=True,
     band_none="MUI form detail as dimmed quote backing; DocPage bands are on the hearing title and OIG findings excerpts")
-add(73, 75, "KineticStatement", "sec-flags.jpg",
+add(73, 75, "KineticStatement", "sec-detail.jpg",
     statement="WHO PAID", layout="chain",
-    nodes=[("AUDITOR NEVER AUDITED", "PROSECUTORS SAID"),
+    nodes=[("NEVER AUDITED", "OUTSIDE AUDITOR"),
            ("HOME DETENTION", "NOT PRISON"),
            ("SONS NEVER CHARGED", "THEY REPORTED HIM")],
     anchors=[(73, "audited"), (74, "home"), (75, "charged")],
@@ -520,9 +521,9 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
     if spec.get("band_none"):
         pr["band_none"] = spec["band_none"]
     # cinematic floor: transitions on section shifts
-    TRANS = {8: ("dissolve", "left"), 14: ("wipe", "left"),
+    TRANS = {6: ("dissolve", "left"), 14: ("wipe", "left"),
              21: ("dissolve", "right"), 29: ("wipe", "left"),
-             35: ("dissolve", "left")}
+             36: ("dissolve", "left")}
     if i in TRANS:
         kind, direction = TRANS[i]
         shot["transition_in"] = {"kind": kind, "dur_s": 0.6, "dir": direction}
@@ -560,7 +561,7 @@ doc = {"episode": "E37", "fps": 30,
            {"title": "The man who did the math", "question": "Why did the SEC never check?",
             "hero_shot": "E37_21"},
            {"title": "The money that came back", "question": "How did victims recover so much?",
-            "hero_shot": "E37_39"}],
+            "hero_shot": "E37_40"}],
            "seam": {"shot_id": "E37_20", "hold_s": 1.42}},
        "timing_status": f"master {total}s; seam {seam[0]}-{seam[1]}s; silent EndCard after last spoken word",
        "shots": shots}

@@ -360,35 +360,65 @@
    "content_class": "photograph",
    "sha256": "6ff49a579235cbe73b59a2913a4211bdba2a57205d11c879a8cd3993de53693c"
   },
-  "sec-detail": {
-   "caption": "SEC headquarters facade detail crop - Glass facade of the U.S. Securities and Exchange Commission headquarters with flags - photo 2009",
+  "sec-flags": {
+   "caption": "SEC headquarters flags detail crop - Glass facade of the U.S. Securities and Exchange Commission headquarters with flags - photo 2009",
    "credit": "Wikimedia Commons contributor",
    "date": "2009",
-   "file": "sec-detail.jpg",
+   "file": "sec-flags.jpg",
    "license": "CC BY-SA 3.0",
    "period_label": "2009",
    "source_page_url": "",
-   "title": "SEC headquarters facade detail crop",
+   "title": "SEC headquarters flags detail crop",
    "width": 1600,
    "height": 900,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "identity_audit_ref": "sec-detail",
+    "identity_audit_ref": "sec-flags",
     "checked_by": "e37 visual inspection",
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_23 \u2014 Markopolos estimated Madoff would have needed many times more index options than the entire market held.",
-   "identity_as_read": "SEC headquarters facade detail crop - Glass facade of the U.S. Securities and Exchange Commission headquarters with flags - photo 2009",
-   "subject": "SEC headquarters facade detail crop - Glass facade of the U.S. Securities and Exchange Commission headquarters with flags - photo 2009",
+   "narration_line": "E37_23 \u2014 Madoff's worst month was down one point four four percent. The market's was down fourteen point five eight.",
+   "identity_as_read": "SEC headquarters flags detail crop - Glass facade of the U.S. Securities and Exchange Commission headquarters with flags - photo 2009",
+   "subject": "SEC headquarters flags detail crop - Glass facade of the U.S. Securities and Exchange Commission headquarters with flags - photo 2009",
    "depicted_period": "2009",
    "line_year": 2009,
    "source_year": 2009,
    "source_date_text": "2009",
    "license_provenance": "original source page",
    "content_class": "photograph",
-   "sha256": "528eed2001d4bde2e3313eea9f2bc926d9f1997faca196d0bd2aaee6c3e0d071"
+   "sha256": "4a68ec8a256a688d1a552a4d2844b5818987bae22dff5336a8b1ce885cce6add"
+  },
+  "nyse-lettering": {
+   "caption": "STOCK EXCHANGE lettering detail crop - Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2024",
+   "file": "nyse-lettering.jpg",
+   "license": "CC0",
+   "period_label": "2024",
+   "source_page_url": "",
+   "title": "NYSE lettering detail crop",
+   "width": 1600,
+   "height": 753,
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "identity_audit_ref": "nyse-lettering",
+    "checked_by": "e37 visual inspection",
+    "checked_on": "2026-12-30",
+    "note": "viewed on labelled pool contact sheet; plate clear of any face"
+   },
+   "narration_line": "E37_24 \u2014 Markopolos estimated Madoff would have needed many times more index options than the entire market held.",
+   "identity_as_read": "STOCK EXCHANGE lettering detail crop - Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street",
+   "subject": "STOCK EXCHANGE lettering detail crop - Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street",
+   "depicted_period": "2024",
+   "line_year": 2024,
+   "source_year": 2024,
+   "source_date_text": "2024",
+   "license_provenance": "original source page",
+   "content_class": "photograph",
+   "sha256": "7c12ac7f5e2c0a281ed7664715e874e07919657f6900fc3d08cfdb015acadbcc"
   },
   "e37-doc-hearing-title": {
    "caption": "Binarized crop of the 2009 House hearing title: Assessing the Madoff Ponzi Scheme and Regulatory Failures",
@@ -400,56 +430,56 @@
    "source_page_url": "",
    "title": "House hearing title excerpt",
    "width": 1424,
-   "height": 582,
+   "height": 842,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "text_block": {
     "x0": 0.2275,
-    "y0": 0.1065,
+    "y0": 0.3812,
     "x1": 0.7732,
-    "y1": 0.2801,
+    "y1": 0.5036,
     "lines": 2,
-    "line_pitch": 0.10309,
+    "line_pitch": 0.07126,
     "line_pitch_x": 0.04213,
     "line_boxes": [
      [
       0.2275,
-      0.1065,
+      0.3812,
       0.7732,
-      0.1787
+      0.4323
      ],
      [
       0.3069,
-      0.2096,
+      0.4525,
       0.6938,
-      0.2801
+      0.5036
      ],
      [
       0.4052,
-      0.5825,
+      0.7114,
       0.5969,
-      0.6546
+      0.7613
      ],
      [
       0.4473,
-      0.6976,
+      0.7898,
       0.5534,
-      0.7251
+      0.8112
      ],
      [
       0.2451,
-      0.7698,
+      0.8409,
       0.7556,
-      0.8282
+      0.8812
      ],
      [
       0.2956,
-      0.8729,
+      0.9121,
       0.7065,
-      0.9296
+      0.9513
      ]
     ],
-    "source_sha256": "6e4c024646eea7f76879d7b97b5980780b697dc5693b1e04146c56c8b6c8c29a",
+    "source_sha256": "7e3a0262437ffc08dfd5822ba59d6f6d48640f6e2bbd00f7ce6905f63555c666",
     "region": [
      0.0,
      0.0,
@@ -465,7 +495,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_24 \u2014 In 2005 he sent the commission a report titled, The World's Largest Hedge Fund is a Fraud.",
+   "narration_line": "E37_25 \u2014 In 2005 he sent the commission a report titled, The World's Largest Hedge Fund is a Fraud.",
    "identity_as_read": "Binarized crop of the 2009 House hearing title: Assessing the Madoff Ponzi Scheme and Regulatory Failures",
    "subject": "Binarized crop of the 2009 House hearing title: Assessing the Madoff Ponzi Scheme and Regulatory Failures",
    "depicted_period": "2009",
@@ -474,7 +504,7 @@
    "source_date_text": "2009",
    "license_provenance": "original source page",
    "content_class": "document",
-   "sha256": "6e4c024646eea7f76879d7b97b5980780b697dc5693b1e04146c56c8b6c8c29a"
+   "sha256": "7e3a0262437ffc08dfd5822ba59d6f6d48640f6e2bbd00f7ce6905f63555c666"
   },
   "oig-cover-001": {
    "caption": "Blue cover of SEC OIG Report 509, Investigation of Failure of the SEC to Uncover Bernard Madoff's Ponzi Scheme, 31 August 2009",
@@ -495,7 +525,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_25 \u2014 The commission's own inspector general later counted six substantive complaints, starting in 1992.",
+   "narration_line": "E37_26 \u2014 The commission's own inspector general later counted six substantive complaints, starting in 1992.",
    "identity_as_read": "Blue cover of SEC OIG Report 509, Investigation of Failure of the SEC to Uncover Bernard Madoff's Ponzi Scheme, 31 August 2009",
    "subject": "Blue cover of SEC OIG Report 509, Investigation of Failure of the SEC to Uncover Bernard Madoff's Ponzi Scheme, 31 August 2009",
    "depicted_period": "2009",
@@ -525,7 +555,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_26 \u2014 Three examinations and two investigations followed. Not one verified his trading with an independent third party.",
+   "narration_line": "E37_27 \u2014 Three examinations and two investigations followed. Not one verified his trading with an independent third party.",
    "identity_as_read": "Findings page of SEC OIG-509 stating the SEC never verified Madoff's trading through an independent third party",
    "subject": "Findings page of SEC OIG-509 stating the SEC never verified Madoff's trading through an independent third party",
    "depicted_period": "2009",
@@ -658,7 +688,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_27 \u2014 Instead of asking the depository, they asked Madoff himself. He handed them paper, and they left.",
+   "narration_line": "E37_28 \u2014 Instead of asking the depository, they asked Madoff himself. He handed them paper, and they left.",
    "identity_as_read": "Binarized crop of OIG-509 findings: the SEC did not seek Depository Trust Company records, but sought copies from Madoff himself",
    "subject": "Binarized crop of OIG-509 findings: the SEC did not seek Depository Trust Company records, but sought copies from Madoff himself",
    "depicted_period": "2009",
@@ -688,7 +718,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_28 \u2014 A draft letter to check trades independently was never sent, because it was considered too time-consuming.",
+   "narration_line": "E37_29 \u2014 A draft letter to check trades independently was never sent, because it was considered too time-consuming.",
    "identity_as_read": "SEC Matter Under Inquiry closing form, handwritten case entries and closed status circled, 2001 exhibit",
    "subject": "SEC Matter Under Inquiry closing form, handwritten case entries and closed status circled, 2001 exhibit",
    "depicted_period": "2001",
@@ -718,7 +748,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_29 \u2014 After the collapse, many victims asked the obvious question: did Bernie really do this alone?",
+   "narration_line": "E37_30 \u2014 After the collapse, many victims asked the obvious question: did Bernie really do this alone?",
    "identity_as_read": "The cylindrical Lipstick Building tower in Manhattan seen from street level - photo 2015",
    "subject": "The cylindrical Lipstick Building tower in Manhattan seen from street level - photo 2015",
    "depicted_period": "2015",
@@ -748,7 +778,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_31 \u2014 Programmers Jerome O'Hara and George Perez, who built the fake statement systems, received two and a half years each.",
+   "narration_line": "E37_32 \u2014 Programmers Jerome O'Hara and George Perez, who built the fake statement systems, received two and a half years each.",
    "identity_as_read": "SEC MUI form status block detail crop - SEC Matter Under Inquiry closing form, handwritten case entries and closed status circled, 2001 exhibit",
    "subject": "SEC MUI form status block detail crop - SEC Matter Under Inquiry closing form, handwritten case entries and closed status circled, 2001 exhibit",
    "depicted_period": "2001",
@@ -759,35 +789,35 @@
    "content_class": "document",
    "sha256": "968b0927aa4f7cc17e4240a06136f4ec8fdca81cab0bd151c4b0e278beb6c606"
   },
-  "sec-flags": {
-   "caption": "SEC headquarters flags detail crop - Glass facade of the U.S. Securities and Exchange Commission headquarters with flags - photo 2009",
+  "sec-detail": {
+   "caption": "SEC headquarters facade detail crop - Glass facade of the U.S. Securities and Exchange Commission headquarters with flags - photo 2009",
    "credit": "Wikimedia Commons contributor",
    "date": "2009",
-   "file": "sec-flags.jpg",
+   "file": "sec-detail.jpg",
    "license": "CC BY-SA 3.0",
    "period_label": "2009",
    "source_page_url": "",
-   "title": "SEC headquarters flags detail crop",
+   "title": "SEC headquarters facade detail crop",
    "width": 1600,
    "height": 900,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "identity_audit_ref": "sec-flags",
+    "identity_audit_ref": "sec-detail",
     "checked_by": "e37 visual inspection",
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_32 \u2014 His outside auditor, David Friehling, never actually audited anything, prosecutors said.",
-   "identity_as_read": "SEC headquarters flags detail crop - Glass facade of the U.S. Securities and Exchange Commission headquarters with flags - photo 2009",
-   "subject": "SEC headquarters flags detail crop - Glass facade of the U.S. Securities and Exchange Commission headquarters with flags - photo 2009",
+   "narration_line": "E37_33 \u2014 His outside auditor, David Friehling, never actually audited anything, prosecutors said.",
+   "identity_as_read": "SEC headquarters facade detail crop - Glass facade of the U.S. Securities and Exchange Commission headquarters with flags - photo 2009",
+   "subject": "SEC headquarters facade detail crop - Glass facade of the U.S. Securities and Exchange Commission headquarters with flags - photo 2009",
    "depicted_period": "2009",
    "line_year": 2009,
    "source_year": 2009,
    "source_date_text": "2009",
    "license_provenance": "original source page",
    "content_class": "photograph",
-   "sha256": "4a68ec8a256a688d1a552a4d2844b5818987bae22dff5336a8b1ce885cce6add"
+   "sha256": "528eed2001d4bde2e3313eea9f2bc926d9f1997faca196d0bd2aaee6c3e0d071"
   },
   "courthouse-detail2": {
    "caption": "Moynihan courthouse entrance detail crop - Entrance doors and stone facade of the Moynihan federal courthouse in Manhattan - photo 2012",
@@ -808,7 +838,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_35 \u2014 Picard sued feeder funds, banks and early winners who had taken out more than they put in.",
+   "narration_line": "E37_36 \u2014 Picard sued feeder funds, banks and early winners who had taken out more than they put in.",
    "identity_as_read": "Moynihan courthouse entrance detail crop - Entrance doors and stone facade of the Moynihan federal courthouse in Manhattan - photo 2012",
    "subject": "Moynihan courthouse entrance detail crop - Entrance doors and stone facade of the Moynihan federal courthouse in Manhattan - photo 2012",
    "depicted_period": "2012",
@@ -838,7 +868,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_41 \u2014 Still, for a Ponzi scheme, recovering most of the real principal was extraordinary.",
+   "narration_line": "E37_42 \u2014 Still, for a Ponzi scheme, recovering most of the real principal was extraordinary.",
    "identity_as_read": "OIG-509 findings paragraph detail crop - Findings page of SEC OIG-509 stating the SEC never verified Madoff's trading through an independent third party",
    "subject": "OIG-509 findings paragraph detail crop - Findings page of SEC OIG-509 stating the SEC never verified Madoff's trading through an independent third party",
    "depicted_period": "2009",
@@ -868,7 +898,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_42 \u2014 Madoff died in federal prison in April 2021, aged eighty-two, still serving his one hundred fifty years.",
+   "narration_line": "E37_43 \u2014 Madoff died in federal prison in April 2021, aged eighty-two, still serving his one hundred fifty years.",
    "identity_as_read": "Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated",
    "subject": "Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated",
    "depicted_period": "undated",
@@ -898,7 +928,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_44 \u2014 The lesson is not that fraud pays. It is that steady, secret, unverifiable returns are not investing. They are a warning.",
+   "narration_line": "E37_45 \u2014 The lesson is not that fraud pays. It is that steady, secret, unverifiable returns are not investing. They are a warning.",
    "identity_as_read": "FMC Butner buildings detail crop - Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated",
    "subject": "FMC Butner buildings detail crop - Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated",
    "depicted_period": "undated",
