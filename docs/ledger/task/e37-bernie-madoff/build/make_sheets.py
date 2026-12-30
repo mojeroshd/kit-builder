@@ -30,5 +30,5 @@ for si in range((len(items) + per - 1) // per):
         y = (i // cols) * 330 + 35
         sheet.paste(im, (x, y))
         d.text((x, y - 28), f"{sid} {tpl}", fill="black", font=font)
-    sheet.save(out / f"all49-sheet-{si}.jpg", quality=88)
-    print(out / f"all49-sheet-{si}.jpg", len(batch))
+    sheet.save(out / f"all47-sheet-{si}.jpg", quality=88)
+    print(out / f"all47-sheet-{si}.jpg", len(batch))

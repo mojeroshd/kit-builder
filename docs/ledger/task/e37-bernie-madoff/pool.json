@@ -90,95 +90,95 @@
    "content_class": "photograph",
    "sha256": "6161e667da965d653bff665a06ed6fef7c49404802f8639755ecc288e940d366"
   },
-  "nyse": {
-   "caption": "Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street",
+  "nyse-facade": {
+   "caption": "NYSE facade crop - Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street",
    "credit": "Wikimedia Commons contributor",
    "date": "2024",
-   "file": "nyse.jpg",
+   "file": "nyse-facade.jpg",
    "license": "CC0",
    "period_label": "2024",
    "source_page_url": "",
-   "title": "New York Stock Exchange facade",
+   "title": "NYSE facade crop",
    "width": 1600,
-   "height": 1066,
+   "height": 569,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "identity_audit_ref": "nyse",
+    "identity_audit_ref": "nyse-facade",
     "checked_by": "e37 visual inspection",
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
    "narration_line": "E37_06 \u2014 His market-making business was real. He helped build electronic trading, and chaired Nasdaq's board.",
-   "identity_as_read": "Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street",
-   "subject": "Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street",
+   "identity_as_read": "NYSE facade crop - Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street",
+   "subject": "NYSE facade crop - Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street",
    "depicted_period": "2024",
    "line_year": 2024,
    "source_year": 2024,
    "source_date_text": "2024",
    "license_provenance": "original source page",
    "content_class": "photograph",
-   "sha256": "4cdf4b664f6ff1e9a8d9ffcc79faae74ea0ce050d5fb695c423d88b5f9beadf7"
+   "sha256": "8b2663740ca421e03baa9d7a846006a3032eb113294e137902cd75170f42ac57"
   },
-  "nyse-detail": {
-   "caption": "NYSE pediment detail crop - Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street",
+  "lipstick-detail2": {
+   "caption": "lipstick detail2 crop - The cylindrical Lipstick Building tower in Manhattan seen from street level - photo 2015",
    "credit": "Wikimedia Commons contributor",
-   "date": "2024",
-   "file": "nyse-detail.jpg",
-   "license": "CC0",
-   "period_label": "2024",
+   "date": "2015",
+   "file": "lipstick-detail2.jpg",
+   "license": "CC BY-SA 4.0",
+   "period_label": "2015",
    "source_page_url": "",
-   "title": "NYSE pediment detail crop",
+   "title": "lipstick detail2 crop",
    "width": 1600,
    "height": 900,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "identity_audit_ref": "nyse-detail",
+    "identity_audit_ref": "lipstick-detail2",
     "checked_by": "e37 visual inspection",
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
    "narration_line": "E37_08 \u2014 Madoff claimed a strategy called split-strike conversion, a name that sounded technical enough to end conversations.",
-   "identity_as_read": "NYSE pediment detail crop - Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street",
-   "subject": "NYSE pediment detail crop - Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street",
-   "depicted_period": "2024",
-   "line_year": 2024,
-   "source_year": 2024,
-   "source_date_text": "2024",
+   "identity_as_read": "lipstick detail2 crop - The cylindrical Lipstick Building tower in Manhattan seen from street level - photo 2015",
+   "subject": "lipstick detail2 crop - The cylindrical Lipstick Building tower in Manhattan seen from street level - photo 2015",
+   "depicted_period": "2015",
+   "line_year": 2015,
+   "source_year": 2015,
+   "source_date_text": "2015",
    "license_provenance": "original source page",
    "content_class": "photograph",
-   "sha256": "4696a14a1de7b709168fd177869afb41abc828fecb32fff7417815c7cbd7b3fd"
+   "sha256": "a76bf60cea5835434d81ae82186df2b8bbfe0b086e7e8b8451d2d9e9b3b2fdb4"
   },
-  "lehman-2008": {
-   "caption": "Crowds and press outside the illuminated Lehman Brothers building at night, 15 September 2008",
+  "lehman-crop": {
+   "caption": "lehman crop crop - Crowds and press outside the illuminated Lehman Brothers building at night, 15 September 2008",
    "credit": "Wikimedia Commons contributor",
    "date": "2008-09-15",
-   "file": "lehman-2008.jpg",
+   "file": "lehman-crop.jpg",
    "license": "CC BY 2.0",
    "period_label": "2008",
    "source_page_url": "",
-   "title": "Lehman Brothers collapse night",
+   "title": "lehman crop crop",
    "width": 1600,
-   "height": 1066,
+   "height": 900,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "identity_audit_ref": "lehman-2008",
+    "identity_audit_ref": "lehman-crop",
     "checked_by": "e37 visual inspection",
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
    "narration_line": "E37_10 \u2014 Madoff's statements barely noticed. That smoothness was not genius. It was the fingerprint of fraud.",
-   "identity_as_read": "Crowds and press outside the illuminated Lehman Brothers building at night, 15 September 2008",
-   "subject": "Crowds and press outside the illuminated Lehman Brothers building at night, 15 September 2008",
+   "identity_as_read": "lehman crop crop - Crowds and press outside the illuminated Lehman Brothers building at night, 15 September 2008",
+   "subject": "lehman crop crop - Crowds and press outside the illuminated Lehman Brothers building at night, 15 September 2008",
    "depicted_period": "2008",
    "line_year": 2008,
    "source_year": 2008,
    "source_date_text": "2008-09-15",
    "license_provenance": "original source page",
    "content_class": "photograph",
-   "sha256": "ee081e7927a656821184390e97f6477176aade69ce6f2f0a6b50ba5b330cc12e"
+   "sha256": "70926dbecd61d314996741fa46cf7fbc47a50c4b848f3b76a82415e135698c32"
   },
   "lipstick-detail": {
    "caption": "Lipstick Building upper tower detail crop - The cylindrical Lipstick Building tower in Manhattan seen from street level - photo 2015",
@@ -210,35 +210,35 @@
    "content_class": "photograph",
    "sha256": "6c7268cf24e753feaa6001594a5021aef60abd77d45041156fd5085c490b068d"
   },
-  "palm-beach": {
-   "caption": "Palm-lined Worth Avenue shopping street in Palm Beach with parked cars - photo 2012, wealthy-client locale",
+  "palm-beach-crop": {
+   "caption": "palm beach crop crop - Palm-lined Worth Avenue shopping street in Palm Beach with parked cars - photo 2012, wealthy-client locale",
    "credit": "Wikimedia Commons contributor",
    "date": "2012",
-   "file": "palm-beach.jpg",
+   "file": "palm-beach-crop.jpg",
    "license": "CC BY-SA 3.0",
    "period_label": "2012",
    "source_page_url": "",
-   "title": "Worth Avenue, Palm Beach",
+   "title": "palm beach crop crop",
    "width": 1600,
-   "height": 625,
+   "height": 775,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "identity_audit_ref": "palm-beach",
+    "identity_audit_ref": "palm-beach-crop",
     "checked_by": "e37 visual inspection",
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
    "narration_line": "E37_13 \u2014 Exclusivity did the marketing. If Bernie accepted your money, you were told, you were one of the fortunate few.",
-   "identity_as_read": "Palm-lined Worth Avenue shopping street in Palm Beach with parked cars - photo 2012, wealthy-client locale",
-   "subject": "Palm-lined Worth Avenue shopping street in Palm Beach with parked cars - photo 2012, wealthy-client locale",
+   "identity_as_read": "palm beach crop crop - Palm-lined Worth Avenue shopping street in Palm Beach with parked cars - photo 2012, wealthy-client locale",
+   "subject": "palm beach crop crop - Palm-lined Worth Avenue shopping street in Palm Beach with parked cars - photo 2012, wealthy-client locale",
    "depicted_period": "2012",
    "line_year": 2012,
    "source_year": 2012,
    "source_date_text": "2012",
    "license_provenance": "original source page",
    "content_class": "photograph",
-   "sha256": "387d0c080a4aa10704a4b047e70e5a3807e9ade92822fef86e66e5b028ce0fb6"
+   "sha256": "4ad15fec4dd6609346c2079eed977eaabe9c72cc89d3a3698e476b02290bffcd"
   },
   "lehman-detail": {
    "caption": "Lehman crowd detail crop, 15 September 2008 - Crowds and press outside the illuminated Lehman Brothers building at night, 15 September 2008",
@@ -838,7 +838,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_36 \u2014 Picard sued feeder funds, banks and early winners who had taken out more than they put in.",
+   "narration_line": "E37_35 \u2014 And the regulators? No Securities and Exchange Commission employee was criminally prosecuted.",
    "identity_as_read": "Moynihan courthouse entrance detail crop - Entrance doors and stone facade of the Moynihan federal courthouse in Manhattan - photo 2012",
    "subject": "Moynihan courthouse entrance detail crop - Entrance doors and stone facade of the Moynihan federal courthouse in Manhattan - photo 2012",
    "depicted_period": "2012",
@@ -848,6 +848,36 @@
    "license_provenance": "original source page",
    "content_class": "photograph",
    "sha256": "cbdd2a6d0ec414830be0b4ec9b2ee5500cabe884c954f9684ee383a41861b8a6"
+  },
+  "courthouse-detail3": {
+   "caption": "courthouse detail3 crop - Entrance doors and stone facade of the Moynihan federal courthouse in Manhattan - photo 2012",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2012",
+   "file": "courthouse-detail3.jpg",
+   "license": "CC BY-SA 2.0",
+   "period_label": "2012",
+   "source_page_url": "",
+   "title": "courthouse detail3 crop",
+   "width": 1600,
+   "height": 900,
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "identity_audit_ref": "courthouse-detail3",
+    "checked_by": "e37 visual inspection",
+    "checked_on": "2026-12-30",
+    "note": "viewed on labelled pool contact sheet; plate clear of any face"
+   },
+   "narration_line": "E37_37 \u2014 Picard sued feeder funds, banks and early winners who had taken out more than they put in.",
+   "identity_as_read": "courthouse detail3 crop - Entrance doors and stone facade of the Moynihan federal courthouse in Manhattan - photo 2012",
+   "subject": "courthouse detail3 crop - Entrance doors and stone facade of the Moynihan federal courthouse in Manhattan - photo 2012",
+   "depicted_period": "2012",
+   "line_year": 2012,
+   "source_year": 2012,
+   "source_date_text": "2012",
+   "license_provenance": "original source page",
+   "content_class": "photograph",
+   "sha256": "8900e5925c07d975336cf50965cb5b273d53baaeed9d25542e991699d21df449"
   },
   "findings-detail": {
    "caption": "OIG-509 findings paragraph detail crop - Findings page of SEC OIG-509 stating the SEC never verified Madoff's trading through an independent third party",
@@ -859,7 +889,7 @@
    "source_page_url": "https://www.sec.gov/files/oig-509-exec-summary.pdf",
    "title": "OIG-509 findings paragraph detail crop",
    "width": 1600,
-   "height": 597,
+   "height": 727,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
@@ -868,7 +898,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_42 \u2014 Still, for a Ponzi scheme, recovering most of the real principal was extraordinary.",
+   "narration_line": "E37_43 \u2014 Still, for a Ponzi scheme, recovering most of the real principal was extraordinary.",
    "identity_as_read": "OIG-509 findings paragraph detail crop - Findings page of SEC OIG-509 stating the SEC never verified Madoff's trading through an independent third party",
    "subject": "OIG-509 findings paragraph detail crop - Findings page of SEC OIG-509 stating the SEC never verified Madoff's trading through an independent third party",
    "depicted_period": "2009",
@@ -877,7 +907,7 @@
    "source_date_text": "2009-08-31",
    "license_provenance": "original source page",
    "content_class": "document",
-   "sha256": "029ced16c552c26fbef3911d4cd396b822fad59cca45b6aef0558567f0e63c02"
+   "sha256": "00307f869793bacf13dfa417f4a7b2ba75bea34532651b149ad65e3f52060b6e"
   },
   "butner": {
    "caption": "Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated",
@@ -898,7 +928,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E37_43 \u2014 Madoff died in federal prison in April 2021, aged eighty-two, still serving his one hundred fifty years.",
+   "narration_line": "E37_44 \u2014 Madoff died in federal prison in April 2021, aged eighty-two, still serving his one hundred fifty years.",
    "identity_as_read": "Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated",
    "subject": "Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated",
    "depicted_period": "undated",
@@ -908,36 +938,6 @@
    "license_provenance": "original source page",
    "content_class": "photograph",
    "sha256": "44d7a1c2481a39bef03f4c4371da74e2020b96eb837f18d7077709bbb59f162a"
-  },
-  "butner-detail": {
-   "caption": "FMC Butner buildings detail crop - Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated",
-   "credit": "U.S. Government",
-   "date": "",
-   "file": "butner-detail.jpg",
-   "license": "Public domain",
-   "period_label": "undated",
-   "source_page_url": "",
-   "title": "FMC Butner buildings detail crop",
-   "width": 1600,
-   "height": 1085,
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "face_none": {
-    "identity_audit_ref": "butner-detail",
-    "checked_by": "e37 visual inspection",
-    "checked_on": "2026-12-30",
-    "note": "viewed on labelled pool contact sheet; plate clear of any face"
-   },
-   "narration_line": "E37_45 \u2014 The lesson is not that fraud pays. It is that steady, secret, unverifiable returns are not investing. They are a warning.",
-   "identity_as_read": "FMC Butner buildings detail crop - Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated",
-   "subject": "FMC Butner buildings detail crop - Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated",
-   "depicted_period": "undated",
-   "line_year": 2008,
-   "source_year": 2008,
-   "source_date_text": "",
-   "license_provenance": "original source page",
-   "content_class": "photograph",
-   "sha256": "763880a6d217e581d2fbc1c08a8f942ba0246fc5204582117acf86b32879bb1f"
   }
  }
 }

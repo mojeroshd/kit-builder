@@ -1,6 +1,6 @@
-# E37 Bernie Madoff image pool (13 kept source images + 12 detail crops + 2 document excerpts, 15 inspected, 2 rejected)
+# E37 Bernie Madoff image pool (13 kept source images + 17 detail crops + 2 document excerpts, 15 inspected, 2 rejected)
 
-All kept files visually inspected (parent + labelled contact sheets). Licences as bound at pool stage; CC photo credits are generic Wikimedia Commons contributor where the source page credit was not carried into the pool - verify exact author strings before publishing. Modern/substitute photos captioned honestly with photo dates on screen.
+All kept files visually inspected (parent + labelled contact sheets). Licences as bound at pool stage; CC photo credits are generic Wikimedia Commons contributor where the source page credit was not carried into the pool - verify exact author strings and source-page URLs before publishing. Modern/substitute photos captioned honestly with photo dates on screen.
 
 ## Rejected after inspection
 nasdaq.jpg = modern Nasdaq advertisement, anachronistic as period evidence; markopolos-1981.jpg = 1981 yearbook portrait, wrong era for the 2000-2005 warnings. Neither is used.
@@ -9,7 +9,7 @@ nasdaq.jpg = modern Nasdaq advertisement, anachronistic as period evidence; mark
 - No licence-clear period portrait of Harry Markopolos, Frank DiPascali, Irving Picard or the feeder-fund principals: name/number cards, SEC building, hearing and OIG documents carry those beats; do not scrape press photos.
 - No licence-clear 1960s Madoff firm or Nasdaq board photo: NYSE facade 2024 is a labelled substitute.
 - House-arrest press photo and BOP Butner photo are undated in the pool; on-screen captions carry no photo date for either.
-- Detail crops are reframings of kept source images used as dimmed Quote/Kinetic backings, spaced from their full-frame uses; they are not independent sources.
+- Detail crops are reframings of kept source images used as dimmed Quote/Kinetic backings or face-safe photo crops, spaced from their full-frame uses; they are not independent sources.
 
 ## Kept
 ### butner.jpg — FMC Butner federal prison
@@ -140,4 +140,34 @@ nasdaq.jpg = modern Nasdaq advertisement, anachronistic as period evidence; mark
 ### butner-detail.jpg — FMC Butner buildings detail crop
 - Shows: FMC Butner buildings detail crop - Low institutional buildings and lawns of the Federal Medical Center at Butner - BOP photo, undated
 - Licence: Public domain | Credit: U.S. Government | Date: undated
+- Source: pool source page (see pool.json)
+
+### nyse-lettering.jpg — NYSE lettering detail crop
+- Shows: STOCK EXCHANGE lettering detail crop - Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street
+- Licence: CC0 | Credit: Wikimedia Commons contributor | Date: 2024
+- Source: pool source page (see pool.json)
+
+### courthouse-detail3.jpg — courthouse detail3 crop
+- Shows: courthouse detail3 crop - Entrance doors and stone facade of the Moynihan federal courthouse in Manhattan - photo 2012
+- Licence: CC BY-SA 2.0 | Credit: Wikimedia Commons contributor | Date: 2012
+- Source: pool source page (see pool.json)
+
+### lehman-crop.jpg — lehman crop crop
+- Shows: lehman crop crop - Crowds and press outside the illuminated Lehman Brothers building at night, 15 September 2008
+- Licence: CC BY 2.0 | Credit: Wikimedia Commons contributor | Date: 2008-09-15
+- Source: pool source page (see pool.json)
+
+### palm-beach-crop.jpg — palm beach crop crop
+- Shows: palm beach crop crop - Palm-lined Worth Avenue shopping street in Palm Beach with parked cars - photo 2012, wealthy-client locale
+- Licence: CC BY-SA 3.0 | Credit: Wikimedia Commons contributor | Date: 2012
+- Source: pool source page (see pool.json)
+
+### lipstick-detail2.jpg — lipstick detail2 crop
+- Shows: lipstick detail2 crop - The cylindrical Lipstick Building tower in Manhattan seen from street level - photo 2015
+- Licence: CC BY-SA 4.0 | Credit: Wikimedia Commons contributor | Date: 2015
+- Source: pool source page (see pool.json)
+
+### nyse-facade.jpg — NYSE facade crop
+- Shows: NYSE facade crop - Stone pediment sculptures and STOCK EXCHANGE lettering on the NYSE facade - photo 2024, labelled substitute for Wall Street
+- Licence: CC0 | Credit: Wikimedia Commons contributor | Date: 2024
 - Source: pool source page (see pool.json)

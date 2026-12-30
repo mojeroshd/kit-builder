@@ -1,8 +1,8 @@
 {
  "episode": "E37 Bernie Madoff",
- "count": 26,
+ "count": 32,
  "source_images_kept": 13,
- "detail_crops": 12,
+ "detail_crops": 17,
  "document_excerpts": 2,
  "inspected_candidates": 15,
  "rejected_after_inspection": 2,
@@ -206,6 +206,48 @@
    "license": "Public domain",
    "credit": "U.S. Government",
    "date": ""
+  },
+  {
+   "slug": "nyse-lettering",
+   "file": "nyse-lettering.jpg",
+   "license": "CC0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2024"
+  },
+  {
+   "slug": "courthouse-detail3",
+   "file": "courthouse-detail3.jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2012"
+  },
+  {
+   "slug": "lehman-crop",
+   "file": "lehman-crop.jpg",
+   "license": "CC BY 2.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2008-09-15"
+  },
+  {
+   "slug": "palm-beach-crop",
+   "file": "palm-beach-crop.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2012"
+  },
+  {
+   "slug": "lipstick-detail2",
+   "file": "lipstick-detail2.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2015"
+  },
+  {
+   "slug": "nyse-facade",
+   "file": "nyse-facade.jpg",
+   "license": "CC0",
+   "credit": "Wikimedia Commons contributor",
+   "date": "2024"
   }
  ]
 }

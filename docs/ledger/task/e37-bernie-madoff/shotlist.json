@@ -21,7 +21,7 @@
    {
     "title": "The money that came back",
     "question": "How did victims recover so much?",
-    "hero_shot": "E37_40"
+    "hero_shot": "E37_41"
    }
   ],
   "seam": {
@@ -282,7 +282,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -324,9 +324,9 @@
      ]
     }
    },
-   "asset_id": "nyse",
+   "asset_id": "nyse-facade",
    "asset": {
-    "file": "nyse.jpg"
+    "file": "nyse-facade.jpg"
    },
    "credit": "Wikimedia Commons contributor",
    "transition_in": {
@@ -396,13 +396,14 @@
   {
    "shot_id": "E37_08",
    "start": 97.2,
-   "end": 110.74,
-   "duration_s": 13.54,
+   "end": 117.24,
+   "duration_s": 20.04,
    "narration": {
     "cue_id": "E37_017",
     "cue_ids": [
      "E37_017",
-     "E37_018"
+     "E37_018",
+     "E37_019"
     ]
    },
    "template": "KineticStatement",
@@ -420,7 +421,7 @@
       0.05,
       0.5
      ],
-     "out": 13.54,
+     "out": 20.04,
      "headline": true
     },
     "focal": {
@@ -483,24 +484,23 @@
        "at": 11.918
       }
      ],
-     "out": 13.54
+     "out": 20.04
     }
    },
-   "asset_id": "nyse-detail",
+   "asset_id": "lipstick-detail2",
    "asset": {
-    "file": "nyse-detail.jpg"
+    "file": "lipstick-detail2.jpg"
    },
    "credit": "Wikimedia Commons contributor"
   },
   {
    "shot_id": "E37_09",
-   "start": 110.74,
+   "start": 117.24,
    "end": 125.86,
-   "duration_s": 15.12,
+   "duration_s": 8.62,
    "narration": {
-    "cue_id": "E37_019",
+    "cue_id": "E37_020",
     "cue_ids": [
-     "E37_019",
      "E37_020",
      "E37_021"
     ]
@@ -513,16 +513,16 @@
       0.1,
       0.4
      ],
-     "out": 15.12
+     "out": 8.62
     },
     "value": {
      "text": "4",
      "claim": "C15",
      "reveal": [
-      7.758,
-      7.96
+      1.258,
+      1.46
      ],
-     "out": 15.12,
+     "out": 8.62,
      "sync": {
       "cue": "E37_020",
       "word": "four"
@@ -531,10 +531,10 @@
     "label": {
      "text": "DOWN MONTHS \u00b7 FEEDER FUND",
      "reveal": [
-      8.118,
-      8.32
+      1.618,
+      1.82
      ],
-     "out": 15.12
+     "out": 8.62
     },
     "focal": {
      "x": 0.5,
@@ -566,7 +566,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -586,9 +586,9 @@
      "out": 13.96
     }
    },
-   "asset_id": "lehman-2008",
+   "asset_id": "lehman-crop",
    "asset": {
-    "file": "lehman-2008.jpg"
+    "file": "lehman-crop.jpg"
    },
    "credit": "Wikimedia Commons contributor"
   },
@@ -645,14 +645,14 @@
       },
       {
        "text": "FAKE STATEMENTS",
-       "sub": "MANUFACTURED IN BACK OFFICE",
+       "sub": "BACK OFFICE",
        "icon": "bank"
       }
      ],
      "steps": [
       5.318,
       6.097,
-      17.297
+      17.917
      ],
      "step_anchors": [
       {
@@ -667,8 +667,8 @@
       },
       {
        "cue": "E37_026",
-       "word": "manufactured",
-       "onset_s": 17.297
+       "word": "statements",
+       "onset_s": 17.917
       }
      ],
      "edges": [
@@ -680,7 +680,7 @@
       {
        "from": 1,
        "to": 2,
-       "at": 17.297
+       "at": 17.917
       }
      ],
      "out": 21.16
@@ -767,7 +767,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -809,9 +809,9 @@
      ]
     }
    },
-   "asset_id": "palm-beach",
+   "asset_id": "palm-beach-crop",
    "asset": {
-    "file": "palm-beach.jpg"
+    "file": "palm-beach-crop.jpg"
    },
    "credit": "Wikimedia Commons contributor"
   },
@@ -874,13 +874,14 @@
   {
    "shot_id": "E37_15",
    "start": 218.0,
-   "end": 228.34,
-   "duration_s": 10.34,
+   "end": 233.5,
+   "duration_s": 15.5,
    "narration": {
     "cue_id": "E37_036",
     "cue_ids": [
      "E37_036",
-     "E37_037"
+     "E37_037",
+     "E37_038"
     ]
    },
    "template": "TimelineChart2",
@@ -970,13 +971,47 @@
         8.235,
         9.83
        ]
+      },
+      {
+       "from": "2008-12",
+       "to": "2009-01",
+       "label": "STATEMENTS FICTION",
+       "cue": "E37_038",
+       "anchor": "statements were fiction",
+       "anchor_onset_s": 12.555,
+       "sync": {
+        "cue": "E37_038",
+        "word": "statements were fiction",
+        "onset_s": 12.555
+       },
+       "reveal": [
+        12.555,
+        14.15
+       ]
+      },
+      {
+       "from": "2008-12",
+       "to": "2009-01",
+       "label": "BELIEVED MILLIONAIRES",
+       "cue": "E37_038",
+       "anchor": "believed they were millionaires",
+       "anchor_onset_s": 10.775,
+       "sync": {
+        "cue": "E37_038",
+        "word": "believed they were millionaires",
+        "onset_s": 10.775
+       },
+       "reveal": [
+        10.775,
+        12.38
+       ]
       }
      ],
      "reveal": [
       0.1,
       3.0
      ],
-     "out": 10.34
+     "out": 15.5
     },
     "source": "December 2008",
     "title": {
@@ -985,65 +1020,51 @@
       0.1,
       0.4
      ],
-     "out": 10.34
+     "out": 15.5
     }
    }
   },
   {
    "shot_id": "E37_16",
-   "start": 228.34,
+   "start": 233.5,
    "end": 244.06,
-   "duration_s": 15.72,
+   "duration_s": 10.56,
    "narration": {
-    "cue_id": "E37_038",
+    "cue_id": "E37_039",
     "cue_ids": [
-     "E37_038",
      "E37_039",
      "E37_040"
     ]
    },
-   "template": "NumberCard2",
+   "template": "AreaCompare",
    "props": {
-    "caption": {
-     "text": "BILLION DOLLARS \u00b7 PAPER",
+    "chart": {
+     "before": {
+      "label": "PAPER BALANCE",
+      "value": 64.8,
+      "valueText": "$64.8B",
+      "claim": "C01"
+     },
+     "after": {
+      "label": "ABOUT REAL CASH",
+      "value": 20,
+      "valueText": "$20B",
+      "claim": "C03"
+     },
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.56
+    },
+    "source": "Paper vs principal \u00b7 $ billions",
+    "title": {
+     "text": "DO THE ARITHMETIC",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 15.72
-    },
-    "value": {
-     "text": "$64.8B",
-     "claim": "C01",
-     "reveal": [
-      13.755,
-      13.96
-     ],
-     "out": 15.72,
-     "sync": {
-      "cue": "E37_040",
-      "word": "sixty-four"
-     }
-    },
-    "label": {
-     "text": "BILLION DOLLARS \u00b7 PAPER",
-     "reveal": [
-      13.755,
-      13.96
-     ],
-     "out": 15.72
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": 0,
-     "tyTo": 6
+     "out": 10.56
     }
    }
   },
@@ -2067,14 +2088,15 @@
   {
    "shot_id": "E37_33",
    "start": 423.62,
-   "end": 439.44,
-   "duration_s": 15.82,
+   "end": 444.2,
+   "duration_s": 20.58,
    "narration": {
     "cue_id": "E37_073",
     "cue_ids": [
      "E37_073",
      "E37_074",
-     "E37_075"
+     "E37_075",
+     "E37_076"
     ]
    },
    "template": "KineticStatement",
@@ -2092,7 +2114,7 @@
       0.05,
       0.5
      ],
-     "out": 15.82,
+     "out": 20.58,
      "headline": true
     },
     "focal": {
@@ -2116,8 +2138,8 @@
        "icon": "bank"
       },
       {
-       "text": "SONS NEVER CHARGED",
-       "sub": "THEY REPORTED HIM",
+       "text": "NEVER CHARGED",
+       "sub": "HIS SONS",
        "icon": "bank"
       }
      ],
@@ -2155,7 +2177,7 @@
        "at": 14.057
       }
      ],
-     "out": 15.82
+     "out": 20.58
     }
    },
    "asset_id": "sec-detail",
@@ -2166,13 +2188,12 @@
   },
   {
    "shot_id": "E37_34",
-   "start": 439.44,
+   "start": 444.2,
    "end": 449.76,
-   "duration_s": 10.32,
+   "duration_s": 5.56,
    "narration": {
-    "cue_id": "E37_076",
+    "cue_id": "E37_077",
     "cue_ids": [
-     "E37_076",
      "E37_077"
     ]
    },
@@ -2184,16 +2205,16 @@
       0.1,
       0.4
      ],
-     "out": 10.32
+     "out": 5.56
     },
     "value": {
      "text": "150",
      "claim": "C16",
      "reveal": [
-      7.157,
-      7.36
+      2.397,
+      2.6
      ],
-     "out": 10.32,
+     "out": 5.56,
      "sync": {
       "cue": "E37_077",
       "word": "fifty"
@@ -2202,10 +2223,10 @@
     "label": {
      "text": "YEARS \u00b7 THE MAXIMUM",
      "reveal": [
-      7.797,
-      8.0
+      3.037,
+      3.24
      ],
-     "out": 10.32
+     "out": 5.56
     },
     "focal": {
      "x": 0.5,
@@ -2224,47 +2245,17 @@
   {
    "shot_id": "E37_35",
    "start": 449.76,
-   "end": 467.26,
-   "duration_s": 17.5,
+   "end": 461.26,
+   "duration_s": 11.5,
    "narration": {
     "cue_id": "E37_078",
     "cue_ids": [
      "E37_078",
-     "E37_079",
-     "E37_080"
+     "E37_079"
     ]
    },
-   "template": "NumberCard2",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "DISCIPLINED \u00b7 NONE FIRED",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 17.5
-    },
-    "value": {
-     "text": "8",
-     "claim": "C18",
-     "reveal": [
-      11.497,
-      11.7
-     ],
-     "out": 17.5,
-     "sync": {
-      "cue": "E37_080",
-      "word": "eight"
-     }
-    },
-    "label": {
-     "text": "DISCIPLINED \u00b7 NONE FIRED",
-     "reveal": [
-      11.837,
-      12.04
-     ],
-     "out": 17.5
-    },
     "focal": {
      "x": 0.5,
      "y": 0.35
@@ -2276,11 +2267,81 @@
      "txTo": 3,
      "tyFrom": 0,
      "tyTo": 6
+    },
+    "card": {
+     "title": "VICTIMS SPOKE",
+     "subline": "MOYNIHAN COURTHOUSE \u00b7 PHOTO 2012",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 11.5
+    }
+   },
+   "asset_id": "courthouse-detail2",
+   "asset": {
+    "file": "courthouse-detail2.jpg"
+   },
+   "credit": "Wikimedia Commons contributor"
+  },
+  {
+   "shot_id": "E37_36",
+   "start": 461.26,
+   "end": 467.26,
+   "duration_s": 6.0,
+   "narration": {
+    "cue_id": "E37_080",
+    "cue_ids": [
+     "E37_080"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "DISCIPLINED \u00b7 NONE FIRED",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 6.0
+    },
+    "value": {
+     "text": "8",
+     "claim": "C18",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 6.0,
+     "sync": {
+      "cue": "E37_080",
+      "word": "eight"
+     }
+    },
+    "label": {
+     "text": "DISCIPLINED \u00b7 NONE FIRED",
+     "reveal": [
+      0.337,
+      0.54
+     ],
+     "out": 6.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
     }
    }
   },
   {
-   "shot_id": "E37_36",
+   "shot_id": "E37_37",
    "start": 467.26,
    "end": 476.96,
    "duration_s": 9.7,
@@ -2298,10 +2359,10 @@
      "y": 0.35
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 6
     },
@@ -2323,9 +2384,9 @@
      "out": 9.7
     }
    },
-   "asset_id": "courthouse-detail2",
+   "asset_id": "courthouse-detail3",
    "asset": {
-    "file": "courthouse-detail2.jpg"
+    "file": "courthouse-detail3.jpg"
    },
    "credit": "Wikimedia Commons contributor",
    "transition_in": {
@@ -2335,7 +2396,7 @@
    }
   },
   {
-   "shot_id": "E37_37",
+   "shot_id": "E37_38",
    "start": 476.96,
    "end": 483.88,
    "duration_s": 6.92,
@@ -2378,7 +2439,7 @@
    }
   },
   {
-   "shot_id": "E37_38",
+   "shot_id": "E37_39",
    "start": 483.88,
    "end": 487.5,
    "duration_s": 3.62,
@@ -2424,17 +2485,17 @@
      "y": 0.35
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 6
     }
    }
   },
   {
-   "shot_id": "E37_39",
+   "shot_id": "E37_40",
    "start": 487.5,
    "end": 493.74,
    "duration_s": 6.24,
@@ -2480,17 +2541,17 @@
      "y": 0.35
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 6
     }
    }
   },
   {
-   "shot_id": "E37_40",
+   "shot_id": "E37_41",
    "start": 493.74,
    "end": 511.98,
    "duration_s": 18.24,
@@ -2535,7 +2596,7 @@
    }
   },
   {
-   "shot_id": "E37_41",
+   "shot_id": "E37_42",
    "start": 511.98,
    "end": 526.05,
    "duration_s": 14.07,
@@ -2580,7 +2641,7 @@
    }
   },
   {
-   "shot_id": "E37_42",
+   "shot_id": "E37_43",
    "start": 526.05,
    "end": 536.96,
    "duration_s": 10.91,
@@ -2598,10 +2659,10 @@
      "y": 0.35
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 6
     },
@@ -2631,7 +2692,7 @@
    "credit": "SEC Office of Investigations"
   },
   {
-   "shot_id": "E37_43",
+   "shot_id": "E37_44",
    "start": 536.96,
    "end": 544.29,
    "duration_s": 7.33,
@@ -2648,8 +2709,8 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
@@ -2672,7 +2733,7 @@
    "credit": "U.S. Government"
   },
   {
-   "shot_id": "E37_44",
+   "shot_id": "E37_45",
    "start": 544.29,
    "end": 552.13,
    "duration_s": 7.84,
@@ -2715,7 +2776,7 @@
    }
   },
   {
-   "shot_id": "E37_45",
+   "shot_id": "E37_46",
    "start": 552.13,
    "end": 562.5,
    "duration_s": 10.37,
@@ -2732,10 +2793,10 @@
      "y": 0.35
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
      "tyFrom": 0,
      "tyTo": 6
     },
@@ -2756,15 +2817,10 @@
      ],
      "out": 10.37
     }
-   },
-   "asset_id": "butner-detail",
-   "asset": {
-    "file": "butner-detail.jpg"
-   },
-   "credit": "U.S. Government"
+   }
   },
   {
-   "shot_id": "E37_46",
+   "shot_id": "E37_47",
    "start": 562.5,
    "end": 567.5,
    "duration_s": 5.0,

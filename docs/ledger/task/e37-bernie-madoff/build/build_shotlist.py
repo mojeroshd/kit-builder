@@ -125,7 +125,7 @@ add(6, 7, "AreaCompare", None, title="PAPER VS REAL",
 add(8, 9, "QuoteCard", "palm-detail.jpg",
     quote="some of that real money, against every expectation, eventually came back.",
     attribution="THE RECOVERY", sync=(9, "eventually"), early=True)
-add(10, 13, "PhotoCard", "nyse.jpg",
+add(10, 13, "PhotoCard", "nyse-facade.jpg",
     title="THE LEGITIMATE COVER", sub="NYSE FACADE · PHOTO 2024")
 add(14, 16, "UnitGrid2", None, title="STEADY RETURNS",
     source="Claimed returns · % a year", total_units=100, highlighted=12,
@@ -133,44 +133,47 @@ add(14, 16, "UnitGrid2", None, title="STEADY RETURNS",
     caption="WEALTHY CLIENTS · EVERY YEAR",
     anchor_cue=16, anchor_word="twelve",
     anchor="ten to twelve percent", fill_s=2.3)
-add(17, 18, "KineticStatement", "nyse-detail.jpg",
+add(17, 19, "KineticStatement", "lipstick-detail2.jpg",
     statement="SPLIT-STRIKE CONVERSION", layout="chain",
     nodes=[("BASKET OF STOCKS", "BIG COMPANIES"),
            ("SELL OPTIONS", "CAP YOUR GAINS"),
            ("BUY OPTIONS", "LIMIT YOUR LOSSES")],
     anchors=[(18, "basket"), (18, "Sell"), (18, "limit")],
     title="THE CLAIMED STRATEGY")
-add(19, 21, "NumberCard2", None, value="4", claim="C15",
+add(20, 21, "NumberCard2", None, value="4", claim="C15",
     label="DOWN MONTHS · FEEDER FUND", sync=(20, "four"),
     caption=True)
-add(22, 23, "PhotoCard", "lehman-2008.jpg",
+add(22, 23, "PhotoCard", "lehman-crop.jpg",
     title="REAL MARKETS FALL", sub="LEHMAN BROTHERS · 15 SEPT 2008")
 add(24, 26, "KineticStatement", "lipstick-detail.jpg",
     statement="BOUGHT ESSENTIALLY NOTHING", layout="chain",
     nodes=[("NO BASKET", "NO STOCKS BOUGHT"),
            ("NO OPTIONS", "NO TRADES AT ALL"),
-           ("FAKE STATEMENTS", "MANUFACTURED IN BACK OFFICE")],
-    anchors=[(24, "basket"), (24, "options"), (26, "manufactured")],
+           ("FAKE STATEMENTS", "BACK OFFICE")],
+    anchors=[(24, "basket"), (24, "options"), (26, "statements")],
     title="THE EMPTY MACHINE")
 add(27, 29, "NumberCard2", None, value="$7.5B", claim="C13",
     label="WITH HIM", sync=(27, "seven"),
     caption=True)
-add(30, 32, "PhotoCard", "palm-beach.jpg",
+add(30, 32, "PhotoCard", "palm-beach-crop.jpg",
     title="EXCLUSIVITY DID THE MARKETING",
     sub="WORTH AVENUE, PALM BEACH · 2012")
 add(33, 35, "QuoteCard", "lehman-detail.jpg",
     quote="Madoff had no assets to sell, only other clients' deposits.",
     attribution="WHEN THE CRISIS HIT", sync=(34, "assets"), early=True)
-add(36, 37, "TimelineChart2", None, title="CONFESSION, THEN ARREST",
+add(36, 38, "TimelineChart2", None, title="CONFESSION, THEN ARREST",
     source="December 2008",
     axis=("2008-01", "2009-06"),
     events=[("2008-12", "2009-01", "CONFESSED TO SONS", 36, "confessed", "confessed to his sons"),
             ("2008-12", "2009-01", "MARK AND ANDREW", 36, "Andrew", "Mark and Andrew"),
             ("2008-12", "2009-01", "FEDERAL BUREAU ARREST", 37, "Federal", "Federal Bureau of Investigation"),
-            ("2008-12", "2009-01", "ARRESTED THEIR FATHER", 37, "arrested", "arrested their father")])
-add(38, 40, "NumberCard2", None, value="$64.8B", claim="C01",
-    label="BILLION DOLLARS · PAPER", sync=(40, "sixty-four"),
-    caption=True)
+            ("2008-12", "2009-01", "ARRESTED THEIR FATHER", 37, "arrested", "arrested their father"),
+            ("2008-12", "2009-01", "STATEMENTS FICTION", 38, "statements", "statements were fiction"),
+            ("2008-12", "2009-01", "BELIEVED MILLIONAIRES", 38, "millionaires", "believed they were millionaires")])
+add(39, 40, "AreaCompare", None, title="DO THE ARITHMETIC",
+    source="Paper vs principal · $ billions",
+    before=("PAPER BALANCE", 64.8, "$64.8B", "C01"),
+    after=("ABOUT REAL CASH", 20, "$20B", "C03"))
 add(41, 42, "AreaCompare", None, title="REAL PRINCIPAL",
     source="Trustee accounting · $ billions",
     before=("LOST IN TOTAL", 20, "OVER $20B", "C03"),
@@ -228,20 +231,22 @@ add(70, 72, "QuoteCard", "mui-detail.jpg",
     quote="who built the fake statement systems",
     attribution="THE PROGRAMMERS", sync=(71, "built"), early=True,
     band_none="MUI form detail as dimmed quote backing; DocPage bands are on the hearing title and OIG findings excerpts")
-add(73, 75, "KineticStatement", "sec-detail.jpg",
+add(73, 76, "KineticStatement", "sec-detail.jpg",
     statement="WHO PAID", layout="chain",
     nodes=[("NEVER AUDITED", "OUTSIDE AUDITOR"),
            ("HOME DETENTION", "NOT PRISON"),
-           ("SONS NEVER CHARGED", "THEY REPORTED HIM")],
+           ("NEVER CHARGED", "HIS SONS")],
     anchors=[(73, "audited"), (74, "home"), (75, "charged")],
     title="WHO PAID")
-add(76, 77, "NumberCard2", None, value="150", claim="C16",
+add(77, 77, "NumberCard2", None, value="150", claim="C16",
     label="YEARS · THE MAXIMUM", sync=(77, "fifty"),
     caption=True)
-add(78, 80, "NumberCard2", None, value="8", claim="C18",
+add(78, 79, "PhotoCard", "courthouse-detail2.jpg",
+    title="VICTIMS SPOKE", sub="MOYNIHAN COURTHOUSE · PHOTO 2012")
+add(80, 80, "NumberCard2", None, value="8", claim="C18",
     label="DISCIPLINED · NONE FIRED", sync=(80, "eight"),
     caption=True)
-add(81, 82, "QuoteCard", "courthouse-detail2.jpg",
+add(81, 82, "QuoteCard", "courthouse-detail3.jpg",
     quote="The recovery, though, became the story nobody expected",
     attribution="DECEMBER 2008", sync=(81, "recovery"), early=True)
 add(83, 83, "AreaCompare", None, title="FORFEITURE TO FUND",
@@ -272,7 +277,7 @@ add(95, 95, "AreaCompare", None, title="MIRAGE VS REAL",
     source="Paper vs principal · $ billions",
     before=("PAPER MIRAGE", 64.8, "$64.8B", "C01"),
     after=("REAL PRINCIPAL", 20, "$20B", "C03"))
-add(96, 96, "QuoteCard", "butner-detail.jpg",
+add(96, 96, "QuoteCard", None,
     quote="steady, secret, unverifiable returns are not investing. They are a warning.",
     attribution="THE LESSON", sync=(96, "steady"), early=True)
 
@@ -363,7 +368,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
             "line_year": year, "source_year": year, "source_date_text": date_txt,
             "license_provenance": "original source page", "license": lic,
             "credit": credit_clean,
-            "content_class": "document" if (asset.startswith("e37-doc-") or asset.startswith("oig-") or asset.startswith("mui-") or asset.startswith("findings-")) else "photograph",
+            "content_class": "document" if (asset.startswith("e37-doc-") or asset.startswith("oig-") or asset.startswith("mui-") or asset.startswith("findings-") or asset.startswith("oig-cover-detail")) else "photograph",
             "sha256": hashlib.sha256(dst.read_bytes()).hexdigest()}
         if asset.startswith("e37-doc-"):
             pool[aid]["identity_as_read"] = ii.get("caption", "")
@@ -523,7 +528,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
     # cinematic floor: transitions on section shifts
     TRANS = {6: ("dissolve", "left"), 14: ("wipe", "left"),
              21: ("dissolve", "right"), 29: ("wipe", "left"),
-             36: ("dissolve", "left")}
+             37: ("dissolve", "left")}
     if i in TRANS:
         kind, direction = TRANS[i]
         shot["transition_in"] = {"kind": kind, "dur_s": 0.6, "dir": direction}
@@ -561,7 +566,7 @@ doc = {"episode": "E37", "fps": 30,
            {"title": "The man who did the math", "question": "Why did the SEC never check?",
             "hero_shot": "E37_21"},
            {"title": "The money that came back", "question": "How did victims recover so much?",
-            "hero_shot": "E37_40"}],
+            "hero_shot": "E37_41"}],
            "seam": {"shot_id": "E37_20", "hold_s": 1.42}},
        "timing_status": f"master {total}s; seam {seam[0]}-{seam[1]}s; silent EndCard after last spoken word",
        "shots": shots}
