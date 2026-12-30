@@ -1,0 +1,64 @@
+{
+ "captions": {
+  "cues": 96,
+  "draft": false,
+  "language": "en",
+  "sha256": "d775f570d206351f9b2a0a7207bdb7075f7da914f4ac8d34f6bce6ec9d5d8d26",
+  "status": "serving",
+  "verified_by_download_compare": true
+ },
+ "channel_id": "UC60bHFNe0g4hlUEC1dyTdog",
+ "chapters": [
+  "00:00 The first check",
+  "01:10 Back to 1935",
+  "02:49 Pay-as-you-go",
+  "04:23 The arithmetic changes",
+  "05:46 The tax and the cap",
+  "06:44 The Trustees projection",
+  "07:24 Depletion is not zero",
+  "08:46 The harder arithmetic"
+ ],
+ "duration": "PT8M59S",
+ "duration_s": 538.52,
+ "episode": "e35-social-security",
+ "film_sha256": "0d3c27abbbbb3cddfea078fdea3d4ef678ae1d26077cc1a645e78fefa587ec51",
+ "owner_approved": true,
+ "privacy": "private",
+ "publishAt": "2027-01-26T21:00:00Z",
+ "recordingDate": "2027-01-26T00:00:00Z",
+ "scheduled": true,
+ "superseded_private_deleted": "hYQ-Sfn-Z-Q",
+ "sweep": {
+  "non_public_unscheduled": 0,
+  "public": 63,
+  "scheduled": 12,
+  "uploads": 75
+ },
+ "tags": [
+  "Ida May Fuller",
+  "SSA Trustees",
+  "Social Security",
+  "Time And Ledger",
+  "US history",
+  "payroll tax",
+  "retirement",
+  "trust fund"
+ ],
+ "thumbnail_identity": {
+  "ahash_hamming": 0,
+  "psnr_db": 63.26,
+  "verdict": "pass"
+ },
+ "thumbnail_sha256": "5466e2dafee6d37bcce6a258b429ef27fda175e68155850bb9bdae268237561c",
+ "thumbnail_sizes": [
+  "default",
+  "medium",
+  "high",
+  "standard",
+  "maxres"
+ ],
+ "thumbnail_text": "$24 → $22,888",
+ "title": "She Paid $24 Into Social Security. It Paid Her for 35 Years",
+ "url": "https://youtu.be/pJMqMA6vT0E",
+ "video_id": "pJMqMA6vT0E"
+}

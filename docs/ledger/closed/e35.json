@@ -1,0 +1,20 @@
+{
+ "archive_tag": "archive/e35-sealed",
+ "captions_cues": 96,
+ "captions_sha256": "d775f570d206351f9b2a0a7207bdb7075f7da914f4ac8d34f6bce6ec9d5d8d26",
+ "duration_s": 538.52,
+ "episode": 35,
+ "film_sha256": "0d3c27abbbbb3cddfea078fdea3d4ef678ae1d26077cc1a645e78fefa587ec51",
+ "owner_order": "E35 final pJMqMA6vT0E approved; schedule Tue 2027-01-26 and close (2026-12-30)",
+ "publish_at": "2027-01-26T21:00:00Z",
+ "publish_at_local": "Tue 2027-01-26 16:00 America/New_York",
+ "recording_date": "2027-01-26",
+ "status": "CLOSED (owner-approved + scheduled)",
+ "sweep": "Superseded private hYQ-Sfn-Z-Q deleted (204, read-back absent); zero non-public unscheduled uploads remain (75 uploads).",
+ "thumbnail_note": "Verified 1280x720 thumbnail via API read-back, all sizes present, identity pass (PSNR 63.26 dB, aHash 0).",
+ "thumbnail_sha256": "5466e2dafee6d37bcce6a258b429ef27fda175e68155850bb9bdae268237561c",
+ "thumbnail_text": "$24 → $22,888",
+ "title": "She Paid $24 Into Social Security. It Paid Her for 35 Years",
+ "topic": "Social Security",
+ "video_id": "pJMqMA6vT0E"
+}
