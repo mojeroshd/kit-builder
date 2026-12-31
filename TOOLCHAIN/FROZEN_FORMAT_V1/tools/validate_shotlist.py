@@ -135,8 +135,10 @@ and in-production episodes never re-judged):
     visual events (shot starts + in-shot beats); the opening shot
     is animated and the next event lands before 5.0 s
   * HERO PHOTO QUALITY (check_hero_photo_quality, --assets-dir):
-    PhotoCard/PhotoFull files >=1200 px wide, >=32 populated gray
-    levels, >=15% midtones
+    PhotoCard/PhotoFull files (and every other raster photo the
+    visual allowlist types as a photo) >=1200 px wide, >=540 px
+    tall, >=32 populated gray levels, >=15% midtones; one finding
+    per bad photo — the only photo-quality rule
   * PHOTO CAP 40% of non-EndCard shots (55% for Episodes 34-37);
     the director pass's asset-backed runtime >=55% floor retired
 
@@ -2230,28 +2232,14 @@ def check_cinematic_floor(v, shots, ep_num):
 # never re-judged), pre-render, validator-only:
 #   1. every shot template is TYPED: a photo template
 #      (VISUAL_PHOTO_TEMPLATES) or an explicit non-photo component
-#      (VISUAL_NONPHOTO_TEMPLATES); an untyped template is refused.
-#   2. every raster photo — the asset of a PhotoCard / PhotoFull /
-#      PhotoSplit, or a raster bound as a photo background to any
-#      other template — is high resolution (>= VISUAL_PHOTO_MIN_W x
-#      VISUAL_PHOTO_MIN_H px) and continuous-tone: >=
-#      VISUAL_MIN_GREY_LEVELS distinct luminance levels AND >=
-#      VISUAL_MIN_MIDTONE_SHARE of pixels with luminance in
-#      [VISUAL_MIDTONE_LO, VISUAL_MIDTONE_HI]. This blocks 1-bit /
-#      xeroxed PDF photo scans by construction.
-#      Exempt from the continuous-tone check ONLY: explicit
-#      non-photo components — DocPage (archival text highlights),
-#      MapShot, EndCard, asset-less structured graphics (charts,
-#      NumberCard, KineticStatement, QuoteCard), an .svg vector
-#      asset, or, on a non-photo template, a pool entry typed
-#      visual_type diagram/chart/vector/document/map.
-#   3. opening pacing: over 0:00-1:30 the average shot duration
-#      (window seconds / shots overlapping the window) is <=
-#      VISUAL_OPENING_MAX_AVG_S and at least one non-photo
-#      (diagram / data / quote / document) shot appears.
-# Photos are measured on disk: no --assets-dir, or a missing /
-# file is INCOMPLETE (never a pass); an undecodable file is
-# owned by the asset checks.
+#      (VISUAL_NONPHOTO_TEMPLATES); an untyped template is refused;
+#      a photo template must bind a raster.
+#   2. the opening 0:00-1:30 carries at least one non-photo
+#      (diagram / data / quote / document) shot.
+# Deduplicated (owner 2026-12-30): photo resolution / continuous
+# tone and opening pacing are judged ONCE, by the visual spec's
+# unified rules — check_hero_photo_quality (it measures every
+# raster visual_photo_role calls a photo) and check_visual_pacing.
 VISUAL_ALLOWLIST_FROM_EPISODE = 38
 VISUAL_PHOTO_TEMPLATES = frozenset({"PhotoCard", "PhotoFull",
                                     "PhotoSplit"})
@@ -2263,41 +2251,7 @@ VISUAL_ASSET_EXEMPT_TEMPLATES = frozenset({"DocPage", "MapShot",
                                            "EndCard"})
 VISUAL_NONPHOTO_TYPES = frozenset({"diagram", "chart", "vector",
                                    "document", "map"})
-VISUAL_PHOTO_MIN_W = 1000
-VISUAL_PHOTO_MIN_H = 540
-VISUAL_MIN_GREY_LEVELS = 32
-VISUAL_MIDTONE_LO = 30
-VISUAL_MIDTONE_HI = 225
-VISUAL_MIN_MIDTONE_SHARE = 0.15
 VISUAL_OPENING_WINDOW_S = 90.0
-VISUAL_OPENING_MAX_AVG_S = 7.0
-
-
-def photo_clarity_problem(path):
-    """None, or why the raster at `path` is not a high-resolution
-    continuous-tone photograph (visual allowlist rule 2)."""
-    from PIL import Image
-    with Image.open(path) as im:
-        w, h = im.size
-        hist = im.convert("L").histogram()
-    problems = []
-    if w < VISUAL_PHOTO_MIN_W or h < VISUAL_PHOTO_MIN_H:
-        problems.append(f"resolution {w}x{h} is below the "
-                        f"{VISUAL_PHOTO_MIN_W}x{VISUAL_PHOTO_MIN_H} "
-                        f"minimum")
-    total = float(sum(hist)) or 1.0
-    levels = sum(1 for n in hist if n)
-    mid = sum(hist[VISUAL_MIDTONE_LO:VISUAL_MIDTONE_HI + 1]) / total
-    if levels < VISUAL_MIN_GREY_LEVELS \
-            or mid < VISUAL_MIN_MIDTONE_SHARE:
-        problems.append(
-            f"not continuous-tone: {levels} distinct grey level(s) "
-            f"(need >= {VISUAL_MIN_GREY_LEVELS}) and {mid:.1%} "
-            f"midtone pixels (luminance {VISUAL_MIDTONE_LO}-"
-            f"{VISUAL_MIDTONE_HI}; need >= "
-            f"{VISUAL_MIN_MIDTONE_SHARE:.0%}) — the continuous-tone "
-            f"requirement refuses 1-bit / binarized / xeroxed scans")
-    return "; ".join(problems) or None
 
 
 def _allowlist_asset(shot, pool_assets):
@@ -2313,8 +2267,9 @@ def _allowlist_asset(shot, pool_assets):
 
 
 def visual_photo_role(shot, pool_assets=None):
-    """'photo' when the shot's bound raster must pass the
-    continuous-tone photo check, else None (explicit non-photo)."""
+    """'photo' when the shot's bound raster must pass the hero
+    photo check (check_hero_photo_quality), else None (explicit
+    non-photo)."""
     pool_assets = pool_assets if isinstance(pool_assets, dict) else {}
     tpl = shot.get("template")
     name, entry = _allowlist_asset(shot, pool_assets)
@@ -2334,8 +2289,7 @@ def visual_photo_role(shot, pool_assets=None):
     return "photo"
 
 
-def check_visual_allowlist(v, shots, ep_num, pool_assets=None,
-                           assets_dir=None):
+def check_visual_allowlist(v, shots, ep_num, pool_assets=None):
     if ep_num is None or ep_num < VISUAL_ALLOWLIST_FROM_EPISODE:
         return
     era = (f"visual allowlist (owner 2026-12-30, from episode "
@@ -2345,7 +2299,8 @@ def check_visual_allowlist(v, shots, ep_num, pool_assets=None,
     cid_type = 'validator.template_contracts'
     cid_photo = 'validator.asset_binding_audit'
 
-    # 1. every template typed photo / non-photo
+    # 1. every template typed photo / non-photo; a photo template
+    #    binds a raster (its quality is check_hero_photo_quality's)
     for s in seq:
         tpl = s.get("template")
         if tpl not in VISUAL_PHOTO_TEMPLATES \
@@ -2354,70 +2309,27 @@ def check_visual_allowlist(v, shots, ep_num, pool_assets=None,
                   f"not typed as a photo or an explicit non-photo "
                   f"component — only allowlisted templates render",
                   check_id=cid_type)
+        elif tpl in VISUAL_PHOTO_TEMPLATES \
+                and not _allowlist_asset(s, pool_assets)[0]:
+            v.add(f"{s.get('shot_id')}: {era}: {tpl} binds no raster "
+                  f"photo", check_id=cid_photo)
 
-    # 2. photos: resolution + continuous tone, measured on disk
-    judged = {}
-    for s in seq:
-        sid = s.get("shot_id")
-        tpl = s.get("template")
-        name, _entry = _allowlist_asset(s, pool_assets)
-        if tpl in VISUAL_PHOTO_TEMPLATES and not name:
-            v.add(f"{sid}: {era}: {tpl} binds no raster photo",
-                  check_id=cid_photo)
-            continue
-        if visual_photo_role(s, pool_assets) != "photo":
-            continue
-        if not assets_dir:
-            v.add_incomplete(
-                f"{sid}: {era}: {name} unmeasured — no --assets-dir; "
-                f"photo clarity is never assumed", check_id=cid_photo)
-            continue
-        if name not in judged:
-            f = Path(assets_dir) / name
-            if not f.is_file():
-                judged[name] = ("missing", None)
-            else:
-                try:
-                    judged[name] = ("ok", photo_clarity_problem(f))
-                except Exception:  # undecodable: the asset checks
-                    judged[name] = ("ok", None)  # own it
-        state, why = judged[name]
-        if state == "missing":
-            v.add_incomplete(f"{sid}: {era}: {name} not found under "
-                             f"--assets-dir; photo clarity unmeasured",
-                             check_id=cid_photo)
-        elif why:
-            v.add(f"{sid}: {era}: {tpl} photo {name}: {why} — "
-                  f"re-source a high-resolution continuous-tone "
-                  f"photograph, or use an explicit non-photo "
-                  f"component (QuoteCard scan chip / chart / diagram)",
-                  check_id=cid_photo)
-
-    # 3. opening 90 s pacing
+    # 2. the opening 0:00-1:30 carries a non-photo shot (its pacing
+    #    is check_visual_pacing's)
     win = VISUAL_OPENING_WINDOW_S
-    opening = []
-    for s in seq:
-        st, en = s.get("start"), s.get("end")
-        if not all(isinstance(x, (int, float))
-                   and not isinstance(x, bool) for x in (st, en)):
-            continue
-        if st < win and en > st:
-            opening.append((s, st, min(en, win)))
-    if opening:
-        covered = sum(en - st for _s, st, en in opening)
-        avg = covered / len(opening)
-        if avg > VISUAL_OPENING_MAX_AVG_S + 1e-9:
-            v.add(f"{era}: opening 0:00-1:30 averages {avg:.2f}s per "
-                  f"shot over {len(opening)} shot(s) — cap "
-                  f"{VISUAL_OPENING_MAX_AVG_S:.1f}s; cut the opening "
-                  f"faster", check_id=cid_type)
-        nonphoto = [s.get("shot_id") for s, _a, _b in opening
-                    if s.get("template") in VISUAL_NONPHOTO_TEMPLATES
-                    and s.get("template") != "EndCard"]
-        if not nonphoto:
-            v.add(f"{era}: opening 0:00-1:30 has no non-photo "
-                  f"visual (diagram / data / quote / document) shot "
-                  f"— at least 1 is required", check_id=cid_type)
+    opening = [s for s in seq
+               if all(isinstance(s.get(k), (int, float))
+                      and not isinstance(s.get(k), bool)
+                      for k in ("start", "end"))
+               and s["start"] < win and s["end"] > s["start"]]
+    if opening and not any(
+            s.get("template") in VISUAL_NONPHOTO_TEMPLATES
+            and s.get("template") != "EndCard" for s in opening):
+        v.add(f"{era}: opening 0:00-1:30 has no non-photo "
+              f"visual (diagram / data / quote / document) shot "
+              f"— at least 1 is required", check_id=cid_type)
+
+
 # VISUAL SPEC (owner order 2026-12-30; hard from Episode 38 —
 # E37 is the highest episode already in production on its
 # episode branch, so Episodes 1-37 are never re-judged). One
@@ -2436,8 +2348,13 @@ def check_visual_allowlist(v, shots, ep_num, pool_assets=None,
 #      over the whole film, and the opening carries an animated
 #      event (see _visual_event_times / check_visual_pacing).
 #   3. HERO PHOTO QUALITY (check_hero_photo_quality): every
-#      PhotoCard/PhotoFull asset is a continuous-tone photo at
-#      least HERO_PHOTO_MIN_WIDTH wide (needs --assets-dir).
+#      PhotoCard/PhotoFull asset — and every other raster
+#      visual_photo_role calls a photo (PhotoSplit, a raster photo
+#      background) — is a continuous-tone photo at least
+#      HERO_PHOTO_MIN_WIDTH x HERO_PHOTO_MIN_HEIGHT (needs
+#      --assets-dir); one finding per bad photo per shot. The
+#      single photo-quality rule (the visual allowlist's own
+#      1000x540 / 30-225 check was folded in, owner 2026-12-30).
 #   4. PHOTO CAP: PhotoCard/PhotoFull at most
 #      PHOTO_SHARE_CAP_PCT_V2 (40%) of non-EndCard shots —
 #      check_template_diversity (55% stays for Episodes 34-37);
@@ -2448,6 +2365,7 @@ VISUAL_SPEC_FROM_EPISODE = 38
 PACING_MAX_GAP_S = 6.0
 OPENING_EVENT_BEFORE_S = 5.0
 HERO_PHOTO_MIN_WIDTH = 1200
+HERO_PHOTO_MIN_HEIGHT = 540  # the visual allowlist's height floor, folded in
 HERO_PHOTO_MIN_GRAY_LEVELS = 32
 HERO_PHOTO_LEVEL_MIN_SHARE = 0.001   # a level is populated at >=0.1% of pixels
 HERO_PHOTO_MIDTONE_RANGE = (64, 191)  # inclusive, luminance 0..255
@@ -2731,7 +2649,8 @@ def check_document_quote_format(v, shots, ep_num, pool):
 
 def hero_photo_problems(path):
     """Problems (empty = passes) for one hero archival photo
-    file: width >= HERO_PHOTO_MIN_WIDTH px; at least
+    file: width >= HERO_PHOTO_MIN_WIDTH px and height >=
+    HERO_PHOTO_MIN_HEIGHT px; at least
     HERO_PHOTO_MIN_GRAY_LEVELS populated gray levels, a level
     being one of the 256 luminance values (Pillow 'L') held by
     at least HERO_PHOTO_LEVEL_MIN_SHARE (0.1%) of the pixels;
@@ -2742,7 +2661,7 @@ def hero_photo_problems(path):
     try:
         with Image.open(path) as im:
             im = ImageOps.exif_transpose(im)
-            width = im.width
+            width, height = im.width, im.height
             hist = im.convert("L").histogram()
     except Exception as exc:  # noqa: BLE001 — reported, never passed
         return [f"not a decodable image ({type(exc).__name__})"]
@@ -2750,6 +2669,8 @@ def hero_photo_problems(path):
     total = float(sum(hist)) or 1.0
     if width < HERO_PHOTO_MIN_WIDTH:
         out.append(f"{width} px wide, under {HERO_PHOTO_MIN_WIDTH} px")
+    if height < HERO_PHOTO_MIN_HEIGHT:
+        out.append(f"{height} px tall, under {HERO_PHOTO_MIN_HEIGHT} px")
     levels = sum(1 for c in hist if c / total >= HERO_PHOTO_LEVEL_MIN_SHARE)
     if levels < HERO_PHOTO_MIN_GRAY_LEVELS:
         out.append(f"{levels} populated gray levels (>=0.1% of pixels "
@@ -2764,17 +2685,26 @@ def hero_photo_problems(path):
 
 def check_hero_photo_quality(v, shots, ep_num, pool, assets_dir):
     """From VISUAL_SPEC_FROM_EPISODE, with --assets-dir: every
-    PhotoCard/PhotoFull asset file passes hero_photo_problems;
-    a missing file blocks. Without --assets-dir the file cannot
-    be read and the check does not run (the pool-asset checks'
-    convention)."""
+    PhotoCard/PhotoFull asset file, and every other raster that
+    visual_photo_role calls a photo (PhotoSplit, a raster photo
+    background on a non-photo template), passes
+    hero_photo_problems; a missing file blocks. ONE finding per
+    shot carries all of its photo's problems — this is the single
+    photo-quality rule (owner 2026-12-30 dedupe). Without
+    --assets-dir the file cannot be read and the check does not
+    run (the pool-asset checks' convention)."""
     if ep_num is None or ep_num < VISUAL_SPEC_FROM_EPISODE \
             or not assets_dir:
         return
     cid = 'validator.template_contracts'
+    pool_assets = (pool.get("assets") or {}) \
+        if isinstance(pool, dict) else {}
     seen = {}
     for s in shots or []:
-        if not isinstance(s, dict) or s.get("template") not in PHOTO_TEMPLATES:
+        if not isinstance(s, dict):
+            continue
+        if s.get("template") not in PHOTO_TEMPLATES \
+                and visual_photo_role(s, pool_assets) != "photo":
             continue
         f = (s.get("asset") or {}).get("file") \
             if isinstance(s.get("asset"), dict) else None
@@ -2787,8 +2717,9 @@ def check_hero_photo_quality(v, shots, ep_num, pool, assets_dir):
             p = Path(assets_dir) / f
             seen[f] = (hero_photo_problems(p) if p.is_file()
                        else [f"file not found in --assets-dir"])
-        for prob in seen[f]:
-            v.add(f"{s.get('shot_id')}: hero photo {f!r}: {prob} — "
+        if seen[f]:
+            v.add(f"{s.get('shot_id')}: hero photo {f!r}: "
+                  f"{'; '.join(seen[f])} — "
                   f"hero archival photos must be continuous-tone "
                   f"(owner 2026-12-30, from episode "
                   f"{VISUAL_SPEC_FROM_EPISODE}); find a better scan "
@@ -8468,11 +8399,12 @@ def _main_inner(v: Violations) -> int:
     check_silent_endcard(v, shots, _ep_num, alignment=_alignment)
 
     # Owner 2026-12-30: positive visual allowlist (typed
-    # templates, continuous-tone >=1000x540 photos, opening 90 s
-    # pacing) from VISUAL_ALLOWLIST_FROM_EPISODE.
+    # templates, a non-photo shot in the opening) from
+    # VISUAL_ALLOWLIST_FROM_EPISODE; photo quality and pacing are
+    # the visual spec's (check_hero_photo_quality /
+    # check_visual_pacing), judged once.
     check_visual_allowlist(v, shots, _ep_num,
-                           pool_assets=pool.get("assets", {}),
-                           assets_dir=args.assets_dir)
+                           pool_assets=pool.get("assets", {}))
 
     # ---- v2.7 A3: build-time text fidelity (statements/quotes
     # vs the locked narration; see check_text_fidelity) ----
