@@ -1,0 +1,21 @@
+{
+ "as_of": "2026-12-30",
+ "episode": "E38",
+ "rule": "banned inaccuracies (claims.md banned list)",
+ "banned": [
+  {"claim": "Customers got 118% back", "use_instead": "118% May 2024 projection for 98% by number; 105% actual main classes by 2026-07-31", "why": "projection not payment"},
+  {"claim": "Customers got their coins back", "use_instead": "petition-date dollar claims paid in cash", "why": "frozen prices"},
+  {"claim": "FTX was solvent after all", "use_instead": "recovery above frozen claim does not undo fraud; conviction affirmed 2026-06-12", "why": "fraud at theft"},
+  {"claim": "$65B was stolen", "use_instead": "~$65B Alameda borrowing limit/capacity", "why": "limit not amount taken"},
+  {"claim": "Anthropic later value paid customers", "use_instead": "estate sold stake in 2024 for ~$1.34B gross", "why": "later value hypothetical"},
+  {"claim": "Salame stole customer funds", "use_instead": "unlawful political contributions + unlicensed money transmission", "why": "pleaded counts"}
+ ],
+ "patterns": [
+  {"id": "B1", "match": "got 118% back", "negated_by": ["not", "never", "no"]},
+  {"id": "B2", "match": "got their coins back", "negated_by": ["not", "never", "no"]},
+  {"id": "B3", "match": "solvent after all", "negated_by": ["not", "never", "no"]},
+  {"id": "B4", "match": "sixty-five billion was stolen", "negated_by": ["not", "never", "no"]},
+  {"id": "B5", "match": "made whole", "negated_by": ["not", "never", "no"]}
+ ],
+ "refutations": []
+}
