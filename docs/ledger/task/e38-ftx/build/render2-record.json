@@ -1,0 +1,23 @@
+{
+ "run": 53036286955,
+ "resolution": "1080p",
+ "fix_commit": "594bdda3",
+ "duration_s": 587.7,
+ "split_s": 293.85,
+ "final": {
+  "path": "runtime/e38/render/e38-r2-1080p.mp4",
+  "sha256": "82d42fb2d55bebfacd9509d56ec4d5ef8e727ee14c730871b2bd95d09cf2e2ca",
+  "bytes": 625849122
+ },
+ "halves_small": {
+  "half1": {
+   "sha256": "1375dbea26e5fcbe0db62df0735efa4db473374146fd0f6aab9b204efe414473"
+  },
+  "half2": {
+   "sha256": "42b8c4daa1664a7b854b1d246687cb9baff1f31c32fd6990cbb55767ff31d509",
+   "offset_s": 293.85
+  }
+ },
+ "chunks": 21,
+ "note": "assembled locally from chunk artifacts + mix-mastered.wav AAC192k while join running; artifacts+inputs prerelease deleted; join may fail after cleanup"
+}
