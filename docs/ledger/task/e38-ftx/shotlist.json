@@ -39,13 +39,13 @@
    "hold_s": 1.42
   }
  },
- "timing_status": "master 579.29s; seam 295.49-296.91s; silent EndCard after last spoken word",
+ "timing_status": "master 576.28s; seam 292.48-293.9s; silent EndCard after last spoken word",
  "shots": [
   {
    "shot_id": "E38_01",
    "start": 0.0,
-   "end": 9.3,
-   "duration_s": 9.3,
+   "end": 8.82,
+   "duration_s": 8.82,
    "narration": {
     "cue_id": "E38_001",
     "cue_ids": [
@@ -61,7 +61,7 @@
       0.1,
       0.4
      ],
-     "out": 9.3
+     "out": 8.82
     },
     "chart": {
      "kind": "ledger",
@@ -71,7 +71,7 @@
       0.4,
       5.4
      ],
-     "out": 9.3,
+     "out": 8.82,
      "accounts": [
       {
        "label": "CUSTOMERS"
@@ -108,9 +108,9 @@
   },
   {
    "shot_id": "E38_02",
-   "start": 9.3,
-   "end": 15.9,
-   "duration_s": 6.6,
+   "start": 8.82,
+   "end": 15.54,
+   "duration_s": 6.72,
    "narration": {
     "cue_id": "E38_002",
     "cue_ids": [
@@ -138,7 +138,7 @@
       0.1,
       0.8
      ],
-     "out": 6.6
+     "out": 6.72
     },
     "camera_path": {
      "keys": [
@@ -149,19 +149,19 @@
        "y": 0
       },
       {
-       "at": 2.2,
+       "at": 2.24,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 4.4,
+       "at": 4.48,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 6.5,
+       "at": 6.62,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -177,9 +177,9 @@
   },
   {
    "shot_id": "E38_03",
-   "start": 15.9,
-   "end": 23.66,
-   "duration_s": 7.76,
+   "start": 15.54,
+   "end": 23.02,
+   "duration_s": 7.48,
    "narration": {
     "cue_id": "E38_003",
     "cue_ids": [
@@ -203,10 +203,10 @@
         "cue": "E38_003",
         "word": "ninety-eight"
        },
-       "anchor_onset_s": 4.78,
+       "anchor_onset_s": 4.34,
        "reveal": [
-        4.58,
-        5.78
+        4.14,
+        5.34
        ]
       }
      ],
@@ -214,7 +214,7 @@
       0.1,
       4.5
      ],
-     "out": 7.76
+     "out": 7.48
     },
     "source": "FTX plan filing, May 2024 \u00b7 % of creditors",
     "caption": {
@@ -223,7 +223,7 @@
       0.4,
       0.9
      ],
-     "out": 7.76
+     "out": 7.48
     },
     "title": {
      "text": "CREDITORS BY NUMBER",
@@ -231,15 +231,15 @@
       0.1,
       0.4
      ],
-     "out": 7.76
+     "out": 7.48
     }
    }
   },
   {
    "shot_id": "E38_04",
-   "start": 23.66,
-   "end": 29.94,
-   "duration_s": 6.28,
+   "start": 23.02,
+   "end": 29.48,
+   "duration_s": 6.46,
    "narration": {
     "cue_id": "E38_004",
     "cue_ids": [
@@ -287,18 +287,18 @@
      ],
      "reveal": [
       0.1,
-      3.98
+      4.16
      ],
-     "out": 6.28
+     "out": 6.46
     },
     "source": "FTX Recovery Trust \u00b7 % of frozen claim",
     "title": {
      "text": "RECEIVED BY JULY 2026 \u00b7 %",
      "reveal": [
-      3.26,
-      3.56
+      3.34,
+      3.64
      ],
-     "out": 6.28,
+     "out": 6.46,
      "sync": {
       "cue": "E38_004",
       "word": "received"
@@ -308,9 +308,9 @@
   },
   {
    "shot_id": "E38_05",
-   "start": 29.94,
-   "end": 36.1,
-   "duration_s": 6.16,
+   "start": 29.48,
+   "end": 35.76,
+   "duration_s": 6.28,
    "narration": {
     "cue_id": "E38_005",
     "cue_ids": [
@@ -338,7 +338,7 @@
       0.1,
       0.8
      ],
-     "out": 6.16
+     "out": 6.28
     },
     "camera_path": {
      "keys": [
@@ -349,19 +349,19 @@
        "y": 0
       },
       {
-       "at": 2.05,
+       "at": 2.09,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 4.11,
+       "at": 4.19,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 6.06,
+       "at": 6.18,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -377,9 +377,9 @@
   },
   {
    "shot_id": "E38_06",
-   "start": 36.1,
-   "end": 42.06,
-   "duration_s": 5.96,
+   "start": 35.76,
+   "end": 41.94,
+   "duration_s": 6.18,
    "narration": {
     "cue_id": "E38_006",
     "cue_ids": [
@@ -405,28 +405,28 @@
       0.1,
       0.8
      ],
-     "out": 5.96
+     "out": 6.18
     },
     "source": "Estate forecast vs customer diversion \u00b7 $ billions",
     "title": {
      "text": "BOTH THINGS ARE TRUE",
      "reveal": [
-      3.12,
-      3.42
+      2.74,
+      3.04
      ],
-     "out": 5.96,
+     "out": 6.18,
      "sync": {
       "cue": "E38_006",
-      "word": "and"
+      "word": "billions"
      }
     }
    }
   },
   {
    "shot_id": "E38_07",
-   "start": 42.06,
-   "end": 48.24,
-   "duration_s": 6.18,
+   "start": 41.94,
+   "end": 47.38,
+   "duration_s": 5.44,
    "narration": {
     "cue_id": "E38_007",
     "cue_ids": [
@@ -454,7 +454,7 @@
       0.85,
       1.15
      ],
-     "out": 6.18
+     "out": 5.44
     },
     "camera_path": {
      "keys": [
@@ -465,19 +465,19 @@
        "y": 0
       },
       {
-       "at": 2.06,
+       "at": 1.81,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 4.12,
+       "at": 3.63,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 6.08,
+       "at": 5.34,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -498,9 +498,9 @@
   },
   {
    "shot_id": "E38_08",
-   "start": 48.24,
-   "end": 54.24,
-   "duration_s": 6.0,
+   "start": 47.38,
+   "end": 53.02,
+   "duration_s": 5.64,
    "narration": {
     "cue_id": "E38_008",
     "cue_ids": [
@@ -510,14 +510,14 @@
    "template": "SlopeChart2",
    "props": {
     "chart": {
-     "beforeLabel": "RAISED",
+     "beforeLabel": "JAN 2022",
      "afterLabel": "VALUATION",
-     "highlight": "FTX PAPER",
+     "highlight": "PAPER VALUE",
      "lines": [
       {
-       "label": "FTX PAPER",
-       "before": 0.4,
-       "beforeText": "$0.4B",
+       "label": "PAPER VALUE",
+       "before": 32,
+       "beforeText": "$32B",
        "after": 32,
        "afterText": "$32B",
        "value": 32,
@@ -525,42 +525,38 @@
        "claim": "C39"
       },
       {
-       "label": "FOUNDER EST",
-       "before": 22.5,
-       "beforeText": "$22.5B",
-       "after": 26.5,
-       "afterText": "$26.5B",
-       "value": 26.5,
-       "valueText": "$26.5B",
-       "claim": "C46"
+       "label": "CASH RAISED",
+       "before": 0.4,
+       "beforeText": "$0.4B",
+       "after": 0.4,
+       "afterText": "$0.4B",
+       "value": 0.4,
+       "valueText": "$0.4B",
+       "claim": "C39"
       }
      ],
      "reveal": [
       0.1,
-      3.7
+      3.34
      ],
-     "out": 6.0
+     "out": 5.64
     },
     "source": "FTX fundraise, Jan 2022 \u00b7 $ billions",
     "title": {
-     "text": "PAPER VALUATION \u00b7 $ BILLIONS",
+     "text": "RAISED VS PAPER VALUATION",
      "reveal": [
-      3.1,
-      3.4
+      0.1,
+      0.4
      ],
-     "out": 6.0,
-     "sync": {
-      "cue": "E38_008",
-      "word": "a"
-     }
+     "out": 5.64
     }
    }
   },
   {
    "shot_id": "E38_09",
-   "start": 54.24,
-   "end": 60.04,
-   "duration_s": 5.8,
+   "start": 53.02,
+   "end": 58.86,
+   "duration_s": 5.84,
    "narration": {
     "cue_id": "E38_009",
     "cue_ids": [
@@ -582,7 +578,7 @@
       0.05,
       0.5
      ],
-     "out": 5.8,
+     "out": 5.84,
      "headline": true
     },
     "focal": {
@@ -614,7 +610,7 @@
      "steps": [
       0.05,
       2.58,
-      3.82
+      3.9
      ],
      "step_anchors": [
       {
@@ -630,7 +626,7 @@
       {
        "cue": "E38_009",
        "word": "cash",
-       "onset_s": 3.82
+       "onset_s": 3.9
       }
      ],
      "edges": [
@@ -642,10 +638,10 @@
       {
        "from": 1,
        "to": 2,
-       "at": 3.82
+       "at": 3.9
       }
      ],
-     "out": 5.8
+     "out": 5.84
     }
    },
    "asset_id": "arena-stairs",
@@ -656,69 +652,76 @@
   },
   {
    "shot_id": "E38_10",
-   "start": 60.04,
-   "end": 66.3,
-   "duration_s": 6.26,
+   "start": 58.86,
+   "end": 64.52,
+   "duration_s": 5.66,
    "narration": {
     "cue_id": "E38_010",
     "cue_ids": [
      "E38_010"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "DualLineChart2",
    "props": {
     "chart": {
-     "beforeLabel": "OCT 2021",
-     "afterLabel": "LATER",
-     "highlight": "BANKMAN-FRIED",
-     "lines": [
+     "series": [
       {
-       "label": "BANKMAN-FRIED",
-       "before": 22.5,
-       "beforeText": "$22.5B",
-       "after": 26.5,
-       "afterText": "$26.5B",
-       "value": 26.5,
-       "valueText": "$26.5B",
-       "claim": "C46"
+       "name": "FOUNDER",
+       "points": [
+        {
+         "label": "OCT 2021",
+         "value": 22.5,
+         "valueText": "$22.5B",
+         "claim": "C46"
+        },
+        {
+         "label": "LATER",
+         "value": 26.5,
+         "valueText": "$26.5B",
+         "claim": "C46"
+        }
+       ]
       },
       {
-       "label": "FTX PAPER",
-       "before": 32,
-       "beforeText": "$32B",
-       "after": 32,
-       "afterText": "$32B",
-       "value": 32,
-       "valueText": "$32B",
-       "claim": "C39"
+       "name": "FORBES EST",
+       "points": [
+        {
+         "label": "OCT 2021",
+         "value": 22.5,
+         "valueText": "$22.5B",
+         "claim": "C46"
+        },
+        {
+         "label": "LATER",
+         "value": 22.5,
+         "valueText": "$22.5B",
+         "claim": "C46"
+        }
+       ]
       }
      ],
      "reveal": [
       0.1,
-      3.96
+      3.36
      ],
-     "out": 6.26
+     "out": 5.66
     },
     "source": "Forbes 400, Oct 2021 \u00b7 estimate, not an audit",
     "title": {
      "text": "FORBES ESTIMATE \u00b7 $ BILLIONS",
      "reveal": [
-      3.06,
-      3.36
+      0.1,
+      0.4
      ],
-     "out": 6.26,
-     "sync": {
-      "cue": "E38_010",
-      "word": "twenty-two"
-     }
+     "out": 5.66
     }
    }
   },
   {
    "shot_id": "E38_11",
-   "start": 66.3,
-   "end": 73.24,
-   "duration_s": 6.94,
+   "start": 64.52,
+   "end": 71.52,
+   "duration_s": 7.0,
    "narration": {
     "cue_id": "E38_011",
     "cue_ids": [
@@ -752,16 +755,16 @@
       0.1,
       4.5
      ],
-     "out": 6.94
+     "out": 7.0
     },
     "source": "Forbes estimate \u00b7 $ billions, never an audit",
     "title": {
      "text": "THE ESTIMATE ROSE \u00b7 $ BILLIONS",
      "reveal": [
-      3.06,
-      3.36
+      2.84,
+      3.14
      ],
-     "out": 6.94,
+     "out": 7.0,
      "sync": {
       "cue": "E38_011",
       "word": "twenty-six"
@@ -771,9 +774,9 @@
   },
   {
    "shot_id": "E38_12",
-   "start": 73.24,
-   "end": 79.58,
-   "duration_s": 6.34,
+   "start": 71.52,
+   "end": 77.73,
+   "duration_s": 6.21,
    "narration": {
     "cue_id": "E38_012",
     "cue_ids": [
@@ -801,7 +804,7 @@
       0.1,
       0.8
      ],
-     "out": 6.34
+     "out": 6.21
     },
     "camera_path": {
      "keys": [
@@ -812,19 +815,19 @@
        "y": 0
       },
       {
-       "at": 2.11,
+       "at": 2.07,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 4.23,
+       "at": 4.14,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 6.24,
+       "at": 6.11,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -840,9 +843,9 @@
   },
   {
    "shot_id": "E38_13",
-   "start": 79.58,
-   "end": 84.64,
-   "duration_s": 5.06,
+   "start": 77.73,
+   "end": 83.07,
+   "duration_s": 5.34,
    "narration": {
     "cue_id": "E38_013",
     "cue_ids": [
@@ -879,9 +882,9 @@
      ],
      "reveal": [
       0.1,
-      2.76
+      3.04
      ],
-     "out": 5.06
+     "out": 5.34
     },
     "source": "Investor statements \u00b7 $ millions invested, then written to zero",
     "title": {
@@ -890,15 +893,15 @@
       0.1,
       0.4
      ],
-     "out": 5.06
+     "out": 5.34
     }
    }
   },
   {
    "shot_id": "E38_14",
-   "start": 84.64,
-   "end": 89.66,
-   "duration_s": 5.02,
+   "start": 83.07,
+   "end": 88.05,
+   "duration_s": 4.98,
    "narration": {
     "cue_id": "E38_014",
     "cue_ids": [
@@ -930,9 +933,9 @@
      },
      "reveal": [
       0.1,
-      2.72
+      2.68
      ],
-     "out": 5.02
+     "out": 4.98
     },
     "source": "Investor statements \u00b7 $ millions in, later written to zero",
     "caption": {
@@ -941,7 +944,7 @@
       0.1,
       0.4
      ],
-     "out": 5.02
+     "out": 4.98
     },
     "title": {
      "text": "SMART MONEY IN \u00b7 $ MILLIONS",
@@ -949,15 +952,15 @@
       0.1,
       0.4
      ],
-     "out": 5.02
+     "out": 4.98
     }
    }
   },
   {
    "shot_id": "E38_15",
-   "start": 89.66,
-   "end": 95.46,
-   "duration_s": 5.8,
+   "start": 88.05,
+   "end": 93.41,
+   "duration_s": 5.36,
    "narration": {
     "cue_id": "E38_015",
     "cue_ids": [
@@ -1004,9 +1007,9 @@
      ],
      "reveal": [
       0.1,
-      3.5
+      3.06
      ],
-     "out": 5.8
+     "out": 5.36
     },
     "source": "Investor statements and reporting \u00b7 $ millions, then written to zero",
     "title": {
@@ -1015,15 +1018,15 @@
       0.1,
       0.4
      ],
-     "out": 5.8
+     "out": 5.36
     }
    }
   },
   {
    "shot_id": "E38_16",
-   "start": 95.46,
-   "end": 102.02,
-   "duration_s": 6.56,
+   "start": 93.41,
+   "end": 99.77,
+   "duration_s": 6.36,
    "narration": {
     "cue_id": "E38_016",
     "cue_ids": [
@@ -1071,30 +1074,30 @@
      ],
      "reveal": [
       0.1,
-      4.26
+      4.06
      ],
-     "out": 6.56
+     "out": 6.36
     },
     "source": "Investor statements \u00b7 $ millions",
     "title": {
      "text": "IN, THEN ZERO \u00b7 $ MILLIONS",
      "reveal": [
-      3.32,
-      3.62
+      3.16,
+      3.46
      ],
-     "out": 6.56,
+     "out": 6.36,
      "sync": {
       "cue": "E38_016",
-      "word": "Smart"
+      "word": "money"
      }
     }
    }
   },
   {
    "shot_id": "E38_17",
-   "start": 102.02,
-   "end": 107.64,
-   "duration_s": 5.62,
+   "start": 99.77,
+   "end": 105.09,
+   "duration_s": 5.32,
    "narration": {
     "cue_id": "E38_017",
     "cue_ids": [
@@ -1122,7 +1125,7 @@
       0.1,
       0.8
      ],
-     "out": 5.62
+     "out": 5.32
     },
     "camera_path": {
      "keys": [
@@ -1133,19 +1136,19 @@
        "y": 0
       },
       {
-       "at": 1.87,
+       "at": 1.77,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 3.75,
+       "at": 3.55,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 5.52,
+       "at": 5.22,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -1161,16 +1164,16 @@
   },
   {
    "shot_id": "E38_18",
-   "start": 107.64,
-   "end": 113.3,
-   "duration_s": 5.66,
+   "start": 105.09,
+   "end": 110.07,
+   "duration_s": 4.98,
    "narration": {
     "cue_id": "E38_018",
     "cue_ids": [
      "E38_018"
     ]
    },
-   "template": "PhotoCard",
+   "template": "TimelineChart2",
    "props": {
     "focal": {
      "x": 0.5,
@@ -1184,55 +1187,69 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "card": {
-     "title": "FTX BEGINS, MAY 2019",
-     "subline": "NASSAU HARBOUR, BAHAMAS \u00b7 PHOTO 2024",
+    "chart": {
+     "axis": {
+      "from": "2019-01",
+      "to": "2023-01"
+     },
+     "events": [
+      {
+       "from": "2019-05",
+       "to": "2019-07",
+       "label": "FTX BEGAN OPERATIONS",
+       "cue": "E38_018",
+       "anchor": "began operations",
+       "anchor_onset_s": 0.378,
+       "sync": {
+        "cue": "E38_018",
+        "word": "began operations",
+        "onset_s": 0.378
+       },
+       "reveal": [
+        0.378,
+        2.78
+       ]
+      },
+      {
+       "from": "2019-05",
+       "to": "2019-07",
+       "label": "NISHAD SINGH",
+       "cue": "E38_018",
+       "anchor": "Nishad Singh",
+       "anchor_onset_s": 3.138,
+       "sync": {
+        "cue": "E38_018",
+        "word": "Nishad Singh",
+        "onset_s": 3.138
+       },
+       "reveal": [
+        3.138,
+        4.48
+       ]
+      }
+     ],
      "reveal": [
       0.1,
-      0.8
+      3.0
      ],
-     "out": 5.66
+     "out": 4.98
     },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0.0,
-       "scale": 1.05,
-       "x": -1.5,
-       "y": 0
-      },
-      {
-       "at": 1.89,
-       "scale": 1.16,
-       "x": 1.5,
-       "y": -1
-      },
-      {
-       "at": 3.77,
-       "scale": 1.08,
-       "x": -1.0,
-       "y": 0
-      },
-      {
-       "at": 5.56,
-       "scale": 1.12,
-       "x": 0,
-       "y": 0
-      }
-     ]
+    "source": "SEC complaint \u00b7 founding timeline",
+    "title": {
+     "text": "FTX BEGINS IN HONG KONG",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 4.98
     }
-   },
-   "asset_id": "nassau-wide",
-   "asset": {
-    "file": "nassau-wide.jpg"
-   },
-   "credit": "Larry D. Moore"
+   }
   },
   {
    "shot_id": "E38_19",
-   "start": 113.3,
-   "end": 121.04,
-   "duration_s": 7.74,
+   "start": 110.07,
+   "end": 116.63,
+   "duration_s": 6.56,
    "narration": {
     "cue_id": "E38_019",
     "cue_ids": [
@@ -1254,7 +1271,7 @@
       0.05,
       0.5
      ],
-     "out": 7.74,
+     "out": 6.56,
      "headline": true
     },
     "focal": {
@@ -1268,56 +1285,56 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "CO-CHIEF",
-       "sub": "OCTOBER 2021",
-       "icon": "bank"
-      },
-      {
-       "text": "SOLE CHIEF",
+       "text": "CAROLINE ELLISON",
        "sub": "ALAMEDA",
        "icon": "bank"
       },
       {
-       "text": "AUGUST 2022",
-       "sub": "SOLE CHIEF",
+       "text": "BECAME",
+       "sub": "CO-CHIEF",
+       "icon": "bank"
+      },
+      {
+       "text": "CO-CHIEF",
+       "sub": "OCTOBER 2021",
        "icon": "bank"
       }
      ],
      "steps": [
-      1.821,
-      4.861,
-      5.701
+      0.05,
+      0.738,
+      1.818
      ],
      "step_anchors": [
       {
        "cue": "E38_019",
+       "word": "Caroline",
+       "onset_s": 0.05
+      },
+      {
+       "cue": "E38_019",
+       "word": "became",
+       "onset_s": 0.738
+      },
+      {
+       "cue": "E38_019",
        "word": "co-chief",
-       "onset_s": 1.821
-      },
-      {
-       "cue": "E38_019",
-       "word": "sole",
-       "onset_s": 4.861
-      },
-      {
-       "cue": "E38_019",
-       "word": "August",
-       "onset_s": 5.701
+       "onset_s": 1.818
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 4.861
+       "at": 0.738
       },
       {
        "from": 1,
        "to": 2,
-       "at": 5.701
+       "at": 1.818
       }
      ],
-     "out": 7.74
+     "out": 6.56
     }
    },
    "asset_id": "bg-heat-b",
@@ -1328,9 +1345,9 @@
   },
   {
    "shot_id": "E38_20",
-   "start": 121.04,
-   "end": 126.68,
-   "duration_s": 5.64,
+   "start": 116.63,
+   "end": 123.33,
+   "duration_s": 6.7,
    "narration": {
     "cue_id": "E38_020",
     "cue_ids": [
@@ -1362,26 +1379,30 @@
      },
      "reveal": [
       0.1,
-      3.34
+      4.4
      ],
-     "out": 5.64
+     "out": 6.7
     },
     "source": "SEC complaint \u00b7 $ billions",
     "title": {
      "text": "WHERE CUSTOMER DOLLARS WENT",
      "reveal": [
-      0.1,
-      0.4
+      3.5,
+      3.8
      ],
-     "out": 5.64
+     "out": 6.7,
+     "sync": {
+      "cue": "E38_020",
+      "word": "dollar"
+     }
     }
    }
   },
   {
    "shot_id": "E38_21",
-   "start": 126.68,
-   "end": 132.56,
-   "duration_s": 5.88,
+   "start": 123.33,
+   "end": 130.25,
+   "duration_s": 6.92,
    "narration": {
     "cue_id": "E38_021",
     "cue_ids": [
@@ -1409,7 +1430,7 @@
       0.85,
       1.15
      ],
-     "out": 5.88
+     "out": 6.92
     },
     "camera_path": {
      "keys": [
@@ -1420,19 +1441,19 @@
        "y": 0
       },
       {
-       "at": 1.96,
+       "at": 2.31,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 3.92,
+       "at": 4.61,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 5.78,
+       "at": 6.82,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -1453,9 +1474,9 @@
   },
   {
    "shot_id": "E38_22",
-   "start": 132.56,
-   "end": 141.58,
-   "duration_s": 9.02,
+   "start": 130.25,
+   "end": 139.01,
+   "duration_s": 8.76,
    "narration": {
     "cue_id": "E38_022",
     "cue_ids": [
@@ -1467,10 +1488,10 @@
     "chart": {
      "beforeLabel": "ON SCREEN",
      "afterLabel": "TAKEN",
-     "highlight": "MORE THAN",
+     "highlight": "OVER $8B",
      "lines": [
       {
-       "label": "MORE THAN",
+       "label": "OVER $8B",
        "before": 0,
        "beforeText": "$0B",
        "after": 8,
@@ -1494,16 +1515,16 @@
       0.1,
       4.5
      ],
-     "out": 9.02
+     "out": 8.76
     },
     "source": "SEC complaint \u00b7 customer assets diverted, $ billions",
     "title": {
      "text": "HIDDEN IN THE RECORDS \u00b7 $ BILLIONS",
      "reveal": [
-      4.48,
-      4.78
+      4.54,
+      4.84
      ],
-     "out": 9.02,
+     "out": 8.76,
      "sync": {
       "cue": "E38_022",
       "word": "Customers"
@@ -1513,9 +1534,9 @@
   },
   {
    "shot_id": "E38_23",
-   "start": 141.58,
-   "end": 147.16,
-   "duration_s": 5.58,
+   "start": 139.01,
+   "end": 143.99,
+   "duration_s": 4.98,
    "narration": {
     "cue_id": "E38_023",
     "cue_ids": [
@@ -1543,7 +1564,7 @@
       0.1,
       0.8
      ],
-     "out": 5.58
+     "out": 4.98
     },
     "camera_path": {
      "keys": [
@@ -1554,19 +1575,19 @@
        "y": 0
       },
       {
-       "at": 1.86,
+       "at": 1.66,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 3.72,
+       "at": 3.32,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 5.48,
+       "at": 4.88,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -1582,9 +1603,9 @@
   },
   {
    "shot_id": "E38_24",
-   "start": 147.16,
-   "end": 152.8,
-   "duration_s": 5.64,
+   "start": 143.99,
+   "end": 149.42,
+   "duration_s": 5.43,
    "narration": {
     "cue_id": "E38_024",
     "cue_ids": [
@@ -1612,19 +1633,19 @@
       0.4,
       0.8
      ],
-     "out": 5.64,
+     "out": 5.43,
      "sync": {
       "cue": "E38_024",
       "word": "allow"
      }
     },
     "attribution": {
-     "text": "CFTC V. SINGH \u00b7 2023",
+     "text": "CFTC \u00b7 2023",
      "reveal": [
       0.4,
       0.8
      ],
-     "out": 5.64,
+     "out": 5.43,
      "sync": {
       "cue": "E38_024",
       "word": "allow"
@@ -1640,9 +1661,9 @@
   },
   {
    "shot_id": "E38_25",
-   "start": 152.8,
-   "end": 157.74,
-   "duration_s": 4.94,
+   "start": 149.42,
+   "end": 154.44,
+   "duration_s": 5.02,
    "narration": {
     "cue_id": "E38_025",
     "cue_ids": [
@@ -1670,7 +1691,7 @@
       0.1,
       0.8
      ],
-     "out": 4.94
+     "out": 5.02
     },
     "camera_path": {
      "keys": [
@@ -1681,19 +1702,19 @@
        "y": 0
       },
       {
-       "at": 1.65,
+       "at": 1.67,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 3.29,
+       "at": 3.35,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 4.84,
+       "at": 4.92,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -1709,9 +1730,9 @@
   },
   {
    "shot_id": "E38_26",
-   "start": 157.74,
-   "end": 164.6,
-   "duration_s": 6.86,
+   "start": 154.44,
+   "end": 160.9,
+   "duration_s": 6.46,
    "narration": {
     "cue_id": "E38_026",
     "cue_ids": [
@@ -1737,28 +1758,28 @@
       0.1,
       0.8
      ],
-     "out": 6.86
+     "out": 6.46
     },
     "source": "CFTC complaint \u00b7 $ billions",
     "title": {
      "text": "CAPACITY VS TAKEN",
      "reveal": [
-      4.14,
-      4.44
+      2.62,
+      2.92
      ],
-     "out": 6.86,
+     "out": 6.46,
      "sync": {
       "cue": "E38_026",
-      "word": "That"
+      "word": "sixty-five"
      }
     }
    }
   },
   {
    "shot_id": "E38_27",
-   "start": 164.6,
-   "end": 169.72,
-   "duration_s": 5.12,
+   "start": 160.9,
+   "end": 165.94,
+   "duration_s": 5.04,
    "narration": {
     "cue_id": "E38_027",
     "cue_ids": [
@@ -1786,7 +1807,7 @@
       0.1,
       0.8
      ],
-     "out": 5.12
+     "out": 5.04
     },
     "camera_path": {
      "keys": [
@@ -1797,19 +1818,19 @@
        "y": 0
       },
       {
-       "at": 1.71,
+       "at": 1.68,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 3.41,
+       "at": 3.36,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 5.02,
+       "at": 4.94,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -1825,9 +1846,9 @@
   },
   {
    "shot_id": "E38_28",
-   "start": 169.72,
-   "end": 176.3,
-   "duration_s": 6.58,
+   "start": 165.94,
+   "end": 171.5,
+   "duration_s": 5.56,
    "narration": {
     "cue_id": "E38_028",
     "cue_ids": [
@@ -1855,7 +1876,7 @@
       0.1,
       0.8
      ],
-     "out": 6.58
+     "out": 5.56
     },
     "camera_path": {
      "keys": [
@@ -1866,19 +1887,19 @@
        "y": 0
       },
       {
-       "at": 2.19,
+       "at": 1.85,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 4.39,
+       "at": 3.71,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 6.48,
+       "at": 5.46,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -1894,9 +1915,9 @@
   },
   {
    "shot_id": "E38_29",
-   "start": 176.3,
-   "end": 182.72,
-   "duration_s": 6.42,
+   "start": 171.5,
+   "end": 178.64,
+   "duration_s": 7.14,
    "narration": {
     "cue_id": "E38_029",
     "cue_ids": [
@@ -1928,30 +1949,30 @@
      },
      "reveal": [
       0.1,
-      4.12
+      4.5
      ],
-     "out": 6.42
+     "out": 7.14
     },
     "source": "CFTC complaint \u00b7 Alameda fiat liability, over lifetime revenue",
     "title": {
      "text": "OWED BY MID-2022 \u00b7 $ BILLIONS",
      "reveal": [
-      3.1,
-      3.4
+      3.64,
+      3.94
      ],
-     "out": 6.42,
+     "out": 7.14,
      "sync": {
       "cue": "E38_029",
-      "word": "owing"
+      "word": "FTX"
      }
     }
    }
   },
   {
    "shot_id": "E38_30",
-   "start": 182.72,
-   "end": 188.92,
-   "duration_s": 6.2,
+   "start": 178.64,
+   "end": 185.1,
+   "duration_s": 6.46,
    "narration": {
     "cue_id": "E38_030",
     "cue_ids": [
@@ -1979,7 +2000,7 @@
       0.1,
       0.8
      ],
-     "out": 6.2
+     "out": 6.46
     },
     "camera_path": {
      "keys": [
@@ -1990,19 +2011,19 @@
        "y": 0
       },
       {
-       "at": 2.07,
+       "at": 2.15,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 4.13,
+       "at": 4.31,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 6.1,
+       "at": 6.36,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -2018,9 +2039,9 @@
   },
   {
    "shot_id": "E38_31",
-   "start": 188.92,
-   "end": 194.04,
-   "duration_s": 5.12,
+   "start": 185.1,
+   "end": 189.92,
+   "duration_s": 4.82,
    "narration": {
     "cue_id": "E38_031",
     "cue_ids": [
@@ -2048,7 +2069,7 @@
       0.1,
       0.8
      ],
-     "out": 5.12
+     "out": 4.82
     },
     "camera_path": {
      "keys": [
@@ -2059,19 +2080,19 @@
        "y": 0
       },
       {
-       "at": 1.71,
+       "at": 1.61,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 3.41,
+       "at": 3.21,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 5.02,
+       "at": 4.72,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -2087,9 +2108,9 @@
   },
   {
    "shot_id": "E38_32",
-   "start": 194.04,
-   "end": 201.36,
-   "duration_s": 7.32,
+   "start": 189.92,
+   "end": 197.38,
+   "duration_s": 7.46,
    "narration": {
     "cue_id": "E38_032",
     "cue_ids": [
@@ -2117,7 +2138,7 @@
       0.4,
       0.8
      ],
-     "out": 7.32,
+     "out": 7.46,
      "sync": {
       "cue": "E38_032",
       "word": "Korean"
@@ -2126,10 +2147,10 @@
     "attribution": {
      "text": "CFTC V. SINGH \u00b7 2023",
      "reveal": [
-      4.32,
-      4.72
+      4.1,
+      4.5
      ],
-     "out": 7.32,
+     "out": 7.46,
      "sync": {
       "cue": "E38_032",
       "word": "concealment"
@@ -2145,9 +2166,9 @@
   },
   {
    "shot_id": "E38_33",
-   "start": 201.36,
-   "end": 207.82,
-   "duration_s": 6.46,
+   "start": 197.38,
+   "end": 204.1,
+   "duration_s": 6.72,
    "narration": {
     "cue_id": "E38_033",
     "cue_ids": [
@@ -2169,7 +2190,7 @@
       0.05,
       0.5
      ],
-     "out": 6.46,
+     "out": 6.72,
      "headline": true
     },
     "focal": {
@@ -2183,7 +2204,12 @@
      "purpose": "flow",
      "nodes": [
       {
-       "text": "INVESTORS TOLD",
+       "text": "INVESTORS",
+       "sub": "MEANWHILE",
+       "icon": "bank"
+      },
+      {
+       "text": "ALLEGEDLY TOLD",
        "sub": "REGULATORS SAY",
        "icon": "bank"
       },
@@ -2191,48 +2217,43 @@
        "text": "NO PRIVILEGES",
        "sub": "ALAMEDA",
        "icon": "bank"
-      },
-      {
-       "text": "ASSETS SAFE",
-       "sub": "ALLEGEDLY",
-       "icon": "bank"
       }
      ],
      "steps": [
-      1.602,
-      3.202,
-      4.862
+      0.05,
+      1.157,
+      3.417
      ],
      "step_anchors": [
       {
        "cue": "E38_033",
-       "word": "told",
-       "onset_s": 1.602
+       "word": "Investors",
+       "onset_s": 0.05
+      },
+      {
+       "cue": "E38_033",
+       "word": "allegedly",
+       "onset_s": 1.157
       },
       {
        "cue": "E38_033",
        "word": "privileges",
-       "onset_s": 3.202
-      },
-      {
-       "cue": "E38_033",
-       "word": "safe",
-       "onset_s": 4.862
+       "onset_s": 3.417
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 3.202
+       "at": 1.157
       },
       {
        "from": 1,
        "to": 2,
-       "at": 4.862
+       "at": 3.417
       }
      ],
-     "out": 6.46
+     "out": 6.72
     }
    },
    "asset_id": "bg-sec-b",
@@ -2243,9 +2264,9 @@
   },
   {
    "shot_id": "E38_34",
-   "start": 207.82,
-   "end": 214.02,
-   "duration_s": 6.2,
+   "start": 204.1,
+   "end": 210.46,
+   "duration_s": 6.36,
    "narration": {
     "cue_id": "E38_034",
     "cue_ids": [
@@ -2273,7 +2294,7 @@
       0.85,
       1.15
      ],
-     "out": 6.2
+     "out": 6.36
     },
     "camera_path": {
      "keys": [
@@ -2284,19 +2305,19 @@
        "y": 0
       },
       {
-       "at": 2.07,
+       "at": 2.12,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 4.13,
+       "at": 4.24,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 6.1,
+       "at": 6.26,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -2317,9 +2338,9 @@
   },
   {
    "shot_id": "E38_35",
-   "start": 214.02,
-   "end": 220.6,
-   "duration_s": 6.58,
+   "start": 210.46,
+   "end": 217.02,
+   "duration_s": 6.56,
    "narration": {
     "cue_id": "E38_035",
     "cue_ids": [
@@ -2352,15 +2373,15 @@
        "label": "BALANCE SHEET DATED",
        "cue": "E38_035",
        "anchor": "balance sheet dated",
-       "anchor_onset_s": 4.042,
+       "anchor_onset_s": 4.257,
        "sync": {
         "cue": "E38_035",
         "word": "balance sheet dated",
-        "onset_s": 4.042
+        "onset_s": 4.257
        },
        "reveal": [
-        4.042,
-        6.08
+        4.257,
+        6.06
        ]
       },
       {
@@ -2369,15 +2390,15 @@
        "label": "COINDESK REPORTED",
        "cue": "E38_035",
        "anchor": "CoinDesk reported",
-       "anchor_onset_s": 2.462,
+       "anchor_onset_s": 2.597,
        "sync": {
         "cue": "E38_035",
         "word": "CoinDesk reported",
-        "onset_s": 2.462
+        "onset_s": 2.597
        },
        "reveal": [
-        2.462,
-        4.96
+        2.597,
+        5.0
        ]
       }
      ],
@@ -2385,7 +2406,7 @@
       0.1,
       3.0
      ],
-     "out": 6.58
+     "out": 6.56
     },
     "source": "CoinDesk report \u00b7 CFTC complaint",
     "title": {
@@ -2394,15 +2415,15 @@
       0.1,
       0.4
      ],
-     "out": 6.58
+     "out": 6.56
     }
    }
   },
   {
    "shot_id": "E38_36",
-   "start": 220.6,
-   "end": 225.66,
-   "duration_s": 5.06,
+   "start": 217.02,
+   "end": 222.84,
+   "duration_s": 5.82,
    "narration": {
     "cue_id": "E38_036",
     "cue_ids": [
@@ -2428,28 +2449,28 @@
       0.1,
       0.8
      ],
-     "out": 5.06
+     "out": 5.82
     },
     "source": "Alameda, 30 June 2022 \u00b7 $ billions, reported leak",
     "title": {
      "text": "LEAKED BALANCE SHEET",
      "reveal": [
-      1.92,
-      2.22
+      2.65,
+      2.94
      ],
-     "out": 5.06,
+     "out": 5.82,
      "sync": {
       "cue": "E38_036",
-      "word": "in"
+      "word": "against"
      }
     }
    }
   },
   {
    "shot_id": "E38_37",
-   "start": 225.66,
-   "end": 232.0,
-   "duration_s": 6.34,
+   "start": 222.84,
+   "end": 229.43,
+   "duration_s": 6.59,
    "narration": {
     "cue_id": "E38_037",
     "cue_ids": [
@@ -2464,16 +2485,16 @@
       0.1,
       0.4
      ],
-     "out": 6.34
+     "out": 6.59
     },
     "value": {
      "text": "$5.8B",
      "claim": "C13",
      "reveal": [
-      3.04,
-      3.24
+      2.88,
+      3.08
      ],
-     "out": 6.34,
+     "out": 6.59,
      "sync": {
       "cue": "E38_037",
       "word": "token"
@@ -2482,10 +2503,10 @@
     "label": {
      "text": "TOKEN EXPOSURE",
      "reveal": [
-      3.04,
-      3.24
+      2.88,
+      3.08
      ],
-     "out": 6.34
+     "out": 6.59
     },
     "focal": {
      "x": 0.5,
@@ -2503,9 +2524,9 @@
   },
   {
    "shot_id": "E38_38",
-   "start": 232.0,
-   "end": 238.86,
-   "duration_s": 6.86,
+   "start": 229.43,
+   "end": 235.66,
+   "duration_s": 6.23,
    "narration": {
     "cue_id": "E38_038",
     "cue_ids": [
@@ -2533,7 +2554,7 @@
       0.4,
       0.8
      ],
-     "out": 6.86,
+     "out": 6.23,
      "sync": {
       "cue": "E38_038",
       "word": "liquidate"
@@ -2545,7 +2566,7 @@
       0.4,
       0.8
      ],
-     "out": 6.86,
+     "out": 6.23,
      "sync": {
       "cue": "E38_038",
       "word": "liquidate"
@@ -2560,19 +2581,19 @@
        "y": 0
       },
       {
-       "at": 2.29,
+       "at": 2.08,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 4.57,
+       "at": 4.15,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 6.76,
+       "at": 6.13,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -2588,9 +2609,9 @@
   },
   {
    "shot_id": "E38_39",
-   "start": 238.86,
-   "end": 244.98,
-   "duration_s": 6.12,
+   "start": 235.66,
+   "end": 241.93,
+   "duration_s": 6.27,
    "narration": {
     "cue_id": "E38_039",
     "cue_ids": [
@@ -2608,7 +2629,7 @@
      },
      "steps": [
       {
-       "label": "OVER MORE",
+       "label": "ELSEWHERE",
        "value": 10,
        "valueText": ">$10B",
        "claim": "C13"
@@ -2622,18 +2643,18 @@
      },
      "reveal": [
       0.1,
-      3.82
+      3.97
      ],
-     "out": 6.12
+     "out": 6.27
     },
     "source": "Leaked balance sheet plus Ellison claim \u00b7 $ billions",
     "title": {
      "text": "ELLISON ANSWERED \u00b7 $ BILLIONS",
      "reveal": [
-      3.18,
-      3.48
+      3.29,
+      3.58
      ],
-     "out": 6.12,
+     "out": 6.27,
      "sync": {
       "cue": "E38_039",
       "word": "with"
@@ -2643,9 +2664,9 @@
   },
   {
    "shot_id": "E38_40",
-   "start": 244.98,
-   "end": 250.72,
-   "duration_s": 5.74,
+   "start": 241.93,
+   "end": 247.06,
+   "duration_s": 5.13,
    "narration": {
     "cue_id": "E38_040",
     "cue_ids": [
@@ -2667,13 +2688,13 @@
      "tyTo": 6
     },
     "quote": {
-     "text": "tweeted: 'FTX is fine. Assets are fine.'",
+     "text": "'FTX is fine. Assets are fine.'",
      "zone": "lower",
      "reveal": [
       0.4,
       0.8
      ],
-     "out": 5.74,
+     "out": 5.13,
      "sync": {
       "cue": "E38_040",
       "word": "fine"
@@ -2685,7 +2706,7 @@
       0.4,
       0.8
      ],
-     "out": 5.74,
+     "out": 5.13,
      "sync": {
       "cue": "E38_040",
       "word": "fine"
@@ -2701,9 +2722,9 @@
   },
   {
    "shot_id": "E38_41",
-   "start": 250.72,
-   "end": 258.3,
-   "duration_s": 7.58,
+   "start": 247.06,
+   "end": 254.15,
+   "duration_s": 7.09,
    "narration": {
     "cue_id": "E38_041",
     "cue_ids": [
@@ -2731,7 +2752,7 @@
       0.1,
       0.8
      ],
-     "out": 7.58
+     "out": 7.09
     },
     "camera_path": {
      "keys": [
@@ -2742,19 +2763,19 @@
        "y": 0
       },
       {
-       "at": 2.53,
+       "at": 2.36,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 5.05,
+       "at": 4.73,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 7.48,
+       "at": 6.99,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -2770,9 +2791,9 @@
   },
   {
    "shot_id": "E38_42",
-   "start": 258.3,
-   "end": 269.38,
-   "duration_s": 11.08,
+   "start": 254.15,
+   "end": 265.82,
+   "duration_s": 11.67,
    "narration": {
     "cue_id": "E38_042",
     "cue_ids": [
@@ -2803,18 +2824,18 @@
       {
        "from": "2022-11",
        "to": "2022-12",
-       "label": "SIGNED A NON-BINDING",
+       "label": "SIGNED NON-BINDING",
        "cue": "E38_042",
        "anchor": "signed a non-binding",
-       "anchor_onset_s": 1.142,
+       "anchor_onset_s": 1.515,
        "sync": {
         "cue": "E38_042",
         "word": "signed a non-binding",
-        "onset_s": 1.142
+        "onset_s": 1.515
        },
        "reveal": [
-        1.142,
-        3.64
+        1.515,
+        3.92
        ]
       },
       {
@@ -2823,15 +2844,15 @@
        "label": "WALKED AWAY",
        "cue": "E38_043",
        "anchor": "walked away after due diligence",
-       "anchor_onset_s": 6.442,
+       "anchor_onset_s": 6.715,
        "sync": {
         "cue": "E38_043",
         "word": "walked away after due diligence",
-        "onset_s": 6.442
+        "onset_s": 6.715
        },
        "reveal": [
-        6.442,
-        8.94
+        6.715,
+        9.12
        ]
       },
       {
@@ -2840,15 +2861,15 @@
        "label": "MISHANDLED FUNDS",
        "cue": "E38_043",
        "anchor": "mishandled customer funds",
-       "anchor_onset_s": 8.362,
+       "anchor_onset_s": 8.875,
        "sync": {
         "cue": "E38_043",
         "word": "mishandled customer funds",
-        "onset_s": 8.362
+        "onset_s": 8.875
        },
        "reveal": [
-        8.362,
-        10.58
+        8.875,
+        11.17
        ]
       }
      ],
@@ -2856,7 +2877,7 @@
       0.1,
       3.0
      ],
-     "out": 11.08
+     "out": 11.67
     },
     "source": "Binance timeline to UK Parliament",
     "title": {
@@ -2865,15 +2886,15 @@
       0.1,
       0.4
      ],
-     "out": 11.08
+     "out": 11.67
     }
    }
   },
   {
    "shot_id": "E38_43",
-   "start": 269.38,
-   "end": 281.08,
-   "duration_s": 11.7,
+   "start": 265.82,
+   "end": 277.85,
+   "duration_s": 12.03,
    "narration": {
     "cue_id": "E38_044",
     "cue_ids": [
@@ -2902,7 +2923,7 @@
       0.1,
       0.8
      ],
-     "out": 11.7
+     "out": 12.03
     },
     "camera_path": {
      "keys": [
@@ -2913,19 +2934,19 @@
        "y": 0
       },
       {
-       "at": 3.9,
+       "at": 4.01,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 7.8,
+       "at": 8.02,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 11.6,
+       "at": 11.93,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -2941,9 +2962,9 @@
   },
   {
    "shot_id": "E38_44",
-   "start": 281.08,
-   "end": 286.36,
-   "duration_s": 5.28,
+   "start": 277.85,
+   "end": 283.11,
+   "duration_s": 5.26,
    "narration": {
     "cue_id": "E38_046",
     "cue_ids": [
@@ -2971,7 +2992,7 @@
       0.4,
       0.8
      ],
-     "out": 5.28,
+     "out": 5.26,
      "sync": {
       "cue": "E38_046",
       "word": "Never"
@@ -2983,7 +3004,7 @@
       0.4,
       0.8
      ],
-     "out": 5.28,
+     "out": 5.26,
      "sync": {
       "cue": "E38_046",
       "word": "Never"
@@ -2999,9 +3020,9 @@
   },
   {
    "shot_id": "E38_45",
-   "start": 286.36,
-   "end": 296.91,
-   "duration_s": 10.55,
+   "start": 283.11,
+   "end": 293.9,
+   "duration_s": 10.79,
    "narration": {
     "cue_id": "E38_047",
     "cue_ids": [
@@ -3030,7 +3051,7 @@
       0.1,
       0.8
      ],
-     "out": 10.55
+     "out": 10.79
     },
     "camera_path": {
      "keys": [
@@ -3041,19 +3062,19 @@
        "y": 0
       },
       {
-       "at": 3.52,
+       "at": 3.6,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 7.03,
+       "at": 7.19,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 10.45,
+       "at": 10.69,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -3069,8 +3090,8 @@
   },
   {
    "shot_id": "E38_46",
-   "start": 296.91,
-   "end": 308.85,
+   "start": 293.9,
+   "end": 305.84,
    "duration_s": 11.94,
    "narration": {
     "cue_id": "E38_049",
@@ -3144,8 +3165,8 @@
   },
   {
    "shot_id": "E38_47",
-   "start": 308.85,
-   "end": 314.43,
+   "start": 305.84,
+   "end": 311.42,
    "duration_s": 5.58,
    "narration": {
     "cue_id": "E38_051",
@@ -3191,8 +3212,8 @@
   },
   {
    "shot_id": "E38_48",
-   "start": 314.43,
-   "end": 321.43,
+   "start": 311.42,
+   "end": 318.42,
    "duration_s": 7.0,
    "narration": {
     "cue_id": "E38_052",
@@ -3255,8 +3276,8 @@
   },
   {
    "shot_id": "E38_49",
-   "start": 321.43,
-   "end": 326.15,
+   "start": 318.42,
+   "end": 323.14,
    "duration_s": 4.72,
    "narration": {
     "cue_id": "E38_053",
@@ -3324,8 +3345,8 @@
   },
   {
    "shot_id": "E38_50",
-   "start": 326.15,
-   "end": 331.67,
+   "start": 323.14,
+   "end": 328.66,
    "duration_s": 5.52,
    "narration": {
     "cue_id": "E38_054",
@@ -3391,8 +3412,8 @@
   },
   {
    "shot_id": "E38_51",
-   "start": 331.67,
-   "end": 341.71,
+   "start": 328.66,
+   "end": 338.7,
    "duration_s": 10.04,
    "narration": {
     "cue_id": "E38_055",
@@ -3456,8 +3477,8 @@
   },
   {
    "shot_id": "E38_52",
-   "start": 341.71,
-   "end": 348.59,
+   "start": 338.7,
+   "end": 345.58,
    "duration_s": 6.88,
    "narration": {
     "cue_id": "E38_057",
@@ -3503,8 +3524,8 @@
   },
   {
    "shot_id": "E38_53",
-   "start": 348.59,
-   "end": 353.69,
+   "start": 345.58,
+   "end": 350.68,
    "duration_s": 5.1,
    "narration": {
     "cue_id": "E38_058",
@@ -3515,7 +3536,7 @@
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "EIGHTEEN PERCENT PROJECTED",
+     "text": "ONE HUNDRED EIGHTEEN % PROJECTED",
      "reveal": [
       0.1,
       0.4
@@ -3536,7 +3557,7 @@
      }
     },
     "label": {
-     "text": "EIGHTEEN PERCENT PROJECTED",
+     "text": "ONE HUNDRED EIGHTEEN % PROJECTED",
      "reveal": [
       0.5,
       0.7
@@ -3559,8 +3580,8 @@
   },
   {
    "shot_id": "E38_54",
-   "start": 353.69,
-   "end": 358.35,
+   "start": 350.68,
+   "end": 355.34,
    "duration_s": 4.66,
    "narration": {
     "cue_id": "E38_059",
@@ -3615,8 +3636,8 @@
   },
   {
    "shot_id": "E38_55",
-   "start": 358.35,
-   "end": 364.01,
+   "start": 355.34,
+   "end": 361.0,
    "duration_s": 5.66,
    "narration": {
     "cue_id": "E38_060",
@@ -3682,8 +3703,8 @@
   },
   {
    "shot_id": "E38_56",
-   "start": 364.01,
-   "end": 369.84,
+   "start": 361.0,
+   "end": 366.83,
    "duration_s": 5.83,
    "narration": {
     "cue_id": "E38_061",
@@ -3756,8 +3777,8 @@
   },
   {
    "shot_id": "E38_57",
-   "start": 369.84,
-   "end": 373.96,
+   "start": 366.83,
+   "end": 370.95,
    "duration_s": 4.12,
    "narration": {
     "cue_id": "E38_062",
@@ -3768,7 +3789,7 @@
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "TWENTY PERCENT CONVENIENCE",
+     "text": "ONE HUNDRED TWENTY % CONVENIENCE",
      "reveal": [
       0.1,
       0.4
@@ -3789,7 +3810,7 @@
      }
     },
     "label": {
-     "text": "TWENTY PERCENT CONVENIENCE",
+     "text": "ONE HUNDRED TWENTY % CONVENIENCE",
      "reveal": [
       1.08,
       1.28
@@ -3812,8 +3833,8 @@
   },
   {
    "shot_id": "E38_58",
-   "start": 373.96,
-   "end": 380.06,
+   "start": 370.95,
+   "end": 377.05,
    "duration_s": 6.1,
    "narration": {
     "cue_id": "E38_063",
@@ -3872,8 +3893,8 @@
   },
   {
    "shot_id": "E38_59",
-   "start": 380.06,
-   "end": 386.88,
+   "start": 377.05,
+   "end": 383.87,
    "duration_s": 6.82,
    "narration": {
     "cue_id": "E38_064",
@@ -3957,8 +3978,8 @@
   },
   {
    "shot_id": "E38_60",
-   "start": 386.88,
-   "end": 393.32,
+   "start": 383.87,
+   "end": 390.31,
    "duration_s": 6.44,
    "narration": {
     "cue_id": "E38_065",
@@ -4013,8 +4034,8 @@
   },
   {
    "shot_id": "E38_61",
-   "start": 393.32,
-   "end": 399.22,
+   "start": 390.31,
+   "end": 396.21,
    "duration_s": 5.9,
    "narration": {
     "cue_id": "E38_066",
@@ -4041,8 +4062,8 @@
       },
       {
        "label": "ROBINHOOD",
-       "before": 0,
-       "beforeText": "0",
+       "before": 648,
+       "beforeText": "$648M",
        "after": 605.7,
        "afterText": "$605.7M",
        "value": 605.7,
@@ -4073,8 +4094,8 @@
   },
   {
    "shot_id": "E38_62",
-   "start": 399.22,
-   "end": 403.58,
+   "start": 396.21,
+   "end": 400.57,
    "duration_s": 4.36,
    "narration": {
     "cue_id": "E38_067",
@@ -4128,8 +4149,8 @@
   },
   {
    "shot_id": "E38_63",
-   "start": 403.58,
-   "end": 409.78,
+   "start": 400.57,
+   "end": 406.77,
    "duration_s": 6.2,
    "narration": {
     "cue_id": "E38_068",
@@ -4183,8 +4204,8 @@
   },
   {
    "shot_id": "E38_64",
-   "start": 409.78,
-   "end": 415.2,
+   "start": 406.77,
+   "end": 412.19,
    "duration_s": 5.42,
    "narration": {
     "cue_id": "E38_069",
@@ -4240,8 +4261,8 @@
   },
   {
    "shot_id": "E38_65",
-   "start": 415.2,
-   "end": 421.36,
+   "start": 412.19,
+   "end": 418.35,
    "duration_s": 6.16,
    "narration": {
     "cue_id": "E38_070",
@@ -4296,8 +4317,8 @@
   },
   {
    "shot_id": "E38_66",
-   "start": 421.36,
-   "end": 426.3,
+   "start": 418.35,
+   "end": 423.29,
    "duration_s": 4.94,
    "narration": {
     "cue_id": "E38_071",
@@ -4366,8 +4387,8 @@
   },
   {
    "shot_id": "E38_67",
-   "start": 426.3,
-   "end": 433.38,
+   "start": 423.29,
+   "end": 430.37,
    "duration_s": 7.08,
    "narration": {
     "cue_id": "E38_072",
@@ -4437,7 +4458,7 @@
       {
        "from": 2,
        "to": 0,
-       "label": "ANTHROPIC SOLD",
+       "label": "ANTHROPIC ESTATE",
        "value": 1.34,
        "valueText": "$1.34B",
        "claim": "C31",
@@ -4449,8 +4470,8 @@
   },
   {
    "shot_id": "E38_68",
-   "start": 433.38,
-   "end": 441.64,
+   "start": 430.37,
+   "end": 438.63,
    "duration_s": 8.26,
    "narration": {
     "cue_id": "E38_073",
@@ -4496,8 +4517,8 @@
   },
   {
    "shot_id": "E38_69",
-   "start": 441.64,
-   "end": 447.6,
+   "start": 438.63,
+   "end": 444.59,
    "duration_s": 5.96,
    "narration": {
     "cue_id": "E38_074",
@@ -4570,8 +4591,8 @@
   },
   {
    "shot_id": "E38_70",
-   "start": 447.6,
-   "end": 452.88,
+   "start": 444.59,
+   "end": 449.87,
    "duration_s": 5.28,
    "narration": {
     "cue_id": "E38_075",
@@ -4625,8 +4646,8 @@
   },
   {
    "shot_id": "E38_71",
-   "start": 452.88,
-   "end": 458.42,
+   "start": 449.87,
+   "end": 455.41,
    "duration_s": 5.54,
    "narration": {
     "cue_id": "E38_076",
@@ -4676,8 +4697,8 @@
   },
   {
    "shot_id": "E38_72",
-   "start": 458.42,
-   "end": 470.9,
+   "start": 455.41,
+   "end": 467.89,
    "duration_s": 12.48,
    "narration": {
     "cue_id": "E38_077",
@@ -4746,8 +4767,8 @@
   },
   {
    "shot_id": "E38_73",
-   "start": 470.9,
-   "end": 476.06,
+   "start": 467.89,
+   "end": 473.05,
    "duration_s": 5.16,
    "narration": {
     "cue_id": "E38_079",
@@ -4793,8 +4814,8 @@
   },
   {
    "shot_id": "E38_74",
-   "start": 476.06,
-   "end": 482.16,
+   "start": 473.05,
+   "end": 479.15,
    "duration_s": 6.1,
    "narration": {
     "cue_id": "E38_080",
@@ -4862,8 +4883,8 @@
   },
   {
    "shot_id": "E38_75",
-   "start": 482.16,
-   "end": 489.3,
+   "start": 479.15,
+   "end": 486.29,
    "duration_s": 7.14,
    "narration": {
     "cue_id": "E38_081",
@@ -4931,8 +4952,8 @@
   },
   {
    "shot_id": "E38_76",
-   "start": 489.3,
-   "end": 495.4,
+   "start": 486.29,
+   "end": 492.39,
    "duration_s": 6.1,
    "narration": {
     "cue_id": "E38_082",
@@ -4955,7 +4976,7 @@
      "tyTo": 6
     },
     "quote": {
-     "text": "sentenced him to twenty-five years in prison.",
+     "text": "Judge Lewis Kaplan sentenced him to twenty-five years.",
      "zone": "lower",
      "reveal": [
       0.4,
@@ -4968,7 +4989,7 @@
      }
     },
     "attribution": {
-     "text": "JUDGE LEWIS KAPLAN \u00b7 28 MAR 2024",
+     "text": "SENTENCING \u00b7 28 MAR 2024",
      "reveal": [
       0.4,
       0.8
@@ -5016,8 +5037,8 @@
   },
   {
    "shot_id": "E38_77",
-   "start": 495.4,
-   "end": 500.5,
+   "start": 492.39,
+   "end": 497.49,
    "duration_s": 5.1,
    "narration": {
     "cue_id": "E38_083",
@@ -5063,8 +5084,8 @@
   },
   {
    "shot_id": "E38_78",
-   "start": 500.5,
-   "end": 505.74,
+   "start": 497.49,
+   "end": 502.73,
    "duration_s": 5.24,
    "narration": {
     "cue_id": "E38_084",
@@ -5132,8 +5153,8 @@
   },
   {
    "shot_id": "E38_79",
-   "start": 505.74,
-   "end": 512.13,
+   "start": 502.73,
+   "end": 509.12,
    "duration_s": 6.39,
    "narration": {
     "cue_id": "E38_085",
@@ -5201,8 +5222,8 @@
   },
   {
    "shot_id": "E38_80",
-   "start": 512.13,
-   "end": 517.73,
+   "start": 509.12,
+   "end": 514.72,
    "duration_s": 5.6,
    "narration": {
     "cue_id": "E38_086",
@@ -5213,7 +5234,7 @@
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "ELLISON PLEADED GUILTY",
+     "text": "TWENTY-FOUR MONTHS IN PRISON",
      "reveal": [
       0.1,
       0.4
@@ -5224,20 +5245,20 @@
      "text": "24",
      "claim": "C34",
      "reveal": [
-      0.26,
-      0.46
+      3.64,
+      3.84
      ],
      "out": 5.6,
      "sync": {
       "cue": "E38_086",
-      "word": "pleaded"
+      "word": "twenty-four"
      }
     },
     "label": {
-     "text": "ELLISON PLEADED GUILTY",
+     "text": "TWENTY-FOUR MONTHS IN PRISON",
      "reveal": [
-      0.26,
-      0.46
+      3.64,
+      3.84
      ],
      "out": 5.6
     },
@@ -5257,8 +5278,8 @@
   },
   {
    "shot_id": "E38_81",
-   "start": 517.73,
-   "end": 523.45,
+   "start": 514.72,
+   "end": 520.44,
    "duration_s": 5.72,
    "narration": {
     "cue_id": "E38_087",
@@ -5331,8 +5352,8 @@
   },
   {
    "shot_id": "E38_82",
-   "start": 523.45,
-   "end": 528.55,
+   "start": 520.44,
+   "end": 525.54,
    "duration_s": 5.1,
    "narration": {
     "cue_id": "E38_088",
@@ -5400,8 +5421,8 @@
   },
   {
    "shot_id": "E38_83",
-   "start": 528.55,
-   "end": 534.33,
+   "start": 525.54,
+   "end": 531.32,
    "duration_s": 5.78,
    "narration": {
     "cue_id": "E38_089",
@@ -5469,8 +5490,8 @@
   },
   {
    "shot_id": "E38_84",
-   "start": 534.33,
-   "end": 540.97,
+   "start": 531.32,
+   "end": 537.96,
    "duration_s": 6.64,
    "narration": {
     "cue_id": "E38_090",
@@ -5525,8 +5546,8 @@
   },
   {
    "shot_id": "E38_85",
-   "start": 540.97,
-   "end": 546.83,
+   "start": 537.96,
+   "end": 543.82,
    "duration_s": 5.86,
    "narration": {
     "cue_id": "E38_091",
@@ -5594,8 +5615,8 @@
   },
   {
    "shot_id": "E38_86",
-   "start": 546.83,
-   "end": 552.95,
+   "start": 543.82,
+   "end": 549.94,
    "duration_s": 6.12,
    "narration": {
     "cue_id": "E38_092",
@@ -5663,8 +5684,8 @@
   },
   {
    "shot_id": "E38_87",
-   "start": 552.95,
-   "end": 559.65,
+   "start": 549.94,
+   "end": 556.64,
    "duration_s": 6.7,
    "narration": {
     "cue_id": "E38_093",
@@ -5730,8 +5751,8 @@
   },
   {
    "shot_id": "E38_88",
-   "start": 559.65,
-   "end": 565.15,
+   "start": 556.64,
+   "end": 562.14,
    "duration_s": 5.5,
    "narration": {
     "cue_id": "E38_094",
@@ -5801,7 +5822,7 @@
       {
        "from": 2,
        "to": 0,
-       "label": "ANTHROPIC SOLD",
+       "label": "ANTHROPIC ESTATE",
        "value": 1.34,
        "valueText": "$1.34B",
        "claim": "C31",
@@ -5822,8 +5843,8 @@
   },
   {
    "shot_id": "E38_89",
-   "start": 565.15,
-   "end": 569.75,
+   "start": 562.14,
+   "end": 566.74,
    "duration_s": 4.6,
    "narration": {
     "cue_id": "E38_095",
@@ -5846,7 +5867,7 @@
      "tyTo": 6
     },
     "quote": {
-     "text": "fraud was complete when customer money was taken",
+     "text": "The fraud was complete when customer money was taken.",
      "zone": "lower",
      "reveal": [
       0.4,
@@ -5879,8 +5900,8 @@
   },
   {
    "shot_id": "E38_90",
-   "start": 569.75,
-   "end": 579.29,
+   "start": 566.74,
+   "end": 576.28,
    "duration_s": 9.54,
    "narration": {
     "cue_id": "E38_096",
@@ -5949,8 +5970,8 @@
   },
   {
    "shot_id": "E38_91",
-   "start": 579.29,
-   "end": 584.29,
+   "start": 576.28,
+   "end": 581.28,
    "duration_s": 5.0,
    "narration": {
     "cue_ids": []

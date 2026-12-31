@@ -180,36 +180,6 @@
    "license_provenance": "original source page",
    "sha256": "2a742a165b6b04708fcbdd29dde5e5605b98abcd348c6080a9d286cafadb6b5b"
   },
-  "nassau-wide": {
-   "caption": "Nassau Harbor in Nassau, Bahamas, viewed from Allure of the Seas .",
-   "credit": "Larry D. Moore",
-   "date": "Taken on 28 February 2024, 12:51:00",
-   "file": "nassau-wide.jpg",
-   "license": "CC BY 4.0",
-   "period_label": "2024",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Nassau_Harbor_2024.jpg",
-   "title": "File:Nassau Harbor 2024.jpg",
-   "width": 1600,
-   "height": 900,
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "content_class": "photograph",
-   "face_none": {
-    "identity_audit_ref": "nassau-wide",
-    "checked_by": "e38 visual inspection",
-    "checked_on": "2026-12-30",
-    "note": "viewed on labelled pool contact sheet; plate clear of any face"
-   },
-   "narration_line": "E38_18 \u2014 FTX began operations around May 2019, with Wang and Nishad Singh as co-founders.",
-   "identity_as_read": "Nassau Harbor in Nassau, Bahamas, viewed from Allure of the Seas .",
-   "subject": "Nassau harbor Bahamas HQ base",
-   "depicted_period": "2024",
-   "line_year": 2024,
-   "source_year": 2024,
-   "source_date_text": "Taken on 28 February 2024, 12:51:00",
-   "license_provenance": "original source page",
-   "sha256": "3941242c4e781bee685b66cc90e8ab13a764c2d73d19e73378ad790d52c2ba4a"
-  },
   "bg-heat-b": {
    "caption": "FTX Arena During A Miami Heat Playoff Game",
    "credit": "Gatorfan252525",

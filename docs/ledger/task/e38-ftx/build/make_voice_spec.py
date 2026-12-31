@@ -14,7 +14,8 @@ def clean(s):
 parts = [clean(p1), clean(p2)]
 # Delivery-only respellings for names TTS commonly mangles.
 RESPELL = [("Bankman-Fried", "BANK-man-FREED"), ("Alameda", "al-uh-MEE-duh"),
-           ("Ellison", "ELL-uh-son"), ("Changpeng Zhao", "chahng-pung jow"),
+           ("Ellison", "ELL-uh-son"), ("Changpeng Zhao", "CHAHNG-puhng JOW"),
+           ("in a vault", "in uh VAULT"),
            ("Binance", "BY-nance"), ("Sequoia", "suh-KWOY-uh"),
            ("Temasek", "TEM-uh-sek"), ("Anthropic", "an-THROP-ik"),
            ("Nishad", "nee-SHAHD"), ("Salame", "suh-LAH-may"),
