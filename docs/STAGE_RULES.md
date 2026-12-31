@@ -211,23 +211,20 @@ do not touch the music balance.
   from Episode 38; earlier episodes, E37 included, are never
   re-judged) — `validate_shotlist.check_visual_allowlist` blocks the
   shotlist unless: every shot template is typed, either a photo
-  template (PhotoCard / PhotoFull / PhotoSplit) or an explicit
-  non-photo component (charts, NumberCard, KineticStatement,
-  QuoteCard, DocPage, MapShot, EndCard); every raster photo (a photo
-  template's asset, or a raster bound as a photo background to any
-  other template) is at least 1000x540 px and continuous-tone — at
-  least 32 distinct luminance levels AND at least 15% of pixels with
-  luminance 30–225, which refuses 1-bit / xeroxed PDF photo scans;
-  and the opening 0:00–1:30 averages at most 7.0 s per shot (window
-  seconds / shots overlapping it) with at least one non-photo
-  (diagram / data / quote / document) shot. Only explicit non-photo
-  components are exempt from the continuous-tone check: DocPage,
-  MapShot, EndCard, asset-less structured graphics, an `.svg`
+  template (PhotoCard / PhotoFull / PhotoSplit, which must bind a
+  raster) or an explicit non-photo component (charts, NumberCard,
+  KineticStatement, QuoteCard, DocPage, MapShot, EndCard); and the
+  opening 0:00–1:30 carries at least one non-photo (diagram / data /
+  quote / document) shot. Photo quality and pacing are NOT judged
+  here: every raster photo (a photo template's asset, or a raster
+  bound as a photo background to any other template) is judged once
+  by the visual spec's hero photo rule below, and the opening's
+  pacing once by its pacing rule. Only explicit non-photo components
+  are exempt from the photo rule: DocPage, MapShot, EndCard,
+  asset-less structured graphics, a QuoteCard scan chip, an `.svg`
   vector asset, or on a non-photo template a pool entry with
   `visual_type` diagram / chart / vector / document / map (never on
-  a photo template). Photos are measured on disk: run the validator
-  with `--assets-dir` (still_preflight does); a missing directory or
-  file is INCOMPLETE, never a pass.
+  a photo template).
 - Visual spec (owner order 2026-12-30, HARD pre-render gate from
   Episode 38; E37 is in production and E01–E37 are never re-judged)
   — `validate_shotlist.check_document_quote_format`,
@@ -254,10 +251,13 @@ do not touch the music balance.
   0:00 lands before 5.0 s; the mix targets about 65-70% coded visuals
   and 30-35% hero archival photos with PhotoCard/PhotoFull at most
   40% of non-EndCard shots (55% for Episodes 34-37); with
-  `--assets-dir`, every PhotoCard/PhotoFull file is at least 1200 px
-  wide with at least 32 populated gray levels (a luminance level
-  holding at least 0.1% of pixels) and at least 15% of pixels at
-  luminance 64-191 (a missing file blocks). The director pass's
+  `--assets-dir`, every PhotoCard/PhotoFull file — and every other
+  raster the visual allowlist types as a photo (PhotoSplit, a raster
+  photo background) — is at least 1200 px wide and 540 px tall with
+  at least 32 populated gray levels (a luminance level holding at
+  least 0.1% of pixels) and at least 15% of pixels at luminance
+  64-191 (a missing file blocks); one finding per bad photo per
+  shot, the only photo-quality rule. The director pass's
   asset-backed runtime >=55% floor does not apply from Episode 38.
 - Silent EndCard — every episode ends on a silent EndCard: the last
   shot is an EndCard, no EndCard carries cue_ids, and the EndCard

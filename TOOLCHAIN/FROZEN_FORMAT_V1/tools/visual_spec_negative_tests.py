@@ -283,8 +283,10 @@ with tempfile.TemporaryDirectory() as td:
     shots[1]["asset"] = {"file": "grad.png"}
     v = vs.Violations()
     vs.check_hero_photo_quality(v, shots, N, {"assets": {}}, td)
-    check("hero: the shotlist check blocks the blob, passes the gradient",
-          len(v.findings) == 2
+    check("hero: the shotlist check blocks the blob once (all its "
+          "problems in one finding), passes the gradient",
+          len(v.findings) == 1
+          and "gray levels" in texts(v)[0] and "midtone" in texts(v)[0]
           and all("blob.png" in t for t in texts(v))
           and all(f["check_id"] == CID for f in v.findings), texts(v))
     shots[1]["asset"] = {"file": "missing.png"}
@@ -296,6 +298,36 @@ with tempfile.TemporaryDirectory() as td:
     v = vs.Violations()
     vs.check_hero_photo_quality(v, shots, N - 1, {"assets": {}}, td)
     check("hero: Episode 37 is never judged", not v.findings)
+
+    # Dedupe (owner 2026-12-30): the visual allowlist routes photo
+    # quality into this single rule — one bad photo, one finding.
+    scan800 = np.where(grad[:450, :800] > 128, 255, 0).astype(np.uint8)
+    Image.fromarray(scan800, "L").save(Path(td) / "scan800.png")
+    shots = seq([("PhotoCard", 5.0), ("NumberCard2", 5.0, COUNT),
+                 ("EndCard", 5.0)])
+    shots[0]["asset"] = {"file": "scan800.png"}
+    v = vs.Violations()
+    vs.check_visual_allowlist(v, shots, N, pool_assets={})
+    vs.check_hero_photo_quality(v, shots, N, {"assets": {}}, td)
+    check("dedupe: one binarized 800 px scan yields exactly one finding",
+          len(v.findings) == 1 and "scan800.png" in texts(v)[0]
+          and "800 px wide" in texts(v)[0]
+          and "gray levels" in texts(v)[0], texts(v))
+
+# Dedupe (owner 2026-12-30): one slow opening, one pacing finding —
+# the visual allowlist no longer judges the opening's average shot.
+_items = [{"label": f"Y{i}", "value": i, "at": 5.0 * i}
+          for i in range(1, 17)]
+_slow = seq([("NumberCard2", 5.5, COUNT),
+             ("QuoteCard", 84.5, {"compare": {"items": _items}}),
+             ("EndCard", 5.0)])
+_v = vs.Violations()
+vs.check_visual_allowlist(_v, _slow, N, pool_assets={})
+vs.check_visual_pacing(_v, _slow, N)
+check("dedupe: one slow opening (avg 45 s/shot, first event 5.5 s) "
+      "yields exactly one pacing finding",
+      len(_v.findings) == 1
+      and "lands at 5.50s" in texts(_v)[0], texts(_v))
 
 # --- document quote format ----------------------------------------
 POOL = {"assets": {"scan": {"file": "scan.jpg",
