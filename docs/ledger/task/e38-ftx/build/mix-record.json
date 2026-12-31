@@ -1,0 +1,54 @@
+{
+ "mix": "mix-mastered.wav",
+ "sha256": "c2c30ebd557a569304086e0a772efb7959e26a88e87af96b127e9f9805dcd2f5",
+ "duration_s": 584.29,
+ "narration_sha256": "80b6d112eb1e85fe2d71a57d53b7af3bd1b51be6af73b8cb900512f726a6d6af",
+ "bed": "Your Suggestions - Unicorn Heads (Your-Suggestions-Unicorn-Heads.mp3, frozen bank), offset +0.80 s, then next rotation track EBB - Density & Time (EBB-Density-and-Time.mp3) crossfaded in over the picked track last 2 s (owner full-coverage rule from E21)",
+ "picked_track_duration_s": 364.21,
+ "next_track": {
+  "file": "EBB-Density-and-Time.mp3",
+  "name": "EBB - Density & Time",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e38/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/EBB-Density-and-Time.mp3",
+  "sha256": "107b34b0728532172f1ea42dcb57aaff12f7e99322183dd6db7c41e001cf9135"
+ },
+ "rotation_next_unused": null,
+ "music_pick": {
+  "episode": "E38",
+  "track_file": "Your-Suggestions-Unicorn-Heads.mp3",
+  "track_name": "Your Suggestions - Unicorn Heads",
+  "track_sha256": "12f637888f6d139165cc7dbe834b1b7d3196b991d77f330e30bd47100967f602",
+  "bank": "TOOLCHAIN/FROZEN_FORMAT_V1/assets/music",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e38/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/Your-Suggestions-Unicorn-Heads.mp3",
+  "seed": "music-bed:E38 rotation_order(E38)",
+  "rotation_size": 4,
+  "rotation_order": [
+   "Your-Suggestions-Unicorn-Heads.mp3",
+   "EBB-Density-and-Time.mp3",
+   "AETHER-Density-and-Time.mp3",
+   "LITE-BRITE-Density-and-Time.mp3"
+  ]
+ },
+ "leveling": {
+  "window_s": 15.0,
+  "clamp_db": 4.0,
+  "correction_min_db": -2.37,
+  "correction_max_db": 4.0
+ },
+ "iterations": [
+  {
+   "iter": 1,
+   "gain_db": -24.22,
+   "rel_on_mastered_wav": -14.09,
+   "lufs": -14.78,
+   "tp": -1.59
+  }
+ ],
+ "stems": {
+  "narration-stem.wav": "afa6269027d2013c359d23ddc9ff1c608c85cf79b4a26e8fd063c8fa490832f8",
+  "bed-stem.wav": "9e2d3e9636613163d66d18d81f7759c16a15b4ffc68a5b5d298faf9c342bdd70",
+  "bed_gain_db": -24.22
+ },
+ "seam_bridge": "bed +6dB swell over seam silence 295.49-296.91 duck by 299.31",
+ "rel_target_db": -13.83,
+ "loudnorm_target_lufs": -14.5
+}

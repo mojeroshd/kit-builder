@@ -1,0 +1,685 @@
+{
+ "episode": "E38",
+ "master_duration_s": 579.29,
+ "master_sha256": "0b831b52696d7a3835acac0b957dad90b4337ffc214285c1c819f78827dc066c",
+ "narration_wav_sha256": "80b6d112eb1e85fe2d71a57d53b7af3bd1b51be6af73b8cb900512f726a6d6af",
+ "last_word_end_s": 577.47,
+ "seam_s": [
+  295.49,
+  296.91
+ ],
+ "cues": [
+  {
+   "cue_id": "E38_001",
+   "text": "FTX customers were offered 118% of their money back \u2014 so why is Sam Bankman-Fried still serving 25 years in prison?",
+   "part": 1,
+   "start": 0.0,
+   "end": 9.3
+  },
+  {
+   "cue_id": "E38_002",
+   "text": "That word, offered, is doing heavy work. One hundred eighteen percent was a projection, not a payment.",
+   "part": 1,
+   "start": 9.3,
+   "end": 15.9
+  },
+  {
+   "cue_id": "E38_003",
+   "text": "In May 2024, the bankruptcy plan projected about 118% for ninety-eight percent of creditors, counted by number.",
+   "part": 1,
+   "start": 15.9,
+   "end": 23.66
+  },
+  {
+   "cue_id": "E38_004",
+   "text": "By July 2026, the main customer classes had actually received one hundred five percent, cumulatively.",
+   "part": 1,
+   "start": 23.66,
+   "end": 29.94
+  },
+  {
+   "cue_id": "E38_005",
+   "text": "So customers were not simply handed their coins back, and Bankman-Fried was not cleared by the later recovery.",
+   "part": 1,
+   "start": 29.94,
+   "end": 36.1
+  },
+  {
+   "cue_id": "E38_006",
+   "text": "Both things are true at once: the estate found billions, and the founder stole billions first.",
+   "part": 1,
+   "start": 36.1,
+   "end": 42.06
+  },
+  {
+   "cue_id": "E38_007",
+   "text": "To see how, start with the empire investors thought they were buying into in January 2022.",
+   "part": 1,
+   "start": 42.06,
+   "end": 48.24
+  },
+  {
+   "cue_id": "E38_008",
+   "text": "That month, FTX raised four hundred million dollars at a thirty-two billion dollar paper valuation.",
+   "part": 1,
+   "start": 48.24,
+   "end": 54.24
+  },
+  {
+   "cue_id": "E38_009",
+   "text": "Paper is the key word. A valuation is a price for shares, not cash sitting in a vault.",
+   "part": 1,
+   "start": 54.24,
+   "end": 60.04
+  },
+  {
+   "cue_id": "E38_010",
+   "text": "Forbes had estimated Bankman-Fried himself at twenty-two point five billion dollars in October 2021.",
+   "part": 1,
+   "start": 60.04,
+   "end": 66.3
+  },
+  {
+   "cue_id": "E38_011",
+   "text": "After a later round, that estimate rose to twenty-six point five billion dollars. Forbes never audited FTX's books.",
+   "part": 1,
+   "start": 66.3,
+   "end": 73.24
+  },
+  {
+   "cue_id": "E38_012",
+   "text": "The name was on a Miami arena. The face was on magazine covers. The story looked finished.",
+   "part": 1,
+   "start": 73.24,
+   "end": 79.58
+  },
+  {
+   "cue_id": "E38_013",
+   "text": "Sequoia put in two hundred thirteen point five million dollars, then marked the stake to zero.",
+   "part": 1,
+   "start": 79.58,
+   "end": 84.64
+  },
+  {
+   "cue_id": "E38_014",
+   "text": "Temasek invested two hundred seventy-five million dollars after about eight months of due diligence.",
+   "part": 1,
+   "start": 84.64,
+   "end": 89.66
+  },
+  {
+   "cue_id": "E38_015",
+   "text": "Ontario Teachers put in ninety-five million. Paradigm reportedly put in two hundred seventy-eight million.",
+   "part": 1,
+   "start": 89.66,
+   "end": 95.46
+  },
+  {
+   "cue_id": "E38_016",
+   "text": "SoftBank's Vision Fund put in ninety-seven million. Smart money was not the same as safe money.",
+   "part": 1,
+   "start": 95.46,
+   "end": 102.02
+  },
+  {
+   "cue_id": "E38_017",
+   "text": "Alameda Research began around October 2017, founded by Bankman-Fried and Gary Wang.",
+   "part": 1,
+   "start": 102.02,
+   "end": 107.64
+  },
+  {
+   "cue_id": "E38_018",
+   "text": "FTX began operations around May 2019, with Wang and Nishad Singh as co-founders.",
+   "part": 1,
+   "start": 107.64,
+   "end": 113.3
+  },
+  {
+   "cue_id": "E38_019",
+   "text": "Caroline Ellison became Alameda co-chief executive in October 2021, then sole chief in August 2022.",
+   "part": 1,
+   "start": 113.3,
+   "end": 121.04
+  },
+  {
+   "cue_id": "E38_020",
+   "text": "From the start, some customer dollar deposits went into bank accounts controlled by Alameda.",
+   "part": 1,
+   "start": 121.04,
+   "end": 126.68
+  },
+  {
+   "cue_id": "E38_021",
+   "text": "Alameda commingled that money and spent it, while the liability hid inside FTX's own records.",
+   "part": 1,
+   "start": 126.68,
+   "end": 132.56
+  },
+  {
+   "cue_id": "E38_022",
+   "text": "The internal account was labelled fiat at ftx dot com. Customers saw balances on screens. Alameda had the cash.",
+   "part": 1,
+   "start": 132.56,
+   "end": 141.58
+  },
+  {
+   "cue_id": "E38_023",
+   "text": "Regulators say that hidden liability grew to more than eight billion dollars of customer assets.",
+   "part": 1,
+   "start": 141.58,
+   "end": 147.16
+  },
+  {
+   "cue_id": "E38_024",
+   "text": "In the code, Alameda's account carried a special setting: an 'allow negative flag'.",
+   "part": 1,
+   "start": 147.16,
+   "end": 152.8
+  },
+  {
+   "cue_id": "E38_025",
+   "text": "That flag let Alameda trade and withdraw without sufficient assets in its account.",
+   "part": 1,
+   "start": 152.8,
+   "end": 157.74
+  },
+  {
+   "cue_id": "E38_026",
+   "text": "Its borrowing limit was raised to approximately sixty-five billion dollars. That was capacity, not theft.",
+   "part": 1,
+   "start": 157.74,
+   "end": 164.6
+  },
+  {
+   "cue_id": "E38_027",
+   "text": "Alameda was also exempt from the automatic liquidation that would have stopped an ordinary customer.",
+   "part": 1,
+   "start": 164.6,
+   "end": 169.72
+  },
+  {
+   "cue_id": "E38_028",
+   "text": "No other customer had those privileges. The casino's sister firm was playing with house credit.",
+   "part": 1,
+   "start": 169.72,
+   "end": 176.3
+  },
+  {
+   "cue_id": "E38_029",
+   "text": "By mid-2022, internal ledgers showed Alameda owing FTX approximately eight billion dollars in fiat.",
+   "part": 1,
+   "start": 176.3,
+   "end": 182.72
+  },
+  {
+   "cue_id": "E38_030",
+   "text": "That exceeded everything FTX had earned in its entire life, according to the CFTC complaint.",
+   "part": 1,
+   "start": 182.72,
+   "end": 188.92
+  },
+  {
+   "cue_id": "E38_031",
+   "text": "In 2022, the liability was moved to an account tied to an unrelated individual.",
+   "part": 1,
+   "start": 188.92,
+   "end": 194.04
+  },
+  {
+   "cue_id": "E38_032",
+   "text": "The CFTC called it 'our Korean friend's account'. The point was concealment, and avoiding interest.",
+   "part": 1,
+   "start": 194.04,
+   "end": 201.36
+  },
+  {
+   "cue_id": "E38_033",
+   "text": "Investors, meanwhile, were allegedly told Alameda had no special privileges and customer assets were safe.",
+   "part": 1,
+   "start": 201.36,
+   "end": 207.82
+  },
+  {
+   "cue_id": "E38_034",
+   "text": "Audited financials shown to investors omitted Alameda's undocumented line of credit entirely, regulators say.",
+   "part": 1,
+   "start": 207.82,
+   "end": 214.02
+  },
+  {
+   "cue_id": "E38_035",
+   "text": "On November second, 2022, CoinDesk reported a leaked Alameda balance sheet dated June thirtieth.",
+   "part": 1,
+   "start": 214.02,
+   "end": 220.6
+  },
+  {
+   "cue_id": "E38_036",
+   "text": "It showed about fourteen point six billion in assets against about eight billion in liabilities.",
+   "part": 1,
+   "start": 220.6,
+   "end": 225.66
+  },
+  {
+   "cue_id": "E38_037",
+   "text": "Much of the asset side was FTT, FTX's own token: about five point eight billion dollars of exposure.",
+   "part": 1,
+   "start": 225.66,
+   "end": 232.0
+  },
+  {
+   "cue_id": "E38_038",
+   "text": "On November sixth, Binance chief Changpeng Zhao announced he would liquidate his remaining FTT.",
+   "part": 1,
+   "start": 232.0,
+   "end": 238.86
+  },
+  {
+   "cue_id": "E38_039",
+   "text": "Ellison answered that the balance sheet was only a subset, with over ten billion more elsewhere.",
+   "part": 1,
+   "start": 238.86,
+   "end": 244.98
+  },
+  {
+   "cue_id": "E38_040",
+   "text": "On November seventh, Bankman-Fried tweeted: 'FTX is fine. Assets are fine.'",
+   "part": 1,
+   "start": 244.98,
+   "end": 250.72
+  },
+  {
+   "cue_id": "E38_041",
+   "text": "Customers heard reassurance. Inside, the shortfall was already apparent, the CFTC later alleged.",
+   "part": 1,
+   "start": 250.72,
+   "end": 258.3
+  },
+  {
+   "cue_id": "E38_042",
+   "text": "On November eighth, Binance signed a non-binding deal to acquire FTX dot com.",
+   "part": 1,
+   "start": 258.3,
+   "end": 263.24
+  },
+  {
+   "cue_id": "E38_043",
+   "text": "On November ninth, Binance walked away after due diligence, citing mishandled customer funds reports.",
+   "part": 1,
+   "start": 263.24,
+   "end": 269.38
+  },
+  {
+   "cue_id": "E38_044",
+   "text": "On November eleventh, FTX filed for Chapter 11 bankruptcy in Delaware. Bankman-Fried resigned.",
+   "part": 1,
+   "start": 269.38,
+   "end": 275.56
+  },
+  {
+   "cue_id": "E38_045",
+   "text": "John Ray the Third took over as chief executive, and Bankman-Fried's resignation took effect immediately.",
+   "part": 1,
+   "start": 275.56,
+   "end": 281.08
+  },
+  {
+   "cue_id": "E38_046",
+   "text": "Ray wrote: 'Never in my career have I seen such a complete failure of corporate controls'.",
+   "part": 1,
+   "start": 281.08,
+   "end": 286.36
+  },
+  {
+   "cue_id": "E38_047",
+   "text": "Bankman-Fried was arrested in the Bahamas on December twelfth, and extradited nine days later.",
+   "part": 1,
+   "start": 286.36,
+   "end": 291.38
+  },
+  {
+   "cue_id": "E38_048",
+   "text": "Ellison and Wang pleaded guilty on December nineteenth, and began cooperating with prosecutors.",
+   "part": 1,
+   "start": 291.38,
+   "end": 296.91
+  },
+  {
+   "cue_id": "E38_049",
+   "text": "Here is the twist that confuses almost everyone: bankruptcy froze every claim in dollars.",
+   "part": 2,
+   "start": 296.91,
+   "end": 302.99
+  },
+  {
+   "cue_id": "E38_050",
+   "text": "The petition date, November eleventh 2022, fixed what one coin was worth as a claim.",
+   "part": 2,
+   "start": 302.99,
+   "end": 308.85
+  },
+  {
+   "cue_id": "E38_051",
+   "text": "One Bitcoin became a claim for sixteen thousand eight hundred seventy-one dollars and sixty-three cents.",
+   "part": 2,
+   "start": 308.85,
+   "end": 314.43
+  },
+  {
+   "cue_id": "E38_052",
+   "text": "One Ether became one thousand two hundred fifty-eight dollars and eighty-four cents. Solana, about sixteen dollars.",
+   "part": 2,
+   "start": 314.43,
+   "end": 321.43
+  },
+  {
+   "cue_id": "E38_053",
+   "text": "Customers would be paid in cash, not coins, whatever crypto prices did afterward.",
+   "part": 2,
+   "start": 321.43,
+   "end": 326.15
+  },
+  {
+   "cue_id": "E38_054",
+   "text": "That freeze hurt if prices rebounded. It also made a percentage above one hundred possible.",
+   "part": 2,
+   "start": 326.15,
+   "end": 331.67
+  },
+  {
+   "cue_id": "E38_055",
+   "text": "Customer claims carried nine percent post-petition interest, to the extent funds were available.",
+   "part": 2,
+   "start": 331.67,
+   "end": 336.97
+  },
+  {
+   "cue_id": "E38_056",
+   "text": "Small convenience claims, fifty thousand dollars or less, were treated as their own class.",
+   "part": 2,
+   "start": 336.97,
+   "end": 341.71
+  },
+  {
+   "cue_id": "E38_057",
+   "text": "In May 2024, the plan forecast fourteen point five to sixteen point three billion distributable.",
+   "part": 2,
+   "start": 341.71,
+   "end": 348.59
+  },
+  {
+   "cue_id": "E38_058",
+   "text": "That is where one hundred eighteen percent came from: a projection for most creditors by number.",
+   "part": 2,
+   "start": 348.59,
+   "end": 353.69
+  },
+  {
+   "cue_id": "E38_059",
+   "text": "When the court confirmed the plan that October, the projection was about one hundred nineteen percent.",
+   "part": 2,
+   "start": 353.69,
+   "end": 358.35
+  },
+  {
+   "cue_id": "E38_060",
+   "text": "The plan took effect on January third, 2025. First payments followed that February.",
+   "part": 2,
+   "start": 358.35,
+   "end": 364.01
+  },
+  {
+   "cue_id": "E38_061",
+   "text": "By the fifth distribution, in July 2026, main customer classes stood at one hundred five percent.",
+   "part": 2,
+   "start": 364.01,
+   "end": 369.84
+  },
+  {
+   "cue_id": "E38_062",
+   "text": "Convenience claims stood at one hundred twenty percent of their frozen dollar claims.",
+   "part": 2,
+   "start": 369.84,
+   "end": 373.96
+  },
+  {
+   "cue_id": "E38_063",
+   "text": "Do the arithmetic on one Bitcoin: one hundred five percent is about seventeen thousand seven hundred fifteen dollars.",
+   "part": 2,
+   "start": 373.96,
+   "end": 380.06
+  },
+  {
+   "cue_id": "E38_064",
+   "text": "Generous against a frozen 2022 price, certainly. Still not the return of the asset itself, or its later gains.",
+   "part": 2,
+   "start": 380.06,
+   "end": 386.88
+  },
+  {
+   "cue_id": "E38_065",
+   "text": "So where did the recovery money come from? Not from restarting FTX. From selling what remained.",
+   "part": 2,
+   "start": 386.88,
+   "end": 393.32
+  },
+  {
+   "cue_id": "E38_066",
+   "text": "The estate monetised venture stakes, tokens, settlements and seized assets, piece by piece.",
+   "part": 2,
+   "start": 393.32,
+   "end": 399.22
+  },
+  {
+   "cue_id": "E38_067",
+   "text": "Its luckiest ticket was Anthropic, the artificial intelligence company behind Claude.",
+   "part": 2,
+   "start": 399.22,
+   "end": 403.58
+  },
+  {
+   "cue_id": "E38_068",
+   "text": "In October 2021, Alameda's venture arm paid five hundred million dollars into Anthropic.",
+   "part": 2,
+   "start": 403.58,
+   "end": 409.78
+  },
+  {
+   "cue_id": "E38_069",
+   "text": "That stake converted into about forty-four point five million Series B preferred shares.",
+   "part": 2,
+   "start": 409.78,
+   "end": 415.2
+  },
+  {
+   "cue_id": "E38_070",
+   "text": "In March 2024, the bankruptcy estate sold most of those shares for eight hundred eighty-four million.",
+   "part": 2,
+   "start": 415.2,
+   "end": 421.36
+  },
+  {
+   "cue_id": "E38_071",
+   "text": "Months later, it sold the rest for about four hundred fifty-two million dollars more.",
+   "part": 2,
+   "start": 421.36,
+   "end": 426.3
+  },
+  {
+   "cue_id": "E38_072",
+   "text": "Combined, about one point three four billion dollars gross, roughly two point seven times cost.",
+   "part": 2,
+   "start": 426.3,
+   "end": 433.38
+  },
+  {
+   "cue_id": "E38_073",
+   "text": "Notice who sold it: the estate, in 2024. Not Bankman-Fried, and not his foresight redeemed.",
+   "part": 2,
+   "start": 433.38,
+   "end": 441.64
+  },
+  {
+   "cue_id": "E38_074",
+   "text": "Later Anthropic valuations are hypothetical. They did not pay a single FTX customer.",
+   "part": 2,
+   "start": 441.64,
+   "end": 447.6
+  },
+  {
+   "cue_id": "E38_075",
+   "text": "Other assets rebounded too, because claims were frozen near the bottom of a crypto crash.",
+   "part": 2,
+   "start": 447.6,
+   "end": 452.88
+  },
+  {
+   "cue_id": "E38_076",
+   "text": "Robinhood shares once held by an Emergent vehicle were bought back for about six hundred six million.",
+   "part": 2,
+   "start": 452.88,
+   "end": 458.42
+  },
+  {
+   "cue_id": "E38_077",
+   "text": "That money came through a government seizure track, separate from ordinary estate sales.",
+   "part": 2,
+   "start": 458.42,
+   "end": 463.26
+  },
+  {
+   "cue_id": "E38_078",
+   "text": "Recovery, in other words, mixed real asset sales, legal settlements and timing luck that nobody inside FTX had planned.",
+   "part": 2,
+   "start": 463.26,
+   "end": 470.9
+  },
+  {
+   "cue_id": "E38_079",
+   "text": "Had prices stayed at petition levels, one hundred eighteen percent would have been impossible.",
+   "part": 2,
+   "start": 470.9,
+   "end": 476.06
+  },
+  {
+   "cue_id": "E38_080",
+   "text": "Luck after the theft does not rewrite the theft. The court judged the taking, not the rebound.",
+   "part": 2,
+   "start": 476.06,
+   "end": 482.16
+  },
+  {
+   "cue_id": "E38_081",
+   "text": "A jury convicted Bankman-Fried on November second, 2023, on seven fraud and conspiracy counts.",
+   "part": 2,
+   "start": 482.16,
+   "end": 489.3
+  },
+  {
+   "cue_id": "E38_082",
+   "text": "On March twenty-eighth, 2024, Judge Lewis Kaplan sentenced him to twenty-five years in prison.",
+   "part": 2,
+   "start": 489.3,
+   "end": 495.4
+  },
+  {
+   "cue_id": "E38_083",
+   "text": "The court also imposed an eleven point zero two billion dollar forfeiture money judgment.",
+   "part": 2,
+   "start": 495.4,
+   "end": 500.5
+  },
+  {
+   "cue_id": "E38_084",
+   "text": "That forfeiture is a proceeds measure, separate from the eight billion customer diversion.",
+   "part": 2,
+   "start": 500.5,
+   "end": 505.74
+  },
+  {
+   "cue_id": "E38_085",
+   "text": "In June 2026, the Second Circuit affirmed the conviction. The recovery had not undone it.",
+   "part": 2,
+   "start": 505.74,
+   "end": 512.13
+  },
+  {
+   "cue_id": "E38_086",
+   "text": "Ellison pleaded guilty to seven counts and cooperated. She received twenty-four months in prison.",
+   "part": 2,
+   "start": 512.13,
+   "end": 517.73
+  },
+  {
+   "cue_id": "E38_087",
+   "text": "Wang pleaded guilty to four counts and cooperated. He received time served, plus supervision.",
+   "part": 2,
+   "start": 517.73,
+   "end": 523.45
+  },
+  {
+   "cue_id": "E38_088",
+   "text": "Singh pleaded guilty to six counts and cooperated. He also received time served.",
+   "part": 2,
+   "start": 523.45,
+   "end": 528.55
+  },
+  {
+   "cue_id": "E38_089",
+   "text": "Time served still means a guilty plea, supervised release, and the same forfeiture judgment.",
+   "part": 2,
+   "start": 528.55,
+   "end": 534.33
+  },
+  {
+   "cue_id": "E38_090",
+   "text": "Ryan Salame was different: ninety months for unlawful political contributions and unlicensed money transmission.",
+   "part": 2,
+   "start": 534.33,
+   "end": 540.97
+  },
+  {
+   "cue_id": "E38_091",
+   "text": "He was not sentenced for stealing customer funds. Precision matters, even for the guilty.",
+   "part": 2,
+   "start": 540.97,
+   "end": 546.83
+  },
+  {
+   "cue_id": "E38_092",
+   "text": "At sentencing, prosecutors put it plainly: over eight billion stolen from customers alone.",
+   "part": 2,
+   "start": 546.83,
+   "end": 552.95
+  },
+  {
+   "cue_id": "E38_093",
+   "text": "Investors lost their equity. Customers waited years for frozen dollars, with interest, in cash.",
+   "part": 2,
+   "start": 552.95,
+   "end": 559.65
+  },
+  {
+   "cue_id": "E38_094",
+   "text": "Some will end above one hundred percent. That is bankruptcy arithmetic, not innocence.",
+   "part": 2,
+   "start": 559.65,
+   "end": 565.15
+  },
+  {
+   "cue_id": "E38_095",
+   "text": "The fraud was complete when customer money was taken and hidden, long before prices recovered.",
+   "part": 2,
+   "start": 565.15,
+   "end": 569.75
+  },
+  {
+   "cue_id": "E38_096",
+   "text": "One hundred eighteen percent was an offer projected on paper. Twenty-five years is the sentence actually being served.",
+   "part": 2,
+   "start": 569.75,
+   "end": 579.29
+  }
+ ]
+}

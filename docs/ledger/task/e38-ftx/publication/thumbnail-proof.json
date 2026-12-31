@@ -1,0 +1,30 @@
+{
+ "schema": "timeledger.thumbnail-proof.v1",
+ "producer": "thumbnail_contract.py proof",
+ "image_file": "thumbnail.jpg",
+ "image_sha256": "0a2bfdf84254bd059ca2c76ec66aebfe7317bec3d71858f7698738ae4ec8e511",
+ "format": "JPEG",
+ "width": 1280,
+ "height": 720,
+ "bytes": 102827,
+ "prompt": "YouTube Thumbnail (interim): typeset 'PAID BACK?' beside pool image e38-01-sbf-2021-portrait.png (Sam Bankman-Fried 2021, Cointelegraph CC BY 3.0); not a Flow generation, Flow Nano Banana 3 x4 still to produce before publishing",
+ "title": "FTX Customers Were Offered 118%. He's in Prison",
+ "thumbnail_text": "PAID BACK?",
+ "anchor": "FTX",
+ "focal_bbox": [
+  0.41,
+  0.0,
+  1.0,
+  1.0
+ ],
+ "mobile_previews": {
+  "320x180": {
+   "file": "thumbnail-preview-320x180.png",
+   "sha256": "1baa87f768486ccc03f85b019c228427d10d741dd4e228ef2557c2f427818557"
+  },
+  "160x90": {
+   "file": "thumbnail-preview-160x90.png",
+   "sha256": "67e3907d8a856ff0802ede9ea66af3438d0639bef7368b459784ec7b1d0407a0"
+  }
+ }
+}
