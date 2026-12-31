@@ -1,37 +1,39 @@
-preflight: asr-binding PASS (master: the consumed stream chains to the sealed master 5f714a3fddc1…)
-preflight: face stage enumerated 41 backing asset(s) before layout (51 face(s) recorded)
+[ WARN:0@1.767] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@29.558] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+preflight: asr-binding PASS (master: the consumed stream chains to the sealed master 5fcb9281c893…)
+preflight: face stage enumerated 42 backing asset(s) before layout (51 face(s) recorded)
 preflight: validator PASS
 preflight: layout PASS
 preflight: layout PASS at 960x540 (v2.10, D3)
 preflight: geometry PASS
 preflight: face adjudications bound (86 row(s), sha256 9884c5d2e2a3…)
-preflight: acoustic onsets bound (master narration-master.wav, 270 measured silence(s))
+preflight: acoustic onsets bound (master narration-master.wav, 289 measured silence(s))
 preflight: word-sync PASS (0 words in 0 words-mode shots, 0 reveal(s) verified against acoustic onsets)
 preflight: assembly PASS (0 statement(s))
 preflight: window-gates advisory FAIL (plate_lead, first_reveal) — recorded, not blocking (six-gate rule)
 preflight: window-gates PASS (plate_lead=fail, text_hold=pass, band_draw=not_applicable, count_window=not_applicable, first_reveal=fail)
 preflight: chart-plate-margin PASS (40 enforced label(s) measured, margin 40px at 1080)
-preflight: photo-motion PASS (30 photo shot(s), floor path >= 0.14 / scale travel >= 0.1)
+preflight: photo-motion PASS (31 photo shot(s), floor path >= 0.14 / scale travel >= 0.1)
 preflight: spec-parity ADVISORY FAIL: 6 divergence(s) (episode 38 >= 15):
   - E38_14 (MoneyFlow2): carried field props.caption.text ('IN, THEN WRITTEN TO ZERO') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
   - E38_24 (QuoteCard): carried field props.scan_chip is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
   - E38_32 (QuoteCard): carried field props.scan_chip is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
   - E38_40 (QuoteCard): carried field props.scan_chip is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
-  - E38_44 (QuoteCard): carried field props.scan_chip is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
-  - E38_86 (MoneyFlow2): carried field props.caption.text ('FLOORS, NOT EXACT TOTALS') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
+  - E38_45 (QuoteCard): carried field props.scan_chip is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
+  - E38_87 (MoneyFlow2): carried field props.caption.text ('FLOORS, NOT EXACT TOTALS') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
 preflight: continuing — the spec-parity findings are recorded in the preflight record as advisory, not blocking
 preflight: spec-parity FINDINGS (6 divergence(s) on a pre-15 packet — recorded, not a refusal):
   - E38_14 (MoneyFlow2): carried field props.caption.text ('IN, THEN WRITTEN TO ZERO') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
   - E38_24 (QuoteCard): carried field props.scan_chip is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
   - E38_32 (QuoteCard): carried field props.scan_chip is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
   - E38_40 (QuoteCard): carried field props.scan_chip is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
-  - E38_44 (QuoteCard): carried field props.scan_chip is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
-  - E38_86 (MoneyFlow2): carried field props.caption.text ('FLOORS, NOT EXACT TOTALS') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
-preflight: asset-mix measured (text-page flat backing 4.0% of runtime, subject 0.0%)
+  - E38_45 (QuoteCard): carried field props.scan_chip is neither a declared display field nor declared non-display data for this format — the layout's consumption of it is unproven (spec parity, programme item (h))
+  - E38_87 (MoneyFlow2): carried field props.caption.text ('FLOORS, NOT EXACT TOTALS') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
+preflight: asset-mix measured (text-page flat backing 4.9% of runtime, subject 0.0%)
 preflight: stills pack PASS
-preflight: face-overlap PASS (41 backed shot(s), 8 protected face(s), 0 adjudicated, 670 review record(s), 8 glance record(s))
-preflight: zoom-framing PASS (3 engaged shot(s), 37 photo carrier(s) recorded)
-preflight: endcard PASS (state PASS, 31 titled card(s))
+preflight: face-overlap PASS (42 backed shot(s), 9 protected face(s), 0 adjudicated, 680 review record(s), 8 glance record(s))
+preflight: zoom-framing PASS (3 engaged shot(s), 38 photo carrier(s) recorded)
+preflight: endcard PASS (state PASS, 32 titled card(s))
 preflight: audio-denylist PASS (1 audio file(s) hashed, 0 banned)
-preflight record -> docs/ledger/task/e38-ftx/build/preflight-record.json (91 probes bound; shotlist b138a8ed07d4…)
-preflight: ADVISORY layers recorded: spec_parity=FAIL (6 finding(s)), window_gates_advisory=FAIL (9 finding(s)) — reported, not blocking
+preflight record -> docs/ledger/task/e38-ftx/build/preflight-record.json (92 probes bound; shotlist dfcbfc777a2c…)
+preflight: ADVISORY layers recorded: spec_parity=FAIL (6 finding(s)), window_gates_advisory=FAIL (10 finding(s)) — reported, not blocking

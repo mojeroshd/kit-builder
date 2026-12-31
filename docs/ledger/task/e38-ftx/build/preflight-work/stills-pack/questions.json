@@ -1,0 +1,246 @@
+{
+ "questions": [
+  {
+   "qid": "Q-E38_01",
+   "shot_id": "E38_01",
+   "template": "HeroObject",
+   "key_still": "E38_01__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "OFFERED 118% · SERVING 25 YEARS",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_06",
+   "shot_id": "E38_06",
+   "template": "AreaCompare",
+   "key_still": "E38_06__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "BOTH THINGS ARE TRUE",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_26",
+   "shot_id": "E38_26",
+   "template": "AreaCompare",
+   "key_still": "E38_26__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "CAPACITY VS TAKEN",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_36",
+   "shot_id": "E38_36",
+   "template": "AreaCompare",
+   "key_still": "E38_36__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "LEAKED BALANCE SHEET",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_37",
+   "shot_id": "E38_37",
+   "template": "NumberCard2",
+   "key_still": "E38_37__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$5.8B",
+    "line": "TOKEN EXPOSURE"
+   }
+  },
+  {
+   "qid": "Q-E38_48",
+   "shot_id": "E38_48",
+   "template": "AreaCompare",
+   "key_still": "E38_48__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "PETITION PRICES · $ PER COIN",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_49",
+   "shot_id": "E38_49",
+   "template": "NumberCard2",
+   "key_still": "E38_49__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "",
+    "line": ""
+   }
+  },
+  {
+   "qid": "Q-E38_52",
+   "shot_id": "E38_52",
+   "template": "NumberCard2",
+   "key_still": "E38_52__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "",
+    "line": ""
+   }
+  },
+  {
+   "qid": "Q-E38_53",
+   "shot_id": "E38_53",
+   "template": "AreaCompare",
+   "key_still": "E38_53__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "FORECAST DISTRIBUTABLE VALUE",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_54",
+   "shot_id": "E38_54",
+   "template": "NumberCard2",
+   "key_still": "E38_54__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "118%",
+    "line": "ONE HUNDRED EIGHTEEN % PROJECTED"
+   }
+  },
+  {
+   "qid": "Q-E38_55",
+   "shot_id": "E38_55",
+   "template": "NumberCard2",
+   "key_still": "E38_55__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "119%",
+    "line": "PROJECTION CONFIRMED"
+   }
+  },
+  {
+   "qid": "Q-E38_57",
+   "shot_id": "E38_57",
+   "template": "HeroObject",
+   "key_still": "E38_57__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "THE LEDGER, UPDATED",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_58",
+   "shot_id": "E38_58",
+   "template": "NumberCard2",
+   "key_still": "E38_58__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "120%",
+    "line": "ONE HUNDRED TWENTY % CONVENIENCE"
+   }
+  },
+  {
+   "qid": "Q-E38_63",
+   "shot_id": "E38_63",
+   "template": "AnimatedLineChart",
+   "key_still": "E38_63__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "ANTHROPIC STAKE · $ BILLIONS",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_68",
+   "shot_id": "E38_68",
+   "template": "HeroObject",
+   "key_still": "E38_68__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "LUCK ENTERS THE LEDGER",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_69",
+   "shot_id": "E38_69",
+   "template": "AreaCompare",
+   "key_still": "E38_69__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "COST VS GROSS SALE · $M",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_71",
+   "shot_id": "E38_71",
+   "template": "AnimatedLineChart",
+   "key_still": "E38_71__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "PROJECTED, THEN PAID · %",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_74",
+   "shot_id": "E38_74",
+   "template": "AreaCompare",
+   "key_still": "E38_74__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "PROJECTED VS PAID",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_78",
+   "shot_id": "E38_78",
+   "template": "AreaCompare",
+   "key_still": "E38_78__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "TWO DIFFERENT MEASURES",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_81",
+   "shot_id": "E38_81",
+   "template": "NumberCard2",
+   "key_still": "E38_81__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "24",
+    "line": "TWENTY-FOUR MONTHS IN PRISON"
+   }
+  },
+  {
+   "qid": "Q-E38_85",
+   "shot_id": "E38_85",
+   "template": "NumberCard2",
+   "key_still": "E38_85__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "90",
+    "line": "NINETY MONTHS"
+   }
+  },
+  {
+   "qid": "Q-E38_89",
+   "shot_id": "E38_89",
+   "template": "HeroObject",
+   "key_still": "E38_89__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "THE FINAL LEDGER",
+    "values": []
+   }
+  }
+ ]
+}

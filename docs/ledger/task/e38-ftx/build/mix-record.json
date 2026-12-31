@@ -1,8 +1,8 @@
 {
  "mix": "mix-mastered.wav",
- "sha256": "773a7368fda1247d60e9900b3144cbe7b57ba3c107ceac2082f0e18e46ecd8e9",
- "duration_s": 581.28,
- "narration_sha256": "3a4361f405898279659c45eeeb9e730bb0bbcb007ecc3fd3a74128e157086afb",
+ "sha256": "a5ea9c2b6e08f2b53fd9ac81909781811ce2e6959fd099348ef897e3173550f0",
+ "duration_s": 587.71,
+ "narration_sha256": "99e5ddaa2c51b39a2a3685fc71b4123fa3624fed8dc123f4404d206466780ace",
  "bed": "Your Suggestions - Unicorn Heads (Your-Suggestions-Unicorn-Heads.mp3, frozen bank), offset +0.80 s, then next rotation track EBB - Density & Time (EBB-Density-and-Time.mp3) crossfaded in over the picked track last 2 s (owner full-coverage rule from E21)",
  "picked_track_duration_s": 364.21,
  "next_track": {
@@ -31,31 +31,24 @@
  "leveling": {
   "window_s": 15.0,
   "clamp_db": 4.0,
-  "correction_min_db": -2.32,
+  "correction_min_db": -2.47,
   "correction_max_db": 4.0
  },
  "iterations": [
   {
    "iter": 1,
-   "gain_db": -24.17,
-   "rel_on_mastered_wav": -12.4,
-   "lufs": -14.86,
-   "tp": -1.58
-  },
-  {
-   "iter": 2,
-   "gain_db": -25.6,
-   "rel_on_mastered_wav": -13.56,
-   "lufs": -14.85,
-   "tp": -1.58
+   "gain_db": -23.47,
+   "rel_on_mastered_wav": -13.85,
+   "lufs": -14.73,
+   "tp": -1.59
   }
  ],
  "stems": {
-  "narration-stem.wav": "596016df9b20e2caddf75e5e58db849632633ded3b3953f778047dd86658788e",
-  "bed-stem.wav": "7f9e8b4f05e19cc244f69f7a9007754f0316e733e0d246c9fcd62dcfdceac297",
-  "bed_gain_db": -25.6
+  "narration-stem.wav": "d975c3a4908fc9efd07fdf6c07b94a068df55e33848a21fd512abc54fec9da1a",
+  "bed-stem.wav": "82abe6959bddc9c4b57fc4b0d09ea6d183292921cc13fc2fa005190635e40efe",
+  "bed_gain_db": -23.47
  },
- "seam_bridge": "bed +6dB swell over seam silence 292.48-293.9 duck by 296.30",
+ "seam_bridge": "bed +6dB swell over seam silence 297.88-299.3 duck by 301.70",
  "rel_target_db": -13.83,
  "loudnorm_target_lufs": -14.5
 }

@@ -653,7 +653,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_43 \u2014 John Ray the Third took over as chief executive, and Bankman-Fried's resignation took effect immediately.",
+   "narration_line": "E38_43 \u2014 On November eleventh, FTX filed for Chapter 11 bankruptcy in Delaware. Bankman-Fried resigned.",
    "identity_as_read": "But not for long.",
    "subject": "FTX Arena sign Miami, photographed 2022-11-12 (day after bankruptcy filing)",
    "depicted_period": "2022",
@@ -662,6 +662,36 @@
    "source_date_text": "2022-11-12 13:08:48",
    "license_provenance": "original source page",
    "sha256": "fd637a76120a970d5be99903d048d93016254f14e292e94de62ffec9568fbbf7"
+  },
+  "arena-ray": {
+   "caption": "But not for long.",
+   "credit": "Phillip Pessar",
+   "date": "2022-11-12 13:08:48",
+   "file": "arena-ray.jpg",
+   "license": "CC BY 2.0",
+   "period_label": "2022",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:FTX_Arena_Downtown_Miami_-_But_not_for_long_-_11_November_2022.jpg",
+   "title": "File:FTX Arena Downtown Miami - But not for long - 11 November 2022.jpg",
+   "width": 1536,
+   "height": 1007,
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "face_none": {
+    "identity_audit_ref": "arena-ray",
+    "checked_by": "e38 visual inspection",
+    "checked_on": "2026-12-30",
+    "note": "viewed on labelled pool contact sheet; plate clear of any face"
+   },
+   "narration_line": "E38_44 \u2014 John Ray the Third took over as chief executive, and Bankman-Fried's resignation took effect immediately.",
+   "identity_as_read": "But not for long.",
+   "subject": "FTX Arena sign Miami, photographed 2022-11-12 (day after bankruptcy filing)",
+   "depicted_period": "2022",
+   "line_year": 2022,
+   "source_year": 2022,
+   "source_date_text": "2022-11-12 13:08:48",
+   "license_provenance": "original source page",
+   "sha256": "a50f41869ce559eb31d63de48d967f299fdffd9c7467775077b267ee91c0ad0c"
   },
   "doc-ray-controls": {
    "caption": "Ray first-day declaration, p.2 (complete failure of corporate controls)",
@@ -684,7 +714,7 @@
     "checked_on": "2026-12-30",
     "note": "court filing scan chip, no face"
    },
-   "narration_line": "E38_44 \u2014 Ray wrote: 'Never in my career have I seen such a complete failure of corporate controls'.",
+   "narration_line": "E38_45 \u2014 Ray wrote: 'Never in my career have I seen such a complete failure of corporate controls'.",
    "identity_as_read": "Ray first-day declaration, p.2 (complete failure of corporate controls)",
    "subject": "Ray first-day declaration, p.2 (complete failure of corporate controls)",
    "depicted_period": "2022",
@@ -714,7 +744,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_45 \u2014 Ellison and Wang pleaded guilty on December nineteenth, and began cooperating with prosecutors.",
+   "narration_line": "E38_46 \u2014 Ellison and Wang pleaded guilty on December nineteenth, and began cooperating with prosecutors.",
    "identity_as_read": "New York, NY",
    "subject": "SDNY trial courthouse NYC",
    "depicted_period": "2026",
@@ -744,7 +774,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_46 \u2014 Here is the twist that confuses almost everyone: bankruptcy froze every claim in dollars.",
+   "narration_line": "E38_47 \u2014 Here is the twist that confuses almost everyone: bankruptcy froze every claim in dollars.",
    "identity_as_read": "The U.S. Securities and Exchange Commission headquarters located at 100 F Street, NE in the Near Northeast neighborhood of Washington, D.C.",
    "subject": "SEC headquarters, regulator/charges",
    "depicted_period": "2009",
@@ -774,7 +804,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_49 \u2014 Customers would be paid in cash, not coins, whatever crypto prices did afterward.",
+   "narration_line": "E38_50 \u2014 Customers would be paid in cash, not coins, whatever crypto prices did afterward.",
    "identity_as_read": "The U.S. Securities and Exchange Commission headquarters located at 100 F Street, NE in the Near Northeast neighborhood of Washington, D.C.",
    "subject": "SEC headquarters, regulator/charges",
    "depicted_period": "2009",
@@ -804,7 +834,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_59 \u2014 Generous against a frozen 2022 price, certainly. Still not the return of the asset itself, or its later gains.",
+   "narration_line": "E38_60 \u2014 Generous against a frozen 2022 price, certainly. Still not the return of the asset itself, or its later gains.",
    "identity_as_read": "Nassau Harbor in Nassau, Bahamas, viewed from Allure of the Seas .",
    "subject": "Nassau harbor Bahamas HQ base",
    "depicted_period": "2024",
@@ -834,7 +864,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_66 \u2014 Months later, it sold the rest for about four hundred fifty-two million dollars more.",
+   "narration_line": "E38_67 \u2014 Months later, it sold the rest for about four hundred fifty-two million dollars more.",
    "identity_as_read": "Barbara Fried and Joseph Bankman exiting the courtroom during the trial of their son, Sam Bankman-Fried, on October 26, 2023",
    "subject": "SBF parents Barbara Fried and Joseph Bankman",
    "depicted_period": "2023",
@@ -864,7 +894,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_69 \u2014 Later Anthropic valuations are hypothetical. They did not pay a single FTX customer.",
+   "narration_line": "E38_70 \u2014 Later Anthropic valuations are hypothetical. They did not pay a single FTX customer.",
    "identity_as_read": "FTX Arena During A Miami Heat Playoff Game",
    "subject": "FTX Arena interior, naming-rights empire",
    "depicted_period": "2022",
@@ -894,7 +924,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_72 \u2014 Recovery, in other words, mixed real asset sales, legal settlements and timing luck that nobody inside FTX had planned.",
+   "narration_line": "E38_73 \u2014 Recovery, in other words, mixed real asset sales, legal settlements and timing luck that nobody inside FTX had planned.",
    "identity_as_read": "Inside of the arena at a Miami Heat game",
    "subject": "FTX Arena interior near-empty, naming-rights empire (FTX signage small top-left)",
    "depicted_period": "2021",
@@ -924,7 +954,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_74 \u2014 Luck after the theft does not rewrite the theft. The court judged the taking, not the rebound.",
+   "narration_line": "E38_75 \u2014 Luck after the theft does not rewrite the theft. The court judged the taking, not the rebound.",
    "identity_as_read": "Barbara Fried and Joseph Bankman exiting the courtroom during the trial of their son, Sam Bankman-Fried, on October 26, 2023",
    "subject": "SBF parents Barbara Fried and Joseph Bankman",
    "depicted_period": "2023",
@@ -954,7 +984,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_75 \u2014 A jury convicted Bankman-Fried on November second, 2023, on seven fraud and conspiracy counts.",
+   "narration_line": "E38_76 \u2014 A jury convicted Bankman-Fried on November second, 2023, on seven fraud and conspiracy counts.",
    "identity_as_read": "New York, NY",
    "subject": "SDNY trial courthouse NYC",
    "depicted_period": "2026",
@@ -984,7 +1014,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_76 \u2014 On March twenty-eighth, 2024, Judge Lewis Kaplan sentenced him to twenty-five years in prison.",
+   "narration_line": "E38_77 \u2014 On March twenty-eighth, 2024, Judge Lewis Kaplan sentenced him to twenty-five years in prison.",
    "identity_as_read": "New York, NY",
    "subject": "SDNY trial courthouse NYC",
    "depicted_period": "2026",
@@ -1014,7 +1044,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_78 \u2014 That forfeiture is a proceeds measure, separate from the eight billion customer diversion.",
+   "narration_line": "E38_79 \u2014 That forfeiture is a proceeds measure, separate from the eight billion customer diversion.",
    "identity_as_read": "Inside of the arena at a Miami Heat game",
    "subject": "FTX Arena interior near-empty, naming-rights empire (FTX signage small top-left)",
    "depicted_period": "2021",
@@ -1044,7 +1074,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_79 \u2014 In June 2026, the Second Circuit affirmed the conviction. The recovery had not undone it.",
+   "narration_line": "E38_80 \u2014 In June 2026, the Second Circuit affirmed the conviction. The recovery had not undone it.",
    "identity_as_read": "New York, NY",
    "subject": "SDNY trial courthouse NYC",
    "depicted_period": "2026",
@@ -1074,7 +1104,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_81 \u2014 Wang pleaded guilty to four counts and cooperated. He received time served, plus supervision.",
+   "narration_line": "E38_82 \u2014 Wang pleaded guilty to four counts and cooperated. He received time served, plus supervision.",
    "identity_as_read": "Brooklyn Metropolitan Detention Center in Sunset Park, Brooklyn",
    "subject": "MDC Brooklyn exterior, detention/prison",
    "depicted_period": "2025",
@@ -1104,7 +1134,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_82 \u2014 Singh pleaded guilty to six counts and cooperated. He also received time served.",
+   "narration_line": "E38_83 \u2014 Singh pleaded guilty to six counts and cooperated. He also received time served.",
    "identity_as_read": "Brooklyn Metropolitan Detention Center in Sunset Park, Brooklyn",
    "subject": "MDC Brooklyn exterior, detention/prison",
    "depicted_period": "2025",
@@ -1114,27 +1144,27 @@
    "license_provenance": "original source page",
    "sha256": "2802488ce1d6e8b5f1804bcf8157174dc8d2b22900cb2f99002109a9ae1f2572"
   },
-  "mdc-windows": {
+  "mdc-wide": {
    "caption": "Brooklyn Metropolitan Detention Center in Sunset Park, Brooklyn",
    "credit": "Kidfly182",
    "date": "2025-10-22 12:18:37",
-   "file": "mdc-windows.jpg",
+   "file": "mdc-wide.jpg",
    "license": "CC BY 4.0",
    "period_label": "2025",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Brooklyn_MDC_001.jpg",
    "title": "File:Brooklyn MDC 001.jpg",
    "width": 1600,
-   "height": 794,
+   "height": 900,
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "content_class": "photograph",
    "face_none": {
-    "identity_audit_ref": "mdc-windows",
+    "identity_audit_ref": "mdc-wide",
     "checked_by": "e38 visual inspection",
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_83 \u2014 Time served still means a guilty plea, supervised release, and the same forfeiture judgment.",
+   "narration_line": "E38_84 \u2014 Time served still means a guilty plea, supervised release, and the same forfeiture judgment.",
    "identity_as_read": "Brooklyn Metropolitan Detention Center in Sunset Park, Brooklyn",
    "subject": "MDC Brooklyn exterior, detention/prison",
    "depicted_period": "2025",
@@ -1142,7 +1172,7 @@
    "source_year": 2025,
    "source_date_text": "2025-10-22 12:18:37",
    "license_provenance": "original source page",
-   "sha256": "e36fc5c8496a36345533a5a8fefb6aa5d542b44cce1d7cc155d5af12beec37a6"
+   "sha256": "0837d18599cd2c2026c2126aff3fd8af9bde351f953482d0228b9ed066c526d8"
   },
   "parents-centre": {
    "caption": "Barbara Fried and Joseph Bankman exiting the courtroom during the trial of their son, Sam Bankman-Fried, on October 26, 2023",
@@ -1164,7 +1194,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_85 \u2014 He was not sentenced for stealing customer funds. Precision matters, even for the guilty.",
+   "narration_line": "E38_86 \u2014 He was not sentenced for stealing customer funds. Precision matters, even for the guilty.",
    "identity_as_read": "Barbara Fried and Joseph Bankman exiting the courtroom during the trial of their son, Sam Bankman-Fried, on October 26, 2023",
    "subject": "SBF parents Barbara Fried and Joseph Bankman",
    "depicted_period": "2023",
@@ -1194,7 +1224,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_89 \u2014 The fraud was complete when customer money was taken and hidden, long before prices recovered.",
+   "narration_line": "E38_90 \u2014 The fraud was complete when customer money was taken and hidden, long before prices recovered.",
    "identity_as_read": "Sam Bankman-Fried with Bloods gang member 'G-Lock' (left)",
    "subject": "SBF in prison, 25-year sentence / still in prison hook",
    "depicted_period": "2023",
@@ -1224,7 +1254,7 @@
     "checked_on": "2026-12-30",
     "note": "viewed on labelled pool contact sheet; plate clear of any face"
    },
-   "narration_line": "E38_90 \u2014 One hundred eighteen percent was an offer projected on paper. Twenty-five years is the sentence actually being served.",
+   "narration_line": "E38_91 \u2014 One hundred eighteen percent was an offer projected on paper. Twenty-five years is the sentence actually being served.",
    "identity_as_read": "Barbara Fried and Joseph Bankman exiting the courtroom during the trial of their son, Sam Bankman-Fried, on October 26, 2023",
    "subject": "SBF parents Barbara Fried and Joseph Bankman",
    "depicted_period": "2023",

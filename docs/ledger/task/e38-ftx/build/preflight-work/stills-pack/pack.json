@@ -1,0 +1,1153 @@
+{
+ "tool": "build_stills_pack.py",
+ "inputs": {
+  "manifest_sha256": "db4107d7d7d21d1cc1d89c850d78ddf8d885cdf6d51bd80df386dda4a4c7133b",
+  "shotlist_sha256": "dfcbfc777a2c9940c585164931ca759a1d11cb25956b222960126838dd1c4af2",
+  "cues_sha256": "1a402bea2338ce0fa695d3a247953bc13a83753ae3ad3359f2ba356fcf46277f",
+  "film_sha256": null
+ },
+ "shots": 92,
+ "shots_detail": [
+  {
+   "shot_id": "E38_01",
+   "template": "HeroObject",
+   "span": "0.0s\u20138.6s",
+   "says": "FTX customers were offered 118% of their money back \u2014 so why is Sam Bankman-Fried still serving 25 years in prison?",
+   "stills": [
+    "E38_01__start.jpg",
+    "E38_01__mid.jpg",
+    "E38_01__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_02",
+   "template": "PhotoCard",
+   "span": "8.6s\u201315.7s",
+   "says": "That word, offered, is doing heavy work. One hundred eighteen percent was a projection, not a payment.",
+   "stills": [
+    "E38_02__start.jpg",
+    "E38_02__mid.jpg",
+    "E38_02__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_03",
+   "template": "UnitGrid2",
+   "span": "15.7s\u201323.2s",
+   "says": "In May 2024, the bankruptcy plan projected about 118% for ninety-eight percent of creditors, counted by number.",
+   "stills": [
+    "E38_03__start.jpg",
+    "E38_03__mid.jpg",
+    "E38_03__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_04",
+   "template": "DualLineChart2",
+   "span": "23.2s\u201330.0s",
+   "says": "By July 2026, the main customer classes had actually received one hundred five percent, cumulatively.",
+   "stills": [
+    "E38_04__start.jpg",
+    "E38_04__mid.jpg",
+    "E38_04__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_05",
+   "template": "PhotoCard",
+   "span": "30.0s\u201336.0s",
+   "says": "So customers were not simply handed their coins back, and Bankman-Fried was not cleared by the later recovery.",
+   "stills": [
+    "E38_05__start.jpg",
+    "E38_05__mid.jpg",
+    "E38_05__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_06",
+   "template": "AreaCompare",
+   "span": "36.0s\u201342.4s",
+   "says": "Both things are true at once: the estate found billions, and the founder stole billions first.",
+   "stills": [
+    "E38_06__start.jpg",
+    "E38_06__mid.jpg",
+    "E38_06__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_07",
+   "template": "PhotoCard",
+   "span": "42.4s\u201349.2s",
+   "says": "To see how, start with the empire investors thought they were buying into in January 2022.",
+   "stills": [
+    "E38_07__start.jpg",
+    "E38_07__mid.jpg",
+    "E38_07__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_08",
+   "template": "SlopeChart2",
+   "span": "49.2s\u201355.2s",
+   "says": "That month, FTX raised four hundred million dollars at a thirty-two billion dollar paper valuation.",
+   "stills": [
+    "E38_08__start.jpg",
+    "E38_08__mid.jpg",
+    "E38_08__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_09",
+   "template": "KineticStatement",
+   "span": "55.2s\u201361.9s",
+   "says": "Paper is the key word. A valuation is a price for shares, not cash sitting in a vault.",
+   "stills": [
+    "E38_09__start.jpg",
+    "E38_09__mid.jpg",
+    "E38_09__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_10",
+   "template": "DualLineChart2",
+   "span": "61.9s\u201367.9s",
+   "says": "Forbes had estimated Bankman-Fried himself at twenty-two point five billion dollars in October 2021.",
+   "stills": [
+    "E38_10__start.jpg",
+    "E38_10__mid.jpg",
+    "E38_10__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_11",
+   "template": "WaterfallChart2",
+   "span": "67.9s\u201374.6s",
+   "says": "After a later round, that estimate rose to twenty-six point five billion dollars. Forbes never audited FTX's books.",
+   "stills": [
+    "E38_11__start.jpg",
+    "E38_11__mid.jpg",
+    "E38_11__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_12",
+   "template": "PhotoCard",
+   "span": "74.6s\u201380.2s",
+   "says": "The name was on a Miami arena. The face was on magazine covers. The story looked finished.",
+   "stills": [
+    "E38_12__start.jpg",
+    "E38_12__mid.jpg",
+    "E38_12__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_13",
+   "template": "SlopeChart2",
+   "span": "80.2s\u201386.6s",
+   "says": "Sequoia put in two hundred thirteen point five million dollars, then marked the stake to zero.",
+   "stills": [
+    "E38_13__start.jpg",
+    "E38_13__mid.jpg",
+    "E38_13__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_14",
+   "template": "MoneyFlow2",
+   "span": "86.6s\u201391.5s",
+   "says": "Temasek invested two hundred seventy-five million dollars after about eight months of due diligence.",
+   "stills": [
+    "E38_14__start.jpg",
+    "E38_14__mid.jpg",
+    "E38_14__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_15",
+   "template": "SlopeChart2",
+   "span": "91.5s\u201397.5s",
+   "says": "Ontario Teachers put in ninety-five million. Paradigm reportedly put in two hundred seventy-eight million.",
+   "stills": [
+    "E38_15__start.jpg",
+    "E38_15__mid.jpg",
+    "E38_15__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_16",
+   "template": "DualLineChart2",
+   "span": "97.5s\u2013104.1s",
+   "says": "SoftBank's Vision Fund put in ninety-seven million. Smart money was not the same as safe money.",
+   "stills": [
+    "E38_16__start.jpg",
+    "E38_16__mid.jpg",
+    "E38_16__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_17",
+   "template": "PhotoCard",
+   "span": "104.1s\u2013109.7s",
+   "says": "Alameda Research began around October 2017, founded by Bankman-Fried and Gary Wang.",
+   "stills": [
+    "E38_17__start.jpg",
+    "E38_17__mid.jpg",
+    "E38_17__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_18",
+   "template": "TimelineChart2",
+   "span": "109.7s\u2013115.6s",
+   "says": "FTX began operations around May 2019, with Wang and Nishad Singh as co-founders.",
+   "stills": [
+    "E38_18__start.jpg",
+    "E38_18__mid.jpg",
+    "E38_18__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_19",
+   "template": "KineticStatement",
+   "span": "115.6s\u2013124.2s",
+   "says": "Caroline Ellison became Alameda co-chief executive in October 2021, then sole chief in August 2022.",
+   "stills": [
+    "E38_19__start.jpg",
+    "E38_19__mid.jpg",
+    "E38_19__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_20",
+   "template": "WaterfallChart2",
+   "span": "124.2s\u2013130.2s",
+   "says": "From the start, some customer dollar deposits went into bank accounts controlled by Alameda.",
+   "stills": [
+    "E38_20__start.jpg",
+    "E38_20__mid.jpg",
+    "E38_20__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_21",
+   "template": "PhotoCard",
+   "span": "130.2s\u2013136.7s",
+   "says": "Alameda commingled that money and spent it, while the liability hid inside FTX's own records.",
+   "stills": [
+    "E38_21__start.jpg",
+    "E38_21__mid.jpg",
+    "E38_21__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_22",
+   "template": "SlopeChart2",
+   "span": "136.7s\u2013145.8s",
+   "says": "The internal account was labelled fiat at ftx dot com. Customers saw balances on screens. Alameda had the cash.",
+   "stills": [
+    "E38_22__start.jpg",
+    "E38_22__mid.jpg",
+    "E38_22__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_23",
+   "template": "PhotoCard",
+   "span": "145.8s\u2013151.7s",
+   "says": "Regulators say that hidden liability grew to more than eight billion dollars of customer assets.",
+   "stills": [
+    "E38_23__start.jpg",
+    "E38_23__mid.jpg",
+    "E38_23__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_24",
+   "template": "QuoteCard",
+   "span": "151.7s\u2013157.1s",
+   "says": "In the code, Alameda's account carried a special setting: an 'allow negative flag'.",
+   "stills": [
+    "E38_24__start.jpg",
+    "E38_24__mid.jpg",
+    "E38_24__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_25",
+   "template": "PhotoCard",
+   "span": "157.1s\u2013162.3s",
+   "says": "That flag let Alameda trade and withdraw without sufficient assets in its account.",
+   "stills": [
+    "E38_25__start.jpg",
+    "E38_25__mid.jpg",
+    "E38_25__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_26",
+   "template": "AreaCompare",
+   "span": "162.3s\u2013168.9s",
+   "says": "Its borrowing limit was raised to approximately sixty-five billion dollars. That was capacity, not theft.",
+   "stills": [
+    "E38_26__start.jpg",
+    "E38_26__mid.jpg",
+    "E38_26__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_27",
+   "template": "PhotoCard",
+   "span": "168.9s\u2013174.5s",
+   "says": "Alameda was also exempt from the automatic liquidation that would have stopped an ordinary customer.",
+   "stills": [
+    "E38_27__start.jpg",
+    "E38_27__mid.jpg",
+    "E38_27__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_28",
+   "template": "PhotoCard",
+   "span": "174.5s\u2013180.2s",
+   "says": "No other customer had those privileges. The casino's sister firm was playing with house credit.",
+   "stills": [
+    "E38_28__start.jpg",
+    "E38_28__mid.jpg",
+    "E38_28__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_29",
+   "template": "WaterfallChart2",
+   "span": "180.2s\u2013187.2s",
+   "says": "By mid-2022, internal ledgers showed Alameda owing FTX approximately eight billion dollars in fiat.",
+   "stills": [
+    "E38_29__start.jpg",
+    "E38_29__mid.jpg",
+    "E38_29__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_30",
+   "template": "PhotoCard",
+   "span": "187.2s\u2013193.0s",
+   "says": "That exceeded everything FTX had earned in its entire life, according to the CFTC complaint.",
+   "stills": [
+    "E38_30__start.jpg",
+    "E38_30__mid.jpg",
+    "E38_30__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_31",
+   "template": "PhotoCard",
+   "span": "193.0s\u2013198.4s",
+   "says": "In 2022, the liability was moved to an account tied to an unrelated individual.",
+   "stills": [
+    "E38_31__start.jpg",
+    "E38_31__mid.jpg",
+    "E38_31__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_32",
+   "template": "QuoteCard",
+   "span": "198.4s\u2013205.9s",
+   "says": "The CFTC called it 'our Korean friend's account'. The point was concealment, and avoiding interest.",
+   "stills": [
+    "E38_32__start.jpg",
+    "E38_32__mid.jpg",
+    "E38_32__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_33",
+   "template": "KineticStatement",
+   "span": "205.9s\u2013212.5s",
+   "says": "Investors, meanwhile, were allegedly told Alameda had no special privileges and customer assets were safe.",
+   "stills": [
+    "E38_33__start.jpg",
+    "E38_33__mid.jpg",
+    "E38_33__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_34",
+   "template": "PhotoCard",
+   "span": "212.5s\u2013219.2s",
+   "says": "Audited financials shown to investors omitted Alameda's undocumented line of credit entirely, regulators say.",
+   "stills": [
+    "E38_34__start.jpg",
+    "E38_34__mid.jpg",
+    "E38_34__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_35",
+   "template": "TimelineChart2",
+   "span": "219.2s\u2013225.4s",
+   "says": "On November second, 2022, CoinDesk reported a leaked Alameda balance sheet dated June thirtieth.",
+   "stills": [
+    "E38_35__start.jpg",
+    "E38_35__mid.jpg",
+    "E38_35__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_36",
+   "template": "AreaCompare",
+   "span": "225.4s\u2013231.1s",
+   "says": "It showed about fourteen point six billion in assets against about eight billion in liabilities.",
+   "stills": [
+    "E38_36__start.jpg",
+    "E38_36__mid.jpg",
+    "E38_36__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_37",
+   "template": "NumberCard2",
+   "span": "231.1s\u2013237.9s",
+   "says": "Much of the asset side was FTT, FTX's own token: about five point eight billion dollars of exposure.",
+   "stills": [
+    "E38_37__start.jpg",
+    "E38_37__mid.jpg",
+    "E38_37__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_38",
+   "template": "QuoteCard",
+   "span": "237.9s\u2013243.9s",
+   "says": "On November sixth, Binance chief Changpeng Zhao announced he would liquidate his remaining FTT.",
+   "stills": [
+    "E38_38__start.jpg",
+    "E38_38__mid.jpg",
+    "E38_38__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_39",
+   "template": "WaterfallChart2",
+   "span": "243.9s\u2013249.0s",
+   "says": "Ellison answered that the balance sheet was only a subset, with over ten billion more elsewhere.",
+   "stills": [
+    "E38_39__start.jpg",
+    "E38_39__mid.jpg",
+    "E38_39__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_40",
+   "template": "QuoteCard",
+   "span": "249.0s\u2013254.5s",
+   "says": "On November seventh, Bankman-Fried tweeted: 'FTX is fine. Assets are fine.'",
+   "stills": [
+    "E38_40__start.jpg",
+    "E38_40__mid.jpg",
+    "E38_40__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_41",
+   "template": "PhotoCard",
+   "span": "254.5s\u2013261.0s",
+   "says": "Customers heard reassurance. Inside, the shortfall was already apparent, the CFTC later alleged.",
+   "stills": [
+    "E38_41__start.jpg",
+    "E38_41__mid.jpg",
+    "E38_41__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_42",
+   "template": "TimelineChart2",
+   "span": "261.0s\u2013271.9s",
+   "says": "On November eighth, Binance signed a non-binding deal to acquire FTX dot com. On November ninth, Binance walked away after due diligence, citing mishandled customer funds reports.",
+   "stills": [
+    "E38_42__start.jpg",
+    "E38_42__mid.jpg",
+    "E38_42__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_43",
+   "template": "PhotoCard",
+   "span": "271.9s\u2013277.8s",
+   "says": "On November eleventh, FTX filed for Chapter 11 bankruptcy in Delaware. Bankman-Fried resigned.",
+   "stills": [
+    "E38_43__start.jpg",
+    "E38_43__mid.jpg",
+    "E38_43__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_44",
+   "template": "PhotoCard",
+   "span": "277.8s\u2013283.3s",
+   "says": "John Ray the Third took over as chief executive, and Bankman-Fried's resignation took effect immediately.",
+   "stills": [
+    "E38_44__start.jpg",
+    "E38_44__mid.jpg",
+    "E38_44__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_45",
+   "template": "QuoteCard",
+   "span": "283.3s\u2013293.6s",
+   "says": "Ray wrote: 'Never in my career have I seen such a complete failure of corporate controls'. Bankman-Fried was arrested in the Bahamas on December twelfth, and extradited nine days later.",
+   "stills": [
+    "E38_45__start.jpg",
+    "E38_45__mid.jpg",
+    "E38_45__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_46",
+   "template": "PhotoCard",
+   "span": "293.6s\u2013299.3s",
+   "says": "Ellison and Wang pleaded guilty on December nineteenth, and began cooperating with prosecutors.",
+   "stills": [
+    "E38_46__start.jpg",
+    "E38_46__mid.jpg",
+    "E38_46__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_47",
+   "template": "PhotoCard",
+   "span": "299.3s\u2013312.8s",
+   "says": "Here is the twist that confuses almost everyone: bankruptcy froze every claim in dollars. The petition date, November eleventh 2022, fixed what one coin was worth as a claim.",
+   "stills": [
+    "E38_47__start.jpg",
+    "E38_47__mid.jpg",
+    "E38_47__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_48",
+   "template": "AreaCompare",
+   "span": "312.8s\u2013317.6s",
+   "says": "One Bitcoin became a claim for sixteen thousand eight hundred seventy-one dollars and sixty-three cents.",
+   "stills": [
+    "E38_48__start.jpg",
+    "E38_48__mid.jpg",
+    "E38_48__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_49",
+   "template": "NumberCard2",
+   "span": "317.6s\u2013324.3s",
+   "says": "One Ether became one thousand two hundred fifty-eight dollars and eighty-four cents. Solana, about sixteen dollars.",
+   "stills": [
+    "E38_49__start.jpg",
+    "E38_49__mid.jpg",
+    "E38_49__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_50",
+   "template": "PhotoCard",
+   "span": "324.3s\u2013329.5s",
+   "says": "Customers would be paid in cash, not coins, whatever crypto prices did afterward.",
+   "stills": [
+    "E38_50__start.jpg",
+    "E38_50__mid.jpg",
+    "E38_50__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_51",
+   "template": "DualLineChart2",
+   "span": "329.5s\u2013335.5s",
+   "says": "That freeze hurt if prices rebounded. It also made a percentage above one hundred possible.",
+   "stills": [
+    "E38_51__start.jpg",
+    "E38_51__mid.jpg",
+    "E38_51__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_52",
+   "template": "NumberCard2",
+   "span": "335.5s\u2013345.8s",
+   "says": "Customer claims carried nine percent post-petition interest, to the extent funds were available. Small convenience claims, fifty thousand dollars or less, were treated as their own class.",
+   "stills": [
+    "E38_52__start.jpg",
+    "E38_52__mid.jpg",
+    "E38_52__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_53",
+   "template": "AreaCompare",
+   "span": "345.8s\u2013352.3s",
+   "says": "In May 2024, the plan forecast fourteen point five to sixteen point three billion distributable.",
+   "stills": [
+    "E38_53__start.jpg",
+    "E38_53__mid.jpg",
+    "E38_53__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_54",
+   "template": "NumberCard2",
+   "span": "352.3s\u2013356.8s",
+   "says": "That is where one hundred eighteen percent came from: a projection for most creditors by number.",
+   "stills": [
+    "E38_54__start.jpg",
+    "E38_54__mid.jpg",
+    "E38_54__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_55",
+   "template": "NumberCard2",
+   "span": "356.8s\u2013362.1s",
+   "says": "When the court confirmed the plan that October, the projection was about one hundred nineteen percent.",
+   "stills": [
+    "E38_55__start.jpg",
+    "E38_55__mid.jpg",
+    "E38_55__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_56",
+   "template": "DualLineChart2",
+   "span": "362.1s\u2013367.9s",
+   "says": "The plan took effect on January third, 2025. First payments followed that February.",
+   "stills": [
+    "E38_56__start.jpg",
+    "E38_56__mid.jpg",
+    "E38_56__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_57",
+   "template": "HeroObject",
+   "span": "367.9s\u2013373.6s",
+   "says": "By the fifth distribution, in July 2026, main customer classes stood at one hundred five percent.",
+   "stills": [
+    "E38_57__start.jpg",
+    "E38_57__mid.jpg",
+    "E38_57__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_58",
+   "template": "NumberCard2",
+   "span": "373.6s\u2013378.3s",
+   "says": "Convenience claims stood at one hundred twenty percent of their frozen dollar claims.",
+   "stills": [
+    "E38_58__start.jpg",
+    "E38_58__mid.jpg",
+    "E38_58__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_59",
+   "template": "SlopeChart2",
+   "span": "378.3s\u2013384.9s",
+   "says": "Do the arithmetic on one Bitcoin: one hundred five percent is about seventeen thousand seven hundred fifteen dollars.",
+   "stills": [
+    "E38_59__start.jpg",
+    "E38_59__mid.jpg",
+    "E38_59__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_60",
+   "template": "QuoteCard",
+   "span": "384.9s\u2013393.3s",
+   "says": "Generous against a frozen 2022 price, certainly. Still not the return of the asset itself, or its later gains.",
+   "stills": [
+    "E38_60__start.jpg",
+    "E38_60__mid.jpg",
+    "E38_60__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_61",
+   "template": "ShareDonut2",
+   "span": "393.3s\u2013400.2s",
+   "says": "So where did the recovery money come from? Not from restarting FTX. From selling what remained.",
+   "stills": [
+    "E38_61__start.jpg",
+    "E38_61__mid.jpg",
+    "E38_61__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_62",
+   "template": "SlopeChart2",
+   "span": "400.2s\u2013406.1s",
+   "says": "The estate monetised venture stakes, tokens, settlements and seized assets, piece by piece.",
+   "stills": [
+    "E38_62__start.jpg",
+    "E38_62__mid.jpg",
+    "E38_62__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_63",
+   "template": "AnimatedLineChart",
+   "span": "406.1s\u2013411.4s",
+   "says": "Its luckiest ticket was Anthropic, the artificial intelligence company behind Claude.",
+   "stills": [
+    "E38_63__start.jpg",
+    "E38_63__mid.jpg",
+    "E38_63__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_64",
+   "template": "WaterfallChart2",
+   "span": "411.4s\u2013416.1s",
+   "says": "In October 2021, Alameda's venture arm paid five hundred million dollars into Anthropic.",
+   "stills": [
+    "E38_64__start.jpg",
+    "E38_64__mid.jpg",
+    "E38_64__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_65",
+   "template": "WaterfallChart2",
+   "span": "416.1s\u2013423.1s",
+   "says": "That stake converted into about forty-four point five million Series B preferred shares.",
+   "stills": [
+    "E38_65__start.jpg",
+    "E38_65__mid.jpg",
+    "E38_65__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_66",
+   "template": "ShareDonut2",
+   "span": "423.1s\u2013429.4s",
+   "says": "In March 2024, the bankruptcy estate sold most of those shares for eight hundred eighty-four million.",
+   "stills": [
+    "E38_66__start.jpg",
+    "E38_66__mid.jpg",
+    "E38_66__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_67",
+   "template": "PhotoCard",
+   "span": "429.4s\u2013434.4s",
+   "says": "Months later, it sold the rest for about four hundred fifty-two million dollars more.",
+   "stills": [
+    "E38_67__start.jpg",
+    "E38_67__mid.jpg",
+    "E38_67__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_68",
+   "template": "HeroObject",
+   "span": "434.4s\u2013440.5s",
+   "says": "Combined, about one point three four billion dollars gross, roughly two point seven times cost.",
+   "stills": [
+    "E38_68__start.jpg",
+    "E38_68__mid.jpg",
+    "E38_68__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_69",
+   "template": "AreaCompare",
+   "span": "440.5s\u2013448.5s",
+   "says": "Notice who sold it: the estate, in 2024. Not Bankman-Fried, and not his foresight redeemed.",
+   "stills": [
+    "E38_69__start.jpg",
+    "E38_69__mid.jpg",
+    "E38_69__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_70",
+   "template": "PhotoCard",
+   "span": "448.5s\u2013454.3s",
+   "says": "Later Anthropic valuations are hypothetical. They did not pay a single FTX customer.",
+   "stills": [
+    "E38_70__start.jpg",
+    "E38_70__mid.jpg",
+    "E38_70__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_71",
+   "template": "AnimatedLineChart",
+   "span": "454.3s\u2013459.5s",
+   "says": "Other assets rebounded too, because claims were frozen near the bottom of a crypto crash.",
+   "stills": [
+    "E38_71__start.jpg",
+    "E38_71__mid.jpg",
+    "E38_71__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_72",
+   "template": "WaterfallChart2",
+   "span": "459.5s\u2013465.2s",
+   "says": "Robinhood shares once held by an Emergent vehicle were bought back for about six hundred six million.",
+   "stills": [
+    "E38_72__start.jpg",
+    "E38_72__mid.jpg",
+    "E38_72__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_73",
+   "template": "PhotoCard",
+   "span": "465.2s\u2013477.0s",
+   "says": "That money came through a government seizure track, separate from ordinary estate sales. Recovery, in other words, mixed real asset sales, legal settlements and timing luck that nobody inside FTX had planned.",
+   "stills": [
+    "E38_73__start.jpg",
+    "E38_73__mid.jpg",
+    "E38_73__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_74",
+   "template": "AreaCompare",
+   "span": "477.0s\u2013482.3s",
+   "says": "Had prices stayed at petition levels, one hundred eighteen percent would have been impossible.",
+   "stills": [
+    "E38_74__start.jpg",
+    "E38_74__mid.jpg",
+    "E38_74__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_75",
+   "template": "PhotoCard",
+   "span": "482.3s\u2013488.8s",
+   "says": "Luck after the theft does not rewrite the theft. The court judged the taking, not the rebound.",
+   "stills": [
+    "E38_75__start.jpg",
+    "E38_75__mid.jpg",
+    "E38_75__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_76",
+   "template": "PhotoCard",
+   "span": "488.8s\u2013495.3s",
+   "says": "A jury convicted Bankman-Fried on November second, 2023, on seven fraud and conspiracy counts.",
+   "stills": [
+    "E38_76__start.jpg",
+    "E38_76__mid.jpg",
+    "E38_76__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_77",
+   "template": "QuoteCard",
+   "span": "495.3s\u2013500.9s",
+   "says": "On March twenty-eighth, 2024, Judge Lewis Kaplan sentenced him to twenty-five years in prison.",
+   "stills": [
+    "E38_77__start.jpg",
+    "E38_77__mid.jpg",
+    "E38_77__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_78",
+   "template": "AreaCompare",
+   "span": "500.9s\u2013505.9s",
+   "says": "The court also imposed an eleven point zero two billion dollar forfeiture money judgment.",
+   "stills": [
+    "E38_78__start.jpg",
+    "E38_78__mid.jpg",
+    "E38_78__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_79",
+   "template": "PhotoCard",
+   "span": "505.9s\u2013510.8s",
+   "says": "That forfeiture is a proceeds measure, separate from the eight billion customer diversion.",
+   "stills": [
+    "E38_79__start.jpg",
+    "E38_79__mid.jpg",
+    "E38_79__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_80",
+   "template": "PhotoCard",
+   "span": "510.8s\u2013517.0s",
+   "says": "In June 2026, the Second Circuit affirmed the conviction. The recovery had not undone it.",
+   "stills": [
+    "E38_80__start.jpg",
+    "E38_80__mid.jpg",
+    "E38_80__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_81",
+   "template": "NumberCard2",
+   "span": "517.0s\u2013522.4s",
+   "says": "Ellison pleaded guilty to seven counts and cooperated. She received twenty-four months in prison.",
+   "stills": [
+    "E38_81__start.jpg",
+    "E38_81__mid.jpg",
+    "E38_81__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_82",
+   "template": "PhotoCard",
+   "span": "522.4s\u2013527.9s",
+   "says": "Wang pleaded guilty to four counts and cooperated. He received time served, plus supervision.",
+   "stills": [
+    "E38_82__start.jpg",
+    "E38_82__mid.jpg",
+    "E38_82__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_83",
+   "template": "PhotoCard",
+   "span": "527.9s\u2013533.0s",
+   "says": "Singh pleaded guilty to six counts and cooperated. He also received time served.",
+   "stills": [
+    "E38_83__start.jpg",
+    "E38_83__mid.jpg",
+    "E38_83__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_84",
+   "template": "PhotoCard",
+   "span": "533.0s\u2013538.2s",
+   "says": "Time served still means a guilty plea, supervised release, and the same forfeiture judgment.",
+   "stills": [
+    "E38_84__start.jpg",
+    "E38_84__mid.jpg",
+    "E38_84__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_85",
+   "template": "NumberCard2",
+   "span": "538.2s\u2013545.2s",
+   "says": "Ryan Salame was different: ninety months for unlawful political contributions and unlicensed money transmission.",
+   "stills": [
+    "E38_85__start.jpg",
+    "E38_85__mid.jpg",
+    "E38_85__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_86",
+   "template": "PhotoCard",
+   "span": "545.2s\u2013551.0s",
+   "says": "He was not sentenced for stealing customer funds. Precision matters, even for the guilty.",
+   "stills": [
+    "E38_86__start.jpg",
+    "E38_86__mid.jpg",
+    "E38_86__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_87",
+   "template": "MoneyFlow2",
+   "span": "551.0s\u2013556.4s",
+   "says": "At sentencing, prosecutors put it plainly: over eight billion stolen from customers alone.",
+   "stills": [
+    "E38_87__start.jpg",
+    "E38_87__mid.jpg",
+    "E38_87__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_88",
+   "template": "WaterfallChart2",
+   "span": "556.4s\u2013562.7s",
+   "says": "Investors lost their equity. Customers waited years for frozen dollars, with interest, in cash.",
+   "stills": [
+    "E38_88__start.jpg",
+    "E38_88__mid.jpg",
+    "E38_88__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_89",
+   "template": "HeroObject",
+   "span": "562.7s\u2013568.0s",
+   "says": "Some will end above one hundred percent. That is bankruptcy arithmetic, not innocence.",
+   "stills": [
+    "E38_89__start.jpg",
+    "E38_89__mid.jpg",
+    "E38_89__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_90",
+   "template": "QuoteCard",
+   "span": "568.0s\u2013572.8s",
+   "says": "The fraud was complete when customer money was taken and hidden, long before prices recovered.",
+   "stills": [
+    "E38_90__start.jpg",
+    "E38_90__mid.jpg",
+    "E38_90__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_91",
+   "template": "PhotoCard",
+   "span": "572.8s\u2013582.7s",
+   "says": "One hundred eighteen percent was an offer projected on paper. Twenty-five years is the sentence actually being served.",
+   "stills": [
+    "E38_91__start.jpg",
+    "E38_91__mid.jpg",
+    "E38_91__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_92",
+   "template": "EndCard",
+   "span": "582.7s\u2013587.7s",
+   "says": "",
+   "stills": [
+    "E38_92__start.jpg",
+    "E38_92__mid.jpg",
+    "E38_92__final.jpg"
+   ]
+  }
+ ],
+ "sheets": [
+  {
+   "file": "sheet-00.jpg",
+   "sha256": "0305c6c7744931329d7be7b5ec1d13bef7f57623cdd8b3893061eb2c6e55c4e3"
+  },
+  {
+   "file": "sheet-01.jpg",
+   "sha256": "58bb2a18bc69c230bdbb63ae82e98da4bdeff760197d2051c46045d8ae0052d9"
+  },
+  {
+   "file": "sheet-02.jpg",
+   "sha256": "c633f5b313ef134790ae4b2892d005c238fd0fd6f3f7214ef5b4ba6177bb040d"
+  },
+  {
+   "file": "sheet-03.jpg",
+   "sha256": "e06a3c1bee9c8804d56d45c32fa3eb7bbd2b88e93edafe2612c5138d5d573bd3"
+  },
+  {
+   "file": "sheet-04.jpg",
+   "sha256": "29b2f7c08ab2e864f403eee0b0a1c1147705c3dea3fabc0f8af5078af18760ec"
+  },
+  {
+   "file": "sheet-05.jpg",
+   "sha256": "e1d4177b8b192da86ae611c14107ff1bb1a06bbce1a8c8d3b7c6a7e4195339f5"
+  },
+  {
+   "file": "sheet-06.jpg",
+   "sha256": "c367cdd305d5c793dfa719c6db2c4d7d98d0b400e3c7625754ac93bbba82da1d"
+  },
+  {
+   "file": "sheet-07.jpg",
+   "sha256": "106a46a28e6bcb9cf614007e3219a15dbdbe90a3793329cf307fe9cfaf3a5083"
+  },
+  {
+   "file": "sheet-08.jpg",
+   "sha256": "5e10cf56ab6463b2eca7d193681786a30c8d1a212e7d02742420e049c4d8a8b9"
+  },
+  {
+   "file": "sheet-09.jpg",
+   "sha256": "a349642e975ac78800cc495da27c2e5278e16b375906ec482ddc9d5331da460a"
+  },
+  {
+   "file": "sheet-10.jpg",
+   "sha256": "4a8394f3d050299978c29f8a2375d3d5d506a2e1f735baf9dc61a497e81d638d"
+  },
+  {
+   "file": "sheet-11.jpg",
+   "sha256": "a984b1f69cc8b7a9cc2322ad190f94679cf177a165ea13dfedc85c5d65123cff"
+  },
+  {
+   "file": "sheet-12.jpg",
+   "sha256": "e0a9ab4177ab23e659265a461c6409f7b9d596ab76c5a11613c9dbb480dcff5b"
+  },
+  {
+   "file": "sheet-13.jpg",
+   "sha256": "65eba5ea931fa3797626cc643a24a678ac98af8ff6ab7d2ba4647289c99640ff"
+  },
+  {
+   "file": "sheet-14.jpg",
+   "sha256": "6d1c6a3f80643e5967fe813946e7f60e7fab3d11b158ecf98101c08bdb9dd7bf"
+  },
+  {
+   "file": "sheet-15.jpg",
+   "sha256": "c81026ae3bab57995e5fe2e85b9f311a6fe5738cadd8e302f1798c16b7433c9c"
+  },
+  {
+   "file": "sheet-16.jpg",
+   "sha256": "f946e9bc71ea73267ea648a3bdf0fd359e7561f2d9760c522631f51d604c1ec3"
+  },
+  {
+   "file": "sheet-17.jpg",
+   "sha256": "b53a8304d342baf683593d7a534ff66c7a8667fdfcc9f1a35221c8dd21e15d28"
+  },
+  {
+   "file": "sheet-18.jpg",
+   "sha256": "00f1a2bbd3428e927ccee7af9a7d6586574d76b72014c6ebd5caa4817e4f2b71"
+  },
+  {
+   "file": "sheet-19.jpg",
+   "sha256": "9302a0e5e1316a2ff77fd3f57afc4c92e0ef9f30e490338ac429a2aeae9c2dee"
+  },
+  {
+   "file": "sheet-20.jpg",
+   "sha256": "e6bc8a35d5ed94b637fddf3b47603e7c5a830d63b1a8372d90d6fcbe64ee1f66"
+  },
+  {
+   "file": "sheet-21.jpg",
+   "sha256": "7449749ed4f4fdd14ef74cfaff9928121ea9288fa22d75c96691f5a23f6b0124"
+  },
+  {
+   "file": "sheet-22.jpg",
+   "sha256": "e67beef932041a8078da4d50922387fcbf2adbf892c35091365b041065b2fa95"
+  },
+  {
+   "file": "sheet-23.jpg",
+   "sha256": "78231c4b674a24b604f796c0269a96484c4fae35b7350a71aa66a6e69b9ac981"
+  },
+  {
+   "file": "sheet-24.jpg",
+   "sha256": "c353183afedf4c12eb079f0886599ed4421eeed3a7cb67faf2e76f72854b0268"
+  },
+  {
+   "file": "sheet-25.jpg",
+   "sha256": "1646ebbc82724d0f34d33b1a16b81291554fc516f2beff99f6a5295cab39799d"
+  },
+  {
+   "file": "sheet-26.jpg",
+   "sha256": "14ba0ce912ff53e2cd66afb45bbab986b59d6a7a74da6931a79086467a29a952"
+  },
+  {
+   "file": "sheet-27.jpg",
+   "sha256": "ea8bf069790344b2aaf16f2ed6a05ceb505f5ddd766108a2f187aeb47321c86a"
+  },
+  {
+   "file": "sheet-28.jpg",
+   "sha256": "112c46cf53ad5229e86a46b55d9a187e546b25296bbd9c87d5474ec07f4ec2cf"
+  },
+  {
+   "file": "sheet-29.jpg",
+   "sha256": "22977b75eaa1d5b863e32804b430cf7b82b9b0a84549a5910c3314981df6668d"
+  },
+  {
+   "file": "sheet-30.jpg",
+   "sha256": "a4da85bbe0759b97e0a1d3f21334ac6cfc3aef3d902db53d657b2f9738dc96d0"
+  }
+ ],
+ "questions_file": "questions.json",
+ "questions_sha256": "a9cbf7c669cb559b47bbdb10055ba6aef4e0a7543c13e4a78e4c874f896bc3d0",
+ "questions": 22
+}
