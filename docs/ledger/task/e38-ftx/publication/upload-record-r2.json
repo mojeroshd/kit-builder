@@ -1,0 +1,59 @@
+{
+  "video_id": "fbDbhPJIxaY",
+  "url": "https://youtu.be/fbDbhPJIxaY",
+  "title": "FTX Customers Were Offered 118%. He's in Prison",
+  "channel_id": "UC60bHFNe0g4hlUEC1dyTdog",
+  "privacy": "private",
+  "publishAt": null,
+  "duration": "P0D",
+  "video_sha256": "82d42fb2d55bebfacd9509d56ec4d5ef8e727ee14c730871b2bd95d09cf2e2ca",
+  "duration_s": 587.7,
+  "thumbnail": "PAID BACK?",
+  "thumbnail_sha256": "0a2bfdf84254bd059ca2c76ec66aebfe7317bec3d71858f7698738ae4ec8e511",
+  "captions_cues": 96,
+  "captions_sha256": "c790b74eb477e3461dd8119570ba24cfd759beb63c788c25c9a79ca45cf61b79",
+  "captions_tracks": [
+    {
+      "language": "en",
+      "trackKind": "standard",
+      "isDraft": false
+    }
+  ],
+  "thumbnails": {
+    "default": {
+      "url": "https://i9.ytimg.com/vi/fbDbhPJIxaY/default.jpg?sqp=CKyQ29kG&rs=AOn4CLBxTdJ5pERejeU2DCO-CigSenMoug",
+      "width": 120,
+      "height": 90
+    },
+    "medium": {
+      "url": "https://i9.ytimg.com/vi/fbDbhPJIxaY/mqdefault.jpg?sqp=CKyQ29kG&rs=AOn4CLBznaBsjBo9LXQzsRBmW-pc_qCf7g",
+      "width": 320,
+      "height": 180
+    },
+    "high": {
+      "url": "https://i9.ytimg.com/vi/fbDbhPJIxaY/hqdefault.jpg?sqp=CKyQ29kG&rs=AOn4CLAxOBdWko9LcSv6WBPLX3N1ZkWSCg",
+      "width": 480,
+      "height": 360
+    },
+    "standard": {
+      "url": "https://i9.ytimg.com/vi/fbDbhPJIxaY/sddefault.jpg?sqp=CKyQ29kG&rs=AOn4CLCRpqBdOchTuWKfqFgLxXRMysHU5A",
+      "width": 640,
+      "height": 480
+    },
+    "maxres": {
+      "url": "https://i9.ytimg.com/vi/fbDbhPJIxaY/maxresdefault.jpg?sqp=CKyQ29kG&rs=AOn4CLBNIFXkZrCuPQYDc6tR9T0Jni__Xg",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "tags": [
+    "Alameda Research",
+    "Caroline Ellison",
+    "FTX",
+    "Sam Bankman-Fried",
+    "Time And Ledger",
+    "bankruptcy",
+    "crypto fraud",
+    "financial history"
+  ]
+}
