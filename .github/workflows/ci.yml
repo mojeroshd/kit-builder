@@ -366,3 +366,12 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: DocPage motion-stability suite
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/docpage_motion_stability_tests.py --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
+      - name: HeroObject render smoke (both kinds)
+        # Hotfix 2026-12-30: the Python suites prove the HeroObject
+        # validator + layout path but never evaluate the React
+        # component, so a missing theme import ("ReferenceError:
+        # GOLD is not defined") stayed green until render. This
+        # server-renders HeroObject (cross_section, ledger, staged
+        # ledger) from the same provisioned tree. A test, not a gate;
+        # exit 3 (cannot run) fails the step.
+        run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/hero_object_smoke.mjs --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
