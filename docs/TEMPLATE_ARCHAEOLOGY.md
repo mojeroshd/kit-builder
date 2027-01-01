@@ -64,9 +64,14 @@ ShareDonut2, SlopeChart2, TimelineChart2, UnitGrid2, WaterfallChart2.
   place is real by construction (S06); typeset Playfair labels at the 36 px
   essential-text floor on frosted plates; one baked-spring camera push that lands
   and holds; places pop in one at a time; the route draws on as great-circle arcs
-  with the channel's dark-cased gold line; credit bottom-left. It is a
-  storytelling-registry component, not yet a shotlist template (see the
-  registry README).
+  with the channel's dark-cased gold line; credit bottom-left. It was a
+  storytelling-registry component, never a shotlist template. **Retired
+  2027-01-01** (owner order): the registered shot template
+  `MapLocationZoom` (embedded Natural Earth 1:110m vector geography, no
+  geography package, a camera that flies and zooms between 1..3 stops) is
+  now the ONE canonical locator / zoom map of the storytelling family;
+  `LocatorMap.tsx` and its registry line are removed, and `MapShot` itself
+  stays registered, untouched, for sealed episodes.
 
 Everything else is DISCARD: the originals have live successors, the
 document devices are superseded by S23, the icon and scene-as-event work is

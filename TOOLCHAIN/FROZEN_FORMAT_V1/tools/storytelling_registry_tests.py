@@ -3,7 +3,10 @@
 2027-01-01, src/templates/storytelling/) stays what it promises.
 
   * components.ts holds exactly one `export { entry as X } from './X';`
-    line per component file, and every component file is listed;
+    line per standalone component file, and every such file is listed
+    (it may be empty: the one standalone entry, LocatorMap, was retired
+    2027-01-01 for the registered MapLocationZoom — an empty registry
+    is `export {};`);
   * the contract re-exports the WARM UNIFIED palette from theme.ts and
     the palette values are unchanged; no component file types a colour;
   * the contract reads the safe margin from limits.json (64 px) and
@@ -33,7 +36,8 @@ REG = SRC / "templates" / "storytelling"
 # Registered shot templates (owner order 2027-01-01): admitted through
 # layout/contracts/limits/goldens/edge grid/validator, so they are
 # TEMPLATES names, not standalone components.ts entries.
-REGISTERED = ("DossierCastGrid", "PrimaryArtifactCard")
+REGISTERED = ("DossierCastGrid", "PrimaryArtifactCard",
+              "FlowNetworkDiagram", "MapLocationZoom", "CodeSpecTerminal")
 sys.path.insert(0, str(HERE))
 import validate_shotlist as vs  # noqa: E402
 
@@ -51,7 +55,8 @@ def check(name, ok, detail=""):
 
 LINE = re.compile(r"^export \{ entry as (\w+) \} from '\./(\w+)';$")
 lines = [ln for ln in (REG / "components.ts").read_text().splitlines()
-         if ln.strip() and not ln.lstrip().startswith("//")]
+         if ln.strip() and not ln.lstrip().startswith("//")
+         and ln.strip() != "export {};"]
 ids = []
 bad = []
 for ln in lines:
@@ -61,7 +66,17 @@ for ln in lines:
     else:
         ids.append(m.group(1))
 check("components.ts: one `export { entry as X } from './X';` line each",
-      not bad and ids, bad)
+      not bad, bad)
+# LocatorMap retired (owner order 2027-01-01): MapLocationZoom is the
+# storytelling family's one map, a registered shot template; MapShot
+# stays registered (sealed episodes).
+check("LocatorMap retired: no file, no registry line; MapLocationZoom "
+      "registered in its place",
+      not (REG / "LocatorMap.tsx").exists()
+      and "LocatorMap" not in ids
+      and (REG / "MapLocationZoom.tsx").is_file()
+      and "MapShot" in json.loads((SRC / "contracts.json").read_text())[
+          "templates"], ids)
 files = sorted(p.stem for p in REG.glob("*.tsx") if p.stem not in REGISTERED)
 check("components.ts lists every standalone component file and only "
       "those", sorted(ids) == files, (ids, files))
