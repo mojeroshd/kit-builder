@@ -46,7 +46,7 @@ film (frames + timing), before owner viewing.
    most 40% of non-EndCard shots (validator), each hero photo a
    continuous-tone scan (>=1200 px wide, >=540 px tall, >=32 gray
    levels, >=15% midtones; the single photo-quality rule). Documents appear as the typeset verbatim line with a
-   small scan chip (QuoteCard `props.scan_chip`), never full-frame.
+   readable highlighted excerpt (QuoteCard `props.excerpt`), never full-frame.
    A new visual event at least every 6.0 s (cut or in-shot beat), and
    the film opens on an animated outcome/tension event with the next
    event before 5.0 s. Floating icons and decorative stock banned;

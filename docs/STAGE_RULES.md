@@ -221,7 +221,7 @@ do not touch the music balance.
   by the visual spec's hero photo rule below, and the opening's
   pacing once by its pacing rule. Only explicit non-photo components
   are exempt from the photo rule: DocPage, MapShot, EndCard,
-  asset-less structured graphics, a QuoteCard scan chip, an `.svg`
+  asset-less structured graphics, a QuoteCard excerpt, an `.svg`
   vector asset, or on a non-photo template a pool entry with
   `visual_type` diagram / chart / vector / document / map (never on
   a photo template).
@@ -233,9 +233,12 @@ do not touch the music balance.
   validator.template_contracts):
   document quotes use the positive format of docs/RULES.md S23 — the
   verbatim line typeset large in code (`props.quote`, the X5/X7
-  proof-checked passage) on a QuoteCard with `props.scan_chip: true`,
-  whose `shot.asset` is the content_class `document` scan drawn small
-  top-right as provenance, with its credit as the citation; no
+  proof-checked passage) on a QuoteCard with `props.excerpt`
+  {crop, highlight, aspect} (E38 delta, owner 2026-12-31: replaces
+  the retired `props.scan_chip`), whose `shot.asset` is the
+  content_class `document` scan shown as a readable highlighted
+  excerpt (layout `excerptGeometry`: panel >= 40% of the frame width,
+  highlighted line >= 30 px at 1080), with its credit as the citation; no
   DocPage, and a document-class asset on any other template blocks;
   pacing — at most 6.0 s between consecutive visual events over the
   film body (a visual event is a shot start, the EndCard's start
@@ -309,8 +312,8 @@ Data-to-template map — which data goes to which template:
 | two magnitudes compared as areas | AreaCompare |
 | dated events in sequence | TimelineChart2 |
 | one headline figure counting against a comparison anchor | NumberCard2 (NumberCard for a static figure) |
-| a document is the evidence | QuoteCard with `props.scan_chip` (verbatim line typeset, scan as a small chip; DocPage only before Episode 38) |
-| verbatim words are the evidence | QuoteCard (document words: `props.scan_chip`) |
+| a document is the evidence | QuoteCard with `props.excerpt` (verbatim line typeset, the quoted passage as a readable highlighted excerpt; DocPage only before Episode 38) |
+| verbatim words are the evidence | QuoteCard (document words: `props.excerpt`) |
 | geography, a route or a region | MapShot |
 | a claim with no number, place or document (only with a qualifying event) | KineticStatement |
 | the named person, place or object | PhotoCard or PhotoFull (40% cap from Episode 38; continuous-tone hero photo) |
