@@ -213,7 +213,8 @@ do not touch the music balance.
   shotlist unless: every shot template is typed, either a photo
   template (PhotoCard / PhotoFull / PhotoSplit, which must bind a
   raster) or an explicit non-photo component (charts, NumberCard,
-  KineticStatement, QuoteCard, DocPage, MapShot, EndCard); and the
+  KineticStatement, QuoteCard, DocPage, MapShot, EndCard,
+  DossierCastGrid, PrimaryArtifactCard); and the
   opening 0:00–1:30 carries at least one non-photo (diagram / data /
   quote / document) shot. Photo quality and pacing are NOT judged
   here: every raster photo (a photo template's asset, or a raster
@@ -326,6 +327,8 @@ the lines to archival, document, map or diagram shots.
 | one headline figure counting against a comparison anchor | NumberCard2 (NumberCard for a static figure) |
 | a document is the evidence | QuoteCard with `props.excerpt` (verbatim line typeset, the quoted passage as a readable excerpt, highlight locked to `excerpt.text`; DocPage only before Episode 38) |
 | verbatim words are the evidence | QuoteCard (document words: `props.excerpt`) |
+| a tweet/post, an email, a newspaper headline or a court / engineering filing is the evidence | PrimaryArtifactCard (the artifact's exact words, spoken phrase highlighted — never guessed) |
+| a people / cast breakdown (2–5 named people, role, key fact, status) | DossierCastGrid (portrait optional: monogram fallback; spotlight on the spoken beat) |
 | geography, a route or a region | MapShot |
 | a claim with no number, place or document (only with a qualifying event) | KineticStatement |
 | the named person, place or object | PhotoCard or PhotoFull (40% cap from Episode 38; continuous-tone hero photo) |

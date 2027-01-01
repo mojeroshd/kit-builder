@@ -249,6 +249,7 @@ jobs:
             e38_delta_tests \
             e38_render3_fixes_tests \
             storytelling_registry_tests \
+            storytelling_templates_tests \
             word_sync_negative_tests; do
             echo "== $suite"
             python3 -B "TOOLCHAIN/FROZEN_FORMAT_V1/tools/$suite.py" || exit 1
@@ -384,3 +385,24 @@ jobs:
         # sample and server-renders it at five frames; the contract's
         # palette is theme.ts's, unchanged. Exit 3 (no tree) fails.
         run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/storytelling_smoke.mjs --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
+  # Storytelling shot templates smoke (owner 2027-01-01): bundles
+  # the real library and renders DossierCastGrid + PrimaryArtifactCard
+  # — pure helpers, markup at fixed frames (multi-line highlight sweep,
+  # spotlight before/during/after a cue, monogram), then real headless-
+  # Chrome stills (a 404 portrait must fall back to the monogram without
+  # hanging; the marker on both wrapped lines; two renders identical).
+  # A test, not a gate. Exit 3 (no Remotion tree) fails the job.
+  storytelling-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.11.1"
+          cache: npm
+          cache-dependency-path: TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/package-lock.json
+      - name: Install Remotion tree (bootstrap lockfile)
+        working-directory: TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap
+        run: npm ci --no-audit --no-fund
+      - name: Storytelling templates smoke (unit + markup + stills)
+        run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/storytelling_templates_smoke.mjs --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules

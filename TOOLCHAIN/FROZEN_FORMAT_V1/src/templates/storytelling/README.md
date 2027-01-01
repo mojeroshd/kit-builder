@@ -10,6 +10,10 @@ of `docs/TEMPLATE_ARCHAEOLOGY.md`, modernized onto the contract.
 | `components.ts` | One export line per component. The only shared file a new component touches. |
 | `index.ts` | `STORYTELLING_REGISTRY` (id -> entry), built from `components.ts`. Never edited to add a component. |
 | `LocatorMap.tsx` | Located events on real Natural Earth geography (world-atlas 110m): camera push that lands and holds, places pop in, great-circle route draws on. REVIVE of MapShot. |
+| `story-geometry.mjs` | The ONE geometry of the two storytelling shot templates (owner order 2027-01-01): every box and wrapped line of `DossierCastGrid` / `PrimaryArtifactCard`, measured with the format's font metrics. `layout.mjs` instantiates it (injected measurer) for layout, registration and the painted-text law; the components paint exactly those boxes. Also the pure helpers: `findPhraseRange`, `resolveCue` / `cueEmphasis`, `initialsOf`, `monogramShadeIndex`. Types in `story-geometry.d.mts`. |
+| `story-palette.ts` | The shot templates' palette: WARM UNIFIED tokens from `../../theme.ts` plus `alpha()` tints of them; the one per-repository file (the crimson is this channel's `STAMP_RED`). |
+| `DossierCastGrid.tsx` | **Registered shot template** `DossierCastGrid`: a people / cast breakdown (2..5 members, grid or sequential, timed spotlight cues). Portrait optional; omitted or failing to load, a deterministic monogram (the `<Img onError>` state flip releases delayRender). |
+| `PrimaryArtifactCard.tsx` | **Registered shot template** `PrimaryArtifactCard`: tweet / email / headline / court_filing, the artifact's exact words with a never-guessed phrase highlight swept across line wraps. |
 
 ## Add a component
 
@@ -36,13 +40,27 @@ of `docs/TEMPLATE_ARCHAEOLOGY.md`, modernized onto the contract.
 - No generic metaphors (no floating icons, no box-beams, no waves).
 - Every frame cites its source (`source.credit`, credit size, bottom-left).
 
-## Not a shotlist template (yet)
+## Standalone entries and registered shot templates
 
-An entry here renders from its own props; it is **not** in
-`templates.tsx` `TEMPLATES`, not in the validator allowlists and not
-copied by `tools/sync_library.py` (which vendors only the top level of
-`src/`). From Episode 38 the validator's visual allowlist refuses any
-untyped template name, so no episode can use a storytelling component
-until it is admitted the way every template is: a `layout.mjs` case,
+An entry in `components.ts` renders from its own props; it is **not**
+in `templates.tsx` `TEMPLATES` and not in the validator allowlists.
+From Episode 38 the validator's visual allowlist refuses any untyped
+template name, so no episode can use a standalone entry until it is
+admitted the way every template is: a `layout.mjs` case,
 `contracts.json`, limits, goldens, edge-grid coverage and validator
 typing, by owner order. Episode cadence is unchanged by this registry.
+
+`DossierCastGrid` and `PrimaryArtifactCard` (owner order 2027-01-01)
+are the first components admitted by that route. They are shot
+templates, not `components.ts` entries: `templates.tsx` imports each
+file directly (the `STORYTELLING_REGISTRY` index stays out of the
+render path) and registers them in `TEMPLATES`; `layout.mjs`
+`layoutStoryShot`, `contracts.json` / `limits.json` envelopes,
+`validate_shotlist.check_story_template` (typed non-photo), golden
+props + edge-grid cases, `tools/storytelling_templates_tests.py` and
+`tools/storytelling_templates_smoke.mjs` (CI job `storytelling-smoke`)
+cover them.
+
+`tools/sync_library.py` vendors `src/` recursively, so this folder
+ships with the host bundle (`templates.tsx` and `layout.mjs` import
+from it).

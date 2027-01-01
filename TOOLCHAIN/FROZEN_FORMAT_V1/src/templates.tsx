@@ -29,6 +29,11 @@ import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_
 // pilot prep step; see docs/FROZEN_FORMAT_V1.md.
 // @ts-ignore - vendored package, no bundled types resolution in host
 import { fitText as luFitText, fitTextOnNLines } from '@remotion/layout-utils';
+// Storytelling shot templates (owner 2027-01-01): the two registered
+// components, imported by file (the standalone STORYTELLING_REGISTRY
+// index stays out of the render path).
+import { DossierCastGrid as DossierCastGridView } from './templates/storytelling/DossierCastGrid';
+import { PrimaryArtifactCard as PrimaryArtifactCardView } from './templates/storytelling/PrimaryArtifactCard';
 
 export type ShotData = {
   shot_id: string;
@@ -1731,10 +1736,38 @@ export const TimelineChart2: React.FC<{ shot: ShotData }> = ChartShot;
 // render time; the successor suite now checks the order).
 export const NumberCard2: React.FC<{ shot: ShotData }> = NumberCard;
 
+// Storytelling shot templates (owner 2027-01-01). The components
+// (src/templates/storytelling/) paint from the geometry layoutShot
+// recorded on the shot's 'story' element — the boxes layout judged.
+// A portrait/avatar is a pool file name under img/ (staticFile); the
+// host's grade wrapper carries the grain, so the template's own film
+// grain is off unless the shot sets grainOpacity.
+const storyImg = (f?: string) => (!f ? undefined : /^(https?:|data:|\/)/.test(f) ? f : staticFile(`img/${f}`));
+export const DossierCastGrid: React.FC<{ shot: ShotData }> = ({ shot }) => {
+  const { elements } = useLayout(shot);
+  const el = elements.find((e) => e.kind === 'story') as any;
+  const p = shot.props ?? {};
+  return (
+    <DossierCastGridView
+      {...p}
+      members={(p.members ?? []).map((m: any) => ({ ...m, photoSrc: storyImg(m.photoSrc) }))}
+      grainOpacity={p.grainOpacity ?? 0}
+      geometry={el.geometry}
+    />
+  );
+};
+export const PrimaryArtifactCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
+  const { elements } = useLayout(shot);
+  const el = elements.find((e) => e.kind === 'story') as any;
+  const p = shot.props ?? {};
+  return <PrimaryArtifactCardView {...p} avatarSrc={storyImg(p.avatarSrc)} grainOpacity={p.grainOpacity ?? 0} geometry={el.geometry} />;
+};
+
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, NumberCard2, QuoteCard, KineticStatement, EndCard,
   MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, HeroObject, WaterfallChart, WaterfallChart2, SlopeChart, SlopeChart2, AreaCompare,
   ShareDonut, ShareDonut2, TimeBreakdown, TimeBreakdown2, UnitGrid, UnitGrid2, TimelineChart, TimelineChart2,
+  DossierCastGrid, PrimaryArtifactCard,
 };
 
 /* ---------------- scene-as-event paint (motion prototype) ----------------
