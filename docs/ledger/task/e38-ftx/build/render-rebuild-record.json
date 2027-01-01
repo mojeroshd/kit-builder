@@ -1,0 +1,50 @@
+{
+ "run": 53092206469,
+ "resolution": "540p",
+ "fix_commit": "4306b7df",
+ "inputs_tag": "e38-rebuild-inputs-4306b7df",
+ "inputs_sha256": "059c0ceef3163e9a76e1d1772ba3d7c521c2c6ba8d3bd96d77d462a4e287f545",
+ "duration_s": 587.7,
+ "split_s": 293.85,
+ "assembled": {
+  "path": "runtime/e38/render/e38-rebuild-540p.mp4",
+  "sha256": "741a86013ba61adbec449f9a001a14544a09863084a1c0dfd03b13976aa0fa32",
+  "bytes": 323020533,
+  "width": 960,
+  "height": 540,
+  "fps": 30,
+  "frames": 17631
+ },
+ "halves_small": {
+  "half1": {
+   "path": "runtime/e38/render/halves-small/e38-rebuild-half1-480p.mp4",
+   "sha256": "2e493a3903327578bbcb7535bfa32dff9d6e1e3109e7cf2570721ca90a64f916",
+   "duration_s": 293.867,
+   "bytes": 8879221
+  },
+  "half2": {
+   "path": "runtime/e38/render/halves-small/e38-rebuild-half2-480p.mp4",
+   "sha256": "e3fac71a87a5bad235d8c95687c69f84ae8bc1690273c9cf58b0d0ddae2ce781",
+   "duration_s": 293.867,
+   "bytes": 8646708,
+   "offset_s": 293.85
+  }
+ },
+ "chunks": 21,
+ "validator": "PASS 94 shots 96 cues 17 assets",
+ "preflight": "PASS exit 0 (advisory spec_parity 3 MoneyFlow caption divergences; window_gates_advisory plate_lead/first_reveal)",
+ "mix": {
+  "sha256": "5c4b5941ca87e15017b77132518672e6bdb774d997dc412ff109ecedd31586fa",
+  "rel_db": -13.85,
+  "lufs": -14.64,
+  "tp_db": -1.59
+ },
+ "vo_chain": {
+  "scope": "whole_vo",
+  "chain_id": "aae7eb4abcb522cd",
+  "input_sha256": "99e5ddaa2c51b39a2a3685fc71b4123fa3624fed8dc123f4404d206466780ace",
+  "output_sha256": "6e38e8e148569fd78de533b8a1a7e558df95e1f23050c5bcab65c2ce1f927dc2"
+ },
+ "join_gate": "FAIL (assembled locally from chunk artifacts + mix-mastered.wav): silence run 7.20425s in narration stem; black event 0-0.166667s; media level 32 != spec 40; mech progression E38_35 timeline event1 state dump; advisory small_speaker_check FAIL, unexpected_text_scan INCOMPLETE timeout",
+ "note": "STOP before Neon review and before upload, per assignment"
+}
