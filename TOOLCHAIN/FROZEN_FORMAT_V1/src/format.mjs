@@ -150,3 +150,29 @@ export function cubicBezierEase(x, x1, y1, x2, y2) {
 }
 
 export const FREE_COUNT_EASE = [0.22, 0.61, 0.36, 1];
+
+// Broadcast axis ticks (owner 2026-12-31, E38 delta): a tick reads
+// the way a broadcast graphic prints a figure — currency mark first,
+// then the number, then the scale or percent: $2B, $1.5B, $200M,
+// 200%, 150%, 2.5x. The unit declared on a chart is split into its
+// currency prefix ($ € £ ¥) and its suffix (K / M / B / T scale,
+// %, x, or a word), so "$B" never prints "$B2" and "%" never prints
+// "%200". Trailing zeros are dropped (1.50 -> 1.5); the sign leads
+// (-$2B); thousands are grouped (1,000).
+const TICK_CURRENCY = /^[$€£¥]/;
+export function splitTickUnit(unit) {
+  const u = String(unit ?? '').trim();
+  const m = TICK_CURRENCY.exec(u);
+  const prefix = m ? m[0] : '';
+  let suffix = u.slice(prefix.length).trim();
+  if (/^[a-z]{3,}$/i.test(suffix)) suffix = ` ${suffix}`;
+  return { prefix, suffix };
+}
+export function formatTick(value, unit) {
+  const { prefix, suffix } = splitTickUnit(unit);
+  const v = Math.round(Number(value) * 100) / 100;
+  const abs = Math.abs(v);
+  const core = abs.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const sign = v < 0 ? '-' : '';
+  return `${sign}${prefix}${core}${suffix}`;
+}

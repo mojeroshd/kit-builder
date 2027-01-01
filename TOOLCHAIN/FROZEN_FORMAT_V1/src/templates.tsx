@@ -786,6 +786,37 @@ const ScanChip: React.FC<{ chip: { file: string; bbox: { x: number; y: number; w
   );
 };
 
+// Document excerpt (owner 2026-12-31, E38 delta; amends S23's scan
+// chip): the quoted passage of the real scan, cropped and panelled at
+// a legible size with the quoted line highlighted in the channel gold.
+type ExcerptGeo = { file: string; crop: { x: number; y: number; w: number; h: number };
+  highlight: { x: number; y: number; w: number; h: number }; bbox: { x: number; y: number; w: number; h: number } };
+const ExcerptPanel: React.FC<{ ex: ExcerptGeo }> = ({ ex }) => {
+  const frame = useCurrentFrame();
+  const o = interpolate(frame, [0, 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const hl = interpolate(frame, [10, 24], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const imgW = ex.bbox.w / ex.crop.w;
+  const imgH = ex.bbox.h / ex.crop.h;
+  return (
+    <div style={{
+      position: 'absolute', left: ex.bbox.x, top: ex.bbox.y, width: ex.bbox.w, height: ex.bbox.h,
+      background: '#0e0d0b', border: `2px solid ${GOLD}`, borderRadius: 4, overflow: 'hidden',
+      boxShadow: '0 16px 40px rgba(0,0,0,0.6)', opacity: o, boxSizing: 'border-box',
+    }}>
+      <Img src={staticFile(`img/${ex.file}`)} style={{
+        position: 'absolute', left: -ex.crop.x * imgW, top: -ex.crop.y * imgH,
+        width: imgW, height: imgH, maxWidth: 'none', filter: GRADE_FILTER,
+      }} />
+      <div style={{
+        position: 'absolute', left: ex.highlight.x * ex.bbox.w, top: ex.highlight.y * ex.bbox.h,
+        width: ex.highlight.w * ex.bbox.w * hl, height: ex.highlight.h * ex.bbox.h,
+        background: 'rgba(201,170,115,0.30)', mixBlendMode: 'multiply',
+        borderBottom: `3px solid ${GOLD}`,
+      }} />
+    </div>
+  );
+};
+
 export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const { elements } = useLayout(shot);
   // Per-element plates (post-E8 fix build): quote and attribution
@@ -803,6 +834,7 @@ export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
         : backdrop?.file ? <BackdropBg file={backdrop.file} dim={0.8} />
         : <MatteBg />}
       {chip ? <ScanChip chip={chip} /> : null}
+      {(backdrop as any)?.excerpt ? <ExcerptPanel ex={(backdrop as any).excerpt as ExcerptGeo} /> : null}
       {plates.map((p) => <PlateEl key={p.id} el={p} radius={8} />)}
       {quote ? <TextEl el={quote} color={INK} /> : null}
       {attr ? <TextEl el={attr} color={GOLD} align="right" letterSpacing={attr.fontSize ? attr.fontSize * 0.08 : 0} /> : null}

@@ -3655,6 +3655,13 @@ function buildTimeBreakdown2(shot, ctx, plot, L) {
   return { rows: rows.map((r, ri) => ({ rects: r.rects, markers: rowMarkers[ri] })), labels: [...labels, ...markerLabels], legendRows };
 }
 
+// The x of a centred waffle group: grid side + 42 px gap + the
+// widest count readout, centred in the plot (never left of it).
+export function unitGridGroupX(plot, side, countW, s) {
+  const groupW = side + 42 * s + countW;
+  return plot.x + Math.max(0, (plot.w - groupW) / 2);
+}
+
 function buildUnitGrid(shot, ctx, plot, L) {
   const { s } = ctx;
   const c = shot.props.chart;
@@ -3671,7 +3678,13 @@ function buildUnitGrid(shot, ctx, plot, L) {
   const side = Math.min(plot.h, plot.w * 0.56);
   const cell = side / n;
   const gap = Math.max(2 * s, cell * 0.1);
-  const gx = plot.x;
+  const countSize = L.count_font_px_at_1080 * s;
+  const countH = countSize * FONT_METRICS.playfair900.line_height;
+  const countW = measureText(c.countText, 'playfair900', countSize);
+  // Centred single waffle (owner 2026-12-31, E38 delta): the grid
+  // and its count readout form ONE group centred in the plot, so a
+  // single waffle sits in the middle of the 16:9 frame.
+  const gx = unitGridGroupX(plot, side, countW, s);
   const gy = plot.y + (plot.h - side) / 2;
   const cells = [];
   for (let i = 0; i < c.total; i++) {
@@ -3683,9 +3696,6 @@ function buildUnitGrid(shot, ctx, plot, L) {
       on: i < c.highlighted,
     });
   }
-  const countSize = L.count_font_px_at_1080 * s;
-  const countH = countSize * FONT_METRICS.playfair900.line_height;
-  const countW = measureText(c.countText, 'playfair900', countSize);
   const rx = gx + side + 42 * s;
   if (rx + countW > plot.x + plot.w) throw new LimitError(`${shot.shot_id}: UnitGrid count readout does not fit beside the grid`);
   const labels = [chartLabel(c.countText, rx, plot.y + plot.h / 2 - countH / 2, countW, 'playfair900', countSize, CH.gold, 'left', 'value-label')];
@@ -3742,7 +3752,9 @@ function buildUnitGrid2(shot, ctx, plot, L) {
   const side = Math.min(plot.h, plot.w * 0.56);
   const cell = side / n;
   const gap = Math.max(2 * s, cell * 0.1);
-  const gx = plot.x;
+  const countSize0 = L.count_font_px_at_1080 * s;
+  const maxCountW = Math.max(...states.map((st) => measureText(st.countText, 'playfair900', countSize0)));
+  const gx = unitGridGroupX(plot, side, maxCountW, s);
   const gy = plot.y + (plot.h - side) / 2;
   const settled = states[states.length - 1];
   const cells = [];
@@ -4969,6 +4981,50 @@ export function assertPaintedText(shotId, elements, ctx) {
 const SCAN_CHIP_WIDTH_FRAC = 0.13;
 const SCAN_CHIP_H_OVER_W = 1.29;
 
+// Document excerpt (owner 2026-12-31, E38 delta; amends S23's small
+// scan chip): a QuoteCard shows the quoted passage of the real
+// document as a clean, READABLE highlighted excerpt — a crop of the
+// scan around the passage (`props.excerpt.crop`, fractions of the
+// image; `aspect` = the crop's pixel width/height) with the quoted
+// line highlighted (`highlight`, fractions of the crop) — panelled at
+// the top of the frame, the verbatim line typeset below it, the
+// citation kept (attribution + credit). Minimum legible size: the
+// panel is at least EXCERPT_MIN_WIDTH_FRAC of the frame width and the
+// highlighted line at least EXCERPT_MIN_LINE_PX_AT_1080 tall on screen.
+export const EXCERPT_MIN_WIDTH_FRAC = 0.40;
+export const EXCERPT_MAX_WIDTH_FRAC = 0.62;
+export const EXCERPT_MAX_HEIGHT_FRAC = 0.40;
+export const EXCERPT_MIN_LINE_PX_AT_1080 = 30;
+
+function fracBox(shot, b, what) {
+  const ok = b && ['x', 'y', 'w', 'h'].every((k) => typeof b[k] === 'number' && Number.isFinite(b[k]))
+    && b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1 + 1e-9 && b.y + b.h <= 1 + 1e-9;
+  if (!ok) throw new LimitError(`${shot.shot_id}: excerpt ${what} must be {x,y,w,h} fractions inside 0..1`);
+  return b;
+}
+
+export function excerptGeometry(shot, env) {
+  const ex = shot.props.excerpt;
+  const { W, H, s, safe } = baseEnv(env);
+  const crop = fracBox(shot, ex.crop, 'crop');
+  const hl = fracBox(shot, ex.highlight, 'highlight');
+  if (!(typeof ex.aspect === 'number' && ex.aspect > 0.3 && ex.aspect < 8)) {
+    throw new LimitError(`${shot.shot_id}: excerpt aspect (crop pixel width/height) must be a number in 0.3..8`);
+  }
+  let pw = W * EXCERPT_MAX_WIDTH_FRAC;
+  let ph = pw / ex.aspect;
+  if (ph > H * EXCERPT_MAX_HEIGHT_FRAC) { ph = H * EXCERPT_MAX_HEIGHT_FRAC; pw = ph * ex.aspect; }
+  if (pw < W * EXCERPT_MIN_WIDTH_FRAC - 0.5) {
+    throw new LimitError(`${shot.shot_id}: excerpt panel ${round2(pw)}px is under the legible minimum ${EXCERPT_MIN_WIDTH_FRAC * 100}% of the frame width — crop a wider, shorter passage`);
+  }
+  const lineH = hl.h * ph;
+  if (lineH < EXCERPT_MIN_LINE_PX_AT_1080 * s - 0.01) {
+    throw new LimitError(`${shot.shot_id}: excerpt highlighted line is ${round2(lineH)}px tall on screen, under the legible ${EXCERPT_MIN_LINE_PX_AT_1080}px@1080 — crop tighter around the quoted line`);
+  }
+  const bbox = { x: round2((W - pw) / 2), y: round2(safe.y), w: round2(pw), h: round2(ph) };
+  return { crop, highlight: hl, bbox, lineH: round2(lineH) };
+}
+
 export function layoutShot(shot, env) {
   if (shot.props && shot.props.icons !== undefined && shot.props.icons !== null) {
     throw new LimitError(`${shot.shot_id}: props.icons is deleted — floating icons are decoration, not motion; rebuild the line as a connected diagram (>=3 nodes, complete edges), a chart/map/number comparison, or the real named asset (diagram node icons inside a node remain legal)`);
@@ -5956,8 +6012,10 @@ export function layoutShot(shot, env) {
       // (shot.asset) SMALL, top-right, as provenance only — the
       // verbatim line is typeset large in code over the banked
       // backdrop. The scan is never the full-frame backing.
+      const excerpt = !!(shot.asset && shot.props.excerpt);
+      if (excerpt && shot.props.scan_chip) throw new LimitError(`${shot.shot_id}: a QuoteCard carries the readable excerpt OR the legacy scan chip, not both`);
       const chip = !!(shot.asset && shot.props.scan_chip);
-      const photoBacked = !!shot.asset && !chip;
+      const photoBacked = !!shot.asset && !chip && !excerpt;
       if (photoBacked) {
         elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       } else {
@@ -5968,6 +6026,10 @@ export function layoutShot(shot, env) {
           const cw = round2(W * SCAN_CHIP_WIDTH_FRAC);
           const ch = round2(cw * SCAN_CHIP_H_OVER_W);
           bd.chip = { file: shot.asset.file, bbox: { x: round2(safe.right - cw), y: round2(safe.y), w: cw, h: ch } };
+        }
+        if (excerpt) {
+          const g = excerptGeometry(shot, env);
+          bd.excerpt = { file: shot.asset.file, crop: g.crop, highlight: g.highlight, bbox: g.bbox, lineH: g.lineH };
         }
         elements.push(bd);
       }
@@ -5987,7 +6049,7 @@ export function layoutShot(shot, env) {
       const blockCapW = W * L.block_width_frac;
       const fit = fitText(q.text, {
         fontKey: 'garamond400i', startSize: L.quote_font_px_at_1080 * s, minSize: L.quote_min_font_px_at_1080 * s,
-        maxWidth: blockCapW, maxLines: 6,
+        maxWidth: blockCapW, maxLines: excerpt ? 3 : 6,
       });
       const blockW = fit.width;
       let attrFit = null;
@@ -6019,9 +6081,19 @@ export function layoutShot(shot, env) {
       // horizon line at ~0.68 H, and a lower seat would put the
       // quote on/under that line — so an asset-less card always
       // centres at 0.47 H, above the horizon (owner 2026-12-27).
-      const by = (q.zone === 'lower' && photoBacked)
+      let by = (q.zone === 'lower' && photoBacked)
         ? H * 0.68 - totalH / 2
         : H * 0.47 - totalH / 2;
+      if (excerpt) {
+        // The typeset line seats under the excerpt panel, clear of
+        // the credit row.
+        const eb = elements.find((e) => e.id === `${shot.shot_id}:backdrop`).excerpt.bbox;
+        by = eb.y + eb.h + 36 * s;
+        const floor = H - H * G.credit_bottom_frac - LIMITS.global.credit_font_px_at_1080 * s * 2.2;
+        if (by + totalH > floor + 0.01) {
+          throw new LimitError(`${shot.shot_id}: excerpt + quote do not fit above the credit row — shorten the quote or crop a shorter excerpt`);
+        }
+      }
       // PER-ELEMENT PLATES (plate trilogy part 1; post-E8 fix
       // build — the NumberCard/KineticStatement principle): the
       // quote and the attribution each get a plate hugging that
@@ -6056,6 +6128,16 @@ export function layoutShot(shot, env) {
           bbox: { x: round2((W + blockW) / 2 - attrFit.width), y: round2(by + fit.height + (photoBacked ? 52 : 14) * s), w: round2(attrFit.width), h: round2(attrFit.height) },
           frames: frames(env.fps, attrWin.rs, attrWin.out),
         });
+      }
+      if (excerpt) {
+        const xb = elements.find((e) => e.id === `${shot.shot_id}:backdrop`).excerpt.bbox;
+        for (const e of elements) {
+          if (e.kind !== 'text' && e.kind !== 'credit') continue;
+          const b = e.bbox;
+          if (b.x < xb.x + xb.w && xb.x < b.x + b.w && b.y < xb.y + xb.h && xb.y < b.y + b.h) {
+            throw new LimitError(`${shot.shot_id}: document excerpt overlaps ${e.id}`);
+          }
+        }
       }
       if (chip) {
         const cb = elements.find((e) => e.id === `${shot.shot_id}:backdrop`).chip.bbox;

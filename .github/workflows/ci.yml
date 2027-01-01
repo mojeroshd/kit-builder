@@ -246,6 +246,7 @@ jobs:
             v23_negative_tests \
             visual_spec_negative_tests \
             broadcast_standard_tests \
+            e38_delta_tests \
             word_sync_negative_tests; do
             echo "== $suite"
             python3 -B "TOOLCHAIN/FROZEN_FORMAT_V1/tools/$suite.py" || exit 1
