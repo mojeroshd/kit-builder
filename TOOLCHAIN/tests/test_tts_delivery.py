@@ -26,7 +26,7 @@ def spec(delivery, **extra):
     part = {'part': 1, 'delivery': delivery, 'chars': len(delivery),
             'words': len(delivery.split()), 'style': 'plain'}
     return {'episode': 19, 'model': 'gemini-synthetic',
-            'voice': 'Synthetic', 'max_characters_per_request': 16000,
+            'voice': 'Synthetic', 'max_characters_per_request': 16000, 'seed': 1234,
             'parts': [part], **extra}
 
 
