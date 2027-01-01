@@ -1,0 +1,11 @@
+{
+ "schema": "timeledger.voice-hygiene.v1.vo-chain",
+ "scope": "whole_vo",
+ "chain_id": "aae7eb4abcb522cd",
+ "chain": "highpass=f=70,lowpass=f=16000,equalizer=f=220:t=q:w=1.0:g=-1.5,equalizer=f=3200:t=q:w=1.4:g=1.5,acompressor=threshold=-20dB:ratio=2:attack=15:release=200:makeup=1 | room tone anoisesrc=color=pink:amplitude=0.0006:seed=7 | loudnorm I=-16.0 TP=-1.5 LRA=11",
+ "loudness_target_lufs": -16.0,
+ "true_peak_db": -1.5,
+ "input_sha256": "99e5ddaa2c51b39a2a3685fc71b4123fa3624fed8dc123f4404d206466780ace",
+ "output_sha256": "6e38e8e148569fd78de533b8a1a7e558df95e1f23050c5bcab65c2ce1f927dc2",
+ "duration_s": 582.71
+}

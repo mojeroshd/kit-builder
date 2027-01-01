@@ -1,0 +1,14 @@
+{
+ "schema": "timeledger.voice-hygiene.v1.voice-lock",
+ "verdict": "PASS",
+ "lock": {
+  "provider": null,
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "Investigative, conversational",
+  "settings": null
+ },
+ "segments": 16,
+ "problems": [],
+ "rule": "one voice id, model, style and settings for every segment of the episode voiceover"
+}

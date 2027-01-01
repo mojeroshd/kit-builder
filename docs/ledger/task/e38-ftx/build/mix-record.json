@@ -1,17 +1,17 @@
 {
  "mix": "mix-mastered.wav",
- "sha256": "a5ea9c2b6e08f2b53fd9ac81909781811ce2e6959fd099348ef897e3173550f0",
+ "sha256": "5c4b5941ca87e15017b77132518672e6bdb774d997dc412ff109ecedd31586fa",
  "duration_s": 587.71,
- "narration_sha256": "99e5ddaa2c51b39a2a3685fc71b4123fa3624fed8dc123f4404d206466780ace",
- "bed": "Your Suggestions - Unicorn Heads (Your-Suggestions-Unicorn-Heads.mp3, frozen bank), offset +0.80 s, then next rotation track EBB - Density & Time (EBB-Density-and-Time.mp3) crossfaded in over the picked track last 2 s (owner full-coverage rule from E21)",
+ "narration_sha256": "6e38e8e148569fd78de533b8a1a7e558df95e1f23050c5bcab65c2ce1f927dc2",
+ "bed": "Your Suggestions - Unicorn Heads (Your-Suggestions-Unicorn-Heads.mp3, frozen bank), offset +0.80 s; picked track 364.21 s covers the whole episode, next rotation track EBB - Density & Time not needed",
  "picked_track_duration_s": 364.21,
- "next_track": {
+ "next_track": null,
+ "rotation_next_unused": {
   "file": "EBB-Density-and-Time.mp3",
   "name": "EBB - Density & Time",
   "path": "/home/hatch/workspace/studio-work/kit-wt-e38/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/EBB-Density-and-Time.mp3",
   "sha256": "107b34b0728532172f1ea42dcb57aaff12f7e99322183dd6db7c41e001cf9135"
  },
- "rotation_next_unused": null,
  "music_pick": {
   "episode": "E38",
   "track_file": "Your-Suggestions-Unicorn-Heads.mp3",
@@ -29,24 +29,131 @@
   ]
  },
  "leveling": {
-  "window_s": 15.0,
-  "clamp_db": 4.0,
-  "correction_min_db": -2.47,
-  "correction_max_db": 4.0
+  "mode": "music_acts via music_bed.build_bed",
+  "acts": [
+   {
+    "role": "hook",
+    "start": 0.0,
+    "gain_db": -1.0
+   },
+   {
+    "role": "build",
+    "start": 42.42,
+    "gain_db": -3.0
+   },
+   {
+    "role": "tension",
+    "start": 219.18,
+    "gain_db": 0.0
+   },
+   {
+    "role": "breath",
+    "start": 482.32,
+    "gain_db": -14.0,
+    "covers": "closing"
+   }
+  ]
+ },
+ "bed_record": {
+  "episode": "E38",
+  "acts": [
+   {
+    "role": "hook",
+    "start": 0.0,
+    "gain_db": -1.0
+   },
+   {
+    "role": "build",
+    "start": 42.42,
+    "gain_db": -3.0
+   },
+   {
+    "role": "tension",
+    "start": 219.18,
+    "gain_db": 0.0
+   },
+   {
+    "role": "breath",
+    "start": 482.32,
+    "gain_db": -14.0,
+    "covers": "closing"
+   }
+  ],
+  "act_ramp_s": 1.5,
+  "film_duration_s": 587.71,
+  "bed_path": "/home/hatch/workspace/studio-work/kit-wt-e38/runtime/e38/samples/bed-48k.wav",
+  "bed_sha256": "0db7802007658378ce31abad8a1cfdad875247abe431eec44051b5587abfc0e9",
+  "bed_duration_s": 587.71,
+  "edges": {
+   "fade_in_frames": 14,
+   "film_fps": 30,
+   "fade_in_s": 0.466667,
+   "crossfade_s": 0.75,
+   "crossfade_curve": "qsin (equal power)",
+   "fade_out_s": 2.75
+  },
+  "fade_windows": [
+   [
+    0.0,
+    0.466667
+   ],
+   [
+    363.464512,
+    364.214512
+   ],
+   [
+    584.96,
+    587.71
+   ]
+  ],
+  "bed_body_rms_db": -16.83,
+  "level_window": "pooled RMS outside fade_windows (head fade-in, crossfades, tail fade-out); measured before the fade-out window opens",
+  "segments": [
+   {
+    "track_file": "Your-Suggestions-Unicorn-Heads.mp3",
+    "track_sha256": "12f637888f6d139165cc7dbe834b1b7d3196b991d77f330e30bd47100967f602",
+    "start_s": 0.0,
+    "take_s": 364.214512
+   },
+   {
+    "track_file": "EBB-Density-and-Time.mp3",
+    "track_sha256": "107b34b0728532172f1ea42dcb57aaff12f7e99322183dd6db7c41e001cf9135",
+    "start_s": 363.464512,
+    "take_s": 224.245488
+   }
+  ]
+ },
+ "vo_chain": {
+  "schema": "timeledger.voice-hygiene.v1.vo-chain",
+  "scope": "whole_vo",
+  "chain_id": "aae7eb4abcb522cd",
+  "chain": "highpass=f=70,lowpass=f=16000,equalizer=f=220:t=q:w=1.0:g=-1.5,equalizer=f=3200:t=q:w=1.4:g=1.5,acompressor=threshold=-20dB:ratio=2:attack=15:release=200:makeup=1 | room tone anoisesrc=color=pink:amplitude=0.0006:seed=7 | loudnorm I=-16.0 TP=-1.5 LRA=11",
+  "loudness_target_lufs": -16.0,
+  "true_peak_db": -1.5,
+  "input_sha256": "99e5ddaa2c51b39a2a3685fc71b4123fa3624fed8dc123f4404d206466780ace",
+  "output_sha256": "6e38e8e148569fd78de533b8a1a7e558df95e1f23050c5bcab65c2ce1f927dc2",
+  "duration_s": 582.71
  },
  "iterations": [
   {
    "iter": 1,
-   "gain_db": -23.47,
+   "gain_db": -24.43,
+   "rel_on_mastered_wav": -16.14,
+   "lufs": -14.64,
+   "tp": -1.59
+  },
+  {
+   "iter": 2,
+   "gain_db": -22.12,
    "rel_on_mastered_wav": -13.85,
-   "lufs": -14.73,
+   "lufs": -14.64,
    "tp": -1.59
   }
  ],
  "stems": {
-  "narration-stem.wav": "d975c3a4908fc9efd07fdf6c07b94a068df55e33848a21fd512abc54fec9da1a",
-  "bed-stem.wav": "82abe6959bddc9c4b57fc4b0d09ea6d183292921cc13fc2fa005190635e40efe",
-  "bed_gain_db": -23.47
+  "narration-stem.wav": "0af5ad520bdfbd14f0f368facd43c6d94194b8e3db8d9127d8fe220e36ae5d06",
+  "bed-stem.wav": "4e354d709da132f1a9aec32da1be1f1453b79600d1128c1a698c23c5c054ed95",
+  "bed_gain_db": -22.12
  },
  "seam_bridge": "bed +6dB swell over seam silence 297.88-299.3 duck by 301.70",
  "rel_target_db": -13.83,

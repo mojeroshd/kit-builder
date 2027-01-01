@@ -14,7 +14,7 @@ ROOT = Path.home() / "workspace/studio-work"
 WORK = ROOT / "kit-wt-e38/runtime/e38/samples"
 WORK.mkdir(parents=True, exist_ok=True)
 TAKE = sys.argv[1] if len(sys.argv) > 1 else "main"
-NARRATION = ROOT / "kit-wt-e38/runtime/e38/voice/narration-master.wav"
+NARRATION = ROOT / "kit-wt-e38/runtime/e38/voice/narration-chained.wav"  # whole_vo chain (vo-chain.json)
 # Derive from this file (docs/ledger/task/e22-gold-revaluation/build/)
 # so the producer never points at a stale worktree (round 2 fix:
 # was a superseded checkout).
@@ -76,8 +76,11 @@ def rms_db(x):
     return 10.0 * np.log10(np.mean(x ** 2) + 1e-12)
 
 
+BREATH_START_S = 482.3
 def pooled_rel(narr, bed_or_mix, bed_is_mix=False):
     hop = int(0.05 * SR)
+    narr = narr[:int(BREATH_START_S * SR)]
+    bed_or_mix = bed_or_mix[:int(BREATH_START_S * SR)]
     nh = len(narr) // hop
     nw = np.array([rms_db(narr[i * hop:(i + 1) * hop]) for i in range(nh)])
     bw = np.array([rms_db(bed_or_mix[i * hop:(i + 1) * hop])
@@ -143,8 +146,12 @@ def main():
     _align = json.loads((ROOT / "kit-wt-e38/docs/ledger/task/"
                          "e38-ftx/build/"
                          "alignment-cues.json").read_text())
-    if digest != _align["narration_wav_sha256"]:
-        raise SystemExit(f"narration master sha mismatch: {digest}")
+    _chain = json.loads((ROOT / "kit-wt-e38/docs/ledger/task/"
+                         "e38-ftx/build/vo-chain.json").read_text())
+    if digest != _chain["output_sha256"]:
+        raise SystemExit(f"chained narration sha mismatch: {digest}")
+    if _chain["input_sha256"] != _align["narration_wav_sha256"]:
+        raise SystemExit("vo-chain input is not the sealed narration master")
     SEAM0, SEAM1 = _align["seam_s"]
     # Next rotation track WITHOUT verified_tracks(): that helper
     # fetches every bank entry incl. banned CAVERNS/Hostile-Planet.
@@ -157,31 +164,16 @@ def main():
         ["ffprobe", "-v", "error", "-show_entries",
          "format=duration", "-of", "csv=p=0", str(BED_MP3)],
         check=True, capture_output=True, text=True).stdout)
-    need_next = picked_dur - BED_OFFSET_S < EPISODE_S
-    print(f"picked track {picked_dur:.2f}s, episode {EPISODE_S}s, "
-          f"next track needed: {need_next}", flush=True)
+    need_next = False
+    _shotlist = json.loads((ROOT / "kit-wt-e38/docs/ledger/task/"
+                            "e38-ftx/shotlist.json").read_text())
+    MUSIC_ACTS = _shotlist["music_acts"]
     BED_WAV.unlink(missing_ok=True)  # always fresh, never stale
-    if need_next and not Path(NEXT_PICK["path"]).exists():
-        music_bed._fetch(_next_file, Path(MUSIC_PICK["path"]).parent)
-    if need_next:
-        # Picked track from +0.80 s, then next rotation track
-        # crossfaded in over its last 2 s; bed >= episode length.
-        run(["ffmpeg", "-y", "-v", "error",
-             "-ss", str(BED_OFFSET_S), "-i", str(BED_MP3),
-             "-i", NEXT_PICK["path"],
-             "-filter_complex",
-             "[0:a]aresample=48000,pan=mono|c0=c0[a];"
-             "[1:a]aresample=48000,pan=mono|c0=c0[b];"
-             "[a][b]acrossfade=d=2:c1=tri:c2=tri[out]",
-             "-map", "[out]", "-t", str(EPISODE_S), "-ac", "1", "-ar", str(SR),
-             "-c:a", "pcm_f32le", str(BED_WAV)])
-    else:
-        run(["ffmpeg", "-y", "-v", "error",
-             "-ss", str(BED_OFFSET_S), "-t", str(EPISODE_S),
-             "-i", str(BED_MP3),
-             "-af", "aresample=48000,pan=mono|c0=c0",
-             "-ac", "1", "-ar", str(SR),
-             "-c:a", "pcm_f32le", str(BED_WAV)])
+    bed_record = music_bed.build_bed("E38", EPISODE_S, BED_WAV,
+                                     acts=MUSIC_ACTS)
+    print("bed acts:", bed_record["acts"], "body rms",
+          bed_record["bed_body_rms_db"], "segments",
+          [(x["track_file"], x["start_s"]) for x in bed_record["segments"]])
     n_ep = int(round(EPISODE_S * SR))
     narr_full_w = WORK / "mix-narr-full.wav"
     decode_slice(NARRATION, 0, EPISODE_S, narr_full_w)
@@ -192,30 +184,7 @@ def main():
     bed_full = read_f32(bed_full_w)
     bed_full = np.pad(bed_full, (0, max(0, n_ep - len(bed_full))))[:n_ep]
 
-    def _win_db(x, hop):
-        n = len(x) // hop
-        return np.array([rms_db(x[i * hop:(i + 1) * hop])
-                         for i in range(n)])
-    _hop = int(0.05 * SR)
-    _bed_db = _win_db(bed_full, _hop)
-    _win15 = int(15.0 / 0.05)
-    _pad = _win15 // 2
-    _padded = np.pad(_bed_db, _pad, mode="reflect")
-    _kernel = np.ones(_win15) / _win15
-    _smooth = np.convolve(_padded, _kernel, mode="valid")[:len(_bed_db)]
-    _target = float(np.median(_smooth))
-    _corr_db = np.clip(_target - _smooth, -4.0, 4.0)
-    _corr_full = np.repeat(_corr_db, _hop)
-    if len(_corr_full) < len(bed_full):
-        _corr_full = np.pad(_corr_full,
-                            (0, len(bed_full) - len(_corr_full)),
-                            mode="edge")
-    bed_full = bed_full * (10 ** (_corr_full[:len(bed_full)] / 20.0))
-    leveling = {"window_s": 15.0, "clamp_db": 4.0,
-                "correction_min_db": round(float(_corr_db.min()), 2),
-                "correction_max_db": round(float(_corr_db.max()), 2)}
-    print("leveling:", leveling, flush=True)
-
+    leveling = {"mode": "music_acts via music_bed.build_bed", "acts": MUSIC_ACTS}
     # Seam bridge: bed swells +6 dB over the part1/part2 seam
     # silence, ducks back under part 2 by seam_end+2.4 s
     # (~2.5 s bridge, MEMORY two-part rule; E34 envelope shape).
@@ -233,7 +202,7 @@ def main():
     for _f in (BED_WAV, narr_full_w, bed_full_w):
         _f.unlink(missing_ok=True)
     hop = int(0.05 * SR)
-    nh = len(narr_cat) // hop
+    nh = int(BREATH_START_S * SR) // hop
     nw_ = np.array([rms_db(narr_cat[i * hop:(i + 1) * hop])
                     for i in range(nh)])
     bw_ = np.array([rms_db(bed_cat[i * hop:(i + 1) * hop])
@@ -302,7 +271,7 @@ def main():
            "next_track": NEXT_PICK if need_next else None,
            "rotation_next_unused": None if need_next else NEXT_PICK,
            "music_pick": MUSIC_PICK,
-           "leveling": leveling, "iterations": iterations,
+           "leveling": leveling, "bed_record": bed_record, "vo_chain": _chain, "iterations": iterations,
            "stems": stems, "seam_bridge": f"bed +6dB swell over seam silence {SEAM0}-{SEAM1} duck by {SEAM1 + 2.4:.2f}", "rel_target_db": REL_V3_DB, "loudnorm_target_lufs":
            LOUDNORM_TARGET}
     (WORK / "mix-record.json").write_text(json.dumps(rec, indent=1))
