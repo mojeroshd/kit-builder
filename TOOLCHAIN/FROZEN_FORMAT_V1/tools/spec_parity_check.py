@@ -125,7 +125,9 @@ _DATA_SUBTREES = {
     "faces": "declared face boxes guarding event elements",
     "words": "narration word beats for event timing",
     "excerpt": "QuoteCard document-excerpt geometry (crop, "
-               "highlight, aspect; owner 2026-12-31, E38 delta) — "
+               "aspect, the text-locked quoted substring `text` and "
+               "the scan's OCR word boxes; owner 2026-12-31 / "
+               "2027-01-01, E38) — "
                "layout's excerptGeometry places the scan crop, "
                "geometry not text",
 }

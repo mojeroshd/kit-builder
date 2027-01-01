@@ -3434,10 +3434,20 @@ def _voice_hygiene():
     return _vh
 
 
+#: Two-part seam continuity (owner 2027-01-01, from the E38 Render #3
+#: voice shift at 04:59 -- the Part 2 onset): from this episode the
+#: packet carries build/vo-seam.json, a PASS voice_hygiene seam record
+#: whose two part hashes are journal OK rows generated with the one
+#: episode decoding seed (voice_hygiene.seam_record_problems).
+VOICE_SEAM_FROM_EPISODE = 38
+
+
 def check_voice_continuity(v, ep_num, voice_rows, vo_chain_record,
-                           vo_chain_seen=True):
+                           vo_chain_seen=True, seam_record=None,
+                           seam_seen=False):
     """From BROADCAST_STANDARD_FROM_EPISODE: one locked voice session
-    over every TTS segment, and the one VO chain record."""
+    over every TTS segment, and the one VO chain record; from
+    VOICE_SEAM_FROM_EPISODE the measured, seed-bound two-part seam."""
     if not _bs_active(ep_num):
         return
     vh = _voice_hygiene()
@@ -3447,6 +3457,10 @@ def check_voice_continuity(v, ep_num, voice_rows, vo_chain_record,
     for p in vh.vo_chain_problems(vo_chain_record if vo_chain_seen
                                   else None):
         v.add("VO chain: " + p + " (packet build/vo-chain.json)")
+    if ep_num >= VOICE_SEAM_FROM_EPISODE:
+        for p in vh.seam_record_problems(
+                seam_record if seam_seen else None, voice_rows or []):
+            v.add("voice seam: " + p + " (packet build/vo-seam.json)")
 
 
 # ---- E38 delta (owner 2026-12-31), from Episode 38 ----
@@ -3546,13 +3560,39 @@ def check_slope_change(v, shots, ep_num):
             v.add(f"{sid}: slope runs {bl!r} -> {al!r} -- time runs "
                   f"forward, left to right")
         lines = [ln for ln in ch.get("lines") or [] if isinstance(ln, dict)]
-        moving = [ln for ln in lines
-                  if ln.get("before") != ln.get("after")
-                  and str(ln.get("beforeText")) != str(ln.get("afterText"))]
-        if lines and not moving:
+        # Per line (owner 2027-01-01, from E38 Render #3): a line whose
+        # start and end are identical -- the same value OR the same
+        # printed text -- is a flat reference line, not change over
+        # time. Before it only an ALL-flat chart refused; now one flat
+        # line refuses its chart (and an all-flat chart is named as
+        # such).
+        flat = [ln for ln in lines if _slope_line_flat(ln)]
+        if lines and len(flat) == len(lines):
             v.add(f"{sid}: every slope line is flat (identical "
                   f"endpoints) -- a slope chart shows real change; "
                   f"state a flat figure on a NumberCard")
+        else:
+            for ln in flat:
+                v.add(f"{sid}: slope line {ln.get('label')!r} is flat "
+                      f"({ln.get('beforeText', ln.get('before'))!r} -> "
+                      f"{ln.get('afterText', ln.get('after'))!r}, "
+                      f"identical endpoints) -- every slope line shows "
+                      f"real change; state the unchanged figure in the "
+                      f"narration or on a NumberCard, never as a flat "
+                      f"line")
+
+
+def _slope_line_flat(ln):
+    """A slope line with identical endpoints: the same value, or the
+    same printed endpoint text."""
+    b, a = ln.get("before"), ln.get("after")
+    if isinstance(b, (int, float)) and isinstance(a, (int, float)) \
+            and not isinstance(b, bool) and not isinstance(a, bool) \
+            and abs(b - a) <= 1e-9 * max(1.0, abs(b), abs(a)):
+        return True
+    bt, at = ln.get("beforeText"), ln.get("afterText")
+    return isinstance(bt, str) and isinstance(at, str) and bt.strip() \
+        and " ".join(bt.upper().split()) == " ".join(at.upper().split())
 
 
 # --- 3 duplicate / synonymous bars ---
@@ -3791,12 +3831,34 @@ def _frac_box_ok(b):
         and b["y"] + b["h"] <= 1 + 1e-9
 
 
+#: Text-locked excerpt highlight (owner 2027-01-01, from E38
+#: Render #3: E38_27 at 02:49 drew its gold box on blank whitespace --
+#: its hand-typed highlight y/h were copied from E38_24 after the crop
+#: moved). The mirror of layout.mjs EXCERPT_RAW_HIGHLIGHT_REFUSAL.
+EXCERPT_RAW_HIGHLIGHT_REFUSAL = "raw pixel highlight has no text lock"
+
+
+def excerpt_span(quote_text, sub):
+    """(start, end) of `sub` inside `quote_text`, whitespace runs
+    matched loosely and nothing else -- layout.mjs excerptSpan."""
+    parts = str(sub or "").split()
+    if not parts:
+        return None
+    m = _re.search(r"\s+".join(_re.escape(p) for p in parts),
+                   str(quote_text or ""))
+    return (m.start(), m.end()) if m else None
+
+
 def check_quote_excerpt(v, shots, ep_num, pool=None):
     """From E38 (amends S23's scan chip): a document QuoteCard shows
-    the quoted passage as a readable highlighted excerpt,
-    props.excerpt {crop, highlight, aspect} -- crop and highlight are
-    {x,y,w,h} fractions, aspect the crop's pixel width/height; the
-    legible minimum size is enforced by layout.mjs excerptGeometry.
+    the quoted passage as a readable excerpt, props.excerpt
+    {crop, aspect, text[, ocr]} -- crop is {x,y,w,h} fractions of the
+    scan, aspect the crop's pixel width/height. The highlight is
+    TEXT-LOCKED (owner 2027-01-01): `text` is the quoted substring,
+    verbatim inside props.quote.text, and the typeset quote marks
+    exactly that span; a box on the scan is derived by layout.mjs
+    from the scan's OCR word boxes (ocr.words [{text,x,y,w,h}]) and
+    never typed. A raw props.excerpt.highlight rectangle is refused.
     The tiny corner chip (props.scan_chip) is retired; the quote and
     the citation (credit) stay."""
     if not _delta_active(ep_num):
@@ -3812,8 +3874,8 @@ def check_quote_excerpt(v, shots, ep_num, pool=None):
         if props.get("scan_chip") is not None:
             v.add(f"{sid}: props.scan_chip is retired from Episode "
                   f"{E38_DELTA_FROM_EPISODE} -- show the quoted passage "
-                  f"as a readable highlighted excerpt (props.excerpt "
-                  f"{{crop, highlight, aspect}})")
+                  f"as a readable excerpt (props.excerpt "
+                  f"{{crop, aspect, text}})")
         if is_doc and ex is None:
             v.add(f"{sid}: document QuoteCard carries no props.excerpt -- "
                   f"the quoted passage is shown readable and highlighted, "
@@ -3821,31 +3883,181 @@ def check_quote_excerpt(v, shots, ep_num, pool=None):
         if ex is None:
             continue
         if not isinstance(ex, dict):
-            v.add(f"{sid}: props.excerpt must be {{crop, highlight, aspect}}")
+            v.add(f"{sid}: props.excerpt must be {{crop, aspect, text}}")
             continue
         if not s.get("asset"):
             v.add(f"{sid}: props.excerpt needs shot.asset (the document "
                   f"scan)")
-        for k in ("crop", "highlight"):
-            if not _frac_box_ok(ex.get(k)):
-                v.add(f"{sid}: props.excerpt.{k} must be {{x,y,w,h}} "
-                      f"fractions inside 0..1")
+        if not _frac_box_ok(ex.get("crop")):
+            v.add(f"{sid}: props.excerpt.crop must be {{x,y,w,h}} "
+                  f"fractions inside 0..1")
         a = ex.get("aspect")
         if not isinstance(a, (int, float)) or not 0.3 < a < 8:
             v.add(f"{sid}: props.excerpt.aspect (crop pixel width/height) "
                   f"must be a number in 0.3..8")
         q = props.get("quote")
-        if not (isinstance(q, dict) and str(q.get("text") or "").strip()):
+        qtext = q.get("text") if isinstance(q, dict) else None
+        if not str(qtext or "").strip():
             v.add(f"{sid}: an excerpt QuoteCard typesets the verbatim line "
                   f"in props.quote")
+        if "highlight" in ex:
+            v.add(f"{sid}: props.excerpt.highlight is refused -- "
+                  f"{EXCERPT_RAW_HIGHLIGHT_REFUSAL}: give "
+                  f"props.excerpt.text (the quoted substring) and, for a "
+                  f"box on the scan, its OCR words (props.excerpt.ocr."
+                  f"words); the box is derived, never typed")
+        t = ex.get("text")
+        if not (isinstance(t, str) and t.strip()):
+            v.add(f"{sid}: props.excerpt.text (the quoted substring, "
+                  f"verbatim) is required -- the highlight is locked to "
+                  f"text")
+        elif str(qtext or "").strip() and excerpt_span(qtext, t) is None:
+            v.add(f"{sid}: props.excerpt.text {t!r} is not a verbatim "
+                  f"substring of props.quote.text")
+        if "ocr" in ex:
+            words = (ex.get("ocr") or {}).get("words") \
+                if isinstance(ex.get("ocr"), dict) else None
+            if not isinstance(words, list) or not words or not all(
+                    isinstance(w, dict) and _frac_box_ok(w)
+                    and isinstance(w.get("text"), str)
+                    and w["text"].strip() for w in words):
+                v.add(f"{sid}: props.excerpt.ocr.words must be a non-empty "
+                      f"list of {{text, x, y, w, h}} (fractions of the "
+                      f"scan) -- the scan's OCR word layer")
         if not str(s.get("credit") or "").strip():
             v.add(f"{sid}: an excerpt QuoteCard keeps the document's "
                   f"citation as its credit")
 
 
+# --- 8 chart fatigue and filler guard (owner 2027-01-01, from the
+# E38 Render #3 review) ---
+#: The quantitative chart kinds the owner named -- Bar, Line, Slope,
+#: AreaCompare, Donut, Waffle -- mapped onto the template names that
+#: draw them (originals and successors alike). A NumberCard whose
+#: props.compare draws bars (mode 'bars') is a bar chart by what it
+#: paints. Waterfall/MoneyFlow/Timeline/HeroObject are flow, sequence
+#: and object devices, not one of the six named kinds.
+QUANT_CHART_KINDS = {
+    "Bar": frozenset({"BarChart"}),
+    "Line": frozenset({"LineChart", "AnimatedLineChart",
+                       "DualLineChart", "DualLineChart2"}),
+    "Slope": frozenset({"SlopeChart", "SlopeChart2"}),
+    "AreaCompare": frozenset({"AreaCompare"}),
+    "Donut": frozenset({"ShareDonut", "ShareDonut2"}),
+    "Waffle": frozenset({"UnitGrid", "UnitGrid2"}),
+}
+QUANT_CHART_TEMPLATES = frozenset().union(*QUANT_CHART_KINDS.values())
+#: At most this share of the episode's non-EndCard shots are
+#: quantitative charts, and never more than QUANT_CHART_MAX_RUN of
+#: them stand back to back.
+QUANT_CHART_MAX_SHARE_PCT = 25.0
+QUANT_CHART_MAX_RUN = 2
+WAFFLE_TEMPLATES = QUANT_CHART_KINDS["Waffle"]
+
+
+def quant_chart_kind(shot):
+    """The owner's chart kind a shot draws ('Bar', 'Line', ...), or
+    None when it is not a quantitative chart."""
+    tpl = shot.get("template")
+    for kind, names in QUANT_CHART_KINDS.items():
+        if tpl in names:
+            return kind
+    cmp_ = (shot.get("props") or {}).get("compare")
+    if tpl in NUMBERCARD_TEMPLATES and isinstance(cmp_, dict) \
+            and str(cmp_.get("mode") or "").lower() == "bars" \
+            and isinstance(cmp_.get("items"), list):
+        return "Bar"
+    return None
+
+
+def check_chart_fatigue(v, shots, ep_num):
+    """From E38: quantitative charts are at most 25% of the
+    non-EndCard shots and never more than 2 in a row."""
+    if not _delta_active(ep_num):
+        return
+    body = [s for s in shots if isinstance(s, dict)
+            and s.get("template") != "EndCard"]
+    if not body:
+        return
+    charts = [s for s in body if quant_chart_kind(s)]
+    pct = 100.0 * len(charts) / len(body)
+    if pct > QUANT_CHART_MAX_SHARE_PCT + 1e-9:
+        v.add(f"chart fatigue: {len(charts)} of {len(body)} non-EndCard "
+              f"shots ({pct:.1f}%) are quantitative charts (Bar/Line/"
+              f"Slope/AreaCompare/Donut/Waffle), over the "
+              f"{QUANT_CHART_MAX_SHARE_PCT:.0f}% cap -- keep the charts "
+              f"that carry the story's key figures and give the rest "
+              f"to archival, document, map or diagram shots")
+    run = []
+    for s in body + [None]:
+        if s is not None and quant_chart_kind(s):
+            run.append(s.get("shot_id"))
+            continue
+        if len(run) > QUANT_CHART_MAX_RUN:
+            v.add(f"chart fatigue: {len(run)} quantitative charts in a "
+                  f"row ({', '.join(map(str, run))}) -- never more than "
+                  f"{QUANT_CHART_MAX_RUN} consecutive chart shots")
+        run = []
+
+
+def check_chart_filler(v, shots, ep_num):
+    """From E38: chart filler refuses --
+      * an AreaCompare of exactly two items (1-vs-1: its before/after
+        pair, or an items list of two) -- two figures are a NumberCard
+        comparison, not two squares;
+      * a waffle (UnitGrid family) whose unit is not a percentage: a
+        grid of 100 cells whose printed values carry '%' is the only
+        waffle (months, people or coins counted as cells are refused).
+    Flat slope lines are check_slope_change's."""
+    if not _delta_active(ep_num):
+        return
+    for s in shots:
+        if not isinstance(s, dict):
+            continue
+        sid = s.get("shot_id")
+        tpl = s.get("template")
+        ch = (s.get("props") or {}).get("chart")
+        ch = ch if isinstance(ch, dict) else {}
+        if tpl == "AreaCompare":
+            items = ch.get("items")
+            n = len([i for i in items if isinstance(i, dict)]) \
+                if isinstance(items, list) else \
+                len([x for x in (ch.get("before"), ch.get("after"))
+                     if isinstance(x, dict)])
+            if n == 2:
+                v.add(f"{sid}: AreaCompare of exactly 2 items (1-vs-1) "
+                      f"is chart filler -- state the two figures on a "
+                      f"NumberCard comparison or in the narration")
+        if tpl in WAFFLE_TEMPLATES:
+            texts = [ch.get("valueText"), ch.get("countText")]
+            for st in ch.get("states") or []:
+                if isinstance(st, dict):
+                    texts += [st.get("valueText"), st.get("countText")]
+            texts = [t for t in texts if isinstance(t, str) and t.strip()]
+            unit = ch.get("unit")
+            bad = []
+            if ch.get("total") != 100:
+                bad.append(f"total {ch.get('total')!r} cells (a "
+                           f"percentage waffle is 100)")
+            if unit is not None and str(unit).strip() not in ("%", "percent"):
+                bad.append(f"unit {unit!r}")
+            if not texts or any("%" not in t for t in texts):
+                bad.append("printed value(s) "
+                           + ", ".join(repr(t) for t in texts if "%" not in t)
+                           + " not a percentage" if texts else
+                           "no printed percentage")
+            if bad:
+                v.add(f"{sid}: waffle unit is not a percentage ("
+                      + "; ".join(bad) + ") -- a waffle shows a share "
+                      f"of 100; count months, people or coins on a "
+                      f"NumberCard or a timeline")
+
+
 def check_e38_delta(v, shots, ep_num, cues=None, pool=None):
     check_tick_units(v, shots, ep_num)
     check_slope_change(v, shots, ep_num)
+    check_chart_fatigue(v, shots, ep_num)
+    check_chart_filler(v, shots, ep_num)
     check_duplicate_bars(v, shots, ep_num)
     check_copy_hygiene(v, shots, ep_num)
     check_archival_reuse(v, shots, ep_num, cues)
@@ -9180,8 +9392,21 @@ def _main_inner(v: Violations) -> int:
                 except ValueError:
                     _vo_chain = None
                 break
+        _vo_seam = None
+        _seam_seen = False
+        for _cand in (Path(args.shotlist).parent / "build"
+                      / "vo-seam.json",
+                      Path(args.shotlist).parent / "vo-seam.json"):
+            if _cand.exists():
+                _seam_seen = True
+                try:
+                    _vo_seam = json.loads(
+                        _cand.read_text(encoding="utf-8"))
+                except ValueError:
+                    _vo_seam = None
+                break
         check_voice_continuity(v, _ep_num, _voice_rows, _vo_chain,
-                               _vo_seen)
+                               _vo_seen, _vo_seam, _seam_seen)
         check_music_acts(v, shotlist, shots, _ep_num)
         check_sfx_policy(v, shots, _ep_num)
         # Alignment for the owner-viewing sync gates:

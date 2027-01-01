@@ -94,6 +94,7 @@ def validate_tts_config(cfg):
     limit=cfg.get('max_characters_per_request')
     if not isinstance(limit,int) or isinstance(limit,bool) or limit<1:raise Blocked('Explicit TTS request text limit required')
     if 'style' in cfg and not isinstance(cfg['style'],str):raise Blocked('TTS style must be separate text metadata')
+    if 'seed' in cfg and (not isinstance(cfg['seed'],int) or isinstance(cfg['seed'],bool) or not 0<=cfg['seed']<2**31):raise Blocked('TTS decoding seed must be an integer in 0..2^31-1')
 
 def gemini_tts(text,cfg,key,send=request):
     validate_tts_config(cfg)
@@ -103,6 +104,11 @@ def gemini_tts(text,cfg,key,send=request):
     payload={'model':cfg['model'],'input':[{'type':'user_input','content':[content]}],
              'response_format':{'type':'audio','mime_type':'audio/wav'},
              'generation_config':{'speech_config':[{'voice':cfg['voice']}]}}
+    # One decoding seed per episode (owner 2027-01-01, E38 04:59 seam
+    # shift): the two narration parts are separate stateless requests;
+    # without a seed each re-samples its performance. Interactions API
+    # GenerationConfig.seed: 'Seed used in decoding for reproducibility'.
+    if 'seed' in cfg:payload['generation_config']['seed']=cfg['seed']
     raw=send('https://generativelanguage.googleapis.com/v1beta/interactions',{'x-goog-api-key':key,'Content-Type':'application/json'},canonical(payload))
     try:
         doc=json.loads(raw);parts=[c for step in doc['steps'] if step.get('type')=='model_output' for c in step.get('content',[]) if c.get('type')=='audio']

@@ -17,7 +17,8 @@ what it promises and only that.
               no asset_sync, or words not spoken in its cue, refuses.
   7 EXCERPT   a scan chip / a document QuoteCard with no excerpt
               refuses from E38; layout draws a legible excerpt (panel
-              >= 40% of the width, highlighted line >= 30 px @1080),
+              >= 40% of the width, OCR-derived highlighted line >= 30 px
+              @1080),
               throws on an illegible crop and on chip+excerpt, keeps
               the credit; spec parity classifies excerpt/scan_chip.
   Era: the same defects at Episode 37 produce no finding.
@@ -288,9 +289,18 @@ check("archival: Episode 37 is never re-judged",
 # ---------------------------------------------------------- 7 EXCERPT
 POOL = {"assets": {"doc1": {"file": "memo.jpg",
                              "content_class": "document"}}}
+# Text-locked since 2027-01-01 (e38_render3_fixes_tests.py covers the
+# lock itself): the quoted substring plus the scan's OCR words; the box
+# is derived from the words, never typed.
 EXC = {"crop": {"x": 0.05, "y": 0.30, "w": 0.90, "h": 0.22},
-       "highlight": {"x": 0.04, "y": 0.40, "w": 0.92, "h": 0.22},
-       "aspect": 3.2}
+       "aspect": 3.2, "text": "customer funds",
+       "ocr": {"words": [
+           {"text": "We", "x": 0.10, "y": 0.38, "w": 0.06, "h": 0.05},
+           {"text": "do", "x": 0.17, "y": 0.38, "w": 0.05, "h": 0.05},
+           {"text": "not", "x": 0.23, "y": 0.38, "w": 0.07, "h": 0.05},
+           {"text": "hold", "x": 0.31, "y": 0.38, "w": 0.09, "h": 0.05},
+           {"text": "customer", "x": 0.41, "y": 0.38, "w": 0.17, "h": 0.05},
+           {"text": "funds.", "x": 0.59, "y": 0.38, "w": 0.12, "h": 0.05}]}}
 
 
 def qcard(i, **props):
@@ -353,7 +363,7 @@ try {{
 }} catch (e) {{ out.err = e.message; }}
 const tall = structuredClone(q); tall.props.excerpt.aspect = 0.8;
 try {{ m.layoutShot(tall, env); out.tall = 'no throw'; }} catch (e) {{ out.tall = e.message; }}
-const thin = structuredClone(q); thin.props.excerpt.highlight.h = 0.05;
+const thin = structuredClone(q); for (const w of thin.props.excerpt.ocr.words) w.h = 0.01;
 try {{ m.layoutShot(thin, env); out.thin = 'no throw'; }} catch (e) {{ out.thin = e.message; }}
 const both = structuredClone(q); both.props.scan_chip = true;
 try {{ m.layoutShot(both, env); out.both = 'no throw'; }} catch (e) {{ out.both = e.message; }}

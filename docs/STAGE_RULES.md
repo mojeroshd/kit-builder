@@ -234,11 +234,15 @@ do not touch the music balance.
   document quotes use the positive format of docs/RULES.md S23 — the
   verbatim line typeset large in code (`props.quote`, the X5/X7
   proof-checked passage) on a QuoteCard with `props.excerpt`
-  {crop, highlight, aspect} (E38 delta, owner 2026-12-31: replaces
+  {crop, aspect, text[, ocr]} (E38 delta, owner 2026-12-31: replaces
   the retired `props.scan_chip`), whose `shot.asset` is the
-  content_class `document` scan shown as a readable highlighted
-  excerpt (layout `excerptGeometry`: panel >= 40% of the frame width,
-  highlighted line >= 30 px at 1080), with its credit as the citation; no
+  content_class `document` scan shown as a readable excerpt (layout
+  `excerptGeometry`: panel >= 40% of the frame width), with its credit
+  as the citation; the highlight is text-locked (owner 2027-01-01):
+  `text` is the quoted substring, verbatim in `props.quote`, marked in
+  the typeset quote; a box on the scan is derived from the OCR words
+  (`ocr.words`) that spell it exactly once inside the crop (>= 30 px at
+  1080), none without OCR; a raw `props.excerpt.highlight` refuses; no
   DocPage, and a document-class asset on any other template blocks;
   pacing — at most 6.0 s between consecutive visual events over the
   film body (a visual event is a shot start, the EndCard's start
@@ -269,7 +273,10 @@ do not touch the music balance.
   id, model, style, settings for every segment; voice_hygiene
   `voice_lock`, voice_dispatch refuses a varying plan), the packet
   carries build/vo-chain.json proving the one EQ/room-tone chain and
-  the channel loudness target over the whole VO, the shotlist
+  the channel loudness target over the whole VO and (owner
+  2027-01-01) build/vo-seam.json, a PASS `voice_hygiene.py seam`
+  record whose two part hashes are journal OK rows generated with
+  the one episode seed (voice_dispatch `spec.seed`), the shotlist
   declares `music_acts` (3-4 acts: hook, build, optional tension,
   breath under casualties/closing; music_bed.validate_acts) and any
   effect is a declared subtle motivated `sfx` (ui/scene, inside the
@@ -296,23 +303,28 @@ do not touch the music balance.
   the last word (absent, or its final token untimed) is INCOMPLETE,
   never a pass.
 
-Data-to-template map — which data goes to which template:
+Data-to-template map — which data goes to which template. Chart
+fatigue (owner 2027-01-01, from Episode 38, `check_chart_fatigue`):
+the quantitative charts — Bar (BarChart, a bar-mode NumberCard
+compare), Line, Slope, AreaCompare, Donut, Waffle — are at most 25% of
+the non-EndCard shots and never more than 2 in a row; give the rest of
+the lines to archival, document, map or diagram shots.
 
 | Data the line carries | Template |
 |---|---|
 | one series over time | AnimatedLineChart (drawn on its spoken beats) or LineChart |
 | two series diverging or converging | DualLineChart2 |
-| before and after per named item | SlopeChart2 |
+| before and after per named item, every item changing (from Episode 38 a flat line refuses) | SlopeChart2 |
 | shares of one whole | ShareDonut2 |
-| an x-of-100 proportion in units | UnitGrid2 |
+| an x-of-100 proportion, printed as a percentage (from Episode 38 a waffle counting months, people or coins refuses) | UnitGrid2 |
 | money moving between named parties | MoneyFlow2 |
 | who paid, who profited, who bore the cost — the episode's running account | HeroObject `ledger` (one `ledger_id`, cumulative `stage`s) |
 | a total built up or drawn down step by step | WaterfallChart2 |
 | how a period or total splits over time | TimeBreakdown2 |
-| two magnitudes compared as areas | AreaCompare |
+| magnitudes compared as areas (from Episode 38 never exactly two: a 1-vs-1 pair is a NumberCard2 comparison) | AreaCompare |
 | dated events in sequence | TimelineChart2 |
 | one headline figure counting against a comparison anchor | NumberCard2 (NumberCard for a static figure) |
-| a document is the evidence | QuoteCard with `props.excerpt` (verbatim line typeset, the quoted passage as a readable highlighted excerpt; DocPage only before Episode 38) |
+| a document is the evidence | QuoteCard with `props.excerpt` (verbatim line typeset, the quoted passage as a readable excerpt, highlight locked to `excerpt.text`; DocPage only before Episode 38) |
 | verbatim words are the evidence | QuoteCard (document words: `props.excerpt`) |
 | geography, a route or a region | MapShot |
 | a claim with no number, place or document (only with a qualifying event) | KineticStatement |
