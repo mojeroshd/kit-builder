@@ -8,20 +8,32 @@
     the palette values are unchanged; no component file types a colour;
   * the contract reads the safe margin from limits.json (64 px) and
     fixes 1920x1080 @ 30 fps;
-  * no storytelling id is a templates.tsx TEMPLATES name or in any
-    validator allowlist, the frozen sync does not vendor the folder,
-    and from Episode 38 the validator refuses a storytelling id used
-    as a shotlist template (untyped) — cadence is unchanged.
+  * no standalone storytelling id (components.ts) is a templates.tsx
+    TEMPLATES name or in any validator allowlist, and from Episode 38
+    the validator refuses one used as a shotlist template (untyped) —
+    cadence is unchanged;
+  * the registered shot templates (owner 2027-01-01: DossierCastGrid,
+    PrimaryArtifactCard) are the only storytelling files templates.tsx
+    imports (by file, never the index), are TEMPLATES names typed
+    non-photo in the validator, and stay out of components.ts;
+  * the frozen sync vendors the folder (recursive copy of src/), so the
+    host bundle resolves those imports.
 """
 import json
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SRC = ROOT / "src"
 REG = SRC / "templates" / "storytelling"
+# Registered shot templates (owner order 2027-01-01): admitted through
+# layout/contracts/limits/goldens/edge grid/validator, so they are
+# TEMPLATES names, not standalone components.ts entries.
+REGISTERED = ("DossierCastGrid", "PrimaryArtifactCard")
 sys.path.insert(0, str(HERE))
 import validate_shotlist as vs  # noqa: E402
 
@@ -50,9 +62,11 @@ for ln in lines:
         ids.append(m.group(1))
 check("components.ts: one `export { entry as X } from './X';` line each",
       not bad and ids, bad)
-files = sorted(p.stem for p in REG.glob("*.tsx"))
-check("components.ts lists every component file and only those",
-      sorted(ids) == files, (ids, files))
+files = sorted(p.stem for p in REG.glob("*.tsx") if p.stem not in REGISTERED)
+check("components.ts lists every standalone component file and only "
+      "those", sorted(ids) == files, (ids, files))
+check("registered shot templates are not components.ts entries",
+      not set(ids) & set(REGISTERED), ids)
 for i in ids:
     body = (REG / f"{i}.tsx").read_text()
     check(f"{i}: exports `entry` with id {i!r} and status 'unregistered'",
@@ -94,14 +108,30 @@ allow = (set(vs.CHART_TEMPLATES) | set(vs.VISUAL_PHOTO_TEMPLATES)
 for i in ids:
     check(f"{i}: not a TEMPLATES name and in no validator allowlist",
           i not in registered and i not in allow)
-check("index.ts is not imported by templates.tsx or index.ts (not rendered)",
-      "storytelling" not in tpl
-      and "storytelling" not in (SRC / "index.ts").read_text())
-vendored = [p.name for p in sorted(SRC.iterdir()) if p.is_file()]
-check("the frozen sync (top-level src files only) does not vendor the "
-      "registry", "templates" not in vendored and all(
-          not n.endswith(".tsx") or n == "templates.tsx" for n in vendored),
-      vendored)
+st_imports = sorted(re.findall(r"from '\./templates/storytelling([^']*)'", tpl))
+check("templates.tsx imports only the registered shot templates, by file "
+      "(never the registry index)",
+      st_imports == sorted(f"/{n}" for n in REGISTERED), st_imports)
+check("src/index.ts does not import the storytelling registry",
+      "storytelling" not in (SRC / "index.ts").read_text())
+for n in REGISTERED:
+    check(f"{n}: a TEMPLATES name, typed non-photo in the validator",
+          n in registered and n in vs.VISUAL_NONPHOTO_TEMPLATES
+          and n in vs.STORY_TEMPLATES and (REG / f"{n}.tsx").is_file())
+with tempfile.TemporaryDirectory() as td:
+    r = subprocess.run([sys.executable, str(HERE / "sync_library.py"), td,
+                        str(ROOT.parents[1])], capture_output=True, text=True)
+    dest = Path(td) / "src" / "frozen"
+    sync = json.loads((dest / "SYNC.json").read_text()) \
+        if r.returncode == 0 else {"files": {}}
+    want = ["templates.tsx", "layout.mjs",
+            "templates/storytelling/story-geometry.mjs",
+            "templates/storytelling/index.ts"] + [
+        f"templates/storytelling/{n}.tsx" for n in REGISTERED]
+    check("the frozen sync vendors src/ recursively (registry included)",
+          r.returncode == 0 and all(w in sync["files"]
+                                    and (dest / w).is_file() for w in want),
+          r.stdout[-300:] + r.stderr[-300:])
 for i in ids:
     v = vs.Violations()
     vs.check_visual_allowlist(v, [{"shot_id": "E38_01", "template": i,

@@ -63,6 +63,17 @@ appearance raises `stage`, carries every earlier entry
 Amounts are claim-bound or `unknown`. Shape: docs/SCENE-AS-EVENT.md
 (Hero Object template).
 
+## Storytelling cards (owner 2027-01-01)
+A people / cast breakdown is a `DossierCastGrid` (2-5 named people:
+role, one key fact, optional status badge and archival portrait — a
+monogram stands in when none is pooled; spotlight each person on the
+beat the line names them). A tweet, email, headline or court /
+engineering filing shown as the evidence is a `PrimaryArtifactCard`
+with the artifact's exact words and the spoken phrase highlighted
+(the phrase must occur in the text; crimson for the damning line).
+Neither takes a shot asset or credit: the source line is
+`props.source` (docs/SCENE-AS-EVENT.md "Storytelling templates").
+
 ## Gate (deliberate violation must block)
 Director checklist in production line: chapters declared, seam beat
 present, hero holds listed, transition vocabulary respected,

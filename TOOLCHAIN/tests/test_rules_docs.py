@@ -405,6 +405,12 @@ SUPERSEDED_PHRASES = (
     # production line said "query-first" while RULES K24 says
     # story-first; one rule now, the query-led wording is gone.
     'query-first title',
+    # Storytelling shot templates (owner 2027-01-01): the registry
+    # README's "not a shotlist template / sync does not vendor the
+    # folder" wording is replaced (two registered shot templates;
+    # sync_library vendors src/ recursively).
+    'Not a shotlist template (yet)',
+    'which vendors only the top level of `src/`',
 )
 
 # Named-route mandates banned from the skills archive too

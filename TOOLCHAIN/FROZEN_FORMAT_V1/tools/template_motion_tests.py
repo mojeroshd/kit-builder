@@ -5,7 +5,7 @@ sidelined, and slideshow cannot pass as motion (owner orders
 
 Inventory half: contracts.json, templates.tsx TEMPLATES and the
 docs/SCENE-AS-EVENT.md inventory table name exactly the same
-30 templates; classification is 21 kept (12 originals + 9
+32 templates; classification is 23 kept (14 originals + 9
 successors), 1 banned (BarChart, E13+), 8 superseded (E14+);
 every kept template lays out a real golden sample through
 src/layout.mjs (successors under their own name on their
@@ -90,8 +90,8 @@ check("inventory: contracts == templates.tsx == selection table",
       f"doc-extra={sorted(set(doc_names) - contract_names)}")
 kept = {n for n, c in classes.items()
         if c.startswith(("kept-", "successor-"))}
-check("inventory: 30 total = 21 kept + 1 banned + 8 superseded",
-      len(classes) == 30 and len(kept) == 21
+check("inventory: 32 total = 23 kept + 1 banned + 8 superseded",
+      len(classes) == 32 and len(kept) == 23
       and classes.get("BarChart") == "banned"
       and sum(c == "superseded" for c in classes.values()) == 8
       and {n for n, c in classes.items() if c == "superseded"}
@@ -155,8 +155,8 @@ else:
 for res in laid:
     check(f"sample lays out: {res['template']}",
           res["ok"] and res["elements"] > 0, str(res))
-check("samples: every kept template laid out (21 of 21)",
-      len(laid) == 21 and all(x["ok"] for x in laid),
+check("samples: every kept template laid out (23 of 23)",
+      len(laid) == 23 and all(x["ok"] for x in laid),
       f"{sum(x['ok'] for x in laid)} of {len(laid)}")
 
 # ------------------------------------------------------------- motion
