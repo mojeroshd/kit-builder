@@ -41,6 +41,8 @@ Usage:
 The spec is the runtime scripts' spec.json shape:
 {"model": ..., "voice": ..., "max_characters_per_request": N,
  "seed": <int, one decoding seed for every part of the episode>,
+ "temperature": <number 0..2, one sampling temperature for every part;
+                 required from TEMPERATURE_REQUIRED_FROM_EPISODE>,
  "parts": [{"part": 1, "delivery": <text>, "chars": N,
             "words": N, "style": ...}]}
 The provider key is read from the GEMINI_API_KEY environment
@@ -277,6 +279,45 @@ def seed_refusal_or_value(spec, rows):
     return seed
 
 
+#: Temperature lock (owner 2027-01-01): required in the plan from this
+#: episode. E38 was planned and is rebuilding on e15aaf74 without one, so
+#: it stays valid; a plan that names a temperature is honoured at once.
+TEMPERATURE_REQUIRED_FROM_EPISODE = 39
+
+
+def temperature_refusal_or_value(spec, rows):
+    """One sampling temperature per episode, sent with the seed on every
+    part. Returns the temperature (or None for a pre-E39 plan without
+    one) or raises DispatchRefused: a non-number or out-of-range value,
+    a missing value from TEMPERATURE_REQUIRED_FROM_EPISODE, or a journal
+    row of this episode dispatched at a different temperature."""
+    temp = spec.get('temperature')
+    ep = spec.get('episode') or spec.get('episode_number')
+    if temp is None:
+        if isinstance(ep, int) and not isinstance(ep, bool) \
+                and ep >= TEMPERATURE_REQUIRED_FROM_EPISODE:
+            raise DispatchRefused(
+                'the plan carries no sampling temperature (spec.'
+                'temperature, a number in 0..2) -- from Episode %d both '
+                'parts are generated at one locked temperature'
+                % TEMPERATURE_REQUIRED_FROM_EPISODE)
+    elif not isinstance(temp, (int, float)) or isinstance(temp, bool) \
+            or not 0 <= temp <= 2:
+        raise DispatchRefused(
+            'spec.temperature must be a number in 0..2, got %r' % (temp,))
+    other = sorted({r.get('temperature') for r in rows
+                    if r.get('status') in ('DISPATCH', 'OK')
+                    and 'temperature' in r
+                    and r.get('temperature') != temp}, key=str)
+    if other:
+        raise DispatchRefused(
+            'the journal already holds parts generated at temperature(s) '
+            + ', '.join(map(str, other)) + ' -- one sampling session per '
+            'episode; regenerate both parts in a fresh voice work '
+            'directory')
+    return temp
+
+
 def dispatch(work, spec, part, take, key_label='unknown',
              send=None, dry_run=False, environ=None):
     """Dispatch one take of one part of the narration plan.
@@ -302,6 +343,10 @@ def dispatch(work, spec, part, take, key_label='unknown',
     if locked is not None:
         raise DispatchRefused(locked)
     seed = seed_refusal_or_value(spec, rows)
+    temp = temperature_refusal_or_value(spec, rows)
+    session = {'seed': seed}
+    if temp is not None:
+        session['temperature'] = temp
     text, delivery = delivery_for_tts(work, spec, p)
     if dry_run:
         return {'status': 'DRY_RUN', 'part': part, 'take': take,
@@ -312,7 +357,7 @@ def dispatch(work, spec, part, take, key_label='unknown',
            'api_key_env': 'GEMINI_API_KEY',
            'max_characters_per_request':
                spec['max_characters_per_request'],
-           'style': p['style'], 'seed': seed}
+           'style': p['style'], **session}
     if send is None:
         key = environ['GEMINI_API_KEY'].strip()
         send = providers.gemini_tts
@@ -324,7 +369,7 @@ def dispatch(work, spec, part, take, key_label='unknown',
                 'status': 'DISPATCH', 'spec_sha256': spec_sha,
                 'chars': p['chars'], 'words': p['words'],
                 'model': spec['model'], 'voice': spec['voice'],
-                'style': p['style'], 'seed': seed, **delivery})
+                'style': p['style'], **session, **delivery})
     try:
         data = send(text, cfg, key)
     except Exception as exc:  # one attempt; no retry
@@ -343,7 +388,7 @@ def dispatch(work, spec, part, take, key_label='unknown',
     _log(work, {'part': part, 'take': take, 'key': key_label,
                 'status': 'OK', 'model': spec['model'],
                 'voice': spec['voice'], 'style': p['style'],
-                'seed': seed,
+                **session,
                 'bytes': len(data),
                 'sha256': sha(data),
                 'duration_s': round(dur, 2)})
