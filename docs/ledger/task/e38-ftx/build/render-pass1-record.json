@@ -1,0 +1,38 @@
+{
+ "run": 53169428182,
+ "resolution": "540p",
+ "fix_commit": "e2ecb7d8",
+ "inputs_tag": "e38-pass1-inputs-e2ecb7d8",
+ "inputs_sha256": "a25a9c3cc7b1283c455500ebfbe84158b6c49ba18ec9a2a88a6fb4224810fb02",
+ "duration_s": 587.413,
+ "split_s": 293.71,
+ "film": {
+  "path": "runtime/e38/render/e38-pass1-540p.mp4",
+  "sha256": "09f1248a2f826e5a5a0903a5781752c239ecb65aac65957f708c091c1a61f2fb",
+  "bytes": 753069881,
+  "width": 960,
+  "height": 540,
+  "fps": 30,
+  "frames": 17622
+ },
+ "halves_small": {
+  "half1": {
+   "path": "runtime/e38/render/halves-small-pass1/e38-pass1-half1-480p.mp4",
+   "sha256": "eea14497ed9f11ecc2f38ed0c9dad96fb2bbb7361c1b5fd2e8cac05a61318b61",
+   "duration_s": 293.733,
+   "bytes": 10386491
+  },
+  "half2": {
+   "path": "runtime/e38/render/halves-small-pass1/e38-pass1-half2-480p.mp4",
+   "sha256": "ec7df225a8c39876aad35fe4db4f0c0f7e050b599669490b26a25f9ee1c82595",
+   "duration_s": 293.703,
+   "bytes": 9994157,
+   "offset_s": 293.71
+  }
+ },
+ "chunks": 21,
+ "validator": "PASS 108 shots 96 cues 18 assets (incl vo-seam seed 8888 PASS)",
+ "preflight": "PASS exit 0 (advisory spec_parity 7 MoneyFlow caption divergences; window_gates_advisory plate_lead/first_reveal)",
+ "join_gate": "FAIL final_gates:final (advisory small_speaker_check=FAIL, unexpected_text_scan=INCOMPLETE); final-film-540p-draft artifact downloaded, sha matches draft.json",
+ "note": "STOP before Neon QA and before upload/scheduling, per assignment. Pass 1 only, no Render #2."
+}
