@@ -9797,7 +9797,7 @@ def _d6_register_waiver(entry, receipt, record_path,
 
 
 def _d6_waive_staleness(blocked, entry, preflight,
-                        record_path, episode):
+                        record_path, episode, today=None):
     """Apply the W7 register path to the surviving BLOCKED
     (key, message) pairs: only the bound staleness findings
     — stale_tool naming one of the three bound tool files
@@ -9824,7 +9824,7 @@ def _d6_waive_staleness(blocked, entry, preflight,
     if not any(_is_target(p) for p in blocked):
         return blocked, None
     found = _d6_register_waiver(entry, receipt, record_path,
-                                episode=episode)
+                                episode=episode, today=today)
     if found is None:
         return blocked, None
     row, _match = found

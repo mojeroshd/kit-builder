@@ -23,7 +23,7 @@ import { defaultDrift, driftTable, lerp, springAt, springProgress, springTable }
 // Scene-as-event helpers (motion prototype): used only when a shot
 // carries an event prop; absent, none of these paths runs.
 import { ICONS, cameraPathAt, parallaxLayer, transitionStyles } from './events.mjs';
-import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED } from './theme';
+import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED, POLARITY_COLOR } from './theme';
 // @remotion/layout-utils is vendored with the library (vendor/@remotion/
 // layout-utils) and copied into the host project's node_modules by the
 // pilot prep step; see docs/FROZEN_FORMAT_V1.md.
@@ -1757,7 +1757,7 @@ const IconEl: React.FC<{ el: any }> = ({ el }) => {
           <g key={i}>
             <path d={d} fill="none" stroke="rgba(13,11,8,0.85)" strokeWidth={(el.stroke * 2.4) * k} strokeLinecap="round" strokeLinejoin="round"
               pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
-            <path d={d} fill="none" stroke={GOLD} strokeWidth={el.stroke * k} strokeLinecap="round" strokeLinejoin="round"
+            <path d={d} fill="none" stroke={(el.polarity && POLARITY_COLOR[el.polarity]) || GOLD} strokeWidth={el.stroke * k} strokeLinecap="round" strokeLinejoin="round"
               pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
           </g>
         );

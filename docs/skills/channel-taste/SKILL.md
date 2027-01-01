@@ -233,11 +233,15 @@ no signage, no small background details, no crowds.
 
 Included because a "visual" delivery is judged with sound on:
 
-- [ ] Is the sound **narration + the approved music recipe only**?
+- [ ] Is the sound **one locked narrator voice + the approved music
+      recipe in its acts** (hook, build, tension, breath), with at most
+      a few subtle motivated UI/scene effects?
 - [ ] Does the **music bed cover the whole film** (owner rule 2026-12-10,
       from E18)? When a track ends, the next rotation track is placed on the
       timeline — no silent tail.
-- [ ] Is there **no sound effect** anywhere in the sample? SFX are removed.
+- [ ] Is every sound effect a **subtle motivated UI/scene effect** on a
+      visible event, with no cut, chapter or transition sound (slap,
+      shutter, whoosh, impact, riser)?
 - [ ] Is the **horn motif absent**? It is banned forever, not merely unused.
 
 ## Verification

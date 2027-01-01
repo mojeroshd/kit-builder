@@ -5196,10 +5196,16 @@ class D6StalenessWaiver(unittest.TestCase):
                  'changed since the preflight ran — the receipt '
                  'is stale')]
 
-    def waive_blocked(self, blocked):
+    def waive_blocked(self, blocked, today=None):
+        # Date-bomb repair (2026-12-31): pin the class's
+        # today like waive() does; the unpinned call used
+        # date.today() and died once the runner's UTC date
+        # passed EXPIRES.
+        import datetime
         return E._d6_waive_staleness(
             blocked, self.entry, {'receipt': self.receipt},
-            self.record_path, 'fx-ep')
+            self.record_path, 'fx-ep',
+            today=today or datetime.date(2026, 12, 3))
 
     # -- positive ---------------------------------------------------
     def test_full_binding_waives(self):

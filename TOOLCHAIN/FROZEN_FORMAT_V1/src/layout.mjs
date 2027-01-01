@@ -4287,6 +4287,18 @@ function heroDiagramElements(shot, ctx, elements) {
     if (nd.icon !== undefined && !ICONS[nd.icon]) {
       throw new LimitError(`${shot.shot_id}: diagram node ${i} icon ${JSON.stringify(nd.icon)} is not in the built-in set (${ICON_NAMES.join(', ')})`);
     }
+    // Broadcast standard (owner 2026-12-31): status polarity. A
+    // positive node carries the check mark, a negative node the
+    // cross; the marks are drawn in the polarity colour.
+    if (nd.polarity !== undefined) {
+      if (!['positive', 'negative', 'neutral'].includes(nd.polarity)) {
+        throw new LimitError(`${shot.shot_id}: diagram node ${i} polarity ${JSON.stringify(nd.polarity)} is not positive/negative/neutral`);
+      }
+      const want = { positive: 'check', negative: 'cross' }[nd.polarity];
+      if (want && nd.icon !== want) {
+        throw new LimitError(`${shot.shot_id}: diagram node ${i} is ${nd.polarity} and carries the ${want} mark (icon ${JSON.stringify(nd.icon)})`);
+      }
+    }
     const hasValue = nd.value !== undefined || nd.valueText !== undefined;
     if (hasValue) {
       if (!(typeof nd.value === 'number' && Number.isFinite(nd.value)) || typeof nd.valueText !== 'string') {
@@ -4519,6 +4531,7 @@ function heroDiagramElements(shot, ctx, elements) {
         elements.push({
           id: `${nodeId(i)}-icon`, shot_id: shot.shot_id, kind: 'icon',
           name: nd.icon, plate: false, parent: nodeId(i),
+          ...(nd.polarity ? { polarity: nd.polarity } : {}),
           bbox: {
             x: round2(box.x + (box.w - iconSize) / 2), y: round2(y),
             w: round2(iconSize), h: round2(iconSize),

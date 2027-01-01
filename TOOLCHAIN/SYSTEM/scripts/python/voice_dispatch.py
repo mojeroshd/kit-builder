@@ -223,6 +223,31 @@ def delivery_for_tts(work, spec, p):
         'spoken_readings': len(out['readings'])}
 
 
+def voice_lock_refusal(spec, rows, p):
+    """Broadcast standard (owner 2026-12-31): one locked voice
+    session. Every planned part and every segment already
+    synthesized for this episode carries the same model, voice id
+    and style as the part about to be dispatched; a plan that
+    varies the voice between parts, or a journal holding another
+    voice, refuses before anything is journaled or sent."""
+    import voice_hygiene
+    planned = [{'model': spec.get('model'), 'voice': spec.get('voice'),
+                'style': x.get('style'), 'part': x.get('part')}
+               for x in [p] + [x for x in spec.get('parts', [])
+                               if x is not p]]
+    history = [{'model': r.get('model'), 'voice': r.get('voice'),
+                'style': r.get('style'), 'part': r.get('part'),
+                'take': r.get('take'), 'status': r.get('status')}
+               for r in rows
+               if r.get('status') in voice_hygiene.VOICE_LOCK_STATUSES]
+    verdict = voice_hygiene.voice_lock(planned + history)
+    if verdict['verdict'] != 'PASS':
+        return ('one locked voice session: ' + '; '.join(
+            verdict['problems'][:4]) + ' -- every segment of the '
+            'episode voiceover uses the same model, voice id and style')
+    return None
+
+
 def dispatch(work, spec, part, take, key_label='unknown',
              send=None, dry_run=False, environ=None):
     """Dispatch one take of one part of the narration plan.
@@ -244,6 +269,9 @@ def dispatch(work, spec, part, take, key_label='unknown',
     if p is None:
         raise DispatchRefused(
             'the plan holds no part ' + str(part))
+    locked = voice_lock_refusal(spec, rows, p)
+    if locked is not None:
+        raise DispatchRefused(locked)
     text, delivery = delivery_for_tts(work, spec, p)
     if dry_run:
         return {'status': 'DRY_RUN', 'part': part, 'take': take,
@@ -283,7 +311,9 @@ def dispatch(work, spec, part, take, key_label='unknown',
     with wave.open(io.BytesIO(data), 'rb') as r:
         dur = r.getnframes() / r.getframerate()
     _log(work, {'part': part, 'take': take, 'key': key_label,
-                'status': 'OK', 'bytes': len(data),
+                'status': 'OK', 'model': spec['model'],
+                'voice': spec['voice'], 'style': p['style'],
+                'bytes': len(data),
                 'sha256': sha(data),
                 'duration_s': round(dur, 2)})
     return {'status': 'OK', 'part': part, 'take': take,

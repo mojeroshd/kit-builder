@@ -12375,6 +12375,46 @@
    "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
   },
   {
+   "id": "test_tts_delivery.BroadcastNormalization.test_slash_pair_spoken_in_hyphen_form",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Broadcast standard (owner 2026-12-31): TTS slash-pair and technical-abbreviation normalization",
+   "profile": "default_acceptance",
+   "profile_reason": "Broadcast standard audio continuity; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.BroadcastNormalization.test_slash_date_with_year_is_not_a_pair",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Broadcast standard (owner 2026-12-31): TTS slash-pair and technical-abbreviation normalization",
+   "profile": "default_acceptance",
+   "profile_reason": "Broadcast standard audio continuity; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.BroadcastNormalization.test_abbreviations_expand_case_sensitively",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Broadcast standard (owner 2026-12-31): TTS slash-pair and technical-abbreviation normalization",
+   "profile": "default_acceptance",
+   "profile_reason": "Broadcast standard audio continuity; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.BroadcastNormalization.test_abbreviation_table_is_maintained_in_aliases_file",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Broadcast standard (owner 2026-12-31): TTS slash-pair and technical-abbreviation normalization",
+   "profile": "default_acceptance",
+   "profile_reason": "Broadcast standard audio continuity; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_tts_delivery.BroadcastNormalization.test_compare_side_reads_the_same_forms",
+   "path": "tests/test_tts_delivery.py",
+   "status": "active",
+   "reason": "Broadcast standard (owner 2026-12-31): TTS slash-pair and technical-abbreviation normalization",
+   "profile": "default_acceptance",
+   "profile_reason": "Broadcast standard audio continuity; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
    "id": "test_voice_hygiene.LeadingLeak.test_clean_take_is_untouched",
    "path": "tests/test_voice_hygiene.py",
    "status": "active",
@@ -12477,6 +12517,38 @@
    "reason": "Phase 2 section 5: post-TTS hygiene - leading prompt-leak trim from ASR words, trailing DC/clipping strip, advisory Part 1/Part 2 speaking-rate parity",
    "profile": "default_acceptance",
    "profile_reason": "Phase 2 section 5 audio hygiene; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.VoiceLockAndChain.test_same_voice_passes",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Broadcast standard (owner 2026-12-31): one locked voice session and one VO chain over the whole voiceover",
+   "profile": "default_acceptance",
+   "profile_reason": "Broadcast standard audio continuity; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.VoiceLockAndChain.test_other_voice_or_model_fails",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Broadcast standard (owner 2026-12-31): one locked voice session and one VO chain over the whole voiceover",
+   "profile": "default_acceptance",
+   "profile_reason": "Broadcast standard audio continuity; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.VoiceLockAndChain.test_lock_cli_exit_code",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Broadcast standard (owner 2026-12-31): one locked voice session and one VO chain over the whole voiceover",
+   "profile": "default_acceptance",
+   "profile_reason": "Broadcast standard audio continuity; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
+  },
+  {
+   "id": "test_voice_hygiene.VoiceLockAndChain.test_vo_chain_record_rules",
+   "path": "tests/test_voice_hygiene.py",
+   "status": "active",
+   "reason": "Broadcast standard (owner 2026-12-31): one locked voice session and one VO chain over the whole voiceover",
+   "profile": "default_acceptance",
+   "profile_reason": "Broadcast standard audio continuity; default acceptance so CI runs it (pinned in front_acceptance.ACCEPTED)."
   },
   {
    "id": "test_pronounceability_lint.LintPreDispatch.test_seven_digit_figure_is_high_severity",

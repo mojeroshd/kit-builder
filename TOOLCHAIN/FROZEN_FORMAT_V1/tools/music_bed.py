@@ -48,6 +48,17 @@ fades out over 2.75 s; those windows are recorded on the
 bed record and excluded from the level and balance
 measurements (see build_bed).
 
+Music in acts (broadcast standard, owner 2026-12-31, from the
+episode music_acts reads): the bed is shaped into 3-4 acts in
+fixed order -- `hook`, the analytical `build`, optional
+pre-failure `tension`, and a deliberate low or silent `breath`
+on the casualties/closing -- declared as the shotlist's
+`music_acts` and validated by `validate_acts`. `build_bed(...,
+acts=...)` applies one gain automation (`act_volume_filter`,
+1.5 s ramps between acts) before the edges; the level and the
+REL balance are measured on the non-breath body, so the approved
+ratio is unchanged.
+
 Usage:
   python3 tools/music_bed.py --episode E16 [--bank DIR]
                               [--out O]
@@ -431,8 +442,148 @@ def gain_for_ratio(bed_body_rms_db: float,
     return target + narration_active_db - bed_body_rms_db
 
 
+# ---------------------------------------------- music in acts
+#: Act roles in their one fixed order. hook, build and breath are
+#: required; tension is the optional fourth act.
+MUSIC_ACT_ROLES = ("hook", "build", "tension", "breath")
+MUSIC_ACT_REQUIRED = ("hook", "build", "breath")
+#: Gain (dB, relative to the bed's body level) each sounding act
+#: may take: the hook and build sit at or under the body, the
+#: tension act may lift slightly.
+ACT_GAIN_RANGE_DB = {"hook": (-3.0, 0.0), "build": (-6.0, 0.0),
+                     "tension": (-3.0, 1.5)}
+#: The breath is deliberate: at least 12 dB under the body, or
+#: declared silent.
+BREATH_MAX_GAIN_DB = -12.0
+SILENT_GAIN_DB = -120.0
+#: What the breath sits under.
+BREATH_COVERS = ("casualties", "closing")
+#: Gain ramp centred on each act boundary.
+ACT_RAMP_S = 1.5
+
+
+def _act_gain(act) -> float:
+    if act.get("silent") is True:
+        return SILENT_GAIN_DB
+    return float(act.get("gain_db", 0.0))
+
+
+def validate_acts(acts, duration_s) -> list:
+    """Problems with an episode's music_acts (empty = valid)."""
+    out = []
+    if not isinstance(acts, list) or not acts:
+        return ["music_acts is missing -- the bed is shaped into "
+                "3-4 acts: hook, build, optional tension, breath"]
+    if not 3 <= len(acts) <= 4:
+        out.append(f"music_acts has {len(acts)} acts -- the bed "
+                   f"carries 3-4 acts")
+    roles = [a.get("role") if isinstance(a, dict) else None
+             for a in acts]
+    bad = [r for r in roles if r not in MUSIC_ACT_ROLES]
+    if bad:
+        out.append(f"music_acts roles {bad} are not in "
+                   f"{list(MUSIC_ACT_ROLES)}")
+        return out
+    if len(set(roles)) != len(roles):
+        out.append(f"music_acts repeats a role: {roles}")
+    if sorted(roles, key=MUSIC_ACT_ROLES.index) != roles:
+        out.append(f"music_acts order {roles} is not the act order "
+                   f"hook -> build -> tension -> breath")
+    for need in MUSIC_ACT_REQUIRED:
+        if need not in roles:
+            out.append(f"music_acts has no {need} act")
+    starts = []
+    for a in acts:
+        st = a.get("start")
+        if not isinstance(st, (int, float)) or isinstance(st, bool):
+            out.append(f"music act {a.get('role')} start {st!r} "
+                       f"is not a number")
+            return out
+        starts.append(float(st))
+    if starts[0] != 0.0:
+        out.append(f"the hook act starts at {starts[0]} s -- the "
+                   f"bed opens on the hook at 0.0 s")
+    bounds = starts + [float(duration_s)]
+    for k, a in enumerate(acts):
+        span = bounds[k + 1] - bounds[k]
+        if span < 2 * ACT_RAMP_S:
+            out.append(f"music act {a['role']} spans {span:.2f} s -- "
+                       f"each act holds at least {2 * ACT_RAMP_S} s")
+        role = a["role"]
+        if role == "breath":
+            if a.get("covers") not in BREATH_COVERS:
+                out.append(f"the breath act covers "
+                           f"{a.get('covers')!r} -- it sits under "
+                           f"the {' or '.join(BREATH_COVERS)}")
+            if a.get("silent") is not True and \
+                    _act_gain(a) > BREATH_MAX_GAIN_DB:
+                out.append(f"the breath act is {_act_gain(a)} dB -- "
+                           f"a breath is silent or at most "
+                           f"{BREATH_MAX_GAIN_DB} dB under the body")
+        else:
+            if a.get("silent") is True:
+                out.append(f"music act {role} is silent -- only the "
+                           f"breath may drop to silence")
+                continue
+            lo, hi = ACT_GAIN_RANGE_DB[role]
+            g = _act_gain(a)
+            if not lo <= g <= hi:
+                out.append(f"music act {role} gain {g} dB is outside "
+                           f"[{lo}, {hi}] dB")
+    return out
+
+
+def act_gain_db_at(acts, t: float) -> float:
+    """The act automation's gain in dB at time t (ramps of
+    ACT_RAMP_S centred on each boundary, linear in dB)."""
+    gains = [_act_gain(a) for a in acts]
+    g = gains[0]
+    for k in range(1, len(acts)):
+        b = float(acts[k]["start"])
+        a0, a1 = b - ACT_RAMP_S / 2, b + ACT_RAMP_S / 2
+        if t <= a0:
+            return g
+        if t < a1:
+            return g + (gains[k] - g) * (t - a0) / ACT_RAMP_S
+        g = gains[k]
+    return g
+
+
+def act_volume_filter(acts) -> str:
+    """One ffmpeg `volume` filter carrying the whole act
+    automation (evaluated per frame)."""
+    gains = [_act_gain(a) for a in acts]
+    # Nested from the last boundary inward: the outer branches
+    # route every earlier t, so the segment before boundary k
+    # holds gains[k-1].
+    expr = f"{gains[-1]:.3f}"
+    for k in range(len(acts) - 1, 0, -1):
+        b = float(acts[k]["start"])
+        a0, a1 = b - ACT_RAMP_S / 2, b + ACT_RAMP_S / 2
+        g0, g1 = gains[k - 1], gains[k]
+        ramp = f"({g0:.3f}+({g1 - g0:.3f})*(t-{a0:.6f})/{ACT_RAMP_S})"
+        expr = (f"if(lte(t,{a0:.6f}),{g0:.3f},if(lt(t,{a1:.6f}),"
+                f"{ramp},{expr}))")
+    return f"volume='pow(10,({expr})/20)':eval=frame"
+
+
+def breath_windows(acts, duration_s: float) -> list:
+    """[start, end] of the breath act (ramp included), excluded
+    from the body level like the fade windows."""
+    out = []
+    for k, a in enumerate(acts):
+        if a.get("role") == "breath":
+            end = float(acts[k + 1]["start"]) if k + 1 < len(acts) \
+                else float(duration_s)
+            out.append([round(max(0.0, float(a["start"])
+                                  - ACT_RAMP_S / 2), 6),
+                        round(end, 6)])
+    return out
+
+
 def build_bed(episode: str, duration_s: float, out,
-              bank: Path = DEFAULT_BANK, fetch: bool = True) -> dict:
+              bank: Path = DEFAULT_BANK, fetch: bool = True,
+              acts=None) -> dict:
     """Produce the bed stem covering the WHOLE film: rotation
     tracks (each hash-verified) laid end to end with an
     equal-power crossfade between them until the film
@@ -448,6 +599,11 @@ def build_bed(episode: str, duration_s: float, out,
     _check_edge_constants()
     if not episode or not episode.strip():
         raise MusicBedError("an episode id is required")
+    if acts is not None:
+        problems = validate_acts(acts, duration_s)
+        if problems:
+            raise MusicBedError("music_acts refused: "
+                                + "; ".join(problems))
     if not isinstance(duration_s, (int, float)) or duration_s <= 0:
         raise MusicBedError(f"film duration {duration_s!r} is not positive")
     shortest = FADE_IN_S + PRE_FADE_CHECK_S + FADE_OUT_S
@@ -498,8 +654,9 @@ def build_bed(episode: str, duration_s: float, out,
             f"c1=qsin:c2=qsin[x{k}]")
         current = f"[x{k}]"
     fade_out_start = duration_s - FADE_OUT_S
+    act_chain = (act_volume_filter(acts) + ",") if acts else ""
     filters.append(
-        f"{current}afade=t=in:st=0:d={FADE_IN_S:.6f},"
+        f"{current}{act_chain}afade=t=in:st=0:d={FADE_IN_S:.6f},"
         f"afade=t=out:st={fade_out_start:.6f}:d={FADE_OUT_S},"
         # mp3 decoders deliver a few ms less than the probed
         # duration per track; the pad lands inside the
@@ -524,6 +681,7 @@ def build_bed(episode: str, duration_s: float, out,
     # fade: the second BEFORE the fade-out window opens must
     # carry signal (the fade-out itself decays by design).
     check_start = max(0.0, fade_out_start - PRE_FADE_CHECK_S)
+    silent_breath_tail = bool(acts) and acts[-1].get("silent") is True
     tail = subprocess.run(
         ["ffmpeg", "-ss", f"{check_start:.6f}",
          "-t", f"{PRE_FADE_CHECK_S:.6f}",
@@ -531,14 +689,21 @@ def build_bed(episode: str, duration_s: float, out,
         capture_output=True, text=True)
     peak = _re.search(r"max_volume:\s*(-?[\d.]+|-inf) dB",
                       tail.stderr)
-    if peak is None or peak.group(1) == "-inf" \
-            or float(peak.group(1)) < SILENCE_FLOOR_DB:
+    if not silent_breath_tail and (
+            peak is None or peak.group(1) == "-inf"
+            or float(peak.group(1)) < SILENCE_FLOOR_DB):
         out.unlink(missing_ok=True)
         raise MusicBedError(
             "produced bed is silent in the second before its "
             "fade-out — the bed must cover the whole film")
-    level = body_level_db(out, windows, duration_s)
+    level_windows = windows + (breath_windows(acts, duration_s)
+                               if acts else [])
+    level = body_level_db(out, level_windows, duration_s)
     return {"episode": episode.strip(),
+            "acts": ([{k: a[k] for k in ("role", "start", "gain_db",
+                                         "silent", "covers")
+                       if k in a} for a in acts] if acts else None),
+            "act_ramp_s": ACT_RAMP_S if acts else None,
             "film_duration_s": duration_s,
             "bed_path": str(out),
             "bed_sha256": _sha256(out),
