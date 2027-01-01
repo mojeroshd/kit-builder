@@ -83,7 +83,10 @@ the evidence is a `CodeSpecTerminal` with the real, cited
 excerpt and the spoken token as an exact `match`. All three
 require `props.source` (RULES S06) and take no shot asset or
 credit (docs/SCENE-AS-EVENT.md "Storytelling templates, second
-set").
+set"). Before picking any of the five, read the recipe cards
+(when to use / avoid, word and size caps, 2–3 hero diagrams per
+episode, one crimson accent per frame) and time its beats to the
+spoken words: docs/storytelling-recipes.md.
 
 ## Gate (deliberate violation must block)
 Director checklist in production line: chapters declared, seam beat

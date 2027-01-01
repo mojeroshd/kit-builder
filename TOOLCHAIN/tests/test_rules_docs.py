@@ -47,6 +47,8 @@ CLASSIFICATION = {
     'docs/CHANNEL.md': ('active', 'creative direction'),
     'docs/FRICTION_LOG.md': ('history', 'historical friction log'),
     'docs/TEMPLATE_ARCHAEOLOGY.md': ('history', 'template archaeology record (owner 2027-01-01)'),
+    'docs/storytelling-recipes.md': ('rules', 'storytelling recipes, hero-diagram, cue and packaging rules'),
+    'TOOLCHAIN/FROZEN_FORMAT_V1/src/templates/storytelling/fonts/OFL.txt': ('data', 'license text'),
     'docs/RULES.md': ('rules', 'canonical active rules'),
     'docs/STAGE_RULES.md': ('rules', 'stage hard-rules checklists'),
     'docs/STORY_FORMAT.md': ('rules', 'locked story format'),
@@ -411,6 +413,12 @@ SUPERSEDED_PHRASES = (
     # sync_library vendors src/ recursively).
     'Not a shotlist template (yet)',
     'which vendors only the top level of `src/`',
+    # Storytelling guardrails (owner 2027-01-01 07:36 EST): the bundled
+    # IBM Plex Mono is CodeSpecTerminal's code face (S26 exception);
+    # the cold open is the 0:00–0:15 open loop (D11).
+    'avoid monospace and generic sans',
+    'inside the first 30 seconds',
+    'the format has no monospace face',
 )
 
 # Named-route mandates banned from the skills archive too
