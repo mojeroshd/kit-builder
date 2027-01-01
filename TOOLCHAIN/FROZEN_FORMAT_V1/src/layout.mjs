@@ -1026,7 +1026,15 @@ function buildFittedChart(shot, ctx, elements, credit, allFrames, opts, buildFn,
   const insetT = first.plot.y - plate1.y;
   const insetB = (plate1.y + plate1.h) - (first.plot.y + first.plot.h);
   const { safe } = ctx;
-  const fw = Math.min(ext.w + insetL + insetR, safe.w);
+  // The fitted plate still holds its own text furniture at the
+  // size the first pass fitted it (E38 delta, 2026-12-31): a
+  // centred payload narrower than its caption must not refit
+  // the plate under the caption's width (the caption's fit
+  // margin is 80 px@1080, the title's 56).
+  const furnitureW = Math.max(0, ...elements.slice(base)
+    .filter((e) => e.kind === 'text' && e.bbox)
+    .map((e) => e.bbox.w + 80 * ctx.s));
+  const fw = Math.min(Math.max(ext.w + insetL + insetR, furnitureW), safe.w);
   // Composition (owner 2026-12-14): a fitted chart plate is a
   // full-frame subject, never a small top strip over empty
   // matte — at least 58% of safe height, centred in the safe

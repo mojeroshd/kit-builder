@@ -192,11 +192,27 @@ g = m.layoutShot(find('BarChart'), env).elements.find((e) => e.kind === 'chart')
 lo = Math.min(...g.rects.map((r) => r.x));
 hi = Math.max(...g.rects.map((r) => r.x + r.w));
 out.bars = (lo + hi) / 2;
+const u2 = find('UnitGrid'); u2.template = 'UnitGrid2';
+try {{
+  const r2 = m.layoutShot(u2, env);
+  g = r2.elements.find((e) => e.kind === 'chart').geometry;
+  lo = Math.min(...g.cells.map((c) => c.x));
+  hi = Math.max(...g.labels.map((l) => l.x + l.w));
+  out.waffle2 = (lo + hi) / 2;
+  const pl = r2.elements.find((e) => e.id.endsWith(':chart-plate')).bbox;
+  const cap = r2.elements.find((e) => e.role === 'chart-caption').bbox;
+  out.capInPlate = cap.x >= pl.x && cap.x + cap.w <= pl.x + pl.w;
+}} catch (e) {{ out.waffle2 = 'THREW ' + e.message; }}
 out.fn = m.unitGridGroupX({{x: 100, y: 0, w: 1720, h: 700}}, 600, 300, 1);
 console.log(JSON.stringify(out));
 """)
 check("centring: a single waffle (grid + count) centres in the frame",
       abs(got.get("waffle", 0) - 960) <= 4, got)
+check("centring: a single UnitGrid2 waffle centres in the frame",
+      isinstance(got.get("waffle2"), (int, float))
+      and abs(got["waffle2"] - 960) <= 4, got)
+check("centring: the fitted UnitGrid2 plate still holds its caption",
+      got.get("capInPlate") is True, got)
 check("centring: a bar chart centres in the frame",
       abs(got.get("bars", 0) - 960) <= 4, got)
 check("centring: unitGridGroupX centres the group in the plot",
