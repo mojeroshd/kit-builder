@@ -5,7 +5,7 @@
  "chain": "highpass=f=70,lowpass=f=16000,equalizer=f=220:t=q:w=1.0:g=-1.5,equalizer=f=3200:t=q:w=1.4:g=1.5,acompressor=threshold=-20dB:ratio=2:attack=15:release=200:makeup=1 | room tone anoisesrc=color=pink:amplitude=0.0006:seed=7 | loudnorm I=-16.0 TP=-1.5 LRA=11",
  "loudness_target_lufs": -16.0,
  "true_peak_db": -1.5,
- "input_sha256": "6cf6132ad89f0497a62126565238b72cd889e3513b1c3588850dd4dcd2b86e22",
- "output_sha256": "0555f1ea2ad45bd643b0be686d5a94c316205989ed73febf7a2a6e791daceb2a",
- "duration_s": 573.67
+ "input_sha256": "eb784f2b918f63f70e95c9b06ab3e454bf583e26e7d8d5b12020100ecd106fd7",
+ "output_sha256": "eb0623e239ca1ca3637283e82e4e40cc9f0d31e6d387638de22d10c09807d4dd",
+ "duration_s": 582.4
 }

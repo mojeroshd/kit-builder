@@ -130,27 +130,6 @@
    }
   },
   {
-   "qid": "Q-E38_23",
-   "shot_id": "E38_23",
-   "template": "DossierCastGrid",
-   "key_still": "E38_23__final.jpg",
-   "question": "The cast card is complete. Which people does it show, and what role and status does each carry?",
-   "expected": {
-    "people": [
-     {
-      "name": "Caroline Ellison",
-      "role": "Co-chief, then sole chief",
-      "status": "Prison"
-     },
-     {
-      "name": "Sam Bankman-Fried",
-      "role": "Founder",
-      "status": "Prison"
-     }
-    ]
-   }
-  },
-  {
    "qid": "Q-E38_24",
    "shot_id": "E38_24",
    "template": "HeroObject",
@@ -547,23 +526,6 @@
    "expected": {
     "title": "ONE BITCOIN CLAIM · $",
     "values": []
-   }
-  },
-  {
-   "qid": "Q-E38_74",
-   "shot_id": "E38_74",
-   "template": "FlowNetworkDiagram",
-   "key_still": "E38_74__final.jpg",
-   "question": "The flow diagram is complete. Which parties does it connect, in what order, and which link is broken?",
-   "expected": {
-    "nodes": [
-     "Venture stakes",
-     "Tokens",
-     "Settlements",
-     "Estate"
-    ],
-    "broken": [],
-    "source": "FTX bankruptcy estate, asset sales"
    }
   },
   {

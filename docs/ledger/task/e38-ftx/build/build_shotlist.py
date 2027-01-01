@@ -192,7 +192,7 @@ add(2, 2, "QuoteCard", None,
     focal=(0.5, 0.3), copy_role="headline", claim="C22", value_text="118%",
     source_line="That word, offered, is doing heavy work.", split=(0, 0.6))
 add(2, 2, "MoneyFlow2", None, title="PROJECTION, NOT PAYMENT · %",
-    source="May 2024 plan projection · % of frozen claim",
+    source="May 2024 projection · % frozen claim",
     sources=[("FROZEN CLAIM", 100, "100%", "C25"), ("PROJECTED ABOVE", 18, "18%", "C22")],
     target=("PROJECTED", 118, "118%", "C22"), caption="PROJECTION, NOT PAYMENT", split=(0.6, 1))
 add(3, 3, "UnitGrid2", None, highlighted=98, total_units=100, count_text="98%",
@@ -201,9 +201,9 @@ add(3, 3, "UnitGrid2", None, highlighted=98, total_units=100, count_text="98%",
     caption="98% BY NUMBER, NOT DOLLARS", anchor_cue=3, anchor_word="ninety-eight",
     anchor="ninety-eight")
 add(4, 4, "MoneyFlow2", None, title="RECEIVED BY JULY 2026 · %",
-    source="FTX Recovery Trust · % of frozen claim",
+    source="FTX Recovery Trust · % frozen claim",
     sources=[("FROZEN CLAIM", 100, "100%", "C25"), ("ABOVE CLAIM", 5, "5%", "C25")],
-    target=("MAIN PAID", 105, "105%", "C25"), caption="MAIN CLASSES, OF FROZEN CLAIM", split=(0, 0.45))
+    target=("MAIN PAID", 105, "105%", "C25"), caption="MAIN CLASSES, OF FROZEN CLAIM", split=(0, 0.38))
 story(4, 4, "CodeSpecTerminal", {
     "kicker": "ACTUALLY RECEIVED",
     "windowTitle": "Distribution record, July 2026",
@@ -215,7 +215,7 @@ story(4, 4, "CodeSpecTerminal", {
                     "annotation": {"label": "RECEIVED", "title": "Actually paid",
                                    "body": "Main classes, cumulative"}}],
     "reveal": "lines", "startFrame": 10, "lineRevealFrames": 14,
-    "source": "FTX Recovery Trust distributions"}, split=(0.45, 1))
+    "source": "FTX Recovery Trust distributions"}, split=(0.38, 1))
 add(5, 5, "KineticStatement", None, statement="NOT YOUR COINS BACK", layout="chain",
     nodes=[("CUSTOMERS", "NOT HANDED"), ("THEIR COINS", "NOT BACK"),
            ("BANKMAN-FRIED", "NOT CLEARED")],
@@ -251,7 +251,7 @@ add(15, 15, "MoneyFlow2", None, title="MORE SMART MONEY · $ MILLIONS",
     sources=[("ONTARIO TEACHERS", 95, "$95M", "C43"), ("PARADIGM", 278, "$278M", "C44")],
     target=("COMBINED", 373, "$373M", "C44"), caption="EACH STAKE WRITTEN TO ZERO")
 add(16, 16, "WaterfallChart2", None, title="SOFTBANK · $M",
-    source="SoftBank Vision Fund · $ millions, written to zero",
+    source="SoftBank · $ millions",
     start=("IN", 97, "$97M", "C45"),
     steps=[("WRITTEN OFF", -97, "-$97M", "C45")],
     total=("LEFT", 0, "$0M", "C45"), split=(0, 0.30))
@@ -281,7 +281,7 @@ story(18, 18, "MapLocationZoom", {
     "introFrames": 30, "travelFrames": 60, "holdFrames": 75, "showRoutes": True,
     "source": "SEC complaint, FTX founding"})
 story(19, 19, "DossierCastGrid", {
-    "kicker": "ALAMEDA", "title": "Ellison takes sole control",
+    "kicker": "ALAMEDA", "title": "Ellison rises at Alameda",
     "layout": "sequential",
     "members": [
         {"name": "Caroline Ellison", "role": "Co-chief, then sole chief",
@@ -289,17 +289,13 @@ story(19, 19, "DossierCastGrid", {
         {"name": "Sam Bankman-Fried", "role": "Founder",
          "keyFact": "Owned Alameda and FTX", "status": {"label": "Prison", "tone": "crimson"}}],
     "spotlight": [{"fromFrame": 15, "index": 0}],
-    "source": "SEC complaint; DOJ sentencing releases"}, split=(0, 0.5))
-story(19, 19, "DossierCastGrid", {
-    "kicker": "ALAMEDA", "title": "Sole chief, August 2022",
-    "layout": "sequential",
-    "members": [
-        {"name": "Caroline Ellison", "role": "Co-chief, then sole chief",
-         "keyFact": "Sole chief, August 2022", "status": {"label": "Prison", "tone": "crimson"}},
-        {"name": "Sam Bankman-Fried", "role": "Founder",
-         "keyFact": "Owned Alameda and FTX", "status": {"label": "Prison", "tone": "crimson"}}],
-    "spotlight": [{"fromFrame": 15, "index": 0}],
-    "source": "SEC complaint; DOJ sentencing releases"}, split=(0.5, 1))
+    "source": "SEC complaint; DOJ sentencing releases"}, split=(0, 0.57))
+add(19, 19, "QuoteCard", None,
+    quote="then sole chief in August 2022.",
+    attribution="ELLISON · ALAMEDA", sync=(19, "sole"), reveal_at=0.2,
+    focal=(0.5, 0.3), copy_role="headline",
+    source_line="Caroline Ellison became Alameda co-chief executive in October 2021, then sole chief in August 2022.",
+    split=(0.57, 1))
 add(20, 20, "HeroObject", None, hero="back", stage=1, new=[0],
     title="THE BACK DOOR",
     source="SEC complaint · customer deposits to Alameda accounts")
@@ -375,9 +371,9 @@ story(30, 30, "PrimaryArtifactCard", {
     "highlightStartFrame": 45, "highlightDurationFrames": 90,
     "court": "CFTC v. Singh", "caseNumber": "1:23-cv-01684",
     "documentTitle": "Complaint, paragraph 59", "filedDate": "28 Feb 2023",
-    "source": "CFTC complaint, Case 1:23-cv-01684, para 59"}, split=(0, 0.65))
+    "source": "CFTC complaint, Case 1:23-cv-01684, para 59"}, split=(0, 0.71))
 add(30, 30, "NumberCard2", None, value="$8B", claim="C10",
-    label="CFTC COMPLAINT FIGURE", sync=(30, "CFTC"), caption=True, split=(0.65, 1))
+    label="CFTC COMPLAINT FIGURE", sync=(30, "complaint"), caption=True, split=(0.71, 1))
 story(31, 31, "FlowNetworkDiagram", {
     "kicker": "CONCEALMENT", "title": "The liability moved",
     "nodes": [
@@ -427,9 +423,9 @@ story(34, 34, "FlowNetworkDiagram", {
         {"from": "credit", "to": "financials", "label": "omitted entirely", "broken": True,
          "warning": "Alameda credit line omitted"}],
     "startFrame": 15, "stepFrames": 60, "drawFrames": 45,
-    "source": "SEC complaint, audited financials"}, split=(0, 0.65))
+    "source": "SEC complaint, audited financials"}, split=(0, 0.634))
 add(34, 34, "PhotoCard", "sec-hq.jpg", title="THE CREDIT LINE WAS OMITTED",
-    sub="SEC HEADQUARTERS, WASHINGTON", sync_words="omitted", split=(0.65, 1))
+    sub="SEC HEADQUARTERS, WASHINGTON", sync_words="omitted", split=(0.634, 1))
 add(35, 35, "TimelineChart2", None, title="THE LEAK · 2022",
     source="CoinDesk report, 2 Nov 2022 · balance sheet 30 Jun 2022",
     axis=("2022-06", "2022-12"),
@@ -447,7 +443,7 @@ add(37, 37, "WaterfallChart2", None, title="FTT INSIDE THE ASSETS · $ BILLIONS"
     total=("OTHER ASSETS", 8.8, "$8.8B", "C13"))
 add(38, 38, "QuoteCard", None,
     quote="Binance chief Changpeng Zhao announced he would liquidate his remaining FTT.",
-    attribution="BINANCE CHIEF · 6 NOV 2022", sync=(38, "On"), attr_word="liquidate",
+    attribution="BINANCE CHIEF · 6 NOV 2022", sync=(38, "On"), attr_word="announced",
     focal=(0.5, 0.3), copy_role="headline",
     source_line="On November sixth, Binance chief Changpeng Zhao announced he would liquidate his remaining FTT.")
 add(39, 39, "WaterfallChart2", None, title="ELLISON ANSWERED · $ BILLIONS",
@@ -462,9 +458,9 @@ story(40, 40, "PrimaryArtifactCard", {
     "highlightStartFrame": 60, "highlightDurationFrames": 120,
     "authorName": "Sam Bankman-Fried", "authorHandle": "@SBF_FTX",
     "timestamp": "7 Nov 2022",
-    "source": "SBF tweet, 7 Nov 2022, in CFTC complaint"}, split=(0, 0.55))
-add(40, 40, "PhotoCard", "nassau-yachts.jpg", title="ASSETS ARE FINE",
-    sub="NASSAU, BAHAMAS · 7 NOV 2022", sync_words="Assets are fine", split=(0.55, 1))
+    "source": "SBF tweet, 7 Nov 2022, in CFTC complaint"}, split=(0, 0.705))
+add(40, 40, "PhotoCard", "nassau-yachts.jpg", title="ASSETS FINE",
+    sub="7 NOV 2022", sync_words="Assets are fine", split=(0.705, 1))
 add(41, 41, "PhotoCard", "sec-pillars.jpg", title="REASSURANCE, THEN SCRUTINY",
     sub="SEC HEADQUARTERS, WASHINGTON", sync_words="heard reassurance")
 add(42, 43, "TimelineChart2", None, title="RESCUE, THEN NO RESCUE · NOV 2022",
@@ -582,19 +578,11 @@ add(65, 65, "MoneyFlow2", None, title="TWO MAJOR RECOVERIES · $ MILLIONS",
              ("ROBINHOOD SEIZURE", 605.7, "$605.7M", "C27")],
     target=("TWO RECOVERIES", 1942.1, "$1,942.1M", "C31"),
     caption="ESTATE SALE PLUS SEIZURE, SEPARATE TRACKS")
-story(66, 66, "FlowNetworkDiagram", {
-    "kicker": "SELLING WHAT REMAINED", "title": "Where recovery came from",
-    "nodes": [
-        {"id": "stakes", "label": "Venture stakes", "role": "sold", "icon": "chart"},
-        {"id": "tokens", "label": "Tokens", "role": "sold", "icon": "coins"},
-        {"id": "settlements", "label": "Settlements", "role": "legal", "icon": "document"},
-        {"id": "estate", "label": "Estate", "role": "recovery", "icon": "bank", "tone": "gold"}],
-    "edges": [
-        {"from": "stakes", "to": "estate", "label": "monetised"},
-        {"from": "tokens", "to": "estate", "label": "monetised"},
-        {"from": "settlements", "to": "estate", "label": "recovered"}],
-    "startFrame": 15, "stepFrames": 40, "drawFrames": 40,
-    "source": "FTX bankruptcy estate, asset sales"})
+add(66, 66, "KineticStatement", None, statement="PIECE BY PIECE", layout="chain",
+    nodes=[("STAKES", "MONETISED"), ("TOKENS", "SOLD"),
+           ("SETTLEMENTS", "RECOVERED"), ("ASSETS", "SEIZED")],
+    anchors=[(66, "stakes"), (66, "tokens"), (66, "settlements"), (66, "seized")],
+    title="SELLING WHAT REMAINED")
 story(67, 67, "CodeSpecTerminal", {
     "kicker": "THE LUCKY TICKET",
     "windowTitle": "Anthropic sale schedule",
@@ -767,7 +755,7 @@ add(90, 90, "NumberCard2", None, value="90", claim="C37",
     label="UNLICENSED TRANSMISSION", sync=(90, "unlicensed"), caption=True, split=(0.6, 1))
 add(91, 91, "QuoteCard", None,
     quote="He was not sentenced for stealing customer funds.",
-    attribution="SALAME · DIFFERENT CRIMES", sync=(91, "He"),
+    attribution="SALAME · DIFFERENT CRIMES", sync=(91, "He"), attr_word="Precision",
     focal=(0.5, 0.3), copy_role="headline")
 add(92, 92, "MoneyFlow2", None, title="DEFRAUDED, FLOOR SUM · $ BILLIONS",
     source="DOJ sentencing release · $ billions, floors summed",
@@ -794,8 +782,7 @@ add(96, 96, "QuoteCard", "sbf-prison2.jpg",
     quote="One hundred eighteen percent was an offer projected on paper.",
     attribution="OFFER ON PAPER · 25 YEARS SERVED", sync=(96, "offer"), attr_word="sentence",
     focal=(0.5, 0.3), copy_role="headline", claim="C22", value_text="118%",
-    source_line="One hundred eighteen percent was an offer projected on paper.",
-    reveal_at=0.35)
+    source_line="One hundred eighteen percent was an offer projected on paper.")
 
 counts = Counter(t for _, _, t, _, _ in P)
 print(counts, "total", len(P))
