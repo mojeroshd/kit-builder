@@ -4,7 +4,9 @@
 //
 // Bundles the registry's index.ts with esbuild from the provisioned
 // Remotion tree (the `remotion` runtime swapped for a minimal frame/
-// config mock), then for EVERY registered component:
+// config mock), then for EVERY registered standalone component (none
+// since the LocatorMap retirement, 2027-01-01 — the bundle, the
+// contract's palette, frame and safe area are still checked):
 //   * validate(sample) returns [] (the README's sample is renderable);
 //   * validate({}) returns problems (validation is not a no-op);
 //   * the component server-renders its sample at frames 0, 25%, 50%,
@@ -31,7 +33,7 @@ const nmIdx = argv.indexOf('--node-modules');
 const NODE_MODULES = path.resolve(nmIdx >= 0 ? argv[nmIdx + 1]
   : path.join(KIT, 'bootstrap', 'node_modules'));
 
-for (const dep of ['esbuild', 'react', 'react-dom', 'remotion', 'd3-geo', 'topojson-client', 'world-atlas']) {
+for (const dep of ['esbuild', 'react', 'react-dom', 'remotion']) {
   if (!existsSync(path.join(NODE_MODULES, dep))) {
     console.error(`CANNOT RUN: ${dep} not found under ${NODE_MODULES}`);
     process.exit(3);
@@ -103,7 +105,10 @@ export function render(id, props) {
   if (mod.frame.width !== 1920 || mod.frame.height !== 1080 || mod.frame.fps !== 30) fail('FRAME is not 1920x1080 @ 30');
   if (mod.safe.marginPx !== 64) fail(`SAFE.marginPx ${mod.safe.marginPx} is not limits.json 64`);
   const ids = Object.keys(mod.registry);
-  if (!ids.length) fail('the registry lists no component');
+  // Empty since 2027-01-01 (LocatorMap retired for the registered
+  // MapLocationZoom): the contract and the empty registry still bundle
+  // and evaluate; every standalone entry that lands later is rendered.
+  if (!ids.length) console.log('PASS the registry bundles with no standalone entry (LocatorMap retired 2027-01-01)');
   for (const id of ids) {
     const e = mod.registry[id];
     if (e.id !== id || typeof e.component !== 'function' || typeof e.validate !== 'function') {

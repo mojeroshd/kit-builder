@@ -381,12 +381,16 @@ jobs:
         # exit 3 (cannot run) fails the step.
         run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/hero_object_smoke.mjs --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
       - name: Storytelling registry render smoke (owner 2027-01-01)
-        # Every src/templates/storytelling/ component validates its
+        # Every src/templates/storytelling/ standalone component (none
+        # since the LocatorMap retirement, 2027-01-01) validates its
         # sample and server-renders it at five frames; the contract's
         # palette is theme.ts's, unchanged. Exit 3 (no tree) fails.
         run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/storytelling_smoke.mjs --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
   # Storytelling shot templates smoke (owner 2027-01-01): bundles
   # the real library and renders DossierCastGrid + PrimaryArtifactCard
+  # and the second set FlowNetworkDiagram + MapLocationZoom +
+  # CodeSpecTerminal (HTML byte-identical per frame, stills twice within
+  # tolerance, a one-box 1 px shift must fail the tolerance)
   # — pure helpers, markup at fixed frames (multi-line highlight sweep,
   # spotlight before/during/after a cue, monogram), then real headless-
   # Chrome stills (a 404 portrait must fall back to the monogram without

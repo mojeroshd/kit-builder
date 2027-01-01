@@ -73,6 +73,17 @@ with the artifact's exact words and the spoken phrase highlighted
 (the phrase must occur in the text; crimson for the damning line).
 Neither takes a shot asset or credit: the source line is
 `props.source` (docs/SCENE-AS-EVENT.md "Storytelling templates").
+**Second set (owner 2027-01-01):** a who-to-whom chain (money,
+approvals, a load path; 3-6 named parties, one link `broken`
+with its warning) is a `FlowNetworkDiagram`; a located event,
+a move between places or a region-to-city zoom is a
+`MapLocationZoom` (preferred over MapShot for new shotlists);
+a code line, flag, record, spec clause or terminal log shown as
+the evidence is a `CodeSpecTerminal` with the real, cited
+excerpt and the spoken token as an exact `match`. All three
+require `props.source` (RULES S06) and take no shot asset or
+credit (docs/SCENE-AS-EVENT.md "Storytelling templates, second
+set").
 
 ## Gate (deliberate violation must block)
 Director checklist in production line: chapters declared, seam beat
