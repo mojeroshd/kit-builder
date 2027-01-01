@@ -176,34 +176,6 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0.0,
-       "scale": 1.05,
-       "x": -1.5,
-       "y": 0
-      },
-      {
-       "at": 1.44,
-       "scale": 1.14,
-       "x": 1.5,
-       "y": -1
-      },
-      {
-       "at": 2.87,
-       "scale": 1.08,
-       "x": -1.0,
-       "y": 0
-      },
-      {
-       "at": 4.21,
-       "scale": 1.12,
-       "x": 0,
-       "y": 0
-      }
-     ]
-    },
     "quote": {
      "text": "That word, offered, is doing heavy work.",
      "zone": "lower",
@@ -501,8 +473,8 @@
      ],
      "zone": "center",
      "reveal": [
-      0.85,
-      1.15
+      0.05,
+      0.5
      ],
      "out": 6.12,
      "headline": true,
@@ -581,11 +553,6 @@
      ],
      "out": 6.12
     }
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.6,
-    "dir": "left"
    }
   },
   {
@@ -686,8 +653,8 @@
      "title": "THE EMPIRE, JANUARY 2022",
      "subline": "FTX ARENA, MIAMI \u00b7 PHOTO NOV 2022",
      "reveal": [
-      0.05,
-      0.3
+      0.85,
+      1.15
      ],
      "out": 5.9,
      "copy": {
@@ -732,6 +699,11 @@
    "asset_sync": {
     "cue": "E38_007",
     "words": "January 2022"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
    }
   },
   {
@@ -749,12 +721,12 @@
    "props": {
     "compare": {
      "mode": "bars",
-     "title": "RAISED VS PAPER VALUE \u00b7 $ BILLIONS",
+     "title": "RAISED VS PAPER VALUE \u00b7 $ MILLIONS",
      "items": [
       {
        "label": "PAPER VALUATION",
-       "value": 32,
-       "text": "$32B",
+       "value": 32000,
+       "text": "$32,000M",
        "claim": "C39",
        "at": 0.05,
        "sync": {
@@ -768,7 +740,7 @@
       },
       {
        "label": "CASH RAISED",
-       "value": 0.4,
+       "value": 400,
        "text": "$400M",
        "claim": "C39",
        "at": 1.02,
@@ -905,8 +877,8 @@
      "subline": "OCTOBER 2021 \u00b7 PHOTO 2021",
      "claim": "C46",
      "reveal": [
-      0.85,
-      1.15
+      0.05,
+      0.3
      ],
      "out": 5.94,
      "copy": {
@@ -951,11 +923,6 @@
    "asset_sync": {
     "cue": "E38_010",
     "words": "Forbes had estimated"
-   },
-   "transition_in": {
-    "kind": "wipe",
-    "dur_s": 0.6,
-    "dir": "left"
    }
   },
   {
@@ -969,26 +936,35 @@
      "E38_011"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "AnimatedLineChart",
    "props": {
     "chart": {
-     "beforeLabel": "OCT 2021",
-     "afterLabel": "JAN 2022",
-     "highlight": "FORBES EST",
-     "lines": [
+     "points": [
       {
-       "label": "FORBES EST",
-       "before": 22.5,
-       "beforeText": "$22.5B",
-       "after": 26.5,
-       "afterText": "$26.5B",
+       "x": 2021,
+       "label": "OCT 2021",
+       "value": 22.5,
+       "valueText": "$22.5B",
+       "claim": "C46"
+      },
+      {
+       "x": 2022,
+       "label": "JAN 2022",
        "value": 26.5,
        "valueText": "$26.5B",
        "claim": "C46"
+      },
+      {
+       "x": 2023,
+       "label": "PAPER",
+       "value": 32,
+       "valueText": "$32B",
+       "claim": "C39"
       }
      ],
+     "unit": "$B",
      "reveal": [
-      0.1,
+      0.0,
       4.5
      ],
      "out": 7.44
@@ -1041,8 +1017,8 @@
      "title": "THE NAME ON THE ARENA",
      "subline": "FTX ARENA, MIAMI HEAT \u00b7 2022",
      "reveal": [
-      0.05,
-      0.3
+      0.85,
+      1.15
      ],
      "out": 6.89,
      "copy": {
@@ -1087,6 +1063,11 @@
    "asset_sync": {
     "cue": "E38_012",
     "words": "Miami arena"
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6,
+    "dir": "left"
    }
   },
   {
@@ -1118,7 +1099,7 @@
       }
      ],
      "total": {
-      "label": "TWO INVESTORS",
+      "label": "COMBINED",
       "value": 488.5,
       "valueText": "$488.5M",
       "claim": "C41"
@@ -1237,7 +1218,7 @@
       }
      ],
      "target": {
-      "label": "TWO INVESTORS",
+      "label": "COMBINED",
       "value": 373,
       "valueText": "$373M",
       "claim": "C44"
@@ -1278,46 +1259,51 @@
   {
    "shot_id": "E38_18",
    "start": 99.19,
-   "end": 101.23,
-   "duration_s": 2.04,
+   "end": 101.1,
+   "duration_s": 1.91,
    "narration": {
     "cue_id": "E38_016",
     "cue_ids": [
      "E38_016"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "WaterfallChart2",
    "props": {
     "chart": {
-     "beforeLabel": "2021",
-     "afterLabel": "NOV 2022",
-     "highlight": "SOFTBANK",
-     "lines": [
+     "start": {
+      "label": "IN",
+      "value": 97,
+      "valueText": "$97M",
+      "claim": "C45"
+     },
+     "steps": [
       {
-       "label": "SOFTBANK",
-       "before": 97,
-       "beforeText": "$97M",
-       "after": 0,
-       "afterText": "$0M",
-       "value": 0,
-       "valueText": "$0M",
+       "label": "WRITTEN OFF",
+       "value": -97,
+       "valueText": "-$97M",
        "claim": "C45"
       }
      ],
+     "total": {
+      "label": "LEFT",
+      "value": 0,
+      "valueText": "$0M",
+      "claim": "C45"
+     },
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 2.04
+     "out": 1.91
     },
     "source": "SoftBank Vision Fund \u00b7 $ millions, written to zero",
     "title": {
-     "text": "SOFTBANK TO ZERO \u00b7 $M",
+     "text": "SOFTBANK \u00b7 $M",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 2.04,
+     "out": 1.91,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -1327,9 +1313,9 @@
   },
   {
    "shot_id": "E38_19",
-   "start": 101.23,
+   "start": 101.1,
    "end": 105.55,
-   "duration_s": 4.32,
+   "duration_s": 4.45,
    "narration": {
     "cue_id": "E38_016",
     "cue_ids": [
@@ -1350,34 +1336,6 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0.0,
-       "scale": 1.05,
-       "x": -1.5,
-       "y": 0
-      },
-      {
-       "at": 1.44,
-       "scale": 1.14,
-       "x": 1.5,
-       "y": -1
-      },
-      {
-       "at": 2.88,
-       "scale": 1.08,
-       "x": -1.0,
-       "y": 0
-      },
-      {
-       "at": 4.22,
-       "scale": 1.12,
-       "x": 0,
-       "y": 0
-      }
-     ]
-    },
     "quote": {
      "text": "Smart money was not the same as safe money.",
      "zone": "lower",
@@ -1385,7 +1343,7 @@
       0.2,
       0.6
      ],
-     "out": 4.32,
+     "out": 4.45,
      "sync": {
       "cue": "E38_016",
       "word": "Smart"
@@ -1404,7 +1362,7 @@
       0.2,
       0.6
      ],
-     "out": 4.32,
+     "out": 4.45,
      "sync": {
       "cue": "E38_016",
       "word": "Smart"
@@ -1473,11 +1431,6 @@
      }
     ],
     "source": "SEC complaint; DOJ releases"
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.6,
-    "dir": "right"
    }
   },
   {
@@ -1858,7 +1811,7 @@
    "template": "CodeSpecTerminal",
    "props": {
     "kicker": "IN THE CODE",
-    "windowTitle": "CFTC complaint, para 57 (allow negative flag)",
+    "windowTitle": "CFTC complaint, para 57",
     "variant": "spec",
     "language": "spec",
     "code": "Alameda's account on FTX had a special\ndesignation in the FTX code, labeled\nas an \"allow negative flag,\" which\nallowed Alameda to execute a\ntransaction even if it did not have\nthe assets available in its account\nto do so.",
@@ -1897,25 +1850,32 @@
    "props": {
     "kicker": "THE FLAG AT WORK",
     "title": "Trade and withdraw, anyway",
+    "layout": "manual",
     "nodes": [
      {
-      "id": "alameda",
-      "label": "Alameda",
-      "role": "allow negative",
-      "icon": "building",
-      "tone": "crimson"
+      "id": "customers",
+      "label": "Customers",
+      "role": "their assets",
+      "icon": "people",
+      "x": 0.16,
+      "y": 0.55
      },
      {
       "id": "ftx",
       "label": "FTX",
       "role": "exchange",
-      "icon": "exchange"
+      "icon": "exchange",
+      "x": 0.5,
+      "y": 0.35
      },
      {
-      "id": "customers",
-      "label": "Customers",
-      "role": "their assets",
-      "icon": "people"
+      "id": "alameda",
+      "label": "Alameda",
+      "role": "allow negative",
+      "icon": "building",
+      "tone": "crimson",
+      "x": 0.84,
+      "y": 0.65
      }
     ],
     "edges": [
@@ -1927,10 +1887,8 @@
      },
      {
       "from": "ftx",
-      "to": "alameda",
-      "label": "withdrawals allowed",
-      "broken": true,
-      "warning": "No sufficient assets required"
+      "to": "customers",
+      "label": "withdrawals"
      }
     ],
     "startFrame": 10,
@@ -2079,11 +2037,9 @@
       "label": "house credit"
      },
      {
-      "from": "customers",
-      "to": "ftx",
-      "label": "no privileges",
-      "broken": true,
-      "warning": "Only Alameda had the exemption"
+      "from": "ftx",
+      "to": "customers",
+      "label": "no privileges"
      }
     ],
     "startFrame": 10,
@@ -2385,34 +2341,6 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0.0,
-       "scale": 1.05,
-       "x": -1.5,
-       "y": 0
-      },
-      {
-       "at": 1.2,
-       "scale": 1.14,
-       "x": 1.5,
-       "y": -1
-      },
-      {
-       "at": 2.41,
-       "scale": 1.08,
-       "x": -1.0,
-       "y": 0
-      },
-      {
-       "at": 3.51,
-       "scale": 1.12,
-       "x": 0,
-       "y": 0
-      }
-     ]
-    },
     "quote": {
      "text": "The point was concealment, and avoiding interest.",
      "zone": "lower",
@@ -2512,8 +2440,45 @@
      "E38_033"
     ]
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
+    "caption": {
+     "text": "ASSETS SAFE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 2.29,
+     "copy": {
+      "role": "caption",
+      "polarity": "neutral"
+     }
+    },
+    "value": {
+     "text": "0",
+     "claim": "C09",
+     "reveal": [
+      0.29,
+      0.49
+     ],
+     "out": 2.29,
+     "sync": {
+      "cue": "E38_033",
+      "word": "assets"
+     }
+    },
+    "label": {
+     "text": "ASSETS SAFE",
+     "reveal": [
+      0.29,
+      0.34
+     ],
+     "out": 2.29,
+     "copy": {
+      "role": "label",
+      "polarity": "neutral"
+     }
+    },
     "focal": {
      "x": 0.5,
      "y": 0.38
@@ -2525,57 +2490,7 @@
      "txTo": 4,
      "tyFrom": 0,
      "tyTo": 6
-    },
-    "card": {
-     "title": "INVESTORS WERE TOLD",
-     "subline": "FTX ARENA, MIAMI \u00b7 2022",
-     "reveal": [
-      0.05,
-      0.3
-     ],
-     "out": 2.29,
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
-     }
-    },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0.0,
-       "scale": 1.05,
-       "x": -1.5,
-       "y": 0
-      },
-      {
-       "at": 0.76,
-       "scale": 1.16,
-       "x": 1.5,
-       "y": -1
-      },
-      {
-       "at": 1.53,
-       "scale": 1.08,
-       "x": -1.0,
-       "y": 0
-      },
-      {
-       "at": 2.19,
-       "scale": 1.12,
-       "x": 0,
-       "y": 0
-      }
-     ]
     }
-   },
-   "asset_id": "heat-court",
-   "asset": {
-    "file": "heat-court.jpg"
-   },
-   "credit": "Gatorfan252525",
-   "asset_sync": {
-    "cue": "E38_033",
-    "words": "privileges"
    }
   },
   {
@@ -2745,7 +2660,7 @@
       {
        "from": "2022-06",
        "to": "2022-07",
-       "label": "30 JUN \u00b7 BALANCE SHEET DATED",
+       "label": "30 JUN \u00b7 BALANCE SHEET",
        "cue": "E38_035",
        "anchor": "balance sheet dated",
        "anchor_onset_s": 3.762,
@@ -2762,7 +2677,7 @@
       {
        "from": "2022-11",
        "to": "2022-12",
-       "label": "2 NOV \u00b7 COINDESK REPORTED",
+       "label": "COINDESK REPORTED",
        "cue": "E38_035",
        "anchor": "CoinDesk reported",
        "anchor_onset_s": 1.982,
@@ -2875,7 +2790,7 @@
      },
      "steps": [
       {
-       "label": "FTT EXPOSURE",
+       "label": "FTT",
        "value": -5.8,
        "valueText": "-$5.8B",
        "claim": "C13"
@@ -2937,34 +2852,6 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0.0,
-       "scale": 1.05,
-       "x": -1.5,
-       "y": 0
-      },
-      {
-       "at": 2.39,
-       "scale": 1.14,
-       "x": 1.5,
-       "y": -1
-      },
-      {
-       "at": 4.77,
-       "scale": 1.08,
-       "x": -1.0,
-       "y": 0
-      },
-      {
-       "at": 7.06,
-       "scale": 1.12,
-       "x": 0,
-       "y": 0
-      }
-     ]
-    },
     "quote": {
      "text": "Binance chief Changpeng Zhao announced he would liquidate his remaining FTT.",
      "zone": "lower",
@@ -2986,13 +2873,13 @@
     "attribution": {
      "text": "BINANCE CHIEF \u00b7 6 NOV 2022",
      "reveal": [
-      0.35,
-      0.75
+      4.48,
+      4.88
      ],
      "out": 7.16,
      "sync": {
       "cue": "E38_038",
-      "word": "On"
+      "word": "liquidate"
      }
     }
    }
@@ -3106,8 +2993,8 @@
      "title": "ASSETS ARE FINE",
      "subline": "NASSAU, BAHAMAS \u00b7 7 NOV 2022",
      "reveal": [
-      0.85,
-      1.15
+      0.05,
+      0.3
      ],
      "out": 3.37,
      "copy": {
@@ -3152,11 +3039,6 @@
    "asset_sync": {
     "cue": "E38_040",
     "words": "Assets are fine"
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.6,
-    "dir": "left"
    }
   },
   {
@@ -3271,7 +3153,7 @@
       {
        "from": "2022-11",
        "to": "2022-12",
-       "label": "8 NOV \u00b7 SIGNED NON-BINDING",
+       "label": "SIGNED NON-BINDING",
        "cue": "E38_042",
        "anchor": "signed a non-binding",
        "anchor_onset_s": 1.617,
@@ -3353,8 +3235,8 @@
      "title": "BANKRUPTCY \u00b7 11 NOV 2022",
      "subline": "FTX ARENA SIGN \u00b7 PHOTO 12 NOV 2022",
      "reveal": [
-      0.05,
-      0.3
+      0.85,
+      1.15
      ],
      "out": 6.5,
      "copy": {
@@ -3399,6 +3281,11 @@
    "asset_sync": {
     "cue": "E38_044",
     "words": "Chapter 11 bankruptcy"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
    }
   },
   {
@@ -3605,26 +3492,35 @@
      "E38_049"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "AnimatedLineChart",
    "props": {
     "chart": {
-     "beforeLabel": "NOV 2022",
-     "afterLabel": "MAY 2024",
-     "highlight": "FROZEN TO PROJECTED",
-     "lines": [
+     "points": [
       {
-       "label": "FROZEN TO PROJECTED",
-       "before": 100,
-       "beforeText": "100%",
-       "after": 118,
-       "afterText": "118%",
+       "x": 2022,
+       "label": "FROZEN",
+       "value": 100,
+       "valueText": "100%",
+       "claim": "C25"
+      },
+      {
+       "x": 2023,
+       "label": "FROZEN",
+       "value": 100,
+       "valueText": "100%",
+       "claim": "C25"
+      },
+      {
+       "x": 2024,
+       "label": "PROJECTED",
        "value": 118,
        "valueText": "118%",
-       "claim": "C25"
+       "claim": "C22"
       }
      ],
+     "unit": "%",
      "reveal": [
-      0.1,
+      0.0,
       3.14
      ],
      "out": 5.44
@@ -3683,7 +3579,7 @@
      ],
      "unit": "%",
      "reveal": [
-      0.1,
+      0.0,
       3.42
      ],
      "out": 5.72
@@ -3746,26 +3642,35 @@
      "E38_052"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "AnimatedLineChart",
    "props": {
     "chart": {
-     "beforeLabel": "NOV 2022",
-     "afterLabel": "JUL 2026",
-     "highlight": "1 ETHER CLAIM",
-     "lines": [
+     "points": [
       {
-       "label": "1 ETHER CLAIM",
-       "before": 1258.84,
-       "beforeText": "$1,258.84",
-       "after": 1321.78,
-       "afterText": "$1,321.78",
+       "x": 2022,
+       "label": "CLAIM",
+       "value": 1258.84,
+       "valueText": "$1,258.84",
+       "claim": "C26"
+      },
+      {
+       "x": 2024,
+       "label": "PROJECTED",
+       "value": 1485.43,
+       "valueText": "$1,485.43",
+       "claim": "C26"
+      },
+      {
+       "x": 2026,
+       "label": "PAID",
        "value": 1321.78,
        "valueText": "$1,321.78",
        "claim": "C26"
       }
      ],
+     "unit": "$",
      "reveal": [
-      0.1,
+      0.0,
       4.5
      ],
      "out": 6.94
@@ -3800,26 +3705,35 @@
      "E38_053"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "AnimatedLineChart",
    "props": {
     "chart": {
-     "beforeLabel": "NOV 2022",
-     "afterLabel": "JUL 2026",
-     "highlight": "CLAIM TO CASH",
-     "lines": [
+     "points": [
       {
-       "label": "CLAIM TO CASH",
-       "before": 100,
-       "beforeText": "100%",
-       "after": 105,
-       "afterText": "105%",
+       "x": 2022,
+       "label": "CLAIM",
+       "value": 100,
+       "valueText": "100%",
+       "claim": "C25"
+      },
+      {
+       "x": 2024,
+       "label": "PROJECTED",
+       "value": 118,
+       "valueText": "118%",
+       "claim": "C22"
+      },
+      {
+       "x": 2026,
+       "label": "CASH",
        "value": 105,
        "valueText": "105%",
        "claim": "C25"
       }
      ],
+     "unit": "%",
      "reveal": [
-      0.1,
+      0.0,
       2.86
      ],
      "out": 5.16
@@ -3927,56 +3841,52 @@
      "E38_055"
     ]
    },
-   "template": "NumberCard2",
+   "template": "SlopeChart2",
    "props": {
-    "caption": {
-     "text": "POST-PETITION INTEREST, PER YEAR",
+    "chart": {
+     "beforeLabel": "NOV 2022",
+     "afterLabel": "JUL 2026",
+     "highlight": "INTEREST",
+     "lines": [
+      {
+       "label": "INTEREST",
+       "before": 0,
+       "beforeText": "0%",
+       "after": 9,
+       "afterText": "9%",
+       "value": 9,
+       "valueText": "9%",
+       "claim": "C21"
+      },
+      {
+       "label": "MAIN PAID",
+       "before": 100,
+       "beforeText": "100%",
+       "after": 105,
+       "afterText": "105%",
+       "value": 105,
+       "valueText": "105%",
+       "claim": "C25"
+      }
+     ],
+     "reveal": [
+      0.1,
+      2.58
+     ],
+     "out": 4.88
+    },
+    "source": "FTX plan \u00b7 % per year on frozen claims",
+    "title": {
+     "text": "POST-PETITION INTEREST \u00b7 %",
      "reveal": [
       0.1,
       0.4
      ],
      "out": 4.88,
      "copy": {
-      "role": "caption",
+      "role": "headline",
       "polarity": "neutral"
      }
-    },
-    "value": {
-     "text": "9%",
-     "claim": "C21",
-     "reveal": [
-      0.76,
-      0.96
-     ],
-     "out": 4.88,
-     "sync": {
-      "cue": "E38_055",
-      "word": "nine"
-     }
-    },
-    "label": {
-     "text": "POST-PETITION INTEREST, PER YEAR",
-     "reveal": [
-      1.32,
-      1.37
-     ],
-     "out": 4.88,
-     "copy": {
-      "role": "label",
-      "polarity": "neutral"
-     }
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.38
-    },
-    "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 6
     }
    }
   },
@@ -4132,34 +4042,6 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0.0,
-       "scale": 1.05,
-       "x": -1.5,
-       "y": 0
-      },
-      {
-       "at": 1.56,
-       "scale": 1.14,
-       "x": 1.5,
-       "y": -1
-      },
-      {
-       "at": 3.12,
-       "scale": 1.08,
-       "x": -1.0,
-       "y": 0
-      },
-      {
-       "at": 4.58,
-       "scale": 1.12,
-       "x": 0,
-       "y": 0
-      }
-     ]
-    },
     "quote": {
      "text": "a projection for most creditors by number.",
      "zone": "lower",
@@ -4260,7 +4142,7 @@
       {
        "from": "2025-01",
        "to": "2025-02",
-       "label": "JANUARY THIRD \u00b7 PLAN EFFECTIVE",
+       "label": "JANUARY THIRD",
        "cue": "E38_060",
        "anchor": "January third",
        "anchor_onset_s": 0.9,
@@ -4277,7 +4159,7 @@
       {
        "from": "2025-02",
        "to": "2025-03",
-       "label": "FEB 2025 \u00b7 PAYMENTS FOLLOWED",
+       "label": "PAYMENTS FOLLOWED",
        "cue": "E38_060",
        "anchor": "payments followed",
        "anchor_onset_s": 3.02,
@@ -4402,32 +4284,43 @@
      "E38_062"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "DualLineChart2",
    "props": {
     "chart": {
-     "beforeLabel": "NOV 2022",
-     "afterLabel": "JUL 2026",
-     "highlight": "CONVENIENCE",
-     "lines": [
+     "series": [
       {
-       "label": "CONVENIENCE",
-       "before": 100,
-       "beforeText": "100%",
-       "after": 120,
-       "afterText": "120%",
-       "value": 120,
-       "valueText": "120%",
-       "claim": "C25"
+       "name": "SMALL",
+       "points": [
+        {
+         "label": "NOV 2022",
+         "value": 100,
+         "valueText": "100%",
+         "claim": "C25"
+        },
+        {
+         "label": "JUL 2026",
+         "value": 120,
+         "valueText": "120%",
+         "claim": "C25"
+        }
+       ]
       },
       {
-       "label": "MAIN CLASSES",
-       "before": 100,
-       "beforeText": "100%",
-       "after": 105,
-       "afterText": "105%",
-       "value": 105,
-       "valueText": "105%",
-       "claim": "C25"
+       "name": "MAIN",
+       "points": [
+        {
+         "label": "NOV 2022",
+         "value": 100,
+         "valueText": "100%",
+         "claim": "C25"
+        },
+        {
+         "label": "JUL 2026",
+         "value": 105,
+         "valueText": "105%",
+         "claim": "C25"
+        }
+       ]
       }
      ],
      "reveal": [
@@ -4436,9 +4329,9 @@
      ],
      "out": 4.48
     },
-    "source": "FTX Recovery Trust \u00b7 % of frozen claim, separate classes",
+    "source": "FTX estate \u00b7 % of frozen claim",
     "title": {
-     "text": "PAID BY JULY 2026 \u00b7 % OF FROZEN CLAIM",
+     "text": "PAID BY JULY 2026 \u00b7 %",
      "reveal": [
       0.1,
       0.4
@@ -4462,26 +4355,35 @@
      "E38_063"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "AnimatedLineChart",
    "props": {
     "chart": {
-     "beforeLabel": "NOV 2022",
-     "afterLabel": "JUL 2026",
-     "highlight": "1 BTC CLAIM",
-     "lines": [
+     "points": [
       {
-       "label": "1 BTC CLAIM",
-       "before": 16871.63,
-       "beforeText": "$16,871.63",
-       "after": 17715.21,
-       "afterText": "$17,715.21",
+       "x": 2022,
+       "label": "CLAIM",
+       "value": 16871.63,
+       "valueText": "$16,871.63",
+       "claim": "C26"
+      },
+      {
+       "x": 2024,
+       "label": "PROJECTED",
+       "value": 19908.52,
+       "valueText": "$19,908.52",
+       "claim": "C26"
+      },
+      {
+       "x": 2026,
+       "label": "PAID",
        "value": 17715.21,
        "valueText": "$17,715.21",
        "claim": "C26"
       }
      ],
+     "unit": "$",
      "reveal": [
-      0.1,
+      0.0,
       3.36
      ],
      "out": 5.66
@@ -4728,7 +4630,7 @@
    "template": "CodeSpecTerminal",
    "props": {
     "kicker": "THE LUCKY TICKET",
-    "windowTitle": "Anthropic sale schedule, Doc 10348-1",
+    "windowTitle": "Anthropic sale schedule",
     "variant": "spec",
     "language": "spec",
     "code": "Anthropic PBC shares\nheld by the estate:\n44,539,240 shares\nSeries B preferred.",
@@ -4763,31 +4665,35 @@
      "E38_068"
     ]
    },
-   "template": "WaterfallChart2",
+   "template": "AnimatedLineChart",
    "props": {
     "chart": {
-     "start": {
-      "label": "COST 2021",
-      "value": 500,
-      "valueText": "$500.0M",
-      "claim": "C28"
-     },
-     "steps": [
+     "points": [
       {
-       "label": "GROSS GAIN",
-       "value": 836.4,
-       "valueText": "+$836.4M",
+       "x": 2021,
+       "label": "COST",
+       "value": 500,
+       "valueText": "$500.0M",
+       "claim": "C28"
+      },
+      {
+       "x": 2023,
+       "label": "HELD",
+       "value": 500,
+       "valueText": "$500.0M",
+       "claim": "C28"
+      },
+      {
+       "x": 2024,
+       "label": "SALE",
+       "value": 1336.4,
+       "valueText": "$1,336.4M",
        "claim": "C31"
       }
      ],
-     "total": {
-      "label": "GROSS SALE",
-      "value": 1336.4,
-      "valueText": "$1,336.4M",
-      "claim": "C31"
-     },
+     "unit": "$M",
      "reveal": [
-      0.1,
+      0.0,
       2.84
      ],
      "out": 5.14
@@ -4821,7 +4727,7 @@
    "template": "CodeSpecTerminal",
    "props": {
     "kicker": "THE STAKE",
-    "windowTitle": "Anthropic sale schedule, Doc 10348-1",
+    "windowTitle": "Anthropic sale schedule",
     "variant": "spec",
     "language": "spec",
     "code": "Series B preferred shares\nheld by the estate:\n44,539,240 shares\nsold in two tranches,\nMarch to June 2024.",
@@ -5104,8 +5010,8 @@
      "title": "NOT HIS FORESIGHT",
      "subline": "NASSAU, BAHAMAS",
      "reveal": [
-      0.85,
-      1.15
+      0.05,
+      0.3
      ],
      "out": 3.33,
      "copy": {
@@ -5150,11 +5056,6 @@
    "asset_sync": {
     "cue": "E38_073",
     "words": "foresight"
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.6,
-    "dir": "left"
    }
   },
   {
@@ -5250,8 +5151,8 @@
      "title": "ASSETS REBOUNDED",
      "subline": "CLAIMS FROZEN NEAR THE BOTTOM",
      "reveal": [
-      0.05,
-      0.3
+      0.85,
+      1.15
      ],
      "out": 4.8,
      "copy": {
@@ -5296,6 +5197,11 @@
    "asset_sync": {
     "cue": "E38_075",
     "words": "Other assets rebounded"
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6,
+    "dir": "right"
    }
   },
   {
@@ -5536,26 +5442,35 @@
      "E38_079"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "AnimatedLineChart",
    "props": {
     "chart": {
-     "beforeLabel": "MAY 2024",
-     "afterLabel": "JUL 2026",
-     "highlight": "MAIN CLASSES",
-     "lines": [
+     "points": [
       {
-       "label": "MAIN CLASSES",
-       "before": 118,
-       "beforeText": "118%",
-       "after": 105,
-       "afterText": "105%",
+       "x": 2022,
+       "label": "FROZEN",
+       "value": 100,
+       "valueText": "100%",
+       "claim": "C25"
+      },
+      {
+       "x": 2024,
+       "label": "PROJECTED",
+       "value": 118,
+       "valueText": "118%",
+       "claim": "C22"
+      },
+      {
+       "x": 2026,
+       "label": "PAID",
        "value": 105,
        "valueText": "105%",
        "claim": "C25"
       }
      ],
+     "unit": "%",
      "reveal": [
-      0.1,
+      0.0,
       2.6
      ],
      "out": 4.9
@@ -5835,7 +5750,7 @@
    "template": "CodeSpecTerminal",
    "props": {
     "kicker": "FORFEITURE",
-    "windowTitle": "SDNY judgment, 28 Mar 2024",
+    "windowTitle": "SDNY judgment",
     "variant": "spec",
     "language": "spec",
     "code": "forfeiture judgment\nproceeds of the fraud:\n$11.02 billion",
@@ -6374,34 +6289,6 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0.0,
-       "scale": 1.05,
-       "x": -1.5,
-       "y": 0
-      },
-      {
-       "at": 2.0,
-       "scale": 1.14,
-       "x": 1.5,
-       "y": -1
-      },
-      {
-       "at": 4.0,
-       "scale": 1.08,
-       "x": -1.0,
-       "y": 0
-      },
-      {
-       "at": 5.9,
-       "scale": 1.12,
-       "x": 0,
-       "y": 0
-      }
-     ]
-    },
     "quote": {
      "text": "He was not sentenced for stealing customer funds.",
      "zone": "lower",
@@ -6735,34 +6622,6 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0.0,
-       "scale": 1.05,
-       "x": -1.5,
-       "y": 0
-      },
-      {
-       "at": 3.15,
-       "scale": 1.14,
-       "x": 1.5,
-       "y": -1
-      },
-      {
-       "at": 6.3,
-       "scale": 1.08,
-       "x": -1.0,
-       "y": 0
-      },
-      {
-       "at": 9.35,
-       "scale": 1.12,
-       "x": 0,
-       "y": 0
-      }
-     ]
-    },
     "quote": {
      "text": "One hundred eighteen percent was an offer projected on paper.",
      "zone": "lower",
@@ -6786,13 +6645,13 @@
     "attribution": {
      "text": "OFFER ON PAPER \u00b7 25 YEARS SERVED",
      "reveal": [
-      0.35,
-      0.75
+      5.9,
+      6.3
      ],
      "out": 9.45,
      "sync": {
       "cue": "E38_096",
-      "word": "offer"
+      "word": "sentence"
      }
     }
    },

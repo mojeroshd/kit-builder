@@ -150,36 +150,6 @@
    "license_provenance": "original source page",
    "sha256": "058317f9dfb8121148c4509980e5d1460b48dafaa95ce1e1a36c261ee403a9a8"
   },
-  "heat-court": {
-   "caption": "FTX Arena During A Miami Heat Playoff Game",
-   "credit": "Gatorfan252525",
-   "date": "2022-06-06",
-   "file": "heat-court.jpg",
-   "license": "CC BY-SA 4.0",
-   "period_label": "2022",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:FTX_Arena_During_A_Miami_Heat_Playoff_Game.jpg",
-   "title": "File:FTX Arena During A Miami Heat Playoff Game.jpg",
-   "width": 1600,
-   "height": 1173,
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "content_class": "photograph",
-   "face_none": {
-    "identity_audit_ref": "heat-court",
-    "checked_by": "e38 visual inspection",
-    "checked_on": "2026-12-31",
-    "note": "viewed on labelled pool contact sheet; plate clear of any face"
-   },
-   "narration_line": "E38_40 \u2014 Investors, meanwhile, were allegedly told Alameda had no special privileges and customer assets were safe.",
-   "identity_as_read": "FTX Arena During A Miami Heat Playoff Game",
-   "subject": "FTX Arena interior, naming-rights empire",
-   "depicted_period": "2022",
-   "line_year": 2022,
-   "source_year": 2022,
-   "source_date_text": "2022-06-06",
-   "license_provenance": "original source page",
-   "sha256": "bf00ea360a2650ac42b4e1b3c24325b2a66aaa9d774f34b519efa2b38d97fd86"
-  },
   "sec-hq": {
    "caption": "The U.S. Securities and Exchange Commission headquarters located at 100 F Street, NE in the Near Northeast neighborhood of Washington, D.C.",
    "credit": "AgnosticPreachersKid",

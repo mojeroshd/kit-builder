@@ -1,32 +1,27 @@
 {
  "questions": [
   {
-   "qid": "Q-E38_01",
-   "shot_id": "E38_01",
-   "template": "HeroObject",
-   "key_still": "E38_01__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
-   "expected": {
-    "title": "OFFERED 118% · SERVING 25 YEARS",
-    "values": []
-   }
-  },
-  {
-   "qid": "Q-E38_02",
-   "shot_id": "E38_02",
-   "template": "AnimatedLineChart",
-   "key_still": "E38_02__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
-   "expected": {
-    "title": "A PROJECTION, NOT A PAYMENT · %",
-    "values": []
-   }
-  },
-  {
    "qid": "Q-E38_06",
    "shot_id": "E38_06",
-   "template": "AreaCompare",
+   "template": "CodeSpecTerminal",
    "key_still": "E38_06__final.jpg",
+   "question": "The code window is complete. Which file or document is it, and which token on which line is marked?",
+   "expected": {
+    "windowTitle": "Distribution record, July 2026",
+    "marks": [
+     {
+      "line": 3,
+      "match": "105% by July 2026"
+     }
+    ],
+    "source": "FTX Recovery Trust distributions"
+   }
+  },
+  {
+   "qid": "Q-E38_08",
+   "shot_id": "E38_08",
+   "template": "HeroObject",
+   "key_still": "E38_08__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "BOTH TRUE AT ONCE",
@@ -34,21 +29,10 @@
    }
   },
   {
-   "qid": "Q-E38_08",
-   "shot_id": "E38_08",
-   "template": "AreaCompare",
-   "key_still": "E38_08__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
-   "expected": {
-    "title": "RAISED VS PAPER VALUE · $ BILLIONS",
-    "values": []
-   }
-  },
-  {
-   "qid": "Q-E38_09",
-   "shot_id": "E38_09",
+   "qid": "Q-E38_10",
+   "shot_id": "E38_10",
    "template": "NumberCard2",
-   "key_still": "E38_09__final.jpg",
+   "key_still": "E38_10__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "",
@@ -56,35 +40,124 @@
    }
   },
   {
-   "qid": "Q-E38_20",
-   "shot_id": "E38_20",
-   "template": "HeroObject",
-   "key_still": "E38_20__final.jpg",
+   "qid": "Q-E38_13",
+   "shot_id": "E38_13",
+   "template": "AnimatedLineChart",
+   "key_still": "E38_13__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "title": "THE BACK DOOR",
+    "title": "THE ESTIMATE ROSE · $ BILLIONS",
     "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_16",
+   "shot_id": "E38_16",
+   "template": "NumberCard2",
+   "key_still": "E38_16__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$275M",
+    "line": "TEMASEK, AFTER DUE DILIGENCE"
+   }
+  },
+  {
+   "qid": "Q-E38_20",
+   "shot_id": "E38_20",
+   "template": "DossierCastGrid",
+   "key_still": "E38_20__final.jpg",
+   "question": "The cast card is complete. Which people does it show, and what role and status does each carry?",
+   "expected": {
+    "people": [
+     {
+      "name": "Sam Bankman-Fried",
+      "role": "Founder, Alameda and FTX",
+      "status": "Prison"
+     },
+     {
+      "name": "Caroline Ellison",
+      "role": "Alameda chief",
+      "status": "Prison"
+     },
+     {
+      "name": "Gary Wang",
+      "role": "FTX co-founder",
+      "status": "Time served"
+     },
+     {
+      "name": "Nishad Singh",
+      "role": "Engineering head",
+      "status": "Time served"
+     }
+    ]
    }
   },
   {
    "qid": "Q-E38_21",
    "shot_id": "E38_21",
-   "template": "HeroObject",
+   "template": "MapLocationZoom",
    "key_still": "E38_21__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "question": "The map has landed. Which place is pinned, and what date and caption does its card show?",
    "expected": {
-    "title": "COMMINGLED AND SPENT",
-    "values": []
+    "stops": [
+     {
+      "name": "Hong Kong",
+      "date": "May 2019",
+      "caption": "FTX begins operations"
+     }
+    ]
    }
   },
   {
    "qid": "Q-E38_22",
    "shot_id": "E38_22",
-   "template": "HeroObject",
+   "template": "DossierCastGrid",
    "key_still": "E38_22__final.jpg",
+   "question": "The cast card is complete. Which people does it show, and what role and status does each carry?",
+   "expected": {
+    "people": [
+     {
+      "name": "Caroline Ellison",
+      "role": "Co-chief, then sole chief",
+      "status": "Prison"
+     },
+     {
+      "name": "Sam Bankman-Fried",
+      "role": "Founder",
+      "status": "Prison"
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-E38_23",
+   "shot_id": "E38_23",
+   "template": "DossierCastGrid",
+   "key_still": "E38_23__final.jpg",
+   "question": "The cast card is complete. Which people does it show, and what role and status does each carry?",
+   "expected": {
+    "people": [
+     {
+      "name": "Caroline Ellison",
+      "role": "Co-chief, then sole chief",
+      "status": "Prison"
+     },
+     {
+      "name": "Sam Bankman-Fried",
+      "role": "Founder",
+      "status": "Prison"
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-E38_24",
+   "shot_id": "E38_24",
+   "template": "HeroObject",
+   "key_still": "E38_24__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "title": "SCREEN BALANCES, ALAMEDA CASH",
+    "title": "THE BACK DOOR",
     "values": []
    }
   },
@@ -95,151 +168,269 @@
    "key_still": "E38_25__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "title": "TRADE WITHOUT ASSETS",
+    "title": "COMMINGLED AND SPENT",
     "values": []
    }
   },
   {
    "qid": "Q-E38_26",
    "shot_id": "E38_26",
-   "template": "AreaCompare",
+   "template": "HeroObject",
    "key_still": "E38_26__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "title": "CAPACITY, NOT THEFT · $ BILLIONS",
+    "title": "SCREEN BALANCES, ALAMEDA CASH",
     "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_27",
+   "shot_id": "E38_27",
+   "template": "PrimaryArtifactCard",
+   "key_still": "E38_27__final.jpg",
+   "question": "The artifact card is complete. What kind of document is it (post, email, headline or filing), and which words are highlighted?",
+   "expected": {
+    "variant": "court_filing",
+    "highlight": "approximately $8 billion",
+    "source": "CFTC complaint, Case 1:23-cv-01684, para 59"
    }
   },
   {
    "qid": "Q-E38_28",
    "shot_id": "E38_28",
-   "template": "AreaCompare",
+   "template": "CodeSpecTerminal",
    "key_still": "E38_28__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "question": "The code window is complete. Which file or document is it, and which token on which line is marked?",
    "expected": {
-    "title": "HOUSE CREDIT · FIRMS",
-    "values": []
+    "windowTitle": "CFTC complaint, para 57",
+    "marks": [
+     {
+      "line": 59,
+      "match": "allow negative flag"
+     }
+    ],
+    "source": "CFTC complaint, Case 1:23-cv-01684, para 57"
    }
   },
   {
-   "qid": "Q-E38_30",
-   "shot_id": "E38_30",
-   "template": "NumberCard2",
-   "key_still": "E38_30__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "qid": "Q-E38_29",
+   "shot_id": "E38_29",
+   "template": "FlowNetworkDiagram",
+   "key_still": "E38_29__final.jpg",
+   "question": "The flow diagram is complete. Which parties does it connect, in what order, and which link is broken?",
    "expected": {
-    "amount": "$8B",
-    "line": "EXCEEDED LIFETIME REVENUE"
+    "nodes": [
+     "Customers",
+     "FTX",
+     "Alameda"
+    ],
+    "broken": [],
+    "source": "CFTC complaint, allow negative flag"
    }
   },
   {
    "qid": "Q-E38_31",
    "shot_id": "E38_31",
-   "template": "NumberCard2",
+   "template": "PrimaryArtifactCard",
    "key_still": "E38_31__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "question": "The artifact card is complete. What kind of document is it (post, email, headline or filing), and which words are highlighted?",
    "expected": {
-    "amount": "$8B",
-    "line": "LIABILITY MOVED, UNRELATED NAME"
+    "variant": "court_filing",
+    "highlight": "could not be liquidated",
+    "source": "CFTC complaint, Case 1:23-cv-01684, paras 55-56"
+   }
+  },
+  {
+   "qid": "Q-E38_32",
+   "shot_id": "E38_32",
+   "template": "FlowNetworkDiagram",
+   "key_still": "E38_32__final.jpg",
+   "question": "The flow diagram is complete. Which parties does it connect, in what order, and which link is broken?",
+   "expected": {
+    "nodes": [
+     "Other customers",
+     "Alameda",
+     "FTX"
+    ],
+    "broken": [],
+    "source": "SEC complaint; CFTC complaint"
+   }
+  },
+  {
+   "qid": "Q-E38_33",
+   "shot_id": "E38_33",
+   "template": "HeroObject",
+   "key_still": "E38_33__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "OWED ABOUT $8 BILLION",
+    "values": []
    }
   },
   {
    "qid": "Q-E38_34",
    "shot_id": "E38_34",
-   "template": "NumberCard2",
+   "template": "PrimaryArtifactCard",
    "key_still": "E38_34__final.jpg",
+   "question": "The artifact card is complete. What kind of document is it (post, email, headline or filing), and which words are highlighted?",
+   "expected": {
+    "variant": "court_filing",
+    "highlight": "exceeded FTX total lifetime revenue",
+    "source": "CFTC complaint, Case 1:23-cv-01684, para 59"
+   }
+  },
+  {
+   "qid": "Q-E38_35",
+   "shot_id": "E38_35",
+   "template": "NumberCard2",
+   "key_still": "E38_35__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
-    "amount": "1",
-    "line": "FINANCIALS SHOWN, CREDIT OMITTED"
+    "amount": "$8B",
+    "line": "CFTC COMPLAINT FIGURE"
    }
   },
   {
    "qid": "Q-E38_36",
    "shot_id": "E38_36",
-   "template": "AreaCompare",
+   "template": "FlowNetworkDiagram",
    "key_still": "E38_36__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "question": "The flow diagram is complete. Which parties does it connect, in what order, and which link is broken?",
    "expected": {
-    "title": "LEAKED BALANCE SHEET · $ BILLIONS",
-    "values": []
+    "nodes": [
+     "Alameda liability",
+     "Unrelated account",
+     "FTX ledgers"
+    ],
+    "broken": [
+     "hidden"
+    ],
+    "source": "CFTC complaint, liability reallocated"
    }
   },
   {
    "qid": "Q-E38_37",
    "shot_id": "E38_37",
-   "template": "NumberCard2",
+   "template": "PrimaryArtifactCard",
    "key_still": "E38_37__final.jpg",
+   "question": "The artifact card is complete. What kind of document is it (post, email, headline or filing), and which words are highlighted?",
+   "expected": {
+    "variant": "court_filing",
+    "highlight": "our Korean friend's account",
+    "source": "CFTC complaint, Case 1:23-cv-01684, para 61"
+   }
+  },
+  {
+   "qid": "Q-E38_39",
+   "shot_id": "E38_39",
+   "template": "FlowNetworkDiagram",
+   "key_still": "E38_39__final.jpg",
+   "question": "The flow diagram is complete. Which parties does it connect, in what order, and which link is broken?",
+   "expected": {
+    "nodes": [
+     "FTX",
+     "Investors",
+     "Alameda"
+    ],
+    "broken": [
+     "privileges in code"
+    ],
+    "source": "SEC complaint, investor representations"
+   }
+  },
+  {
+   "qid": "Q-E38_40",
+   "shot_id": "E38_40",
+   "template": "NumberCard2",
+   "key_still": "E38_40__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
-    "amount": "$5.8B",
-    "line": "TOKEN EXPOSURE · FTT"
+    "amount": "0",
+    "line": "ASSETS SAFE"
+   }
+  },
+  {
+   "qid": "Q-E38_41",
+   "shot_id": "E38_41",
+   "template": "FlowNetworkDiagram",
+   "key_still": "E38_41__final.jpg",
+   "question": "The flow diagram is complete. Which parties does it connect, in what order, and which link is broken?",
+   "expected": {
+    "nodes": [
+     "Audited financials",
+     "Investors",
+     "Credit line"
+    ],
+    "broken": [
+     "omitted entirely"
+    ],
+    "source": "SEC complaint, audited financials"
    }
   },
   {
    "qid": "Q-E38_48",
    "shot_id": "E38_48",
-   "template": "AnimatedLineChart",
+   "template": "PrimaryArtifactCard",
    "key_still": "E38_48__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "question": "The artifact card is complete. What kind of document is it (post, email, headline or filing), and which words are highlighted?",
    "expected": {
-    "title": "PETITION DATE FIXED IT · %",
-    "values": []
+    "variant": "tweet",
+    "highlight": "Assets are fine",
+    "source": "SBF tweet, 7 Nov 2022, in CFTC complaint"
    }
   },
   {
-   "qid": "Q-E38_49",
-   "shot_id": "E38_49",
-   "template": "AreaCompare",
-   "key_still": "E38_49__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "qid": "Q-E38_53",
+   "shot_id": "E38_53",
+   "template": "DossierCastGrid",
+   "key_still": "E38_53__final.jpg",
+   "question": "The cast card is complete. Which people does it show, and what role and status does each carry?",
    "expected": {
-    "title": "PETITION PRICES · $ PER COIN",
-    "values": []
+    "people": [
+     {
+      "name": "Sam Bankman-Fried",
+      "role": "Chief executive, resigns",
+      "status": "Out"
+     },
+     {
+      "name": "John Ray III",
+      "role": "Chief executive, takes over",
+      "status": "In charge"
+     }
+    ]
    }
   },
   {
-   "qid": "Q-E38_50",
-   "shot_id": "E38_50",
-   "template": "NumberCard2",
-   "key_still": "E38_50__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "qid": "Q-E38_54",
+   "shot_id": "E38_54",
+   "template": "PrimaryArtifactCard",
+   "key_still": "E38_54__final.jpg",
+   "question": "The artifact card is complete. What kind of document is it (post, email, headline or filing), and which words are highlighted?",
    "expected": {
-    "amount": "",
-    "line": ""
-   }
-  },
-  {
-   "qid": "Q-E38_52",
-   "shot_id": "E38_52",
-   "template": "AnimatedLineChart",
-   "key_still": "E38_52__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
-   "expected": {
-    "title": "ABOVE 100% BECAME POSSIBLE · %",
-    "values": []
+    "variant": "court_filing",
+    "highlight": "complete failure of corporate controls",
+    "source": "Ray declaration, Case 22-11068, Doc 24"
    }
   },
   {
    "qid": "Q-E38_55",
    "shot_id": "E38_55",
-   "template": "AnimatedLineChart",
+   "template": "MapLocationZoom",
    "key_still": "E38_55__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "question": "The map has landed. Which place is pinned, and what date and caption does its card show?",
    "expected": {
-    "title": "118% PROJECTION, NOT COINS · %",
-    "values": []
-   }
-  },
-  {
-   "qid": "Q-E38_56",
-   "shot_id": "E38_56",
-   "template": "AnimatedLineChart",
-   "key_still": "E38_56__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
-   "expected": {
-    "title": "PROJECTION CONFIRMED · %",
-    "values": []
+    "stops": [
+     {
+      "name": "Nassau, Bahamas",
+      "date": "12 Dec 2022",
+      "caption": "Arrested in the Bahamas"
+     },
+     {
+      "name": "New York",
+      "date": "21 Dec 2022",
+      "caption": "Extradited to face charges"
+     }
+    ]
    }
   },
   {
@@ -249,41 +440,91 @@
    "key_still": "E38_57__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "title": "PLAN TO PAYMENTS · %",
+    "title": "FROZEN CLAIM TO PROJECTION · %",
     "values": []
    }
   },
   {
    "qid": "Q-E38_58",
    "shot_id": "E38_58",
-   "template": "HeroObject",
+   "template": "AnimatedLineChart",
    "key_still": "E38_58__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "title": "THE LEDGER, UPDATED",
+    "title": "PETITION DATE FIXED IT · %",
     "values": []
    }
   },
   {
    "qid": "Q-E38_59",
    "shot_id": "E38_59",
-   "template": "NumberCard2",
+   "template": "MapLocationZoom",
    "key_still": "E38_59__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "question": "The map has landed. Which place is pinned, and what date and caption does its card show?",
    "expected": {
-    "amount": "",
-    "line": ""
+    "stops": [
+     {
+      "name": "Wilmington, Delaware",
+      "date": "11 Nov 2022",
+      "caption": "1 BTC becomes a $16,871.63 claim"
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-E38_60",
+   "shot_id": "E38_60",
+   "template": "AnimatedLineChart",
+   "key_still": "E38_60__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "ETHER CLAIM TO CASH · $",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_61",
+   "shot_id": "E38_61",
+   "template": "AnimatedLineChart",
+   "key_still": "E38_61__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "PAID IN CASH, NOT COINS · %",
+    "values": []
    }
   },
   {
    "qid": "Q-E38_64",
    "shot_id": "E38_64",
-   "template": "AnimatedLineChart",
+   "template": "FlowNetworkDiagram",
    "key_still": "E38_64__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "question": "The flow diagram is complete. Which parties does it connect, in what order, and which link is broken?",
    "expected": {
-    "title": "ANTHROPIC STAKE · $ BILLIONS",
-    "values": []
+    "nodes": [
+     "Small claims",
+     "Convenience class",
+     "Main classes"
+    ],
+    "broken": [
+     "never summed"
+    ],
+    "source": "FTX plan, convenience claims class"
+   }
+  },
+  {
+   "qid": "Q-E38_67",
+   "shot_id": "E38_67",
+   "template": "MapLocationZoom",
+   "key_still": "E38_67__final.jpg",
+   "question": "The map has landed. Which place is pinned, and what date and caption does its card show?",
+   "expected": {
+    "stops": [
+     {
+      "name": "Wilmington, Delaware",
+      "date": "Oct 2024",
+      "caption": "Court confirms the plan, about 119%"
+     }
+    ]
    }
   },
   {
@@ -293,63 +534,342 @@
    "key_still": "E38_69__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "title": "LUCK ENTERS THE LEDGER",
+    "title": "THE LEDGER, UPDATED",
     "values": []
    }
   },
   {
-   "qid": "Q-E38_70",
-   "shot_id": "E38_70",
-   "template": "AreaCompare",
-   "key_still": "E38_70__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
-   "expected": {
-    "title": "COST VS GROSS SALE · $M",
-    "values": []
-   }
-  },
-  {
-   "qid": "Q-E38_72",
-   "shot_id": "E38_72",
+   "qid": "Q-E38_71",
+   "shot_id": "E38_71",
    "template": "AnimatedLineChart",
-   "key_still": "E38_72__final.jpg",
+   "key_still": "E38_71__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "title": "PROJECTED, THEN PAID · %",
+    "title": "ONE BITCOIN CLAIM · $",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_74",
+   "shot_id": "E38_74",
+   "template": "FlowNetworkDiagram",
+   "key_still": "E38_74__final.jpg",
+   "question": "The flow diagram is complete. Which parties does it connect, in what order, and which link is broken?",
+   "expected": {
+    "nodes": [
+     "Venture stakes",
+     "Tokens",
+     "Settlements",
+     "Estate"
+    ],
+    "broken": [],
+    "source": "FTX bankruptcy estate, asset sales"
+   }
+  },
+  {
+   "qid": "Q-E38_75",
+   "shot_id": "E38_75",
+   "template": "CodeSpecTerminal",
+   "key_still": "E38_75__final.jpg",
+   "question": "The code window is complete. Which file or document is it, and which token on which line is marked?",
+   "expected": {
+    "windowTitle": "Anthropic sale schedule",
+    "marks": [
+     {
+      "line": 3,
+      "match": "44,539,240 shares"
+     }
+    ],
+    "source": "Anthropic sale schedule, Case 22-11068"
+   }
+  },
+  {
+   "qid": "Q-E38_76",
+   "shot_id": "E38_76",
+   "template": "AnimatedLineChart",
+   "key_still": "E38_76__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "COST TO GROSS SALE · $M",
     "values": []
    }
   },
   {
    "qid": "Q-E38_77",
    "shot_id": "E38_77",
-   "template": "AreaCompare",
+   "template": "CodeSpecTerminal",
    "key_still": "E38_77__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "question": "The code window is complete. Which file or document is it, and which token on which line is marked?",
    "expected": {
-    "title": "LUCK DOES NOT REWRITE THEFT · $ BILLIONS",
-    "values": []
+    "windowTitle": "Anthropic sale schedule",
+    "marks": [
+     {
+      "line": 3,
+      "match": "44,539,240 shares"
+     }
+    ],
+    "source": "Anthropic sale schedule, Case 22-11068"
    }
   },
   {
    "qid": "Q-E38_80",
    "shot_id": "E38_80",
-   "template": "NumberCard2",
+   "template": "HeroObject",
    "key_still": "E38_80__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "amount": "$11.02B",
-    "line": "BILLION-DOLLAR JUDGMENT"
+    "title": "LUCK ENTERS THE LEDGER",
+    "values": []
    }
   },
   {
-   "qid": "Q-E38_91",
-   "shot_id": "E38_91",
+   "qid": "Q-E38_81",
+   "shot_id": "E38_81",
+   "template": "MapLocationZoom",
+   "key_still": "E38_81__final.jpg",
+   "question": "The map has landed. Which place is pinned, and what date and caption does its card show?",
+   "expected": {
+    "stops": [
+     {
+      "name": "Wilmington, Delaware",
+      "date": "2024",
+      "caption": "The estate sold it, not Bankman-Fried"
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-E38_83",
+   "shot_id": "E38_83",
+   "template": "NumberCard2",
+   "key_still": "E38_83__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$0",
+    "line": "ANTHROPIC VALUATIONS"
+   }
+  },
+  {
+   "qid": "Q-E38_86",
+   "shot_id": "E38_86",
+   "template": "CodeSpecTerminal",
+   "key_still": "E38_86__final.jpg",
+   "question": "The code window is complete. Which file or document is it, and which token on which line is marked?",
+   "expected": {
+    "windowTitle": "Robinhood seizure record",
+    "marks": [
+     {
+      "line": 3,
+      "match": "$605.7 million"
+     }
+    ],
+    "source": "US Marshals seizure; Robinhood buyback"
+   }
+  },
+  {
+   "qid": "Q-E38_87",
+   "shot_id": "E38_87",
+   "template": "FlowNetworkDiagram",
+   "key_still": "E38_87__final.jpg",
+   "question": "The flow diagram is complete. Which parties does it connect, in what order, and which link is broken?",
+   "expected": {
+    "nodes": [
+     "Asset sales",
+     "Legal settlements",
+     "Timing luck",
+     "Recovery"
+    ],
+    "broken": [
+     "rebound"
+    ],
+    "source": "FTX bankruptcy estate, recovery sources"
+   }
+  },
+  {
+   "qid": "Q-E38_89",
+   "shot_id": "E38_89",
+   "template": "AnimatedLineChart",
+   "key_still": "E38_89__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "PROJECTED VS PAID · %",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_92",
+   "shot_id": "E38_92",
+   "template": "NumberCard2",
+   "key_still": "E38_92__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "",
+    "line": ""
+   }
+  },
+  {
+   "qid": "Q-E38_93",
+   "shot_id": "E38_93",
+   "template": "CodeSpecTerminal",
+   "key_still": "E38_93__final.jpg",
+   "question": "The code window is complete. Which file or document is it, and which token on which line is marked?",
+   "expected": {
+    "windowTitle": "SDNY judgment",
+    "marks": [
+     {
+      "line": 3,
+      "match": "$11.02 billion"
+     }
+    ],
+    "source": "SDNY judgment, 28 Mar 2024"
+   }
+  },
+  {
+   "qid": "Q-E38_94",
+   "shot_id": "E38_94",
+   "template": "NumberCard2",
+   "key_still": "E38_94__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "",
+    "line": ""
+   }
+  },
+  {
+   "qid": "Q-E38_96",
+   "shot_id": "E38_96",
+   "template": "DossierCastGrid",
+   "key_still": "E38_96__final.jpg",
+   "question": "The cast card is complete. Which people does it show, and what role and status does each carry?",
+   "expected": {
+    "people": [
+     {
+      "name": "Caroline Ellison",
+      "role": "Alameda chief, 7 counts",
+      "status": "Prison"
+     },
+     {
+      "name": "Gary Wang",
+      "role": "FTX co-founder, 4 counts",
+      "status": "Time served"
+     },
+     {
+      "name": "Nishad Singh",
+      "role": "Engineering head, 6 counts",
+      "status": "Time served"
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-E38_97",
+   "shot_id": "E38_97",
+   "template": "DossierCastGrid",
+   "key_still": "E38_97__final.jpg",
+   "question": "The cast card is complete. Which people does it show, and what role and status does each carry?",
+   "expected": {
+    "people": [
+     {
+      "name": "Caroline Ellison",
+      "role": "Alameda chief, 7 counts",
+      "status": "Prison"
+     },
+     {
+      "name": "Gary Wang",
+      "role": "FTX co-founder, 4 counts",
+      "status": "Time served"
+     },
+     {
+      "name": "Nishad Singh",
+      "role": "Engineering head, 6 counts",
+      "status": "Time served"
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-E38_98",
+   "shot_id": "E38_98",
+   "template": "DossierCastGrid",
+   "key_still": "E38_98__final.jpg",
+   "question": "The cast card is complete. Which people does it show, and what role and status does each carry?",
+   "expected": {
+    "people": [
+     {
+      "name": "Caroline Ellison",
+      "role": "Alameda chief, 7 counts",
+      "status": "Prison"
+     },
+     {
+      "name": "Gary Wang",
+      "role": "FTX co-founder, 4 counts",
+      "status": "Time served"
+     },
+     {
+      "name": "Nishad Singh",
+      "role": "Engineering head, 6 counts",
+      "status": "Time served"
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-E38_100",
+   "shot_id": "E38_100",
+   "template": "DossierCastGrid",
+   "key_still": "E38_100__final.jpg",
+   "question": "The cast card is complete. Which people does it show, and what role and status does each carry?",
+   "expected": {
+    "people": [
+     {
+      "name": "Ryan Salame",
+      "role": "Political contributions, money transmission",
+      "status": "Prison"
+     },
+     {
+      "name": "Caroline Ellison",
+      "role": "Alameda chief, fraud",
+      "status": "Prison"
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-E38_101",
+   "shot_id": "E38_101",
+   "template": "NumberCard2",
+   "key_still": "E38_101__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "90",
+    "line": "UNLICENSED TRANSMISSION"
+   }
+  },
+  {
+   "qid": "Q-E38_105",
+   "shot_id": "E38_105",
    "template": "HeroObject",
-   "key_still": "E38_91__final.jpg",
+   "key_still": "E38_105__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "THE FINAL LEDGER",
     "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_106",
+   "shot_id": "E38_106",
+   "template": "MapLocationZoom",
+   "key_still": "E38_106__final.jpg",
+   "question": "The map has landed. Which place is pinned, and what date and caption does its card show?",
+   "expected": {
+    "stops": [
+     {
+      "name": "New York",
+      "date": "2023",
+      "caption": "Fraud complete when money was taken"
+     }
+    ]
    }
   }
  ]

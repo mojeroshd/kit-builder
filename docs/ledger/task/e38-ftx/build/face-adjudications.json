@@ -628,5 +628,19 @@
   "by": "e38 visual inspection",
   "note": "viewed stills sheets: asset-less matte, no protected face under plate",
   "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E38_95",
+  "kind": "no_face",
+  "by": "e38 visual inspection",
+  "note": "viewed stills sheets: courthouse building exterior, no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E38_99",
+  "kind": "no_face",
+  "by": "e38 visual inspection",
+  "note": "viewed stills sheets: MDC Brooklyn building exterior, no face",
+  "expires": "2027-03-30"
  }
 ]

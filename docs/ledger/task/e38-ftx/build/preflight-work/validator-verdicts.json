@@ -1,11 +1,17 @@
 {
  "episode": 38,
- "findings": [],
+ "findings": [
+  {
+   "check_id": "validator.motion_checklist",
+   "kind": "blocking",
+   "text": "voice seam: seam record verdict is 'FAIL': loudness shifts 1.89 dB across the seam (limit 1.50 dB) -- regenerate the part with the episode seed; never patch the join in the mix; median pitch shifts 7.33 % across the seam (limit 6.00 %) -- regenerate the part with the episode seed; never patch the join in the mix; spectral centroid (timbre) shifts 24.42 % across the seam (limit 10.00 %) -- regenerate the part with the episode seed; never patch the join in the mix (packet build/vo-seam.json)"
+  }
+ ],
  "incomplete": [],
- "inputs_sha256": "c963f5775527751355b0539aa827c97bc97a50b425ea065a3334ba0dca564f63",
+ "inputs_sha256": "557c8e09435d0135eb368753cb47399b8e502ed4dce34b70aaea98109bb0e5be",
  "kind": "validator_verdicts",
  "schema": 1,
- "tool_commit": "5d34dc5892234b55a319b13ba81c4ac540aad55e",
+ "tool_commit": "85185d86fac05f868784d48d0a017568fa49f137",
  "unmapped": [],
  "verdicts": {
   "focal_face.contract_focal_required": "PASS",
@@ -41,7 +47,7 @@
   "validator.mandatory_by_condition": "PASS",
   "validator.mapshot_path_points": "NOT_APPLICABLE",
   "validator.mechanism_bindings": "PASS",
-  "validator.motion_checklist": "PASS",
+  "validator.motion_checklist": "FAIL",
   "validator.narration_binding": "PASS",
   "validator.narration_coverage_tiling": "PASS",
   "validator.real_backing_rule": "PASS",
