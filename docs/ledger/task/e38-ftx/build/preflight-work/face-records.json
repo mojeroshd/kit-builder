@@ -2,7 +2,7 @@
  "dispositions": [],
  "records": {
   "arena-sign-detail.jpg": {
-   "asset_sha256": "b5f1180ad4f572076f7be9a4b560d66b9d948b0f799bff1d6ad32f8f4a8460aa",
+   "asset_sha256": "fd637a76120a970d5be99903d048d93016254f14e292e94de62ffec9568fbbf7",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "arena-sign-detail.jpg",
@@ -11,7 +11,7 @@
    "review_band": 0
   },
   "arena-sign.jpg": {
-   "asset_sha256": "4b03674e05c632ea80da905d311e9e6c77088f77b3ff41d6ba9e5e77838ed2a2",
+   "asset_sha256": "bba9b7570d40071e7f572413b7fffb6ccaa618f01c4a4f8d496988b98c617cf5",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "arena-sign.jpg",
@@ -20,7 +20,7 @@
    "review_band": 0
   },
   "btc-coin.jpg": {
-   "asset_sha256": "23197475ff3ea5e8677fa681e64416d7471811cd35e2cabcf6c4bd1a1d44df28",
+   "asset_sha256": "7f489fd5d5b8a075fa39bfadafe2cf3a9db9dc9d985e45a4fd2d214dc016e956",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "btc-coin.jpg",
@@ -29,7 +29,7 @@
    "review_band": 0
   },
   "btc-keys.jpg": {
-   "asset_sha256": "62f068c3669bb557e68e8a89546fdd3436c4e528efcc5077808ad95d73021d49",
+   "asset_sha256": "7b4a641adb4631663dfcd3f6a0251cd956b9f9d8e4faced6b1989e4fc4668c3b",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "btc-keys.jpg",
@@ -38,31 +38,52 @@
    "review_band": 0
   },
   "courthouse-street.jpg": {
-   "asset_sha256": "fb3f4fcca9cfbe26e8238bdaa90c471e3b8fa5ebd63bef931c89868f4ab8efab",
+   "asset_sha256": "9169192ccb0a87ebc925ea40faef42dd6a0825ea50c147496718d55d888c9a16",
    "detector": "face_overlap/2.11",
    "faces": [
     {
-     "score": 0.6004,
-     "x0": 0.55392,
-     "x1": 0.55906,
-     "y0": 0.79166,
-     "y1": 0.80027
+     "score": 0.6943,
+     "x0": 0.55408,
+     "x1": 0.55939,
+     "y0": 0.79203,
+     "y1": 0.80067
     },
     {
-     "score": 0.5521,
-     "x0": 0.51612,
-     "x1": 0.52086,
-     "y0": 0.7882,
-     "y1": 0.79561
+     "score": 0.6768,
+     "x0": 0.51583,
+     "x1": 0.5203,
+     "y0": 0.78747,
+     "y1": 0.79447
+    },
+    {
+     "score": 0.6418,
+     "x0": 0.54704,
+     "x1": 0.5517,
+     "y0": 0.78199,
+     "y1": 0.78952
+    },
+    {
+     "score": 0.632,
+     "x0": 0.4319,
+     "x1": 0.43735,
+     "y0": 0.76026,
+     "y1": 0.76941
+    },
+    {
+     "score": 0.52,
+     "x0": 0.27985,
+     "x1": 0.28523,
+     "y0": 0.75696,
+     "y1": 0.76619
     }
    ],
    "file": "courthouse-street.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": "face_none",
-   "review_band": 2
+   "review_band": 7
   },
   "courthouse.jpg": {
-   "asset_sha256": "8642c7d5f44970172ca012df927d2fafdd63c73b3cb39345512f460b57b69ae4",
+   "asset_sha256": "dd35c9bb49d8fb6189fe02141f5f072d8054607dbf46248462fbd549034f7736",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "courthouse.jpg",
@@ -71,96 +92,75 @@
    "review_band": 0
   },
   "empty-arena.jpg": {
-   "asset_sha256": "5aae784d00a63480d53b880bab60dfed21a435c6df79dbba55b9bf30eff0e541",
+   "asset_sha256": "8c17092de2753060e58ecd3ee7c4f307dfe59278dc3676dbca9b572b02027c4f",
    "detector": "face_overlap/2.11",
-   "faces": [],
+   "faces": [
+    {
+     "score": 0.5608,
+     "x0": 0.18956,
+     "x1": 0.20143,
+     "y0": 0.82308,
+     "y1": 0.83816
+    }
+   ],
    "file": "empty-arena.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": "face_none",
-   "review_band": 11
+   "review_band": 10
   },
   "empty-seats.jpg": {
-   "asset_sha256": "c42b0bccb6aaf752a63026e6a1bd5bb2f671db2d73891c973e1390db3da76deb",
+   "asset_sha256": "dffe3708a3003f07be13fa17af7b8bae9ba37f05d6f211092237476c856ccdd0",
    "detector": "face_overlap/2.11",
-   "faces": [
-    {
-     "score": 0.5894,
-     "x0": 0.12957,
-     "x1": 0.13531,
-     "y0": 0.63844,
-     "y1": 0.65222
-    }
-   ],
+   "faces": [],
    "file": "empty-seats.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": "face_none",
-   "review_band": 18
+   "review_band": 15
   },
   "heat-wide.jpg": {
-   "asset_sha256": "9216677502bb489c082b8d88b8b1a24ec6caa2ea597ef6cde0182b0470441050",
+   "asset_sha256": "058317f9dfb8121148c4509980e5d1460b48dafaa95ce1e1a36c261ee403a9a8",
    "detector": "face_overlap/2.11",
    "faces": [
     {
-     "score": 0.7449,
-     "x0": 0.80019,
-     "x1": 0.81274,
-     "y0": 0.71094,
-     "y1": 0.73968
+     "score": 0.7273,
+     "x0": 0.36977,
+     "x1": 0.37744,
+     "y0": 0.61099,
+     "y1": 0.62859
     },
     {
-     "score": 0.7015,
-     "x0": 0.42815,
-     "x1": 0.43474,
-     "y0": 0.8166,
-     "y1": 0.83136
-    },
-    {
-     "score": 0.6275,
-     "x0": 0.66423,
-     "x1": 0.67189,
-     "y0": 0.735,
-     "y1": 0.7528
-    },
-    {
-     "score": 0.562,
-     "x0": 0.36987,
-     "x1": 0.37673,
-     "y0": 0.61261,
-     "y1": 0.62789
-    },
-    {
-     "score": 0.5313,
-     "x0": 0.44917,
-     "x1": 0.45381,
-     "y0": 0.79364,
-     "y1": 0.80379
+     "score": 0.5195,
+     "x0": 0.8004,
+     "x1": 0.81363,
+     "y0": 0.71195,
+     "y1": 0.73842
     }
    ],
    "file": "heat-wide.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": "face_none",
-   "review_band": 26
+   "review_band": 14
   },
   "mdc-wide.jpg": {
-   "asset_sha256": "1781483ea322fbf33ecea9277a589a7926ed991b141df82493ed545a679b1bfb",
+   "asset_sha256": "0837d18599cd2c2026c2126aff3fd8af9bde351f953482d0228b9ed066c526d8",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "mdc-wide.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": "face_none",
-   "review_band": 0
+   "review_band": 2
   },
   "mdc-windows.jpg": {
-   "asset_sha256": "9ac51e79dbbf48d123844d760c5511dfcbc821a4e99a4d0e77115da461d35b6b",
+   "asset_sha256": "55b2e3689fdaffcbe9f699765507612829e8b520fac6c99a9a8ae599f9db55ed",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "mdc-windows.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": "face_none",
-   "review_band": 0
+   "review_band": 1
   },
   "nassau-bridge.jpg": {
-   "asset_sha256": "1cc60c60c79a1e04bad44fb54778c5fbd59c9383e0cfaa9d74e3a0ddddbfa436",
+   "asset_sha256": "289330f555715de15f28f94812d28403ca31c51afbdbce186518965b2aeba5bb",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "nassau-bridge.jpg",
@@ -169,41 +169,24 @@
    "review_band": 0
   },
   "nassau-yachts.jpg": {
-   "asset_sha256": "b1ef8665a0fba0da4dd5929994179f4d8bee2fd9e1db4e3661dd93a87cf8be58",
+   "asset_sha256": "9b02779bd73ef50a249feb092da944f33ba340a47d2a5d1ceba2f2d390f3e118",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "nassau-yachts.jpg",
    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "pool_face_record": "face_none",
-   "review_band": 1
-  },
-  "sbf-prison2.jpg": {
-   "asset_sha256": "aa1840801da08d023c7b254e594abaa0673c81cecaf03136721de5a92ccbcd34",
-   "detector": "face_overlap/2.11",
-   "faces": [
-    {
-     "score": 0.9388,
-     "x0": 0.46849,
-     "x1": 0.54349,
-     "y0": 0.1273,
-     "y1": 0.23728
-    }
-   ],
-   "file": "sbf-prison2.jpg",
-   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
-   "pool_face_record": "face_none",
    "review_band": 0
   },
   "sbf-profile.jpg": {
-   "asset_sha256": "78daf719d08bd2de471cb0f954ee242ec5b270c538cd6df5de26204f1d65fec2",
+   "asset_sha256": "b955830ff7995e2223d08950db5787af220899d8dfded2f5bf9df5a509b14e53",
    "detector": "face_overlap/2.11",
    "faces": [
     {
-     "score": 0.9326,
-     "x0": 0.32891,
-     "x1": 0.53472,
-     "y0": 0.25605,
-     "y1": 0.76128
+     "score": 0.9396,
+     "x0": 0.3298,
+     "x1": 0.52819,
+     "y0": 0.2479,
+     "y1": 0.7426
     }
    ],
    "file": "sbf-profile.jpg",
@@ -212,15 +195,15 @@
    "review_band": 0
   },
   "sbf-shirt.jpg": {
-   "asset_sha256": "99806c5ad8293d77de4803a16598e99c9083d12e9346dc356854cb1b8c5d9a16",
+   "asset_sha256": "30ac1c7f068ab26eb9e0f862dbd78c0584a2c4617e25bdbb92c99bb346cae832",
    "detector": "face_overlap/2.11",
    "faces": [
     {
-     "score": 0.9339,
-     "x0": 0.32162,
-     "x1": 0.53539,
-     "y0": 0.13413,
-     "y1": 0.66168
+     "score": 0.9436,
+     "x0": 0.31589,
+     "x1": 0.53062,
+     "y0": 0.12882,
+     "y1": 0.65121
     }
    ],
    "file": "sbf-shirt.jpg",
@@ -229,7 +212,7 @@
    "review_band": 0
   },
   "sec-hq.jpg": {
-   "asset_sha256": "b9d6e405af2782a1c32ba35096ed1f7e63e45ac0e42730216794a0ce7c0dbe63",
+   "asset_sha256": "40044e445ecfc11755e9270ddd94e51057b48cdb55b688f07de061203ed0d58f",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "sec-hq.jpg",
@@ -238,7 +221,7 @@
    "review_band": 0
   },
   "sec-pillars.jpg": {
-   "asset_sha256": "70a4c968c657882b15b1a1471bb3143b72c893528aeffa8f15219f2867691893",
+   "asset_sha256": "bacda678cdc7781a3fe5a857fc10793375c7426696d1b8ee8a3a8213f13510bc",
    "detector": "face_overlap/2.11",
    "faces": [],
    "file": "sec-pillars.jpg",

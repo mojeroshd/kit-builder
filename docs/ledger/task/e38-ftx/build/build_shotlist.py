@@ -152,11 +152,11 @@ HEROES = {
    dict(frm=2, to=0, label="CONVENIENCE PAID", value=120, valueText="120%", claim="C25")]},
  "back": {"ledger_id": "back-door", "accounts": ["CUSTOMERS", "FTX", "ALAMEDA"],
   "entries": [
-   dict(frm=0, to=2, label="DEPOSITS, OVER", value=8, valueText="$8B", claim="C06"),
+   dict(frm=0, to=2, label="OVER $8B ROUTED", value=8, valueText=">$8B", claim="C06"),
    dict(frm=2, to=1, label="LIABILITY HIDDEN", value=8, valueText="$8B", claim="C10"),
    dict(frm=1, to=2, label="FIAT@FTX.COM LABEL", value=8, valueText="$8B", claim="C07"),
    dict(frm=1, to=0, label="SCREEN BALANCES", value=8, valueText="$8B", claim="C10"),
-   dict(frm=2, to=1, label="OWED TO FTX", value=8, valueText="$8B", claim="C10")]},
+   dict(frm=2, to=1, label="OWED TO FTX", value=8, valueText="~$8B", claim="C10")]},
 }
 # QuoteCard document excerpts: crop/highlight fractions measured from
 # the source PDFs (pdftotext -bbox, page 612x792pt); highlight is the
@@ -217,9 +217,9 @@ story(4, 4, "CodeSpecTerminal", {
     "reveal": "lines", "startFrame": 10, "lineRevealFrames": 14,
     "source": "FTX Recovery Trust distributions"}, split=(0.38, 1))
 add(5, 5, "KineticStatement", None, statement="NOT YOUR COINS BACK", layout="chain",
-    nodes=[("CUSTOMERS", "NOT HANDED"), ("THEIR COINS", "NOT BACK"),
+    nodes=[("CUSTOMERS", "CASH CLAIM"), ("COINS", "NOT RETURNED"),
            ("BANKMAN-FRIED", "NOT CLEARED")],
-    anchors=[(5, "handed"), (5, "coins"), (5, "cleared")], title="NOT CLEARED")
+    anchors=[(5, "customers"), (5, "coins"), (5, "cleared")], title="NOT CLEARED")
 add(6, 6, "HeroObject", None, hero="main", stage=1, new=[0, 1],
     title="BOTH TRUE AT ONCE",
     source="SEC complaint, more than $8B taken · plan filing, May 2024")
@@ -233,10 +233,10 @@ add(9, 9, "PhotoCard", "empty-arena.jpg", title="PAPER, NOT CASH IN A VAULT",
 add(10, 10, "PhotoCard", "sbf-shirt.jpg", title="FORBES: $22.5 BILLION",
     sub="OCTOBER 2021 · PHOTO 2021", focal=(0.45, 0.5), claim="C46",
     sync_words="Forbes had estimated")
-add(11, 11, "AnimatedLineChart", None, title="THE ESTIMATE ROSE · $ BILLIONS",
-    source="Forbes estimate, Oct 2021 to Jan 2022 · never an audit", unit="$B",
-    points=[(2021, "OCT 2021", 22.5, "$22.5B", "C46"), (2022, "JAN 2022", 26.5, "$26.5B", "C46"),
-            (2023, "PAPER", 32, "$32B", "C39")])
+add(11, 11, "MoneyFlow2", None, title="FORBES ESTIMATE ROSE · $ BILLIONS",
+    source="Forbes estimate · $ billions, never an audit",
+    sources=[("OCT 2021 ESTIMATE", 22.5, "$22.5B", "C46"), ("INCREASE", 4, "$4B", "C46")],
+    target=("LATER ESTIMATE", 26.5, "$26.5B", "C46"), caption="ESTIMATE, NEVER AN AUDIT")
 add(12, 12, "PhotoCard", "heat-wide.jpg", title="THE NAME ON THE ARENA",
     sub="FTX ARENA, MIAMI HEAT · 2022", sync_words="Miami arena")
 add(13, 13, "WaterfallChart2", None, title="SMART MONEY IN · $ MILLIONS",
@@ -333,8 +333,8 @@ story(25, 25, "FlowNetworkDiagram", {
         {"id": "ftx", "label": "FTX", "role": "exchange", "icon": "exchange", "x": 0.5, "y": 0.35},
         {"id": "alameda", "label": "Alameda", "role": "allow negative", "icon": "building", "tone": "crimson", "x": 0.84, "y": 0.65}],
     "edges": [
-        {"from": "alameda", "to": "ftx", "label": "trades, no assets", "tone": "crimson"},
-        {"from": "ftx", "to": "customers", "label": "withdrawals"}],
+        {"from": "customers", "to": "ftx", "label": "deposits"},
+        {"from": "ftx", "to": "alameda", "label": "trade, withdraw", "tone": "crimson"}],
     "startFrame": 15, "stepFrames": 60, "drawFrames": 45,
     "source": "CFTC complaint, allow negative flag"})
 add(26, 26, "MoneyFlow2", None, title="CAPACITY, NOT THEFT · $ BILLIONS",
@@ -411,7 +411,7 @@ story(33, 33, "FlowNetworkDiagram", {
     "startFrame": 15, "stepFrames": 60, "drawFrames": 45,
     "source": "SEC complaint, investor representations"}, split=(0, 0.65))
 add(33, 33, "NumberCard2", None, value="0", claim="C09",
-    label="ASSETS SAFE", sync=(33, "assets"), caption=True, split=(0.65, 1))
+    label="ASSETS SAFE, TOLD", sync=(33, "assets"), caption=True, split=(0.65, 1))
 story(34, 34, "FlowNetworkDiagram", {
     "kicker": "THE FINANCIALS", "title": "Shown to investors, incomplete",
     "nodes": [
@@ -434,8 +434,8 @@ add(35, 35, "TimelineChart2", None, title="THE LEAK · 2022",
 add(36, 36, "WaterfallChart2", None, title="LEAKED BALANCE SHEET · $ BILLIONS",
     source="Alameda, 30 June 2022 · $ billions, reported leak",
     start=("ASSETS", 14.6, "$14.6B", "C13"),
-    steps=[("LIABILITIES", -6.6, "-$6.6B", "C13")],
-    total=("NET SHOWN", 8, "$8.0B", "C13"))
+    steps=[("LIABILITIES", -8, "-$8.0B", "C13")],
+    total=("NET SHOWN", 6.6, "$6.6B", "C13"))
 add(37, 37, "WaterfallChart2", None, title="FTT INSIDE THE ASSETS · $ BILLIONS",
     source="Leaked balance sheet · $ billions, own token",
     start=("ASSETS", 14.6, "$14.6B", "C13"),
@@ -463,22 +463,31 @@ add(40, 40, "PhotoCard", "nassau-yachts.jpg", title="ASSETS FINE",
     sub="7 NOV 2022", sync_words="Assets are fine", split=(0.705, 1))
 add(41, 41, "PhotoCard", "sec-pillars.jpg", title="REASSURANCE, THEN SCRUTINY",
     sub="SEC HEADQUARTERS, WASHINGTON", sync_words="heard reassurance")
-add(42, 43, "TimelineChart2", None, title="RESCUE, THEN NO RESCUE · NOV 2022",
-    source="Binance timeline to UK Parliament · November 2022",
+story(42, 42, "FlowNetworkDiagram", {
+    "kicker": "RESCUE, THEN NO RESCUE", "title": "One day apart",
+    "nodes": [
+        {"id": "deal", "label": "8 Nov 2022", "role": "non-binding deal signed", "icon": "document"},
+        {"id": "walk", "label": "9 Nov 2022", "role": "Binance walked away", "icon": "document", "tone": "crimson"},
+        {"id": "bank", "label": "11 Nov 2022", "role": "Chapter 11 bankruptcy", "icon": "bank", "tone": "crimson"}],
+    "edges": [{"from": "deal", "to": "walk", "label": "due diligence"},
+              {"from": "walk", "to": "bank", "label": "two days later"}],
+    "startFrame": 15, "stepFrames": 75, "drawFrames": 45,
+    "source": "Binance timeline, November 2022"})
+add(43, 43, "TimelineChart2", None, title="WALKED AWAY · 9 NOV 2022",
+    source="Binance timeline · November 2022",
     axis=("2022-11", "2022-12"),
-    events=[("2022-11", "2022-12", "SIGNED NON-BINDING", 42, "signed", "signed a non-binding"),
-            ("2022-11", "2022-12", "9 NOV · WALKED AWAY", 43, "walked", "walked away after due diligence")])
+    events=[("2022-11", "2022-12", "9 NOV · WALKED AWAY", 43, "walked", "walked away after due diligence")])
 add(44, 44, "PhotoCard", "arena-sign-detail.jpg", title="BANKRUPTCY · 11 NOV 2022",
     sub="FTX ARENA SIGN · PHOTO 12 NOV 2022", sync_words="Chapter 11 bankruptcy")
 story(45, 45, "DossierCastGrid", {
     "kicker": "11 NOV 2022", "title": "Control changes hands",
-    "layout": "sequential",
+    "layout": "grid",
     "members": [
         {"name": "Sam Bankman-Fried", "role": "Chief executive, resigns",
          "keyFact": "Resigned 11 Nov 2022", "status": {"label": "Out", "tone": "crimson"}},
-        {"name": "John Ray III", "role": "Chief executive, takes over",
+        {"name": "John Ray", "role": "Chief executive III, takes over",
          "keyFact": "Appointed 11 Nov 2022", "status": {"label": "In charge", "tone": "gold"}}],
-    "spotlight": [{"fromFrame": 15, "index": 1}, {"fromFrame": 90, "index": 0}],
+    "spotlight": [{"fromFrame": 15, "index": 1}],
     "source": "FTX bankruptcy filing, 11 Nov 2022"})
 story(46, 46, "PrimaryArtifactCard", {
     "variant": "court_filing",
@@ -502,7 +511,8 @@ add(48, 48, "PhotoCard", "courthouse-street.jpg",
     sub="MOYNIHAN COURTHOUSE, NYC", sync_words="pleaded guilty")
 add(49, 49, "AnimatedLineChart", None, title="FROZEN CLAIM TO PROJECTION · %",
     source="Petition date to plan projection · % of frozen claim", unit="%",
-    points=[(2022, "FROZEN", 100, "100%", "C25"), (2023, "FROZEN", 100, "100%", "C25"), (2024, "PROJECTED", 118, "118%", "C22")])
+    points=[(2022, "FROZEN", 100, "100%", "C25"), (2024, "PROJECTED", 118, "118%", "C22"),
+            (2026, "PAID", 105, "105%", "C25")])
 add(50, 50, "AnimatedLineChart", None, title="PETITION DATE FIXED IT · %",
     source="11 Nov 2022 petition date · % of frozen claim", unit="%",
     points=[(2022, "PETITION", 100, "100%", "C25"), (2024, "PROJECTED", 118, "118%", "C22"),
@@ -517,9 +527,10 @@ story(51, 51, "MapLocationZoom", {
 add(52, 52, "AnimatedLineChart", None, title="ETHER CLAIM TO CASH · $",
     source="Petition price to 105% paid · $ per claim", unit="$",
     points=[(2022, "CLAIM", 1258.84, "$1,258.84", "C26"), (2024, "PROJECTED", 1485.43, "$1,485.43", "C26"), (2026, "PAID", 1321.78, "$1,321.78", "C26")])
-add(53, 53, "AnimatedLineChart", None, title="PAID IN CASH, NOT COINS · %",
+add(53, 53, "AnimatedLineChart", None, title="CASH, NOT COINS · % OF CLAIM",
     source="FTX Recovery Trust · % of frozen claim", unit="%",
-    points=[(2022, "CLAIM", 100, "100%", "C25"), (2024, "PROJECTED", 118, "118%", "C22"), (2026, "CASH", 105, "105%", "C25")])
+    points=[(2022, "FROZEN", 100, "100%", "C25"), (2024, "PROJECTED", 118, "118%", "C22"),
+            (2026, "CASH PAID", 105, "105%", "C25")])
 add(54, 54, "PhotoCard", "empty-seats.jpg", title="ABOVE 100% BECAME POSSIBLE",
     sub="FTX ARENA INTERIOR · 2022", sync_words="percentage above one hundred")
 add(55, 55, "SlopeChart2", None, title="POST-PETITION INTEREST · %",
@@ -543,11 +554,10 @@ add(57, 57, "MoneyFlow2", None, title="FORECAST DISTRIBUTABLE · $ BILLIONS",
     source="FTX plan filing, May 2024 · $ billions range",
     sources=[("LOW END", 14.5, "$14.5B", "C22"), ("RANGE WIDTH", 1.8, "$1.8B", "C22")],
     target=("HIGH END", 16.3, "$16.3B", "C22"), caption="A RANGE, NOT A PROMISE")
-add(58, 58, "QuoteCard", None,
-    quote="a projection for most creditors by number.",
-    attribution="MAY 2024 PLAN · PROJECTION", sync=(58, "That"),
-    focal=(0.5, 0.3), copy_role="headline", claim="C22", value_text="118%",
-    source_line="a projection for most creditors by number.")
+add(58, 58, "DualLineChart2", None, title="PROJECTION BY NUMBER · %",
+    source="May and Oct 2024 plan filings · % of claim",
+    series=[("PROJECTED", [("FROZEN", 100, "100%", "C25"), ("2024", 118, "118%", "C22")]),
+            ("CONFIRMED", [("FROZEN", 100, "100%", "C25"), ("2024", 119, "119%", "C23")])])
 story(59, 59, "MapLocationZoom", {
     "kicker": "PLAN CONFIRMED",
     "stops": [{"name": "Wilmington, Delaware", "lon": -75.55, "lat": 39.74, "zoom": 60,
@@ -565,8 +575,8 @@ add(61, 61, "HeroObject", None, hero="main", stage=2, new=[2], upto=2,
     source="FTX Recovery Trust · more than $8B taken, July 2026")
 add(62, 62, "DualLineChart2", None, title="PAID BY JULY 2026 · %",
     source="FTX estate · % of frozen claim",
-    series=[("SMALL", [("NOV 2022", 100, "100%", "C25"), ("JUL 2026", 120, "120%", "C25")]),
-            ("MAIN", [("NOV 2022", 100, "100%", "C25"), ("JUL 2026", 105, "105%", "C25")])])
+    series=[("SMALL PAID", [("FROZEN", 100, "100%", "C25"), ("JUL 2026", 120, "120%", "C25")]),
+            ("MAIN PAID", [("FROZEN", 100, "100%", "C25"), ("JUL 2026", 105, "105%", "C25")])])
 add(63, 63, "AnimatedLineChart", None, title="ONE BITCOIN CLAIM · $",
     source="Petition price to 105% paid · $ per claim", unit="$",
     points=[(2022, "CLAIM", 16871.63, "$16,871.63", "C26"), (2024, "PROJECTED", 19908.52, "$19,908.52", "C26"), (2026, "PAID", 17715.21, "$17,715.21", "C26")])
@@ -634,7 +644,7 @@ story(73, 73, "MapLocationZoom", {
 add(73, 73, "PhotoCard", "nassau-bridge.jpg", title="NOT HIS FORESIGHT",
     sub="NASSAU, BAHAMAS", sync_words="foresight", split=(0.55, 1))
 add(74, 74, "NumberCard2", None, value="$0", claim="C31",
-    label="ANTHROPIC VALUATIONS", sync=(74, "Anthropic"), caption=True)
+    label="PAID TO CUSTOMERS", sync=(74, "customer"), caption=True)
 add(75, 75, "PhotoCard", "btc-keys.jpg", title="ASSETS REBOUNDED",
     sub="CLAIMS FROZEN NEAR THE BOTTOM", sync_words="Other assets rebounded")
 add(76, 76, "WaterfallChart2", None, title="ROBINHOOD SHARES BOUGHT BACK · M SHARES",
@@ -664,23 +674,22 @@ story(78, 78, "FlowNetworkDiagram", {
     "edges": [
         {"from": "sales", "to": "recovery", "label": "sold"},
         {"from": "settlements", "to": "recovery", "label": "settled"},
-        {"from": "luck", "to": "recovery", "label": "rebound", "broken": True,
-         "warning": "Nobody inside FTX planned this"}],
+        {"from": "luck", "to": "recovery", "label": "rebound"}],
     "startFrame": 15, "stepFrames": 45, "drawFrames": 40,
-    "source": "FTX bankruptcy estate, recovery sources"}, split=(0, 0.55))
-add(78, 78, "MoneyFlow2", None, title="MIXED RECOVERY SOURCES · $M",
-    source="Estate asset sales · $ millions, gross",
-    sources=[("ANTHROPIC SALE", 1336.4, "$1,336.4M", "C31"),
-             ("ROBINHOOD RECOVERY", 605.7, "$605.7M", "C27")],
-    target=("TWO SALES", 1942.1, "$1,942.1M", "C31"),
-    caption="TIMING LUCK, UNPLANNED", split=(0.55, 1))
+    "source": "FTX bankruptcy estate, recovery sources"}, split=(0, 0.51))
+add(78, 78, "KineticStatement", None, statement="TIMING LUCK", layout="chain",
+    nodes=[("TIMING", "LUCK"), ("NOBODY", "PLANNED"),
+           ("INSIDE", "FTX")],
+    anchors=[(78, "timing"), (78, "nobody"), (78, "inside")],
+    title="UNPLANNED", split=(0.51, 1))
 add(79, 79, "AnimatedLineChart", None, title="PROJECTED VS PAID · %",
     source="Plan projection vs main classes paid · % of claim", unit="%",
     points=[(2022, "FROZEN", 100, "100%", "C25"), (2024, "PROJECTED", 118, "118%", "C22"), (2026, "PAID", 105, "105%", "C25")])
-add(80, 80, "KineticStatement", None, statement="LUCK DOES NOT ERASE THEFT", layout="chain",
-    nodes=[("LUCK", "AFTER THE THEFT"), ("THE COURT", "JUDGED THE TAKING"),
-           ("THE TAKING", "NOT REBOUND")],
-    anchors=[(80, "Luck"), (80, "court"), (80, "taking")], title="JUDGED AT THE TAKING")
+add(80, 80, "QuoteCard", None,
+    quote="Luck after the theft does not rewrite the theft.",
+    attribution="AT THE TAKING", sync=(80, "Luck"), attr_word="court",
+    focal=(0.5, 0.3), copy_role="headline",
+    source_line="Luck after the theft does not rewrite the theft. The court judged the taking, not the rebound.")
 add(81, 81, "PhotoCard", "courthouse.jpg", title="CONVICTED · 2 NOV 2023",
     sub="MOYNIHAN COURTHOUSE, NYC", sync_words="jury convicted")
 add(82, 82, "NumberCard2", None, compare=[("SENTENCED", 25, "25", "C32", 82, "On"),
@@ -752,16 +761,16 @@ story(90, 90, "DossierCastGrid", {
     "spotlight": [{"fromFrame": 15, "index": 0}],
     "source": "DOJ sentencing releases, 2024"}, split=(0, 0.6))
 add(90, 90, "NumberCard2", None, value="90", claim="C37",
-    label="UNLICENSED TRANSMISSION", sync=(90, "unlicensed"), caption=True, split=(0.6, 1))
+    label="NINETY, UNLICENSED", sync=(90, "unlicensed"), caption=True, split=(0.6, 1))
 add(91, 91, "QuoteCard", None,
     quote="He was not sentenced for stealing customer funds.",
     attribution="SALAME · DIFFERENT CRIMES", sync=(91, "He"), attr_word="Precision",
     focal=(0.5, 0.3), copy_role="headline")
 add(92, 92, "MoneyFlow2", None, title="DEFRAUDED, FLOOR SUM · $ BILLIONS",
     source="DOJ sentencing release · $ billions, floors summed",
-    sources=[("CUSTOMERS, OVER", 8, ">$8B", "C12"), ("INVESTORS, OVER", 1.7, ">$1.7B", "C12"),
-             ("LENDERS, OVER", 1.3, ">$1.3B", "C12")],
-    target=("TOTAL FLOOR", 11.0, ">$11.0B", "C12"), caption="OVER $8B FROM CUSTOMERS ALONE")
+    sources=[("CUSTOMERS, OVER", 8, "$8B", "C12"), ("INVESTORS, OVER", 1.7, "$1.7B", "C12"),
+             ("LENDERS, OVER", 1.3, "$1.3B", "C12")],
+    target=("TOTAL FLOOR", 11.0, ">$11.0B", "C12"), caption="CUSTOMERS ALONE: MORE THAN $8B")
 add(93, 93, "WaterfallChart2", None, title="INVESTOR EQUITY WRITTEN TO ZERO · $M",
     source="Investor statements · $ millions, three named investors",
     start=("INVESTORS IN", 766.5, "$766.5M", "C41"),
@@ -778,11 +787,23 @@ story(95, 95, "MapLocationZoom", {
                "pinTone": "crimson"}],
     "introFrames": 15, "travelFrames": 50, "holdFrames": 60, "showRoutes": True,
     "source": "SDNY trial, fraud at the taking"})
-add(96, 96, "QuoteCard", "sbf-prison2.jpg",
+add(96, 96, "QuoteCard", None,
     quote="One hundred eighteen percent was an offer projected on paper.",
-    attribution="OFFER ON PAPER · 25 YEARS SERVED", sync=(96, "offer"), attr_word="sentence",
-    focal=(0.5, 0.3), copy_role="headline", claim="C22", value_text="118%",
-    source_line="One hundred eighteen percent was an offer projected on paper.")
+    attribution="OFFER ON PAPER · 25 YEARS SERVED", sync=(96, "offer"), attr_word="offer",
+    focal=(0.5, 0.3), copy_role="headline", claim="C22", value_text="118%", reveal_at=0.2,
+    source_line="One hundred eighteen percent was an offer projected on paper.", split=(0, 0.54))
+story(96, 96, "CodeSpecTerminal", {
+    "kicker": "ACTUALLY SERVED",
+    "windowTitle": "Sentence record",
+    "variant": "spec", "language": "spec",
+    "code": "sentence: 25 years\nstatus: actually being served\ncustody: in prison",
+    "firstLineNumber": 1,
+    "highlights": [{"line": 2, "fromFrame": 45, "match": "actually being served",
+                    "tone": "crimson",
+                    "annotation": {"label": "SERVED", "title": "Actually served",
+                                   "body": "The sentence is being served in prison"}}],
+    "reveal": "lines", "startFrame": 10, "lineRevealFrames": 14,
+    "source": "SDNY judgment, 28 Mar 2024"}, split=(0.54, 1))
 
 counts = Counter(t for _, _, t, _, _ in P)
 print(counts, "total", len(P))
@@ -1062,7 +1083,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
                            "reveal": [o, round(min(dur-0.5, o+2.4),2)]})
         pr.update({"focal": {"x": 0.5, "y": 0.38}, "camera": camera,
                    "chart": {"axis": {"from": spec["axis"][0], "to": spec["axis"][1]},
-                             "events": events, "reveal": [0.1, 3.0], "out": dur},
+                             "events": events, "reveal": [0.1, round(min(3.0, dur - 1.3), 2)], "out": dur},
                    "source": spec["source"],
                    "title": {"text": spec["title"], "reveal": [0.1, 0.4], "out": dur}})
     if dur > 5.8 and template not in ("PhotoCard", "HeroObject", "KineticStatement",
@@ -1089,7 +1110,7 @@ for i, (a, b, template, asset, spec) in enumerate(P, 1):
                 o, k, ww = bm
                 pr["title"]["reveal"] = [round(o,2), round(o+0.3,2)]
                 pr["title"]["sync"] = {"cue": f"E38_{k:03d}", "word": ww}
-    TRANS = {9: ("dissolve","left"), 14: ("wipe","left"), 52: ("dissolve","left"), 84: ("wipe","right")}
+    TRANS = {9: ("dissolve","left"), 14: ("wipe","left"), 53: ("dissolve","right"), 92: ("wipe","right")}
     if i in TRANS:
         kind, direction = TRANS[i]
         shot["transition_in"] = {"kind": kind, "dur_s": 0.6, "dir": direction}

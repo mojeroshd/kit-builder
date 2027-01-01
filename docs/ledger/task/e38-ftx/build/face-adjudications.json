@@ -642,5 +642,26 @@
   "by": "e38 visual inspection",
   "note": "viewed stills sheets: MDC Brooklyn building exterior, no face",
   "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E38_92",
+  "kind": "no_face",
+  "by": "e38 visual inspection",
+  "note": "viewed still: courthouse building exterior, no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E38_96",
+  "kind": "no_face",
+  "by": "e38 visual inspection",
+  "note": "viewed still: MDC Brooklyn building exterior, no face",
+  "expires": "2027-03-30"
+ },
+ {
+  "shot_id": "E38_100",
+  "kind": "no_face",
+  "by": "e38 visual inspection",
+  "note": "viewed still: MDC Brooklyn building exterior, no face",
+  "expires": "2027-03-30"
  }
 ]

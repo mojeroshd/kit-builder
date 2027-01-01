@@ -1,12 +1,12 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "12e940a87b51873cd0c7622caf4ffd055ae61508d7e2bb0848462928f2dd42fb",
-  "shotlist_sha256": "55f1c6821838cb0a472dcb25e49c14b375d54155783548ddd6eb87ecab7178cf",
+  "manifest_sha256": "e6862e12f04905db930e554f28ca6b1d2d5fbcb868f21353149c3555a7f8515a",
+  "shotlist_sha256": "8905601f5857702ad9eedb8209754696996153b43677bb2a81c76b1a77270772",
   "cues_sha256": "914ff531dbc48384a90d32bceecbba44d0c528fe7341d061a6c7c357d9f60fe1",
   "film_sha256": null
  },
- "shots": 108,
+ "shots": 110,
  "shots_detail": [
   {
    "shot_id": "E38_01",
@@ -142,7 +142,7 @@
   },
   {
    "shot_id": "E38_13",
-   "template": "AnimatedLineChart",
+   "template": "MoneyFlow2",
    "span": "68.8s\u201375.9s",
    "says": "After a later round, that estimate rose to twenty-six point five billion dollars. Forbes never audited FTX's books.",
    "stills": [
@@ -560,9 +560,9 @@
   },
   {
    "shot_id": "E38_51",
-   "template": "TimelineChart2",
-   "span": "261.2s\u2013271.8s",
-   "says": "On November eighth, Binance signed a non-binding deal to acquire FTX dot com. On November ninth, Binance walked away after due diligence, citing mishandled customer funds reports.",
+   "template": "FlowNetworkDiagram",
+   "span": "261.2s\u2013266.2s",
+   "says": "On November eighth, Binance signed a non-binding deal to acquire FTX dot com.",
    "stills": [
     "E38_51__start.jpg",
     "E38_51__mid.jpg",
@@ -571,9 +571,9 @@
   },
   {
    "shot_id": "E38_52",
-   "template": "PhotoCard",
-   "span": "271.8s\u2013277.8s",
-   "says": "On November eleventh, FTX filed for Chapter 11 bankruptcy in Delaware. Bankman-Fried resigned.",
+   "template": "TimelineChart2",
+   "span": "266.2s\u2013271.8s",
+   "says": "On November ninth, Binance walked away after due diligence, citing mishandled customer funds reports.",
    "stills": [
     "E38_52__start.jpg",
     "E38_52__mid.jpg",
@@ -582,9 +582,9 @@
   },
   {
    "shot_id": "E38_53",
-   "template": "DossierCastGrid",
-   "span": "277.8s\u2013283.2s",
-   "says": "John Ray the Third took over as chief executive, and Bankman-Fried's resignation took effect immediately.",
+   "template": "PhotoCard",
+   "span": "271.8s\u2013277.8s",
+   "says": "On November eleventh, FTX filed for Chapter 11 bankruptcy in Delaware. Bankman-Fried resigned.",
    "stills": [
     "E38_53__start.jpg",
     "E38_53__mid.jpg",
@@ -593,9 +593,9 @@
   },
   {
    "shot_id": "E38_54",
-   "template": "PrimaryArtifactCard",
-   "span": "283.2s\u2013288.9s",
-   "says": "Ray wrote: 'Never in my career have I seen such a complete failure of corporate controls'.",
+   "template": "DossierCastGrid",
+   "span": "277.8s\u2013283.2s",
+   "says": "John Ray the Third took over as chief executive, and Bankman-Fried's resignation took effect immediately.",
    "stills": [
     "E38_54__start.jpg",
     "E38_54__mid.jpg",
@@ -604,9 +604,9 @@
   },
   {
    "shot_id": "E38_55",
-   "template": "MapLocationZoom",
-   "span": "288.9s\u2013293.7s",
-   "says": "Bankman-Fried was arrested in the Bahamas on December twelfth, and extradited nine days later.",
+   "template": "PrimaryArtifactCard",
+   "span": "283.2s\u2013288.9s",
+   "says": "Ray wrote: 'Never in my career have I seen such a complete failure of corporate controls'.",
    "stills": [
     "E38_55__start.jpg",
     "E38_55__mid.jpg",
@@ -615,9 +615,9 @@
   },
   {
    "shot_id": "E38_56",
-   "template": "PhotoCard",
-   "span": "293.7s\u2013299.4s",
-   "says": "Ellison and Wang pleaded guilty on December nineteenth, and began cooperating with prosecutors.",
+   "template": "MapLocationZoom",
+   "span": "288.9s\u2013293.7s",
+   "says": "Bankman-Fried was arrested in the Bahamas on December twelfth, and extradited nine days later.",
    "stills": [
     "E38_56__start.jpg",
     "E38_56__mid.jpg",
@@ -626,9 +626,9 @@
   },
   {
    "shot_id": "E38_57",
-   "template": "AnimatedLineChart",
-   "span": "299.4s\u2013305.8s",
-   "says": "Here is the twist that confuses almost everyone: bankruptcy froze every claim in dollars.",
+   "template": "PhotoCard",
+   "span": "293.7s\u2013299.4s",
+   "says": "Ellison and Wang pleaded guilty on December nineteenth, and began cooperating with prosecutors.",
    "stills": [
     "E38_57__start.jpg",
     "E38_57__mid.jpg",
@@ -638,8 +638,8 @@
   {
    "shot_id": "E38_58",
    "template": "AnimatedLineChart",
-   "span": "305.8s\u2013311.5s",
-   "says": "The petition date, November eleventh 2022, fixed what one coin was worth as a claim.",
+   "span": "299.4s\u2013305.8s",
+   "says": "Here is the twist that confuses almost everyone: bankruptcy froze every claim in dollars.",
    "stills": [
     "E38_58__start.jpg",
     "E38_58__mid.jpg",
@@ -648,9 +648,9 @@
   },
   {
    "shot_id": "E38_59",
-   "template": "MapLocationZoom",
-   "span": "311.5s\u2013316.8s",
-   "says": "One Bitcoin became a claim for sixteen thousand eight hundred seventy-one dollars and sixty-three cents.",
+   "template": "AnimatedLineChart",
+   "span": "305.8s\u2013311.5s",
+   "says": "The petition date, November eleventh 2022, fixed what one coin was worth as a claim.",
    "stills": [
     "E38_59__start.jpg",
     "E38_59__mid.jpg",
@@ -659,9 +659,9 @@
   },
   {
    "shot_id": "E38_60",
-   "template": "AnimatedLineChart",
-   "span": "316.8s\u2013323.8s",
-   "says": "One Ether became one thousand two hundred fifty-eight dollars and eighty-four cents. Solana, about sixteen dollars.",
+   "template": "MapLocationZoom",
+   "span": "311.5s\u2013316.8s",
+   "says": "One Bitcoin became a claim for sixteen thousand eight hundred seventy-one dollars and sixty-three cents.",
    "stills": [
     "E38_60__start.jpg",
     "E38_60__mid.jpg",
@@ -671,8 +671,8 @@
   {
    "shot_id": "E38_61",
    "template": "AnimatedLineChart",
-   "span": "323.8s\u2013328.8s",
-   "says": "Customers would be paid in cash, not coins, whatever crypto prices did afterward.",
+   "span": "316.8s\u2013323.8s",
+   "says": "One Ether became one thousand two hundred fifty-eight dollars and eighty-four cents. Solana, about sixteen dollars.",
    "stills": [
     "E38_61__start.jpg",
     "E38_61__mid.jpg",
@@ -681,9 +681,9 @@
   },
   {
    "shot_id": "E38_62",
-   "template": "PhotoCard",
-   "span": "328.8s\u2013334.5s",
-   "says": "That freeze hurt if prices rebounded. It also made a percentage above one hundred possible.",
+   "template": "AnimatedLineChart",
+   "span": "323.8s\u2013328.8s",
+   "says": "Customers would be paid in cash, not coins, whatever crypto prices did afterward.",
    "stills": [
     "E38_62__start.jpg",
     "E38_62__mid.jpg",
@@ -692,9 +692,9 @@
   },
   {
    "shot_id": "E38_63",
-   "template": "SlopeChart2",
-   "span": "334.5s\u2013339.7s",
-   "says": "Customer claims carried nine percent post-petition interest, to the extent funds were available.",
+   "template": "PhotoCard",
+   "span": "328.8s\u2013334.5s",
+   "says": "That freeze hurt if prices rebounded. It also made a percentage above one hundred possible.",
    "stills": [
     "E38_63__start.jpg",
     "E38_63__mid.jpg",
@@ -703,9 +703,9 @@
   },
   {
    "shot_id": "E38_64",
-   "template": "FlowNetworkDiagram",
-   "span": "339.7s\u2013344.9s",
-   "says": "Small convenience claims, fifty thousand dollars or less, were treated as their own class.",
+   "template": "SlopeChart2",
+   "span": "334.5s\u2013339.7s",
+   "says": "Customer claims carried nine percent post-petition interest, to the extent funds were available.",
    "stills": [
     "E38_64__start.jpg",
     "E38_64__mid.jpg",
@@ -714,9 +714,9 @@
   },
   {
    "shot_id": "E38_65",
-   "template": "MoneyFlow2",
-   "span": "344.9s\u2013351.2s",
-   "says": "In May 2024, the plan forecast fourteen point five to sixteen point three billion distributable.",
+   "template": "FlowNetworkDiagram",
+   "span": "339.7s\u2013344.9s",
+   "says": "Small convenience claims, fifty thousand dollars or less, were treated as their own class.",
    "stills": [
     "E38_65__start.jpg",
     "E38_65__mid.jpg",
@@ -725,9 +725,9 @@
   },
   {
    "shot_id": "E38_66",
-   "template": "QuoteCard",
-   "span": "351.2s\u2013356.6s",
-   "says": "That is where one hundred eighteen percent came from: a projection for most creditors by number.",
+   "template": "MoneyFlow2",
+   "span": "344.9s\u2013351.2s",
+   "says": "In May 2024, the plan forecast fourteen point five to sixteen point three billion distributable.",
    "stills": [
     "E38_66__start.jpg",
     "E38_66__mid.jpg",
@@ -736,9 +736,9 @@
   },
   {
    "shot_id": "E38_67",
-   "template": "MapLocationZoom",
-   "span": "356.6s\u2013361.7s",
-   "says": "When the court confirmed the plan that October, the projection was about one hundred nineteen percent.",
+   "template": "DualLineChart2",
+   "span": "351.2s\u2013356.6s",
+   "says": "That is where one hundred eighteen percent came from: a projection for most creditors by number.",
    "stills": [
     "E38_67__start.jpg",
     "E38_67__mid.jpg",
@@ -747,9 +747,9 @@
   },
   {
    "shot_id": "E38_68",
-   "template": "TimelineChart2",
-   "span": "361.7s\u2013367.5s",
-   "says": "The plan took effect on January third, 2025. First payments followed that February.",
+   "template": "MapLocationZoom",
+   "span": "356.6s\u2013361.7s",
+   "says": "When the court confirmed the plan that October, the projection was about one hundred nineteen percent.",
    "stills": [
     "E38_68__start.jpg",
     "E38_68__mid.jpg",
@@ -758,9 +758,9 @@
   },
   {
    "shot_id": "E38_69",
-   "template": "HeroObject",
-   "span": "367.5s\u2013373.5s",
-   "says": "By the fifth distribution, in July 2026, main customer classes stood at one hundred five percent.",
+   "template": "TimelineChart2",
+   "span": "361.7s\u2013367.5s",
+   "says": "The plan took effect on January third, 2025. First payments followed that February.",
    "stills": [
     "E38_69__start.jpg",
     "E38_69__mid.jpg",
@@ -769,9 +769,9 @@
   },
   {
    "shot_id": "E38_70",
-   "template": "DualLineChart2",
-   "span": "373.5s\u2013377.9s",
-   "says": "Convenience claims stood at one hundred twenty percent of their frozen dollar claims.",
+   "template": "HeroObject",
+   "span": "367.5s\u2013373.5s",
+   "says": "By the fifth distribution, in July 2026, main customer classes stood at one hundred five percent.",
    "stills": [
     "E38_70__start.jpg",
     "E38_70__mid.jpg",
@@ -780,9 +780,9 @@
   },
   {
    "shot_id": "E38_71",
-   "template": "AnimatedLineChart",
-   "span": "377.9s\u2013384.8s",
-   "says": "Do the arithmetic on one Bitcoin: one hundred five percent is about seventeen thousand seven hundred fifteen dollars.",
+   "template": "DualLineChart2",
+   "span": "373.5s\u2013377.9s",
+   "says": "Convenience claims stood at one hundred twenty percent of their frozen dollar claims.",
    "stills": [
     "E38_71__start.jpg",
     "E38_71__mid.jpg",
@@ -791,9 +791,9 @@
   },
   {
    "shot_id": "E38_72",
-   "template": "PhotoCard",
-   "span": "384.8s\u2013391.9s",
-   "says": "Generous against a frozen 2022 price, certainly. Still not the return of the asset itself, or its later gains.",
+   "template": "AnimatedLineChart",
+   "span": "377.9s\u2013384.8s",
+   "says": "Do the arithmetic on one Bitcoin: one hundred five percent is about seventeen thousand seven hundred fifteen dollars.",
    "stills": [
     "E38_72__start.jpg",
     "E38_72__mid.jpg",
@@ -802,9 +802,9 @@
   },
   {
    "shot_id": "E38_73",
-   "template": "MoneyFlow2",
-   "span": "391.9s\u2013397.8s",
-   "says": "So where did the recovery money come from? Not from restarting FTX. From selling what remained.",
+   "template": "PhotoCard",
+   "span": "384.8s\u2013391.9s",
+   "says": "Generous against a frozen 2022 price, certainly. Still not the return of the asset itself, or its later gains.",
    "stills": [
     "E38_73__start.jpg",
     "E38_73__mid.jpg",
@@ -813,9 +813,9 @@
   },
   {
    "shot_id": "E38_74",
-   "template": "KineticStatement",
-   "span": "397.8s\u2013403.8s",
-   "says": "The estate monetised venture stakes, tokens, settlements and seized assets, piece by piece.",
+   "template": "MoneyFlow2",
+   "span": "391.9s\u2013397.8s",
+   "says": "So where did the recovery money come from? Not from restarting FTX. From selling what remained.",
    "stills": [
     "E38_74__start.jpg",
     "E38_74__mid.jpg",
@@ -824,9 +824,9 @@
   },
   {
    "shot_id": "E38_75",
-   "template": "CodeSpecTerminal",
-   "span": "403.8s\u2013408.9s",
-   "says": "Its luckiest ticket was Anthropic, the artificial intelligence company behind Claude.",
+   "template": "KineticStatement",
+   "span": "397.8s\u2013403.8s",
+   "says": "The estate monetised venture stakes, tokens, settlements and seized assets, piece by piece.",
    "stills": [
     "E38_75__start.jpg",
     "E38_75__mid.jpg",
@@ -835,9 +835,9 @@
   },
   {
    "shot_id": "E38_76",
-   "template": "AnimatedLineChart",
-   "span": "408.9s\u2013414.3s",
-   "says": "In October 2021, Alameda's venture arm paid five hundred million dollars into Anthropic.",
+   "template": "CodeSpecTerminal",
+   "span": "403.8s\u2013408.9s",
+   "says": "Its luckiest ticket was Anthropic, the artificial intelligence company behind Claude.",
    "stills": [
     "E38_76__start.jpg",
     "E38_76__mid.jpg",
@@ -846,9 +846,9 @@
   },
   {
    "shot_id": "E38_77",
-   "template": "CodeSpecTerminal",
-   "span": "414.3s\u2013418.4s",
-   "says": "That stake converted into about forty-four point five million Series B preferred shares.",
+   "template": "AnimatedLineChart",
+   "span": "408.9s\u2013414.3s",
+   "says": "In October 2021, Alameda's venture arm paid five hundred million dollars into Anthropic.",
    "stills": [
     "E38_77__start.jpg",
     "E38_77__mid.jpg",
@@ -857,9 +857,9 @@
   },
   {
    "shot_id": "E38_78",
-   "template": "ShareDonut2",
-   "span": "418.4s\u2013425.5s",
-   "says": "In March 2024, the bankruptcy estate sold most of those shares for eight hundred eighty-four million.",
+   "template": "CodeSpecTerminal",
+   "span": "414.3s\u2013418.4s",
+   "says": "That stake converted into about forty-four point five million Series B preferred shares.",
    "stills": [
     "E38_78__start.jpg",
     "E38_78__mid.jpg",
@@ -868,9 +868,9 @@
   },
   {
    "shot_id": "E38_79",
-   "template": "WaterfallChart2",
-   "span": "425.5s\u2013430.3s",
-   "says": "Months later, it sold the rest for about four hundred fifty-two million dollars more.",
+   "template": "ShareDonut2",
+   "span": "418.4s\u2013425.5s",
+   "says": "In March 2024, the bankruptcy estate sold most of those shares for eight hundred eighty-four million.",
    "stills": [
     "E38_79__start.jpg",
     "E38_79__mid.jpg",
@@ -879,9 +879,9 @@
   },
   {
    "shot_id": "E38_80",
-   "template": "HeroObject",
-   "span": "430.3s\u2013436.6s",
-   "says": "Combined, about one point three four billion dollars gross, roughly two point seven times cost.",
+   "template": "WaterfallChart2",
+   "span": "425.5s\u2013430.3s",
+   "says": "Months later, it sold the rest for about four hundred fifty-two million dollars more.",
    "stills": [
     "E38_80__start.jpg",
     "E38_80__mid.jpg",
@@ -890,9 +890,9 @@
   },
   {
    "shot_id": "E38_81",
-   "template": "MapLocationZoom",
-   "span": "436.6s\u2013440.8s",
-   "says": "Notice who sold it: the estate, in 2024. Not Bankman-Fried, and not his foresight redeemed.",
+   "template": "HeroObject",
+   "span": "430.3s\u2013436.6s",
+   "says": "Combined, about one point three four billion dollars gross, roughly two point seven times cost.",
    "stills": [
     "E38_81__start.jpg",
     "E38_81__mid.jpg",
@@ -901,8 +901,8 @@
   },
   {
    "shot_id": "E38_82",
-   "template": "PhotoCard",
-   "span": "440.8s\u2013444.2s",
+   "template": "MapLocationZoom",
+   "span": "436.6s\u2013440.8s",
    "says": "Notice who sold it: the estate, in 2024. Not Bankman-Fried, and not his foresight redeemed.",
    "stills": [
     "E38_82__start.jpg",
@@ -912,9 +912,9 @@
   },
   {
    "shot_id": "E38_83",
-   "template": "NumberCard2",
-   "span": "444.2s\u2013450.2s",
-   "says": "Later Anthropic valuations are hypothetical. They did not pay a single FTX customer.",
+   "template": "PhotoCard",
+   "span": "440.8s\u2013444.2s",
+   "says": "Notice who sold it: the estate, in 2024. Not Bankman-Fried, and not his foresight redeemed.",
    "stills": [
     "E38_83__start.jpg",
     "E38_83__mid.jpg",
@@ -923,9 +923,9 @@
   },
   {
    "shot_id": "E38_84",
-   "template": "PhotoCard",
-   "span": "450.2s\u2013455.2s",
-   "says": "Other assets rebounded too, because claims were frozen near the bottom of a crypto crash.",
+   "template": "NumberCard2",
+   "span": "444.2s\u2013450.2s",
+   "says": "Later Anthropic valuations are hypothetical. They did not pay a single FTX customer.",
    "stills": [
     "E38_84__start.jpg",
     "E38_84__mid.jpg",
@@ -934,9 +934,9 @@
   },
   {
    "shot_id": "E38_85",
-   "template": "WaterfallChart2",
-   "span": "455.2s\u2013460.7s",
-   "says": "Robinhood shares once held by an Emergent vehicle were bought back for about six hundred six million.",
+   "template": "PhotoCard",
+   "span": "450.2s\u2013455.2s",
+   "says": "Other assets rebounded too, because claims were frozen near the bottom of a crypto crash.",
    "stills": [
     "E38_85__start.jpg",
     "E38_85__mid.jpg",
@@ -945,9 +945,9 @@
   },
   {
    "shot_id": "E38_86",
-   "template": "CodeSpecTerminal",
-   "span": "460.7s\u2013465.4s",
-   "says": "That money came through a government seizure track, separate from ordinary estate sales.",
+   "template": "WaterfallChart2",
+   "span": "455.2s\u2013460.7s",
+   "says": "Robinhood shares once held by an Emergent vehicle were bought back for about six hundred six million.",
    "stills": [
     "E38_86__start.jpg",
     "E38_86__mid.jpg",
@@ -956,9 +956,9 @@
   },
   {
    "shot_id": "E38_87",
-   "template": "FlowNetworkDiagram",
-   "span": "465.4s\u2013469.7s",
-   "says": "Recovery, in other words, mixed real asset sales, legal settlements and timing luck that nobody inside FTX had planned.",
+   "template": "CodeSpecTerminal",
+   "span": "460.7s\u2013465.4s",
+   "says": "That money came through a government seizure track, separate from ordinary estate sales.",
    "stills": [
     "E38_87__start.jpg",
     "E38_87__mid.jpg",
@@ -967,8 +967,8 @@
   },
   {
    "shot_id": "E38_88",
-   "template": "MoneyFlow2",
-   "span": "469.7s\u2013473.3s",
+   "template": "FlowNetworkDiagram",
+   "span": "465.4s\u2013469.4s",
    "says": "Recovery, in other words, mixed real asset sales, legal settlements and timing luck that nobody inside FTX had planned.",
    "stills": [
     "E38_88__start.jpg",
@@ -978,9 +978,9 @@
   },
   {
    "shot_id": "E38_89",
-   "template": "AnimatedLineChart",
-   "span": "473.3s\u2013478.7s",
-   "says": "Had prices stayed at petition levels, one hundred eighteen percent would have been impossible.",
+   "template": "KineticStatement",
+   "span": "469.4s\u2013473.3s",
+   "says": "Recovery, in other words, mixed real asset sales, legal settlements and timing luck that nobody inside FTX had planned.",
    "stills": [
     "E38_89__start.jpg",
     "E38_89__mid.jpg",
@@ -989,9 +989,9 @@
   },
   {
    "shot_id": "E38_90",
-   "template": "KineticStatement",
-   "span": "478.7s\u2013485.6s",
-   "says": "Luck after the theft does not rewrite the theft. The court judged the taking, not the rebound.",
+   "template": "AnimatedLineChart",
+   "span": "473.3s\u2013478.7s",
+   "says": "Had prices stayed at petition levels, one hundred eighteen percent would have been impossible.",
    "stills": [
     "E38_90__start.jpg",
     "E38_90__mid.jpg",
@@ -1000,9 +1000,9 @@
   },
   {
    "shot_id": "E38_91",
-   "template": "PhotoCard",
-   "span": "485.6s\u2013491.4s",
-   "says": "A jury convicted Bankman-Fried on November second, 2023, on seven fraud and conspiracy counts.",
+   "template": "QuoteCard",
+   "span": "478.7s\u2013485.6s",
+   "says": "Luck after the theft does not rewrite the theft. The court judged the taking, not the rebound.",
    "stills": [
     "E38_91__start.jpg",
     "E38_91__mid.jpg",
@@ -1011,9 +1011,9 @@
   },
   {
    "shot_id": "E38_92",
-   "template": "NumberCard2",
-   "span": "491.4s\u2013497.5s",
-   "says": "On March twenty-eighth, 2024, Judge Lewis Kaplan sentenced him to twenty-five years in prison.",
+   "template": "PhotoCard",
+   "span": "485.6s\u2013491.4s",
+   "says": "A jury convicted Bankman-Fried on November second, 2023, on seven fraud and conspiracy counts.",
    "stills": [
     "E38_92__start.jpg",
     "E38_92__mid.jpg",
@@ -1022,9 +1022,9 @@
   },
   {
    "shot_id": "E38_93",
-   "template": "CodeSpecTerminal",
-   "span": "497.5s\u2013502.5s",
-   "says": "The court also imposed an eleven point zero two billion dollar forfeiture money judgment.",
+   "template": "NumberCard2",
+   "span": "491.4s\u2013497.5s",
+   "says": "On March twenty-eighth, 2024, Judge Lewis Kaplan sentenced him to twenty-five years in prison.",
    "stills": [
     "E38_93__start.jpg",
     "E38_93__mid.jpg",
@@ -1033,9 +1033,9 @@
   },
   {
    "shot_id": "E38_94",
-   "template": "NumberCard2",
-   "span": "502.5s\u2013507.5s",
-   "says": "That forfeiture is a proceeds measure, separate from the eight billion customer diversion.",
+   "template": "CodeSpecTerminal",
+   "span": "497.5s\u2013502.5s",
+   "says": "The court also imposed an eleven point zero two billion dollar forfeiture money judgment.",
    "stills": [
     "E38_94__start.jpg",
     "E38_94__mid.jpg",
@@ -1044,9 +1044,9 @@
   },
   {
    "shot_id": "E38_95",
-   "template": "PhotoCard",
-   "span": "507.5s\u2013514.2s",
-   "says": "In June 2026, the Second Circuit affirmed the conviction. The recovery had not undone it.",
+   "template": "NumberCard2",
+   "span": "502.5s\u2013507.5s",
+   "says": "That forfeiture is a proceeds measure, separate from the eight billion customer diversion.",
    "stills": [
     "E38_95__start.jpg",
     "E38_95__mid.jpg",
@@ -1055,9 +1055,9 @@
   },
   {
    "shot_id": "E38_96",
-   "template": "DossierCastGrid",
-   "span": "514.2s\u2013519.3s",
-   "says": "Ellison pleaded guilty to seven counts and cooperated. She received twenty-four months in prison.",
+   "template": "PhotoCard",
+   "span": "507.5s\u2013514.2s",
+   "says": "In June 2026, the Second Circuit affirmed the conviction. The recovery had not undone it.",
    "stills": [
     "E38_96__start.jpg",
     "E38_96__mid.jpg",
@@ -1067,8 +1067,8 @@
   {
    "shot_id": "E38_97",
    "template": "DossierCastGrid",
-   "span": "519.3s\u2013524.9s",
-   "says": "Wang pleaded guilty to four counts and cooperated. He received time served, plus supervision.",
+   "span": "514.2s\u2013519.3s",
+   "says": "Ellison pleaded guilty to seven counts and cooperated. She received twenty-four months in prison.",
    "stills": [
     "E38_97__start.jpg",
     "E38_97__mid.jpg",
@@ -1078,8 +1078,8 @@
   {
    "shot_id": "E38_98",
    "template": "DossierCastGrid",
-   "span": "524.9s\u2013529.8s",
-   "says": "Singh pleaded guilty to six counts and cooperated. He also received time served.",
+   "span": "519.3s\u2013524.9s",
+   "says": "Wang pleaded guilty to four counts and cooperated. He received time served, plus supervision.",
    "stills": [
     "E38_98__start.jpg",
     "E38_98__mid.jpg",
@@ -1088,9 +1088,9 @@
   },
   {
    "shot_id": "E38_99",
-   "template": "PhotoCard",
-   "span": "529.8s\u2013534.7s",
-   "says": "Time served still means a guilty plea, supervised release, and the same forfeiture judgment.",
+   "template": "DossierCastGrid",
+   "span": "524.9s\u2013529.8s",
+   "says": "Singh pleaded guilty to six counts and cooperated. He also received time served.",
    "stills": [
     "E38_99__start.jpg",
     "E38_99__mid.jpg",
@@ -1099,9 +1099,9 @@
   },
   {
    "shot_id": "E38_100",
-   "template": "DossierCastGrid",
-   "span": "534.7s\u2013539.2s",
-   "says": "Ryan Salame was different: ninety months for unlawful political contributions and unlicensed money transmission.",
+   "template": "PhotoCard",
+   "span": "529.8s\u2013534.7s",
+   "says": "Time served still means a guilty plea, supervised release, and the same forfeiture judgment.",
    "stills": [
     "E38_100__start.jpg",
     "E38_100__mid.jpg",
@@ -1110,8 +1110,8 @@
   },
   {
    "shot_id": "E38_101",
-   "template": "NumberCard2",
-   "span": "539.2s\u2013542.2s",
+   "template": "DossierCastGrid",
+   "span": "534.7s\u2013539.2s",
    "says": "Ryan Salame was different: ninety months for unlawful political contributions and unlicensed money transmission.",
    "stills": [
     "E38_101__start.jpg",
@@ -1121,9 +1121,9 @@
   },
   {
    "shot_id": "E38_102",
-   "template": "QuoteCard",
-   "span": "542.2s\u2013548.8s",
-   "says": "He was not sentenced for stealing customer funds. Precision matters, even for the guilty.",
+   "template": "NumberCard2",
+   "span": "539.2s\u2013542.2s",
+   "says": "Ryan Salame was different: ninety months for unlawful political contributions and unlicensed money transmission.",
    "stills": [
     "E38_102__start.jpg",
     "E38_102__mid.jpg",
@@ -1132,9 +1132,9 @@
   },
   {
    "shot_id": "E38_103",
-   "template": "MoneyFlow2",
-   "span": "548.8s\u2013554.8s",
-   "says": "At sentencing, prosecutors put it plainly: over eight billion stolen from customers alone.",
+   "template": "QuoteCard",
+   "span": "542.2s\u2013548.8s",
+   "says": "He was not sentenced for stealing customer funds. Precision matters, even for the guilty.",
    "stills": [
     "E38_103__start.jpg",
     "E38_103__mid.jpg",
@@ -1143,9 +1143,9 @@
   },
   {
    "shot_id": "E38_104",
-   "template": "WaterfallChart2",
-   "span": "554.8s\u2013561.5s",
-   "says": "Investors lost their equity. Customers waited years for frozen dollars, with interest, in cash.",
+   "template": "MoneyFlow2",
+   "span": "548.8s\u2013554.8s",
+   "says": "At sentencing, prosecutors put it plainly: over eight billion stolen from customers alone.",
    "stills": [
     "E38_104__start.jpg",
     "E38_104__mid.jpg",
@@ -1154,9 +1154,9 @@
   },
   {
    "shot_id": "E38_105",
-   "template": "HeroObject",
-   "span": "561.5s\u2013567.0s",
-   "says": "Some will end above one hundred percent. That is bankruptcy arithmetic, not innocence.",
+   "template": "WaterfallChart2",
+   "span": "554.8s\u2013561.5s",
+   "says": "Investors lost their equity. Customers waited years for frozen dollars, with interest, in cash.",
    "stills": [
     "E38_105__start.jpg",
     "E38_105__mid.jpg",
@@ -1165,9 +1165,9 @@
   },
   {
    "shot_id": "E38_106",
-   "template": "MapLocationZoom",
-   "span": "567.0s\u2013571.5s",
-   "says": "The fraud was complete when customer money was taken and hidden, long before prices recovered.",
+   "template": "HeroObject",
+   "span": "561.5s\u2013567.0s",
+   "says": "Some will end above one hundred percent. That is bankruptcy arithmetic, not innocence.",
    "stills": [
     "E38_106__start.jpg",
     "E38_106__mid.jpg",
@@ -1176,9 +1176,9 @@
   },
   {
    "shot_id": "E38_107",
-   "template": "QuoteCard",
-   "span": "571.5s\u2013582.4s",
-   "says": "One hundred eighteen percent was an offer projected on paper. Twenty-five years is the sentence actually being served.",
+   "template": "MapLocationZoom",
+   "span": "567.0s\u2013571.5s",
+   "says": "The fraud was complete when customer money was taken and hidden, long before prices recovered.",
    "stills": [
     "E38_107__start.jpg",
     "E38_107__mid.jpg",
@@ -1187,163 +1187,189 @@
   },
   {
    "shot_id": "E38_108",
-   "template": "EndCard",
-   "span": "582.4s\u2013587.4s",
-   "says": "",
+   "template": "QuoteCard",
+   "span": "571.5s\u2013577.4s",
+   "says": "One hundred eighteen percent was an offer projected on paper. Twenty-five years is the sentence actually being served.",
    "stills": [
     "E38_108__start.jpg",
     "E38_108__mid.jpg",
     "E38_108__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_109",
+   "template": "CodeSpecTerminal",
+   "span": "577.4s\u2013582.4s",
+   "says": "One hundred eighteen percent was an offer projected on paper. Twenty-five years is the sentence actually being served.",
+   "stills": [
+    "E38_109__start.jpg",
+    "E38_109__mid.jpg",
+    "E38_109__final.jpg"
+   ]
+  },
+  {
+   "shot_id": "E38_110",
+   "template": "EndCard",
+   "span": "582.4s\u2013587.4s",
+   "says": "",
+   "stills": [
+    "E38_110__start.jpg",
+    "E38_110__mid.jpg",
+    "E38_110__final.jpg"
    ]
   }
  ],
  "sheets": [
   {
    "file": "sheet-00.jpg",
-   "sha256": "675003430f9df91d58d3420c3dbcf109b86dad0d1f55560c24f9e4fb0bd8e087"
+   "sha256": "42dfb883c2f35df58ba9eb88d8b72df328e1edbefe1a796a5aa4fcbd9de96e00"
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "98275575eae01726a5531339d9ccbb8861573e1ae77c8f08720e8d9cd4242532"
+   "sha256": "46939388060702bb01f65b494c558e45f7eb2c0b611ae2abcf1862f103ce7d16"
   },
   {
    "file": "sheet-02.jpg",
-   "sha256": "b8b870545dae2cc7b33a04a56ce20790bf5503f45dda312b22c71e1e1852e499"
+   "sha256": "35bc398cb56f5d97efb0e29941837b59969fe20ea64323ab81083273da91305b"
   },
   {
    "file": "sheet-03.jpg",
-   "sha256": "08eb44e5aeead0fb2eeeaca72605d8142723ea2e59caa68fa8e9a418fed7ceef"
+   "sha256": "2baa1a6fe0680ea742ba0123cbe190241547ce6886fcd1dc4faf466971621fc1"
   },
   {
    "file": "sheet-04.jpg",
-   "sha256": "c1b37b5aff0366c4d062bce355df813ba44456599926b40e1b74d150f580801b"
+   "sha256": "5c6668ae90cfff34ab8aee57d150bf89685b38318563adcdd47c70db419127b7"
   },
   {
    "file": "sheet-05.jpg",
-   "sha256": "c1ca9c43a1bfe58e000df68411a8d4b5246757a2834ec01e8c13a34c4c6c31ac"
+   "sha256": "4bed4a5df1b9971812c14cab01c1add02174ca2dc05007e3e36b9e3c1536a4a3"
   },
   {
    "file": "sheet-06.jpg",
-   "sha256": "ac92dbe46827129d82479f3a6740d5ffc6876795afbe9578f98c589bf4c50c54"
+   "sha256": "dc7e8f1a9ea8f331c89b1e07d68a8d83ac3dfd6a815b7530a0536b5a4e3a5959"
   },
   {
    "file": "sheet-07.jpg",
-   "sha256": "0d25e95da259a72177f7dbe4ad7733691d1a2d80718269011e1b18378b97100f"
+   "sha256": "c577a4d6c2b8da52fa25c23f57a84e2a57c7fe96f960cf32dc83111ff1f3242a"
   },
   {
    "file": "sheet-08.jpg",
-   "sha256": "cae05df409b6a6deb929140ac3de65a46e862795b6466096280b17f030567e72"
+   "sha256": "ed4a042f5e9997ff0e8e525c00d134224a91be52b3df6eabfee64a891b172c60"
   },
   {
    "file": "sheet-09.jpg",
-   "sha256": "0fd2d060c87e2ed2aa035394ea5c947d865f0dd58cda46bf010971bbf8aba6e3"
+   "sha256": "8620c4e3129a81ad7e83a2b00ae9ad7e8687a1ecb3993a49b4013796ec90f621"
   },
   {
    "file": "sheet-10.jpg",
-   "sha256": "2f80bcddf57a74e9d6b393cd0e015d8a97c507d71690140674dd4ba724a07c32"
+   "sha256": "e1ec3d40c857ef6ba57da615636eed8e766aa66e09aa07b59e1e97029fc99cb4"
   },
   {
    "file": "sheet-11.jpg",
-   "sha256": "6d71b6657245f19b7d003fae1172813804edba99a6b03c91058e2a245a93818e"
+   "sha256": "37a69292aa1df1f1e0952144fc1b03b17088c1c4fc5c7619b99e138b4706894b"
   },
   {
    "file": "sheet-12.jpg",
-   "sha256": "c58f01e00e1ece5cc91a7ed74c12f18f9c57b49f44dd25ebb0f671b391604933"
+   "sha256": "5b1b0d5752784c383760119a8c0a4d90c7170aa1e8485cb5e92997355be7341e"
   },
   {
    "file": "sheet-13.jpg",
-   "sha256": "0ed9bb7eec3dd2c763ff97646d531abaf3b1969d8cd939872be83820a8321636"
+   "sha256": "f81f7ea0aa79645cc7d689c123f26d881f62d4b7948406f1ce2835464bda2474"
   },
   {
    "file": "sheet-14.jpg",
-   "sha256": "9a079b11750a067023334eb354953bc028aa4ce82e8185184a27be78fbd2cf4c"
+   "sha256": "c6c4d9e9cb3d92eaf69ff8deb3e4dfc3f89e33e785b6989fd66c04a09f3d7f5b"
   },
   {
    "file": "sheet-15.jpg",
-   "sha256": "d1c64678107c6b3eac9ad5dfb9dc58d5a9a43496ed1cf474c6438f33639c1556"
+   "sha256": "a73482760d2188129baab49dbcbf2500c6772c81f708c13e5ff04fff46419343"
   },
   {
    "file": "sheet-16.jpg",
-   "sha256": "d6d3495adf74a0105dd7784e575e6aebb5cce14b93a9b7f656c77773d87244d5"
+   "sha256": "53621d3302fe6cd34db7f9f69ba04681f93cb7519a6d288204080b21f6d210ec"
   },
   {
    "file": "sheet-17.jpg",
-   "sha256": "0f5fd91dc8b0bef6cf635149c1595b4224e965d07aa818fbcc98ec45d6feb605"
+   "sha256": "eca04e6daca2d9a20fba4540a5121160fed33acc8d9f6ed2ecff5bf5b4a893da"
   },
   {
    "file": "sheet-18.jpg",
-   "sha256": "8a79e9e6aff9f9ebc6df7f769f47a36afc3cd49287fb3c2cf0426ae21d48a326"
+   "sha256": "baae2906e2fab5b42087619692bcddd4228f7bd2115167981cca72a194ece46f"
   },
   {
    "file": "sheet-19.jpg",
-   "sha256": "17e3a0232418796698653b10c34b6edab1247f61804151b733bdd46e8b66801b"
+   "sha256": "0ab31cdb26fe884249946aca7759bd872ad97587f3c00ca77b2903b5217e6161"
   },
   {
    "file": "sheet-20.jpg",
-   "sha256": "a407f7644bdaf15eef696527aa711a1ad80af057bece1510919e1d7fe185993a"
+   "sha256": "c102246c99b6c81da26edc6a26f3a6b56c85c1686e992baebf50e0e596521cb0"
   },
   {
    "file": "sheet-21.jpg",
-   "sha256": "299269111ebafb2ac28f509629c3c915ba1bb5ddd119bc285a290e294f833428"
+   "sha256": "c28e1068511ec67669e7031fd524b59a561f32e57a3491db8bc6e87ca0e655bd"
   },
   {
    "file": "sheet-22.jpg",
-   "sha256": "016d3b4f228f589fa38831b9935f4242813700759744a9bde713ea8f6bb80e7a"
+   "sha256": "6194ff2e80f3db74662b6eee9a3ab25a390a3d419b3045ab67ba5a58c6a7c29c"
   },
   {
    "file": "sheet-23.jpg",
-   "sha256": "ac7b7796bf4c2468c62c2f9e7bc21f84f75e73468883b11d6c4267ad33049833"
+   "sha256": "73b34f19418fd7bbbf2794189fdb983ea04b7f4984417bfe0056e451d19eeef2"
   },
   {
    "file": "sheet-24.jpg",
-   "sha256": "5dfd761890e031621fd6b637bf7e97a9c0b2e7461ce6e0e870400a71ea1ed3e0"
+   "sha256": "4d540ebfc01ae71dbc96f7940f38e7e8b02106ab57761edd4e39bd6156b67bb3"
   },
   {
    "file": "sheet-25.jpg",
-   "sha256": "ba880eea9380dc03faf3b05fdef2c276f1c515aedf398d99243bb1da630ede2b"
+   "sha256": "9ddd7d2e2584bb0a0ef2a26c9f735b44ab52e6950c3b188efb747aedb7993f81"
   },
   {
    "file": "sheet-26.jpg",
-   "sha256": "712b30bf5dd6b374bbb07358e38eb9761e9e070af42f300b9643ad391c0d4a91"
+   "sha256": "4f0bae3295fce6b2047dab907870fcae1c99e2e024dda2c4dc8485a537f61a75"
   },
   {
    "file": "sheet-27.jpg",
-   "sha256": "c2f89e46a41ea7e95572b1b9bb107dcf3c93c67b5fdcff6094b82c9ebe7a3481"
+   "sha256": "f643bf652945468b8058633483fc7c40be8d93f8339e32229abdcfdf6145733e"
   },
   {
    "file": "sheet-28.jpg",
-   "sha256": "8b96f62252b80bc5d064d4aed2566ef4575c9e6a0d1202f89cdf3ccd87cb1142"
+   "sha256": "4736d6d1013e77e1d5abf7c6f605187dc90679a0bfd472075b28256b2de2b159"
   },
   {
    "file": "sheet-29.jpg",
-   "sha256": "e6ce800906028a0212025e3baa38286802008b1738f798ff60239f9ca61720cb"
+   "sha256": "57e80a4c92be0e197e9eb6ad788b3bc682363ca23767c7d8ce3683c4c4b4aebc"
   },
   {
    "file": "sheet-30.jpg",
-   "sha256": "5e2791c4353ff3eb05b83c166610a759407e606e33583a64f87cf9a308dcfdf9"
+   "sha256": "b9b5814d4ae9ff45d2065f57ceddb3243373473a6760ecdb55a9b8cdddf70f2d"
   },
   {
    "file": "sheet-31.jpg",
-   "sha256": "7c43abc45b6429ab2265208d91e03f68e45d49e871d146be95310f1b884f9ae9"
+   "sha256": "f97a0f3c47b4c322193333b37edc9962d7142c5820b01079f0e1e1b30eef786f"
   },
   {
    "file": "sheet-32.jpg",
-   "sha256": "065c6c836dd00804eff5dd1843b05f662291421f3bbb1580fa44d62471434063"
+   "sha256": "3004d408a8cf4b079782105ac95dfddab18d5335c0659b7eff86e5d61c62b8c5"
   },
   {
    "file": "sheet-33.jpg",
-   "sha256": "a71bca29ea59fae5d6312b99e18fa223a6336f66c17499be457957260819b866"
+   "sha256": "fd5ec24a1b46af35c81e2f3dc372d196e85da89e38290562eddb4421a6af3f3f"
   },
   {
    "file": "sheet-34.jpg",
-   "sha256": "3dac9a5e70d7af9305fb06264b62c01c35832c614428761c1914faed0a518bbf"
+   "sha256": "f27521e602cd9c22599651abda7ab2c2b9239bbc93367a6cc7dbd0e5ca3d1f6d"
   },
   {
    "file": "sheet-35.jpg",
-   "sha256": "ed1dbdf3319ab545aa875ed6557b1e0905efccbfe21b6bacab4e1c2d675df2de"
+   "sha256": "1807b5e85dcbdc9d39fca4d81ed07eaa5a511412c3bc30badc0afb36aa7a8b98"
+  },
+  {
+   "file": "sheet-36.jpg",
+   "sha256": "dd4ee67faa5b02aef1d673faf8bc69cb37408507be2e74ba1f48a6955c8e0748"
   }
  ],
  "questions_file": "questions.json",
- "questions_sha256": "dd6108b8147cccf1a0d0d5ead101ab1470a69ccc64281ec6357f97492f9ca538",
- "questions": 56
+ "questions_sha256": "d1db6b3bfaeac46f586e5bf0ad6cb4a4aecb074fd9a4e7da866c1e90101edc97",
+ "questions": 57
 }

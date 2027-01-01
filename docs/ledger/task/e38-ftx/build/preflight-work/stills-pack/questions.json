@@ -40,17 +40,6 @@
    }
   },
   {
-   "qid": "Q-E38_13",
-   "shot_id": "E38_13",
-   "template": "AnimatedLineChart",
-   "key_still": "E38_13__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
-   "expected": {
-    "title": "THE ESTIMATE ROSE · $ BILLIONS",
-    "values": []
-   }
-  },
-  {
    "qid": "Q-E38_16",
    "shot_id": "E38_16",
    "template": "NumberCard2",
@@ -325,7 +314,7 @@
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "0",
-    "line": "ASSETS SAFE"
+    "line": "ASSETS SAFE, TOLD"
    }
   },
   {
@@ -359,10 +348,26 @@
    }
   },
   {
-   "qid": "Q-E38_53",
-   "shot_id": "E38_53",
+   "qid": "Q-E38_51",
+   "shot_id": "E38_51",
+   "template": "FlowNetworkDiagram",
+   "key_still": "E38_51__final.jpg",
+   "question": "The flow diagram is complete. Which parties does it connect, in what order, and which link is broken?",
+   "expected": {
+    "nodes": [
+     "8 Nov 2022",
+     "9 Nov 2022",
+     "11 Nov 2022"
+    ],
+    "broken": [],
+    "source": "Binance timeline, November 2022"
+   }
+  },
+  {
+   "qid": "Q-E38_54",
+   "shot_id": "E38_54",
    "template": "DossierCastGrid",
-   "key_still": "E38_53__final.jpg",
+   "key_still": "E38_54__final.jpg",
    "question": "The cast card is complete. Which people does it show, and what role and status does each carry?",
    "expected": {
     "people": [
@@ -372,18 +377,18 @@
       "status": "Out"
      },
      {
-      "name": "John Ray III",
-      "role": "Chief executive, takes over",
+      "name": "John Ray",
+      "role": "Chief executive III, takes over",
       "status": "In charge"
      }
     ]
    }
   },
   {
-   "qid": "Q-E38_54",
-   "shot_id": "E38_54",
+   "qid": "Q-E38_55",
+   "shot_id": "E38_55",
    "template": "PrimaryArtifactCard",
-   "key_still": "E38_54__final.jpg",
+   "key_still": "E38_55__final.jpg",
    "question": "The artifact card is complete. What kind of document is it (post, email, headline or filing), and which words are highlighted?",
    "expected": {
     "variant": "court_filing",
@@ -392,10 +397,10 @@
    }
   },
   {
-   "qid": "Q-E38_55",
-   "shot_id": "E38_55",
+   "qid": "Q-E38_56",
+   "shot_id": "E38_56",
    "template": "MapLocationZoom",
-   "key_still": "E38_55__final.jpg",
+   "key_still": "E38_56__final.jpg",
    "question": "The map has landed. Which place is pinned, and what date and caption does its card show?",
    "expected": {
     "stops": [
@@ -413,10 +418,10 @@
    }
   },
   {
-   "qid": "Q-E38_57",
-   "shot_id": "E38_57",
+   "qid": "Q-E38_58",
+   "shot_id": "E38_58",
    "template": "AnimatedLineChart",
-   "key_still": "E38_57__final.jpg",
+   "key_still": "E38_58__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "FROZEN CLAIM TO PROJECTION · %",
@@ -424,10 +429,10 @@
    }
   },
   {
-   "qid": "Q-E38_58",
-   "shot_id": "E38_58",
+   "qid": "Q-E38_59",
+   "shot_id": "E38_59",
    "template": "AnimatedLineChart",
-   "key_still": "E38_58__final.jpg",
+   "key_still": "E38_59__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "PETITION DATE FIXED IT · %",
@@ -435,10 +440,10 @@
    }
   },
   {
-   "qid": "Q-E38_59",
-   "shot_id": "E38_59",
+   "qid": "Q-E38_60",
+   "shot_id": "E38_60",
    "template": "MapLocationZoom",
-   "key_still": "E38_59__final.jpg",
+   "key_still": "E38_60__final.jpg",
    "question": "The map has landed. Which place is pinned, and what date and caption does its card show?",
    "expected": {
     "stops": [
@@ -451,10 +456,10 @@
    }
   },
   {
-   "qid": "Q-E38_60",
-   "shot_id": "E38_60",
+   "qid": "Q-E38_61",
+   "shot_id": "E38_61",
    "template": "AnimatedLineChart",
-   "key_still": "E38_60__final.jpg",
+   "key_still": "E38_61__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "ETHER CLAIM TO CASH · $",
@@ -462,21 +467,21 @@
    }
   },
   {
-   "qid": "Q-E38_61",
-   "shot_id": "E38_61",
+   "qid": "Q-E38_62",
+   "shot_id": "E38_62",
    "template": "AnimatedLineChart",
-   "key_still": "E38_61__final.jpg",
+   "key_still": "E38_62__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "title": "PAID IN CASH, NOT COINS · %",
+    "title": "CASH, NOT COINS · % OF CLAIM",
     "values": []
    }
   },
   {
-   "qid": "Q-E38_64",
-   "shot_id": "E38_64",
+   "qid": "Q-E38_65",
+   "shot_id": "E38_65",
    "template": "FlowNetworkDiagram",
-   "key_still": "E38_64__final.jpg",
+   "key_still": "E38_65__final.jpg",
    "question": "The flow diagram is complete. Which parties does it connect, in what order, and which link is broken?",
    "expected": {
     "nodes": [
@@ -491,10 +496,10 @@
    }
   },
   {
-   "qid": "Q-E38_67",
-   "shot_id": "E38_67",
+   "qid": "Q-E38_68",
+   "shot_id": "E38_68",
    "template": "MapLocationZoom",
-   "key_still": "E38_67__final.jpg",
+   "key_still": "E38_68__final.jpg",
    "question": "The map has landed. Which place is pinned, and what date and caption does its card show?",
    "expected": {
     "stops": [
@@ -507,10 +512,10 @@
    }
   },
   {
-   "qid": "Q-E38_69",
-   "shot_id": "E38_69",
+   "qid": "Q-E38_70",
+   "shot_id": "E38_70",
    "template": "HeroObject",
-   "key_still": "E38_69__final.jpg",
+   "key_still": "E38_70__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "THE LEDGER, UPDATED",
@@ -518,10 +523,10 @@
    }
   },
   {
-   "qid": "Q-E38_71",
-   "shot_id": "E38_71",
+   "qid": "Q-E38_72",
+   "shot_id": "E38_72",
    "template": "AnimatedLineChart",
-   "key_still": "E38_71__final.jpg",
+   "key_still": "E38_72__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "ONE BITCOIN CLAIM · $",
@@ -529,10 +534,10 @@
    }
   },
   {
-   "qid": "Q-E38_75",
-   "shot_id": "E38_75",
+   "qid": "Q-E38_76",
+   "shot_id": "E38_76",
    "template": "CodeSpecTerminal",
-   "key_still": "E38_75__final.jpg",
+   "key_still": "E38_76__final.jpg",
    "question": "The code window is complete. Which file or document is it, and which token on which line is marked?",
    "expected": {
     "windowTitle": "Anthropic sale schedule",
@@ -546,10 +551,10 @@
    }
   },
   {
-   "qid": "Q-E38_76",
-   "shot_id": "E38_76",
+   "qid": "Q-E38_77",
+   "shot_id": "E38_77",
    "template": "AnimatedLineChart",
-   "key_still": "E38_76__final.jpg",
+   "key_still": "E38_77__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "COST TO GROSS SALE · $M",
@@ -557,10 +562,10 @@
    }
   },
   {
-   "qid": "Q-E38_77",
-   "shot_id": "E38_77",
+   "qid": "Q-E38_78",
+   "shot_id": "E38_78",
    "template": "CodeSpecTerminal",
-   "key_still": "E38_77__final.jpg",
+   "key_still": "E38_78__final.jpg",
    "question": "The code window is complete. Which file or document is it, and which token on which line is marked?",
    "expected": {
     "windowTitle": "Anthropic sale schedule",
@@ -574,10 +579,10 @@
    }
   },
   {
-   "qid": "Q-E38_80",
-   "shot_id": "E38_80",
+   "qid": "Q-E38_81",
+   "shot_id": "E38_81",
    "template": "HeroObject",
-   "key_still": "E38_80__final.jpg",
+   "key_still": "E38_81__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "LUCK ENTERS THE LEDGER",
@@ -585,10 +590,10 @@
    }
   },
   {
-   "qid": "Q-E38_81",
-   "shot_id": "E38_81",
+   "qid": "Q-E38_82",
+   "shot_id": "E38_82",
    "template": "MapLocationZoom",
-   "key_still": "E38_81__final.jpg",
+   "key_still": "E38_82__final.jpg",
    "question": "The map has landed. Which place is pinned, and what date and caption does its card show?",
    "expected": {
     "stops": [
@@ -601,21 +606,21 @@
    }
   },
   {
-   "qid": "Q-E38_83",
-   "shot_id": "E38_83",
+   "qid": "Q-E38_84",
+   "shot_id": "E38_84",
    "template": "NumberCard2",
-   "key_still": "E38_83__final.jpg",
+   "key_still": "E38_84__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$0",
-    "line": "ANTHROPIC VALUATIONS"
+    "line": "PAID TO CUSTOMERS"
    }
   },
   {
-   "qid": "Q-E38_86",
-   "shot_id": "E38_86",
+   "qid": "Q-E38_87",
+   "shot_id": "E38_87",
    "template": "CodeSpecTerminal",
-   "key_still": "E38_86__final.jpg",
+   "key_still": "E38_87__final.jpg",
    "question": "The code window is complete. Which file or document is it, and which token on which line is marked?",
    "expected": {
     "windowTitle": "Robinhood seizure record",
@@ -629,10 +634,10 @@
    }
   },
   {
-   "qid": "Q-E38_87",
-   "shot_id": "E38_87",
+   "qid": "Q-E38_88",
+   "shot_id": "E38_88",
    "template": "FlowNetworkDiagram",
-   "key_still": "E38_87__final.jpg",
+   "key_still": "E38_88__final.jpg",
    "question": "The flow diagram is complete. Which parties does it connect, in what order, and which link is broken?",
    "expected": {
     "nodes": [
@@ -641,17 +646,15 @@
      "Timing luck",
      "Recovery"
     ],
-    "broken": [
-     "rebound"
-    ],
+    "broken": [],
     "source": "FTX bankruptcy estate, recovery sources"
    }
   },
   {
-   "qid": "Q-E38_89",
-   "shot_id": "E38_89",
+   "qid": "Q-E38_90",
+   "shot_id": "E38_90",
    "template": "AnimatedLineChart",
-   "key_still": "E38_89__final.jpg",
+   "key_still": "E38_90__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "PROJECTED VS PAID · %",
@@ -659,10 +662,10 @@
    }
   },
   {
-   "qid": "Q-E38_92",
-   "shot_id": "E38_92",
+   "qid": "Q-E38_93",
+   "shot_id": "E38_93",
    "template": "NumberCard2",
-   "key_still": "E38_92__final.jpg",
+   "key_still": "E38_93__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "",
@@ -670,10 +673,10 @@
    }
   },
   {
-   "qid": "Q-E38_93",
-   "shot_id": "E38_93",
+   "qid": "Q-E38_94",
+   "shot_id": "E38_94",
    "template": "CodeSpecTerminal",
-   "key_still": "E38_93__final.jpg",
+   "key_still": "E38_94__final.jpg",
    "question": "The code window is complete. Which file or document is it, and which token on which line is marked?",
    "expected": {
     "windowTitle": "SDNY judgment",
@@ -687,40 +690,14 @@
    }
   },
   {
-   "qid": "Q-E38_94",
-   "shot_id": "E38_94",
+   "qid": "Q-E38_95",
+   "shot_id": "E38_95",
    "template": "NumberCard2",
-   "key_still": "E38_94__final.jpg",
+   "key_still": "E38_95__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "",
     "line": ""
-   }
-  },
-  {
-   "qid": "Q-E38_96",
-   "shot_id": "E38_96",
-   "template": "DossierCastGrid",
-   "key_still": "E38_96__final.jpg",
-   "question": "The cast card is complete. Which people does it show, and what role and status does each carry?",
-   "expected": {
-    "people": [
-     {
-      "name": "Caroline Ellison",
-      "role": "Alameda chief, 7 counts",
-      "status": "Prison"
-     },
-     {
-      "name": "Gary Wang",
-      "role": "FTX co-founder, 4 counts",
-      "status": "Time served"
-     },
-     {
-      "name": "Nishad Singh",
-      "role": "Engineering head, 6 counts",
-      "status": "Time served"
-     }
-    ]
    }
   },
   {
@@ -776,10 +753,36 @@
    }
   },
   {
-   "qid": "Q-E38_100",
-   "shot_id": "E38_100",
+   "qid": "Q-E38_99",
+   "shot_id": "E38_99",
    "template": "DossierCastGrid",
-   "key_still": "E38_100__final.jpg",
+   "key_still": "E38_99__final.jpg",
+   "question": "The cast card is complete. Which people does it show, and what role and status does each carry?",
+   "expected": {
+    "people": [
+     {
+      "name": "Caroline Ellison",
+      "role": "Alameda chief, 7 counts",
+      "status": "Prison"
+     },
+     {
+      "name": "Gary Wang",
+      "role": "FTX co-founder, 4 counts",
+      "status": "Time served"
+     },
+     {
+      "name": "Nishad Singh",
+      "role": "Engineering head, 6 counts",
+      "status": "Time served"
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-E38_101",
+   "shot_id": "E38_101",
+   "template": "DossierCastGrid",
+   "key_still": "E38_101__final.jpg",
    "question": "The cast card is complete. Which people does it show, and what role and status does each carry?",
    "expected": {
     "people": [
@@ -797,21 +800,21 @@
    }
   },
   {
-   "qid": "Q-E38_101",
-   "shot_id": "E38_101",
+   "qid": "Q-E38_102",
+   "shot_id": "E38_102",
    "template": "NumberCard2",
-   "key_still": "E38_101__final.jpg",
+   "key_still": "E38_102__final.jpg",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "90",
-    "line": "UNLICENSED TRANSMISSION"
+    "line": "NINETY, UNLICENSED"
    }
   },
   {
-   "qid": "Q-E38_105",
-   "shot_id": "E38_105",
+   "qid": "Q-E38_106",
+   "shot_id": "E38_106",
    "template": "HeroObject",
-   "key_still": "E38_105__final.jpg",
+   "key_still": "E38_106__final.jpg",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "THE FINAL LEDGER",
@@ -819,10 +822,10 @@
    }
   },
   {
-   "qid": "Q-E38_106",
-   "shot_id": "E38_106",
+   "qid": "Q-E38_107",
+   "shot_id": "E38_107",
    "template": "MapLocationZoom",
-   "key_still": "E38_106__final.jpg",
+   "key_still": "E38_107__final.jpg",
    "question": "The map has landed. Which place is pinned, and what date and caption does its card show?",
    "expected": {
     "stops": [
@@ -832,6 +835,23 @@
       "caption": "Fraud complete when money was taken"
      }
     ]
+   }
+  },
+  {
+   "qid": "Q-E38_109",
+   "shot_id": "E38_109",
+   "template": "CodeSpecTerminal",
+   "key_still": "E38_109__final.jpg",
+   "question": "The code window is complete. Which file or document is it, and which token on which line is marked?",
+   "expected": {
+    "windowTitle": "Sentence record",
+    "marks": [
+     {
+      "line": 2,
+      "match": "actually being served"
+     }
+    ],
+    "source": "SDNY judgment, 28 Mar 2024"
    }
   }
  ]
