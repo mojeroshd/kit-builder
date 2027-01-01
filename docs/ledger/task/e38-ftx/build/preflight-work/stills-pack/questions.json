@@ -23,17 +23,6 @@
    }
   },
   {
-   "qid": "Q-E38_03",
-   "shot_id": "E38_03",
-   "template": "NumberCard2",
-   "key_still": "E38_03__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
-   "expected": {
-    "amount": "98%",
-    "line": "CREDITORS BY NUMBER, NOT DOLLARS"
-   }
-  },
-  {
    "qid": "Q-E38_06",
    "shot_id": "E38_06",
    "template": "AreaCompare",
@@ -339,6 +328,17 @@
    "expected": {
     "title": "LUCK DOES NOT REWRITE THEFT · $ BILLIONS",
     "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_80",
+   "shot_id": "E38_80",
+   "template": "NumberCard2",
+   "key_still": "E38_80__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$11.02B",
+    "line": "BILLION-DOLLAR JUDGMENT"
    }
   },
   {

@@ -143,20 +143,20 @@ def prep(out):
 P = []
 def add(a, b, t, asset=None, **spec): P.append((a, b, t, asset, spec))
 HEROES = {
- "main": {"ledger_id": "ftx-ledger", "accounts": ["CUSTOMERS OVER", "ALAMEDA", "ESTATE"],
+ "main": {"ledger_id": "ftx-ledger", "accounts": ["CUSTOMERS", "ALAMEDA", "ESTATE"],
   "entries": [
-   dict(frm=0, to=1, label="CUSTOMER FUNDS TAKEN", value=8, valueText="$8B", claim="C06"),
+   dict(frm=0, to=1, label="FUNDS TAKEN OVER", value=8, valueText="$8B", claim="C06"),
    dict(frm=2, to=0, label="OFFERED · MAY 2024", value=118, valueText="118%", claim="C22"),
    dict(frm=2, to=0, label="PAID · JUL 2026", value=105, valueText="105%", claim="C25"),
    dict(frm=2, to=0, label="ANTHROPIC ESTATE", value=1.34, valueText="$1.34B", claim="C31"),
    dict(frm=2, to=0, label="CONVENIENCE PAID", value=120, valueText="120%", claim="C25")]},
  "back": {"ledger_id": "back-door", "accounts": ["CUSTOMERS", "FTX", "ALAMEDA"],
   "entries": [
-   dict(frm=0, to=2, label="DEPOSITS TO ALAMEDA", valueText="unknown"),
-   dict(frm=2, to=1, label="LIABILITY HIDDEN", valueText="unknown"),
-   dict(frm=1, to=2, label="FIAT@FTX.COM LABEL", valueText="unknown"),
-   dict(frm=1, to=0, label="SCREEN BALANCES", valueText="unknown"),
-   dict(frm=2, to=1, label="TRADE WITHOUT ASSETS", valueText="unknown")]},
+   dict(frm=0, to=2, label="DEPOSITS OVER", value=8, valueText="$8B", claim="C06"),
+   dict(frm=2, to=1, label="LIABILITY HIDDEN", value=8, valueText="$8B", claim="C10"),
+   dict(frm=1, to=2, label="FIAT@FTX.COM LABEL", value=8, valueText="$8B", claim="C07"),
+   dict(frm=1, to=0, label="SCREEN BALANCES", value=8, valueText="$8B", claim="C10"),
+   dict(frm=2, to=1, label="BORROWING LIMIT", value=65, valueText="$65B", claim="C09")]},
 }
 # QuoteCard document excerpts: crop/highlight fractions measured from
 # the source PDFs (pdftotext -bbox, page 612x792pt); highlight is the
@@ -179,12 +179,15 @@ add(2, 2, "AnimatedLineChart", None, title="A PROJECTION, NOT A PAYMENT · %",
     source="FTX plan filing vs Recovery Trust · % of frozen claim", unit="%",
     points=[(2022, "FROZEN", 100, "100%", "C25"), (2024, "PROJECTED", 118, "118%", "C22"),
             (2026, "PAID", 105, "105%", "C25")])
-add(3, 3, "NumberCard2", None, value="98%", claim="C22",
-    label="CREDITORS BY NUMBER, NOT DOLLARS", sync=(3, "ninety-eight"), caption=True)
+add(3, 3, "UnitGrid2", None, highlighted=98, total_units=100, count_text="98%",
+    claim="C22", title="CREDITORS BY NUMBER · %",
+    source="FTX plan filing, May 2024 · % of creditors by number",
+    caption="98% BY NUMBER, NOT DOLLARS", anchor_cue=3, anchor_word="ninety-eight",
+    anchor="ninety-eight")
 add(4, 4, "MoneyFlow2", None, title="RECEIVED BY JULY 2026 · %",
     source="FTX Recovery Trust · % of frozen claim",
-    sources=[("SMALL CLAIMS", 120, "120%", "C25"), ("MAIN CLASSES", 105, "105%", "C25")],
-    target=("PAID", 225, "225%", "C25"), caption="OF FROZEN CLAIM")
+    sources=[("FROZEN CLAIM", 100, "100%", "C25"), ("ABOVE CLAIM", 5, "5%", "C25")],
+    target=("MAIN PAID", 105, "105%", "C25"), caption="MAIN CLASSES, OF FROZEN CLAIM")
 add(5, 5, "KineticStatement", None, statement="NOT YOUR COINS BACK", layout="chain",
     nodes=[("CUSTOMERS", "NOT SIMPLY HANDED"), ("NOT COINS BACK", "THEIR COINS BACK"),
            ("NOT CLEARED", "BY LATER RECOVERY")],
@@ -269,7 +272,7 @@ add(30, 30, "NumberCard2", None, value="$8B", claim="C10",
 add(31, 31, "NumberCard2", None, value="$8B", claim="C07",
     label="LIABILITY MOVED, UNRELATED NAME", sync=(31, "moved"), caption=True)
 add(32, 32, "QuoteCard", "doc-cftc-korean-friend.png", excerpt=True,
-    quote="'our Korean friend's account'", attribution="SBF LABEL · CFTC",
+    quote="'our Korean friend's account'", attribution="LABEL BY SBF · CFTC",
     sync=(32, "Korean"), attr_word="concealment")
 add(33, 33, "KineticStatement", None, statement="WHAT INVESTORS WERE TOLD", layout="chain",
     nodes=[("INVESTORS", "THE PITCH"), ("ALLEGEDLY TOLD", "REGULATORS SAY"), ("NO PRIVILEGES", "FOR ALAMEDA")],
@@ -314,10 +317,10 @@ add(46, 47, "QuoteCard", "doc-ray-controls.png", excerpt=True,
     attribution="JOHN RAY III · 17 NOV 2022", sync=(46, "Never"), attr_word="arrested", attr_cue=47)
 add(48, 48, "PhotoCard", "courthouse-street.jpg", title="ELLISON AND WANG PLEAD GUILTY · 19 DEC 2022",
     sub="MOYNIHAN COURTHOUSE, NYC", sync_words="pleaded guilty")
-add(49, 49, "MoneyFlow2", None, title="CLAIMS FROZEN IN DOLLARS · %",
-    source="FTX Recovery Trust · % of frozen claim",
-    sources=[("MAIN CLASSES", 105, "105%", "C25"), ("SMALL CLAIMS", 120, "120%", "C25")],
-    target=("PAID", 225, "225%", "C25"), caption="FROZEN IN DOLLARS, PAID IN CASH")
+add(49, 49, "ShareDonut2", None, title="CLAIMS FROZEN IN DOLLARS · %",
+    source="FTX Recovery Trust · % of frozen claim, main classes",
+    segments=[("FROZEN CLAIM", 100, "100%", "C25"), ("ABOVE CLAIM", 5, "5%", "C25")],
+    total=("MAIN PAID", 105, "105%", "C25"), highlight="FROZEN CLAIM")
 add(50, 50, "AnimatedLineChart", None, title="PETITION DATE FIXED IT · %",
     source="11 Nov 2022 petition date · % of frozen claim", unit="%",
     points=[(2022, "PETITION", 100, "100%", "C25"), (2024, "PROJECTED", 118, "118%", "C22"),
@@ -330,7 +333,7 @@ add(52, 52, "NumberCard2", None, compare=[("ETHER CLAIM", 1258.84, "$1,258.84", 
 add(53, 53, "SlopeChart2", None, title="PAID IN CASH, NOT COINS · %",
     source="FTX Recovery Trust · % of frozen claim",
     before_label="NOV 2022", after_label="JUL 2026",
-    lines=[("CASH PAID", 100, "100%", 105, "105%", "C25"),
+    lines=[("CLAIM TO CASH", 100, "100%", 105, "105%", "C25"),
            ("COINS BACK", 0, "0%", 0, "0%", "C25")])
 add(54, 54, "AnimatedLineChart", None, title="ABOVE 100% BECAME POSSIBLE · %",
     source="Frozen claim to plan projection · % of frozen claim", unit="%",
@@ -444,11 +447,8 @@ add(82, 82, "MoneyFlow2", None, title="SENTENCED 2024 · YEARS",
     source="SDNY sentence, 28 Mar 2024 · years",
     sources=[("SENTENCED", 25, "25", "C32"), ("BELOW MAXIMUM", 125, "125", "C32")],
     target=("MAXIMUM FACED", 150, "150", "C32"), caption="25 OF 150 YEARS")
-add(83, 83, "ShareDonut2", None, title="TWO DIFFERENT MEASURES · $ BILLIONS",
-    source="DOJ release · over $8B taken, do not add · $ billions",
-    segments=[("FORFEITURE OVER", 11.02, "$11.02B", "C32"),
-              ("CUSTOMERS TAKEN", 8, "$8B", "C12")],
-    total=("TWO MEASURES", 19.02, "$19.02B", "C32"), highlight="FORFEITURE OVER")
+add(83, 83, "NumberCard2", None, value="$11.02B", claim="C32",
+    label="BILLION-DOLLAR JUDGMENT", sync=(83, "eleven"), caption=True)
 add(84, 84, "SlopeChart2", None, title="TWO SEPARATE MEASURES · $ BILLIONS",
     source="DOJ release · over $8B diversion, separate · $ billions",
     before_label="NOV 2022", after_label="MAR 2024",
@@ -462,10 +462,10 @@ add(86, 86, "ShareDonut2", None, title="PRISON TERMS · MONTHS",
     source="DOJ sentencing releases · months imposed",
     segments=[("ELLISON", 24, "24", "C34"), ("BANKMAN-FRIED", 300, "300", "C32")],
     total=("COMBINED TERMS", 324, "324", "C34"), highlight="ELLISON")
-add(87, 87, "DualLineChart2", None, title="WANG: COUNTS TO TIME SERVED · COUNTS",
-    source="DOJ sentencing release · counts pleaded, then time served",
-    series=[("WANG", [("PLEADED", 4, "4", "C35"), ("SENTENCED", 0, "0", "C35")]),
-            ("SUPERVISED", [("PLEADED", 0, "0", "C35"), ("SENTENCED", 0, "0", "C35")])])
+add(87, 87, "DualLineChart2", None, title="WANG: TIME SERVED, SUPERVISION",
+    source="DOJ sentencing release · counts pleaded, years supervised",
+    series=[("COUNTS", [("PLEADED", 4, "4", "C35"), ("SENTENCED", 4, "4", "C35")]),
+            ("SUPERVISED", [("PLEADED", 0, "0", "C35"), ("SENTENCED", 3, "3", "C35")])])
 add(88, 88, "PhotoCard", "mdc-track.jpg", title="SINGH: TIME SERVED", sub="MDC BROOKLYN · PHOTO 2025",
     sync_words="Singh pleaded guilty")
 add(89, 89, "PhotoCard", "mdc-windows.jpg", title="TIME SERVED IS NOT CLEARED",
@@ -847,7 +847,7 @@ def _shot_of(cue_n):
     return next(s["shot_id"] for s in shots
                 if f"E38_{cue_n:03d}" in s["narration"].get("cue_ids", []))
 doc = {"episode": "E38", "fps": 30,
-       "spatial_lock": {"order": ["CUSTOMERS OVER", "CUSTOMERS", "FTX", "ALAMEDA", "ESTATE"],
+       "spatial_lock": {"order": ["CUSTOMERS", "FTX", "ALAMEDA", "ESTATE"],
                         "map": "north_up"},
        "music_acts": [
            {"role": "hook", "start": 0.0, "gain_db": -1.0},

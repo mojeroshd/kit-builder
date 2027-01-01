@@ -13,7 +13,7 @@ preflight: window-gates PASS (plate_lead=fail, text_hold=pass, band_draw=not_app
 preflight: chart-plate-margin PASS (64 enforced label(s) measured, margin 40px at 1080)
 preflight: photo-motion PASS (9 photo shot(s), floor path >= 0.14 / scale travel >= 0.1)
 preflight: spec-parity ADVISORY FAIL: 6 divergence(s) (episode 38 >= 15):
-  - E38_47 (MoneyFlow2): carried field props.caption.text ('FROZEN IN DOLLARS, PAID IN CASH') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
+  - E38_04 (MoneyFlow2): carried field props.caption.text ('MAIN CLASSES, OF FROZEN CLAIM') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
   - E38_63 (MoneyFlow2): carried field props.caption.text ('SELLING WHAT REMAINED') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
   - E38_79 (MoneyFlow2): carried field props.caption.text ('25 OF 150 YEARS') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
   - E38_82 (MoneyFlow2): carried field props.caption.text ('25 YEARS STANDS') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
@@ -21,7 +21,7 @@ preflight: spec-parity ADVISORY FAIL: 6 divergence(s) (episode 38 >= 15):
   - E38_93 (MoneyFlow2): carried field props.caption.text ('SENTENCE BEING SERVED') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
 preflight: continuing — the spec-parity findings are recorded in the preflight record as advisory, not blocking
 preflight: spec-parity FINDINGS (6 divergence(s) on a pre-15 packet — recorded, not a refusal):
-  - E38_47 (MoneyFlow2): carried field props.caption.text ('FROZEN IN DOLLARS, PAID IN CASH') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
+  - E38_04 (MoneyFlow2): carried field props.caption.text ('MAIN CLASSES, OF FROZEN CLAIM') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
   - E38_63 (MoneyFlow2): carried field props.caption.text ('SELLING WHAT REMAINED') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
   - E38_79 (MoneyFlow2): carried field props.caption.text ('25 OF 150 YEARS') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
   - E38_82 (MoneyFlow2): carried field props.caption.text ('25 YEARS STANDS') appears in no manifest element — the shot data says the shot contains it and the layout never draws it (spec parity, programme item (h))
@@ -33,5 +33,5 @@ preflight: face-overlap PASS (17 backed shot(s), 3 protected face(s), 0 adjudica
 preflight: zoom-framing PASS (2 engaged shot(s), 11 photo carrier(s) recorded)
 preflight: endcard PASS (state PASS, 10 titled card(s))
 preflight: audio-denylist PASS (1 audio file(s) hashed, 0 banned)
-preflight record -> docs/ledger/task/e38-ftx/build/preflight-record.json (94 probes bound; shotlist 9201fbcd39eb…)
+preflight record -> docs/ledger/task/e38-ftx/build/preflight-record.json (94 probes bound; shotlist 20449ebc15aa…)
 preflight: ADVISORY layers recorded: spec_parity=FAIL (6 finding(s)), window_gates_advisory=FAIL (10 finding(s)) — reported, not blocking

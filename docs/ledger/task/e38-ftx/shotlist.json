@@ -3,7 +3,6 @@
  "fps": 30,
  "spatial_lock": {
   "order": [
-   "CUSTOMERS OVER",
    "CUSTOMERS",
    "FTX",
    "ALAMEDA",
@@ -111,7 +110,7 @@
      "out": 8.58,
      "accounts": [
       {
-       "label": "CUSTOMERS OVER"
+       "label": "CUSTOMERS"
       },
       {
        "label": "ALAMEDA"
@@ -124,7 +123,7 @@
       {
        "from": 0,
        "to": 1,
-       "label": "CUSTOMER FUNDS TAKEN",
+       "label": "FUNDS TAKEN OVER",
        "valueText": "$8B",
        "value": 8,
        "claim": "C06",
@@ -217,13 +216,42 @@
      "E38_003"
     ]
    },
-   "template": "NumberCard2",
+   "template": "UnitGrid2",
    "props": {
-    "caption": {
-     "text": "CREDITORS BY NUMBER, NOT DOLLARS",
+    "chart": {
+     "total": 100,
+     "valueText": "98%",
+     "states": [
+      {
+       "highlighted": 98,
+       "countText": "98%",
+       "valueText": "98%",
+       "claim": "C22",
+       "cue": "E38_003",
+       "anchor": "ninety-eight",
+       "sync": {
+        "cue": "E38_003",
+        "word": "ninety-eight"
+       },
+       "anchor_onset_s": 4.54,
+       "reveal": [
+        4.34,
+        5.54
+       ]
+      }
+     ],
      "reveal": [
       0.1,
-      0.4
+      4.5
+     ],
+     "out": 7.5
+    },
+    "source": "FTX plan filing, May 2024 \u00b7 % of creditors by number",
+    "caption": {
+     "text": "98% BY NUMBER, NOT DOLLARS",
+     "reveal": [
+      0.4,
+      0.9
      ],
      "out": 7.5,
      "copy": {
@@ -231,42 +259,17 @@
       "polarity": "negative"
      }
     },
-    "value": {
-     "text": "98%",
-     "claim": "C22",
+    "title": {
+     "text": "CREDITORS BY NUMBER \u00b7 %",
      "reveal": [
-      4.54,
-      4.74
-     ],
-     "out": 7.5,
-     "sync": {
-      "cue": "E38_003",
-      "word": "ninety-eight"
-     }
-    },
-    "label": {
-     "text": "CREDITORS BY NUMBER, NOT DOLLARS",
-     "reveal": [
-      5.44,
-      5.49
+      0.1,
+      0.4
      ],
      "out": 7.5,
      "copy": {
-      "role": "label",
-      "polarity": "negative"
+      "role": "headline",
+      "polarity": "neutral"
      }
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.38
-    },
-    "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 6
     }
    }
   },
@@ -286,22 +289,22 @@
     "flow": {
      "sources": [
       {
-       "label": "SMALL CLAIMS",
-       "value": 120,
-       "valueText": "120%",
+       "label": "FROZEN CLAIM",
+       "value": 100,
+       "valueText": "100%",
        "claim": "C25"
       },
       {
-       "label": "MAIN CLASSES",
-       "value": 105,
-       "valueText": "105%",
+       "label": "ABOVE CLAIM",
+       "value": 5,
+       "valueText": "5%",
        "claim": "C25"
       }
      ],
      "target": {
-      "label": "PAID",
-      "value": 225,
-      "valueText": "225%",
+      "label": "MAIN PAID",
+      "value": 105,
+      "valueText": "105%",
       "claim": "C25"
      },
      "reveal": [
@@ -312,7 +315,7 @@
     },
     "source": "FTX Recovery Trust \u00b7 % of frozen claim",
     "caption": {
-     "text": "OF FROZEN CLAIM",
+     "text": "MAIN CLASSES, OF FROZEN CLAIM",
      "reveal": [
       0.4,
       0.9
@@ -1508,8 +1511,10 @@
       {
        "from": 0,
        "to": 2,
-       "label": "DEPOSITS TO ALAMEDA",
-       "valueText": "unknown",
+       "label": "DEPOSITS OVER",
+       "valueText": "$8B",
+       "value": 8,
+       "claim": "C06",
        "at": 1.4
       }
      ]
@@ -1566,15 +1571,19 @@
       {
        "from": 0,
        "to": 2,
-       "label": "DEPOSITS TO ALAMEDA",
-       "valueText": "unknown",
+       "label": "DEPOSITS OVER",
+       "valueText": "$8B",
+       "value": 8,
+       "claim": "C06",
        "carried": true
       },
       {
        "from": 2,
        "to": 1,
        "label": "LIABILITY HIDDEN",
-       "valueText": "unknown",
+       "valueText": "$8B",
+       "value": 8,
+       "claim": "C10",
        "at": 1.4
       }
      ]
@@ -1631,29 +1640,37 @@
       {
        "from": 0,
        "to": 2,
-       "label": "DEPOSITS TO ALAMEDA",
-       "valueText": "unknown",
+       "label": "DEPOSITS OVER",
+       "valueText": "$8B",
+       "value": 8,
+       "claim": "C06",
        "carried": true
       },
       {
        "from": 2,
        "to": 1,
        "label": "LIABILITY HIDDEN",
-       "valueText": "unknown",
+       "valueText": "$8B",
+       "value": 8,
+       "claim": "C10",
        "carried": true
       },
       {
        "from": 1,
        "to": 2,
        "label": "FIAT@FTX.COM LABEL",
-       "valueText": "unknown",
+       "valueText": "$8B",
+       "value": 8,
+       "claim": "C07",
        "at": 1.4
       },
       {
        "from": 1,
        "to": 0,
        "label": "SCREEN BALANCES",
-       "valueText": "unknown",
+       "valueText": "$8B",
+       "value": 8,
+       "claim": "C10",
        "at": 4.0
       }
      ]
@@ -1850,36 +1867,46 @@
       {
        "from": 0,
        "to": 2,
-       "label": "DEPOSITS TO ALAMEDA",
-       "valueText": "unknown",
+       "label": "DEPOSITS OVER",
+       "valueText": "$8B",
+       "value": 8,
+       "claim": "C06",
        "carried": true
       },
       {
        "from": 2,
        "to": 1,
        "label": "LIABILITY HIDDEN",
-       "valueText": "unknown",
+       "valueText": "$8B",
+       "value": 8,
+       "claim": "C10",
        "carried": true
       },
       {
        "from": 1,
        "to": 2,
        "label": "FIAT@FTX.COM LABEL",
-       "valueText": "unknown",
+       "valueText": "$8B",
+       "value": 8,
+       "claim": "C07",
        "carried": true
       },
       {
        "from": 1,
        "to": 0,
        "label": "SCREEN BALANCES",
-       "valueText": "unknown",
+       "valueText": "$8B",
+       "value": 8,
+       "claim": "C10",
        "carried": true
       },
       {
        "from": 2,
        "to": 1,
-       "label": "TRADE WITHOUT ASSETS",
-       "valueText": "unknown",
+       "label": "BORROWING LIMIT",
+       "valueText": "$65B",
+       "value": 65,
+       "claim": "C09",
        "at": 1.4
       }
      ]
@@ -2293,7 +2320,7 @@
      }
     },
     "attribution": {
-     "text": "SBF LABEL \u00b7 CFTC",
+     "text": "LABEL BY SBF \u00b7 CFTC",
      "reveal": [
       4.66,
       5.06
@@ -3391,48 +3418,37 @@
      "E38_049"
     ]
    },
-   "template": "MoneyFlow2",
+   "template": "ShareDonut2",
    "props": {
-    "flow": {
-     "sources": [
+    "chart": {
+     "segments": [
       {
-       "label": "MAIN CLASSES",
-       "value": 105,
-       "valueText": "105%",
+       "label": "FROZEN CLAIM",
+       "value": 100,
+       "valueText": "100%",
        "claim": "C25"
       },
       {
-       "label": "SMALL CLAIMS",
-       "value": 120,
-       "valueText": "120%",
+       "label": "ABOVE CLAIM",
+       "value": 5,
+       "valueText": "5%",
        "claim": "C25"
       }
      ],
-     "target": {
-      "label": "PAID",
-      "value": 225,
-      "valueText": "225%",
+     "total": {
+      "label": "MAIN PAID",
+      "value": 105,
+      "valueText": "105%",
       "claim": "C25"
      },
+     "highlight": "FROZEN CLAIM",
      "reveal": [
       0.1,
-      4.78
+      4.5
      ],
      "out": 7.58
     },
-    "source": "FTX Recovery Trust \u00b7 % of frozen claim",
-    "caption": {
-     "text": "FROZEN IN DOLLARS, PAID IN CASH",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 7.58,
-     "copy": {
-      "role": "caption",
-      "polarity": "positive"
-     }
-    },
+    "source": "FTX Recovery Trust \u00b7 % of frozen claim, main classes",
     "title": {
      "text": "CLAIMS FROZEN IN DOLLARS \u00b7 %",
      "reveal": [
@@ -3641,10 +3657,10 @@
     "chart": {
      "beforeLabel": "NOV 2022",
      "afterLabel": "JUL 2026",
-     "highlight": "CASH PAID",
+     "highlight": "CLAIM TO CASH",
      "lines": [
       {
-       "label": "CASH PAID",
+       "label": "CLAIM TO CASH",
        "before": 100,
        "beforeText": "100%",
        "after": 105,
@@ -4102,7 +4118,7 @@
      "out": 5.69,
      "accounts": [
       {
-       "label": "CUSTOMERS OVER"
+       "label": "CUSTOMERS"
       },
       {
        "label": "ALAMEDA"
@@ -4115,7 +4131,7 @@
       {
        "from": 0,
        "to": 1,
-       "label": "CUSTOMER FUNDS TAKEN",
+       "label": "FUNDS TAKEN OVER",
        "valueText": "$8B",
        "value": 8,
        "claim": "C06",
@@ -4808,7 +4824,7 @@
      "out": 6.1,
      "accounts": [
       {
-       "label": "CUSTOMERS OVER"
+       "label": "CUSTOMERS"
       },
       {
        "label": "ALAMEDA"
@@ -4821,7 +4837,7 @@
       {
        "from": 0,
        "to": 1,
-       "label": "CUSTOMER FUNDS TAKEN",
+       "label": "FUNDS TAKEN OVER",
        "valueText": "$8B",
        "value": 8,
        "claim": "C06",
@@ -5479,48 +5495,56 @@
      "E38_083"
     ]
    },
-   "template": "ShareDonut2",
+   "template": "NumberCard2",
    "props": {
-    "chart": {
-     "segments": [
-      {
-       "label": "FORFEITURE OVER",
-       "value": 11.02,
-       "valueText": "$11.02B",
-       "claim": "C32"
-      },
-      {
-       "label": "CUSTOMERS TAKEN",
-       "value": 8,
-       "valueText": "$8B",
-       "claim": "C12"
-      }
-     ],
-     "total": {
-      "label": "TWO MEASURES",
-      "value": 19.02,
-      "valueText": "$19.02B",
-      "claim": "C32"
-     },
-     "highlight": "FORFEITURE OVER",
-     "reveal": [
-      0.1,
-      2.74
-     ],
-     "out": 5.04
-    },
-    "source": "DOJ release \u00b7 over $8B taken, do not add \u00b7 $ billions",
-    "title": {
-     "text": "TWO DIFFERENT MEASURES \u00b7 $ BILLIONS",
+    "caption": {
+     "text": "BILLION-DOLLAR JUDGMENT",
      "reveal": [
       0.1,
       0.4
      ],
      "out": 5.04,
      "copy": {
-      "role": "headline",
+      "role": "caption",
       "polarity": "neutral"
      }
+    },
+    "value": {
+     "text": "$11.02B",
+     "claim": "C32",
+     "reveal": [
+      2.38,
+      2.58
+     ],
+     "out": 5.04,
+     "sync": {
+      "cue": "E38_083",
+      "word": "eleven"
+     }
+    },
+    "label": {
+     "text": "BILLION-DOLLAR JUDGMENT",
+     "reveal": [
+      2.38,
+      2.43
+     ],
+     "out": 5.04,
+     "copy": {
+      "role": "label",
+      "polarity": "neutral"
+     }
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
     }
    }
   },
@@ -5727,7 +5751,7 @@
     "chart": {
      "series": [
       {
-       "name": "WANG",
+       "name": "COUNTS",
        "points": [
         {
          "label": "PLEADED",
@@ -5737,8 +5761,8 @@
         },
         {
          "label": "SENTENCED",
-         "value": 0,
-         "valueText": "0",
+         "value": 4,
+         "valueText": "4",
          "claim": "C35"
         }
        ]
@@ -5754,8 +5778,8 @@
         },
         {
          "label": "SENTENCED",
-         "value": 0,
-         "valueText": "0",
+         "value": 3,
+         "valueText": "3",
          "claim": "C35"
         }
        ]
@@ -5767,9 +5791,9 @@
      ],
      "out": 5.44
     },
-    "source": "DOJ sentencing release \u00b7 counts pleaded, then time served",
+    "source": "DOJ sentencing release \u00b7 counts pleaded, years supervised",
     "title": {
-     "text": "WANG: COUNTS TO TIME SERVED \u00b7 COUNTS",
+     "text": "WANG: TIME SERVED, SUPERVISION",
      "reveal": [
       0.1,
       0.4
@@ -6256,7 +6280,7 @@
      "out": 5.34,
      "accounts": [
       {
-       "label": "CUSTOMERS OVER"
+       "label": "CUSTOMERS"
       },
       {
        "label": "ALAMEDA"
@@ -6269,7 +6293,7 @@
       {
        "from": 0,
        "to": 1,
-       "label": "CUSTOMER FUNDS TAKEN",
+       "label": "FUNDS TAKEN OVER",
        "valueText": "$8B",
        "value": 8,
        "claim": "C06",
