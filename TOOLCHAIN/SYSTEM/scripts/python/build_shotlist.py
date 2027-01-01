@@ -69,6 +69,15 @@ def build(packet, scenes, spec_path, bspec, kit):
     master_sha = bspec["master_sha256"]
     episode = bspec["episode"]
     prefix = bspec["id_prefix"]
+    # Broadcast standard (owner 2026-12-31, from Episode 38): on-
+    # screen copy is authored in the design, never cut from the
+    # narration. The narration-slice helper (ks_words_seg) refuses
+    # from Episode 38; the card/quote helpers take an explicit copy
+    # record {role, polarity, source_line} the validator requires.
+    import re as _re_ep
+    _ep_m = _re_ep.search(r"(\d+)", str(episode))
+    ep_num = int(_ep_m.group(1)) if _ep_m else None
+    authored_copy_era = ep_num is not None and ep_num >= 38
     # Frozen band measurer (v2.11 Class I): banded DocPages record
     # props.band_derived produced by this tool's --passage mode.
     measurer = (kit / "TOOLCHAIN/FROZEN_FORMAT_V1/tools"
@@ -288,6 +297,11 @@ def build(packet, scenes, spec_path, bspec, kit):
         # by the whole-cue alignment. Used for the one narration
         # sentence that exceeds the 40-word statement cap on its own
         # (E10_069).
+        if authored_copy_era:
+            raise AssertionError(
+                "ks_words_seg slices narration into on-screen copy; "
+                "from Episode 38 author the callout copy in the design "
+                "(broadcast standard)")
         words = []
         prev = 0.0
         texts = []
@@ -456,11 +470,14 @@ def build(packet, scenes, spec_path, bspec, kit):
                                         "reveal": [0.05, 0.9],
                                         "out": dur}}}
 
-    def pc(asset, title, subline, start, end, title_at=0.35):
+    def pc(asset, title, subline, start, end, title_at=0.35,
+           copy=None):
         card = {"title": title, "reveal": [title_at, title_at + 0.7],
                 "out": round(end - start, 3)}
         if subline:
             card["subline"] = subline
+        if copy is not None:
+            card["copy"] = dict(copy)
         return {"template": "PhotoCard", "asset": asset,
                 "props": {"card": card}}
 
@@ -496,9 +513,11 @@ def build(packet, scenes, spec_path, bspec, kit):
         a2 = W_at(cue, w_to, start) if final_onset else W_end(cue, w_to, start)
         return [{"at": a1, "value": v_from}, {"at": a2, "value": v_to}]
 
-    def qc(text, attribution, start, end):
+    def qc(text, attribution, start, end, copy=None):
         props = {"quote": {"text": text, "reveal": [0.3, 1.1],
                            "out": round(end - start, 3)}}
+        if copy is not None:
+            props["quote"]["copy"] = dict(copy)
         if attribution:
             props["attribution"] = {"text": attribution,
                                     "reveal": [1.2, 1.8],
@@ -522,6 +541,9 @@ def build(packet, scenes, spec_path, bspec, kit):
         pass
 
     H.cue_text = staticmethod(lambda cid: cues[cid]["text"])
+    H.copy = staticmethod(lambda role, polarity="neutral", source_line=None: {
+        k: v for k, v in (("role", role), ("polarity", polarity),
+                          ("source_line", source_line)) if v is not None})
     H.ks_words = staticmethod(ks_words)
     H.ks_groups = staticmethod(ks_groups)
     H.ks_words_seg = staticmethod(ks_words_seg)

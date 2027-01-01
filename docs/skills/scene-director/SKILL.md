@@ -82,7 +82,7 @@ close loops explicitly, story sheet before scenes, ~8 chapters.
 Directing levers (13): establishing, detail, evidence document,
 hero number, comparison, map, portrait, chapter title, breath beat,
 juxtaposition, callback object, present-day stake, next-episode hook.
-NOT restored: per-section narration direction, SFX, horn motif,
+NOT restored: per-section narration direction, cut/transition SFX, horn motif,
 directing_inputs contract.
 
 ## Root-correction principle (owner 2026-12-14)

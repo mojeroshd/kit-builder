@@ -105,6 +105,15 @@ try {
 }
 
 const shotById = new Map(shotlist.shots.map((s) => [s.shot_id, s]));
+// Broadcast standard era key: Episode 38 on (E37 and earlier sealed).
+const BROADCAST_FROM_EPISODE = 38;
+const epMatch = String(shotlist.episode ?? '').match(/(\d+)/)
+  || String((shotlist.shots[0] || {}).shot_id ?? '').match(/^E(\d+)_/i);
+const BROADCAST_ACTIVE = !!epMatch && Number(epMatch[1]) >= BROADCAST_FROM_EPISODE;
+const CREDIT_GEOMETRY_KINDS = new Set(['chart', 'chart-bar', 'compare-bar', 'diagram-node', 'diagram-edge',
+  'icon', 'chart-line', 'chart-marker', 'chart-area', 'chart-segment', 'bar', 'node', 'edge',
+  'marker', 'route', 'square', 'hero', 'hero-flow', 'hero-account', 'hero-entry', 'flow',
+  'unit', 'slope', 'donut', 'segment', 'timeline-row', 'event']);
 
 for (const shot of laid) {
   const src = shotById.get(shot.shot_id) || {};
@@ -195,6 +204,35 @@ for (const shot of laid) {
     if (real.x < -mx - 0.6 || real.y < -my - 0.6
         || real.x + real.w > W + mx + 0.6 || real.y + real.h > H + my + 0.6) {
       failures.push(`${pathEl.id}: the path's real bbox resolved from its points ${JSON.stringify(real)} leaves the frame (points span x [${Math.min(...xs)}, ${Math.max(...xs)}], y [${Math.min(...ys)}, ${Math.max(...ys)}] in map space; the recorded full-frame bbox is not the route's geometry) — points must lie in the unit square extended by the contract-declared margin ${PATH_MARGIN} (geometry check, post-E8 fix build; R6-F10)`);
+    }
+  }
+  // Broadcast standard (owner 2026-12-31, from Episode 38): the
+  // source credit sits in ONE fixed title-safe lower corner (anchored
+  // at the left safe margin, on the bottom row above the credit
+  // margin, inside the lower quarter of the frame), apart from channel
+  // branding, and never collides with diagram or chart geometry.
+  if (BROADCAST_ACTIVE) {
+    const cr = shot.elements.find((e) => e.kind === 'credit');
+    if (cr) {
+      const b = cr.bbox;
+      const marginX = Math.max(W * G.safe_margin_x_frac, G.safe_margin_px_at_1080 * H / 1080);
+      if (Math.abs(b.x - marginX) > 1 || b.x + b.w > W - marginX + 1
+          || b.y < H * 0.75 || b.y + b.h > H - G.credit_bottom_frac * H + 1) {
+        failures.push(`${cr.id}: credit ${JSON.stringify(b)} leaves the fixed title-safe lower-left corner (broadcast standard)`);
+      }
+      for (const el of shot.elements) {
+        if (el === cr || !el.bbox) continue;
+        const isBrand = el.role === 'kicker' || /brand/i.test(String(el.id));
+        const isGeom = CREDIT_GEOMETRY_KINDS.has(el.kind)
+          || (el.kind === 'text' && /^(chart-|diagram-|compare-|node-|value-|axis)/.test(String(el.role || '')));
+        if (!isBrand && !isGeom) continue;
+        const o = el.bbox;
+        const dx = Math.min(b.x + b.w, o.x + o.w) - Math.max(b.x, o.x);
+        const dy = Math.min(b.y + b.h, o.y + o.h) - Math.max(b.y, o.y);
+        if (dx > 0.5 && dy > 0.5) {
+          failures.push(`${cr.id}: credit collides with ${isBrand ? 'channel branding' : 'diagram geometry'} ${el.id} (${el.kind}) by ${dx.toFixed(1)}x${dy.toFixed(1)}px (broadcast standard bbox check)`);
+        }
+      }
     }
   }
   // Banded DocPage: the band's end-state rect under the recorded

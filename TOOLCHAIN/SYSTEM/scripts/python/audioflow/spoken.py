@@ -20,7 +20,18 @@ SCALE_WORDS = {'thousand':'thousand','million':'million','billion':'billion','tr
 MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December|Jan\\.|Feb\\.|Mar\\.|Apr\\.|Jun\\.|Jul\\.|Aug\\.|Sep\\.|Sept\\.|Oct\\.|Nov\\.|Dec\\.'
 MONTH_FULL = {m[:3].lower():m for m in ['January','February','March','April','May','June','July','August','September','October','November','December']}
 TAG = re.compile(r'<[^<>]{1,40}>')
-NUMBER_KINDS = {'currency','percent','year','decade','ordinal','cardinal','decimal','date'}
+NUMBER_KINDS = {'currency','percent','year','decade','ordinal','cardinal','decimal','date','slash_pair'}
+
+# Broadcast standard (owner 2026-12-31): a standalone slash number
+# pair such as "11/12" is read in its hyphen form "11-12", spoken
+# "eleven-twelve" -- one fixed reading on both the TTS and the
+# comparison side. A slash date that carries a year (11/12/2022)
+# is not a pair and stays unresolved (never silently read); a range
+# is written "from 11 to 12" and a fraction in words in the script.
+SLASH_PAIR = re.compile(r'(?<![\w./,])(\d{1,3})/(\d{1,3})(?![\w/]|[.,]\d)')
+
+def slash_pair_reading(m):
+    return cardinal(int(m.group(1))) + '-' + cardinal(int(m.group(2)))
 
 
 def two(n):
@@ -114,6 +125,7 @@ RULES = [
     ('percent', re.compile(r'(?<![\w.])(?P<n>' + INT + r'(?:\.\d+)?)\s?(?:%|percent\b)'), lambda m: (decimal(m.group('n')) if '.' in m.group('n') else cardinal(int(m.group('n').replace(',', '')))) + ' percent'),
     ('decade', re.compile(r'(?<![\w.])(1[1-9]|20)(\d)0s\b'), lambda m: (two(int(m.group(1))) + ' ' + plural_s(TENS[int(m.group(2))]) if m.group(2) != '0' else (two(int(m.group(1))) + ' hundreds' if m.group(1) != '20' else 'two thousands'))),
     ('ordinal', re.compile(r'(?<![\w.])(\d+)(?:st|nd|rd|th)\b'), lambda m: ordinal(int(m.group(1)))),
+    ('slash_pair', SLASH_PAIR, slash_pair_reading),
     ('unknown', re.compile(r'(?<![\w.])\d[\d,.]*\s?[-–—/:x×]\s?\d[\d,.]*'), lambda m: None),   # ranges, ratios, times, fractions
     ('decimal', re.compile(r'(?<![\w.,])' + INT + r'\.\d+(?![\d.])'), lambda m: decimal(m.group(0).replace(',', ''))),
     ('cardinal', re.compile(r'(?<![\w.,])\d{1,3}(?:,\d{3})+(?![\d,]*\d)'), _cardinal),
@@ -138,20 +150,25 @@ def suggest(text):
     digits = re.sub(r'\d+', lambda x: cardinal(int(x.group(0))), t)
     return digits
 
-def _alias_matches(text, aliases):
+def _alias_matches(text, aliases, abbreviations=None):
     out = []
     for key in sorted(aliases, key=len, reverse=True):
         for m in re.finditer(r'(?<!\w)' + re.escape(key) + r'(?!\w)', text, flags=re.I):
             out.append((m.start(), m.end(), aliases[key], 'alias'))
+    # Technical abbreviations match CASE-SENSITIVELY as whole
+    # tokens ("SEC" the regulator is not "sec" the unit).
+    for key in sorted(abbreviations or {}, key=len, reverse=True):
+        for m in re.finditer(r'(?<![\w&])' + re.escape(key) + r'(?![\w&])', text):
+            out.append((m.start(), m.end(), abbreviations[key], 'abbreviation'))
     return out
 
-def convert(text, aliases=None):
+def convert(text, aliases=None, abbreviations=None):
     """Return {'pieces': [(spoken, start, end, kind)], 'spoken', 'readings', 'unknown'}.
 
     Pieces cover the whole input in order; non-number text passes through.
     """
     aliases = aliases or {}
-    hits = _alias_matches(text, aliases)
+    hits = _alias_matches(text, aliases, abbreviations)
     taken = []
     def free(a, b): return all(b <= x or a >= y for x, y, *_ in taken)
     for a, b, v, k in sorted(hits, key=lambda h: (h[0], -(h[1] - h[0]))):
@@ -198,8 +215,9 @@ def _fold(s):
     s = ''.join(c if (c.isalnum() or c.isspace()) else ' ' for c in s)
     return s.split()
 
-def compare_tokens(text, aliases=None):
+def compare_tokens(text, aliases=None, abbreviations=None):
     """Normalized comparison tokens with source spans: [(token, start, end, kind)]."""
+    if abbreviations is None: abbreviations = channel_abbreviations()
     aliases=dict(aliases or {})
     aliases.setdefault('WWI','World War I')
     for m in re.finditer(r'\b(?:a|one) hundred\b',text,re.I):aliases.setdefault(m[0],'one hundred')
@@ -207,7 +225,7 @@ def compare_tokens(text, aliases=None):
         if int(m[1])<=23 and int(m[2])<=59:aliases.setdefault(m[0],cardinal(int(m[1]))+' '+cardinal(int(m[2])))
     for m in re.finditer(r'\$0\.(\d{2})\b',text):aliases.setdefault(m[0],cardinal(int(m[1]))+' cents')
     out = []
-    for spoken, a, b, kind in convert(text, aliases)['pieces']:
+    for spoken, a, b, kind in convert(text, aliases, abbreviations)['pieces']:
         if kind == 'text':
             for m in re.finditer(r'<[^<>]{1,40}>|\S+', spoken):
                 if TAG.fullmatch(m.group(0)): continue
@@ -243,14 +261,24 @@ def load_aliases(*docs):
 # can read is returned in `unknown`; callers refuse to send
 # it (never silently read) until AUDIO_ALIASES.json resolves
 # it once.
-DELIVERY_VERSION = VERSION + '+tts-delivery@1'
+#
+# Broadcast standard (owner 2026-12-31): delivery@2 adds the
+# slash-pair reading (SLASH_PAIR, "11/12" -> "eleven-twelve") and
+# the maintained technical-abbreviation table (the "abbreviations"
+# block of AUDIO_ALIASES.json, matched case-sensitively as whole
+# tokens), so an ambiguous abbreviation is always spoken in its
+# expanded form.
+DELIVERY_VERSION = VERSION + '+tts-delivery@2'
 
-def tts_delivery(text, aliases=None):
+def tts_delivery(text, aliases=None, abbreviations=None):
     """{'text', 'readings', 'unknown', 'version'} for one
-    locked text: `text` is what the TTS provider receives."""
+    locked text: `text` is what the TTS provider receives.
+    `abbreviations` defaults to the channel table."""
     if not isinstance(text, str):
         raise TypeError('TTS delivery text must be a string')
-    result = convert(text, aliases)
+    if abbreviations is None:
+        abbreviations = channel_abbreviations()
+    result = convert(text, aliases, abbreviations)
     return {'text': result['spoken'], 'readings': result['readings'],
             'unknown': result['unknown'], 'version': DELIVERY_VERSION}
 
@@ -263,3 +291,40 @@ def channel_aliases(*extra_docs):
             / 'AUDIO_ALIASES.json')
     docs = [json.loads(path.read_text(encoding='utf-8'))] if path.is_file() else []
     return load_aliases(*docs, *extra_docs)
+
+def load_abbreviations(*docs):
+    """Merge the "abbreviations" blocks of alias documents in
+    order (later overrides earlier). Keys are matched
+    case-sensitively as whole tokens."""
+    merged = {}
+    for d in docs:
+        if not isinstance(d, dict):
+            continue
+        table = d.get('abbreviations') or {}
+        if not isinstance(table, dict):
+            raise ValueError('AUDIO_ALIASES abbreviations must be an object')
+        for k, v in table.items():
+            if k.startswith('_'): continue
+            if not isinstance(k, str) or not k.strip() or not isinstance(v, str) or not v.strip():
+                raise ValueError('AUDIO_ALIASES abbreviations must map nonempty text to nonempty spoken text')
+            merged[k] = v
+    return merged
+
+_CHANNEL_ABBREVIATIONS = None
+
+def channel_abbreviations(*extra_docs):
+    """The channel's maintained technical-abbreviation table
+    (AUDIO_ALIASES.json "abbreviations"), merged with any later
+    documents."""
+    global _CHANNEL_ABBREVIATIONS
+    if not extra_docs and _CHANNEL_ABBREVIATIONS is not None:
+        return dict(_CHANNEL_ABBREVIATIONS)
+    import json
+    from pathlib import Path
+    path = (Path(__file__).resolve().parents[3] / 'config' / 'shared'
+            / 'AUDIO_ALIASES.json')
+    docs = [json.loads(path.read_text(encoding='utf-8'))] if path.is_file() else []
+    merged = load_abbreviations(*docs, *extra_docs)
+    if not extra_docs:
+        _CHANNEL_ABBREVIATIONS = dict(merged)
+    return merged

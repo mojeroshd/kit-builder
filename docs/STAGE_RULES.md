@@ -123,7 +123,7 @@ it unblocks.
 
 ## Scene design and samples (state stage: scene_sample)
 
-- D1 — Designate two or three hero moments in the design and give them disproportionate craft (parallax, atmosphere, scored music; no sound effects, S27). [advisory] Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused. Source: docs/DECISIONS.md, 2026-11-20 (lever 10).
+- D1 — Designate two or three hero moments in the design and give them disproportionate craft (parallax, atmosphere, the act-shaped music bed; sound per S27). [advisory] Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused. Source: docs/DECISIONS.md, 2026-11-20 (lever 10).
 - D2 — Carry the series motif: the period map returns and lights up the new region, and data appears in the consistent ledger card style. [advisory] Source: docs/DECISIONS.md, 2026-11-20 (lever 11). Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - D3 — Show chains and flows as map flow; never use the two-big-black-boxes chain treatment. [advisory] Source: docs/DECISIONS.md, 2026-11-20 (map-flow standard). Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - D4 — Use only licensed published content (PD, CC0, CC BY or CC BY-SA), period-accurate to about ten years, and never repeat an image within the episode. Image-stage discovery: search Arkivism (arkivism.com) as the discovery front-end before archive-by-archive hunting and record `arkivism_searched: Y/N` in the pool record (N only with the reason); Arkivism's public-domain label is a pre-filter, never proof — every image's licence binds from the ORIGINAL source page only, never from Arkivism's label. [line] The typed production line covers this rule for every open entry (docs/PRODUCTION-LINE.md); an attestation line is refused. Source: docs/RULES.md [S06]; docs/DECISIONS.md, 2026-12-05 (Arkivism adopted) and 2026-12-10 (image-stage checklist).
@@ -259,6 +259,31 @@ do not touch the music balance.
   64-191 (a missing file blocks); one finding per bad photo per
   shot, the only photo-quality rule. The director pass's
   asset-backed runtime >=55% floor does not apply from Episode 38.
+- Broadcast standard (owner order 2026-12-31, HARD pre-render gate
+  from Episode 38; E37 and earlier are sealed and never re-judged;
+  docs/RULES.md S27 + S48):
+  audio — the TTS journal shows one locked voice session (same voice
+  id, model, style, settings for every segment; voice_hygiene
+  `voice_lock`, voice_dispatch refuses a varying plan), the packet
+  carries build/vo-chain.json proving the one EQ/room-tone chain and
+  the channel loudness target over the whole VO, the shotlist
+  declares `music_acts` (3-4 acts: hook, build, optional tension,
+  breath under casualties/closing; music_bed.validate_acts) and any
+  effect is a declared subtle motivated `sfx` (ui/scene, inside the
+  shot, at least 18 dB under the voice; cut/transition sounds refuse)
+  — validator.motion_checklist;
+  copy — every callout carries `copy` {role, polarity, source_line};
+  narration is never sliced mid-phrase into a callout; quotes are
+  verbatim in their source line; negative status reads negative with
+  the red `cross` mark, positive with the gold `check`; source-line
+  negations are preserved verbatim — validator.text_fidelity;
+  charts and diagrams — comparison charts state '<QUANTITY> · <UNIT>',
+  plot baseline vs total for a percentage difference and draw as many
+  bars as the copy counts; one `spatial_lock` per episode, no mirrored
+  or flipped diagram; no generic fallback metaphor; 2-3 HeroObject
+  hero diagrams plus archival evidence with every quote on quote.sync
+  — validator.template_contracts; the credit sits in the fixed
+  title-safe lower-left corner clear of geometry (geometry_check.mjs).
 - Silent EndCard — every episode ends on a silent EndCard: the last
   shot is an EndCard, no EndCard carries cue_ids, and the EndCard
   starts at least 0.8 s after the last spoken word ends in the

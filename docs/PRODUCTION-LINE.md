@@ -248,7 +248,10 @@ voice stage seals.
       provenance refuses at the seal.
 - [ ] `scenes_built` — full scene set built: counting number
       cards, eye-aimed zooms, readable labels, music bed
-      covering the whole film, templates picked by the line's
+      covering the whole film in its declared acts, authored
+      polarity-true callout copy, true-scale charts and one
+      spatial lock (broadcast standard from Episode 38,
+      docs/STAGE_RULES.md), templates picked by the line's
       job from the ready-template inventory
       (docs/SCENE-AS-EVENT.md — abstract lines get a diagram/
       chart/map/number comparison, never decorative stock).

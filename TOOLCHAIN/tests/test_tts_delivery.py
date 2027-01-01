@@ -56,6 +56,39 @@ class DeliveryText(unittest.TestCase):
         self.assertIn('seventeen ninety to ninety-five', out['text'])
 
 
+class BroadcastNormalization(unittest.TestCase):
+    """Broadcast standard (owner 2026-12-31): slash pairs and the
+    maintained technical-abbreviation table."""
+
+    def test_slash_pair_spoken_in_hyphen_form(self):
+        out = S.tts_delivery('the 11/12 window', S.channel_aliases())
+        self.assertEqual(out['text'], 'the eleven-twelve window')
+        self.assertEqual(out['unknown'], [])
+        self.assertEqual(out['readings'][0]['kind'], 'slash_pair')
+
+    def test_slash_date_with_year_is_not_a_pair(self):
+        out = S.tts_delivery('on 11/12/2022', S.channel_aliases())
+        self.assertTrue(out['unknown'])
+
+    def test_abbreviations_expand_case_sensitively(self):
+        out = S.tts_delivery('KYC at 40 bps; a 10 sec wait; the SEC',
+                             S.channel_aliases())
+        self.assertIn('K Y C', out['text'])
+        self.assertIn('basis points', out['text'])
+        self.assertIn('10 sec'.replace('10', 'ten'), out['text'])
+        self.assertTrue(out['text'].endswith('the S E C'))
+
+    def test_abbreviation_table_is_maintained_in_aliases_file(self):
+        table = S.channel_abbreviations()
+        self.assertEqual(table['bps'], 'basis points')
+        self.assertIn('YoY', table)
+
+    def test_compare_side_reads_the_same_forms(self):
+        toks = [t[0] for t in S.compare_tokens('11/12 at 3 bps')]
+        self.assertEqual(toks, ['eleven', 'twelve', 'at', 'three',
+                                'basis', 'points'])
+
+
 class DispatchDoor(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
