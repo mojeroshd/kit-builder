@@ -348,6 +348,10 @@ SUPERSEDED_PHRASES = (
     # Owner 2026-12-31 (RULES S27 broadcast standard): the blanket
     # no-SFX wording is replaced by the subtle-motivated-SFX spec.
     'no sound effects of any kind', 'all sound effects removed 2026-11-21',
+    # Owner 2026-12-31 (cold-review Neon High review step): the
+    # open-ended fix sweep is replaced by the one post-Pass-1 fix
+    # commit under the hard max-r2 ceiling.
+    'fix sweep on every verified finding', '480p proxy) → fix sweep',
     # Owner 2026-12-31 (E38 delta, RULES S23 amendment): the small
     # provenance-chip wording is replaced by the readable excerpt.
     'small provenance chip beside its citation',
@@ -947,6 +951,49 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('banned-string fixtures in `TOOLCHAIN/tests/test_rules_docs.py`',
                       decisions)
         self._assert_phase2_packaging_one_title_rule()
+        self._assert_neon_high_review_step()
+
+    def _assert_neon_high_review_step(self):
+        # Helper, not a test method (the acceptance registry pins
+        # this suite's method names). Owner order 2026-12-31: the
+        # cold-review Neon High review step binds every episode,
+        # E38 included — youtube-documentary-qa on both renders,
+        # FIXABLE IN CUT / SYSTEMIC triage, one fix commit, max-r2.
+        skill = (ROOT / 'docs/skills/cold-review/SKILL.md').read_text(
+            encoding='utf-8')
+        for needle in (
+                '## Neon High review step — two passes, max-r2',
+                'ALWAYS invoke the installed Gemini skill '
+                '`youtube-documentary-qa`',
+                '**Pass 1** on the 540p', '**Pass 2** on',
+                '**[FIXABLE IN CUT]**', '**[SYSTEMIC]**',
+                'do NOT\n     fix it in the episode',
+                'Fix ALL [FIXABLE IN CUT] P0 plus\n   the top 3 '
+                '[FIXABLE IN CUT] P1',
+                'ONE\n   single commit',
+                '**Hard max-r2 ceiling.**',
+                'There is never an automatic Render #3.',
+                'escalated to the\n   owner with its timestamps and '
+                'proposed fix, with no re-render',
+                '### The six pillars', 'P0/P1/P2'):
+            self.assertIn(needle, skill, needle)
+        for gone in ('fixed in this sweep', 'fix this round',
+                     'must carry no open P0 or P1'):
+            self.assertNotIn(gone, skill, gone)
+        stage = (ROOT / 'docs/STAGE_RULES.md').read_text(encoding='utf-8')
+        line = (ROOT / 'docs/PRODUCTION-LINE.md').read_text(
+            encoding='utf-8')
+        runbook = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8')
+        handoff = (ROOT / 'HANDOFF.md').read_text(encoding='utf-8')
+        for name, doc in (('STAGE_RULES', stage), ('PRODUCTION-LINE', line),
+                          ('RUNBOOK', runbook), ('HANDOFF', handoff)):
+            self.assertIn('`youtube-documentary-qa`', doc, name)
+            self.assertIn('automatic Render #3', doc, name)
+        for name, doc in (('STAGE_RULES', stage), ('PRODUCTION-LINE', line)):
+            self.assertIn('one fix commit', doc, name)
+            self.assertIn('[SYSTEMIC]', doc, name)
+        self.assertNotIn('Never start a 3rd render without explicit '
+                         'owner permission', handoff)
 
     def _assert_phase2_packaging_one_title_rule(self):
         # Helper, not a test method: the acceptance registry

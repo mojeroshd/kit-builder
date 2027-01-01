@@ -1,6 +1,6 @@
 ---
 name: cold-review
-description: Use for every 540p draft and 1080p final render — the Tier-1 broadcast audit (six pillars, P0/P1/P2 timestamped defects) plus the cold first-viewer review — when the finished film is ready for its cold first-viewer review before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the Gate 4 sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when the cold-review route (Gemini web `Neon`, `Thinking level: High` — the single reviewer, owner ruling 2026-12-29; AI Studio fallback) is invoked, fails, or returns findings.
+description: Use for every 540p draft and 1080p final render — the Neon High review step (the installed Gemini skill `youtube-documentary-qa` on Pass 1 at 540p and Pass 2 at 1080p; Tier-1 six-pillar P0/P1/P2 timestamped defects triaged [FIXABLE IN CUT] / [SYSTEMIC]; one fix commit; hard max-r2, never an automatic Render #3) plus the cold first-viewer review — when the finished film is ready for its cold first-viewer review before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the Gate 4 sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when the cold-review route (Gemini web `Neon`, `Thinking level: High` — the single reviewer, owner ruling 2026-12-29; AI Studio fallback) is invoked, fails, or returns findings.
 ---
 
 # Cold Review — the cold first-viewer review of rendered video samples
@@ -25,19 +25,66 @@ description: Use for every 540p draft and 1080p final render — the Tier-1 broa
 > exactly as written below. docs/STAGE_RULES.md D13/D14 carry the
 > removal; docs/DECISIONS.md 2026-12-05 records it.
 
-## Tier-1 broadcast audit — every 540p and 1080p render (owner order 2026-12-31)
+## Neon High review step — two passes, max-r2 (owner order 2026-12-31)
 
-Every render of an episode — the 540p draft (Render #1) and the 1080p
-final (Render #2) — is audited against Tier-1 broadcast documentary
-standards (PBS NOVA / BBC Horizon / HBO) before the owner sees it. The
-audit runs on the exact rendered file (the 540p draft itself, no
-proxy; the 1080p final or its one 480p review copy) and its output is
-the defect list below. It sits beside the cold first-viewer review:
-the cold prompt stays verbatim and blind; the audit is a second,
-separate message to the same reviewer (Gemini web `Neon`, `Thinking
-level: High`; AI Studio fallback) plus the agent's own pass, and every
-defect is frame/audio-verified on the file before it is accepted
-(Triage rules).
+Binds every current and future episode, Episode 38 included. An
+episode gets at most two renders and exactly two review passes, in
+this fixed order:
+
+```
+Render #1 540p draft  →  Pass 1 (youtube-documentary-qa)  →  ONE fix commit
+  →  Render #2 1080p final  →  Pass 2 (youtube-documentary-qa)  →  stop (max-r2)
+```
+
+1. **ALWAYS invoke the installed Gemini skill `youtube-documentary-qa`**
+   in Gemini web (`Neon`, `Thinking level: High`; AI Studio fallback
+   only when Gemini web is down, same skill if available there, the
+   substitution recorded) on BOTH renders: **Pass 1** on the 540p
+   draft itself (`final-540p-draft.mp4`, no proxy) and **Pass 2** on
+   the 1080p final (or its one 480p ~17 MB review copy, owner order
+   2026-12-08). The pass is never skipped, replaced by a plain prompt
+   or run on only one render; if the skill cannot be invoked the pass
+   is a failed route, reported by name (Triage rules), never silently
+   dropped. The audit prompt below goes to the skill as its request,
+   so the defect format stays the six pillars and the P0/P1/P2
+   timestamped list.
+2. **Triage every defect** — after frame/audio verification on the
+   file (a line the file does not confirm is struck with its reason) —
+   with exactly one tag:
+   - **[FIXABLE IN CUT]** — fixable inside this episode: its shotlist,
+     copy, mix or assets.
+   - **[SYSTEMIC]** — needs a toolchain or rule change. Log it for the
+     owner (the owner defects report and the between-episodes backlog,
+     with timestamp, pillar and the rule or tool it needs) and do NOT
+     fix it in the episode — the toolchain stays frozen mid-episode
+     (docs/RULES.md C03).
+3. **One fix commit after Pass 1.** Fix ALL [FIXABLE IN CUT] P0 plus
+   the top 3 [FIXABLE IN CUT] P1 (ranked by viewer impact) in ONE
+   single commit on the episode branch, then Render #2. A selected
+   defect's class is swept across the episode inside that same commit
+   (HANDOFF.md sweep-the-class). Remaining fixable P1 and all P2 are
+   recorded in the triage, not fixed in a second commit.
+4. **Hard max-r2 ceiling.** 540p Pass 1 → fix commit → 1080p Pass 2,
+   then stop. There is never an automatic Render #3. Any
+   [FIXABLE IN CUT] P0 still present after Pass 2 is escalated to the
+   owner with its timestamps and proposed fix, with no re-render;
+   only the owner's explicit order starts a third render. Pass 2's
+   P1/P2 and every [SYSTEMIC] line go into the same owner report.
+
+## Tier-1 broadcast audit — the defect format of both passes (owner order 2026-12-31)
+
+Every render of an episode — the 540p draft (Render #1, Pass 1) and the
+1080p final (Render #2, Pass 2) — is audited against Tier-1 broadcast
+documentary standards (PBS NOVA / BBC Horizon / HBO) before the owner
+sees it. The audit runs on the exact rendered file (the 540p draft
+itself, no proxy; the 1080p final or its one 480p review copy) through
+the `youtube-documentary-qa` skill and its output is the defect list
+below. It sits beside the cold first-viewer review: the cold prompt
+stays verbatim and blind; the audit is a second, separate message to
+the same reviewer (Gemini web `Neon`, `Thinking level: High`, invoking
+`youtube-documentary-qa`; AI Studio fallback) plus the agent's own
+pass, and every defect is frame/audio-verified on the file before it
+is accepted (Triage rules).
 
 ### The six pillars
 
@@ -77,10 +124,10 @@ defect is frame/audio-verified on the file before it is accepted
    contradicting assets, stepped counters, black or empty stretches,
    crossfade flashes, watermark/credit clutter, a face cut by a plate.
 
-### The audit prompt (sent as its own message after the cold review)
+### The audit prompt (sent to `youtube-documentary-qa` as its own message after the cold review)
 
 ```
-Audit this documentary render against Tier-1 broadcast documentary standards (PBS NOVA, BBC Horizon, HBO). Go through it from start to finish under six pillars: 1 Narrative Pacing, 2 Visual/Diagram Integrity, 3 Narration-to-Screen Factual & Polarity Sync, 4 Voiceover Continuity, 5 Sound Design/Mix, 6 Immersion Breakers. List every defect as one line: severity (P0 = breaks trust or accuracy, must fix before release; P1 = clearly below broadcast standard, fix this round; P2 = polish), timestamp (m:ss or m:ss-m:ss), pillar number, what is on screen or in the sound, and why it falls short. Sort by timestamp. Do not list strengths. If a pillar has no defect, write "pillar N: no defect".
+Audit this documentary render against Tier-1 broadcast documentary standards (PBS NOVA, BBC Horizon, HBO). Go through it from start to finish under six pillars: 1 Narrative Pacing, 2 Visual/Diagram Integrity, 3 Narration-to-Screen Factual & Polarity Sync, 4 Voiceover Continuity, 5 Sound Design/Mix, 6 Immersion Breakers. List every defect as one line: severity (P0 = breaks trust or accuracy, must fix before release; P1 = clearly below broadcast standard; P2 = polish), timestamp (m:ss or m:ss-m:ss), pillar number, what is on screen or in the sound, and why it falls short. Sort by timestamp. Do not list strengths. If a pillar has no defect, write "pillar N: no defect".
 ```
 
 ### The output: a P0/P1/P2 timestamped defect list
@@ -89,22 +136,31 @@ The audit record (beside the cold-review record of the same render)
 is one list, sorted by timestamp, one defect per line:
 
 ```
-P0 | 3:42      | pillar 3 | card "FUNDS TOUCHED" drops the narration's "not" | source: narration cue E38_024
-P1 | 0:51-0:58 | pillar 5 | bed stays at build level under the casualties; no breath
-P2 | 7:10      | pillar 6 | credit text crowds the lower-left plate edge
+P0 | 3:42      | pillar 3 | [FIXABLE IN CUT] | card "FUNDS TOUCHED" drops the narration's "not" | source: narration cue E38_024
+P1 | 0:51-0:58 | pillar 5 | [FIXABLE IN CUT] | bed stays at build level under the casualties; no breath
+P2 | 7:10      | pillar 6 | [SYSTEMIC]       | credit corner collides with the lower-left plate in the template | logged for owner
 ```
+
+The triage tag is added by the agent after verification; the
+reviewer's line is kept as it came, the tag and any strike reason
+beside it.
 
 - **P0** — accuracy, polarity or trust breaks (a wrong figure, a dropped
   negation, a mirrored diagram, a voice change, a cut/transition sound):
-  blocks the next stage; fixed before any delivery.
+  every [FIXABLE IN CUT] P0 from Pass 1 is in the one fix commit; one
+  still present after Pass 2 is escalated to the owner (timestamps +
+  proposed fix), with no re-render.
 - **P1** — below broadcast standard (pacing holes, a generic metaphor,
-  an unlabelled axis, a level jump): fixed in this sweep.
-- **P2** — polish: fixed when it is cheap, otherwise recorded.
+  an unlabelled axis, a level jump): the top 3 [FIXABLE IN CUT] P1 from
+  Pass 1 are in the one fix commit; the rest are recorded.
+- **P2** — polish: recorded; never a reason for a further commit or
+  render.
 
-Each line is frame/audio-verified on the file before it enters the
-fix sweep; a line the frames or the sound do not confirm is struck
-with its reason. The 540p audit drives the fix sweep before Render #2;
-the 1080p audit must carry no open P0 or P1 before the Private upload.
+Each line is frame/audio-verified on the file before it is triaged; a
+line the frames or the sound do not confirm is struck with its reason.
+Pass 1 (540p) drives the one fix commit before Render #2; Pass 2
+(1080p) is the last pass — its open lines go to the owner with the
+private film, never to a Render #3.
 The machine checks behind pillars 2, 3, 4 and 5 run pre-render
 (docs/STAGE_RULES.md broadcast standard); the audit is the
 eyes-and-ears check on the rendered file.
@@ -197,6 +253,9 @@ not run or require it. Record the route by name in `routes`
   the `Neon` model and set `Thinking level: High` before sending.
 - It judges **sound + vision** together: the mix, the music
   audibility, the pacing, and the picture.
+- For every 540p and 1080p render the Tier-1 audit runs through the
+  installed Gemini skill `youtube-documentary-qa` (Neon High review
+  step above: Pass 1 and Pass 2, max-r2).
 - Sign-in goes through the Secure Vault, never chat or files. Web
   sessions expire within ~a day; an expired session is a route
   failure to report (see Triage rules), not a reason to skip silently.
