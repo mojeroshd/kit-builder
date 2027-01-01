@@ -18,17 +18,17 @@
   },
   {
    "role": "build",
-   "start": 42.42,
+   "start": 45.38,
    "gain_db": -3.0
   },
   {
    "role": "tension",
-   "start": 219.18,
+   "start": 220.09,
    "gain_db": 0.0
   },
   {
    "role": "breath",
-   "start": 482.32,
+   "start": 476.02,
    "gain_db": -14.0,
    "covers": "closing"
   }
@@ -43,161 +43,261 @@
    {
     "title": "The Back Door",
     "question": "How did customer money reach Alameda?",
-    "hero_shot": "E38_20"
+    "hero_shot": "E38_24"
    },
    {
     "title": "Nine Days in November",
     "question": "How fast did it collapse?",
-    "hero_shot": "E38_40"
+    "hero_shot": "E38_48"
    },
    {
     "title": "Frozen Prices",
     "question": "What does 118% actually mean?",
-    "hero_shot": "E38_52"
+    "hero_shot": "E38_62"
    },
    {
     "title": "Luck in the Vault",
     "question": "Where did the recovery come from?",
-    "hero_shot": "E38_64"
+    "hero_shot": "E38_75"
    },
    {
     "title": "Who Paid",
     "question": "Who went to prison, and for what?",
-    "hero_shot": "E38_79"
+    "hero_shot": "E38_92"
    }
   ],
   "seam": {
-   "shot_id": "E38_46",
+   "shot_id": "E38_56",
    "hold_s": 1.42
   }
  },
- "timing_status": "master 582.71s; seam 297.88-299.3s; silent EndCard after last spoken word",
+ "timing_status": "master 573.67s; seam 305.35-306.77s; silent EndCard after last spoken word",
  "shots": [
   {
    "shot_id": "E38_01",
    "start": 0.0,
-   "end": 8.58,
-   "duration_s": 8.58,
+   "end": 11.44,
+   "duration_s": 11.44,
    "narration": {
     "cue_id": "E38_001",
     "cue_ids": [
      "E38_001"
     ]
    },
-   "template": "HeroObject",
+   "template": "PhotoCard",
    "props": {
-    "source": "SEC complaint, more than $8B taken \u00b7 plan filing, May 2024",
-    "title": {
-     "text": "OFFERED 118% \u00b7 SERVING 25 YEARS",
+    "focal": {
+     "x": 0.42,
+     "y": 0.42
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "118% OFFERED \u00b7 25 YEARS",
+     "subline": "SAM BANKMAN-FRIED \u00b7 PHOTO 2021",
+     "claim": "C22",
      "reveal": [
-      0.1,
-      0.4
+      0.05,
+      0.3
      ],
-     "out": 8.58,
+     "out": 11.44,
      "copy": {
       "role": "headline",
       "polarity": "positive"
      }
     },
-    "chart": {
-     "kind": "ledger",
-     "ledger_id": "ftx-ledger",
-     "stage": 1,
-     "reveal": [
-      0.4,
-      5.4
-     ],
-     "out": 8.58,
-     "accounts": [
+    "camera_path": {
+     "keys": [
       {
-       "label": "CUSTOMERS"
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
       },
       {
-       "label": "ALAMEDA"
+       "at": 3.81,
+       "scale": 1.16,
+       "x": 1.5,
+       "y": -1
       },
       {
-       "label": "ESTATE"
-      }
-     ],
-     "entries": [
-      {
-       "from": 0,
-       "to": 1,
-       "label": "FUNDS TAKEN OVER",
-       "valueText": "$8B",
-       "value": 8,
-       "claim": "C06",
-       "at": 1.1
+       "at": 7.63,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
       },
       {
-       "from": 2,
-       "to": 0,
-       "label": "OFFERED \u00b7 MAY 2024",
-       "valueText": "118%",
-       "value": 118,
-       "claim": "C22",
-       "at": 4.2
+       "at": 11.34,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
       }
      ]
     }
+   },
+   "asset_id": "sbf-profile",
+   "asset": {
+    "file": "sbf-profile.jpg"
+   },
+   "credit": "Cointelegraph",
+   "asset_sync": {
+    "cue": "E38_001",
+    "words": "more than their money back"
    }
   },
   {
    "shot_id": "E38_02",
-   "start": 8.58,
-   "end": 15.74,
-   "duration_s": 7.16,
+   "start": 11.44,
+   "end": 15.75,
+   "duration_s": 4.31,
    "narration": {
     "cue_id": "E38_002",
     "cue_ids": [
      "E38_002"
     ]
    },
-   "template": "AnimatedLineChart",
+   "template": "QuoteCard",
    "props": {
-    "chart": {
-     "points": [
+    "focal": {
+     "x": 0.5,
+     "y": 0.3
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "camera_path": {
+     "keys": [
       {
-       "x": 2022,
-       "label": "FROZEN",
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 1.44,
+       "scale": 1.14,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 2.87,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 4.21,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
+    "quote": {
+     "text": "That word, offered, is doing heavy work.",
+     "zone": "lower",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.31,
+     "sync": {
+      "cue": "E38_002",
+      "word": "That"
+     },
+     "claim": "C22",
+     "valueText": "118%",
+     "copy": {
+      "role": "headline",
+      "polarity": "positive",
+      "source_line": "That word, offered, is doing heavy work."
+     }
+    },
+    "attribution": {
+     "text": "MAY 2024 PLAN \u00b7 PROJECTION",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.31,
+     "sync": {
+      "cue": "E38_002",
+      "word": "That"
+     }
+    }
+   }
+  },
+  {
+   "shot_id": "E38_03",
+   "start": 15.75,
+   "end": 18.62,
+   "duration_s": 2.87,
+   "narration": {
+    "cue_id": "E38_002",
+    "cue_ids": [
+     "E38_002"
+    ]
+   },
+   "template": "MoneyFlow2",
+   "props": {
+    "flow": {
+     "sources": [
+      {
+       "label": "FROZEN CLAIM",
        "value": 100,
        "valueText": "100%",
        "claim": "C25"
       },
       {
-       "x": 2024,
-       "label": "PROJECTED",
-       "value": 118,
-       "valueText": "118%",
+       "label": "PROJECTED ABOVE",
+       "value": 18,
+       "valueText": "18%",
        "claim": "C22"
-      },
-      {
-       "x": 2026,
-       "label": "PAID",
-       "value": 105,
-       "valueText": "105%",
-       "claim": "C25"
       }
      ],
-     "unit": "%",
+     "target": {
+      "label": "PROJECTED",
+      "value": 118,
+      "valueText": "118%",
+      "claim": "C22"
+     },
      "reveal": [
       0.1,
-      4.5
+      0.57
      ],
-     "out": 7.16
+     "out": 2.87
     },
-    "source": "FTX plan filing vs Recovery Trust \u00b7 % of frozen claim",
-    "title": {
-     "text": "A PROJECTION, NOT A PAYMENT \u00b7 %",
+    "source": "May 2024 plan projection \u00b7 % of frozen claim",
+    "caption": {
+     "text": "PROJECTION, NOT PAYMENT",
      "reveal": [
-      3.58,
-      3.88
+      0.4,
+      0.9
      ],
-     "out": 7.16,
-     "sync": {
-      "cue": "E38_002",
-      "word": "One"
-     },
+     "out": 2.87,
+     "copy": {
+      "role": "caption",
+      "polarity": "negative"
+     }
+    },
+    "title": {
+     "text": "PROJECTION, NOT PAYMENT \u00b7 %",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 2.87,
      "copy": {
       "role": "headline",
       "polarity": "negative"
@@ -206,10 +306,10 @@
    }
   },
   {
-   "shot_id": "E38_03",
-   "start": 15.74,
-   "end": 23.24,
-   "duration_s": 7.5,
+   "shot_id": "E38_04",
+   "start": 18.62,
+   "end": 25.78,
+   "duration_s": 7.16,
    "narration": {
     "cue_id": "E38_003",
     "cue_ids": [
@@ -233,10 +333,10 @@
         "cue": "E38_003",
         "word": "ninety-eight"
        },
-       "anchor_onset_s": 4.54,
+       "anchor_onset_s": 4.82,
        "reveal": [
-        4.34,
-        5.54
+        4.62,
+        5.82
        ]
       }
      ],
@@ -244,7 +344,7 @@
       0.1,
       4.5
      ],
-     "out": 7.5
+     "out": 7.16
     },
     "source": "FTX plan filing, May 2024 \u00b7 % of creditors by number",
     "caption": {
@@ -253,7 +353,7 @@
       0.4,
       0.9
      ],
-     "out": 7.5,
+     "out": 7.16,
      "copy": {
       "role": "caption",
       "polarity": "negative"
@@ -265,7 +365,7 @@
       0.1,
       0.4
      ],
-     "out": 7.5,
+     "out": 7.16,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -274,10 +374,10 @@
    }
   },
   {
-   "shot_id": "E38_04",
-   "start": 23.24,
-   "end": 29.98,
-   "duration_s": 6.74,
+   "shot_id": "E38_05",
+   "start": 25.78,
+   "end": 29.15,
+   "duration_s": 3.37,
    "narration": {
     "cue_id": "E38_004",
     "cue_ids": [
@@ -309,9 +409,9 @@
      },
      "reveal": [
       0.1,
-      4.44
+      1.07
      ],
-     "out": 6.74
+     "out": 3.37
     },
     "source": "FTX Recovery Trust \u00b7 % of frozen claim",
     "caption": {
@@ -320,7 +420,7 @@
       0.4,
       0.9
      ],
-     "out": 6.74,
+     "out": 3.37,
      "copy": {
       "role": "caption",
       "polarity": "neutral"
@@ -329,14 +429,10 @@
     "title": {
      "text": "RECEIVED BY JULY 2026 \u00b7 %",
      "reveal": [
-      3.22,
-      3.52
+      0.1,
+      0.4
      ],
-     "out": 6.74,
-     "sync": {
-      "cue": "E38_004",
-      "word": "received"
-     },
+     "out": 3.37,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -345,10 +441,48 @@
    }
   },
   {
-   "shot_id": "E38_05",
-   "start": 29.98,
-   "end": 36.04,
-   "duration_s": 6.06,
+   "shot_id": "E38_06",
+   "start": 29.15,
+   "end": 33.26,
+   "duration_s": 4.11,
+   "narration": {
+    "cue_id": "E38_004",
+    "cue_ids": [
+     "E38_004"
+    ]
+   },
+   "template": "CodeSpecTerminal",
+   "props": {
+    "kicker": "ACTUALLY RECEIVED",
+    "windowTitle": "Distribution record, July 2026",
+    "variant": "spec",
+    "language": "spec",
+    "code": "main customer classes\ncumulative received:\n105% by July 2026",
+    "firstLineNumber": 1,
+    "highlights": [
+     {
+      "line": 3,
+      "fromFrame": 30,
+      "match": "105% by July 2026",
+      "tone": "gold",
+      "annotation": {
+       "label": "RECEIVED",
+       "title": "Actually paid",
+       "body": "Main classes, cumulative"
+      }
+     }
+    ],
+    "reveal": "lines",
+    "startFrame": 8,
+    "lineRevealFrames": 21,
+    "source": "FTX Recovery Trust distributions"
+   }
+  },
+  {
+   "shot_id": "E38_07",
+   "start": 33.26,
+   "end": 39.38,
+   "duration_s": 6.12,
    "narration": {
     "cue_id": "E38_005",
     "cue_ids": [
@@ -367,10 +501,10 @@
      ],
      "zone": "center",
      "reveal": [
-      0.05,
-      0.5
+      0.85,
+      1.15
      ],
-     "out": 6.06,
+     "out": 6.12,
      "headline": true,
      "copy": {
       "role": "headline",
@@ -382,129 +516,152 @@
      "y": 0.35
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 6
     },
     "diagram": {
      "layout": "chain",
-     "title": "NOT YOUR COINS BACK",
+     "title": "NOT CLEARED",
      "titleAt": 0.1,
      "purpose": "flow",
      "nodes": [
       {
        "text": "CUSTOMERS",
-       "sub": "NOT SIMPLY HANDED",
+       "sub": "NOT HANDED",
        "icon": "bank"
       },
       {
-       "text": "NOT COINS BACK",
-       "sub": "THEIR COINS BACK",
+       "text": "THEIR COINS",
+       "sub": "NOT BACK",
        "icon": "bank"
       },
       {
-       "text": "NOT CLEARED",
-       "sub": "BY LATER RECOVERY",
+       "text": "BANKMAN-FRIED",
+       "sub": "NOT CLEARED",
        "icon": "bank"
       }
      ],
      "steps": [
-      0.2,
-      1.98,
-      4.12
+      1.38,
+      1.88,
+      4.16
      ],
      "step_anchors": [
       {
        "cue": "E38_005",
-       "word": "customers",
-       "onset_s": 0.2
+       "word": "handed",
+       "onset_s": 1.38
       },
       {
        "cue": "E38_005",
        "word": "coins",
-       "onset_s": 1.98
+       "onset_s": 1.88
       },
       {
        "cue": "E38_005",
        "word": "cleared",
-       "onset_s": 4.12
+       "onset_s": 4.16
       }
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 1.98
+       "at": 1.88
       },
       {
        "from": 1,
        "to": 2,
-       "at": 4.12
+       "at": 4.16
       }
      ],
-     "out": 6.06
+     "out": 6.12
     }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
    }
   },
   {
-   "shot_id": "E38_06",
-   "start": 36.04,
-   "end": 42.42,
-   "duration_s": 6.38,
+   "shot_id": "E38_08",
+   "start": 39.38,
+   "end": 45.38,
+   "duration_s": 6.0,
    "narration": {
     "cue_id": "E38_006",
     "cue_ids": [
      "E38_006"
     ]
    },
-   "template": "AreaCompare",
+   "template": "HeroObject",
    "props": {
-    "chart": {
-     "before": {
-      "label": "FORECAST: OVER $16B",
-      "value": 16.3,
-      "valueText": "$16.3B",
-      "claim": "C22"
-     },
-     "after": {
-      "label": "CUSTOMER FUNDS TAKEN",
-      "value": 8,
-      "valueText": "$8B",
-      "claim": "C06"
-     },
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 6.38
-    },
-    "source": "Estate forecast vs more than $8B taken \u00b7 $ billions",
+    "source": "SEC complaint, more than $8B taken \u00b7 plan filing, May 2024",
     "title": {
      "text": "BOTH TRUE AT ONCE",
      "reveal": [
-      2.9,
-      3.2
+      0.1,
+      0.4
      ],
-     "out": 6.38,
-     "sync": {
-      "cue": "E38_006",
-      "word": "billions"
-     },
+     "out": 6.0,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
      }
+    },
+    "chart": {
+     "kind": "ledger",
+     "ledger_id": "ftx-ledger",
+     "stage": 1,
+     "reveal": [
+      0.4,
+      4.4
+     ],
+     "out": 6.0,
+     "accounts": [
+      {
+       "label": "CUSTOMERS"
+      },
+      {
+       "label": "ALAMEDA"
+      },
+      {
+       "label": "ESTATE"
+      }
+     ],
+     "entries": [
+      {
+       "from": 0,
+       "to": 1,
+       "label": "OVER $8B TAKEN",
+       "valueText": "$8B",
+       "value": 8,
+       "claim": "C06",
+       "at": 1.1
+      },
+      {
+       "from": 2,
+       "to": 0,
+       "label": "OFFERED \u00b7 MAY 2024",
+       "valueText": "118%",
+       "value": 118,
+       "claim": "C22",
+       "at": 3.7
+      }
+     ]
     }
    }
   },
   {
-   "shot_id": "E38_07",
-   "start": 42.42,
-   "end": 49.18,
-   "duration_s": 6.76,
+   "shot_id": "E38_09",
+   "start": 45.38,
+   "end": 51.28,
+   "duration_s": 5.9,
    "narration": {
     "cue_id": "E38_007",
     "cue_ids": [
@@ -520,8 +677,8 @@
     "camera": {
      "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
+     "txFrom": 3,
+     "txTo": -3,
      "tyFrom": 0,
      "tyTo": 6
     },
@@ -529,10 +686,10 @@
      "title": "THE EMPIRE, JANUARY 2022",
      "subline": "FTX ARENA, MIAMI \u00b7 PHOTO NOV 2022",
      "reveal": [
-      0.85,
-      1.15
+      0.05,
+      0.3
      ],
-     "out": 6.76,
+     "out": 5.9,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -547,19 +704,19 @@
        "y": 0
       },
       {
-       "at": 2.25,
+       "at": 1.97,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 4.51,
+       "at": 3.93,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 6.66,
+       "at": 5.8,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -575,90 +732,34 @@
    "asset_sync": {
     "cue": "E38_007",
     "words": "January 2022"
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.6,
-    "dir": "left"
    }
   },
   {
-   "shot_id": "E38_08",
-   "start": 49.18,
-   "end": 55.24,
-   "duration_s": 6.06,
+   "shot_id": "E38_10",
+   "start": 51.28,
+   "end": 56.94,
+   "duration_s": 5.66,
    "narration": {
     "cue_id": "E38_008",
     "cue_ids": [
      "E38_008"
     ]
    },
-   "template": "AreaCompare",
-   "props": {
-    "chart": {
-     "before": {
-      "label": "PAPER VALUATION",
-      "value": 32,
-      "valueText": "$32B",
-      "claim": "C39"
-     },
-     "after": {
-      "label": "CASH RAISED",
-      "value": 0.4,
-      "valueText": "$0.4B",
-      "claim": "C39"
-     },
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 6.06
-    },
-    "source": "FTX Series C, Jan 2022 \u00b7 raised $400M \u00b7 $ billions, true scale",
-    "title": {
-     "text": "RAISED VS PAPER VALUE \u00b7 $ BILLIONS",
-     "reveal": [
-      2.8,
-      3.1
-     ],
-     "out": 6.06,
-     "sync": {
-      "cue": "E38_008",
-      "word": "a"
-     },
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
-     }
-    }
-   }
-  },
-  {
-   "shot_id": "E38_09",
-   "start": 55.24,
-   "end": 61.86,
-   "duration_s": 6.62,
-   "narration": {
-    "cue_id": "E38_009",
-    "cue_ids": [
-     "E38_009"
-    ]
-   },
    "template": "NumberCard2",
    "props": {
     "compare": {
      "mode": "bars",
-     "title": "PAPER, NOT CASH \u00b7 $ BILLIONS",
+     "title": "RAISED VS PAPER VALUE \u00b7 $ BILLIONS",
      "items": [
       {
-       "label": "PAPER VALUE",
+       "label": "PAPER VALUATION",
        "value": 32,
        "text": "$32B",
        "claim": "C39",
        "at": 0.05,
        "sync": {
-        "cue": "E38_009",
-        "word": "Paper"
+        "cue": "E38_008",
+        "word": "That"
        },
        "reveal": [
         0.05,
@@ -668,115 +769,200 @@
       {
        "label": "CASH RAISED",
        "value": 0.4,
-       "text": "$0.4B",
+       "text": "$400M",
        "claim": "C39",
-       "at": 4.38,
+       "at": 1.02,
        "sync": {
-        "cue": "E38_009",
-        "word": "cash"
+        "cue": "E38_008",
+        "word": "raised"
        },
        "reveal": [
-        4.38,
-        5.18
+        1.02,
+        1.82
        ]
       }
      ],
-     "out": 6.62
+     "out": 5.66
     },
     "focal": {
      "x": 0.5,
      "y": 0.38
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
      "tyFrom": 0,
      "tyTo": 6
     }
    }
   },
   {
-   "shot_id": "E38_10",
-   "start": 61.86,
-   "end": 67.88,
-   "duration_s": 6.02,
+   "shot_id": "E38_11",
+   "start": 56.94,
+   "end": 62.86,
+   "duration_s": 5.92,
+   "narration": {
+    "cue_id": "E38_009",
+    "cue_ids": [
+     "E38_009"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "PAPER, NOT CASH IN A VAULT",
+     "subline": "FTX ARENA INTERIOR \u00b7 2022",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 5.92,
+     "copy": {
+      "role": "headline",
+      "polarity": "negative"
+     }
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 1.97,
+       "scale": 1.16,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 3.95,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 5.82,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "empty-arena",
+   "asset": {
+    "file": "empty-arena.jpg"
+   },
+   "credit": "Ven-Lib",
+   "asset_sync": {
+    "cue": "E38_009",
+    "words": "Paper is the key word"
+   }
+  },
+  {
+   "shot_id": "E38_12",
+   "start": 62.86,
+   "end": 68.8,
+   "duration_s": 5.94,
    "narration": {
     "cue_id": "E38_010",
     "cue_ids": [
      "E38_010"
     ]
    },
-   "template": "DualLineChart2",
+   "template": "PhotoCard",
    "props": {
-    "chart": {
-     "series": [
-      {
-       "name": "FOUNDER",
-       "points": [
-        {
-         "label": "OCT 2021",
-         "value": 22.5,
-         "valueText": "$22.5B",
-         "claim": "C46"
-        },
-        {
-         "label": "LATER",
-         "value": 26.5,
-         "valueText": "$26.5B",
-         "claim": "C46"
-        }
-       ]
-      },
-      {
-       "name": "FORBES EST",
-       "points": [
-        {
-         "label": "OCT 2021",
-         "value": 22.5,
-         "valueText": "$22.5B",
-         "claim": "C46"
-        },
-        {
-         "label": "LATER",
-         "value": 22.5,
-         "valueText": "$22.5B",
-         "claim": "C46"
-        }
-       ]
-      }
-     ],
-     "reveal": [
-      0.1,
-      3.72
-     ],
-     "out": 6.02
+    "focal": {
+     "x": 0.45,
+     "y": 0.5
     },
-    "source": "Forbes 400, Oct 2021 \u00b7 estimate, not an audit",
-    "title": {
-     "text": "FORBES ESTIMATE \u00b7 $ BILLIONS",
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "FORBES: $22.5 BILLION",
+     "subline": "OCTOBER 2021 \u00b7 PHOTO 2021",
+     "claim": "C46",
      "reveal": [
-      3.32,
-      3.62
+      0.85,
+      1.15
      ],
-     "out": 6.02,
-     "sync": {
-      "cue": "E38_010",
-      "word": "twenty-two"
-     },
+     "out": 5.94,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
      }
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 1.98,
+       "scale": 1.16,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 3.96,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 5.84,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
     }
+   },
+   "asset_id": "sbf-shirt",
+   "asset": {
+    "file": "sbf-shirt.jpg"
+   },
+   "credit": "Cointelegraph",
+   "asset_sync": {
+    "cue": "E38_010",
+    "words": "Forbes had estimated"
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.6,
+    "dir": "left"
    }
   },
   {
-   "shot_id": "E38_11",
-   "start": 67.88,
-   "end": 74.62,
-   "duration_s": 6.74,
+   "shot_id": "E38_13",
+   "start": 68.8,
+   "end": 76.24,
+   "duration_s": 7.44,
    "narration": {
     "cue_id": "E38_011",
     "cue_ids": [
@@ -799,32 +985,22 @@
        "value": 26.5,
        "valueText": "$26.5B",
        "claim": "C46"
-      },
-      {
-       "label": "FTX ROUND",
-       "before": 0,
-       "beforeText": "$0B",
-       "after": 25,
-       "afterText": "$25B",
-       "value": 25,
-       "valueText": "$25B",
-       "claim": "C46"
       }
      ],
      "reveal": [
       0.1,
-      4.44
+      4.5
      ],
-     "out": 6.74
+     "out": 7.44
     },
-    "source": "Forbes estimate \u00b7 $ billions, never an audit",
+    "source": "Forbes estimate, Oct 2021 to Jan 2022 \u00b7 never an audit",
     "title": {
      "text": "THE ESTIMATE ROSE \u00b7 $ BILLIONS",
      "reveal": [
-      2.78,
-      3.08
+      3.06,
+      3.36
      ],
-     "out": 6.74,
+     "out": 7.44,
      "sync": {
       "cue": "E38_011",
       "word": "twenty-six"
@@ -837,10 +1013,10 @@
    }
   },
   {
-   "shot_id": "E38_12",
-   "start": 74.62,
-   "end": 80.18,
-   "duration_s": 5.56,
+   "shot_id": "E38_14",
+   "start": 76.24,
+   "end": 83.13,
+   "duration_s": 6.89,
    "narration": {
     "cue_id": "E38_012",
     "cue_ids": [
@@ -856,8 +1032,8 @@
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.1,
-     "txFrom": -3,
-     "txTo": 3,
+     "txFrom": 0,
+     "txTo": 5,
      "tyFrom": 0,
      "tyTo": 6
     },
@@ -865,10 +1041,10 @@
      "title": "THE NAME ON THE ARENA",
      "subline": "FTX ARENA, MIAMI HEAT \u00b7 2022",
      "reveal": [
-      0.85,
-      1.15
+      0.05,
+      0.3
      ],
-     "out": 5.56,
+     "out": 6.89,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -883,19 +1059,19 @@
        "y": 0
       },
       {
-       "at": 1.85,
+       "at": 2.3,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 3.71,
+       "at": 4.59,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 5.46,
+       "at": 6.79,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -911,126 +1087,56 @@
    "asset_sync": {
     "cue": "E38_012",
     "words": "Miami arena"
-   },
-   "transition_in": {
-    "kind": "wipe",
-    "dur_s": 0.6,
-    "dir": "left"
    }
   },
   {
-   "shot_id": "E38_13",
-   "start": 80.18,
-   "end": 86.58,
-   "duration_s": 6.4,
+   "shot_id": "E38_15",
+   "start": 83.13,
+   "end": 88.31,
+   "duration_s": 5.18,
    "narration": {
     "cue_id": "E38_013",
     "cue_ids": [
      "E38_013"
     ]
    },
-   "template": "ShareDonut2",
+   "template": "WaterfallChart2",
    "props": {
     "chart": {
-     "segments": [
-      {
-       "label": "SEQUOIA",
-       "value": 213.5,
-       "valueText": "$213.5M",
-       "claim": "C41"
-      },
+     "start": {
+      "label": "SEQUOIA",
+      "value": 213.5,
+      "valueText": "$213.5M",
+      "claim": "C41"
+     },
+     "steps": [
       {
        "label": "TEMASEK",
        "value": 275,
-       "valueText": "$275M",
+       "valueText": "+$275M",
        "claim": "C42"
       }
      ],
      "total": {
-      "label": "INTO FTX",
+      "label": "TWO INVESTORS",
       "value": 488.5,
       "valueText": "$488.5M",
       "claim": "C41"
      },
-     "highlight": "TEMASEK",
      "reveal": [
       0.1,
-      4.1
+      2.88
      ],
-     "out": 6.4
+     "out": 5.18
     },
-    "source": "Investor statements \u00b7 $ millions invested, then written to zero",
-    "title": {
-     "text": "SMART MONEY IN \u00b7 $ MILLIONS",
-     "reveal": [
-      3.0,
-      3.3
-     ],
-     "out": 6.4,
-     "sync": {
-      "cue": "E38_013",
-      "word": "two"
-     },
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
-     }
-    }
-   }
-  },
-  {
-   "shot_id": "E38_14",
-   "start": 86.58,
-   "end": 91.52,
-   "duration_s": 4.94,
-   "narration": {
-    "cue_id": "E38_014",
-    "cue_ids": [
-     "E38_014"
-    ]
-   },
-   "template": "SlopeChart2",
-   "props": {
-    "chart": {
-     "beforeLabel": "2021",
-     "afterLabel": "NOV 2022",
-     "highlight": "SEQUOIA",
-     "lines": [
-      {
-       "label": "SEQUOIA",
-       "before": 213.5,
-       "beforeText": "$213.5M",
-       "after": 0,
-       "afterText": "$0M",
-       "value": 0,
-       "valueText": "$0M",
-       "claim": "C41"
-      },
-      {
-       "label": "TEMASEK",
-       "before": 275,
-       "beforeText": "$275M",
-       "after": 0,
-       "afterText": "$0M",
-       "value": 0,
-       "valueText": "$0M",
-       "claim": "C42"
-      }
-     ],
-     "reveal": [
-      0.1,
-      2.64
-     ],
-     "out": 4.94
-    },
-    "source": "Investor statements \u00b7 $ millions invested, then written to zero",
+    "source": "Investor statements \u00b7 $ millions invested",
     "title": {
      "text": "SMART MONEY IN \u00b7 $ MILLIONS",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 4.94,
+     "out": 5.18,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -1039,14 +1145,145 @@
    }
   },
   {
-   "shot_id": "E38_15",
-   "start": 91.52,
-   "end": 97.5,
-   "duration_s": 5.98,
+   "shot_id": "E38_16",
+   "start": 88.31,
+   "end": 93.49,
+   "duration_s": 5.18,
+   "narration": {
+    "cue_id": "E38_014",
+    "cue_ids": [
+     "E38_014"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "TEMASEK, AFTER DUE DILIGENCE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 5.18,
+     "copy": {
+      "role": "caption",
+      "polarity": "neutral"
+     }
+    },
+    "value": {
+     "text": "$275M",
+     "claim": "C42",
+     "reveal": [
+      0.05,
+      0.25
+     ],
+     "out": 5.18,
+     "sync": {
+      "cue": "E38_014",
+      "word": "Temasek"
+     }
+    },
+    "label": {
+     "text": "TEMASEK, AFTER DUE DILIGENCE",
+     "reveal": [
+      0.05,
+      0.1
+     ],
+     "out": 5.18,
+     "copy": {
+      "role": "label",
+      "polarity": "neutral"
+     }
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    }
+   }
+  },
+  {
+   "shot_id": "E38_17",
+   "start": 93.49,
+   "end": 99.19,
+   "duration_s": 5.7,
    "narration": {
     "cue_id": "E38_015",
     "cue_ids": [
      "E38_015"
+    ]
+   },
+   "template": "MoneyFlow2",
+   "props": {
+    "flow": {
+     "sources": [
+      {
+       "label": "ONTARIO TEACHERS",
+       "value": 95,
+       "valueText": "$95M",
+       "claim": "C43"
+      },
+      {
+       "label": "PARADIGM",
+       "value": 278,
+       "valueText": "$278M",
+       "claim": "C44"
+      }
+     ],
+     "target": {
+      "label": "TWO INVESTORS",
+      "value": 373,
+      "valueText": "$373M",
+      "claim": "C44"
+     },
+     "reveal": [
+      0.1,
+      3.4
+     ],
+     "out": 5.7
+    },
+    "source": "Investor statements \u00b7 $ millions, each investor separate",
+    "caption": {
+     "text": "EACH STAKE WRITTEN TO ZERO",
+     "reveal": [
+      0.4,
+      0.9
+     ],
+     "out": 5.7,
+     "copy": {
+      "role": "caption",
+      "polarity": "neutral"
+     }
+    },
+    "title": {
+     "text": "MORE SMART MONEY \u00b7 $ MILLIONS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 5.7,
+     "copy": {
+      "role": "headline",
+      "polarity": "neutral"
+     }
+    }
+   }
+  },
+  {
+   "shot_id": "E38_18",
+   "start": 99.19,
+   "end": 101.23,
+   "duration_s": 2.04,
+   "narration": {
+    "cue_id": "E38_016",
+    "cue_ids": [
+     "E38_016"
     ]
    },
    "template": "SlopeChart2",
@@ -1054,28 +1291,8 @@
     "chart": {
      "beforeLabel": "2021",
      "afterLabel": "NOV 2022",
-     "highlight": "ONTARIO",
+     "highlight": "SOFTBANK",
      "lines": [
-      {
-       "label": "ONTARIO",
-       "before": 95,
-       "beforeText": "$95M",
-       "after": 0,
-       "afterText": "$0M",
-       "value": 0,
-       "valueText": "$0M",
-       "claim": "C43"
-      },
-      {
-       "label": "PARADIGM",
-       "before": 278,
-       "beforeText": "$278M",
-       "after": 0,
-       "afterText": "$0M",
-       "value": 0,
-       "valueText": "$0M",
-       "claim": "C44"
-      },
       {
        "label": "SOFTBANK",
        "before": 97,
@@ -1089,22 +1306,18 @@
      ],
      "reveal": [
       0.1,
-      3.68
+      0.5
      ],
-     "out": 5.98
+     "out": 2.04
     },
-    "source": "Investor statements and reporting \u00b7 $ millions, then written to zero",
+    "source": "SoftBank Vision Fund \u00b7 $ millions, written to zero",
     "title": {
-     "text": "MORE SMART MONEY \u00b7 $ MILLIONS",
+     "text": "SOFTBANK TO ZERO \u00b7 $M",
      "reveal": [
-      2.78,
-      3.08
+      0.1,
+      0.4
      ],
-     "out": 5.98,
-     "sync": {
-      "cue": "E38_015",
-      "word": "Paradigm"
-     },
+     "out": 2.04,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -1113,117 +1326,29 @@
    }
   },
   {
-   "shot_id": "E38_16",
-   "start": 97.5,
-   "end": 104.1,
-   "duration_s": 6.6,
+   "shot_id": "E38_19",
+   "start": 101.23,
+   "end": 105.55,
+   "duration_s": 4.32,
    "narration": {
     "cue_id": "E38_016",
     "cue_ids": [
      "E38_016"
     ]
    },
-   "template": "DualLineChart2",
-   "props": {
-    "chart": {
-     "series": [
-      {
-       "name": "SOFTBANK",
-       "points": [
-        {
-         "label": "INVESTED",
-         "value": 97,
-         "valueText": "$97M",
-         "claim": "C45"
-        },
-        {
-         "label": "NOV 2022",
-         "value": 0,
-         "valueText": "$0M",
-         "claim": "C45"
-        }
-       ]
-      },
-      {
-       "name": "ONTARIO",
-       "points": [
-        {
-         "label": "INVESTED",
-         "value": 95,
-         "valueText": "$95M",
-         "claim": "C43"
-        },
-        {
-         "label": "NOV 2022",
-         "value": 0,
-         "valueText": "$0M",
-         "claim": "C43"
-        }
-       ]
-      }
-     ],
-     "reveal": [
-      0.1,
-      4.3
-     ],
-     "out": 6.6
-    },
-    "source": "Investor statements \u00b7 $ millions, each investor separate",
-    "title": {
-     "text": "IN, THEN ZERO \u00b7 $ MILLIONS",
-     "reveal": [
-      3.14,
-      3.44
-     ],
-     "out": 6.6,
-     "sync": {
-      "cue": "E38_016",
-      "word": "Smart"
-     },
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
-     }
-    }
-   }
-  },
-  {
-   "shot_id": "E38_17",
-   "start": 104.1,
-   "end": 109.7,
-   "duration_s": 5.6,
-   "narration": {
-    "cue_id": "E38_017",
-    "cue_ids": [
-     "E38_017"
-    ]
-   },
-   "template": "PhotoCard",
+   "template": "QuoteCard",
    "props": {
     "focal": {
-     "x": 0.42,
-     "y": 0.52
+     "x": 0.5,
+     "y": 0.3
     },
     "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 6
-    },
-    "card": {
-     "title": "ALAMEDA, OCTOBER 2017",
-     "subline": "SAM BANKMAN-FRIED \u00b7 PHOTO 2021",
-     "reveal": [
-      0.85,
-      1.15
-     ],
-     "out": 5.6,
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
-     }
     },
     "camera_path": {
      "keys": [
@@ -1234,34 +1359,120 @@
        "y": 0
       },
       {
-       "at": 1.87,
-       "scale": 1.16,
+       "at": 1.44,
+       "scale": 1.14,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 3.73,
+       "at": 2.88,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 5.5,
+       "at": 4.22,
        "scale": 1.12,
        "x": 0,
        "y": 0
       }
      ]
+    },
+    "quote": {
+     "text": "Smart money was not the same as safe money.",
+     "zone": "lower",
+     "reveal": [
+      0.2,
+      0.6
+     ],
+     "out": 4.32,
+     "sync": {
+      "cue": "E38_016",
+      "word": "Smart"
+     },
+     "claim": "C45",
+     "valueText": "$97M",
+     "copy": {
+      "role": "headline",
+      "polarity": "negative",
+      "source_line": "Smart money was not the same as safe money."
+     }
+    },
+    "attribution": {
+     "text": "VISION FUND \u00b7 WRITTEN TO ZERO",
+     "reveal": [
+      0.2,
+      0.6
+     ],
+     "out": 4.32,
+     "sync": {
+      "cue": "E38_016",
+      "word": "Smart"
+     }
     }
+   }
+  },
+  {
+   "shot_id": "E38_20",
+   "start": 105.55,
+   "end": 111.17,
+   "duration_s": 5.62,
+   "narration": {
+    "cue_id": "E38_017",
+    "cue_ids": [
+     "E38_017"
+    ]
    },
-   "asset_id": "sbf-face",
-   "asset": {
-    "file": "sbf-face.jpg"
-   },
-   "credit": "Cointelegraph",
-   "asset_sync": {
-    "cue": "E38_017",
-    "words": "Alameda Research began"
+   "template": "DossierCastGrid",
+   "props": {
+    "kicker": "THE CAST",
+    "title": "Alameda, October 2017",
+    "layout": "grid",
+    "members": [
+     {
+      "name": "Sam Bankman-Fried",
+      "role": "Founder, Alameda and FTX",
+      "keyFact": "Founded Alameda in 2017",
+      "status": {
+       "label": "Prison",
+       "tone": "crimson"
+      }
+     },
+     {
+      "name": "Caroline Ellison",
+      "role": "Alameda chief",
+      "keyFact": "Sole chief, August 2022",
+      "status": {
+       "label": "Prison",
+       "tone": "crimson"
+      }
+     },
+     {
+      "name": "Gary Wang",
+      "role": "FTX co-founder",
+      "keyFact": "Built the back door",
+      "status": {
+       "label": "Time served",
+       "tone": "gold"
+      }
+     },
+     {
+      "name": "Nishad Singh",
+      "role": "Engineering head",
+      "keyFact": "Pleaded guilty, cooperated",
+      "status": {
+       "label": "Time served",
+       "tone": "gold"
+      }
+     }
+    ],
+    "spotlight": [
+     {
+      "fromFrame": 15,
+      "index": 0
+     }
+    ],
+    "source": "SEC complaint; DOJ releases"
    },
    "transition_in": {
     "kind": "dissolve",
@@ -1270,202 +1481,132 @@
    }
   },
   {
-   "shot_id": "E38_18",
-   "start": 109.7,
-   "end": 115.62,
-   "duration_s": 5.92,
+   "shot_id": "E38_21",
+   "start": 111.17,
+   "end": 117.11,
+   "duration_s": 5.94,
    "narration": {
     "cue_id": "E38_018",
     "cue_ids": [
      "E38_018"
     ]
    },
-   "template": "TimelineChart2",
+   "template": "MapLocationZoom",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.38
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 6
-    },
-    "chart": {
-     "axis": {
-      "from": "2019-01",
-      "to": "2020-01"
-     },
-     "events": [
-      {
-       "from": "2019-05",
-       "to": "2019-07",
-       "label": "BEGAN OPERATIONS MAY",
-       "cue": "E38_018",
-       "anchor": "FTX began operations",
-       "anchor_onset_s": 0.05,
-       "sync": {
-        "cue": "E38_018",
-        "word": "FTX began operations",
-        "onset_s": 0.05
-       },
-       "reveal": [
-        0.05,
-        2.45
-       ]
-      },
-      {
-       "from": "2019-07",
-       "to": "2019-12",
-       "label": "WANG AND SINGH",
-       "cue": "E38_018",
-       "anchor": "Wang and Nishad Singh",
-       "anchor_onset_s": 3.078,
-       "sync": {
-        "cue": "E38_018",
-        "word": "Wang and Nishad Singh",
-        "onset_s": 3.078
-       },
-       "reveal": [
-        3.078,
-        5.42
-       ]
-      }
-     ],
-     "reveal": [
-      0.1,
-      3.0
-     ],
-     "out": 5.92
-    },
-    "source": "FTX founding, May 2019",
-    "title": {
-     "text": "FTX BEGINS \u00b7 HONG KONG",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 5.92,
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
+    "kicker": "WHERE IT BEGAN",
+    "stops": [
+     {
+      "name": "Hong Kong",
+      "lon": 114.17,
+      "lat": 22.32,
+      "zoom": 60,
+      "date": "May 2019",
+      "caption": "FTX begins operations",
+      "pinTone": "gold"
      }
-    }
+    ],
+    "introFrames": 10,
+    "travelFrames": 59,
+    "holdFrames": 25,
+    "showRoutes": true,
+    "source": "SEC complaint, FTX founding"
    }
   },
   {
-   "shot_id": "E38_19",
-   "start": 115.62,
-   "end": 124.18,
-   "duration_s": 8.56,
+   "shot_id": "E38_22",
+   "start": 117.11,
+   "end": 121.36,
+   "duration_s": 4.25,
    "narration": {
     "cue_id": "E38_019",
     "cue_ids": [
      "E38_019"
     ]
    },
-   "template": "KineticStatement",
+   "template": "DossierCastGrid",
    "props": {
-    "statement": {
-     "text": "ELLISON RUNS ALAMEDA",
-     "groups": [
-      {
-       "text": "ELLISON RUNS ALAMEDA",
-       "at": 0.35
+    "kicker": "ALAMEDA",
+    "title": "Ellison takes sole control",
+    "layout": "sequential",
+    "members": [
+     {
+      "name": "Caroline Ellison",
+      "role": "Co-chief, then sole chief",
+      "keyFact": "Sole chief, August 2022",
+      "status": {
+       "label": "Prison",
+       "tone": "crimson"
       }
-     ],
-     "zone": "center",
-     "reveal": [
-      0.05,
-      0.5
-     ],
-     "out": 8.56,
-     "headline": true,
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
+     },
+     {
+      "name": "Sam Bankman-Fried",
+      "role": "Founder",
+      "keyFact": "Owned Alameda and FTX",
+      "status": {
+       "label": "Prison",
+       "tone": "crimson"
+      }
      }
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 6
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "CAROLINE ELLISON",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "CAROLINE ELLISON",
-       "sub": "ALAMEDA",
-       "icon": "bank"
-      },
-      {
-       "text": "CO-CHIEF",
-       "sub": "OCTOBER 2021",
-       "icon": "bank"
-      },
-      {
-       "text": "SOLE CHIEF",
-       "sub": "AUGUST 2022",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.05,
-      3.478,
-      6.578
-     ],
-     "step_anchors": [
-      {
-       "cue": "E38_019",
-       "word": "Caroline",
-       "onset_s": 0.05
-      },
-      {
-       "cue": "E38_019",
-       "word": "October",
-       "onset_s": 3.478
-      },
-      {
-       "cue": "E38_019",
-       "word": "August",
-       "onset_s": 6.578
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 3.478
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 6.578
-      }
-     ],
-     "out": 8.56
-    }
+    ],
+    "spotlight": [
+     {
+      "fromFrame": 15,
+      "index": 0
+     }
+    ],
+    "source": "SEC complaint; DOJ sentencing releases"
    }
   },
   {
-   "shot_id": "E38_20",
-   "start": 124.18,
-   "end": 130.18,
-   "duration_s": 6.0,
+   "shot_id": "E38_23",
+   "start": 121.36,
+   "end": 125.61,
+   "duration_s": 4.25,
+   "narration": {
+    "cue_id": "E38_019",
+    "cue_ids": [
+     "E38_019"
+    ]
+   },
+   "template": "DossierCastGrid",
+   "props": {
+    "kicker": "ALAMEDA",
+    "title": "Sole chief, August 2022",
+    "layout": "sequential",
+    "members": [
+     {
+      "name": "Caroline Ellison",
+      "role": "Co-chief, then sole chief",
+      "keyFact": "Sole chief, August 2022",
+      "status": {
+       "label": "Prison",
+       "tone": "crimson"
+      }
+     },
+     {
+      "name": "Sam Bankman-Fried",
+      "role": "Founder",
+      "keyFact": "Owned Alameda and FTX",
+      "status": {
+       "label": "Prison",
+       "tone": "crimson"
+      }
+     }
+    ],
+    "spotlight": [
+     {
+      "fromFrame": 15,
+      "index": 0
+     }
+    ],
+    "source": "SEC complaint; DOJ sentencing releases"
+   }
+  },
+  {
+   "shot_id": "E38_24",
+   "start": 125.61,
+   "end": 131.15,
+   "duration_s": 5.54,
    "narration": {
     "cue_id": "E38_020",
     "cue_ids": [
@@ -1481,7 +1622,7 @@
       0.1,
       0.4
      ],
-     "out": 6.0,
+     "out": 5.54,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -1495,7 +1636,7 @@
       0.4,
       2.6
      ],
-     "out": 6.0,
+     "out": 5.54,
      "accounts": [
       {
        "label": "CUSTOMERS"
@@ -1511,7 +1652,7 @@
       {
        "from": 0,
        "to": 2,
-       "label": "DEPOSITS OVER",
+       "label": "DEPOSITS, OVER",
        "valueText": "$8B",
        "value": 8,
        "claim": "C06",
@@ -1522,10 +1663,10 @@
    }
   },
   {
-   "shot_id": "E38_21",
-   "start": 130.18,
-   "end": 136.74,
-   "duration_s": 6.56,
+   "shot_id": "E38_25",
+   "start": 131.15,
+   "end": 138.01,
+   "duration_s": 6.86,
    "narration": {
     "cue_id": "E38_021",
     "cue_ids": [
@@ -1541,7 +1682,7 @@
       0.1,
       0.4
      ],
-     "out": 6.56,
+     "out": 6.86,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -1555,7 +1696,7 @@
       0.4,
       2.6
      ],
-     "out": 6.56,
+     "out": 6.86,
      "accounts": [
       {
        "label": "CUSTOMERS"
@@ -1571,7 +1712,7 @@
       {
        "from": 0,
        "to": 2,
-       "label": "DEPOSITS OVER",
+       "label": "DEPOSITS, OVER",
        "valueText": "$8B",
        "value": 8,
        "claim": "C06",
@@ -1591,10 +1732,10 @@
    }
   },
   {
-   "shot_id": "E38_22",
-   "start": 136.74,
-   "end": 145.76,
-   "duration_s": 9.02,
+   "shot_id": "E38_26",
+   "start": 138.01,
+   "end": 146.75,
+   "duration_s": 8.74,
    "narration": {
     "cue_id": "E38_022",
     "cue_ids": [
@@ -1603,14 +1744,14 @@
    },
    "template": "HeroObject",
    "props": {
-    "source": "SEC complaint \u00b7 internal account label",
+    "source": "SEC complaint \u00b7 internal account label fiat@ftx.com",
     "title": {
      "text": "SCREEN BALANCES, ALAMEDA CASH",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 9.02,
+     "out": 8.74,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -1624,7 +1765,7 @@
       0.4,
       5.2
      ],
-     "out": 9.02,
+     "out": 8.74,
      "accounts": [
       {
        "label": "CUSTOMERS"
@@ -1640,7 +1781,7 @@
       {
        "from": 0,
        "to": 2,
-       "label": "DEPOSITS OVER",
+       "label": "DEPOSITS, OVER",
        "valueText": "$8B",
        "value": 8,
        "claim": "C06",
@@ -1678,169 +1819,303 @@
    }
   },
   {
-   "shot_id": "E38_23",
-   "start": 145.76,
-   "end": 151.7,
-   "duration_s": 5.94,
+   "shot_id": "E38_27",
+   "start": 146.75,
+   "end": 152.13,
+   "duration_s": 5.38,
    "narration": {
     "cue_id": "E38_023",
     "cue_ids": [
      "E38_023"
     ]
    },
-   "template": "QuoteCard",
+   "template": "PrimaryArtifactCard",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 6
-    },
-    "quote": {
-     "text": "more than eight billion dollars of customer assets",
-     "zone": "lower",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 5.94,
-     "sync": {
-      "cue": "E38_023",
-      "word": "eight"
-     },
-     "copy": {
-      "role": "quote",
-      "polarity": "neutral",
-      "source_line": "Regulators say that hidden liability grew to more than eight billion dollars of customer assets."
-     }
-    },
-    "attribution": {
-     "text": "REGULATORS \u00b7 HIDDEN LIABILITY",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 5.94,
-     "sync": {
-      "cue": "E38_023",
-      "word": "eight"
-     }
-    }
-   },
-   "asset_id": "btc-wide",
-   "asset": {
-    "file": "btc-wide.jpg"
-   },
-   "credit": "Satheesh Sankaran"
+    "variant": "court_filing",
+    "text": "Alameda's fiat liability to FTX totaled approximately $8 billion",
+    "highlightPhrase": "approximately $8 billion",
+    "highlightColor": "crimson",
+    "highlightStartFrame": 40,
+    "highlightDurationFrames": 90,
+    "court": "CFTC v. Singh",
+    "caseNumber": "1:23-cv-01684",
+    "documentTitle": "Complaint, paragraph 59",
+    "filedDate": "28 Feb 2023",
+    "source": "CFTC complaint, Case 1:23-cv-01684, para 59"
+   }
   },
   {
-   "shot_id": "E38_24",
-   "start": 151.7,
-   "end": 157.1,
-   "duration_s": 5.4,
+   "shot_id": "E38_28",
+   "start": 152.13,
+   "end": 157.97,
+   "duration_s": 5.84,
    "narration": {
     "cue_id": "E38_024",
     "cue_ids": [
      "E38_024"
     ]
    },
-   "template": "QuoteCard",
+   "template": "CodeSpecTerminal",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": 0,
-     "tyTo": 6
-    },
-    "quote": {
-     "text": "an 'allow negative flag'",
-     "zone": "lower",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 5.4,
-     "sync": {
-      "cue": "E38_024",
-      "word": "allow"
-     },
-     "copy": {
-      "role": "quote",
-      "polarity": "neutral",
-      "source_line": "In the code, Alameda's account carried a special setting: an 'allow negative flag'."
+    "kicker": "IN THE CODE",
+    "windowTitle": "CFTC complaint, para 57 (allow negative flag)",
+    "variant": "spec",
+    "language": "spec",
+    "code": "Alameda's account on FTX had a special\ndesignation in the FTX code, labeled\nas an \"allow negative flag,\" which\nallowed Alameda to execute a\ntransaction even if it did not have\nthe assets available in its account\nto do so.",
+    "firstLineNumber": 57,
+    "highlights": [
+     {
+      "line": 59,
+      "fromFrame": 45,
+      "match": "allow negative flag",
+      "tone": "crimson",
+      "annotation": {
+       "label": "THE FLAG",
+       "title": "Trade without assets",
+       "body": "CFTC complaint, paragraph 57"
+      }
      }
-    },
-    "attribution": {
-     "text": "CFTC \u00b7 2023",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 5.4,
-     "sync": {
-      "cue": "E38_024",
-      "word": "allow"
-     }
-    },
-    "excerpt": {
-     "crop": {
-      "x": 0.0899,
-      "y": 0.4444,
-      "w": 0.8203,
-      "h": 0.1481
-     },
-     "highlight": {
-      "x": 0.3782,
-      "y": 0.4436,
-      "w": 0.2152,
-      "h": 0.2048
-     },
-     "aspect": 4.28
-    },
-    "band_none": "document excerpt shown readable with highlighted quoted line (props.excerpt); no DocPage band"
-   },
-   "asset_id": "doc-cftc-allow-negative",
-   "asset": {
-    "file": "doc-cftc-allow-negative.png"
-   },
-   "credit": "CFTC complaint, Case 1:23-cv-01684, filed 2023-02-28"
+    ],
+    "reveal": "lines",
+    "startFrame": 8,
+    "lineRevealFrames": 16,
+    "source": "CFTC complaint, Case 1:23-cv-01684, para 57"
+   }
   },
   {
-   "shot_id": "E38_25",
-   "start": 157.1,
-   "end": 162.34,
-   "duration_s": 5.24,
+   "shot_id": "E38_29",
+   "start": 157.97,
+   "end": 162.87,
+   "duration_s": 4.9,
    "narration": {
     "cue_id": "E38_025",
     "cue_ids": [
      "E38_025"
     ]
    },
+   "template": "FlowNetworkDiagram",
+   "props": {
+    "kicker": "THE FLAG AT WORK",
+    "title": "Trade and withdraw, anyway",
+    "nodes": [
+     {
+      "id": "alameda",
+      "label": "Alameda",
+      "role": "allow negative",
+      "icon": "building",
+      "tone": "crimson"
+     },
+     {
+      "id": "ftx",
+      "label": "FTX",
+      "role": "exchange",
+      "icon": "exchange"
+     },
+     {
+      "id": "customers",
+      "label": "Customers",
+      "role": "their assets",
+      "icon": "people"
+     }
+    ],
+    "edges": [
+     {
+      "from": "alameda",
+      "to": "ftx",
+      "label": "trades, no assets",
+      "tone": "crimson"
+     },
+     {
+      "from": "ftx",
+      "to": "alameda",
+      "label": "withdrawals allowed",
+      "broken": true,
+      "warning": "No sufficient assets required"
+     }
+    ],
+    "startFrame": 10,
+    "stepFrames": 38,
+    "drawFrames": 35,
+    "source": "CFTC complaint, allow negative flag"
+   }
+  },
+  {
+   "shot_id": "E38_30",
+   "start": 162.87,
+   "end": 169.43,
+   "duration_s": 6.56,
+   "narration": {
+    "cue_id": "E38_026",
+    "cue_ids": [
+     "E38_026"
+    ]
+   },
+   "template": "MoneyFlow2",
+   "props": {
+    "flow": {
+     "sources": [
+      {
+       "label": "OVER $8B TAKEN",
+       "value": 8,
+       "valueText": "$8B",
+       "claim": "C06"
+      },
+      {
+       "label": "UNUSED CAPACITY",
+       "value": 57,
+       "valueText": "$57B",
+       "claim": "C09"
+      }
+     ],
+     "target": {
+      "label": "BORROWING LIMIT",
+      "value": 65,
+      "valueText": "$65B",
+      "claim": "C09"
+     },
+     "reveal": [
+      0.1,
+      4.26
+     ],
+     "out": 6.56
+    },
+    "source": "CFTC complaint \u00b7 borrowing limit, $ billions",
+    "caption": {
+     "text": "LIMIT, NOT THE AMOUNT STOLEN",
+     "reveal": [
+      0.4,
+      0.9
+     ],
+     "out": 6.56,
+     "copy": {
+      "role": "caption",
+      "polarity": "negative"
+     }
+    },
+    "title": {
+     "text": "CAPACITY, NOT THEFT \u00b7 $ BILLIONS",
+     "reveal": [
+      3.7,
+      4.0
+     ],
+     "out": 6.56,
+     "sync": {
+      "cue": "E38_026",
+      "word": "That"
+     },
+     "copy": {
+      "role": "headline",
+      "polarity": "negative"
+     }
+    }
+   }
+  },
+  {
+   "shot_id": "E38_31",
+   "start": 169.43,
+   "end": 174.81,
+   "duration_s": 5.38,
+   "narration": {
+    "cue_id": "E38_027",
+    "cue_ids": [
+     "E38_027"
+    ]
+   },
+   "template": "PrimaryArtifactCard",
+   "props": {
+    "variant": "court_filing",
+    "text": "Alameda was exempt from this\u2014it could not be liquidated on FTX under any condition.",
+    "highlightPhrase": "could not be liquidated",
+    "highlightColor": "crimson",
+    "highlightStartFrame": 40,
+    "highlightDurationFrames": 90,
+    "court": "CFTC v. Singh",
+    "caseNumber": "1:23-cv-01684",
+    "documentTitle": "Complaint, paragraphs 55-56",
+    "filedDate": "28 Feb 2023",
+    "source": "CFTC complaint, Case 1:23-cv-01684, paras 55-56"
+   }
+  },
+  {
+   "shot_id": "E38_32",
+   "start": 174.81,
+   "end": 180.79,
+   "duration_s": 5.98,
+   "narration": {
+    "cue_id": "E38_028",
+    "cue_ids": [
+     "E38_028"
+    ]
+   },
+   "template": "FlowNetworkDiagram",
+   "props": {
+    "kicker": "HOUSE CREDIT",
+    "title": "Playing with house credit",
+    "nodes": [
+     {
+      "id": "customers",
+      "label": "Other customers",
+      "role": "no privileges",
+      "icon": "people"
+     },
+     {
+      "id": "alameda",
+      "label": "Alameda",
+      "role": "casino sister firm",
+      "icon": "building",
+      "tone": "crimson"
+     },
+     {
+      "id": "ftx",
+      "label": "FTX",
+      "role": "house credit",
+      "icon": "bank"
+     }
+    ],
+    "edges": [
+     {
+      "from": "ftx",
+      "to": "alameda",
+      "label": "house credit"
+     },
+     {
+      "from": "customers",
+      "to": "ftx",
+      "label": "no privileges",
+      "broken": true,
+      "warning": "Only Alameda had the exemption"
+     }
+    ],
+    "startFrame": 10,
+    "stepFrames": 54,
+    "drawFrames": 35,
+    "source": "SEC complaint; CFTC complaint"
+   }
+  },
+  {
+   "shot_id": "E38_33",
+   "start": 180.79,
+   "end": 187.29,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_id": "E38_029",
+    "cue_ids": [
+     "E38_029"
+    ]
+   },
    "template": "HeroObject",
    "props": {
-    "source": "CFTC complaint \u00b7 allow negative flag in use",
+    "source": "CFTC complaint \u00b7 Alameda fiat liability, mid-2022",
     "title": {
-     "text": "TRADE WITHOUT ASSETS",
+     "text": "OWED ABOUT $8 BILLION",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 5.24,
+     "out": 6.5,
      "copy": {
       "role": "headline",
-      "polarity": "negative"
+      "polarity": "neutral"
      }
     },
     "chart": {
@@ -1851,7 +2126,7 @@
       0.4,
       2.6
      ],
-     "out": 5.24,
+     "out": 6.5,
      "accounts": [
       {
        "label": "CUSTOMERS"
@@ -1867,7 +2142,7 @@
       {
        "from": 0,
        "to": 2,
-       "label": "DEPOSITS OVER",
+       "label": "DEPOSITS, OVER",
        "valueText": "$8B",
        "value": 8,
        "claim": "C06",
@@ -1903,10 +2178,10 @@
       {
        "from": 2,
        "to": 1,
-       "label": "BORROWING LIMIT",
-       "valueText": "$65B",
-       "value": 65,
-       "claim": "C09",
+       "label": "OWED TO FTX",
+       "valueText": "$8B",
+       "value": 8,
+       "claim": "C10",
        "at": 1.4
       }
      ]
@@ -1914,245 +2189,36 @@
    }
   },
   {
-   "shot_id": "E38_26",
-   "start": 162.34,
-   "end": 168.9,
-   "duration_s": 6.56,
+   "shot_id": "E38_34",
+   "start": 187.29,
+   "end": 191.32,
+   "duration_s": 4.03,
    "narration": {
-    "cue_id": "E38_026",
+    "cue_id": "E38_030",
     "cue_ids": [
-     "E38_026"
+     "E38_030"
     ]
    },
-   "template": "AreaCompare",
+   "template": "PrimaryArtifactCard",
    "props": {
-    "chart": {
-     "before": {
-      "label": "LIMIT: OVER $60B",
-      "value": 65,
-      "valueText": "$65B",
-      "claim": "C09"
-     },
-     "after": {
-      "label": "CUSTOMER FUNDS TAKEN",
-      "value": 8,
-      "valueText": "$8B",
-      "claim": "C06"
-     },
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 6.56
-    },
-    "source": "CFTC complaint \u00b7 more than $8B taken \u00b7 $ billions",
-    "title": {
-     "text": "CAPACITY, NOT THEFT \u00b7 $ BILLIONS",
-     "reveal": [
-      2.6,
-      2.9
-     ],
-     "out": 6.56,
-     "sync": {
-      "cue": "E38_026",
-      "word": "sixty-five"
-     },
-     "copy": {
-      "role": "headline",
-      "polarity": "negative"
-     }
-    }
+    "variant": "court_filing",
+    "text": "a staggering amount that exceeded FTX total lifetime revenue",
+    "highlightPhrase": "exceeded FTX total lifetime revenue",
+    "highlightColor": "crimson",
+    "highlightStartFrame": 30,
+    "highlightDurationFrames": 75,
+    "court": "CFTC v. Singh",
+    "caseNumber": "1:23-cv-01684",
+    "documentTitle": "Complaint, paragraph 59",
+    "filedDate": "28 Feb 2023",
+    "source": "CFTC complaint, Case 1:23-cv-01684, para 59"
    }
   },
   {
-   "shot_id": "E38_27",
-   "start": 168.9,
-   "end": 174.54,
-   "duration_s": 5.64,
-   "narration": {
-    "cue_id": "E38_027",
-    "cue_ids": [
-     "E38_027"
-    ]
-   },
-   "template": "QuoteCard",
-   "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 6
-    },
-    "quote": {
-     "text": "exempt from the automatic liquidation",
-     "zone": "lower",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 5.64,
-     "sync": {
-      "cue": "E38_027",
-      "word": "exempt"
-     },
-     "copy": {
-      "role": "quote",
-      "polarity": "neutral",
-      "source_line": "Alameda was also exempt from the automatic liquidation that would have stopped an ordinary customer."
-     }
-    },
-    "attribution": {
-     "text": "CFTC \u00b7 2023",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 5.64,
-     "sync": {
-      "cue": "E38_027",
-      "word": "exempt"
-     }
-    },
-    "excerpt": {
-     "crop": {
-      "x": 0.0899,
-      "y": 0.2083,
-      "w": 0.8203,
-      "h": 0.1481
-     },
-     "highlight": {
-      "x": 0.43,
-      "y": 0.4436,
-      "w": 0.42,
-      "h": 0.2048
-     },
-     "aspect": 4.28
-    },
-    "band_none": "document excerpt shown readable with highlighted quoted line (props.excerpt); no DocPage band"
-   },
-   "asset_id": "doc-cftc-exempt",
-   "asset": {
-    "file": "doc-cftc-exempt.png"
-   },
-   "credit": "CFTC complaint, Case 1:23-cv-01684, filed 2023-02-28"
-  },
-  {
-   "shot_id": "E38_28",
-   "start": 174.54,
-   "end": 180.24,
-   "duration_s": 5.7,
-   "narration": {
-    "cue_id": "E38_028",
-    "cue_ids": [
-     "E38_028"
-    ]
-   },
-   "template": "AreaCompare",
-   "props": {
-    "chart": {
-     "before": {
-      "label": "ALAMEDA PRIVILEGES",
-      "value": 1,
-      "valueText": "1",
-      "claim": "C09"
-     },
-     "after": {
-      "label": "HOUSE CREDIT ACCESS",
-      "value": 1,
-      "valueText": "1",
-      "claim": "C09"
-     },
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 5.7
-    },
-    "source": "CFTC complaint \u00b7 firms with Alameda privileges",
-    "title": {
-     "text": "HOUSE CREDIT \u00b7 FIRMS",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 5.7,
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
-     }
-    }
-   }
-  },
-  {
-   "shot_id": "E38_29",
-   "start": 180.24,
-   "end": 187.22,
-   "duration_s": 6.98,
-   "narration": {
-    "cue_id": "E38_029",
-    "cue_ids": [
-     "E38_029"
-    ]
-   },
-   "template": "WaterfallChart2",
-   "props": {
-    "chart": {
-     "start": {
-      "label": "START",
-      "value": 0,
-      "valueText": "$0B",
-      "claim": "C10"
-     },
-     "steps": [
-      {
-       "label": "OWED TO FTX",
-       "value": 8,
-       "valueText": "~$8B",
-       "claim": "C10"
-      }
-     ],
-     "total": {
-      "label": "LIABILITY",
-      "value": 8,
-      "valueText": "~$8B",
-      "claim": "C10"
-     },
-     "reveal": [
-      0.1,
-      4.5
-     ],
-     "out": 6.98
-    },
-    "source": "CFTC complaint \u00b7 Alameda fiat liability",
-    "title": {
-     "text": "OWED BY MID-2022 \u00b7 $ BILLIONS",
-     "reveal": [
-      3.2,
-      3.5
-     ],
-     "out": 6.98,
-     "sync": {
-      "cue": "E38_029",
-      "word": "FTX"
-     },
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
-     }
-    }
-   }
-  },
-  {
-   "shot_id": "E38_30",
-   "start": 187.22,
-   "end": 192.98,
-   "duration_s": 5.76,
+   "shot_id": "E38_35",
+   "start": 191.32,
+   "end": 193.49,
+   "duration_s": 2.17,
    "narration": {
     "cue_id": "E38_030",
     "cue_ids": [
@@ -2162,12 +2228,12 @@
    "template": "NumberCard2",
    "props": {
     "caption": {
-     "text": "EXCEEDED LIFETIME REVENUE",
+     "text": "CFTC COMPLAINT FIGURE",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 5.76,
+     "out": 2.17,
      "copy": {
       "role": "caption",
       "polarity": "neutral"
@@ -2177,22 +2243,22 @@
      "text": "$8B",
      "claim": "C10",
      "reveal": [
-      0.14,
-      0.34
+      0.31,
+      0.51
      ],
-     "out": 5.76,
+     "out": 2.17,
      "sync": {
       "cue": "E38_030",
-      "word": "exceeded"
+      "word": "CFTC"
      }
     },
     "label": {
-     "text": "EXCEEDED LIFETIME REVENUE",
+     "text": "CFTC COMPLAINT FIGURE",
      "reveal": [
-      0.14,
-      0.19
+      0.31,
+      0.36
      ],
-     "out": 5.76,
+     "out": 2.17,
      "copy": {
       "role": "label",
       "polarity": "neutral"
@@ -2203,84 +2269,102 @@
      "y": 0.38
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 6
     }
    }
   },
   {
-   "shot_id": "E38_31",
-   "start": 192.98,
-   "end": 198.36,
-   "duration_s": 5.38,
+   "shot_id": "E38_36",
+   "start": 193.49,
+   "end": 198.73,
+   "duration_s": 5.24,
    "narration": {
     "cue_id": "E38_031",
     "cue_ids": [
      "E38_031"
     ]
    },
-   "template": "NumberCard2",
+   "template": "FlowNetworkDiagram",
    "props": {
-    "caption": {
-     "text": "LIABILITY MOVED, UNRELATED NAME",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 5.38,
-     "copy": {
-      "role": "caption",
-      "polarity": "neutral"
+    "kicker": "CONCEALMENT",
+    "title": "The liability moved",
+    "nodes": [
+     {
+      "id": "alameda",
+      "label": "Alameda liability",
+      "role": "about $8B",
+      "icon": "building",
+      "tone": "crimson"
+     },
+     {
+      "id": "account",
+      "label": "Unrelated account",
+      "role": "moved 2022",
+      "icon": "document"
+     },
+     {
+      "id": "books",
+      "label": "FTX ledgers",
+      "role": "no longer apparent",
+      "icon": "bank"
      }
-    },
-    "value": {
-     "text": "$8B",
-     "claim": "C07",
-     "reveal": [
-      2.12,
-      2.32
-     ],
-     "out": 5.38,
-     "sync": {
-      "cue": "E38_031",
-      "word": "moved"
+    ],
+    "edges": [
+     {
+      "from": "alameda",
+      "to": "account",
+      "label": "reallocated"
+     },
+     {
+      "from": "account",
+      "to": "books",
+      "label": "hidden",
+      "broken": true,
+      "warning": "Concealment, avoiding interest"
      }
-    },
-    "label": {
-     "text": "LIABILITY MOVED, UNRELATED NAME",
-     "reveal": [
-      2.12,
-      2.17
-     ],
-     "out": 5.38,
-     "copy": {
-      "role": "label",
-      "polarity": "neutral"
-     }
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.38
-    },
-    "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 6
-    }
+    ],
+    "startFrame": 10,
+    "stepFrames": 43,
+    "drawFrames": 35,
+    "source": "CFTC complaint, liability reallocated"
    }
   },
   {
-   "shot_id": "E38_32",
-   "start": 198.36,
-   "end": 205.92,
-   "duration_s": 7.56,
+   "shot_id": "E38_37",
+   "start": 198.73,
+   "end": 203.14,
+   "duration_s": 4.41,
+   "narration": {
+    "cue_id": "E38_032",
+    "cue_ids": [
+     "E38_032"
+    ]
+   },
+   "template": "PrimaryArtifactCard",
+   "props": {
+    "variant": "court_filing",
+    "text": "Bankman-Fried would later refer to as \"our Korean friend's account\"",
+    "highlightPhrase": "our Korean friend's account",
+    "highlightColor": "crimson",
+    "highlightStartFrame": 33,
+    "highlightDurationFrames": 84,
+    "court": "CFTC v. Singh",
+    "caseNumber": "1:23-cv-01684",
+    "documentTitle": "Complaint, paragraph 61",
+    "filedDate": "28 Feb 2023",
+    "source": "CFTC complaint, Case 1:23-cv-01684, para 61"
+   }
+  },
+  {
+   "shot_id": "E38_38",
+   "start": 203.14,
+   "end": 206.75,
+   "duration_s": 3.61,
    "narration": {
     "cue_id": "E38_032",
     "cue_ids": [
@@ -2291,7 +2375,148 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.35
+     "y": 0.3
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 1.2,
+       "scale": 1.14,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 2.41,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 3.51,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
+    "quote": {
+     "text": "The point was concealment, and avoiding interest.",
+     "zone": "lower",
+     "reveal": [
+      0.39,
+      0.79
+     ],
+     "out": 3.61,
+     "sync": {
+      "cue": "E38_032",
+      "word": "point"
+     },
+     "copy": {
+      "role": "headline",
+      "polarity": "neutral",
+      "source_line": "Bankman-Fried called it 'our Korean friend's account', the CFTC alleged. The point was concealment, and avoiding interest."
+     }
+    },
+    "attribution": {
+     "text": "CFTC COMPLAINT \u00b7 PARAGRAPH 61",
+     "reveal": [
+      0.39,
+      0.79
+     ],
+     "out": 3.61,
+     "sync": {
+      "cue": "E38_032",
+      "word": "point"
+     }
+    }
+   }
+  },
+  {
+   "shot_id": "E38_39",
+   "start": 206.75,
+   "end": 211.0,
+   "duration_s": 4.25,
+   "narration": {
+    "cue_id": "E38_033",
+    "cue_ids": [
+     "E38_033"
+    ]
+   },
+   "template": "FlowNetworkDiagram",
+   "props": {
+    "kicker": "THE PITCH",
+    "title": "What investors were told",
+    "nodes": [
+     {
+      "id": "ftx",
+      "label": "FTX",
+      "role": "the pitch",
+      "icon": "exchange"
+     },
+     {
+      "id": "investors",
+      "label": "Investors",
+      "role": "allegedly told",
+      "icon": "people"
+     },
+     {
+      "id": "alameda",
+      "label": "Alameda",
+      "role": "privileges hidden",
+      "icon": "building",
+      "tone": "crimson"
+     }
+    ],
+    "edges": [
+     {
+      "from": "ftx",
+      "to": "investors",
+      "label": "no special privileges"
+     },
+     {
+      "from": "alameda",
+      "to": "ftx",
+      "label": "privileges in code",
+      "broken": true,
+      "warning": "Contradicted by the code"
+     }
+    ],
+    "startFrame": 10,
+    "stepFrames": 28,
+    "drawFrames": 35,
+    "source": "SEC complaint, investor representations"
+   }
+  },
+  {
+   "shot_id": "E38_40",
+   "start": 211.0,
+   "end": 213.29,
+   "duration_s": 2.29,
+   "narration": {
+    "cue_id": "E38_033",
+    "cue_ids": [
+     "E38_033"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2301,214 +2526,127 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "quote": {
-     "text": "'our Korean friend's account'",
-     "zone": "lower",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 7.56,
-     "sync": {
-      "cue": "E38_032",
-      "word": "Korean"
-     },
-     "copy": {
-      "role": "quote",
-      "polarity": "neutral",
-      "source_line": "The CFTC called it 'our Korean friend's account'. The point was concealment, and avoiding interest."
-     }
-    },
-    "attribution": {
-     "text": "LABEL BY SBF \u00b7 CFTC",
-     "reveal": [
-      4.66,
-      5.06
-     ],
-     "out": 7.56,
-     "sync": {
-      "cue": "E38_032",
-      "word": "concealment"
-     }
-    },
-    "excerpt": {
-     "crop": {
-      "x": 0.0899,
-      "y": 0.4792,
-      "w": 0.8203,
-      "h": 0.1481
-     },
-     "highlight": {
-      "x": 0.4152,
-      "y": 0.4436,
-      "w": 0.295,
-      "h": 0.2048
-     },
-     "aspect": 4.28
-    },
-    "band_none": "document excerpt shown readable with highlighted quoted line (props.excerpt); no DocPage band"
-   },
-   "asset_id": "doc-cftc-korean-friend",
-   "asset": {
-    "file": "doc-cftc-korean-friend.png"
-   },
-   "credit": "CFTC complaint, Case 1:23-cv-01684, filed 2023-02-28"
-  },
-  {
-   "shot_id": "E38_33",
-   "start": 205.92,
-   "end": 212.46,
-   "duration_s": 6.54,
-   "narration": {
-    "cue_id": "E38_033",
-    "cue_ids": [
-     "E38_033"
-    ]
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "WHAT INVESTORS WERE TOLD",
-     "groups": [
-      {
-       "text": "WHAT INVESTORS WERE TOLD",
-       "at": 0.35
-      }
-     ],
-     "zone": "center",
+    "card": {
+     "title": "INVESTORS WERE TOLD",
+     "subline": "FTX ARENA, MIAMI \u00b7 2022",
      "reveal": [
       0.05,
-      0.5
+      0.3
      ],
-     "out": 6.54,
-     "headline": true,
+     "out": 2.29,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
      }
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
-     "tyFrom": 0,
-     "tyTo": 6
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE PITCH",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
+    "camera_path": {
+     "keys": [
       {
-       "text": "INVESTORS",
-       "sub": "THE PITCH",
-       "icon": "bank"
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
       },
       {
-       "text": "ALLEGEDLY TOLD",
-       "sub": "REGULATORS SAY",
-       "icon": "bank"
+       "at": 0.76,
+       "scale": 1.16,
+       "x": 1.5,
+       "y": -1
       },
       {
-       "text": "NO PRIVILEGES",
-       "sub": "FOR ALAMEDA",
-       "icon": "bank"
+       "at": 1.53,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 2.19,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
       }
-     ],
-     "steps": [
-      0.05,
-      0.977,
-      3.237
-     ],
-     "step_anchors": [
-      {
-       "cue": "E38_033",
-       "word": "Investors",
-       "onset_s": 0.05
-      },
-      {
-       "cue": "E38_033",
-       "word": "allegedly",
-       "onset_s": 0.977
-      },
-      {
-       "cue": "E38_033",
-       "word": "privileges",
-       "onset_s": 3.237
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 0.977
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 3.237
-      }
-     ],
-     "out": 6.54
+     ]
     }
+   },
+   "asset_id": "heat-court",
+   "asset": {
+    "file": "heat-court.jpg"
+   },
+   "credit": "Gatorfan252525",
+   "asset_sync": {
+    "cue": "E38_033",
+    "words": "privileges"
    }
   },
   {
-   "shot_id": "E38_34",
-   "start": 212.46,
-   "end": 219.18,
-   "duration_s": 6.72,
+   "shot_id": "E38_41",
+   "start": 213.29,
+   "end": 217.71,
+   "duration_s": 4.42,
    "narration": {
     "cue_id": "E38_034",
     "cue_ids": [
      "E38_034"
     ]
    },
-   "template": "NumberCard2",
+   "template": "FlowNetworkDiagram",
    "props": {
-    "caption": {
-     "text": "FINANCIALS SHOWN, CREDIT OMITTED",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 6.72,
-     "copy": {
-      "role": "caption",
-      "polarity": "negative"
+    "kicker": "THE FINANCIALS",
+    "title": "Shown to investors, incomplete",
+    "nodes": [
+     {
+      "id": "financials",
+      "label": "Audited financials",
+      "role": "shown",
+      "icon": "document"
+     },
+     {
+      "id": "investors",
+      "label": "Investors",
+      "role": "relied on them",
+      "icon": "people"
+     },
+     {
+      "id": "credit",
+      "label": "Credit line",
+      "role": "undocumented",
+      "icon": "coins",
+      "tone": "crimson"
      }
-    },
-    "value": {
-     "text": "1",
-     "claim": "C40",
-     "reveal": [
-      1.76,
-      1.96
-     ],
-     "out": 6.72,
-     "sync": {
-      "cue": "E38_034",
-      "word": "omitted"
+    ],
+    "edges": [
+     {
+      "from": "financials",
+      "to": "investors",
+      "label": "presented"
+     },
+     {
+      "from": "credit",
+      "to": "financials",
+      "label": "omitted entirely",
+      "broken": true,
+      "warning": "Alameda credit line omitted"
      }
-    },
-    "label": {
-     "text": "FINANCIALS SHOWN, CREDIT OMITTED",
-     "reveal": [
-      1.76,
-      1.81
-     ],
-     "out": 6.72,
-     "copy": {
-      "role": "label",
-      "polarity": "negative"
-     }
-    },
+    ],
+    "startFrame": 10,
+    "stepFrames": 31,
+    "drawFrames": 35,
+    "source": "SEC complaint, audited financials"
+   }
+  },
+  {
+   "shot_id": "E38_42",
+   "start": 217.71,
+   "end": 220.09,
+   "duration_s": 2.38,
+   "narration": {
+    "cue_id": "E38_034",
+    "cue_ids": [
+     "E38_034"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
     "focal": {
      "x": 0.5,
      "y": 0.38
@@ -2520,14 +2658,64 @@
      "txTo": -4,
      "tyFrom": 0,
      "tyTo": 6
+    },
+    "card": {
+     "title": "THE CREDIT LINE WAS OMITTED",
+     "subline": "SEC HEADQUARTERS, WASHINGTON",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 2.38,
+     "copy": {
+      "role": "headline",
+      "polarity": "negative"
+     }
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 0.79,
+       "scale": 1.16,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 1.59,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 2.28,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
     }
+   },
+   "asset_id": "sec-hq",
+   "asset": {
+    "file": "sec-hq.jpg"
+   },
+   "credit": "AgnosticPreachersKid",
+   "asset_sync": {
+    "cue": "E38_034",
+    "words": "omitted"
    }
   },
   {
-   "shot_id": "E38_35",
-   "start": 219.18,
-   "end": 225.4,
-   "duration_s": 6.22,
+   "shot_id": "E38_43",
+   "start": 220.09,
+   "end": 226.17,
+   "duration_s": 6.08,
    "narration": {
     "cue_id": "E38_035",
     "cue_ids": [
@@ -2557,35 +2745,35 @@
       {
        "from": "2022-06",
        "to": "2022-07",
-       "label": "BALANCE SHEET DATED",
+       "label": "30 JUN \u00b7 BALANCE SHEET DATED",
        "cue": "E38_035",
        "anchor": "balance sheet dated",
-       "anchor_onset_s": 3.957,
+       "anchor_onset_s": 3.762,
        "sync": {
         "cue": "E38_035",
         "word": "balance sheet dated",
-        "onset_s": 3.957
+        "onset_s": 3.762
        },
        "reveal": [
-        3.957,
-        5.72
+        3.762,
+        5.58
        ]
       },
       {
        "from": "2022-11",
        "to": "2022-12",
-       "label": "COINDESK REPORTED",
+       "label": "2 NOV \u00b7 COINDESK REPORTED",
        "cue": "E38_035",
        "anchor": "CoinDesk reported",
-       "anchor_onset_s": 2.197,
+       "anchor_onset_s": 1.982,
        "sync": {
         "cue": "E38_035",
         "word": "CoinDesk reported",
-        "onset_s": 2.197
+        "onset_s": 1.982
        },
        "reveal": [
-        2.197,
-        4.6
+        1.982,
+        4.38
        ]
       }
      ],
@@ -2593,16 +2781,16 @@
       0.1,
       3.0
      ],
-     "out": 6.22
+     "out": 6.08
     },
-    "source": "CoinDesk report \u00b7 CFTC complaint",
+    "source": "CoinDesk report, 2 Nov 2022 \u00b7 balance sheet 30 Jun 2022",
     "title": {
-     "text": "THE LEAK",
+     "text": "THE LEAK \u00b7 2022",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 6.22,
+     "out": 6.08,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -2611,36 +2799,44 @@
    }
   },
   {
-   "shot_id": "E38_36",
-   "start": 225.4,
-   "end": 231.12,
-   "duration_s": 5.72,
+   "shot_id": "E38_44",
+   "start": 226.17,
+   "end": 231.94,
+   "duration_s": 5.77,
    "narration": {
     "cue_id": "E38_036",
     "cue_ids": [
      "E38_036"
     ]
    },
-   "template": "AreaCompare",
+   "template": "WaterfallChart2",
    "props": {
     "chart": {
-     "before": {
+     "start": {
       "label": "ASSETS",
       "value": 14.6,
       "valueText": "$14.6B",
       "claim": "C13"
      },
-     "after": {
-      "label": "LIABILITIES",
+     "steps": [
+      {
+       "label": "LIABILITIES",
+       "value": -6.6,
+       "valueText": "-$6.6B",
+       "claim": "C13"
+      }
+     ],
+     "total": {
+      "label": "NET SHOWN",
       "value": 8,
-      "valueText": "$8B",
+      "valueText": "$8.0B",
       "claim": "C13"
      },
      "reveal": [
       0.1,
-      0.8
+      3.47
      ],
-     "out": 5.72
+     "out": 5.77
     },
     "source": "Alameda, 30 June 2022 \u00b7 $ billions, reported leak",
     "title": {
@@ -2649,7 +2845,7 @@
       0.1,
       0.4
      ],
-     "out": 5.72,
+     "out": 5.77,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -2658,74 +2854,69 @@
    }
   },
   {
-   "shot_id": "E38_37",
-   "start": 231.12,
-   "end": 237.91,
-   "duration_s": 6.79,
+   "shot_id": "E38_45",
+   "start": 231.94,
+   "end": 238.62,
+   "duration_s": 6.68,
    "narration": {
     "cue_id": "E38_037",
     "cue_ids": [
      "E38_037"
     ]
    },
-   "template": "NumberCard2",
+   "template": "WaterfallChart2",
    "props": {
-    "caption": {
-     "text": "TOKEN EXPOSURE \u00b7 FTT",
+    "chart": {
+     "start": {
+      "label": "ASSETS",
+      "value": 14.6,
+      "valueText": "$14.6B",
+      "claim": "C13"
+     },
+     "steps": [
+      {
+       "label": "FTT EXPOSURE",
+       "value": -5.8,
+       "valueText": "-$5.8B",
+       "claim": "C13"
+      }
+     ],
+     "total": {
+      "label": "OTHER ASSETS",
+      "value": 8.8,
+      "valueText": "$8.8B",
+      "claim": "C13"
+     },
      "reveal": [
       0.1,
-      0.4
+      4.38
      ],
-     "out": 6.79,
-     "copy": {
-      "role": "caption",
-      "polarity": "neutral"
-     }
+     "out": 6.68
     },
-    "value": {
-     "text": "$5.8B",
-     "claim": "C13",
+    "source": "Leaked balance sheet \u00b7 $ billions, own token",
+    "title": {
+     "text": "FTT INSIDE THE ASSETS \u00b7 $ BILLIONS",
      "reveal": [
-      2.98,
-      3.18
+      3.0,
+      3.3
      ],
-     "out": 6.79,
+     "out": 6.68,
      "sync": {
       "cue": "E38_037",
-      "word": "token"
-     }
-    },
-    "label": {
-     "text": "TOKEN EXPOSURE \u00b7 FTT",
-     "reveal": [
-      2.98,
-      3.03
-     ],
-     "out": 6.79,
+      "word": "token:"
+     },
      "copy": {
-      "role": "label",
+      "role": "headline",
       "polarity": "neutral"
      }
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.38
-    },
-    "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 6
     }
    }
   },
   {
-   "shot_id": "E38_38",
-   "start": 237.91,
-   "end": 243.88,
-   "duration_s": 5.97,
+   "shot_id": "E38_46",
+   "start": 238.62,
+   "end": 245.78,
+   "duration_s": 7.16,
    "narration": {
     "cue_id": "E38_038",
     "cue_ids": [
@@ -2746,17 +2937,45 @@
      "tyFrom": 0,
      "tyTo": 6
     },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 2.39,
+       "scale": 1.14,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 4.77,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 7.06,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
     "quote": {
      "text": "Binance chief Changpeng Zhao announced he would liquidate his remaining FTT.",
      "zone": "lower",
      "reveal": [
-      0.4,
-      0.8
+      0.35,
+      0.75
      ],
-     "out": 5.97,
+     "out": 7.16,
      "sync": {
       "cue": "E38_038",
-      "word": "liquidate"
+      "word": "On"
      },
      "copy": {
       "role": "headline",
@@ -2767,22 +2986,22 @@
     "attribution": {
      "text": "BINANCE CHIEF \u00b7 6 NOV 2022",
      "reveal": [
-      0.4,
-      0.8
+      0.35,
+      0.75
      ],
-     "out": 5.97,
+     "out": 7.16,
      "sync": {
       "cue": "E38_038",
-      "word": "liquidate"
+      "word": "On"
      }
     }
    }
   },
   {
-   "shot_id": "E38_39",
-   "start": 243.88,
-   "end": 249.0,
-   "duration_s": 5.12,
+   "shot_id": "E38_47",
+   "start": 245.78,
+   "end": 250.8,
+   "duration_s": 5.02,
    "narration": {
     "cue_id": "E38_039",
     "cue_ids": [
@@ -2809,14 +3028,14 @@
      "total": {
       "label": "CLAIMED",
       "value": 24.6,
-      "valueText": "$24.6B",
+      "valueText": ">$24.6B",
       "claim": "C13"
      },
      "reveal": [
       0.1,
-      2.82
+      2.72
      ],
-     "out": 5.12
+     "out": 5.02
     },
     "source": "Leaked balance sheet plus Ellison claim \u00b7 $ billions",
     "title": {
@@ -2825,7 +3044,7 @@
       0.1,
       0.4
      ],
-     "out": 5.12,
+     "out": 5.02,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -2834,92 +3053,39 @@
    }
   },
   {
-   "shot_id": "E38_40",
-   "start": 249.0,
-   "end": 254.53,
-   "duration_s": 5.53,
+   "shot_id": "E38_48",
+   "start": 250.8,
+   "end": 254.91,
+   "duration_s": 4.11,
    "narration": {
     "cue_id": "E38_040",
     "cue_ids": [
      "E38_040"
     ]
    },
-   "template": "QuoteCard",
+   "template": "PrimaryArtifactCard",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -4,
-     "txTo": 4,
-     "tyFrom": 0,
-     "tyTo": 6
-    },
-    "quote": {
-     "text": "'FTX is fine. Assets are fine.'",
-     "zone": "lower",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 5.53,
-     "sync": {
-      "cue": "E38_040",
-      "word": "fine"
-     },
-     "copy": {
-      "role": "quote",
-      "polarity": "positive",
-      "source_line": "On November seventh, Bankman-Fried tweeted: 'FTX is fine. Assets are fine.'"
-     }
-    },
-    "attribution": {
-     "text": "SBF TWEET \u00b7 7 NOV 2022",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 5.53,
-     "sync": {
-      "cue": "E38_040",
-      "word": "fine"
-     }
-    },
-    "excerpt": {
-     "crop": {
-      "x": 0.0899,
-      "y": 0.3019,
-      "w": 0.8203,
-      "h": 0.1119
-     },
-     "highlight": {
-      "x": 0.1917,
-      "y": 0.4515,
-      "w": 0.0955,
-      "h": 0.2257
-     },
-     "aspect": 5.67
-    },
-    "band_none": "document excerpt shown readable with highlighted quoted line (props.excerpt); no DocPage band"
-   },
-   "asset_id": "doc-cftc-ftx-fine",
-   "asset": {
-    "file": "doc-cftc-ftx-fine.png"
-   },
-   "credit": "Tweet 7 Nov 2022, reproduced in CFTC complaint"
+    "variant": "tweet",
+    "text": "FTX is fine. Assets are fine.",
+    "highlightPhrase": "Assets are fine",
+    "highlightColor": "crimson",
+    "highlightStartFrame": 30,
+    "highlightDurationFrames": 78,
+    "authorName": "Sam Bankman-Fried",
+    "authorHandle": "@SBF_FTX",
+    "timestamp": "7 Nov 2022",
+    "source": "SBF tweet, 7 Nov 2022, in CFTC complaint"
+   }
   },
   {
-   "shot_id": "E38_41",
-   "start": 254.53,
-   "end": 260.98,
-   "duration_s": 6.45,
+   "shot_id": "E38_49",
+   "start": 254.91,
+   "end": 258.28,
+   "duration_s": 3.37,
    "narration": {
-    "cue_id": "E38_041",
+    "cue_id": "E38_040",
     "cue_ids": [
-     "E38_041"
+     "E38_040"
     ]
    },
    "template": "PhotoCard",
@@ -2937,13 +3103,95 @@
      "tyTo": 6
     },
     "card": {
-     "title": "REASSURANCE OUTSIDE",
-     "subline": "SAM BANKMAN-FRIED \u00b7 PHOTO 2021",
+     "title": "ASSETS ARE FINE",
+     "subline": "NASSAU, BAHAMAS \u00b7 7 NOV 2022",
      "reveal": [
       0.85,
       1.15
      ],
-     "out": 6.45,
+     "out": 3.37,
+     "copy": {
+      "role": "headline",
+      "polarity": "positive"
+     }
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 1.12,
+       "scale": 1.16,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 2.25,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 3.27,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "nassau-yachts",
+   "asset": {
+    "file": "nassau-yachts.jpg"
+   },
+   "credit": "Larry D. Moore",
+   "asset_sync": {
+    "cue": "E38_040",
+    "words": "Assets are fine"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E38_50",
+   "start": 258.28,
+   "end": 265.58,
+   "duration_s": 7.3,
+   "narration": {
+    "cue_id": "E38_041",
+    "cue_ids": [
+     "E38_041"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "REASSURANCE, THEN SCRUTINY",
+     "subline": "SEC HEADQUARTERS, WASHINGTON",
+     "reveal": [
+      0.05,
+      0.3
+     ],
+     "out": 7.3,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -2958,19 +3206,19 @@
        "y": 0
       },
       {
-       "at": 2.15,
+       "at": 2.43,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 4.3,
+       "at": 4.87,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 6.35,
+       "at": 7.2,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -2978,26 +3226,21 @@
      ]
     }
    },
-   "asset_id": "sbf-shirt",
+   "asset_id": "sec-pillars",
    "asset": {
-    "file": "sbf-shirt.jpg"
+    "file": "sec-pillars.jpg"
    },
-   "credit": "Cointelegraph",
+   "credit": "AgnosticPreachersKid",
    "asset_sync": {
     "cue": "E38_041",
     "words": "heard reassurance"
-   },
-   "transition_in": {
-    "kind": "wipe",
-    "dur_s": 0.6,
-    "dir": "left"
    }
   },
   {
-   "shot_id": "E38_42",
-   "start": 260.98,
-   "end": 271.92,
-   "duration_s": 10.94,
+   "shot_id": "E38_51",
+   "start": 265.58,
+   "end": 277.6,
+   "duration_s": 12.02,
    "narration": {
     "cue_id": "E38_042",
     "cue_ids": [
@@ -3012,10 +3255,10 @@
      "y": 0.38
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 6
     },
@@ -3028,52 +3271,35 @@
       {
        "from": "2022-11",
        "to": "2022-12",
-       "label": "SIGNED NON-BINDING",
+       "label": "8 NOV \u00b7 SIGNED NON-BINDING",
        "cue": "E38_042",
        "anchor": "signed a non-binding",
-       "anchor_onset_s": 1.435,
+       "anchor_onset_s": 1.617,
        "sync": {
         "cue": "E38_042",
         "word": "signed a non-binding",
-        "onset_s": 1.435
+        "onset_s": 1.617
        },
        "reveal": [
-        1.435,
-        3.83
+        1.617,
+        4.02
        ]
       },
       {
        "from": "2022-11",
        "to": "2022-12",
-       "label": "WALKED AWAY",
+       "label": "9 NOV \u00b7 WALKED AWAY",
        "cue": "E38_043",
        "anchor": "walked away after due diligence",
-       "anchor_onset_s": 6.275,
+       "anchor_onset_s": 6.877,
        "sync": {
         "cue": "E38_043",
         "word": "walked away after due diligence",
-        "onset_s": 6.275
+        "onset_s": 6.877
        },
        "reveal": [
-        6.275,
-        8.68
-       ]
-      },
-      {
-       "from": "2022-11",
-       "to": "2022-12",
-       "label": "MISHANDLED FUNDS",
-       "cue": "E38_043",
-       "anchor": "mishandled customer funds",
-       "anchor_onset_s": 8.295,
-       "sync": {
-        "cue": "E38_043",
-        "word": "mishandled customer funds",
-        "onset_s": 8.295
-       },
-       "reveal": [
-        8.295,
-        10.44
+        6.877,
+        9.28
        ]
       }
      ],
@@ -3081,16 +3307,16 @@
       0.1,
       3.0
      ],
-     "out": 10.94
+     "out": 12.02
     },
-    "source": "Binance timeline to UK Parliament",
+    "source": "Binance timeline to UK Parliament \u00b7 November 2022",
     "title": {
-     "text": "RESCUE, THEN NO RESCUE",
+     "text": "RESCUE, THEN NO RESCUE \u00b7 NOV 2022",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 10.94,
+     "out": 12.02,
      "copy": {
       "role": "headline",
       "polarity": "negative"
@@ -3099,10 +3325,10 @@
    }
   },
   {
-   "shot_id": "E38_43",
-   "start": 271.92,
-   "end": 277.81,
-   "duration_s": 5.89,
+   "shot_id": "E38_52",
+   "start": 277.6,
+   "end": 284.1,
+   "duration_s": 6.5,
    "narration": {
     "cue_id": "E38_044",
     "cue_ids": [
@@ -3116,8 +3342,8 @@
      "y": 0.38
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
@@ -3127,10 +3353,10 @@
      "title": "BANKRUPTCY \u00b7 11 NOV 2022",
      "subline": "FTX ARENA SIGN \u00b7 PHOTO 12 NOV 2022",
      "reveal": [
-      0.85,
-      1.15
+      0.05,
+      0.3
      ],
-     "out": 5.89,
+     "out": 6.5,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -3145,19 +3371,19 @@
        "y": 0
       },
       {
-       "at": 1.96,
+       "at": 2.17,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 3.93,
+       "at": 4.33,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 5.79,
+       "at": 6.4,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -3173,168 +3399,129 @@
    "asset_sync": {
     "cue": "E38_044",
     "words": "Chapter 11 bankruptcy"
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.6,
-    "dir": "left"
    }
   },
   {
-   "shot_id": "E38_44",
-   "start": 277.81,
-   "end": 283.3,
-   "duration_s": 5.49,
+   "shot_id": "E38_53",
+   "start": 284.1,
+   "end": 289.98,
+   "duration_s": 5.88,
    "narration": {
     "cue_id": "E38_045",
     "cue_ids": [
      "E38_045"
     ]
    },
-   "template": "DualLineChart2",
+   "template": "DossierCastGrid",
    "props": {
-    "chart": {
-     "series": [
-      {
-       "name": "SBF",
-       "points": [
-        {
-         "label": "BEFORE",
-         "value": 100,
-         "valueText": "100%",
-         "claim": "C17"
-        },
-        {
-         "label": "11 NOV 22",
-         "value": 0,
-         "valueText": "0%",
-         "claim": "C17"
-        }
-       ]
-      },
-      {
-       "name": "JOHN RAY",
-       "points": [
-        {
-         "label": "BEFORE",
-         "value": 0,
-         "valueText": "0%",
-         "claim": "C17"
-        },
-        {
-         "label": "11 NOV 22",
-         "value": 100,
-         "valueText": "100%",
-         "claim": "C17"
-        }
-       ]
+    "kicker": "11 NOV 2022",
+    "title": "Control changes hands",
+    "layout": "sequential",
+    "members": [
+     {
+      "name": "Sam Bankman-Fried",
+      "role": "Chief executive, resigns",
+      "keyFact": "Resigned 11 Nov 2022",
+      "status": {
+       "label": "Out",
+       "tone": "crimson"
       }
-     ],
-     "reveal": [
-      0.1,
-      3.19
-     ],
-     "out": 5.49
-    },
-    "source": "Bankruptcy filing, 11 Nov 2022 \u00b7 % control",
-    "title": {
-     "text": "CONTROL OF FTX \u00b7 %",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 5.49,
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
+     },
+     {
+      "name": "John Ray III",
+      "role": "Chief executive, takes over",
+      "keyFact": "Appointed 11 Nov 2022",
+      "status": {
+       "label": "In charge",
+       "tone": "gold"
+      }
      }
-    }
+    ],
+    "spotlight": [
+     {
+      "fromFrame": 15,
+      "index": 1
+     },
+     {
+      "fromFrame": 90,
+      "index": 0
+     }
+    ],
+    "source": "FTX bankruptcy filing, 11 Nov 2022"
    }
   },
   {
-   "shot_id": "E38_45",
-   "start": 283.3,
-   "end": 293.56,
-   "duration_s": 10.26,
+   "shot_id": "E38_54",
+   "start": 289.98,
+   "end": 295.58,
+   "duration_s": 5.6,
    "narration": {
     "cue_id": "E38_046",
     "cue_ids": [
-     "E38_046",
+     "E38_046"
+    ]
+   },
+   "template": "PrimaryArtifactCard",
+   "props": {
+    "variant": "court_filing",
+    "text": "Never in my career have I seen such a complete failure of corporate controls",
+    "highlightPhrase": "complete failure of corporate controls",
+    "highlightColor": "crimson",
+    "highlightStartFrame": 30,
+    "highlightDurationFrames": 120,
+    "court": "FTX bankruptcy, Delaware",
+    "caseNumber": "22-11068",
+    "documentTitle": "Ray first-day declaration",
+    "filedDate": "17 Nov 2022",
+    "source": "Ray declaration, Case 22-11068, Doc 24"
+   }
+  },
+  {
+   "shot_id": "E38_55",
+   "start": 295.58,
+   "end": 300.86,
+   "duration_s": 5.28,
+   "narration": {
+    "cue_id": "E38_047",
+    "cue_ids": [
      "E38_047"
     ]
    },
-   "template": "QuoteCard",
+   "template": "MapLocationZoom",
    "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 6
-    },
-    "quote": {
-     "text": "'Never in my career have I seen such a complete failure of corporate controls'",
-     "zone": "lower",
-     "reveal": [
-      0.4,
-      0.8
-     ],
-     "out": 10.26,
-     "sync": {
-      "cue": "E38_046",
-      "word": "Never"
+    "kicker": "ARREST AND EXTRADITION",
+    "stops": [
+     {
+      "name": "Nassau, Bahamas",
+      "lon": -77.35,
+      "lat": 25.04,
+      "zoom": 40,
+      "date": "12 Dec 2022",
+      "caption": "Arrested in the Bahamas",
+      "pinTone": "crimson"
      },
-     "copy": {
-      "role": "quote",
-      "polarity": "negative",
-      "source_line": "Ray wrote: 'Never in my career have I seen such a complete failure of corporate controls'."
+     {
+      "name": "New York",
+      "lon": -74.01,
+      "lat": 40.71,
+      "zoom": 60,
+      "date": "21 Dec 2022",
+      "caption": "Extradited to face charges",
+      "pinTone": "gold"
      }
-    },
-    "attribution": {
-     "text": "JOHN RAY III \u00b7 17 NOV 2022",
-     "reveal": [
-      6.09,
-      6.49
-     ],
-     "out": 10.26,
-     "sync": {
-      "cue": "E38_047",
-      "word": "arrested"
-     }
-    },
-    "excerpt": {
-     "crop": {
-      "x": 0.0899,
-      "y": 0.4167,
-      "w": 0.8203,
-      "h": 0.1705
-     },
-     "highlight": {
-      "x": 0.0339,
-      "y": 0.3556,
-      "w": 0.9323,
-      "h": 0.2889
-     },
-     "aspect": 3.72
-    },
-    "band_none": "document excerpt shown readable with highlighted quoted line (props.excerpt); no DocPage band"
-   },
-   "asset_id": "doc-ray-controls",
-   "asset": {
-    "file": "doc-ray-controls.png"
-   },
-   "credit": "FTX bankruptcy, Case 22-11068, Doc. 24, filed 2022-11-17"
+    ],
+    "introFrames": 10,
+    "travelFrames": 32,
+    "holdFrames": 25,
+    "showRoutes": true,
+    "source": "DOJ, arrest and extradition, Dec 2022"
+   }
   },
   {
-   "shot_id": "E38_46",
-   "start": 293.56,
-   "end": 299.3,
-   "duration_s": 5.74,
+   "shot_id": "E38_56",
+   "start": 300.86,
+   "end": 306.77,
+   "duration_s": 5.91,
    "narration": {
     "cue_id": "E38_048",
     "cue_ids": [
@@ -3350,8 +3537,8 @@
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "txFrom": -4,
+     "txTo": 4,
      "tyFrom": 0,
      "tyTo": 6
     },
@@ -3359,10 +3546,10 @@
      "title": "ELLISON AND WANG PLEAD GUILTY \u00b7 19 DEC 2022",
      "subline": "MOYNIHAN COURTHOUSE, NYC",
      "reveal": [
-      0.1,
-      0.8
+      0.05,
+      0.3
      ],
-     "out": 5.74,
+     "out": 5.91,
      "copy": {
       "role": "headline",
       "polarity": "positive"
@@ -3377,19 +3564,19 @@
        "y": 0
       },
       {
-       "at": 1.91,
+       "at": 1.97,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 3.83,
+       "at": 3.94,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 5.64,
+       "at": 5.81,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -3408,58 +3595,48 @@
    }
   },
   {
-   "shot_id": "E38_47",
-   "start": 299.3,
-   "end": 306.88,
-   "duration_s": 7.58,
+   "shot_id": "E38_57",
+   "start": 306.77,
+   "end": 312.21,
+   "duration_s": 5.44,
    "narration": {
     "cue_id": "E38_049",
     "cue_ids": [
      "E38_049"
     ]
    },
-   "template": "ShareDonut2",
+   "template": "SlopeChart2",
    "props": {
     "chart": {
-     "segments": [
+     "beforeLabel": "NOV 2022",
+     "afterLabel": "MAY 2024",
+     "highlight": "FROZEN TO PROJECTED",
+     "lines": [
       {
-       "label": "FROZEN CLAIM",
-       "value": 100,
-       "valueText": "100%",
-       "claim": "C25"
-      },
-      {
-       "label": "ABOVE CLAIM",
-       "value": 5,
-       "valueText": "5%",
+       "label": "FROZEN TO PROJECTED",
+       "before": 100,
+       "beforeText": "100%",
+       "after": 118,
+       "afterText": "118%",
+       "value": 118,
+       "valueText": "118%",
        "claim": "C25"
       }
      ],
-     "total": {
-      "label": "MAIN PAID",
-      "value": 105,
-      "valueText": "105%",
-      "claim": "C25"
-     },
-     "highlight": "FROZEN CLAIM",
      "reveal": [
       0.1,
-      4.5
+      3.14
      ],
-     "out": 7.58
+     "out": 5.44
     },
-    "source": "FTX Recovery Trust \u00b7 % of frozen claim, main classes",
+    "source": "Petition date to plan projection \u00b7 % of frozen claim",
     "title": {
-     "text": "CLAIMS FROZEN IN DOLLARS \u00b7 %",
+     "text": "FROZEN CLAIM TO PROJECTION \u00b7 %",
      "reveal": [
-      2.64,
-      2.94
+      0.1,
+      0.4
      ],
-     "out": 7.58,
-     "sync": {
-      "cue": "E38_049",
-      "word": "everyone:"
-     },
+     "out": 5.44,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -3468,10 +3645,10 @@
    }
   },
   {
-   "shot_id": "E38_48",
-   "start": 306.88,
-   "end": 312.76,
-   "duration_s": 5.88,
+   "shot_id": "E38_58",
+   "start": 312.21,
+   "end": 317.93,
+   "duration_s": 5.72,
    "narration": {
     "cue_id": "E38_050",
     "cue_ids": [
@@ -3507,22 +3684,18 @@
      "unit": "%",
      "reveal": [
       0.1,
-      3.58
+      3.42
      ],
-     "out": 5.88
+     "out": 5.72
     },
     "source": "11 Nov 2022 petition date \u00b7 % of frozen claim",
     "title": {
      "text": "PETITION DATE FIXED IT \u00b7 %",
      "reveal": [
-      2.92,
-      3.22
+      0.1,
+      0.4
      ],
-     "out": 5.88,
-     "sync": {
-      "cue": "E38_050",
-      "word": "fixed"
-     },
+     "out": 5.72,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -3531,45 +3704,84 @@
    }
   },
   {
-   "shot_id": "E38_49",
-   "start": 312.76,
-   "end": 317.6,
-   "duration_s": 4.84,
+   "shot_id": "E38_59",
+   "start": 317.93,
+   "end": 323.01,
+   "duration_s": 5.08,
    "narration": {
     "cue_id": "E38_051",
     "cue_ids": [
      "E38_051"
     ]
    },
-   "template": "AreaCompare",
+   "template": "MapLocationZoom",
+   "props": {
+    "kicker": "ONE BITCOIN, FROZEN",
+    "stops": [
+     {
+      "name": "Wilmington, Delaware",
+      "lon": -75.55,
+      "lat": 39.74,
+      "zoom": 60,
+      "date": "11 Nov 2022",
+      "caption": "1 BTC becomes a $16,871.63 claim",
+      "pinTone": "gold"
+     }
+    ],
+    "introFrames": 10,
+    "travelFrames": 46,
+    "holdFrames": 25,
+    "showRoutes": true,
+    "source": "Court conversion table, 11 Nov 2022"
+   }
+  },
+  {
+   "shot_id": "E38_60",
+   "start": 323.01,
+   "end": 329.95,
+   "duration_s": 6.94,
+   "narration": {
+    "cue_id": "E38_052",
+    "cue_ids": [
+     "E38_052"
+    ]
+   },
+   "template": "SlopeChart2",
    "props": {
     "chart": {
-     "before": {
-      "label": "1 BITCOIN",
-      "value": 16871.63,
-      "valueText": "$16,871.63",
-      "claim": "C20"
-     },
-     "after": {
-      "label": "1 ETHER",
-      "value": 1258.84,
-      "valueText": "$1,258.84",
-      "claim": "C20"
-     },
+     "beforeLabel": "NOV 2022",
+     "afterLabel": "JUL 2026",
+     "highlight": "1 ETHER CLAIM",
+     "lines": [
+      {
+       "label": "1 ETHER CLAIM",
+       "before": 1258.84,
+       "beforeText": "$1,258.84",
+       "after": 1321.78,
+       "afterText": "$1,321.78",
+       "value": 1321.78,
+       "valueText": "$1,321.78",
+       "claim": "C26"
+      }
+     ],
      "reveal": [
       0.1,
-      0.8
+      4.5
      ],
-     "out": 4.84
+     "out": 6.94
     },
-    "source": "Court conversion table, 11 Nov 2022 \u00b7 $",
+    "source": "Petition price to 105% paid \u00b7 $ per claim",
     "title": {
-     "text": "PETITION PRICES \u00b7 $ PER COIN",
+     "text": "ETHER CLAIM TO CASH \u00b7 $",
      "reveal": [
-      0.1,
-      0.4
+      4.24,
+      4.54
      ],
-     "out": 4.84,
+     "out": 6.94,
+     "sync": {
+      "cue": "E38_052",
+      "word": "Solana"
+     },
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -3578,74 +3790,10 @@
    }
   },
   {
-   "shot_id": "E38_50",
-   "start": 317.6,
-   "end": 324.3,
-   "duration_s": 6.7,
-   "narration": {
-    "cue_id": "E38_052",
-    "cue_ids": [
-     "E38_052"
-    ]
-   },
-   "template": "NumberCard2",
-   "props": {
-    "compare": {
-     "mode": "bars",
-     "title": "PETITION CLAIMS \u00b7 $",
-     "items": [
-      {
-       "label": "ETHER CLAIM",
-       "value": 1258.84,
-       "text": "$1,258.84",
-       "claim": "C20",
-       "at": 0.48,
-       "sync": {
-        "cue": "E38_052",
-        "word": "became"
-       },
-       "reveal": [
-        0.48,
-        1.28
-       ]
-      },
-      {
-       "label": "SOLANA CLAIM",
-       "value": 16,
-       "text": "$16",
-       "claim": "C20",
-       "at": 4.0,
-       "sync": {
-        "cue": "E38_052",
-        "word": "Solana"
-       },
-       "reveal": [
-        4.0,
-        4.8
-       ]
-      }
-     ],
-     "out": 6.7
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.38
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.11,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 6
-    }
-   }
-  },
-  {
-   "shot_id": "E38_51",
-   "start": 324.3,
-   "end": 329.54,
-   "duration_s": 5.24,
+   "shot_id": "E38_61",
+   "start": 329.95,
+   "end": 335.11,
+   "duration_s": 5.16,
    "narration": {
     "cue_id": "E38_053",
     "cue_ids": [
@@ -3668,23 +3816,13 @@
        "value": 105,
        "valueText": "105%",
        "claim": "C25"
-      },
-      {
-       "label": "COINS BACK",
-       "before": 0,
-       "beforeText": "0%",
-       "after": 0,
-       "afterText": "0%",
-       "value": 0,
-       "valueText": "0%",
-       "claim": "C25"
       }
      ],
      "reveal": [
       0.1,
-      2.94
+      2.86
      ],
-     "out": 5.24
+     "out": 5.16
     },
     "source": "FTX Recovery Trust \u00b7 % of frozen claim",
     "title": {
@@ -3693,7 +3831,7 @@
       0.1,
       0.4
      ],
-     "out": 5.24,
+     "out": 5.16,
      "copy": {
       "role": "headline",
       "polarity": "negative"
@@ -3702,197 +3840,262 @@
    }
   },
   {
-   "shot_id": "E38_52",
-   "start": 329.54,
-   "end": 335.48,
-   "duration_s": 5.94,
+   "shot_id": "E38_62",
+   "start": 335.11,
+   "end": 340.91,
+   "duration_s": 5.8,
    "narration": {
     "cue_id": "E38_054",
     "cue_ids": [
      "E38_054"
     ]
    },
-   "template": "AnimatedLineChart",
+   "template": "PhotoCard",
    "props": {
-    "chart": {
-     "points": [
-      {
-       "x": 2022,
-       "label": "FROZEN",
-       "value": 100,
-       "valueText": "100%",
-       "claim": "C25"
-      },
-      {
-       "x": 2024,
-       "label": "PROJECTED",
-       "value": 118,
-       "valueText": "118%",
-       "claim": "C22"
-      },
-      {
-       "x": 2026,
-       "label": "PAID",
-       "value": 105,
-       "valueText": "105%",
-       "claim": "C25"
-      }
-     ],
-     "unit": "%",
-     "reveal": [
-      0.1,
-      3.64
-     ],
-     "out": 5.94
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
     },
-    "source": "Frozen claim to plan projection \u00b7 % of frozen claim",
-    "title": {
-     "text": "ABOVE 100% BECAME POSSIBLE \u00b7 %",
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "ABOVE 100% BECAME POSSIBLE",
+     "subline": "FTX ARENA INTERIOR \u00b7 2022",
      "reveal": [
-      2.54,
-      2.84
+      0.05,
+      0.3
      ],
-     "out": 5.94,
-     "sync": {
-      "cue": "E38_054",
-      "word": "also"
-     },
+     "out": 5.8,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
      }
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 1.93,
+       "scale": 1.16,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 3.87,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 5.7,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
     }
+   },
+   "asset_id": "empty-seats",
+   "asset": {
+    "file": "empty-seats.jpg"
+   },
+   "credit": "Ven-Lib",
+   "asset_sync": {
+    "cue": "E38_054",
+    "words": "percentage above one hundred"
    }
   },
   {
-   "shot_id": "E38_53",
-   "start": 335.48,
-   "end": 345.78,
-   "duration_s": 10.3,
+   "shot_id": "E38_63",
+   "start": 340.91,
+   "end": 345.79,
+   "duration_s": 4.88,
    "narration": {
     "cue_id": "E38_055",
     "cue_ids": [
-     "E38_055",
-     "E38_056"
+     "E38_055"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "NumberCard2",
    "props": {
-    "chart": {
-     "beforeLabel": "NOV 2022",
-     "afterLabel": "JUL 2026",
-     "highlight": "CONVENIENCE",
-     "lines": [
-      {
-       "label": "CONVENIENCE",
-       "before": 100,
-       "beforeText": "100%",
-       "after": 120,
-       "afterText": "120%",
-       "value": 120,
-       "valueText": "120%",
-       "claim": "C25"
-      },
-      {
-       "label": "INTEREST",
-       "before": 0,
-       "beforeText": "0%",
-       "after": 9,
-       "afterText": "9%",
-       "value": 9,
-       "valueText": "9%",
-       "claim": "C21"
-      }
-     ],
+    "caption": {
+     "text": "POST-PETITION INTEREST, PER YEAR",
      "reveal": [
       0.1,
-      4.5
+      0.4
      ],
-     "out": 10.3
-    },
-    "source": "FTX plan \u00b7 % of frozen claim",
-    "title": {
-     "text": "HOW >100% WORKS \u00b7 %",
-     "reveal": [
-      5.38,
-      5.68
-     ],
-     "out": 10.3,
-     "sync": {
-      "cue": "E38_056",
-      "word": "Small"
-     },
+     "out": 4.88,
      "copy": {
-      "role": "headline",
+      "role": "caption",
       "polarity": "neutral"
      }
+    },
+    "value": {
+     "text": "9%",
+     "claim": "C21",
+     "reveal": [
+      0.76,
+      0.96
+     ],
+     "out": 4.88,
+     "sync": {
+      "cue": "E38_055",
+      "word": "nine"
+     }
+    },
+    "label": {
+     "text": "POST-PETITION INTEREST, PER YEAR",
+     "reveal": [
+      1.32,
+      1.37
+     ],
+     "out": 4.88,
+     "copy": {
+      "role": "label",
+      "polarity": "neutral"
+     }
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
     }
    }
   },
   {
-   "shot_id": "E38_54",
-   "start": 345.78,
-   "end": 352.28,
-   "duration_s": 6.5,
+   "shot_id": "E38_64",
+   "start": 345.79,
+   "end": 350.87,
+   "duration_s": 5.08,
+   "narration": {
+    "cue_id": "E38_056",
+    "cue_ids": [
+     "E38_056"
+    ]
+   },
+   "template": "FlowNetworkDiagram",
+   "props": {
+    "kicker": "SMALL CLAIMS",
+    "title": "Convenience class, separate",
+    "nodes": [
+     {
+      "id": "small",
+      "label": "Small claims",
+      "role": "$50,000 or less",
+      "icon": "people"
+     },
+     {
+      "id": "class",
+      "label": "Convenience class",
+      "role": "own class",
+      "icon": "document",
+      "tone": "gold"
+     },
+     {
+      "id": "main",
+      "label": "Main classes",
+      "role": "everyone else",
+      "icon": "bank"
+     }
+    ],
+    "edges": [
+     {
+      "from": "small",
+      "to": "class",
+      "label": "treated separately"
+     },
+     {
+      "from": "class",
+      "to": "main",
+      "label": "never summed",
+      "broken": true,
+      "warning": "Separate classes, separate percentages"
+     }
+    ],
+    "startFrame": 10,
+    "stepFrames": 41,
+    "drawFrames": 35,
+    "source": "FTX plan, convenience claims class"
+   }
+  },
+  {
+   "shot_id": "E38_65",
+   "start": 350.87,
+   "end": 356.87,
+   "duration_s": 6.0,
    "narration": {
     "cue_id": "E38_057",
     "cue_ids": [
      "E38_057"
     ]
    },
-   "template": "DualLineChart2",
+   "template": "MoneyFlow2",
    "props": {
-    "chart": {
-     "series": [
+    "flow": {
+     "sources": [
       {
-       "name": "LOW",
-       "points": [
-        {
-         "label": "MAY 2024",
-         "value": 14.5,
-         "valueText": "$14.5B",
-         "claim": "C22"
-        },
-        {
-         "label": "PLAN",
-         "value": 14.5,
-         "valueText": "$14.5B",
-         "claim": "C22"
-        }
-       ]
+       "label": "LOW END",
+       "value": 14.5,
+       "valueText": "$14.5B",
+       "claim": "C22"
       },
       {
-       "name": "HIGH",
-       "points": [
-        {
-         "label": "MAY 2024",
-         "value": 16.3,
-         "valueText": "$16.3B",
-         "claim": "C22"
-        },
-        {
-         "label": "PLAN",
-         "value": 16.3,
-         "valueText": "$16.3B",
-         "claim": "C22"
-        }
-       ]
+       "label": "RANGE WIDTH",
+       "value": 1.8,
+       "valueText": "$1.8B",
+       "claim": "C22"
       }
      ],
+     "target": {
+      "label": "HIGH END",
+      "value": 16.3,
+      "valueText": "$16.3B",
+      "claim": "C22"
+     },
      "reveal": [
       0.1,
-      4.2
+      3.7
      ],
-     "out": 6.5
+     "out": 6.0
     },
-    "source": "FTX plan filing, May 2024 \u00b7 $ billions",
+    "source": "FTX plan filing, May 2024 \u00b7 $ billions range",
+    "caption": {
+     "text": "A RANGE, NOT A PROMISE",
+     "reveal": [
+      0.4,
+      0.9
+     ],
+     "out": 6.0,
+     "copy": {
+      "role": "caption",
+      "polarity": "negative"
+     }
+    },
     "title": {
      "text": "FORECAST DISTRIBUTABLE \u00b7 $ BILLIONS",
      "reveal": [
-      3.48,
-      3.78
+      2.98,
+      3.28
      ],
-     "out": 6.5,
+     "out": 6.0,
      "sync": {
       "cue": "E38_057",
       "word": "to"
@@ -3905,175 +4108,204 @@
    }
   },
   {
-   "shot_id": "E38_55",
-   "start": 352.28,
-   "end": 356.8,
-   "duration_s": 4.52,
+   "shot_id": "E38_66",
+   "start": 356.87,
+   "end": 361.55,
+   "duration_s": 4.68,
    "narration": {
     "cue_id": "E38_058",
     "cue_ids": [
      "E38_058"
     ]
    },
-   "template": "AnimatedLineChart",
+   "template": "QuoteCard",
    "props": {
-    "chart": {
-     "points": [
-      {
-       "x": 2022,
-       "label": "FROZEN",
-       "value": 100,
-       "valueText": "100%",
-       "claim": "C25"
-      },
-      {
-       "x": 2024,
-       "label": "PROJECTED",
-       "value": 118,
-       "valueText": "118%",
-       "claim": "C22"
-      },
-      {
-       "x": 2026,
-       "label": "PAID",
-       "value": 105,
-       "valueText": "105%",
-       "claim": "C25"
-      }
-     ],
-     "unit": "%",
-     "reveal": [
-      0.1,
-      2.22
-     ],
-     "out": 4.52
+    "focal": {
+     "x": 0.5,
+     "y": 0.3
     },
-    "source": "FTX plan, May 2024 \u00b7 % of claim, cash",
-    "title": {
-     "text": "118% PROJECTION, NOT COINS \u00b7 %",
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 1.56,
+       "scale": 1.14,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 3.12,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 4.58,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
+    "quote": {
+     "text": "a projection for most creditors by number.",
+     "zone": "lower",
      "reveal": [
-      0.1,
-      0.4
+      0.35,
+      0.75
      ],
-     "out": 4.52,
+     "out": 4.68,
+     "sync": {
+      "cue": "E38_058",
+      "word": "That"
+     },
+     "claim": "C22",
+     "valueText": "118%",
      "copy": {
       "role": "headline",
-      "polarity": "negative"
+      "polarity": "neutral",
+      "source_line": "a projection for most creditors by number."
+     }
+    },
+    "attribution": {
+     "text": "MAY 2024 PLAN \u00b7 PROJECTION",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.68,
+     "sync": {
+      "cue": "E38_058",
+      "word": "That"
      }
     }
    }
   },
   {
-   "shot_id": "E38_56",
-   "start": 356.8,
-   "end": 362.14,
-   "duration_s": 5.34,
+   "shot_id": "E38_67",
+   "start": 361.55,
+   "end": 366.23,
+   "duration_s": 4.68,
    "narration": {
     "cue_id": "E38_059",
     "cue_ids": [
      "E38_059"
     ]
    },
-   "template": "AnimatedLineChart",
+   "template": "MapLocationZoom",
    "props": {
-    "chart": {
-     "points": [
-      {
-       "x": 2022,
-       "label": "FROZEN",
-       "value": 100,
-       "valueText": "100%",
-       "claim": "C25"
-      },
-      {
-       "x": 2024,
-       "label": "PROJECTED",
-       "value": 119,
-       "valueText": "119%",
-       "claim": "C23"
-      },
-      {
-       "x": 2026,
-       "label": "PAID",
-       "value": 105,
-       "valueText": "105%",
-       "claim": "C25"
-      }
-     ],
-     "unit": "%",
-     "reveal": [
-      0.1,
-      3.04
-     ],
-     "out": 5.34
-    },
-    "source": "Court-confirmed plan, Oct 2024 \u00b7 % of frozen claim",
-    "title": {
-     "text": "PROJECTION CONFIRMED \u00b7 %",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 5.34,
-     "copy": {
-      "role": "headline",
-      "polarity": "positive"
+    "kicker": "PLAN CONFIRMED",
+    "stops": [
+     {
+      "name": "Wilmington, Delaware",
+      "lon": -75.55,
+      "lat": 39.74,
+      "zoom": 60,
+      "date": "Oct 2024",
+      "caption": "Court confirms the plan, about 119%",
+      "pinTone": "gold"
      }
-    }
+    ],
+    "introFrames": 10,
+    "travelFrames": 40,
+    "holdFrames": 25,
+    "showRoutes": true,
+    "source": "FTX bankruptcy court, plan confirmation"
    }
   },
   {
-   "shot_id": "E38_57",
-   "start": 362.14,
-   "end": 367.86,
-   "duration_s": 5.72,
+   "shot_id": "E38_68",
+   "start": 366.23,
+   "end": 371.49,
+   "duration_s": 5.26,
    "narration": {
     "cue_id": "E38_060",
     "cue_ids": [
      "E38_060"
     ]
    },
-   "template": "AnimatedLineChart",
+   "template": "TimelineChart2",
    "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
     "chart": {
-     "points": [
+     "axis": {
+      "from": "2024-10",
+      "to": "2025-04"
+     },
+     "events": [
       {
-       "x": 2022,
-       "label": "FROZEN",
-       "value": 100,
-       "valueText": "100%",
-       "claim": "C25"
+       "from": "2025-01",
+       "to": "2025-02",
+       "label": "JANUARY THIRD \u00b7 PLAN EFFECTIVE",
+       "cue": "E38_060",
+       "anchor": "January third",
+       "anchor_onset_s": 0.9,
+       "sync": {
+        "cue": "E38_060",
+        "word": "January third",
+        "onset_s": 0.9
+       },
+       "reveal": [
+        0.9,
+        3.3
+       ]
       },
       {
-       "x": 2025,
-       "label": "EFFECTIVE",
-       "value": 100,
-       "valueText": "100%",
-       "claim": "C25"
-      },
-      {
-       "x": 2026,
-       "label": "PAID",
-       "value": 105,
-       "valueText": "105%",
-       "claim": "C25"
+       "from": "2025-02",
+       "to": "2025-03",
+       "label": "FEB 2025 \u00b7 PAYMENTS FOLLOWED",
+       "cue": "E38_060",
+       "anchor": "payments followed",
+       "anchor_onset_s": 3.02,
+       "sync": {
+        "cue": "E38_060",
+        "word": "payments followed",
+        "onset_s": 3.02
+       },
+       "reveal": [
+        3.02,
+        4.76
+       ]
       }
      ],
-     "unit": "%",
      "reveal": [
       0.1,
-      3.42
+      3.0
      ],
-     "out": 5.72
+     "out": 5.26
     },
-    "source": "FTX Recovery Trust \u00b7 % of frozen claim",
+    "source": "FTX Recovery Trust \u00b7 plan effective, first payments",
     "title": {
-     "text": "PLAN TO PAYMENTS \u00b7 %",
+     "text": "PLAN TO PAYMENTS",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 5.72,
+     "out": 5.26,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -4082,10 +4314,10 @@
    }
   },
   {
-   "shot_id": "E38_58",
-   "start": 367.86,
-   "end": 373.55,
-   "duration_s": 5.69,
+   "shot_id": "E38_69",
+   "start": 371.49,
+   "end": 376.45,
+   "duration_s": 4.96,
    "narration": {
     "cue_id": "E38_061",
     "cue_ids": [
@@ -4101,7 +4333,7 @@
       0.1,
       0.4
      ],
-     "out": 5.69,
+     "out": 4.96,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -4115,7 +4347,7 @@
       0.4,
       2.6
      ],
-     "out": 5.69,
+     "out": 4.96,
      "accounts": [
       {
        "label": "CUSTOMERS"
@@ -4131,7 +4363,7 @@
       {
        "from": 0,
        "to": 1,
-       "label": "FUNDS TAKEN OVER",
+       "label": "OVER $8B TAKEN",
        "valueText": "$8B",
        "value": 8,
        "claim": "C06",
@@ -4160,74 +4392,70 @@
    }
   },
   {
-   "shot_id": "E38_59",
-   "start": 373.55,
-   "end": 378.31,
-   "duration_s": 4.76,
+   "shot_id": "E38_70",
+   "start": 376.45,
+   "end": 380.93,
+   "duration_s": 4.48,
    "narration": {
     "cue_id": "E38_062",
     "cue_ids": [
      "E38_062"
     ]
    },
-   "template": "NumberCard2",
+   "template": "SlopeChart2",
    "props": {
-    "compare": {
-     "mode": "bars",
-     "title": "PAID BY JUL 2026 \u00b7 % OF FROZEN CLAIM",
-     "items": [
+    "chart": {
+     "beforeLabel": "NOV 2022",
+     "afterLabel": "JUL 2026",
+     "highlight": "CONVENIENCE",
+     "lines": [
       {
-       "label": "CONVENIENCE PAID",
+       "label": "CONVENIENCE",
+       "before": 100,
+       "beforeText": "100%",
+       "after": 120,
+       "afterText": "120%",
        "value": 120,
-       "text": "120%",
-       "claim": "C25",
-       "at": 0.05,
-       "sync": {
-        "cue": "E38_062",
-        "word": "convenience"
-       },
-       "reveal": [
-        0.05,
-        0.85
-       ]
+       "valueText": "120%",
+       "claim": "C25"
       },
       {
-       "label": "MAIN CLASSES PAID",
+       "label": "MAIN CLASSES",
+       "before": 100,
+       "beforeText": "100%",
+       "after": 105,
+       "afterText": "105%",
        "value": 105,
-       "text": "105%",
-       "claim": "C25",
-       "at": 2.66,
-       "sync": {
-        "cue": "E38_062",
-        "word": "frozen"
-       },
-       "reveal": [
-        2.66,
-        3.46
-       ]
+       "valueText": "105%",
+       "claim": "C25"
       }
      ],
-     "out": 4.76
+     "reveal": [
+      0.1,
+      2.18
+     ],
+     "out": 4.48
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.38
-    },
-    "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 6
+    "source": "FTX Recovery Trust \u00b7 % of frozen claim, separate classes",
+    "title": {
+     "text": "PAID BY JULY 2026 \u00b7 % OF FROZEN CLAIM",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 4.48,
+     "copy": {
+      "role": "headline",
+      "polarity": "positive"
+     }
     }
    }
   },
   {
-   "shot_id": "E38_60",
-   "start": 378.31,
-   "end": 384.89,
-   "duration_s": 6.58,
+   "shot_id": "E38_71",
+   "start": 380.93,
+   "end": 386.59,
+   "duration_s": 5.66,
    "narration": {
     "cue_id": "E38_063",
     "cue_ids": [
@@ -4250,36 +4478,22 @@
        "value": 17715.21,
        "valueText": "$17,715.21",
        "claim": "C26"
-      },
-      {
-       "label": "1 ETHER",
-       "before": 1258.84,
-       "beforeText": "$1,258.84",
-       "after": 1321.78,
-       "afterText": "$1,321.78",
-       "value": 1321.78,
-       "valueText": "$1,321.78",
-       "claim": "C26"
       }
      ],
      "reveal": [
       0.1,
-      4.28
+      3.36
      ],
-     "out": 6.58
+     "out": 5.66
     },
     "source": "Petition price to 105% paid \u00b7 $ per claim",
     "title": {
      "text": "ONE BITCOIN CLAIM \u00b7 $",
      "reveal": [
-      3.26,
-      3.56
+      0.1,
+      0.4
      ],
-     "out": 6.58,
-     "sync": {
-      "cue": "E38_063",
-      "word": "is"
-     },
+     "out": 5.66,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -4288,129 +4502,142 @@
    }
   },
   {
-   "shot_id": "E38_61",
-   "start": 384.89,
-   "end": 393.27,
-   "duration_s": 8.38,
+   "shot_id": "E38_72",
+   "start": 386.59,
+   "end": 393.49,
+   "duration_s": 6.9,
    "narration": {
     "cue_id": "E38_064",
     "cue_ids": [
      "E38_064"
     ]
    },
-   "template": "DualLineChart2",
+   "template": "PhotoCard",
    "props": {
-    "chart": {
-     "series": [
-      {
-       "name": "FROZEN",
-       "points": [
-        {
-         "label": "NOV 2022",
-         "value": 100,
-         "valueText": "100%",
-         "claim": "C25"
-        },
-        {
-         "label": "JUL 2026",
-         "value": 100,
-         "valueText": "100%",
-         "claim": "C25"
-        }
-       ]
-      },
-      {
-       "name": "PAID",
-       "points": [
-        {
-         "label": "NOV 2022",
-         "value": 100,
-         "valueText": "100%",
-         "claim": "C25"
-        },
-        {
-         "label": "JUL 2026",
-         "value": 105,
-         "valueText": "105%",
-         "claim": "C25"
-        }
-       ]
-      }
-     ],
-     "reveal": [
-      0.1,
-      4.5
-     ],
-     "out": 8.38
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
     },
-    "source": "Frozen 2022 price vs paid \u00b7 % of frozen claim",
-    "title": {
-     "text": "STILL NOT THE ASSET \u00b7 %",
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -4,
+     "txTo": 4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "STILL NOT THE ASSET BACK",
+     "subline": "BITCOIN \u00b7 CASH CLAIM, NOT COINS",
      "reveal": [
-      3.7,
-      4.0
+      0.05,
+      0.3
      ],
-     "out": 8.38,
-     "sync": {
-      "cue": "E38_064",
-      "word": "Still"
-     },
+     "out": 6.9,
      "copy": {
       "role": "headline",
       "polarity": "negative"
      }
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 2.3,
+       "scale": 1.16,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 4.6,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 6.8,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
     }
+   },
+   "asset_id": "btc-coin",
+   "asset": {
+    "file": "btc-coin.jpg"
+   },
+   "credit": "Satheesh Sankaran",
+   "asset_sync": {
+    "cue": "E38_064",
+    "words": "Still not the return"
    }
   },
   {
-   "shot_id": "E38_62",
-   "start": 393.27,
-   "end": 400.23,
-   "duration_s": 6.96,
+   "shot_id": "E38_73",
+   "start": 393.49,
+   "end": 399.35,
+   "duration_s": 5.86,
    "narration": {
     "cue_id": "E38_065",
     "cue_ids": [
      "E38_065"
     ]
    },
-   "template": "ShareDonut2",
+   "template": "MoneyFlow2",
    "props": {
-    "chart": {
-     "segments": [
+    "flow": {
+     "sources": [
       {
-       "label": "ANTHROPIC GROSS",
+       "label": "ANTHROPIC SALE",
        "value": 1336.4,
        "valueText": "$1,336.4M",
        "claim": "C31"
       },
       {
-       "label": "ROBINHOOD",
+       "label": "ROBINHOOD SEIZURE",
        "value": 605.7,
        "valueText": "$605.7M",
        "claim": "C27"
       }
      ],
-     "total": {
-      "label": "TWO SALES",
+     "target": {
+      "label": "TWO RECOVERIES",
       "value": 1942.1,
       "valueText": "$1,942.1M",
       "claim": "C31"
      },
-     "highlight": "ANTHROPIC GROSS",
      "reveal": [
       0.1,
-      4.5
+      3.56
      ],
-     "out": 6.96
+     "out": 5.86
     },
-    "source": "Estate sales \u00b7 $ millions, Anthropic plus Robinhood",
-    "title": {
-     "text": "SELLING WHAT REMAINED \u00b7 $M",
+    "source": "Estate sale and seizure track \u00b7 $ millions gross",
+    "caption": {
+     "text": "ESTATE SALE PLUS SEIZURE, SEPARATE TRACKS",
      "reveal": [
-      3.14,
-      3.44
+      0.4,
+      0.9
      ],
-     "out": 6.96,
+     "out": 5.86,
+     "copy": {
+      "role": "caption",
+      "polarity": "neutral"
+     }
+    },
+    "title": {
+     "text": "TWO MAJOR RECOVERIES \u00b7 $ MILLIONS",
+     "reveal": [
+      2.58,
+      2.88
+     ],
+     "out": 5.86,
      "sync": {
       "cue": "E38_065",
       "word": "restarting"
@@ -4423,140 +4650,113 @@
    }
   },
   {
-   "shot_id": "E38_63",
-   "start": 400.23,
-   "end": 406.05,
-   "duration_s": 5.82,
+   "shot_id": "E38_74",
+   "start": 399.35,
+   "end": 404.61,
+   "duration_s": 5.26,
    "narration": {
     "cue_id": "E38_066",
     "cue_ids": [
      "E38_066"
     ]
    },
-   "template": "MoneyFlow2",
+   "template": "FlowNetworkDiagram",
    "props": {
-    "flow": {
-     "sources": [
-      {
-       "label": "ANTHROPIC",
-       "value": 1336.4,
-       "valueText": "$1,336.4M",
-       "claim": "C31"
-      },
-      {
-       "label": "ROBINHOOD",
-       "value": 605.7,
-       "valueText": "$605.7M",
-       "claim": "C27"
-      }
-     ],
-     "target": {
-      "label": "RECOVERY",
-      "value": 1942.1,
-      "valueText": "$1,942.1M",
-      "claim": "C31"
+    "kicker": "SELLING WHAT REMAINED",
+    "title": "Where recovery came from",
+    "nodes": [
+     {
+      "id": "stakes",
+      "label": "Venture stakes",
+      "role": "sold",
+      "icon": "chart"
      },
-     "reveal": [
-      0.1,
-      3.52
-     ],
-     "out": 5.82
-    },
-    "source": "Bankruptcy estate sales \u00b7 $ millions gross",
-    "caption": {
-     "text": "SELLING WHAT REMAINED",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 5.82,
-     "copy": {
-      "role": "caption",
-      "polarity": "neutral"
-     }
-    },
-    "title": {
-     "text": "ESTATE SALES \u00b7 $ MILLIONS",
-     "reveal": [
-      2.72,
-      3.02
-     ],
-     "out": 5.82,
-     "sync": {
-      "cue": "E38_066",
-      "word": "settlements"
+     {
+      "id": "tokens",
+      "label": "Tokens",
+      "role": "sold",
+      "icon": "coins"
      },
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
+     {
+      "id": "settlements",
+      "label": "Settlements",
+      "role": "legal",
+      "icon": "document"
+     },
+     {
+      "id": "estate",
+      "label": "Estate",
+      "role": "recovery",
+      "icon": "bank",
+      "tone": "gold"
      }
-    }
+    ],
+    "edges": [
+     {
+      "from": "stakes",
+      "to": "estate",
+      "label": "monetised"
+     },
+     {
+      "from": "tokens",
+      "to": "estate",
+      "label": "monetised"
+     },
+     {
+      "from": "settlements",
+      "to": "estate",
+      "label": "recovered"
+     }
+    ],
+    "startFrame": 10,
+    "stepFrames": 29,
+    "drawFrames": 35,
+    "source": "FTX bankruptcy estate, asset sales"
    }
   },
   {
-   "shot_id": "E38_64",
-   "start": 406.05,
-   "end": 411.41,
-   "duration_s": 5.36,
+   "shot_id": "E38_75",
+   "start": 404.61,
+   "end": 408.95,
+   "duration_s": 4.34,
    "narration": {
     "cue_id": "E38_067",
     "cue_ids": [
      "E38_067"
     ]
    },
-   "template": "AnimatedLineChart",
+   "template": "CodeSpecTerminal",
    "props": {
-    "chart": {
-     "points": [
-      {
-       "x": 2021,
-       "label": "PAID 2021",
-       "value": 0.5,
-       "valueText": "$0.5B",
-       "claim": "C28"
-      },
-      {
-       "x": 2022,
-       "label": "CONVERTED",
-       "value": 0.5,
-       "valueText": "$0.5B",
-       "claim": "C28"
-      },
-      {
-       "x": 2024,
-       "label": "SOLD 2024",
-       "value": 1.34,
-       "valueText": "$1.34B",
-       "claim": "C31"
+    "kicker": "THE LUCKY TICKET",
+    "windowTitle": "Anthropic sale schedule, Doc 10348-1",
+    "variant": "spec",
+    "language": "spec",
+    "code": "Anthropic PBC shares\nheld by the estate:\n44,539,240 shares\nSeries B preferred.",
+    "firstLineNumber": 1,
+    "highlights": [
+     {
+      "line": 3,
+      "fromFrame": 30,
+      "match": "44,539,240 shares",
+      "tone": "gold",
+      "annotation": {
+       "label": "ANTHROPIC",
+       "title": "The lucky ticket",
+       "body": "Estate sale schedule, 2024"
       }
-     ],
-     "unit": "$B",
-     "reveal": [
-      0.1,
-      3.06
-     ],
-     "out": 5.36
-    },
-    "source": "Bankruptcy court filings \u00b7 $ billions",
-    "title": {
-     "text": "ANTHROPIC STAKE \u00b7 $ BILLIONS",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 5.36,
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
      }
-    }
+    ],
+    "reveal": "lines",
+    "startFrame": 8,
+    "lineRevealFrames": 17,
+    "source": "Anthropic sale schedule, Case 22-11068"
    }
   },
   {
-   "shot_id": "E38_65",
-   "start": 411.41,
-   "end": 416.15,
-   "duration_s": 4.74,
+   "shot_id": "E38_76",
+   "start": 408.95,
+   "end": 414.09,
+   "duration_s": 5.14,
    "narration": {
     "cue_id": "E38_068",
     "cue_ids": [
@@ -4588,9 +4788,9 @@
      },
      "reveal": [
       0.1,
-      2.44
+      2.84
      ],
-     "out": 4.74
+     "out": 5.14
     },
     "source": "Anthropic stake \u00b7 $ millions, estate sale 2024",
     "title": {
@@ -4599,7 +4799,7 @@
       0.1,
       0.4
      ],
-     "out": 4.74,
+     "out": 5.14,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -4608,75 +4808,48 @@
    }
   },
   {
-   "shot_id": "E38_66",
-   "start": 416.15,
-   "end": 423.07,
-   "duration_s": 6.92,
+   "shot_id": "E38_77",
+   "start": 414.09,
+   "end": 419.27,
+   "duration_s": 5.18,
    "narration": {
     "cue_id": "E38_069",
     "cue_ids": [
      "E38_069"
     ]
    },
-   "template": "WaterfallChart2",
+   "template": "CodeSpecTerminal",
    "props": {
-    "chart": {
-     "start": {
-      "label": "SERIES B",
-      "value": 44.54,
-      "valueText": "44.54M",
-      "claim": "C28"
-     },
-     "steps": [
-      {
-       "label": "FIRST SALE",
-       "value": -29.47,
-       "valueText": "-29.47M",
-       "claim": "C29"
-      },
-      {
-       "label": "SECOND SALE",
-       "value": -15.07,
-       "valueText": "-15.07M",
-       "claim": "C30"
+    "kicker": "THE STAKE",
+    "windowTitle": "Anthropic sale schedule, Doc 10348-1",
+    "variant": "spec",
+    "language": "spec",
+    "code": "Series B preferred shares\nheld by the estate:\n44,539,240 shares\nsold in two tranches,\nMarch to June 2024.",
+    "firstLineNumber": 1,
+    "highlights": [
+     {
+      "line": 3,
+      "fromFrame": 45,
+      "match": "44,539,240 shares",
+      "tone": "gold",
+      "annotation": {
+       "label": "THE STAKE",
+       "title": "Series B stake",
+       "body": "Estate sale schedule, 2024"
       }
-     ],
-     "total": {
-      "label": "REMAINING",
-      "value": 0,
-      "valueText": "0.00M",
-      "claim": "C30"
-     },
-     "reveal": [
-      0.1,
-      4.5
-     ],
-     "out": 6.92
-    },
-    "source": "Estate sale schedules \u00b7 millions of shares",
-    "title": {
-     "text": "ANTHROPIC SHARES SOLD \u00b7 M SHARES",
-     "reveal": [
-      2.5,
-      2.8
-     ],
-     "out": 6.92,
-     "sync": {
-      "cue": "E38_069",
-      "word": "forty-four"
-     },
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
      }
-    }
+    ],
+    "reveal": "lines",
+    "startFrame": 8,
+    "lineRevealFrames": 19,
+    "source": "Anthropic sale schedule, Case 22-11068"
    }
   },
   {
-   "shot_id": "E38_67",
-   "start": 423.07,
-   "end": 429.45,
-   "duration_s": 6.38,
+   "shot_id": "E38_78",
+   "start": 419.27,
+   "end": 424.69,
+   "duration_s": 5.42,
    "narration": {
     "cue_id": "E38_070",
     "cue_ids": [
@@ -4709,22 +4882,18 @@
      "highlight": "FIRST SALE",
      "reveal": [
       0.1,
-      4.08
+      3.12
      ],
-     "out": 6.38
+     "out": 5.42
     },
     "source": "Estate sale schedules, 2024 \u00b7 $ millions",
     "title": {
      "text": "ANTHROPIC SALE SPLIT \u00b7 $M",
      "reveal": [
-      2.72,
-      3.02
+      0.1,
+      0.4
      ],
-     "out": 6.38,
-     "sync": {
-      "cue": "E38_070",
-      "word": "sold"
-     },
+     "out": 5.42,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -4733,10 +4902,10 @@
    }
   },
   {
-   "shot_id": "E38_68",
-   "start": 429.45,
-   "end": 434.41,
-   "duration_s": 4.96,
+   "shot_id": "E38_79",
+   "start": 424.69,
+   "end": 429.23,
+   "duration_s": 4.54,
    "narration": {
     "cue_id": "E38_071",
     "cue_ids": [
@@ -4768,9 +4937,9 @@
      },
      "reveal": [
       0.1,
-      2.66
+      2.24
      ],
-     "out": 4.96
+     "out": 4.54
     },
     "source": "Estate sale schedules, 2024 \u00b7 $ millions gross",
     "title": {
@@ -4779,7 +4948,7 @@
       0.1,
       0.4
      ],
-     "out": 4.96,
+     "out": 4.54,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -4788,10 +4957,10 @@
    }
   },
   {
-   "shot_id": "E38_69",
-   "start": 434.41,
-   "end": 440.51,
-   "duration_s": 6.1,
+   "shot_id": "E38_80",
+   "start": 429.23,
+   "end": 435.19,
+   "duration_s": 5.96,
    "narration": {
     "cue_id": "E38_072",
     "cue_ids": [
@@ -4807,7 +4976,7 @@
       0.1,
       0.4
      ],
-     "out": 6.1,
+     "out": 5.96,
      "copy": {
       "role": "headline",
       "polarity": "positive"
@@ -4821,7 +4990,7 @@
       0.4,
       2.6
      ],
-     "out": 6.1,
+     "out": 5.96,
      "accounts": [
       {
        "label": "CUSTOMERS"
@@ -4837,7 +5006,7 @@
       {
        "from": 0,
        "to": 1,
-       "label": "FUNDS TAKEN OVER",
+       "label": "OVER $8B TAKEN",
        "valueText": "$8B",
        "value": 8,
        "claim": "C06",
@@ -4875,195 +5044,265 @@
    }
   },
   {
-   "shot_id": "E38_70",
-   "start": 440.51,
-   "end": 448.46,
-   "duration_s": 7.95,
+   "shot_id": "E38_81",
+   "start": 435.19,
+   "end": 439.27,
+   "duration_s": 4.08,
    "narration": {
     "cue_id": "E38_073",
     "cue_ids": [
      "E38_073"
     ]
    },
-   "template": "AreaCompare",
+   "template": "MapLocationZoom",
    "props": {
-    "chart": {
-     "before": {
-      "label": "GROSS SALE 2024",
-      "value": 1336.4,
-      "valueText": "$1,336.4M",
-      "claim": "C31"
-     },
-     "after": {
-      "label": "COST 2021",
-      "value": 500,
-      "valueText": "$500M",
-      "claim": "C28"
-     },
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 7.95
-    },
-    "source": "Anthropic stake \u00b7 $ millions",
-    "title": {
-     "text": "COST VS GROSS SALE \u00b7 $M",
-     "reveal": [
-      4.01,
-      4.31
-     ],
-     "out": 7.95,
-     "sync": {
-      "cue": "E38_073",
-      "word": "Not"
-     },
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
+    "kicker": "WHO SOLD IT",
+    "stops": [
+     {
+      "name": "Wilmington, Delaware",
+      "lon": -75.55,
+      "lat": 39.74,
+      "zoom": 60,
+      "date": "2024",
+      "caption": "The estate sold it, not Bankman-Fried",
+      "pinTone": "gold"
      }
-    }
+    ],
+    "introFrames": 10,
+    "travelFrames": 31,
+    "holdFrames": 25,
+    "showRoutes": true,
+    "source": "FTX bankruptcy court, estate sales 2024"
    }
   },
   {
-   "shot_id": "E38_71",
-   "start": 448.46,
-   "end": 454.32,
-   "duration_s": 5.86,
+   "shot_id": "E38_82",
+   "start": 439.27,
+   "end": 442.6,
+   "duration_s": 3.33,
+   "narration": {
+    "cue_id": "E38_073",
+    "cue_ids": [
+     "E38_073"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "NOT HIS FORESIGHT",
+     "subline": "NASSAU, BAHAMAS",
+     "reveal": [
+      0.85,
+      1.15
+     ],
+     "out": 3.33,
+     "copy": {
+      "role": "headline",
+      "polarity": "negative"
+     }
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 1.11,
+       "scale": 1.16,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 2.22,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 3.23,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "nassau-bridge",
+   "asset": {
+    "file": "nassau-bridge.jpg"
+   },
+   "credit": "Larry D. Moore",
+   "asset_sync": {
+    "cue": "E38_073",
+    "words": "foresight"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.6,
+    "dir": "left"
+   }
+  },
+  {
+   "shot_id": "E38_83",
+   "start": 442.6,
+   "end": 448.34,
+   "duration_s": 5.74,
    "narration": {
     "cue_id": "E38_074",
     "cue_ids": [
      "E38_074"
     ]
    },
-   "template": "DualLineChart2",
+   "template": "NumberCard2",
    "props": {
-    "chart": {
-     "series": [
-      {
-       "name": "PAID BY IT",
-       "points": [
-        {
-         "label": "2024",
-         "value": 0,
-         "valueText": "$0B",
-         "claim": "C31"
-        },
-        {
-         "label": "LATER",
-         "value": 0,
-         "valueText": "$0B",
-         "claim": "C31"
-        }
-       ]
-      },
-      {
-       "name": "ESTATE",
-       "points": [
-        {
-         "label": "2024",
-         "value": 1.34,
-         "valueText": "$1.34B",
-         "claim": "C31"
-        },
-        {
-         "label": "LATER",
-         "value": 1.34,
-         "valueText": "$1.34B",
-         "claim": "C31"
-        }
-       ]
-      }
-     ],
+    "caption": {
+     "text": "ANTHROPIC VALUATIONS",
      "reveal": [
       0.1,
-      3.56
+      0.4
      ],
-     "out": 5.86
-    },
-    "source": "Later valuations vs estate sale \u00b7 $ billions",
-    "title": {
-     "text": "HYPOTHETICAL VALUE \u00b7 $ BILLIONS",
-     "reveal": [
-      2.64,
-      2.94
-     ],
-     "out": 5.86,
-     "sync": {
-      "cue": "E38_074",
-      "word": "They"
-     },
+     "out": 5.74,
      "copy": {
-      "role": "headline",
+      "role": "caption",
       "polarity": "neutral"
      }
+    },
+    "value": {
+     "text": "$0",
+     "claim": "C31",
+     "reveal": [
+      0.36,
+      0.56
+     ],
+     "out": 5.74,
+     "sync": {
+      "cue": "E38_074",
+      "word": "Anthropic"
+     }
+    },
+    "label": {
+     "text": "ANTHROPIC VALUATIONS",
+     "reveal": [
+      0.36,
+      0.41
+     ],
+     "out": 5.74,
+     "copy": {
+      "role": "label",
+      "polarity": "neutral"
+     }
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
     }
    }
   },
   {
-   "shot_id": "E38_72",
-   "start": 454.32,
-   "end": 459.54,
-   "duration_s": 5.22,
+   "shot_id": "E38_84",
+   "start": 448.34,
+   "end": 453.14,
+   "duration_s": 4.8,
    "narration": {
     "cue_id": "E38_075",
     "cue_ids": [
      "E38_075"
     ]
    },
-   "template": "AnimatedLineChart",
+   "template": "PhotoCard",
    "props": {
-    "chart": {
-     "points": [
-      {
-       "x": 2022,
-       "label": "FROZEN",
-       "value": 100,
-       "valueText": "100%",
-       "claim": "C25"
-      },
-      {
-       "x": 2024,
-       "label": "PROJECTED",
-       "value": 118,
-       "valueText": "118%",
-       "claim": "C22"
-      },
-      {
-       "x": 2026,
-       "label": "PAID",
-       "value": 105,
-       "valueText": "105%",
-       "claim": "C25"
-      }
-     ],
-     "unit": "%",
-     "reveal": [
-      0.1,
-      2.92
-     ],
-     "out": 5.22
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
     },
-    "source": "Plan projection vs main classes paid \u00b7 % of frozen claim",
-    "title": {
-     "text": "PROJECTED, THEN PAID \u00b7 %",
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "card": {
+     "title": "ASSETS REBOUNDED",
+     "subline": "CLAIMS FROZEN NEAR THE BOTTOM",
      "reveal": [
-      0.1,
-      0.4
+      0.05,
+      0.3
      ],
-     "out": 5.22,
+     "out": 4.8,
      "copy": {
       "role": "headline",
-      "polarity": "positive"
+      "polarity": "neutral"
      }
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 1.6,
+       "scale": 1.16,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 3.2,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 4.7,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
     }
+   },
+   "asset_id": "btc-keys",
+   "asset": {
+    "file": "btc-keys.jpg"
+   },
+   "credit": "Satheesh Sankaran",
+   "asset_sync": {
+    "cue": "E38_075",
+    "words": "Other assets rebounded"
    }
   },
   {
-   "shot_id": "E38_73",
-   "start": 459.54,
-   "end": 465.18,
-   "duration_s": 5.64,
+   "shot_id": "E38_85",
+   "start": 453.14,
+   "end": 458.76,
+   "duration_s": 5.62,
    "narration": {
     "cue_id": "E38_076",
     "cue_ids": [
@@ -5095,9 +5334,9 @@
      },
      "reveal": [
       0.1,
-      3.34
+      3.32
      ],
-     "out": 5.64
+     "out": 5.62
     },
     "source": "Robinhood, Aug 2023 \u00b7 millions of shares",
     "title": {
@@ -5106,7 +5345,7 @@
       0.1,
       0.4
      ],
-     "out": 5.64,
+     "out": 5.62,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -5115,125 +5354,182 @@
    }
   },
   {
-   "shot_id": "E38_74",
-   "start": 465.18,
-   "end": 469.9,
-   "duration_s": 4.72,
+   "shot_id": "E38_86",
+   "start": 458.76,
+   "end": 463.54,
+   "duration_s": 4.78,
    "narration": {
     "cue_id": "E38_077",
     "cue_ids": [
      "E38_077"
     ]
    },
-   "template": "WaterfallChart2",
+   "template": "CodeSpecTerminal",
    "props": {
-    "chart": {
-     "start": {
-      "label": "ESTATE SALES",
-      "value": 0,
-      "valueText": "$0M",
-      "claim": "C27"
-     },
-     "steps": [
-      {
+    "kicker": "SEPARATE TRACK",
+    "windowTitle": "Robinhood seizure record",
+    "variant": "spec",
+    "language": "spec",
+    "code": "government seizure track\nRobinhood shares recovered:\n$605.7 million",
+    "firstLineNumber": 1,
+    "highlights": [
+     {
+      "line": 3,
+      "fromFrame": 30,
+      "match": "$605.7 million",
+      "tone": "gold",
+      "annotation": {
        "label": "SEIZURE",
-       "value": 605.7,
-       "valueText": "+$605.7M",
-       "claim": "C27"
+       "title": "Separate track",
+       "body": "Not ordinary estate sales"
       }
-     ],
-     "total": {
-      "label": "ROBINHOOD",
-      "value": 605.7,
-      "valueText": "$605.7M",
-      "claim": "C27"
-     },
-     "reveal": [
-      0.1,
-      2.42
-     ],
-     "out": 4.72
-    },
-    "source": "US Marshals seizure, Robinhood buyback \u00b7 $ millions",
-    "title": {
-     "text": "A SEPARATE SEIZURE TRACK \u00b7 $M",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 4.72,
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
      }
-    }
+    ],
+    "reveal": "lines",
+    "startFrame": 8,
+    "lineRevealFrames": 27,
+    "source": "US Marshals seizure; Robinhood buyback"
    }
   },
   {
-   "shot_id": "E38_75",
-   "start": 469.9,
-   "end": 477.04,
-   "duration_s": 7.14,
+   "shot_id": "E38_87",
+   "start": 463.54,
+   "end": 467.71,
+   "duration_s": 4.17,
    "narration": {
     "cue_id": "E38_078",
     "cue_ids": [
      "E38_078"
     ]
    },
-   "template": "ShareDonut2",
+   "template": "FlowNetworkDiagram",
    "props": {
-    "chart": {
-     "segments": [
+    "kicker": "RECOVERY, MIXED SOURCES",
+    "title": "Sales, settlements, timing luck",
+    "nodes": [
+     {
+      "id": "sales",
+      "label": "Asset sales",
+      "role": "real",
+      "icon": "chart"
+     },
+     {
+      "id": "settlements",
+      "label": "Legal settlements",
+      "role": "real",
+      "icon": "document"
+     },
+     {
+      "id": "luck",
+      "label": "Timing luck",
+      "role": "unplanned",
+      "icon": "coins",
+      "tone": "gold"
+     },
+     {
+      "id": "recovery",
+      "label": "Recovery",
+      "role": "mixed",
+      "icon": "bank"
+     }
+    ],
+    "edges": [
+     {
+      "from": "sales",
+      "to": "recovery",
+      "label": "sold"
+     },
+     {
+      "from": "settlements",
+      "to": "recovery",
+      "label": "settled"
+     },
+     {
+      "from": "luck",
+      "to": "recovery",
+      "label": "rebound",
+      "broken": true,
+      "warning": "Nobody inside FTX planned this"
+     }
+    ],
+    "startFrame": 10,
+    "stepFrames": 18,
+    "drawFrames": 35,
+    "source": "FTX bankruptcy estate, recovery sources"
+   }
+  },
+  {
+   "shot_id": "E38_88",
+   "start": 467.71,
+   "end": 471.12,
+   "duration_s": 3.41,
+   "narration": {
+    "cue_id": "E38_078",
+    "cue_ids": [
+     "E38_078"
+    ]
+   },
+   "template": "MoneyFlow2",
+   "props": {
+    "flow": {
+     "sources": [
       {
-       "label": "ANTHROPIC",
+       "label": "ANTHROPIC SALE",
        "value": 1336.4,
        "valueText": "$1,336.4M",
        "claim": "C31"
       },
       {
-       "label": "ROBINHOOD",
+       "label": "ROBINHOOD RECOVERY",
        "value": 605.7,
        "valueText": "$605.7M",
        "claim": "C27"
       }
      ],
-     "total": {
-      "label": "ESTATE SALES",
+     "target": {
+      "label": "TWO SALES",
       "value": 1942.1,
       "valueText": "$1,942.1M",
       "claim": "C31"
      },
-     "highlight": "ANTHROPIC",
      "reveal": [
       0.1,
-      4.5
+      1.11
      ],
-     "out": 7.14
+     "out": 3.41
     },
-    "source": "Estate sales \u00b7 $ millions gross, one recovery source",
-    "title": {
-     "text": "ESTATE SALES IN THE MIX \u00b7 $ MILLIONS",
+    "source": "Estate asset sales \u00b7 $ millions, gross",
+    "caption": {
+     "text": "TIMING LUCK, UNPLANNED",
      "reveal": [
-      3.36,
-      3.66
+      0.4,
+      0.9
      ],
-     "out": 7.14,
-     "sync": {
-      "cue": "E38_078",
-      "word": "and"
-     },
+     "out": 3.41,
+     "copy": {
+      "role": "caption",
+      "polarity": "positive"
+     }
+    },
+    "title": {
+     "text": "MIXED RECOVERY SOURCES \u00b7 $M",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 3.41,
      "copy": {
       "role": "headline",
-      "polarity": "neutral"
+      "polarity": "positive"
      }
     }
    }
   },
   {
-   "shot_id": "E38_76",
-   "start": 477.04,
-   "end": 482.32,
-   "duration_s": 5.28,
+   "shot_id": "E38_89",
+   "start": 471.12,
+   "end": 476.02,
+   "duration_s": 4.9,
    "narration": {
     "cue_id": "E38_079",
     "cue_ids": [
@@ -5256,23 +5552,13 @@
        "value": 105,
        "valueText": "105%",
        "claim": "C25"
-      },
-      {
-       "label": "FROZEN CLAIM",
-       "before": 100,
-       "beforeText": "100%",
-       "after": 100,
-       "afterText": "100%",
-       "value": 100,
-       "valueText": "100%",
-       "claim": "C25"
       }
      ],
      "reveal": [
       0.1,
-      2.98
+      2.6
      ],
-     "out": 5.28
+     "out": 4.9
     },
     "source": "Plan projection vs main classes paid \u00b7 % of claim",
     "title": {
@@ -5281,7 +5567,7 @@
       0.1,
       0.4
      ],
-     "out": 5.28,
+     "out": 4.9,
      "copy": {
       "role": "headline",
       "polarity": "positive"
@@ -5290,61 +5576,115 @@
    }
   },
   {
-   "shot_id": "E38_77",
-   "start": 482.32,
-   "end": 488.76,
-   "duration_s": 6.44,
+   "shot_id": "E38_90",
+   "start": 476.02,
+   "end": 482.18,
+   "duration_s": 6.16,
    "narration": {
     "cue_id": "E38_080",
     "cue_ids": [
      "E38_080"
     ]
    },
-   "template": "AreaCompare",
+   "template": "KineticStatement",
    "props": {
-    "chart": {
-     "before": {
-      "label": "FORECAST: OVER $16B",
-      "value": 16.3,
-      "valueText": "$16.3B",
-      "claim": "C22"
-     },
-     "after": {
-      "label": "CUSTOMER FUNDS TAKEN",
-      "value": 8,
-      "valueText": "$8B",
-      "claim": "C06"
-     },
-     "reveal": [
-      0.1,
-      0.8
+    "statement": {
+     "text": "LUCK DOES NOT ERASE THEFT",
+     "groups": [
+      {
+       "text": "LUCK DOES NOT ERASE THEFT",
+       "at": 0.35
+      }
      ],
-     "out": 6.44
-    },
-    "source": "More than $8B taken vs estate forecast \u00b7 $ billions",
-    "title": {
-     "text": "LUCK DOES NOT REWRITE THEFT \u00b7 $ BILLIONS",
+     "zone": "center",
      "reveal": [
-      3.12,
-      3.42
+      0.05,
+      0.5
      ],
-     "out": 6.44,
-     "sync": {
-      "cue": "E38_080",
-      "word": "court"
-     },
+     "out": 6.16,
+     "headline": true,
      "copy": {
       "role": "headline",
       "polarity": "negative"
      }
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.11,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "JUDGED AT THE TAKING",
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
+      {
+       "text": "LUCK",
+       "sub": "AFTER THE THEFT",
+       "icon": "bank"
+      },
+      {
+       "text": "THE COURT",
+       "sub": "JUDGED THE TAKING",
+       "icon": "bank"
+      },
+      {
+       "text": "THE TAKING",
+       "sub": "NOT REBOUND",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.05,
+      3.117,
+      3.797
+     ],
+     "step_anchors": [
+      {
+       "cue": "E38_080",
+       "word": "Luck",
+       "onset_s": 0.05
+      },
+      {
+       "cue": "E38_080",
+       "word": "court",
+       "onset_s": 3.117
+      },
+      {
+       "cue": "E38_080",
+       "word": "taking",
+       "onset_s": 3.797
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.117
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 3.797
+      }
+     ],
+     "out": 6.16
     }
    }
   },
   {
-   "shot_id": "E38_78",
-   "start": 488.76,
-   "end": 495.26,
-   "duration_s": 6.5,
+   "shot_id": "E38_91",
+   "start": 482.18,
+   "end": 488.04,
+   "duration_s": 5.86,
    "narration": {
     "cue_id": "E38_081",
     "cue_ids": [
@@ -5358,10 +5698,10 @@
      "y": 0.38
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 6
     },
@@ -5369,10 +5709,10 @@
      "title": "CONVICTED \u00b7 2 NOV 2023",
      "subline": "MOYNIHAN COURTHOUSE, NYC",
      "reveal": [
-      0.1,
-      0.8
+      0.05,
+      0.3
      ],
-     "out": 6.5,
+     "out": 5.86,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -5387,19 +5727,19 @@
        "y": 0
       },
       {
-       "at": 2.17,
+       "at": 1.95,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 4.33,
+       "at": 3.91,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 6.4,
+       "at": 5.76,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -5418,121 +5758,54 @@
    }
   },
   {
-   "shot_id": "E38_79",
-   "start": 495.26,
-   "end": 500.86,
-   "duration_s": 5.6,
+   "shot_id": "E38_92",
+   "start": 488.04,
+   "end": 493.46,
+   "duration_s": 5.42,
    "narration": {
     "cue_id": "E38_082",
     "cue_ids": [
      "E38_082"
     ]
    },
-   "template": "MoneyFlow2",
+   "template": "NumberCard2",
    "props": {
-    "flow": {
-     "sources": [
+    "compare": {
+     "mode": "bars",
+     "title": "SENTENCED VS MAXIMUM \u00b7 YEARS",
+     "items": [
       {
        "label": "SENTENCED",
        "value": 25,
-       "valueText": "25",
-       "claim": "C32"
+       "text": "25",
+       "claim": "C32",
+       "at": 0.05,
+       "sync": {
+        "cue": "E38_082",
+        "word": "On"
+       },
+       "reveal": [
+        0.05,
+        0.85
+       ]
       },
       {
-       "label": "BELOW MAXIMUM",
-       "value": 125,
-       "valueText": "125",
-       "claim": "C32"
+       "label": "MAXIMUM FACED",
+       "value": 110,
+       "text": "110",
+       "claim": "C32",
+       "at": 2.74,
+       "sync": {
+        "cue": "E38_082",
+        "word": "sentenced"
+       },
+       "reveal": [
+        2.74,
+        3.54
+       ]
       }
      ],
-     "target": {
-      "label": "MAXIMUM FACED",
-      "value": 150,
-      "valueText": "150",
-      "claim": "C32"
-     },
-     "reveal": [
-      0.1,
-      3.3
-     ],
-     "out": 5.6
-    },
-    "source": "SDNY sentence, 28 Mar 2024 \u00b7 years",
-    "caption": {
-     "text": "25 OF 150 YEARS",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 5.6,
-     "copy": {
-      "role": "caption",
-      "polarity": "neutral"
-     }
-    },
-    "title": {
-     "text": "SENTENCED 2024 \u00b7 YEARS",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 5.6,
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
-     }
-    }
-   }
-  },
-  {
-   "shot_id": "E38_80",
-   "start": 500.86,
-   "end": 505.9,
-   "duration_s": 5.04,
-   "narration": {
-    "cue_id": "E38_083",
-    "cue_ids": [
-     "E38_083"
-    ]
-   },
-   "template": "NumberCard2",
-   "props": {
-    "caption": {
-     "text": "BILLION-DOLLAR JUDGMENT",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 5.04,
-     "copy": {
-      "role": "caption",
-      "polarity": "neutral"
-     }
-    },
-    "value": {
-     "text": "$11.02B",
-     "claim": "C32",
-     "reveal": [
-      2.38,
-      2.58
-     ],
-     "out": 5.04,
-     "sync": {
-      "cue": "E38_083",
-      "word": "eleven"
-     }
-    },
-    "label": {
-     "text": "BILLION-DOLLAR JUDGMENT",
-     "reveal": [
-      2.38,
-      2.43
-     ],
-     "out": 5.04,
-     "copy": {
-      "role": "label",
-      "polarity": "neutral"
-     }
+     "out": 5.42
     },
     "focal": {
      "x": 0.5,
@@ -5541,280 +5814,124 @@
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.1,
-     "txFrom": -4,
-     "txTo": 4,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 6
     }
    }
   },
   {
-   "shot_id": "E38_81",
-   "start": 505.9,
-   "end": 510.83,
-   "duration_s": 4.93,
+   "shot_id": "E38_93",
+   "start": 493.46,
+   "end": 498.02,
+   "duration_s": 4.56,
+   "narration": {
+    "cue_id": "E38_083",
+    "cue_ids": [
+     "E38_083"
+    ]
+   },
+   "template": "CodeSpecTerminal",
+   "props": {
+    "kicker": "FORFEITURE",
+    "windowTitle": "SDNY judgment, 28 Mar 2024",
+    "variant": "spec",
+    "language": "spec",
+    "code": "forfeiture judgment\nproceeds of the fraud:\n$11.02 billion",
+    "firstLineNumber": 1,
+    "highlights": [
+     {
+      "line": 3,
+      "fromFrame": 30,
+      "match": "$11.02 billion",
+      "tone": "crimson",
+      "annotation": {
+       "label": "FORFEITURE",
+       "title": "Court judgment",
+       "body": "Separate from diversion"
+      }
+     }
+    ],
+    "reveal": "lines",
+    "startFrame": 8,
+    "lineRevealFrames": 25,
+    "source": "SDNY judgment, 28 Mar 2024"
+   }
+  },
+  {
+   "shot_id": "E38_94",
+   "start": 498.02,
+   "end": 502.84,
+   "duration_s": 4.82,
    "narration": {
     "cue_id": "E38_084",
     "cue_ids": [
      "E38_084"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "NumberCard2",
    "props": {
-    "chart": {
-     "beforeLabel": "NOV 2022",
-     "afterLabel": "MAR 2024",
-     "highlight": "DIVERSION OVER",
-     "lines": [
-      {
-       "label": "DIVERSION OVER",
-       "before": 8,
-       "beforeText": "$8B",
-       "after": 8,
-       "afterText": "$8B",
-       "value": 8,
-       "valueText": "$8B",
-       "claim": "C12"
-      },
+    "compare": {
+     "mode": "bars",
+     "title": "TWO SEPARATE MEASURES \u00b7 $ BILLIONS, NOT ADDED",
+     "items": [
       {
        "label": "FORFEITURE",
-       "before": 0,
-       "beforeText": "$0B",
-       "after": 11.02,
-       "afterText": "$11.02B",
        "value": 11.02,
-       "valueText": "$11.02B",
-       "claim": "C32"
+       "text": "$11.02B",
+       "claim": "C32",
+       "at": 0.14,
+       "sync": {
+        "cue": "E38_084",
+        "word": "forfeiture"
+       },
+       "reveal": [
+        0.14,
+        0.94
+       ]
+      },
+      {
+       "label": "CUSTOMER DIVERSION",
+       "value": 8,
+       "text": "$8B",
+       "claim": "C06",
+       "at": 2.68,
+       "sync": {
+        "cue": "E38_084",
+        "word": "eight"
+       },
+       "reveal": [
+        2.68,
+        3.48
+       ]
       }
      ],
-     "reveal": [
-      0.1,
-      2.63
-     ],
-     "out": 4.93
+     "out": 4.82
     },
-    "source": "DOJ release \u00b7 over $8B diversion, separate \u00b7 $ billions",
-    "title": {
-     "text": "TWO SEPARATE MEASURES \u00b7 $ BILLIONS",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 4.93,
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
-     }
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
     }
    }
   },
   {
-   "shot_id": "E38_82",
-   "start": 510.83,
-   "end": 517.01,
-   "duration_s": 6.18,
+   "shot_id": "E38_95",
+   "start": 502.84,
+   "end": 508.66,
+   "duration_s": 5.82,
    "narration": {
     "cue_id": "E38_085",
     "cue_ids": [
      "E38_085"
-    ]
-   },
-   "template": "MoneyFlow2",
-   "props": {
-    "flow": {
-     "sources": [
-      {
-       "label": "SENTENCED",
-       "value": 25,
-       "valueText": "25",
-       "claim": "C32"
-      },
-      {
-       "label": "BELOW MAXIMUM",
-       "value": 125,
-       "valueText": "125",
-       "claim": "C32"
-      }
-     ],
-     "target": {
-      "label": "MAXIMUM FACED",
-      "value": 150,
-      "valueText": "150",
-      "claim": "C32"
-     },
-     "reveal": [
-      0.1,
-      3.88
-     ],
-     "out": 6.18
-    },
-    "source": "Second Circuit, Jun 2026 \u00b7 years to serve",
-    "caption": {
-     "text": "25 YEARS STANDS",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 6.18,
-     "copy": {
-      "role": "caption",
-      "polarity": "neutral"
-     }
-    },
-    "title": {
-     "text": "CONVICTION AFFIRMED \u00b7 YEARS",
-     "reveal": [
-      2.72,
-      3.02
-     ],
-     "out": 6.18,
-     "sync": {
-      "cue": "E38_085",
-      "word": "conviction"
-     },
-     "copy": {
-      "role": "headline",
-      "polarity": "positive"
-     }
-    }
-   }
-  },
-  {
-   "shot_id": "E38_83",
-   "start": 517.01,
-   "end": 522.43,
-   "duration_s": 5.42,
-   "narration": {
-    "cue_id": "E38_086",
-    "cue_ids": [
-     "E38_086"
-    ]
-   },
-   "template": "ShareDonut2",
-   "props": {
-    "chart": {
-     "segments": [
-      {
-       "label": "ELLISON",
-       "value": 24,
-       "valueText": "24",
-       "claim": "C34"
-      },
-      {
-       "label": "BANKMAN-FRIED",
-       "value": 300,
-       "valueText": "300",
-       "claim": "C32"
-      }
-     ],
-     "total": {
-      "label": "COMBINED TERMS",
-      "value": 324,
-      "valueText": "324",
-      "claim": "C34"
-     },
-     "highlight": "ELLISON",
-     "reveal": [
-      0.1,
-      3.12
-     ],
-     "out": 5.42
-    },
-    "source": "DOJ sentencing releases \u00b7 months imposed",
-    "title": {
-     "text": "PRISON TERMS \u00b7 MONTHS",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 5.42,
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
-     }
-    }
-   }
-  },
-  {
-   "shot_id": "E38_84",
-   "start": 522.43,
-   "end": 527.87,
-   "duration_s": 5.44,
-   "narration": {
-    "cue_id": "E38_087",
-    "cue_ids": [
-     "E38_087"
-    ]
-   },
-   "template": "DualLineChart2",
-   "props": {
-    "chart": {
-     "series": [
-      {
-       "name": "COUNTS",
-       "points": [
-        {
-         "label": "PLEADED",
-         "value": 4,
-         "valueText": "4",
-         "claim": "C35"
-        },
-        {
-         "label": "SENTENCED",
-         "value": 4,
-         "valueText": "4",
-         "claim": "C35"
-        }
-       ]
-      },
-      {
-       "name": "SUPERVISED",
-       "points": [
-        {
-         "label": "PLEADED",
-         "value": 0,
-         "valueText": "0",
-         "claim": "C35"
-        },
-        {
-         "label": "SENTENCED",
-         "value": 3,
-         "valueText": "3",
-         "claim": "C35"
-        }
-       ]
-      }
-     ],
-     "reveal": [
-      0.1,
-      3.14
-     ],
-     "out": 5.44
-    },
-    "source": "DOJ sentencing release \u00b7 counts pleaded, years supervised",
-    "title": {
-     "text": "WANG: TIME SERVED, SUPERVISION",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 5.44,
-     "copy": {
-      "role": "headline",
-      "polarity": "positive"
-     }
-    }
-   }
-  },
-  {
-   "shot_id": "E38_85",
-   "start": 527.87,
-   "end": 532.97,
-   "duration_s": 5.1,
-   "narration": {
-    "cue_id": "E38_088",
-    "cue_ids": [
-     "E38_088"
     ]
    },
    "template": "PhotoCard",
@@ -5824,21 +5941,22 @@
      "y": 0.38
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": -5,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 6
     },
     "card": {
-     "title": "SINGH: TIME SERVED",
+     "title": "25 YEARS STANDS \u00b7 AFFIRMED 2026",
      "subline": "MDC BROOKLYN \u00b7 PHOTO 2025",
+     "claim": "C32",
      "reveal": [
-      0.1,
-      0.8
+      0.05,
+      0.3
      ],
-     "out": 5.1,
+     "out": 5.82,
      "copy": {
       "role": "headline",
       "polarity": "positive"
@@ -5853,19 +5971,19 @@
        "y": 0
       },
       {
-       "at": 1.7,
+       "at": 1.94,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 3.4,
+       "at": 3.88,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 5.0,
+       "at": 5.72,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -5873,21 +5991,183 @@
      ]
     }
    },
-   "asset_id": "mdc-track",
+   "asset_id": "mdc-wide",
    "asset": {
-    "file": "mdc-track.jpg"
+    "file": "mdc-wide.jpg"
    },
    "credit": "Kidfly182",
    "asset_sync": {
-    "cue": "E38_088",
-    "words": "Singh pleaded guilty"
+    "cue": "E38_085",
+    "words": "Second Circuit affirmed"
    }
   },
   {
-   "shot_id": "E38_86",
-   "start": 532.97,
-   "end": 538.25,
-   "duration_s": 5.28,
+   "shot_id": "E38_96",
+   "start": 508.66,
+   "end": 514.02,
+   "duration_s": 5.36,
+   "narration": {
+    "cue_id": "E38_086",
+    "cue_ids": [
+     "E38_086"
+    ]
+   },
+   "template": "DossierCastGrid",
+   "props": {
+    "kicker": "WHO COOPERATED",
+    "title": "Ellison pleaded guilty",
+    "layout": "grid",
+    "members": [
+     {
+      "name": "Caroline Ellison",
+      "role": "Alameda chief, 7 counts",
+      "keyFact": "24 months in prison",
+      "status": {
+       "label": "Prison",
+       "tone": "crimson"
+      }
+     },
+     {
+      "name": "Gary Wang",
+      "role": "FTX co-founder, 4 counts",
+      "keyFact": "Time served, supervision",
+      "status": {
+       "label": "Time served",
+       "tone": "gold"
+      }
+     },
+     {
+      "name": "Nishad Singh",
+      "role": "Engineering head, 6 counts",
+      "keyFact": "Time served, supervision",
+      "status": {
+       "label": "Time served",
+       "tone": "gold"
+      }
+     }
+    ],
+    "spotlight": [
+     {
+      "fromFrame": 15,
+      "index": 0
+     }
+    ],
+    "source": "DOJ sentencing releases, 2024"
+   }
+  },
+  {
+   "shot_id": "E38_97",
+   "start": 514.02,
+   "end": 519.42,
+   "duration_s": 5.4,
+   "narration": {
+    "cue_id": "E38_087",
+    "cue_ids": [
+     "E38_087"
+    ]
+   },
+   "template": "DossierCastGrid",
+   "props": {
+    "kicker": "WHO COOPERATED",
+    "title": "Wang pleaded guilty",
+    "layout": "grid",
+    "members": [
+     {
+      "name": "Caroline Ellison",
+      "role": "Alameda chief, 7 counts",
+      "keyFact": "24 months in prison",
+      "status": {
+       "label": "Prison",
+       "tone": "crimson"
+      }
+     },
+     {
+      "name": "Gary Wang",
+      "role": "FTX co-founder, 4 counts",
+      "keyFact": "Time served, supervision",
+      "status": {
+       "label": "Time served",
+       "tone": "gold"
+      }
+     },
+     {
+      "name": "Nishad Singh",
+      "role": "Engineering head, 6 counts",
+      "keyFact": "Time served, supervision",
+      "status": {
+       "label": "Time served",
+       "tone": "gold"
+      }
+     }
+    ],
+    "spotlight": [
+     {
+      "fromFrame": 15,
+      "index": 1
+     }
+    ],
+    "source": "DOJ sentencing releases, 2024"
+   }
+  },
+  {
+   "shot_id": "E38_98",
+   "start": 519.42,
+   "end": 524.12,
+   "duration_s": 4.7,
+   "narration": {
+    "cue_id": "E38_088",
+    "cue_ids": [
+     "E38_088"
+    ]
+   },
+   "template": "DossierCastGrid",
+   "props": {
+    "kicker": "WHO COOPERATED",
+    "title": "Singh pleaded guilty",
+    "layout": "grid",
+    "members": [
+     {
+      "name": "Caroline Ellison",
+      "role": "Alameda chief, 7 counts",
+      "keyFact": "24 months in prison",
+      "status": {
+       "label": "Prison",
+       "tone": "crimson"
+      }
+     },
+     {
+      "name": "Gary Wang",
+      "role": "FTX co-founder, 4 counts",
+      "keyFact": "Time served, supervision",
+      "status": {
+       "label": "Time served",
+       "tone": "gold"
+      }
+     },
+     {
+      "name": "Nishad Singh",
+      "role": "Engineering head, 6 counts",
+      "keyFact": "Time served, supervision",
+      "status": {
+       "label": "Time served",
+       "tone": "gold"
+      }
+     }
+    ],
+    "spotlight": [
+     {
+      "fromFrame": 15,
+      "index": 2
+     }
+    ],
+    "source": "DOJ sentencing releases, 2024"
+   }
+  },
+  {
+   "shot_id": "E38_99",
+   "start": 524.12,
+   "end": 529.58,
+   "duration_s": 5.46,
    "narration": {
     "cue_id": "E38_089",
     "cue_ids": [
@@ -5901,10 +6181,10 @@
      "y": 0.38
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": 0,
-     "txTo": 5,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
      "tyFrom": 0,
      "tyTo": 6
     },
@@ -5912,10 +6192,10 @@
      "title": "TIME SERVED IS NOT CLEARED",
      "subline": "MDC BROOKLYN \u00b7 PHOTO 2025",
      "reveal": [
-      0.1,
-      0.8
+      0.05,
+      0.3
      ],
-     "out": 5.28,
+     "out": 5.46,
      "copy": {
       "role": "headline",
       "polarity": "negative"
@@ -5930,19 +6210,19 @@
        "y": 0
       },
       {
-       "at": 1.76,
+       "at": 1.82,
        "scale": 1.16,
        "x": 1.5,
        "y": -1
       },
       {
-       "at": 3.52,
+       "at": 3.64,
        "scale": 1.08,
        "x": -1.0,
        "y": 0
       },
       {
-       "at": 5.18,
+       "at": 5.36,
        "scale": 1.12,
        "x": 0,
        "y": 0
@@ -5961,149 +6241,204 @@
    }
   },
   {
-   "shot_id": "E38_87",
-   "start": 538.25,
-   "end": 545.25,
-   "duration_s": 7.0,
+   "shot_id": "E38_100",
+   "start": 529.58,
+   "end": 533.73,
+   "duration_s": 4.15,
    "narration": {
     "cue_id": "E38_090",
     "cue_ids": [
      "E38_090"
     ]
    },
-   "template": "UnitGrid2",
+   "template": "DossierCastGrid",
    "props": {
-    "chart": {
-     "total": 100,
-     "valueText": "90",
-     "states": [
-      {
-       "highlighted": 90,
-       "countText": "90",
-       "valueText": "90",
-       "claim": "C37",
-       "cue": "E38_090",
-       "anchor": "ninety",
-       "sync": {
-        "cue": "E38_090",
-        "word": "ninety"
-       },
-       "anchor_onset_s": 2.08,
-       "reveal": [
-        1.88,
-        4.2
-       ]
+    "kicker": "DIFFERENT CRIMES",
+    "title": "Salame was different",
+    "layout": "sequential",
+    "members": [
+     {
+      "name": "Ryan Salame",
+      "role": "Political contributions, money transmission",
+      "keyFact": "90 months in prison",
+      "status": {
+       "label": "Prison",
+       "tone": "crimson"
       }
-     ],
+     },
+     {
+      "name": "Caroline Ellison",
+      "role": "Alameda chief, fraud",
+      "keyFact": "24 months in prison",
+      "status": {
+       "label": "Prison",
+       "tone": "gold"
+      }
+     }
+    ],
+    "spotlight": [
+     {
+      "fromFrame": 15,
+      "index": 0
+     }
+    ],
+    "source": "DOJ sentencing releases, 2024"
+   }
+  },
+  {
+   "shot_id": "E38_101",
+   "start": 533.73,
+   "end": 536.5,
+   "duration_s": 2.77,
+   "narration": {
+    "cue_id": "E38_090",
+    "cue_ids": [
+     "E38_090"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "caption": {
+     "text": "UNLICENSED TRANSMISSION",
      "reveal": [
       0.1,
-      4.5
+      0.4
      ],
-     "out": 7.0
-    },
-    "source": "DOJ sentencing release \u00b7 months imposed",
-    "caption": {
-     "text": "90 MONTHS, SALAME",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 7.0,
+     "out": 2.77,
      "copy": {
       "role": "caption",
       "polarity": "neutral"
      }
     },
-    "title": {
-     "text": "SALAME \u00b7 MONTHS",
+    "value": {
+     "text": "90",
+     "claim": "C37",
      "reveal": [
-      0.1,
-      0.4
+      0.63,
+      0.83
      ],
-     "out": 7.0,
+     "out": 2.77,
+     "sync": {
+      "cue": "E38_090",
+      "word": "unlicensed"
+     }
+    },
+    "label": {
+     "text": "UNLICENSED TRANSMISSION",
+     "reveal": [
+      0.63,
+      0.68
+     ],
+     "out": 2.77,
      "copy": {
-      "role": "headline",
+      "role": "label",
       "polarity": "neutral"
      }
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.02,
+     "txFrom": 4,
+     "txTo": -4,
+     "tyFrom": 0,
+     "tyTo": 6
     }
    }
   },
   {
-   "shot_id": "E38_88",
-   "start": 545.25,
-   "end": 550.99,
-   "duration_s": 5.74,
+   "shot_id": "E38_102",
+   "start": 536.5,
+   "end": 542.5,
+   "duration_s": 6.0,
    "narration": {
     "cue_id": "E38_091",
     "cue_ids": [
      "E38_091"
     ]
    },
-   "template": "DualLineChart2",
+   "template": "QuoteCard",
    "props": {
-    "chart": {
-     "series": [
+    "focal": {
+     "x": 0.5,
+     "y": 0.3
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 5,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "camera_path": {
+     "keys": [
       {
-       "name": "SALAME",
-       "points": [
-        {
-         "label": "CHARGED",
-         "value": 90,
-         "valueText": "90",
-         "claim": "C37"
-        },
-        {
-         "label": "SENTENCED",
-         "value": 90,
-         "valueText": "90",
-         "claim": "C37"
-        }
-       ]
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
       },
       {
-       "name": "ELLISON",
-       "points": [
-        {
-         "label": "CHARGED",
-         "value": 24,
-         "valueText": "24",
-         "claim": "C34"
-        },
-        {
-         "label": "SENTENCED",
-         "value": 24,
-         "valueText": "24",
-         "claim": "C34"
-        }
-       ]
+       "at": 2.0,
+       "scale": 1.14,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 4.0,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 5.9,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
       }
-     ],
-     "reveal": [
-      0.1,
-      3.44
-     ],
-     "out": 5.74
+     ]
     },
-    "source": "DOJ sentencing release \u00b7 months, not customer theft",
-    "title": {
-     "text": "PRECISION MATTERS \u00b7 MONTHS",
+    "quote": {
+     "text": "He was not sentenced for stealing customer funds.",
+     "zone": "lower",
      "reveal": [
-      0.1,
-      0.4
+      0.35,
+      0.75
      ],
-     "out": 5.74,
+     "out": 6.0,
+     "sync": {
+      "cue": "E38_091",
+      "word": "He"
+     },
      "copy": {
       "role": "headline",
-      "polarity": "neutral"
+      "polarity": "negative",
+      "source_line": "He was not sentenced for stealing customer funds. Precision matters, even for the guilty."
+     }
+    },
+    "attribution": {
+     "text": "SALAME \u00b7 DIFFERENT CRIMES",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.0,
+     "sync": {
+      "cue": "E38_091",
+      "word": "He"
      }
     }
    }
   },
   {
-   "shot_id": "E38_89",
-   "start": 550.99,
-   "end": 556.37,
-   "duration_s": 5.38,
+   "shot_id": "E38_103",
+   "start": 542.5,
+   "end": 548.36,
+   "duration_s": 5.86,
    "narration": {
     "cue_id": "E38_092",
     "cue_ids": [
@@ -6115,19 +6450,19 @@
     "flow": {
      "sources": [
       {
-       "label": "OVER: CUSTOMERS",
+       "label": "CUSTOMERS, OVER",
        "value": 8,
        "valueText": ">$8B",
        "claim": "C12"
       },
       {
-       "label": "OVER: INVESTORS",
+       "label": "INVESTORS, OVER",
        "value": 1.7,
        "valueText": ">$1.7B",
        "claim": "C12"
       },
       {
-       "label": "OVER: LENDERS",
+       "label": "LENDERS, OVER",
        "value": 1.3,
        "valueText": ">$1.3B",
        "claim": "C12"
@@ -6141,18 +6476,18 @@
      },
      "reveal": [
       0.1,
-      3.08
+      3.56
      ],
-     "out": 5.38
+     "out": 5.86
     },
-    "source": "DOJ \u00b7 over $8B from customers alone, floors summed",
+    "source": "DOJ sentencing release \u00b7 $ billions, floors summed",
     "caption": {
-     "text": "OVER, CUSTOMERS ALONE",
+     "text": "OVER $8B FROM CUSTOMERS ALONE",
      "reveal": [
       0.4,
       0.9
      ],
-     "out": 5.38,
+     "out": 5.86,
      "copy": {
       "role": "caption",
       "polarity": "neutral"
@@ -6161,10 +6496,14 @@
     "title": {
      "text": "DEFRAUDED, FLOOR SUM \u00b7 $ BILLIONS",
      "reveal": [
-      0.1,
-      0.4
+      2.6,
+      2.9
      ],
-     "out": 5.38,
+     "out": 5.86,
+     "sync": {
+      "cue": "E38_092",
+      "word": "over"
+     },
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -6173,10 +6512,10 @@
    }
   },
   {
-   "shot_id": "E38_90",
-   "start": 556.37,
-   "end": 562.69,
-   "duration_s": 6.32,
+   "shot_id": "E38_104",
+   "start": 548.36,
+   "end": 554.52,
+   "duration_s": 6.16,
    "narration": {
     "cue_id": "E38_093",
     "cue_ids": [
@@ -6220,18 +6559,18 @@
      },
      "reveal": [
       0.1,
-      4.02
+      3.86
      ],
-     "out": 6.32
+     "out": 6.16
     },
     "source": "Investor statements \u00b7 $ millions, three named investors",
     "title": {
      "text": "INVESTOR EQUITY WRITTEN TO ZERO \u00b7 $M",
      "reveal": [
-      2.76,
-      3.06
+      2.84,
+      3.14
      ],
-     "out": 6.32,
+     "out": 6.16,
      "sync": {
       "cue": "E38_093",
       "word": "for"
@@ -6244,10 +6583,10 @@
    }
   },
   {
-   "shot_id": "E38_91",
-   "start": 562.69,
-   "end": 568.03,
-   "duration_s": 5.34,
+   "shot_id": "E38_105",
+   "start": 554.52,
+   "end": 559.34,
+   "duration_s": 4.82,
    "narration": {
     "cue_id": "E38_094",
     "cue_ids": [
@@ -6263,7 +6602,7 @@
       0.1,
       0.4
      ],
-     "out": 5.34,
+     "out": 4.82,
      "copy": {
       "role": "headline",
       "polarity": "neutral"
@@ -6277,7 +6616,7 @@
       0.4,
       2.6
      ],
-     "out": 5.34,
+     "out": 4.82,
      "accounts": [
       {
        "label": "CUSTOMERS"
@@ -6293,7 +6632,7 @@
       {
        "from": 0,
        "to": 1,
-       "label": "FUNDS TAKEN OVER",
+       "label": "OVER $8B TAKEN",
        "valueText": "$8B",
        "value": 8,
        "claim": "C06",
@@ -6340,58 +6679,120 @@
    }
   },
   {
-   "shot_id": "E38_92",
-   "start": 568.03,
-   "end": 572.77,
-   "duration_s": 4.74,
+   "shot_id": "E38_106",
+   "start": 559.34,
+   "end": 564.22,
+   "duration_s": 4.88,
    "narration": {
     "cue_id": "E38_095",
     "cue_ids": [
      "E38_095"
     ]
    },
+   "template": "MapLocationZoom",
+   "props": {
+    "kicker": "FRAUD AT THE TAKING",
+    "stops": [
+     {
+      "name": "New York",
+      "lon": -74.01,
+      "lat": 40.71,
+      "zoom": 60,
+      "date": "2023",
+      "caption": "Fraud complete when money was taken",
+      "pinTone": "crimson"
+     }
+    ],
+    "introFrames": 10,
+    "travelFrames": 43,
+    "holdFrames": 25,
+    "showRoutes": true,
+    "source": "SDNY trial, fraud at the taking"
+   }
+  },
+  {
+   "shot_id": "E38_107",
+   "start": 564.22,
+   "end": 573.67,
+   "duration_s": 9.45,
+   "narration": {
+    "cue_id": "E38_096",
+    "cue_ids": [
+     "E38_096"
+    ]
+   },
    "template": "QuoteCard",
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.28
+     "y": 0.3
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.1,
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
      "txFrom": -3,
      "txTo": 3,
      "tyFrom": 0,
      "tyTo": 6
     },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.05,
+       "x": -1.5,
+       "y": 0
+      },
+      {
+       "at": 3.15,
+       "scale": 1.14,
+       "x": 1.5,
+       "y": -1
+      },
+      {
+       "at": 6.3,
+       "scale": 1.08,
+       "x": -1.0,
+       "y": 0
+      },
+      {
+       "at": 9.35,
+       "scale": 1.12,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
     "quote": {
-     "text": "The fraud was complete when customer money was taken.",
+     "text": "One hundred eighteen percent was an offer projected on paper.",
      "zone": "lower",
      "reveal": [
-      0.4,
-      0.8
+      0.35,
+      0.75
      ],
-     "out": 4.74,
+     "out": 9.45,
      "sync": {
-      "cue": "E38_095",
-      "word": "fraud"
+      "cue": "E38_096",
+      "word": "offer"
      },
+     "claim": "C22",
+     "valueText": "118%",
      "copy": {
-      "role": "quote",
-      "polarity": "neutral",
-      "source_line": "The fraud was complete when customer money was taken and hidden, long before prices recovered."
+      "role": "headline",
+      "polarity": "positive",
+      "source_line": "One hundred eighteen percent was an offer projected on paper."
      }
     },
     "attribution": {
-     "text": "FRAUD AT THE TAKING",
+     "text": "OFFER ON PAPER \u00b7 25 YEARS SERVED",
      "reveal": [
-      0.4,
-      0.8
+      0.35,
+      0.75
      ],
-     "out": 4.74,
+     "out": 9.45,
      "sync": {
-      "cue": "E38_095",
-      "word": "fraud"
+      "cue": "E38_096",
+      "word": "offer"
      }
     }
    },
@@ -6402,80 +6803,9 @@
    "credit": "U.S. Government"
   },
   {
-   "shot_id": "E38_93",
-   "start": 572.77,
-   "end": 582.71,
-   "duration_s": 9.94,
-   "narration": {
-    "cue_id": "E38_096",
-    "cue_ids": [
-     "E38_096"
-    ]
-   },
-   "template": "MoneyFlow2",
-   "props": {
-    "flow": {
-     "sources": [
-      {
-       "label": "SENTENCED",
-       "value": 25,
-       "valueText": "25",
-       "claim": "C32"
-      },
-      {
-       "label": "BELOW MAXIMUM",
-       "value": 125,
-       "valueText": "125",
-       "claim": "C32"
-      }
-     ],
-     "target": {
-      "label": "MAXIMUM FACED",
-      "value": 150,
-      "valueText": "150",
-      "claim": "C32"
-     },
-     "reveal": [
-      0.1,
-      7.14
-     ],
-     "out": 9.94
-    },
-    "source": "SDNY sentence, 28 Mar 2024 \u00b7 years",
-    "caption": {
-     "text": "SENTENCE BEING SERVED",
-     "reveal": [
-      0.4,
-      0.9
-     ],
-     "out": 9.94,
-     "copy": {
-      "role": "caption",
-      "polarity": "positive"
-     }
-    },
-    "title": {
-     "text": "25 YEARS, BEING SERVED \u00b7 YEARS",
-     "reveal": [
-      4.64,
-      4.94
-     ],
-     "out": 9.94,
-     "sync": {
-      "cue": "E38_096",
-      "word": "Twenty-five"
-     },
-     "copy": {
-      "role": "headline",
-      "polarity": "positive"
-     }
-    }
-   }
-  },
-  {
-   "shot_id": "E38_94",
-   "start": 582.71,
-   "end": 587.71,
+   "shot_id": "E38_108",
+   "start": 573.67,
+   "end": 578.67,
    "duration_s": 5.0,
    "narration": {
     "cue_ids": []

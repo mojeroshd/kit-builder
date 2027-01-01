@@ -4,7 +4,7 @@ Hook: verbatim cue 001. Narration cues: 96. Chapters: 6. All figures locked in c
 
 ## Chapter 1 — Offered 118 Percent
 
-001. FTX customers were offered 118% of their money back — so why is Sam Bankman-Fried still serving 25 years in prison?
+001. Customers were offered more than their money back. So why is the founder serving twenty-five years? Because that payout hides where eight billion dollars really went.
 002. That word, offered, is doing heavy work. One hundred eighteen percent was a projection, not a payment.
 003. In May 2024, the bankruptcy plan projected about 118% for ninety-eight percent of creditors, counted by number.
 004. By July 2026, the main customer classes had actually received one hundred five percent, cumulatively.
@@ -38,7 +38,7 @@ Hook: verbatim cue 001. Narration cues: 96. Chapters: 6. All figures locked in c
 029. By mid-2022, internal ledgers showed Alameda owing FTX approximately eight billion dollars in fiat.
 030. That exceeded everything FTX had earned in its entire life, according to the CFTC complaint.
 031. In 2022, the liability was moved to an account tied to an unrelated individual.
-032. The CFTC called it 'our Korean friend's account'. The point was concealment, and avoiding interest.
+032. Bankman-Fried called it 'our Korean friend's account', the CFTC alleged. The point was concealment, and avoiding interest.
 
 ## Chapter 3 — Nine Days in November
 

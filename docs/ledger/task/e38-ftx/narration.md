@@ -4,7 +4,7 @@ Locked title. 96 narration cues. Two-part split at cue 49.
 ## PART 1
 
 [CUE: chapter — Offered 118 Percent]
-FTX customers were offered 118% of their money back — so why is Sam Bankman-Fried still serving 25 years in prison?
+Customers were offered more than their money back. So why is the founder serving twenty-five years? Because that payout hides where eight billion dollars really went.
 
 That word, offered, is doing heavy work. One hundred eighteen percent was a projection, not a payment.
 
@@ -67,7 +67,7 @@ That exceeded everything FTX had earned in its entire life, according to the CFT
 
 In 2022, the liability was moved to an account tied to an unrelated individual.
 
-The CFTC called it 'our Korean friend's account'. The point was concealment, and avoiding interest.
+Bankman-Fried called it 'our Korean friend's account', the CFTC alleged. The point was concealment, and avoiding interest.
 
 [CUE: chapter — Nine Days in November]
 Investors, meanwhile, were allegedly told Alameda had no special privileges and customer assets were safe.

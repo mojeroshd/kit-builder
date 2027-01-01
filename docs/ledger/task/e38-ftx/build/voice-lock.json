@@ -8,7 +8,7 @@
   "style": "Investigative, conversational",
   "settings": null
  },
- "segments": 16,
+ "segments": 39,
  "problems": [],
  "rule": "one voice id, model, style and settings for every segment of the episode voiceover"
 }

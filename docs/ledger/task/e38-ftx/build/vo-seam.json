@@ -1,0 +1,52 @@
+{
+ "schema": "timeledger.voice-hygiene.v1.vo-seam",
+ "verdict": "FAIL",
+ "blocking": true,
+ "parts": [
+  {
+   "part": 1,
+   "sha256": "0cf2fd1df4af51dd2d44037b033522b72af4d4d47f40c3fef662b2d312ad15bc",
+   "window_s": [
+    290.697,
+    305.697
+   ],
+   "loudness_dbfs": -19.613,
+   "pitch_hz": 96.735,
+   "centroid_hz": 1726.892,
+   "voiced_frames": 148,
+   "wpm": 169.583
+  },
+  {
+   "part": 2,
+   "sha256": "1e4d0dc9da7e14d67dfe4a3e1d24d60a4fda945f88fa9219f70f6935b51ec908",
+   "window_s": [
+    0,
+    15.0
+   ],
+   "loudness_dbfs": -17.728,
+   "pitch_hz": 103.829,
+   "centroid_hz": 1305.194,
+   "voiced_frames": 171,
+   "wpm": 175.896
+  }
+ ],
+ "deltas": {
+  "loudness_db": 1.885,
+  "pitch_pct": 7.333,
+  "centroid_pct": 24.419,
+  "rate_pct": 3.723
+ },
+ "tolerances": {
+  "loudness_db": 1.5,
+  "pitch_pct": 6.0,
+  "centroid_pct": 10.0,
+  "rate_pct": 10.0
+ },
+ "part2_gain_db": -1.885,
+ "problems": [
+  "loudness shifts 1.89 dB across the seam (limit 1.50 dB) -- regenerate the part with the episode seed; never patch the join in the mix",
+  "median pitch shifts 7.33 % across the seam (limit 6.00 %) -- regenerate the part with the episode seed; never patch the join in the mix",
+  "spectral centroid (timbre) shifts 24.42 % across the seam (limit 10.00 %) -- regenerate the part with the episode seed; never patch the join in the mix"
+ ],
+ "rule": "the last 15 s of Part 1 and the first 15 s of Part 2 match in loudness, pitch, timbre and rate"
+}

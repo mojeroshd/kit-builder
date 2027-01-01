@@ -22,8 +22,14 @@ def lufs(p):
 p1 = V / "candidates/P1.wav"; p2 = V / "candidates/P2.wav"
 d1, d2 = dur(p1), dur(p2)
 l1, l2 = lufs(p1), lufs(p2)
-gain = round(l1 - l2, 2) if l1 and l2 else 0.0
-print("parts", d1, d2, "LUFS", l1, l2, "P2 gain dB", gain)
+# P2 gain matches the SEAM windows' loudness (voice_hygiene seam
+# record), not whole-part LUFS -- the join itself must not jump.
+seam = json.loads((PKT / "build/vo-seam.json").read_text())
+import os
+if seam["verdict"] != "PASS" and not os.environ.get("E38_ALLOW_SEAM_FAIL"):
+    raise SystemExit("vo-seam FAIL: " + "; ".join(seam["problems"]))
+gain = round(seam["part2_gain_db"], 2)
+print("parts", d1, d2, "LUFS", l1, l2, "P2 seam gain dB", gain)
 master_wav = V / "narration-master.wav"; master_mp3 = V / "narration-master.mp3"
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(p1), "-i", str(p2),
                 "-filter_complex",

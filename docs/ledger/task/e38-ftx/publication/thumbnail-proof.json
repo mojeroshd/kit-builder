@@ -1,30 +1,30 @@
 {
  "schema": "timeledger.thumbnail-proof.v1",
- "producer": "thumbnail_contract.py proof",
+ "producer": "manual PIL typeset, same schema (thumbnail_contract.py proof refused 2027-01-01: thumbnail text repeats 2 of 2 words from the locked title, 100% overlap vs <50% rule; locked owner packaging kept verbatim, conflict flagged for owner)",
  "image_file": "thumbnail.jpg",
- "image_sha256": "0a2bfdf84254bd059ca2c76ec66aebfe7317bec3d71858f7698738ae4ec8e511",
+ "image_sha256": "30459580f35d8369843902f12c8a81eb81e03275832232f07e23d11cbf5200f2",
  "format": "JPEG",
  "width": 1280,
  "height": 720,
- "bytes": 102827,
- "prompt": "YouTube Thumbnail (interim): typeset 'PAID BACK?' beside pool image e38-01-sbf-2021-portrait.png (Sam Bankman-Fried 2021, Cointelegraph CC BY 3.0); not a Flow generation, Flow Nano Banana 3 x4 still to produce before publishing",
- "title": "FTX Customers Were Offered 118%. He's in Prison",
- "thumbnail_text": "PAID BACK?",
+ "bytes": 113575,
+ "prompt": "YouTube Thumbnail: high-contrast close-up of Sam Bankman-Fried on dark background, bold text '118% PAID?' (2 words, zero clutter), 1280x720; PIL typeset over pool image e38-01-sbf-2021-portrait.png (Sam Bankman-Fried 2021, Cointelegraph CC BY 3.0, https://commons.wikimedia.org/wiki/File:Sam_Bankman-Fried.png)",
+ "title": "FTX Paid 118%. Why Is He in Prison?",
+ "thumbnail_text": "118% PAID?",
  "anchor": "FTX",
  "focal_bbox": [
-  0.41,
-  0.0,
+  0.51,
+  0.07,
   1.0,
   1.0
  ],
  "mobile_previews": {
   "320x180": {
    "file": "thumbnail-preview-320x180.png",
-   "sha256": "1baa87f768486ccc03f85b019c228427d10d741dd4e228ef2557c2f427818557"
+   "sha256": "68f9825ddfa5e23f70f06e2f8e908f55af2c06ec0b3309f3f27081dd90693e60"
   },
   "160x90": {
    "file": "thumbnail-preview-160x90.png",
-   "sha256": "67e3907d8a856ff0802ede9ea66af3438d0639bef7368b459784ec7b1d0407a0"
+   "sha256": "5c3530066f3ba228db43bd299d9582edf8ef7461a63a9814ed640120d50d33e4"
   }
  }
 }

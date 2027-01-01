@@ -1,383 +1,383 @@
 1
-00:00:00,000 --> 00:00:08,580
-FTX customers were offered 118% of their money back — so why is Sam Bankman-Fried still serving 25 years in prison?
+00:00:00,000 --> 00:00:11,440
+Customers were offered more than their money back. So why is the founder serving twenty-five years? Because that payout hides where eight billion dollars really went.
 
 2
-00:00:08,580 --> 00:00:15,740
+00:00:11,440 --> 00:00:18,620
 That word, offered, is doing heavy work. One hundred eighteen percent was a projection, not a payment.
 
 3
-00:00:15,740 --> 00:00:23,240
+00:00:18,620 --> 00:00:25,780
 In May 2024, the bankruptcy plan projected about 118% for ninety-eight percent of creditors, counted by number.
 
 4
-00:00:23,240 --> 00:00:29,980
+00:00:25,780 --> 00:00:33,260
 By July 2026, the main customer classes had actually received one hundred five percent, cumulatively.
 
 5
-00:00:29,980 --> 00:00:36,040
+00:00:33,260 --> 00:00:39,380
 So customers were not simply handed their coins back, and Bankman-Fried was not cleared by the later recovery.
 
 6
-00:00:36,040 --> 00:00:42,420
+00:00:39,380 --> 00:00:45,380
 Both things are true at once: the estate found billions, and the founder stole billions first.
 
 7
-00:00:42,420 --> 00:00:49,180
+00:00:45,380 --> 00:00:51,280
 To see how, start with the empire investors thought they were buying into in January 2022.
 
 8
-00:00:49,180 --> 00:00:55,240
+00:00:51,280 --> 00:00:56,940
 That month, FTX raised four hundred million dollars at a thirty-two billion dollar paper valuation.
 
 9
-00:00:55,240 --> 00:01:01,860
+00:00:56,940 --> 00:01:02,860
 Paper is the key word. A valuation is a price for shares, not cash sitting in a vault.
 
 10
-00:01:01,860 --> 00:01:07,880
+00:01:02,860 --> 00:01:08,800
 Forbes had estimated Bankman-Fried himself at twenty-two point five billion dollars in October 2021.
 
 11
-00:01:07,880 --> 00:01:14,620
+00:01:08,800 --> 00:01:16,240
 After a later round, that estimate rose to twenty-six point five billion dollars. Forbes never audited FTX's books.
 
 12
-00:01:14,620 --> 00:01:20,180
+00:01:16,240 --> 00:01:23,130
 The name was on a Miami arena. The face was on magazine covers. The story looked finished.
 
 13
-00:01:20,180 --> 00:01:26,580
+00:01:23,130 --> 00:01:28,310
 Sequoia put in two hundred thirteen point five million dollars, then marked the stake to zero.
 
 14
-00:01:26,580 --> 00:01:31,520
+00:01:28,310 --> 00:01:33,490
 Temasek invested two hundred seventy-five million dollars after about eight months of due diligence.
 
 15
-00:01:31,520 --> 00:01:37,500
+00:01:33,490 --> 00:01:39,190
 Ontario Teachers put in ninety-five million. Paradigm reportedly put in two hundred seventy-eight million.
 
 16
-00:01:37,500 --> 00:01:44,100
+00:01:39,190 --> 00:01:45,550
 SoftBank's Vision Fund put in ninety-seven million. Smart money was not the same as safe money.
 
 17
-00:01:44,100 --> 00:01:49,700
+00:01:45,550 --> 00:01:51,170
 Alameda Research began around October 2017, founded by Bankman-Fried and Gary Wang.
 
 18
-00:01:49,700 --> 00:01:55,620
+00:01:51,170 --> 00:01:57,110
 FTX began operations around May 2019, with Wang and Nishad Singh as co-founders.
 
 19
-00:01:55,620 --> 00:02:04,180
+00:01:57,110 --> 00:02:05,610
 Caroline Ellison became Alameda co-chief executive in October 2021, then sole chief in August 2022.
 
 20
-00:02:04,180 --> 00:02:10,180
+00:02:05,610 --> 00:02:11,150
 From the start, some customer dollar deposits went into bank accounts controlled by Alameda.
 
 21
-00:02:10,180 --> 00:02:16,740
+00:02:11,150 --> 00:02:18,010
 Alameda commingled that money and spent it, while the liability hid inside FTX's own records.
 
 22
-00:02:16,740 --> 00:02:25,760
+00:02:18,010 --> 00:02:26,750
 The internal account was labelled fiat at ftx dot com. Customers saw balances on screens. Alameda had the cash.
 
 23
-00:02:25,760 --> 00:02:31,700
+00:02:26,750 --> 00:02:32,130
 Regulators say that hidden liability grew to more than eight billion dollars of customer assets.
 
 24
-00:02:31,700 --> 00:02:37,100
+00:02:32,130 --> 00:02:37,970
 In the code, Alameda's account carried a special setting: an 'allow negative flag'.
 
 25
-00:02:37,100 --> 00:02:42,340
+00:02:37,970 --> 00:02:42,870
 That flag let Alameda trade and withdraw without sufficient assets in its account.
 
 26
-00:02:42,340 --> 00:02:48,900
+00:02:42,870 --> 00:02:49,430
 Its borrowing limit was raised to approximately sixty-five billion dollars. That was capacity, not theft.
 
 27
-00:02:48,900 --> 00:02:54,540
+00:02:49,430 --> 00:02:54,810
 Alameda was also exempt from the automatic liquidation that would have stopped an ordinary customer.
 
 28
-00:02:54,540 --> 00:03:00,240
+00:02:54,810 --> 00:03:00,790
 No other customer had those privileges. The casino's sister firm was playing with house credit.
 
 29
-00:03:00,240 --> 00:03:07,220
+00:03:00,790 --> 00:03:07,290
 By mid-2022, internal ledgers showed Alameda owing FTX approximately eight billion dollars in fiat.
 
 30
-00:03:07,220 --> 00:03:12,980
+00:03:07,290 --> 00:03:13,490
 That exceeded everything FTX had earned in its entire life, according to the CFTC complaint.
 
 31
-00:03:12,980 --> 00:03:18,360
+00:03:13,490 --> 00:03:18,730
 In 2022, the liability was moved to an account tied to an unrelated individual.
 
 32
-00:03:18,360 --> 00:03:25,920
-The CFTC called it 'our Korean friend's account'. The point was concealment, and avoiding interest.
+00:03:18,730 --> 00:03:26,750
+Bankman-Fried called it 'our Korean friend's account', the CFTC alleged. The point was concealment, and avoiding interest.
 
 33
-00:03:25,920 --> 00:03:32,460
+00:03:26,750 --> 00:03:33,290
 Investors, meanwhile, were allegedly told Alameda had no special privileges and customer assets were safe.
 
 34
-00:03:32,460 --> 00:03:39,180
+00:03:33,290 --> 00:03:40,090
 Audited financials shown to investors omitted Alameda's undocumented line of credit entirely, regulators say.
 
 35
-00:03:39,180 --> 00:03:45,400
+00:03:40,090 --> 00:03:46,170
 On November second, 2022, CoinDesk reported a leaked Alameda balance sheet dated June thirtieth.
 
 36
-00:03:45,400 --> 00:03:51,120
+00:03:46,170 --> 00:03:51,940
 It showed about fourteen point six billion in assets against about eight billion in liabilities.
 
 37
-00:03:51,120 --> 00:03:57,910
+00:03:51,940 --> 00:03:58,620
 Much of the asset side was FTT, FTX's own token: about five point eight billion dollars of exposure.
 
 38
-00:03:57,910 --> 00:04:03,880
+00:03:58,620 --> 00:04:05,780
 On November sixth, Binance chief Changpeng Zhao announced he would liquidate his remaining FTT.
 
 39
-00:04:03,880 --> 00:04:09,000
+00:04:05,780 --> 00:04:10,800
 Ellison answered that the balance sheet was only a subset, with over ten billion more elsewhere.
 
 40
-00:04:09,000 --> 00:04:14,530
+00:04:10,800 --> 00:04:18,280
 On November seventh, Bankman-Fried tweeted: 'FTX is fine. Assets are fine.'
 
 41
-00:04:14,530 --> 00:04:20,980
+00:04:18,280 --> 00:04:25,580
 Customers heard reassurance. Inside, the shortfall was already apparent, the CFTC later alleged.
 
 42
-00:04:20,980 --> 00:04:25,940
+00:04:25,580 --> 00:04:31,060
 On November eighth, Binance signed a non-binding deal to acquire FTX dot com.
 
 43
-00:04:25,940 --> 00:04:31,920
+00:04:31,060 --> 00:04:37,600
 On November ninth, Binance walked away after due diligence, citing mishandled customer funds reports.
 
 44
-00:04:31,920 --> 00:04:37,810
+00:04:37,600 --> 00:04:44,100
 On November eleventh, FTX filed for Chapter 11 bankruptcy in Delaware. Bankman-Fried resigned.
 
 45
-00:04:37,810 --> 00:04:43,300
+00:04:44,100 --> 00:04:49,980
 John Ray the Third took over as chief executive, and Bankman-Fried's resignation took effect immediately.
 
 46
-00:04:43,300 --> 00:04:48,770
+00:04:49,980 --> 00:04:55,580
 Ray wrote: 'Never in my career have I seen such a complete failure of corporate controls'.
 
 47
-00:04:48,770 --> 00:04:53,560
+00:04:55,580 --> 00:05:00,860
 Bankman-Fried was arrested in the Bahamas on December twelfth, and extradited nine days later.
 
 48
-00:04:53,560 --> 00:04:59,300
+00:05:00,860 --> 00:05:06,770
 Ellison and Wang pleaded guilty on December nineteenth, and began cooperating with prosecutors.
 
 49
-00:04:59,300 --> 00:05:06,880
+00:05:06,770 --> 00:05:12,210
 Here is the twist that confuses almost everyone: bankruptcy froze every claim in dollars.
 
 50
-00:05:06,880 --> 00:05:12,760
+00:05:12,210 --> 00:05:17,930
 The petition date, November eleventh 2022, fixed what one coin was worth as a claim.
 
 51
-00:05:12,760 --> 00:05:17,600
+00:05:17,930 --> 00:05:23,010
 One Bitcoin became a claim for sixteen thousand eight hundred seventy-one dollars and sixty-three cents.
 
 52
-00:05:17,600 --> 00:05:24,300
+00:05:23,010 --> 00:05:29,950
 One Ether became one thousand two hundred fifty-eight dollars and eighty-four cents. Solana, about sixteen dollars.
 
 53
-00:05:24,300 --> 00:05:29,540
+00:05:29,950 --> 00:05:35,110
 Customers would be paid in cash, not coins, whatever crypto prices did afterward.
 
 54
-00:05:29,540 --> 00:05:35,480
+00:05:35,110 --> 00:05:40,910
 That freeze hurt if prices rebounded. It also made a percentage above one hundred possible.
 
 55
-00:05:35,480 --> 00:05:40,860
+00:05:40,910 --> 00:05:45,790
 Customer claims carried nine percent post-petition interest, to the extent funds were available.
 
 56
-00:05:40,860 --> 00:05:45,780
+00:05:45,790 --> 00:05:50,870
 Small convenience claims, fifty thousand dollars or less, were treated as their own class.
 
 57
-00:05:45,780 --> 00:05:52,280
+00:05:50,870 --> 00:05:56,870
 In May 2024, the plan forecast fourteen point five to sixteen point three billion distributable.
 
 58
-00:05:52,280 --> 00:05:56,800
+00:05:56,870 --> 00:06:01,550
 That is where one hundred eighteen percent came from: a projection for most creditors by number.
 
 59
-00:05:56,800 --> 00:06:02,140
+00:06:01,550 --> 00:06:06,230
 When the court confirmed the plan that October, the projection was about one hundred nineteen percent.
 
 60
-00:06:02,140 --> 00:06:07,860
+00:06:06,230 --> 00:06:11,490
 The plan took effect on January third, 2025. First payments followed that February.
 
 61
-00:06:07,860 --> 00:06:13,550
+00:06:11,490 --> 00:06:16,450
 By the fifth distribution, in July 2026, main customer classes stood at one hundred five percent.
 
 62
-00:06:13,550 --> 00:06:18,310
+00:06:16,450 --> 00:06:20,930
 Convenience claims stood at one hundred twenty percent of their frozen dollar claims.
 
 63
-00:06:18,310 --> 00:06:24,890
+00:06:20,930 --> 00:06:26,590
 Do the arithmetic on one Bitcoin: one hundred five percent is about seventeen thousand seven hundred fifteen dollars.
 
 64
-00:06:24,890 --> 00:06:33,270
+00:06:26,590 --> 00:06:33,490
 Generous against a frozen 2022 price, certainly. Still not the return of the asset itself, or its later gains.
 
 65
-00:06:33,270 --> 00:06:40,230
+00:06:33,490 --> 00:06:39,350
 So where did the recovery money come from? Not from restarting FTX. From selling what remained.
 
 66
-00:06:40,230 --> 00:06:46,050
+00:06:39,350 --> 00:06:44,610
 The estate monetised venture stakes, tokens, settlements and seized assets, piece by piece.
 
 67
-00:06:46,050 --> 00:06:51,410
+00:06:44,610 --> 00:06:48,950
 Its luckiest ticket was Anthropic, the artificial intelligence company behind Claude.
 
 68
-00:06:51,410 --> 00:06:56,150
+00:06:48,950 --> 00:06:54,090
 In October 2021, Alameda's venture arm paid five hundred million dollars into Anthropic.
 
 69
-00:06:56,150 --> 00:07:03,070
+00:06:54,090 --> 00:06:59,270
 That stake converted into about forty-four point five million Series B preferred shares.
 
 70
-00:07:03,070 --> 00:07:09,450
+00:06:59,270 --> 00:07:04,690
 In March 2024, the bankruptcy estate sold most of those shares for eight hundred eighty-four million.
 
 71
-00:07:09,450 --> 00:07:14,410
+00:07:04,690 --> 00:07:09,230
 Months later, it sold the rest for about four hundred fifty-two million dollars more.
 
 72
-00:07:14,410 --> 00:07:20,510
+00:07:09,230 --> 00:07:15,190
 Combined, about one point three four billion dollars gross, roughly two point seven times cost.
 
 73
-00:07:20,510 --> 00:07:28,460
+00:07:15,190 --> 00:07:22,600
 Notice who sold it: the estate, in 2024. Not Bankman-Fried, and not his foresight redeemed.
 
 74
-00:07:28,460 --> 00:07:34,320
+00:07:22,600 --> 00:07:28,340
 Later Anthropic valuations are hypothetical. They did not pay a single FTX customer.
 
 75
-00:07:34,320 --> 00:07:39,540
+00:07:28,340 --> 00:07:33,140
 Other assets rebounded too, because claims were frozen near the bottom of a crypto crash.
 
 76
-00:07:39,540 --> 00:07:45,180
+00:07:33,140 --> 00:07:38,760
 Robinhood shares once held by an Emergent vehicle were bought back for about six hundred six million.
 
 77
-00:07:45,180 --> 00:07:49,900
+00:07:38,760 --> 00:07:43,540
 That money came through a government seizure track, separate from ordinary estate sales.
 
 78
-00:07:49,900 --> 00:07:57,040
+00:07:43,540 --> 00:07:51,120
 Recovery, in other words, mixed real asset sales, legal settlements and timing luck that nobody inside FTX had planned.
 
 79
-00:07:57,040 --> 00:08:02,320
+00:07:51,120 --> 00:07:56,020
 Had prices stayed at petition levels, one hundred eighteen percent would have been impossible.
 
 80
-00:08:02,320 --> 00:08:08,760
+00:07:56,020 --> 00:08:02,180
 Luck after the theft does not rewrite the theft. The court judged the taking, not the rebound.
 
 81
-00:08:08,760 --> 00:08:15,260
+00:08:02,180 --> 00:08:08,040
 A jury convicted Bankman-Fried on November second, 2023, on seven fraud and conspiracy counts.
 
 82
-00:08:15,260 --> 00:08:20,860
+00:08:08,040 --> 00:08:13,460
 On March twenty-eighth, 2024, Judge Lewis Kaplan sentenced him to twenty-five years in prison.
 
 83
-00:08:20,860 --> 00:08:25,900
+00:08:13,460 --> 00:08:18,020
 The court also imposed an eleven point zero two billion dollar forfeiture money judgment.
 
 84
-00:08:25,900 --> 00:08:30,830
+00:08:18,020 --> 00:08:22,840
 That forfeiture is a proceeds measure, separate from the eight billion customer diversion.
 
 85
-00:08:30,830 --> 00:08:37,010
+00:08:22,840 --> 00:08:28,660
 In June 2026, the Second Circuit affirmed the conviction. The recovery had not undone it.
 
 86
-00:08:37,010 --> 00:08:42,430
+00:08:28,660 --> 00:08:34,020
 Ellison pleaded guilty to seven counts and cooperated. She received twenty-four months in prison.
 
 87
-00:08:42,430 --> 00:08:47,870
+00:08:34,020 --> 00:08:39,420
 Wang pleaded guilty to four counts and cooperated. He received time served, plus supervision.
 
 88
-00:08:47,870 --> 00:08:52,970
+00:08:39,420 --> 00:08:44,120
 Singh pleaded guilty to six counts and cooperated. He also received time served.
 
 89
-00:08:52,970 --> 00:08:58,250
+00:08:44,120 --> 00:08:49,580
 Time served still means a guilty plea, supervised release, and the same forfeiture judgment.
 
 90
-00:08:58,250 --> 00:09:05,250
+00:08:49,580 --> 00:08:56,500
 Ryan Salame was different: ninety months for unlawful political contributions and unlicensed money transmission.
 
 91
-00:09:05,250 --> 00:09:10,990
+00:08:56,500 --> 00:09:02,500
 He was not sentenced for stealing customer funds. Precision matters, even for the guilty.
 
 92
-00:09:10,990 --> 00:09:16,370
+00:09:02,500 --> 00:09:08,360
 At sentencing, prosecutors put it plainly: over eight billion stolen from customers alone.
 
 93
-00:09:16,370 --> 00:09:22,690
+00:09:08,360 --> 00:09:14,520
 Investors lost their equity. Customers waited years for frozen dollars, with interest, in cash.
 
 94
-00:09:22,690 --> 00:09:28,030
+00:09:14,520 --> 00:09:19,340
 Some will end above one hundred percent. That is bankruptcy arithmetic, not innocence.
 
 95
-00:09:28,030 --> 00:09:32,770
+00:09:19,340 --> 00:09:24,220
 The fraud was complete when customer money was taken and hidden, long before prices recovered.
 
 96
-00:09:32,770 --> 00:09:42,710
+00:09:24,220 --> 00:09:33,670
 One hundred eighteen percent was an offer projected on paper. Twenty-five years is the sentence actually being served.

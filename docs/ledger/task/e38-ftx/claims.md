@@ -199,6 +199,13 @@ The word **offered** is load-bearing — see the banned list.
   3 years supervised release, **$11,020,000,000 forfeiture**; the court
   authorized using forfeiture recoveries to compensate victims.
   https://www.justice.gov/usao-sdny/pr/samuel-bankman-fried-sentenced-25-years-prison
+  Statutory maximum (DOJ conviction statement, 2023-11-02): 2× wire fraud
+  conspiracy + 2× wire fraud + 1× money-laundering conspiracy, each max
+  **20 years**; securities-fraud conspiracy + commodities-fraud conspiracy,
+  each max **5 years** (conspiracy counts, not the 25-year substantive
+  maxima). DOJ states no total; sum of per-count maxima = **110 years**
+  (5×20 + 2×5). Any 150-year figure is wrong — do not use.
+  https://www.justice.gov/usao-sdny/pr/statement-us-attorney-damian-williams-conviction-samuel-bankman-fried
   Second Circuit **affirmed 2026-06-12** (No. 24-961-cr):
   https://ww3.ca2.uscourts.gov/decisions/OPN/24-961_opn.pdf
 - **Caroline Ellison** — pleaded guilty 2022-12-19 (7 counts, cooperated).

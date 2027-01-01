@@ -213,7 +213,7 @@ def main():
     gain_db = (_pooled(nw_, act_) + REL_V3_DB) - _pooled(bw_, ~act_)
     # Seed from the E18 r49 measurement (initial gain 5.41 dB hot
     # on the mastered wav); the closed loop below corrects it.
-    gain_db -= 7.6  # E25 measured seed: iter1 rel -12.1 at -21.27, target -13.83
+    gain_db -= 6.0  # E38 rebuild measured seed: iter1 rel -15.41 at -24.78, target -13.83
     print(f"initial gain {gain_db:+.2f} dB", flush=True)
     iterations = []
     mastered_w = WORK / "mix-mastered.wav"
