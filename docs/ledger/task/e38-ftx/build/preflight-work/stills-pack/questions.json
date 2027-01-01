@@ -23,6 +23,17 @@
    }
   },
   {
+   "qid": "Q-E38_03",
+   "shot_id": "E38_03",
+   "template": "NumberCard2",
+   "key_still": "E38_03__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "98%",
+    "line": "CREDITORS BY NUMBER, NOT DOLLARS"
+   }
+  },
+  {
    "qid": "Q-E38_06",
    "shot_id": "E38_06",
    "template": "AreaCompare",
@@ -42,6 +53,17 @@
    "expected": {
     "title": "RAISED VS PAPER VALUE · $ BILLIONS",
     "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_09",
+   "shot_id": "E38_09",
+   "template": "NumberCard2",
+   "key_still": "E38_09__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "",
+    "line": ""
    }
   },
   {
@@ -210,25 +232,14 @@
    }
   },
   {
-   "qid": "Q-E38_53",
-   "shot_id": "E38_53",
-   "template": "NumberCard2",
-   "key_still": "E38_53__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
-   "expected": {
-    "amount": "",
-    "line": ""
-   }
-  },
-  {
    "qid": "Q-E38_55",
    "shot_id": "E38_55",
-   "template": "NumberCard2",
+   "template": "AnimatedLineChart",
    "key_still": "E38_55__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "amount": "118%",
-    "line": "PROJECTION, MOST CREDITORS"
+    "title": "118% PROJECTION, NOT COINS · %",
+    "values": []
    }
   },
   {
@@ -262,6 +273,17 @@
    "expected": {
     "title": "THE LEDGER, UPDATED",
     "values": []
+   }
+  },
+  {
+   "qid": "Q-E38_59",
+   "shot_id": "E38_59",
+   "template": "NumberCard2",
+   "key_still": "E38_59__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "",
+    "line": ""
    }
   },
   {
@@ -317,28 +339,6 @@
    "expected": {
     "title": "LUCK DOES NOT REWRITE THEFT · $ BILLIONS",
     "values": []
-   }
-  },
-  {
-   "qid": "Q-E38_82",
-   "shot_id": "E38_82",
-   "template": "AnimatedLineChart",
-   "key_still": "E38_82__final.jpg",
-   "question": "The chart is complete. What does its title say, and what values does it show?",
-   "expected": {
-    "title": "CONVICTION AFFIRMED · YEARS",
-    "values": []
-   }
-  },
-  {
-   "qid": "Q-E38_89",
-   "shot_id": "E38_89",
-   "template": "NumberCard2",
-   "key_still": "E38_89__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
-   "expected": {
-    "amount": "$8.0B",
-    "line": "OVER, CUSTOMERS ALONE"
    }
   },
   {

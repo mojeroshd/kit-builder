@@ -19,15 +19,6 @@
    "pool_face_record": "face_none",
    "review_band": 0
   },
-  "btc-coin.jpg": {
-   "asset_sha256": "7f489fd5d5b8a075fa39bfadafe2cf3a9db9dc9d985e45a4fd2d214dc016e956",
-   "detector": "face_overlap/2.11",
-   "faces": [],
-   "file": "btc-coin.jpg",
-   "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
-   "pool_face_record": "face_none",
-   "review_band": 0
-  },
   "btc-wide.jpg": {
    "asset_sha256": "3276fc49f146b4570a3e05ad660e6f30c6a82caa75b0d34784eaad99ccd8f4ed",
    "detector": "face_overlap/2.11",

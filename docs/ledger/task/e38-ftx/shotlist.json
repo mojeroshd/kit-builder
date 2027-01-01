@@ -217,42 +217,13 @@
      "E38_003"
     ]
    },
-   "template": "UnitGrid2",
+   "template": "NumberCard2",
    "props": {
-    "chart": {
-     "total": 100,
-     "valueText": "98%",
-     "states": [
-      {
-       "highlighted": 98,
-       "countText": "98%",
-       "valueText": "98%",
-       "claim": "C22",
-       "cue": "E38_003",
-       "anchor": "98%",
-       "sync": {
-        "cue": "E38_003",
-        "word": "ninety-eight"
-       },
-       "anchor_onset_s": 4.54,
-       "reveal": [
-        4.34,
-        5.54
-       ]
-      }
-     ],
+    "caption": {
+     "text": "CREDITORS BY NUMBER, NOT DOLLARS",
      "reveal": [
       0.1,
-      4.5
-     ],
-     "out": 7.5
-    },
-    "source": "FTX plan filing, May 2024 \u00b7 % of creditors",
-    "caption": {
-     "text": "98% BY NUMBER, NOT BY DOLLARS",
-     "reveal": [
-      0.4,
-      0.9
+      0.4
      ],
      "out": 7.5,
      "copy": {
@@ -260,17 +231,42 @@
       "polarity": "negative"
      }
     },
-    "title": {
-     "text": "CREDITORS BY NUMBER",
+    "value": {
+     "text": "98%",
+     "claim": "C22",
      "reveal": [
-      0.1,
-      0.4
+      4.54,
+      4.74
+     ],
+     "out": 7.5,
+     "sync": {
+      "cue": "E38_003",
+      "word": "ninety-eight"
+     }
+    },
+    "label": {
+     "text": "CREDITORS BY NUMBER, NOT DOLLARS",
+     "reveal": [
+      5.44,
+      5.49
      ],
      "out": 7.5,
      "copy": {
-      "role": "headline",
-      "polarity": "neutral"
+      "role": "label",
+      "polarity": "negative"
      }
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
     }
    }
   },
@@ -285,45 +281,29 @@
      "E38_004"
     ]
    },
-   "template": "DualLineChart2",
+   "template": "MoneyFlow2",
    "props": {
-    "chart": {
-     "series": [
+    "flow": {
+     "sources": [
       {
-       "name": "MAIN",
-       "points": [
-        {
-         "label": "FROZEN",
-         "value": 100,
-         "valueText": "100%",
-         "claim": "C25"
-        },
-        {
-         "label": "JUL 2026",
-         "value": 105,
-         "valueText": "105%",
-         "claim": "C25"
-        }
-       ]
+       "label": "SMALL CLAIMS",
+       "value": 120,
+       "valueText": "120%",
+       "claim": "C25"
       },
       {
-       "name": "SMALL",
-       "points": [
-        {
-         "label": "FROZEN",
-         "value": 100,
-         "valueText": "100%",
-         "claim": "C25"
-        },
-        {
-         "label": "JUL 2026",
-         "value": 120,
-         "valueText": "120%",
-         "claim": "C25"
-        }
-       ]
+       "label": "MAIN CLASSES",
+       "value": 105,
+       "valueText": "105%",
+       "claim": "C25"
       }
      ],
+     "target": {
+      "label": "PAID",
+      "value": 225,
+      "valueText": "225%",
+      "claim": "C25"
+     },
      "reveal": [
       0.1,
       4.44
@@ -331,6 +311,18 @@
      "out": 6.74
     },
     "source": "FTX Recovery Trust \u00b7 % of frozen claim",
+    "caption": {
+     "text": "OF FROZEN CLAIM",
+     "reveal": [
+      0.4,
+      0.9
+     ],
+     "out": 6.74,
+     "copy": {
+      "role": "caption",
+      "polarity": "neutral"
+     }
+    },
     "title": {
      "text": "RECEIVED BY JULY 2026 \u00b7 %",
      "reveal": [
@@ -360,11 +352,31 @@
      "E38_005"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "NOT YOUR COINS BACK",
+     "groups": [
+      {
+       "text": "NOT YOUR COINS BACK",
+       "at": 0.35
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.5
+     ],
+     "out": 6.06,
+     "headline": true,
+     "copy": {
+      "role": "headline",
+      "polarity": "negative"
+     }
+    },
     "focal": {
      "x": 0.5,
-     "y": 0.38
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -374,56 +386,64 @@
      "tyFrom": 0,
      "tyTo": 6
     },
-    "card": {
+    "diagram": {
+     "layout": "chain",
      "title": "NOT YOUR COINS BACK",
-     "subline": "BITCOIN \u00b7 PHOTO 2023",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 6.06,
-     "copy": {
-      "role": "headline",
-      "polarity": "negative"
-     }
-    },
-    "camera_path": {
-     "keys": [
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "nodes": [
       {
-       "at": 0.0,
-       "scale": 1.05,
-       "x": -1.5,
-       "y": 0
+       "text": "CUSTOMERS",
+       "sub": "NOT SIMPLY HANDED",
+       "icon": "bank"
       },
       {
-       "at": 2.02,
-       "scale": 1.16,
-       "x": 1.5,
-       "y": -1
+       "text": "NOT COINS BACK",
+       "sub": "THEIR COINS BACK",
+       "icon": "bank"
       },
       {
-       "at": 4.04,
-       "scale": 1.08,
-       "x": -1.0,
-       "y": 0
-      },
-      {
-       "at": 5.96,
-       "scale": 1.12,
-       "x": 0,
-       "y": 0
+       "text": "NOT CLEARED",
+       "sub": "BY LATER RECOVERY",
+       "icon": "bank"
       }
-     ]
+     ],
+     "steps": [
+      0.2,
+      1.98,
+      4.12
+     ],
+     "step_anchors": [
+      {
+       "cue": "E38_005",
+       "word": "customers",
+       "onset_s": 0.2
+      },
+      {
+       "cue": "E38_005",
+       "word": "coins",
+       "onset_s": 1.98
+      },
+      {
+       "cue": "E38_005",
+       "word": "cleared",
+       "onset_s": 4.12
+      }
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.98
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.12
+      }
+     ],
+     "out": 6.06
     }
-   },
-   "asset_id": "btc-coin",
-   "asset": {
-    "file": "btc-coin.jpg"
-   },
-   "credit": "Satheesh Sankaran",
-   "asset_sync": {
-    "cue": "E38_005",
-    "words": "coins back"
    }
   },
   {
@@ -621,52 +641,56 @@
      "E38_009"
     ]
    },
-   "template": "ShareDonut2",
+   "template": "NumberCard2",
    "props": {
-    "chart": {
-     "segments": [
+    "compare": {
+     "mode": "bars",
+     "title": "PAPER, NOT CASH \u00b7 $ BILLIONS",
+     "items": [
       {
        "label": "PAPER VALUE",
        "value": 32,
-       "valueText": "$32B",
-       "claim": "C39"
+       "text": "$32B",
+       "claim": "C39",
+       "at": 0.05,
+       "sync": {
+        "cue": "E38_009",
+        "word": "Paper"
+       },
+       "reveal": [
+        0.05,
+        0.85
+       ]
       },
       {
        "label": "CASH RAISED",
        "value": 0.4,
-       "valueText": "$0.4B",
-       "claim": "C39"
+       "text": "$0.4B",
+       "claim": "C39",
+       "at": 4.38,
+       "sync": {
+        "cue": "E38_009",
+        "word": "cash"
+       },
+       "reveal": [
+        4.38,
+        5.18
+       ]
       }
-     ],
-     "total": {
-      "label": "VALUATION",
-      "value": 32.4,
-      "valueText": "$32.4B",
-      "claim": "C39"
-     },
-     "highlight": "PAPER VALUE",
-     "reveal": [
-      0.1,
-      4.32
      ],
      "out": 6.62
     },
-    "source": "FTX Series C valuation vs cash raised \u00b7 $ billions",
-    "title": {
-     "text": "PAPER, NOT CASH \u00b7 $ BILLIONS",
-     "reveal": [
-      2.86,
-      3.16
-     ],
-     "out": 6.62,
-     "sync": {
-      "cue": "E38_009",
-      "word": "price"
-     },
-     "copy": {
-      "role": "headline",
-      "polarity": "negative"
-     }
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "camera": {
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 3,
+     "txTo": -3,
+     "tyFrom": 0,
+     "tyTo": 6
     }
    }
   },
@@ -756,30 +780,34 @@
      "E38_011"
     ]
    },
-   "template": "ShareDonut2",
+   "template": "SlopeChart2",
    "props": {
     "chart": {
-     "segments": [
+     "beforeLabel": "OCT 2021",
+     "afterLabel": "JAN 2022",
+     "highlight": "FORBES EST",
+     "lines": [
       {
-       "label": "OCT 2021",
-       "value": 22.5,
-       "valueText": "$22.5B",
+       "label": "FORBES EST",
+       "before": 22.5,
+       "beforeText": "$22.5B",
+       "after": 26.5,
+       "afterText": "$26.5B",
+       "value": 26.5,
+       "valueText": "$26.5B",
        "claim": "C46"
       },
       {
-       "label": "INCREASE",
-       "value": 4,
-       "valueText": "$4B",
+       "label": "FTX ROUND",
+       "before": 0,
+       "beforeText": "$0B",
+       "after": 25,
+       "afterText": "$25B",
+       "value": 25,
+       "valueText": "$25B",
        "claim": "C46"
       }
      ],
-     "total": {
-      "label": "LATER",
-      "value": 26.5,
-      "valueText": "$26.5B",
-      "claim": "C46"
-     },
-     "highlight": "INCREASE",
      "reveal": [
       0.1,
       4.44
@@ -2265,7 +2293,7 @@
      }
     },
     "attribution": {
-     "text": "CFTC \u00b7 2023",
+     "text": "SBF LABEL \u00b7 CFTC",
      "reveal": [
       4.66,
       5.06
@@ -2822,7 +2850,7 @@
      }
     },
     "attribution": {
-     "text": "TWEET \u00b7 7 NOV 2022",
+     "text": "SBF TWEET \u00b7 7 NOV 2022",
      "reveal": [
       0.4,
       0.8
@@ -2854,7 +2882,7 @@
    "asset": {
     "file": "doc-cftc-ftx-fine.png"
    },
-   "credit": "CFTC complaint, Case 1:23-cv-01684, filed 2023-02-28"
+   "credit": "Tweet 7 Nov 2022, reproduced in CFTC complaint"
   },
   {
    "shot_id": "E38_41",
@@ -3136,32 +3164,43 @@
      "E38_045"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "DualLineChart2",
    "props": {
     "chart": {
-     "beforeLabel": "PRE-11 NOV",
-     "afterLabel": "11 NOV 2022",
-     "highlight": "BANKMAN-FRIED",
-     "lines": [
+     "series": [
       {
-       "label": "BANKMAN-FRIED",
-       "before": 100,
-       "beforeText": "100%",
-       "after": 0,
-       "afterText": "0%",
-       "value": 0,
-       "valueText": "0%",
-       "claim": "C17"
+       "name": "SBF",
+       "points": [
+        {
+         "label": "BEFORE",
+         "value": 100,
+         "valueText": "100%",
+         "claim": "C17"
+        },
+        {
+         "label": "11 NOV 22",
+         "value": 0,
+         "valueText": "0%",
+         "claim": "C17"
+        }
+       ]
       },
       {
-       "label": "JOHN RAY III",
-       "before": 0,
-       "beforeText": "0%",
-       "after": 100,
-       "afterText": "100%",
-       "value": 100,
-       "valueText": "100%",
-       "claim": "C17"
+       "name": "JOHN RAY",
+       "points": [
+        {
+         "label": "BEFORE",
+         "value": 0,
+         "valueText": "0%",
+         "claim": "C17"
+        },
+        {
+         "label": "11 NOV 22",
+         "value": 100,
+         "valueText": "100%",
+         "claim": "C17"
+        }
+       ]
       }
      ],
      "reveal": [
@@ -3721,56 +3760,56 @@
      "E38_056"
     ]
    },
-   "template": "NumberCard2",
+   "template": "SlopeChart2",
    "props": {
-    "compare": {
-     "mode": "bars",
-     "title": "HOW >100% WORKS \u00b7 %",
-     "items": [
+    "chart": {
+     "beforeLabel": "NOV 2022",
+     "afterLabel": "JUL 2026",
+     "highlight": "CONVENIENCE",
+     "lines": [
       {
-       "label": "INTEREST",
-       "value": 9,
-       "text": "9%",
-       "claim": "C21",
-       "at": 0.54,
-       "sync": {
-        "cue": "E38_055",
-        "word": "carried"
-       },
-       "reveal": [
-        0.54,
-        1.34
-       ]
+       "label": "CONVENIENCE",
+       "before": 100,
+       "beforeText": "100%",
+       "after": 120,
+       "afterText": "120%",
+       "value": 120,
+       "valueText": "120%",
+       "claim": "C25"
       },
       {
-       "label": "CONVENIENCE PAID",
-       "value": 120,
-       "text": "120%",
-       "claim": "C25",
-       "at": 5.54,
-       "sync": {
-        "cue": "E38_056",
-        "word": "convenience"
-       },
-       "reveal": [
-        5.54,
-        6.34
-       ]
+       "label": "INTEREST",
+       "before": 0,
+       "beforeText": "0%",
+       "after": 9,
+       "afterText": "9%",
+       "value": 9,
+       "valueText": "9%",
+       "claim": "C21"
       }
+     ],
+     "reveal": [
+      0.1,
+      4.5
      ],
      "out": 10.3
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.38
-    },
-    "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.02,
-     "txFrom": 4,
-     "txTo": -4,
-     "tyFrom": 0,
-     "tyTo": 6
+    "source": "FTX plan \u00b7 % of frozen claim",
+    "title": {
+     "text": "HOW >100% WORKS \u00b7 %",
+     "reveal": [
+      5.38,
+      5.68
+     ],
+     "out": 10.3,
+     "sync": {
+      "cue": "E38_056",
+      "word": "Small"
+     },
+     "copy": {
+      "role": "headline",
+      "polarity": "neutral"
+     }
     }
    }
   },
@@ -3860,56 +3899,51 @@
      "E38_058"
     ]
    },
-   "template": "NumberCard2",
+   "template": "AnimatedLineChart",
    "props": {
-    "caption": {
-     "text": "PROJECTION, MOST CREDITORS",
+    "chart": {
+     "points": [
+      {
+       "x": 2022,
+       "label": "FROZEN",
+       "value": 100,
+       "valueText": "100%",
+       "claim": "C25"
+      },
+      {
+       "x": 2024,
+       "label": "PROJECTED",
+       "value": 118,
+       "valueText": "118%",
+       "claim": "C22"
+      },
+      {
+       "x": 2026,
+       "label": "PAID",
+       "value": 105,
+       "valueText": "105%",
+       "claim": "C25"
+      }
+     ],
+     "unit": "%",
+     "reveal": [
+      0.1,
+      2.22
+     ],
+     "out": 4.52
+    },
+    "source": "FTX plan, May 2024 \u00b7 % of claim, cash",
+    "title": {
+     "text": "118% PROJECTION, NOT COINS \u00b7 %",
      "reveal": [
       0.1,
       0.4
      ],
      "out": 4.52,
      "copy": {
-      "role": "caption",
-      "polarity": "neutral"
+      "role": "headline",
+      "polarity": "negative"
      }
-    },
-    "value": {
-     "text": "118%",
-     "claim": "C22",
-     "reveal": [
-      0.9,
-      1.1
-     ],
-     "out": 4.52,
-     "sync": {
-      "cue": "E38_058",
-      "word": "eighteen"
-     }
-    },
-    "label": {
-     "text": "PROJECTION, MOST CREDITORS",
-     "reveal": [
-      2.72,
-      2.77
-     ],
-     "out": 4.52,
-     "copy": {
-      "role": "label",
-      "polarity": "neutral"
-     }
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.38
-    },
-    "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": -5,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 6
     }
    }
   },
@@ -4120,52 +4154,56 @@
      "E38_062"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "NumberCard2",
    "props": {
-    "chart": {
-     "beforeLabel": "MAY 2024",
-     "afterLabel": "JUL 2026",
-     "highlight": "CONVENIENCE",
-     "lines": [
+    "compare": {
+     "mode": "bars",
+     "title": "PAID BY JUL 2026 \u00b7 % OF FROZEN CLAIM",
+     "items": [
       {
-       "label": "CONVENIENCE",
-       "before": 118,
-       "beforeText": "118%",
-       "after": 120,
-       "afterText": "120%",
+       "label": "CONVENIENCE PAID",
        "value": 120,
-       "valueText": "120%",
-       "claim": "C25"
+       "text": "120%",
+       "claim": "C25",
+       "at": 0.05,
+       "sync": {
+        "cue": "E38_062",
+        "word": "convenience"
+       },
+       "reveal": [
+        0.05,
+        0.85
+       ]
       },
       {
-       "label": "MAIN CLASSES",
-       "before": 118,
-       "beforeText": "118%",
-       "after": 105,
-       "afterText": "105%",
+       "label": "MAIN CLASSES PAID",
        "value": 105,
-       "valueText": "105%",
-       "claim": "C25"
+       "text": "105%",
+       "claim": "C25",
+       "at": 2.66,
+       "sync": {
+        "cue": "E38_062",
+        "word": "frozen"
+       },
+       "reveal": [
+        2.66,
+        3.46
+       ]
       }
-     ],
-     "reveal": [
-      0.1,
-      2.46
      ],
      "out": 4.76
     },
-    "source": "FTX Recovery Trust \u00b7 % of frozen dollar claims",
-    "title": {
-     "text": "CONVENIENCE CLAIMS \u00b7 %",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 4.76,
-     "copy": {
-      "role": "headline",
-      "polarity": "neutral"
-     }
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.15,
+     "txFrom": -3,
+     "txTo": 3,
+     "tyFrom": 0,
+     "tyTo": 6
     }
    }
   },
@@ -5126,97 +5164,52 @@
      "E38_078"
     ]
    },
-   "template": "KineticStatement",
+   "template": "ShareDonut2",
    "props": {
-    "statement": {
-     "text": "RECOVERY, MIXED SOURCES",
-     "groups": [
+    "chart": {
+     "segments": [
       {
-       "text": "RECOVERY, MIXED SOURCES",
-       "at": 0.35
+       "label": "ANTHROPIC",
+       "value": 1336.4,
+       "valueText": "$1,336.4M",
+       "claim": "C31"
+      },
+      {
+       "label": "ROBINHOOD",
+       "value": 605.7,
+       "valueText": "$605.7M",
+       "claim": "C27"
       }
      ],
-     "zone": "center",
+     "total": {
+      "label": "ESTATE SALES",
+      "value": 1942.1,
+      "valueText": "$1,942.1M",
+      "claim": "C31"
+     },
+     "highlight": "ANTHROPIC",
      "reveal": [
-      0.05,
-      0.5
-     ],
-     "out": 7.14,
-     "headline": true,
-     "copy": {
-      "role": "headline",
-      "polarity": "positive"
-     }
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.35
-    },
-    "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.15,
-     "txFrom": -3,
-     "txTo": 3,
-     "tyFrom": 0,
-     "tyTo": 6
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "RECOVERY, MIXED SOURCES",
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "nodes": [
-      {
-       "text": "RECOVERY MIXED",
-       "sub": "OTHER WORDS",
-       "icon": "bank"
-      },
-      {
-       "text": "ESTATE SALES",
-       "sub": "REAL ASSETS",
-       "icon": "bank"
-      },
-      {
-       "text": "TIMING LUCK",
-       "sub": "MARKET REBOUND",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.05,
-      2.162,
-      4.502
-     ],
-     "step_anchors": [
-      {
-       "cue": "E38_078",
-       "word": "Recovery",
-       "onset_s": 0.05
-      },
-      {
-       "cue": "E38_078",
-       "word": "sales",
-       "onset_s": 2.162
-      },
-      {
-       "cue": "E38_078",
-       "word": "luck",
-       "onset_s": 4.502
-      }
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.162
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 4.502
-      }
+      0.1,
+      4.5
      ],
      "out": 7.14
+    },
+    "source": "Estate sales \u00b7 $ millions gross, one recovery source",
+    "title": {
+     "text": "ESTATE SALES IN THE MIX \u00b7 $ MILLIONS",
+     "reveal": [
+      3.36,
+      3.66
+     ],
+     "out": 7.14,
+     "sync": {
+      "cue": "E38_078",
+      "word": "and"
+     },
+     "copy": {
+      "role": "headline",
+      "polarity": "neutral"
+     }
     }
    }
   },
@@ -5419,10 +5412,10 @@
      "E38_082"
     ]
    },
-   "template": "ShareDonut2",
+   "template": "MoneyFlow2",
    "props": {
-    "chart": {
-     "segments": [
+    "flow": {
+     "sources": [
       {
        "label": "SENTENCED",
        "value": 25,
@@ -5436,13 +5429,12 @@
        "claim": "C32"
       }
      ],
-     "total": {
+     "target": {
       "label": "MAXIMUM FACED",
       "value": 150,
       "valueText": "150",
       "claim": "C32"
      },
-     "highlight": "SENTENCED",
      "reveal": [
       0.1,
       3.3
@@ -5450,6 +5442,18 @@
      "out": 5.6
     },
     "source": "SDNY sentence, 28 Mar 2024 \u00b7 years",
+    "caption": {
+     "text": "25 OF 150 YEARS",
+     "reveal": [
+      0.4,
+      0.9
+     ],
+     "out": 5.6,
+     "copy": {
+      "role": "caption",
+      "polarity": "neutral"
+     }
+    },
     "title": {
      "text": "SENTENCED 2024 \u00b7 YEARS",
      "reveal": [
@@ -5591,33 +5595,29 @@
      "E38_085"
     ]
    },
-   "template": "AnimatedLineChart",
+   "template": "MoneyFlow2",
    "props": {
-    "chart": {
-     "points": [
+    "flow": {
+     "sources": [
       {
-       "x": 2024,
        "label": "SENTENCED",
        "value": 25,
        "valueText": "25",
        "claim": "C32"
       },
       {
-       "x": 2025,
-       "label": "APPEAL",
-       "value": 25,
-       "valueText": "25",
-       "claim": "C32"
-      },
-      {
-       "x": 2026,
-       "label": "AFFIRMED",
-       "value": 23,
-       "valueText": "23",
+       "label": "BELOW MAXIMUM",
+       "value": 125,
+       "valueText": "125",
        "claim": "C32"
       }
      ],
-     "unit": "YEARS",
+     "target": {
+      "label": "MAXIMUM FACED",
+      "value": 150,
+      "valueText": "150",
+      "claim": "C32"
+     },
      "reveal": [
       0.1,
       3.88
@@ -5625,6 +5625,18 @@
      "out": 6.18
     },
     "source": "Second Circuit, Jun 2026 \u00b7 years to serve",
+    "caption": {
+     "text": "25 YEARS STANDS",
+     "reveal": [
+      0.4,
+      0.9
+     ],
+     "out": 6.18,
+     "copy": {
+      "role": "caption",
+      "polarity": "neutral"
+     }
+    },
     "title": {
      "text": "CONVICTION AFFIRMED \u00b7 YEARS",
      "reveal": [
@@ -6074,13 +6086,47 @@
      "E38_092"
     ]
    },
-   "template": "NumberCard2",
+   "template": "MoneyFlow2",
    "props": {
+    "flow": {
+     "sources": [
+      {
+       "label": "OVER: CUSTOMERS",
+       "value": 8,
+       "valueText": ">$8B",
+       "claim": "C12"
+      },
+      {
+       "label": "OVER: INVESTORS",
+       "value": 1.7,
+       "valueText": ">$1.7B",
+       "claim": "C12"
+      },
+      {
+       "label": "OVER: LENDERS",
+       "value": 1.3,
+       "valueText": ">$1.3B",
+       "claim": "C12"
+      }
+     ],
+     "target": {
+      "label": "TOTAL FLOOR",
+      "value": 11.0,
+      "valueText": ">$11.0B",
+      "claim": "C12"
+     },
+     "reveal": [
+      0.1,
+      3.08
+     ],
+     "out": 5.38
+    },
+    "source": "DOJ \u00b7 over $8B from customers alone, floors summed",
     "caption": {
      "text": "OVER, CUSTOMERS ALONE",
      "reveal": [
-      0.1,
-      0.4
+      0.4,
+      0.9
      ],
      "out": 5.38,
      "copy": {
@@ -6088,42 +6134,17 @@
       "polarity": "neutral"
      }
     },
-    "value": {
-     "text": "$8.0B",
-     "claim": "C12",
+    "title": {
+     "text": "DEFRAUDED, FLOOR SUM \u00b7 $ BILLIONS",
      "reveal": [
-      3.02,
-      3.22
-     ],
-     "out": 5.38,
-     "sync": {
-      "cue": "E38_092",
-      "word": "eight"
-     }
-    },
-    "label": {
-     "text": "OVER, CUSTOMERS ALONE",
-     "reveal": [
-      4.0,
-      4.05
+      0.1,
+      0.4
      ],
      "out": 5.38,
      "copy": {
-      "role": "label",
+      "role": "headline",
       "polarity": "neutral"
      }
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.38
-    },
-    "camera": {
-     "scaleFrom": 1.1,
-     "scaleTo": 1.0,
-     "txFrom": 3,
-     "txTo": -3,
-     "tyFrom": 0,
-     "tyTo": 6
     }
    }
   },

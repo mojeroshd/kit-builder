@@ -104,7 +104,7 @@ DOCS = {
  "doc-cftc-korean-friend.png": ("CFTC complaint v. Singh, p.21 (Korean friend account)",
    "CFTC complaint, Case 1:23-cv-01684, filed 2023-02-28", "2023"),
  "doc-cftc-ftx-fine.png": ("CFTC complaint v. Singh, p.24 (FTX is fine tweet)",
-   "CFTC complaint, Case 1:23-cv-01684, filed 2023-02-28", "2023"),
+   "Tweet 7 Nov 2022, reproduced in CFTC complaint", "2022"),
  "doc-cftc-exempt.png": ("CFTC complaint v. Singh, p.19 (Alameda exempt from liquidation)",
    "CFTC complaint, Case 1:23-cv-01684, filed 2023-02-28", "2023"),
  "doc-ray-controls.png": ("Ray first-day declaration, p.2 (complete failure of corporate controls)",
@@ -179,16 +179,16 @@ add(2, 2, "AnimatedLineChart", None, title="A PROJECTION, NOT A PAYMENT · %",
     source="FTX plan filing vs Recovery Trust · % of frozen claim", unit="%",
     points=[(2022, "FROZEN", 100, "100%", "C25"), (2024, "PROJECTED", 118, "118%", "C22"),
             (2026, "PAID", 105, "105%", "C25")])
-add(3, 3, "UnitGrid2", None, highlighted=98, total_units=100, count_text="98%",
-    claim="C22", title="CREDITORS BY NUMBER", source="FTX plan filing, May 2024 · % of creditors",
-    caption="98% BY NUMBER, NOT BY DOLLARS", anchor_cue=3, anchor_word="ninety-eight",
-    anchor="98%")
-add(4, 4, "DualLineChart2", None, title="RECEIVED BY JULY 2026 · %",
+add(3, 3, "NumberCard2", None, value="98%", claim="C22",
+    label="CREDITORS BY NUMBER, NOT DOLLARS", sync=(3, "ninety-eight"), caption=True)
+add(4, 4, "MoneyFlow2", None, title="RECEIVED BY JULY 2026 · %",
     source="FTX Recovery Trust · % of frozen claim",
-    series=[("MAIN", [("FROZEN", 100, "100%", "C25"), ("JUL 2026", 105, "105%", "C25")]),
-            ("SMALL", [("FROZEN", 100, "100%", "C25"), ("JUL 2026", 120, "120%", "C25")])])
-add(5, 5, "PhotoCard", "btc-coin.jpg", title="NOT YOUR COINS BACK", sub="BITCOIN · PHOTO 2023",
-    sync_words="coins back")
+    sources=[("SMALL CLAIMS", 120, "120%", "C25"), ("MAIN CLASSES", 105, "105%", "C25")],
+    target=("PAID", 225, "225%", "C25"), caption="OF FROZEN CLAIM")
+add(5, 5, "KineticStatement", None, statement="NOT YOUR COINS BACK", layout="chain",
+    nodes=[("CUSTOMERS", "NOT SIMPLY HANDED"), ("NOT COINS BACK", "THEIR COINS BACK"),
+           ("NOT CLEARED", "BY LATER RECOVERY")],
+    anchors=[(5, "customers"), (5, "coins"), (5, "cleared")], title="NOT YOUR COINS BACK")
 add(6, 6, "AreaCompare", None, title="BOTH TRUE AT ONCE",
     source="Estate forecast vs more than $8B taken · $ billions",
     before=("FORECAST: OVER $16B", 16.3, "$16.3B", "C22"), after=("CUSTOMER FUNDS TAKEN", 8, "$8B", "C06"))
@@ -197,18 +197,17 @@ add(7, 7, "PhotoCard", "arena-sign.jpg", title="THE EMPIRE, JANUARY 2022", sub="
 add(8, 8, "AreaCompare", None, title="RAISED VS PAPER VALUE · $ BILLIONS",
     source="FTX Series C, Jan 2022 · raised $400M · $ billions, true scale",
     before=("PAPER VALUATION", 32, "$32B", "C39"), after=("CASH RAISED", 0.4, "$0.4B", "C39"))
-add(9, 9, "ShareDonut2", None, title="PAPER, NOT CASH · $ BILLIONS",
-    source="FTX Series C valuation vs cash raised · $ billions",
-    segments=[("PAPER VALUE", 32, "$32B", "C39"), ("CASH RAISED", 0.4, "$0.4B", "C39")],
-    total=("VALUATION", 32.4, "$32.4B", "C39"), highlight="PAPER VALUE")
+add(9, 9, "NumberCard2", None, compare=[("PAPER VALUE", 32, "$32B", "C39", 9, "Paper"),
+    ("CASH RAISED", 0.4, "$0.4B", "C39", 9, "cash")], compare_title="PAPER, NOT CASH · $ BILLIONS")
 add(10, 10, "DualLineChart2", None, title="FORBES ESTIMATE · $ BILLIONS",
     source="Forbes 400, Oct 2021 · estimate, not an audit",
     series=[("FOUNDER", [("OCT 2021", 22.5, "$22.5B", "C46"), ("LATER", 26.5, "$26.5B", "C46")]),
             ("FORBES EST", [("OCT 2021", 22.5, "$22.5B", "C46"), ("LATER", 22.5, "$22.5B", "C46")])])
-add(11, 11, "ShareDonut2", None, title="THE ESTIMATE ROSE · $ BILLIONS",
+add(11, 11, "SlopeChart2", None, title="THE ESTIMATE ROSE · $ BILLIONS",
     source="Forbes estimate · $ billions, never an audit",
-    segments=[("OCT 2021", 22.5, "$22.5B", "C46"), ("INCREASE", 4, "$4B", "C46")],
-    total=("LATER", 26.5, "$26.5B", "C46"), highlight="INCREASE")
+    before_label="OCT 2021", after_label="JAN 2022",
+    lines=[("FORBES EST", 22.5, "$22.5B", 26.5, "$26.5B", "C46"),
+           ("FTX ROUND", 0, "$0B", 25, "$25B", "C46")])
 add(12, 12, "PhotoCard", "heat-wide.jpg", title="THE NAME ON THE ARENA", sub="FTX ARENA, MIAMI HEAT · 2022",
     sync_words="Miami arena")
 add(13, 13, "ShareDonut2", None, title="SMART MONEY IN · $ MILLIONS",
@@ -270,7 +269,7 @@ add(30, 30, "NumberCard2", None, value="$8B", claim="C10",
 add(31, 31, "NumberCard2", None, value="$8B", claim="C07",
     label="LIABILITY MOVED, UNRELATED NAME", sync=(31, "moved"), caption=True)
 add(32, 32, "QuoteCard", "doc-cftc-korean-friend.png", excerpt=True,
-    quote="'our Korean friend's account'", attribution="CFTC · 2023",
+    quote="'our Korean friend's account'", attribution="SBF LABEL · CFTC",
     sync=(32, "Korean"), attr_word="concealment")
 add(33, 33, "KineticStatement", None, statement="WHAT INVESTORS WERE TOLD", layout="chain",
     nodes=[("INVESTORS", "THE PITCH"), ("ALLEGEDLY TOLD", "REGULATORS SAY"), ("NO PRIVILEGES", "FOR ALAMEDA")],
@@ -295,7 +294,7 @@ add(39, 39, "WaterfallChart2", None, title="ELLISON ANSWERED · $ BILLIONS",
     steps=[("ELSEWHERE", 10, ">$10B", "C13")],
     total=("CLAIMED", 24.6, "$24.6B", "C13"))
 add(40, 40, "QuoteCard", "doc-cftc-ftx-fine.png", excerpt=True,
-    quote="'FTX is fine. Assets are fine.'", attribution="TWEET · 7 NOV 2022",
+    quote="'FTX is fine. Assets are fine.'", attribution="SBF TWEET · 7 NOV 2022",
     sync=(40, "fine"))
 add(41, 41, "PhotoCard", "sbf-shirt.jpg", title="REASSURANCE OUTSIDE", sub="SAM BANKMAN-FRIED · PHOTO 2021",
     sync_words="heard reassurance")
@@ -306,10 +305,10 @@ add(42, 43, "TimelineChart2", None, title="RESCUE, THEN NO RESCUE",
             ("2022-11", "2022-12", "MISHANDLED FUNDS", 43, "citing", "mishandled customer funds")])
 add(44, 44, "PhotoCard", "arena-sign-detail.jpg", title="BANKRUPTCY · 11 NOV 2022",
     sub="FTX ARENA SIGN · PHOTO 12 NOV 2022", sync_words="Chapter 11 bankruptcy")
-add(45, 45, "SlopeChart2", None, title="CONTROL OF FTX · %",
+add(45, 45, "DualLineChart2", None, title="CONTROL OF FTX · %",
     source="Bankruptcy filing, 11 Nov 2022 · % control",
-    before_label="PRE-11 NOV", after_label="11 NOV 2022",
-    lines=[("BANKMAN-FRIED", 100, "100%", 0, "0%", "C17"), ("JOHN RAY III", 0, "0%", 100, "100%", "C17")])
+    series=[("SBF", [("BEFORE", 100, "100%", "C17"), ("11 NOV 22", 0, "0%", "C17")]),
+            ("JOHN RAY", [("BEFORE", 0, "0%", "C17"), ("11 NOV 22", 100, "100%", "C17")])])
 add(46, 47, "QuoteCard", "doc-ray-controls.png", excerpt=True,
     quote="'Never in my career have I seen such a complete failure of corporate controls'",
     attribution="JOHN RAY III · 17 NOV 2022", sync=(46, "Never"), attr_word="arrested", attr_cue=47)
@@ -337,14 +336,19 @@ add(54, 54, "AnimatedLineChart", None, title="ABOVE 100% BECAME POSSIBLE · %",
     source="Frozen claim to plan projection · % of frozen claim", unit="%",
     points=[(2022, "FROZEN", 100, "100%", "C25"), (2024, "PROJECTED", 118, "118%", "C22"),
             (2026, "PAID", 105, "105%", "C25")])
-add(55, 56, "NumberCard2", None, compare=[("INTEREST", 9, "9%", "C21", 55, "carried"),
-    ("CONVENIENCE PAID", 120, "120%", "C25", 56, "convenience")], compare_title="HOW >100% WORKS · %")
+add(55, 56, "SlopeChart2", None, title="HOW >100% WORKS · %",
+    source="FTX plan · % of frozen claim",
+    before_label="NOV 2022", after_label="JUL 2026",
+    lines=[("CONVENIENCE", 100, "100%", 120, "120%", "C25"),
+           ("INTEREST", 0, "0%", 9, "9%", "C21")])
 add(57, 57, "DualLineChart2", None, title="FORECAST DISTRIBUTABLE · $ BILLIONS",
     source="FTX plan filing, May 2024 · $ billions",
     series=[("LOW", [("MAY 2024", 14.5, "$14.5B", "C22"), ("PLAN", 14.5, "$14.5B", "C22")]),
             ("HIGH", [("MAY 2024", 16.3, "$16.3B", "C22"), ("PLAN", 16.3, "$16.3B", "C22")])])
-add(58, 58, "NumberCard2", None, value="118%", claim="C22",
-    label="PROJECTION, MOST CREDITORS", sync=(58, "eighteen"), caption=True)
+add(58, 58, "AnimatedLineChart", None, title="118% PROJECTION, NOT COINS · %",
+    source="FTX plan, May 2024 · % of claim, cash", unit="%",
+    points=[(2022, "FROZEN", 100, "100%", "C25"), (2024, "PROJECTED", 118, "118%", "C22"),
+            (2026, "PAID", 105, "105%", "C25")])
 add(59, 59, "AnimatedLineChart", None, title="PROJECTION CONFIRMED · %",
     source="Court-confirmed plan, Oct 2024 · % of frozen claim", unit="%",
     points=[(2022, "FROZEN", 100, "100%", "C25"), (2024, "PROJECTED", 119, "119%", "C23"),
@@ -355,11 +359,8 @@ add(60, 60, "AnimatedLineChart", None, title="PLAN TO PAYMENTS · %",
             (2026, "PAID", 105, "105%", "C25")])
 add(61, 61, "HeroObject", None, hero="main", stage=2, new=[2], title="THE LEDGER, UPDATED",
     source="FTX Recovery Trust · more than $8B taken, July 2026")
-add(62, 62, "SlopeChart2", None, title="CONVENIENCE CLAIMS · %",
-    source="FTX Recovery Trust · % of frozen dollar claims",
-    before_label="MAY 2024", after_label="JUL 2026",
-    lines=[("CONVENIENCE", 118, "118%", 120, "120%", "C25"),
-           ("MAIN CLASSES", 118, "118%", 105, "105%", "C25")])
+add(62, 62, "NumberCard2", None, compare=[("CONVENIENCE PAID", 120, "120%", "C25", 62, "convenience"),
+    ("MAIN CLASSES PAID", 105, "105%", "C25", 62, "frozen")], compare_title="PAID BY JUL 2026 · % OF FROZEN CLAIM")
 add(63, 63, "SlopeChart2", None, title="ONE BITCOIN CLAIM · $",
     source="Petition price to 105% paid · $ per claim",
     before_label="NOV 2022", after_label="JUL 2026",
@@ -425,11 +426,10 @@ add(77, 77, "WaterfallChart2", None, title="A SEPARATE SEIZURE TRACK · $M",
     start=("ESTATE SALES", 0, "$0M", "C27"),
     steps=[("SEIZURE", 605.7, "+$605.7M", "C27")],
     total=("ROBINHOOD", 605.7, "$605.7M", "C27"))
-add(78, 78, "KineticStatement", None, statement="RECOVERY, MIXED SOURCES", layout="chain",
-    nodes=[("RECOVERY MIXED", "OTHER WORDS"), ("ESTATE SALES", "REAL ASSETS"),
-           ("TIMING LUCK", "MARKET REBOUND")],
-    anchors=[(78, "Recovery"), (78, "sales"), (78, "luck")],
-    title="RECOVERY, MIXED SOURCES")
+add(78, 78, "ShareDonut2", None, title="ESTATE SALES IN THE MIX · $ MILLIONS",
+    source="Estate sales · $ millions gross, one recovery source",
+    segments=[("ANTHROPIC", 1336.4, "$1,336.4M", "C31"), ("ROBINHOOD", 605.7, "$605.7M", "C27")],
+    total=("ESTATE SALES", 1942.1, "$1,942.1M", "C31"), highlight="ANTHROPIC")
 add(79, 79, "SlopeChart2", None, title="PROJECTED VS PAID · %",
     source="Plan projection vs main classes paid · % of claim",
     before_label="MAY 2024", after_label="JUL 2026",
@@ -440,10 +440,10 @@ add(80, 80, "AreaCompare", None, title="LUCK DOES NOT REWRITE THEFT · $ BILLION
     before=("FORECAST: OVER $16B", 16.3, "$16.3B", "C22"), after=("CUSTOMER FUNDS TAKEN", 8, "$8B", "C06"))
 add(81, 81, "PhotoCard", "courthouse.jpg", title="CONVICTED · 2 NOV 2023", sub="MOYNIHAN COURTHOUSE, NYC",
     sync_words="jury convicted")
-add(82, 82, "ShareDonut2", None, title="SENTENCED 2024 · YEARS",
+add(82, 82, "MoneyFlow2", None, title="SENTENCED 2024 · YEARS",
     source="SDNY sentence, 28 Mar 2024 · years",
-    segments=[("SENTENCED", 25, "25", "C32"), ("BELOW MAXIMUM", 125, "125", "C32")],
-    total=("MAXIMUM FACED", 150, "150", "C32"), highlight="SENTENCED")
+    sources=[("SENTENCED", 25, "25", "C32"), ("BELOW MAXIMUM", 125, "125", "C32")],
+    target=("MAXIMUM FACED", 150, "150", "C32"), caption="25 OF 150 YEARS")
 add(83, 83, "ShareDonut2", None, title="TWO DIFFERENT MEASURES · $ BILLIONS",
     source="DOJ release · over $8B taken, do not add · $ billions",
     segments=[("FORFEITURE OVER", 11.02, "$11.02B", "C32"),
@@ -454,10 +454,10 @@ add(84, 84, "SlopeChart2", None, title="TWO SEPARATE MEASURES · $ BILLIONS",
     before_label="NOV 2022", after_label="MAR 2024",
     lines=[("DIVERSION OVER", 8, "$8B", 8, "$8B", "C12"),
            ("FORFEITURE", 0, "$0B", 11.02, "$11.02B", "C32")])
-add(85, 85, "AnimatedLineChart", None, title="CONVICTION AFFIRMED · YEARS",
-    source="Second Circuit, Jun 2026 · years to serve", unit="YEARS",
-    points=[(2024, "SENTENCED", 25, "25", "C32"), (2025, "APPEAL", 25, "25", "C32"),
-            (2026, "AFFIRMED", 23, "23", "C32")])
+add(85, 85, "MoneyFlow2", None, title="CONVICTION AFFIRMED · YEARS",
+    source="Second Circuit, Jun 2026 · years to serve",
+    sources=[("SENTENCED", 25, "25", "C32"), ("BELOW MAXIMUM", 125, "125", "C32")],
+    target=("MAXIMUM FACED", 150, "150", "C32"), caption="25 YEARS STANDS")
 add(86, 86, "ShareDonut2", None, title="PRISON TERMS · MONTHS",
     source="DOJ sentencing releases · months imposed",
     segments=[("ELLISON", 24, "24", "C34"), ("BANKMAN-FRIED", 300, "300", "C32")],
@@ -478,8 +478,11 @@ add(91, 91, "DualLineChart2", None, title="PRECISION MATTERS · MONTHS",
     source="DOJ sentencing release · months, not customer theft",
     series=[("SALAME", [("CHARGED", 90, "90", "C37"), ("SENTENCED", 90, "90", "C37")]),
             ("ELLISON", [("CHARGED", 24, "24", "C34"), ("SENTENCED", 24, "24", "C34")])])
-add(92, 92, "NumberCard2", None, value="$8.0B", claim="C12",
-    label="OVER, CUSTOMERS ALONE", sync=(92, "eight"), caption=True)
+add(92, 92, "MoneyFlow2", None, title="DEFRAUDED, FLOOR SUM · $ BILLIONS",
+    source="DOJ · over $8B from customers alone, floors summed",
+    sources=[("OVER: CUSTOMERS", 8, ">$8B", "C12"), ("OVER: INVESTORS", 1.7, ">$1.7B", "C12"),
+             ("OVER: LENDERS", 1.3, ">$1.3B", "C12")],
+    target=("TOTAL FLOOR", 11.0, ">$11.0B", "C12"), caption="OVER, CUSTOMERS ALONE")
 add(93, 93, "WaterfallChart2", None, title="INVESTOR EQUITY WRITTEN TO ZERO · $M",
     source="Investor statements · $ millions, three named investors",
     start=("INVESTORS IN", 766.5, "$766.5M", "C41"),

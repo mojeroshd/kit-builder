@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "ee96b2ff574f8a56f2451d4bb807aa03f6683a5fd5865da81df4f52efa7e712b",
-  "shotlist_sha256": "e7680f5d729e6ff0eca17cd94f1d942d17c7d917b36e4a6b0db4363e9ba7385f",
+  "manifest_sha256": "a1bb567d566d0864ecdd10f76ede005408626d5f2038849b90e9d1d9e4f9901f",
+  "shotlist_sha256": "9201fbcd39ebe83565c19c10cda9d4bca21c51eb1a7d93c821606283f83ab1ca",
   "cues_sha256": "1a402bea2338ce0fa695d3a247953bc13a83753ae3ad3359f2ba356fcf46277f",
   "film_sha256": null
  },
@@ -32,7 +32,7 @@
   },
   {
    "shot_id": "E38_03",
-   "template": "UnitGrid2",
+   "template": "NumberCard2",
    "span": "15.7s\u201323.2s",
    "says": "In May 2024, the bankruptcy plan projected about 118% for ninety-eight percent of creditors, counted by number.",
    "stills": [
@@ -43,7 +43,7 @@
   },
   {
    "shot_id": "E38_04",
-   "template": "DualLineChart2",
+   "template": "MoneyFlow2",
    "span": "23.2s\u201330.0s",
    "says": "By July 2026, the main customer classes had actually received one hundred five percent, cumulatively.",
    "stills": [
@@ -54,7 +54,7 @@
   },
   {
    "shot_id": "E38_05",
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "span": "30.0s\u201336.0s",
    "says": "So customers were not simply handed their coins back, and Bankman-Fried was not cleared by the later recovery.",
    "stills": [
@@ -98,7 +98,7 @@
   },
   {
    "shot_id": "E38_09",
-   "template": "ShareDonut2",
+   "template": "NumberCard2",
    "span": "55.2s\u201361.9s",
    "says": "Paper is the key word. A valuation is a price for shares, not cash sitting in a vault.",
    "stills": [
@@ -120,7 +120,7 @@
   },
   {
    "shot_id": "E38_11",
-   "template": "ShareDonut2",
+   "template": "SlopeChart2",
    "span": "67.9s\u201374.6s",
    "says": "After a later round, that estimate rose to twenty-six point five billion dollars. Forbes never audited FTX's books.",
    "stills": [
@@ -483,7 +483,7 @@
   },
   {
    "shot_id": "E38_44",
-   "template": "SlopeChart2",
+   "template": "DualLineChart2",
    "span": "277.8s\u2013283.3s",
    "says": "John Ray the Third took over as chief executive, and Bankman-Fried's resignation took effect immediately.",
    "stills": [
@@ -582,7 +582,7 @@
   },
   {
    "shot_id": "E38_53",
-   "template": "NumberCard2",
+   "template": "SlopeChart2",
    "span": "335.5s\u2013345.8s",
    "says": "Customer claims carried nine percent post-petition interest, to the extent funds were available. Small convenience claims, fifty thousand dollars or less, were treated as their own class.",
    "stills": [
@@ -604,7 +604,7 @@
   },
   {
    "shot_id": "E38_55",
-   "template": "NumberCard2",
+   "template": "AnimatedLineChart",
    "span": "352.3s\u2013356.8s",
    "says": "That is where one hundred eighteen percent came from: a projection for most creditors by number.",
    "stills": [
@@ -648,7 +648,7 @@
   },
   {
    "shot_id": "E38_59",
-   "template": "SlopeChart2",
+   "template": "NumberCard2",
    "span": "373.6s\u2013378.3s",
    "says": "Convenience claims stood at one hundred twenty percent of their frozen dollar claims.",
    "stills": [
@@ -824,7 +824,7 @@
   },
   {
    "shot_id": "E38_75",
-   "template": "KineticStatement",
+   "template": "ShareDonut2",
    "span": "469.9s\u2013477.0s",
    "says": "Recovery, in other words, mixed real asset sales, legal settlements and timing luck that nobody inside FTX had planned.",
    "stills": [
@@ -868,7 +868,7 @@
   },
   {
    "shot_id": "E38_79",
-   "template": "ShareDonut2",
+   "template": "MoneyFlow2",
    "span": "495.3s\u2013500.9s",
    "says": "On March twenty-eighth, 2024, Judge Lewis Kaplan sentenced him to twenty-five years in prison.",
    "stills": [
@@ -901,7 +901,7 @@
   },
   {
    "shot_id": "E38_82",
-   "template": "AnimatedLineChart",
+   "template": "MoneyFlow2",
    "span": "510.8s\u2013517.0s",
    "says": "In June 2026, the Second Circuit affirmed the conviction. The recovery had not undone it.",
    "stills": [
@@ -978,7 +978,7 @@
   },
   {
    "shot_id": "E38_89",
-   "template": "NumberCard2",
+   "template": "MoneyFlow2",
    "span": "551.0s\u2013556.4s",
    "says": "At sentencing, prosecutors put it plainly: over eight billion stolen from customers alone.",
    "stills": [
@@ -1046,19 +1046,19 @@
  "sheets": [
   {
    "file": "sheet-00.jpg",
-   "sha256": "f121364084e36f8981a17fd93ec3b64d4a34fb6ab568ba6531d98fb759da260a"
+   "sha256": "5be92f183859f3a42275c8b0f41d74166437d90a1856225498a2c699d245ce90"
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "5851e1cac9cbabe9fb46e87dcedf4b691ab315524b5d3e8c3f21d95331c7ac09"
+   "sha256": "6a3dcf607a076ff134bac01ec05404c6444d99ade31245fba6e87a3e97ee9a75"
   },
   {
    "file": "sheet-02.jpg",
-   "sha256": "7593b37f9d86ff17830f0bbe7bd459d230524748358eb4151c45970f554ba052"
+   "sha256": "58b723aa5933678a35e091d2d0adae2f6f9f663da350ca545f6f946b876908e0"
   },
   {
    "file": "sheet-03.jpg",
-   "sha256": "019f3496aa3115895152cd7e574a449ed5a6745ecc29b04fd00b5de61eb0adc2"
+   "sha256": "3cc3faf3e85e588dd98f221e9ba0d0ca3986188386deb4ecff130bfd325fb67e"
   },
   {
    "file": "sheet-04.jpg",
@@ -1086,7 +1086,7 @@
   },
   {
    "file": "sheet-10.jpg",
-   "sha256": "2a9943954d9e36fa0584c8f4f5ab2cc4355268eb9e016b300d01111b098ebe07"
+   "sha256": "2e20d34f8ea4c3f83b26ea65fcb76755e3ff7948e6028331188e833c0fda9112"
   },
   {
    "file": "sheet-11.jpg",
@@ -1098,11 +1098,11 @@
   },
   {
    "file": "sheet-13.jpg",
-   "sha256": "0fc2c2b4fed8ff346af34157c8515e936610b5a41e90eed6915efe210ec5b3c0"
+   "sha256": "9bad7c3591b5f0d5417d5cbfea947689d0b0c7c93c906eff197b5bc85ab03625"
   },
   {
    "file": "sheet-14.jpg",
-   "sha256": "06e36c0c1fb6ac7bea444f78e88759a4441776136a8f5b3db9797d4e8f8da7c4"
+   "sha256": "eb07d8093962af48078e91c6975a46e7fb60f5fb6e93f78ebc6d8f428178da73"
   },
   {
    "file": "sheet-15.jpg",
@@ -1114,15 +1114,15 @@
   },
   {
    "file": "sheet-17.jpg",
-   "sha256": "31364deff378df4297a65df063e208945cb3f6aa2adeb728b8218836ac75db6d"
+   "sha256": "14ef4d14dcbf1189de37716168bd8c7c1b7e376e2b88af9360b2478f4b893e33"
   },
   {
    "file": "sheet-18.jpg",
-   "sha256": "0078d2df012fd2af2d176dbc4172e794a255ab9be14584e527f3139bab4abe65"
+   "sha256": "cc890e41627d3275ccff265cfc896939bf48c452b3cbe91d2b5a40d555eb4041"
   },
   {
    "file": "sheet-19.jpg",
-   "sha256": "17b8622b971846c2c9181277e63b2cff5670ae36f3ec7faa75a439dafef2fb45"
+   "sha256": "3cc5047ec720e0876f0b6d3e0818b18143b56c6c49a421a608d9664ac6d5fd0f"
   },
   {
    "file": "sheet-20.jpg",
@@ -1142,7 +1142,7 @@
   },
   {
    "file": "sheet-24.jpg",
-   "sha256": "16082cd7b9656fb10afa12115ec65b822e530292da70e60254579d9d78211c0d"
+   "sha256": "dc7ff869f4331c033823b4c9dcb287849018e2a07c264b0bb63664aa083e1d3e"
   },
   {
    "file": "sheet-25.jpg",
@@ -1150,11 +1150,11 @@
   },
   {
    "file": "sheet-26.jpg",
-   "sha256": "adb7b2811994a3efa78e46d8c4f723a03b5b0fc840adb352c3f296f031cea21b"
+   "sha256": "c88a366ac135aec5b821a35434a37c7c2a23d9e76cf9954114ba9c980c5191fb"
   },
   {
    "file": "sheet-27.jpg",
-   "sha256": "b76359a6c0788701191eb79422af7578f4f36806045576e016dbfbc83ba9c9cc"
+   "sha256": "ccb886acca8a993571bb2ba3c49d2cc12fb8ca937fa09d57988dd07d7b690117"
   },
   {
    "file": "sheet-28.jpg",
@@ -1162,7 +1162,7 @@
   },
   {
    "file": "sheet-29.jpg",
-   "sha256": "6ac0385702b35105878634e9b0be161888f71869c9ac442190172a673dcaa4df"
+   "sha256": "45c25f96932b54539125bc5ecacfa39e89dce2d9ac2ddf770f6746e1eda9c144"
   },
   {
    "file": "sheet-30.jpg",
@@ -1174,6 +1174,6 @@
   }
  ],
  "questions_file": "questions.json",
- "questions_sha256": "1fd26df058072ea6ea7f59c4c0f8507bc160b6bdfd2dd1da7bc96be3b86ba097",
+ "questions_sha256": "7b813ff88fe2cac6096287c9c91718e0089fa0355becb4c8ead2d08c7e072c47",
  "questions": 32
 }

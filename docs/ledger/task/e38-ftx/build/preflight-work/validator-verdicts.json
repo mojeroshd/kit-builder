@@ -2,10 +2,10 @@
  "episode": 38,
  "findings": [],
  "incomplete": [],
- "inputs_sha256": "a406d883c3881eb7baf4888dfd5bcb7b9d0f578cb9ee7592e8fb1a52526df3b5",
+ "inputs_sha256": "f9f9140d44c331436e62a6feaa3c362ab6a005d2aa9030e86d92fa2016ab6f79",
  "kind": "validator_verdicts",
  "schema": 1,
- "tool_commit": "d34de36764dc93c5137da6222e8d50adf8b90315",
+ "tool_commit": "daa28b7a443c7c19f0e7d804b192d4f5921f7ce3",
  "unmapped": [],
  "verdicts": {
   "focal_face.contract_focal_required": "PASS",
