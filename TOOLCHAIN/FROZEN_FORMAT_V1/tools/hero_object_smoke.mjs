@@ -48,13 +48,15 @@ for (const dep of ['esbuild', 'react', 'react-dom', 'remotion']) {
 const require = createRequire(path.join(NODE_MODULES, 'noop.js'));
 const esbuild = require('esbuild');
 
-// Minimal Remotion runtime: real interpolate/Easing (pure maths),
+// Minimal Remotion runtime: real interpolate/Easing/spring/
+// interpolateColors (pure maths — the storytelling shot templates
+// bundled through templates.tsx import spring and interpolateColors),
 // frame + video config from a global the harness sets per render,
 // render-holding and asset helpers stubbed for SSR.
 const REMOTION_MOCK = `
 import React from 'react';
-import { interpolate, Easing } from ${JSON.stringify(path.join(NODE_MODULES, 'remotion'))};
-export { interpolate, Easing };
+import { interpolate, interpolateColors, spring, Easing } from ${JSON.stringify(path.join(NODE_MODULES, 'remotion'))};
+export { interpolate, interpolateColors, spring, Easing };
 const ctx = () => globalThis.__HERO_SMOKE__;
 export const useCurrentFrame = () => ctx().frame;
 export const useVideoConfig = () => ctx().config;
