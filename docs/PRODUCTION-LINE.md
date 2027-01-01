@@ -271,7 +271,11 @@ voice stage seals.
       next-episode question, D9).
 - [ ] `motion_checklist` — BLOCKING (owner 2026-12-13): reuse existing
       animated SVG/motion templates (MoneyFlow2, AnimatedLineChart, MapShot,
-      UnitGrid2, ShareDonut2, TimelineChart2, charts) — never rebuild from
+      UnitGrid2, ShareDonut2, TimelineChart2, charts; DossierCastGrid for a
+      cast breakdown, PrimaryArtifactCard for a tweet/email/headline/filing,
+      FlowNetworkDiagram for a who-to-whom chain, MapLocationZoom for a
+      locator / zoom map, CodeSpecTerminal for a cited code/spec excerpt)
+      — never rebuild from
       scratch, never decorative stock. Abstract line = animated diagram/
       data-viz with 2.5D parallax depth, living camera, continuity
       transition, kinetic typography; elements never overlap or clip;
@@ -310,8 +314,15 @@ Fast path (`max-r2`, 2026-12-29; docs/STAGE_RULES.md "Render
 fast path"): Render #1 at `540p` (`render.yml` input
 `resolution: 540p`; draft film `final-540p-draft.mp4`, sent
 straight to Gemini web `Neon`, `Thinking level: High` — no
-480p proxy) → fix sweep → Render #2 at `1080p` (final Neon High
-review + YouTube Private upload). A 540p draft never uploads
+480p proxy — for Pass 1 with the installed Gemini skill
+`youtube-documentary-qa`) → one fix commit (all [FIXABLE IN CUT]
+P0 + top 3 [FIXABLE IN CUT] P1; [SYSTEMIC] logged for the owner,
+not fixed in the episode) → Render #2 at `1080p` (Pass 2: final
+Neon High review with `youtube-documentary-qa` + YouTube Private
+upload). Hard max-r2: there is never an automatic Render #3 — a
+fixable P0 still present after Pass 2 is escalated to the owner
+with its timestamps and proposed fix, with no re-render
+(docs/skills/cold-review/SKILL.md). A 540p draft never uploads
 and never seals; the ticks below bind the 1080p film.
 - [ ] `render_complete` — full render via GitHub Actions,
       deterministic encode (evidence: the full-render

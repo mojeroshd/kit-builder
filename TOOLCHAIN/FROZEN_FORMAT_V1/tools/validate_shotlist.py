@@ -185,6 +185,29 @@ CHART_TEMPLATES = {"MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLine
                    "AreaCompare", "ShareDonut", "ShareDonut2", "TimeBreakdown", "TimeBreakdown2", "UnitGrid", "UnitGrid2", "TimelineChart", "TimelineChart2",
                    "AnimatedLineChart", "HeroObject"}
 
+# Storytelling shot templates (owner order 2027-01-01): self-painting
+# structured graphics (src/templates/storytelling/) — DossierCastGrid
+# for a people / cast breakdown, PrimaryArtifactCard for a tweet,
+# email, headline or court / engineering filing shown verbatim. No shot
+# asset, no free-text credit (the attribution line renders from
+# props.source); check_story_template mirrors layout.mjs
+# layoutStoryShot + story-geometry.mjs. Non-photo graphics: an archival
+# portrait / avatar is optional (monogram / initials fallback), so the
+# visual allowlist types them non-photo. Only shots that name these
+# templates are judged, so no sealed or in-flight episode is affected.
+STORY_TEMPLATES = frozenset({"DossierCastGrid", "PrimaryArtifactCard",
+                             "FlowNetworkDiagram", "MapLocationZoom",
+                             "CodeSpecTerminal"})
+# Second storytelling set (owner order 2027-01-01): FlowNetworkDiagram
+# (money / decision / load-path flows between 3..6 named entities),
+# MapLocationZoom (the canonical locator / zoom map of the storytelling
+# family; MapShot stays registered for sealed episodes) and
+# CodeSpecTerminal (a real, cited code / spec / standard / log excerpt).
+# Same contract: no shot asset, no free-text credit, props.source
+# required (RULES S06 citation), strict grammar (check_story_template_2).
+STORY_TEMPLATES_2 = frozenset({"FlowNetworkDiagram", "MapLocationZoom",
+                               "CodeSpecTerminal"})
+
 # Templates whose full-frame backing must be a REAL image (photo or
 # document), never a generated matte — iteration -02 black-screen rule.
 REAL_BACKING_REQUIRED = {"KineticStatement"} | NUMBERCARD_TEMPLATES
@@ -1956,7 +1979,9 @@ ANIMATED_TEMPLATES = frozenset({
     "SlopeChart2", "ShareDonut2", "UnitGrid2", "MoneyFlow2",
     "WaterfallChart2", "TimeBreakdown2", "AreaCompare",
     "TimelineChart2", "NumberCard", "NumberCard2", "DocPage",
-    "QuoteCard", "MapShot", "KineticStatement", "HeroObject"})
+    "QuoteCard", "MapShot", "KineticStatement", "HeroObject",
+    "DossierCastGrid", "PrimaryArtifactCard",
+    "FlowNetworkDiagram", "MapLocationZoom", "CodeSpecTerminal"})
 MOTION_TEMPLATE_MAX_USES = 8
 #: Lowered repetition cap (owner order 2026-12-26): from Episode
 #: 30 KineticStatement and TimelineChart2 are each used at most 3
@@ -2245,6 +2270,7 @@ VISUAL_PHOTO_TEMPLATES = frozenset({"PhotoCard", "PhotoFull",
                                     "PhotoSplit"})
 VISUAL_NONPHOTO_TEMPLATES = frozenset(
     set(CHART_TEMPLATES) | set(NUMBERCARD_TEMPLATES)
+    | set(STORY_TEMPLATES)
     | {"DocPage", "MapShot", "EndCard", "KineticStatement",
        "QuoteCard", "StatCallout"})
 VISUAL_ASSET_EXEMPT_TEMPLATES = frozenset({"DocPage", "MapShot",
@@ -3434,10 +3460,20 @@ def _voice_hygiene():
     return _vh
 
 
+#: Two-part seam continuity (owner 2027-01-01, from the E38 Render #3
+#: voice shift at 04:59 -- the Part 2 onset): from this episode the
+#: packet carries build/vo-seam.json, a PASS voice_hygiene seam record
+#: whose two part hashes are journal OK rows generated with the one
+#: episode decoding seed (voice_hygiene.seam_record_problems).
+VOICE_SEAM_FROM_EPISODE = 38
+
+
 def check_voice_continuity(v, ep_num, voice_rows, vo_chain_record,
-                           vo_chain_seen=True):
+                           vo_chain_seen=True, seam_record=None,
+                           seam_seen=False):
     """From BROADCAST_STANDARD_FROM_EPISODE: one locked voice session
-    over every TTS segment, and the one VO chain record."""
+    over every TTS segment, and the one VO chain record; from
+    VOICE_SEAM_FROM_EPISODE the measured, seed-bound two-part seam."""
     if not _bs_active(ep_num):
         return
     vh = _voice_hygiene()
@@ -3447,6 +3483,10 @@ def check_voice_continuity(v, ep_num, voice_rows, vo_chain_record,
     for p in vh.vo_chain_problems(vo_chain_record if vo_chain_seen
                                   else None):
         v.add("VO chain: " + p + " (packet build/vo-chain.json)")
+    if ep_num >= VOICE_SEAM_FROM_EPISODE:
+        for p in vh.seam_record_problems(
+                seam_record if seam_seen else None, voice_rows or []):
+            v.add("voice seam: " + p + " (packet build/vo-seam.json)")
 
 
 # ---- E38 delta (owner 2026-12-31), from Episode 38 ----
@@ -3546,13 +3586,39 @@ def check_slope_change(v, shots, ep_num):
             v.add(f"{sid}: slope runs {bl!r} -> {al!r} -- time runs "
                   f"forward, left to right")
         lines = [ln for ln in ch.get("lines") or [] if isinstance(ln, dict)]
-        moving = [ln for ln in lines
-                  if ln.get("before") != ln.get("after")
-                  and str(ln.get("beforeText")) != str(ln.get("afterText"))]
-        if lines and not moving:
+        # Per line (owner 2027-01-01, from E38 Render #3): a line whose
+        # start and end are identical -- the same value OR the same
+        # printed text -- is a flat reference line, not change over
+        # time. Before it only an ALL-flat chart refused; now one flat
+        # line refuses its chart (and an all-flat chart is named as
+        # such).
+        flat = [ln for ln in lines if _slope_line_flat(ln)]
+        if lines and len(flat) == len(lines):
             v.add(f"{sid}: every slope line is flat (identical "
                   f"endpoints) -- a slope chart shows real change; "
                   f"state a flat figure on a NumberCard")
+        else:
+            for ln in flat:
+                v.add(f"{sid}: slope line {ln.get('label')!r} is flat "
+                      f"({ln.get('beforeText', ln.get('before'))!r} -> "
+                      f"{ln.get('afterText', ln.get('after'))!r}, "
+                      f"identical endpoints) -- every slope line shows "
+                      f"real change; state the unchanged figure in the "
+                      f"narration or on a NumberCard, never as a flat "
+                      f"line")
+
+
+def _slope_line_flat(ln):
+    """A slope line with identical endpoints: the same value, or the
+    same printed endpoint text."""
+    b, a = ln.get("before"), ln.get("after")
+    if isinstance(b, (int, float)) and isinstance(a, (int, float)) \
+            and not isinstance(b, bool) and not isinstance(a, bool) \
+            and abs(b - a) <= 1e-9 * max(1.0, abs(b), abs(a)):
+        return True
+    bt, at = ln.get("beforeText"), ln.get("afterText")
+    return isinstance(bt, str) and isinstance(at, str) and bt.strip() \
+        and " ".join(bt.upper().split()) == " ".join(at.upper().split())
 
 
 # --- 3 duplicate / synonymous bars ---
@@ -3791,12 +3857,34 @@ def _frac_box_ok(b):
         and b["y"] + b["h"] <= 1 + 1e-9
 
 
+#: Text-locked excerpt highlight (owner 2027-01-01, from E38
+#: Render #3: E38_27 at 02:49 drew its gold box on blank whitespace --
+#: its hand-typed highlight y/h were copied from E38_24 after the crop
+#: moved). The mirror of layout.mjs EXCERPT_RAW_HIGHLIGHT_REFUSAL.
+EXCERPT_RAW_HIGHLIGHT_REFUSAL = "raw pixel highlight has no text lock"
+
+
+def excerpt_span(quote_text, sub):
+    """(start, end) of `sub` inside `quote_text`, whitespace runs
+    matched loosely and nothing else -- layout.mjs excerptSpan."""
+    parts = str(sub or "").split()
+    if not parts:
+        return None
+    m = _re.search(r"\s+".join(_re.escape(p) for p in parts),
+                   str(quote_text or ""))
+    return (m.start(), m.end()) if m else None
+
+
 def check_quote_excerpt(v, shots, ep_num, pool=None):
     """From E38 (amends S23's scan chip): a document QuoteCard shows
-    the quoted passage as a readable highlighted excerpt,
-    props.excerpt {crop, highlight, aspect} -- crop and highlight are
-    {x,y,w,h} fractions, aspect the crop's pixel width/height; the
-    legible minimum size is enforced by layout.mjs excerptGeometry.
+    the quoted passage as a readable excerpt, props.excerpt
+    {crop, aspect, text[, ocr]} -- crop is {x,y,w,h} fractions of the
+    scan, aspect the crop's pixel width/height. The highlight is
+    TEXT-LOCKED (owner 2027-01-01): `text` is the quoted substring,
+    verbatim inside props.quote.text, and the typeset quote marks
+    exactly that span; a box on the scan is derived by layout.mjs
+    from the scan's OCR word boxes (ocr.words [{text,x,y,w,h}]) and
+    never typed. A raw props.excerpt.highlight rectangle is refused.
     The tiny corner chip (props.scan_chip) is retired; the quote and
     the citation (credit) stay."""
     if not _delta_active(ep_num):
@@ -3812,8 +3900,8 @@ def check_quote_excerpt(v, shots, ep_num, pool=None):
         if props.get("scan_chip") is not None:
             v.add(f"{sid}: props.scan_chip is retired from Episode "
                   f"{E38_DELTA_FROM_EPISODE} -- show the quoted passage "
-                  f"as a readable highlighted excerpt (props.excerpt "
-                  f"{{crop, highlight, aspect}})")
+                  f"as a readable excerpt (props.excerpt "
+                  f"{{crop, aspect, text}})")
         if is_doc and ex is None:
             v.add(f"{sid}: document QuoteCard carries no props.excerpt -- "
                   f"the quoted passage is shown readable and highlighted, "
@@ -3821,31 +3909,181 @@ def check_quote_excerpt(v, shots, ep_num, pool=None):
         if ex is None:
             continue
         if not isinstance(ex, dict):
-            v.add(f"{sid}: props.excerpt must be {{crop, highlight, aspect}}")
+            v.add(f"{sid}: props.excerpt must be {{crop, aspect, text}}")
             continue
         if not s.get("asset"):
             v.add(f"{sid}: props.excerpt needs shot.asset (the document "
                   f"scan)")
-        for k in ("crop", "highlight"):
-            if not _frac_box_ok(ex.get(k)):
-                v.add(f"{sid}: props.excerpt.{k} must be {{x,y,w,h}} "
-                      f"fractions inside 0..1")
+        if not _frac_box_ok(ex.get("crop")):
+            v.add(f"{sid}: props.excerpt.crop must be {{x,y,w,h}} "
+                  f"fractions inside 0..1")
         a = ex.get("aspect")
         if not isinstance(a, (int, float)) or not 0.3 < a < 8:
             v.add(f"{sid}: props.excerpt.aspect (crop pixel width/height) "
                   f"must be a number in 0.3..8")
         q = props.get("quote")
-        if not (isinstance(q, dict) and str(q.get("text") or "").strip()):
+        qtext = q.get("text") if isinstance(q, dict) else None
+        if not str(qtext or "").strip():
             v.add(f"{sid}: an excerpt QuoteCard typesets the verbatim line "
                   f"in props.quote")
+        if "highlight" in ex:
+            v.add(f"{sid}: props.excerpt.highlight is refused -- "
+                  f"{EXCERPT_RAW_HIGHLIGHT_REFUSAL}: give "
+                  f"props.excerpt.text (the quoted substring) and, for a "
+                  f"box on the scan, its OCR words (props.excerpt.ocr."
+                  f"words); the box is derived, never typed")
+        t = ex.get("text")
+        if not (isinstance(t, str) and t.strip()):
+            v.add(f"{sid}: props.excerpt.text (the quoted substring, "
+                  f"verbatim) is required -- the highlight is locked to "
+                  f"text")
+        elif str(qtext or "").strip() and excerpt_span(qtext, t) is None:
+            v.add(f"{sid}: props.excerpt.text {t!r} is not a verbatim "
+                  f"substring of props.quote.text")
+        if "ocr" in ex:
+            words = (ex.get("ocr") or {}).get("words") \
+                if isinstance(ex.get("ocr"), dict) else None
+            if not isinstance(words, list) or not words or not all(
+                    isinstance(w, dict) and _frac_box_ok(w)
+                    and isinstance(w.get("text"), str)
+                    and w["text"].strip() for w in words):
+                v.add(f"{sid}: props.excerpt.ocr.words must be a non-empty "
+                      f"list of {{text, x, y, w, h}} (fractions of the "
+                      f"scan) -- the scan's OCR word layer")
         if not str(s.get("credit") or "").strip():
             v.add(f"{sid}: an excerpt QuoteCard keeps the document's "
                   f"citation as its credit")
 
 
+# --- 8 chart fatigue and filler guard (owner 2027-01-01, from the
+# E38 Render #3 review) ---
+#: The quantitative chart kinds the owner named -- Bar, Line, Slope,
+#: AreaCompare, Donut, Waffle -- mapped onto the template names that
+#: draw them (originals and successors alike). A NumberCard whose
+#: props.compare draws bars (mode 'bars') is a bar chart by what it
+#: paints. Waterfall/MoneyFlow/Timeline/HeroObject are flow, sequence
+#: and object devices, not one of the six named kinds.
+QUANT_CHART_KINDS = {
+    "Bar": frozenset({"BarChart"}),
+    "Line": frozenset({"LineChart", "AnimatedLineChart",
+                       "DualLineChart", "DualLineChart2"}),
+    "Slope": frozenset({"SlopeChart", "SlopeChart2"}),
+    "AreaCompare": frozenset({"AreaCompare"}),
+    "Donut": frozenset({"ShareDonut", "ShareDonut2"}),
+    "Waffle": frozenset({"UnitGrid", "UnitGrid2"}),
+}
+QUANT_CHART_TEMPLATES = frozenset().union(*QUANT_CHART_KINDS.values())
+#: At most this share of the episode's non-EndCard shots are
+#: quantitative charts, and never more than QUANT_CHART_MAX_RUN of
+#: them stand back to back.
+QUANT_CHART_MAX_SHARE_PCT = 25.0
+QUANT_CHART_MAX_RUN = 2
+WAFFLE_TEMPLATES = QUANT_CHART_KINDS["Waffle"]
+
+
+def quant_chart_kind(shot):
+    """The owner's chart kind a shot draws ('Bar', 'Line', ...), or
+    None when it is not a quantitative chart."""
+    tpl = shot.get("template")
+    for kind, names in QUANT_CHART_KINDS.items():
+        if tpl in names:
+            return kind
+    cmp_ = (shot.get("props") or {}).get("compare")
+    if tpl in NUMBERCARD_TEMPLATES and isinstance(cmp_, dict) \
+            and str(cmp_.get("mode") or "").lower() == "bars" \
+            and isinstance(cmp_.get("items"), list):
+        return "Bar"
+    return None
+
+
+def check_chart_fatigue(v, shots, ep_num):
+    """From E38: quantitative charts are at most 25% of the
+    non-EndCard shots and never more than 2 in a row."""
+    if not _delta_active(ep_num):
+        return
+    body = [s for s in shots if isinstance(s, dict)
+            and s.get("template") != "EndCard"]
+    if not body:
+        return
+    charts = [s for s in body if quant_chart_kind(s)]
+    pct = 100.0 * len(charts) / len(body)
+    if pct > QUANT_CHART_MAX_SHARE_PCT + 1e-9:
+        v.add(f"chart fatigue: {len(charts)} of {len(body)} non-EndCard "
+              f"shots ({pct:.1f}%) are quantitative charts (Bar/Line/"
+              f"Slope/AreaCompare/Donut/Waffle), over the "
+              f"{QUANT_CHART_MAX_SHARE_PCT:.0f}% cap -- keep the charts "
+              f"that carry the story's key figures and give the rest "
+              f"to archival, document, map or diagram shots")
+    run = []
+    for s in body + [None]:
+        if s is not None and quant_chart_kind(s):
+            run.append(s.get("shot_id"))
+            continue
+        if len(run) > QUANT_CHART_MAX_RUN:
+            v.add(f"chart fatigue: {len(run)} quantitative charts in a "
+                  f"row ({', '.join(map(str, run))}) -- never more than "
+                  f"{QUANT_CHART_MAX_RUN} consecutive chart shots")
+        run = []
+
+
+def check_chart_filler(v, shots, ep_num):
+    """From E38: chart filler refuses --
+      * an AreaCompare of exactly two items (1-vs-1: its before/after
+        pair, or an items list of two) -- two figures are a NumberCard
+        comparison, not two squares;
+      * a waffle (UnitGrid family) whose unit is not a percentage: a
+        grid of 100 cells whose printed values carry '%' is the only
+        waffle (months, people or coins counted as cells are refused).
+    Flat slope lines are check_slope_change's."""
+    if not _delta_active(ep_num):
+        return
+    for s in shots:
+        if not isinstance(s, dict):
+            continue
+        sid = s.get("shot_id")
+        tpl = s.get("template")
+        ch = (s.get("props") or {}).get("chart")
+        ch = ch if isinstance(ch, dict) else {}
+        if tpl == "AreaCompare":
+            items = ch.get("items")
+            n = len([i for i in items if isinstance(i, dict)]) \
+                if isinstance(items, list) else \
+                len([x for x in (ch.get("before"), ch.get("after"))
+                     if isinstance(x, dict)])
+            if n == 2:
+                v.add(f"{sid}: AreaCompare of exactly 2 items (1-vs-1) "
+                      f"is chart filler -- state the two figures on a "
+                      f"NumberCard comparison or in the narration")
+        if tpl in WAFFLE_TEMPLATES:
+            texts = [ch.get("valueText"), ch.get("countText")]
+            for st in ch.get("states") or []:
+                if isinstance(st, dict):
+                    texts += [st.get("valueText"), st.get("countText")]
+            texts = [t for t in texts if isinstance(t, str) and t.strip()]
+            unit = ch.get("unit")
+            bad = []
+            if ch.get("total") != 100:
+                bad.append(f"total {ch.get('total')!r} cells (a "
+                           f"percentage waffle is 100)")
+            if unit is not None and str(unit).strip() not in ("%", "percent"):
+                bad.append(f"unit {unit!r}")
+            if not texts or any("%" not in t for t in texts):
+                bad.append("printed value(s) "
+                           + ", ".join(repr(t) for t in texts if "%" not in t)
+                           + " not a percentage" if texts else
+                           "no printed percentage")
+            if bad:
+                v.add(f"{sid}: waffle unit is not a percentage ("
+                      + "; ".join(bad) + ") -- a waffle shows a share "
+                      f"of 100; count months, people or coins on a "
+                      f"NumberCard or a timeline")
+
+
 def check_e38_delta(v, shots, ep_num, cues=None, pool=None):
     check_tick_units(v, shots, ep_num)
     check_slope_change(v, shots, ep_num)
+    check_chart_fatigue(v, shots, ep_num)
+    check_chart_filler(v, shots, ep_num)
     check_duplicate_bars(v, shots, ep_num)
     check_copy_hygiene(v, shots, ep_num)
     check_archival_reuse(v, shots, ep_num, cues)
@@ -8256,6 +8494,750 @@ def check_band_derived(v: Violations, shot_id: str,
               f"authored or adjusted (v2.11, Class I)", check_id='validator.docpage_band_derivation')
 
 
+# ---- Storytelling shot templates (owner order 2027-01-01) ----
+# Validator mirror of src/layout.mjs layoutStoryShot and
+# src/templates/storytelling/story-geometry.mjs (strict grammar, caps,
+# frame cues, the never-guessed highlight). The measured fit (phone
+# floors, wrap, card height) is judged by layout at render time and by
+# tools/storytelling_templates_smoke.mjs + edge_grid.mjs.
+STORY_FPS = 30
+STORY_TONES = ("crimson", "gold", "neutral", "cream")
+STORY_VARIANTS = ("tweet", "email", "headline", "court_filing")
+_STORY_KEYS = {
+    "DossierCastGrid": {"kicker", "title", "members", "layout",
+                        "activeIndex", "spotlight", "holdFrames",
+                        "revealDelay", "staggerFrames",
+                        "grainOpacity", "source"},
+    "PrimaryArtifactCard": {
+        "variant", "text", "highlightPhrase", "highlightOccurrence",
+        "highlightColor", "highlightStartFrame",
+        "highlightDurationFrames", "authorName", "authorHandle",
+        "avatarSrc", "verified", "metrics", "timestamp",
+        "exhibitLabel", "from", "to", "cc", "subject", "publication",
+        "section", "dek", "byline", "court", "caseCaption",
+        "caseNumber", "documentTitle", "filedDate", "pageLabel",
+        "source", "driftIntensity", "grainOpacity"},
+    "FlowNetworkDiagram": {"kicker", "title", "nodes", "edges", "layout",
+                           "startFrame", "stepFrames", "drawFrames",
+                           "edgeStarts", "revealNodes", "spotlight", "flowParticles",
+                           "grainOpacity", "source"},
+    "MapLocationZoom": {"kicker", "stops", "introFrames", "travelFrames",
+                        "holdFrames", "arriveFrames", "showRoutes", "showBorders",
+                        "overlays", "grainOpacity", "source"},
+    "CodeSpecTerminal": {"kicker", "windowTitle", "variant", "language",
+                         "code", "firstLineNumber", "highlights",
+                         "reveal", "startFrame", "lineRevealFrames",
+                         "maxVisibleLines", "grainOpacity", "source"},
+}
+_STORY_FIELDS = ("authorName", "authorHandle", "timestamp",
+                 "exhibitLabel", "from", "to", "cc", "subject",
+                 "publication", "section", "dek", "byline", "court",
+                 "caseCaption", "caseNumber", "documentTitle",
+                 "filedDate", "pageLabel")
+
+
+def normalize_artifact_text(text):
+    """story-geometry.mjs normalizeArtifactText: paragraphs split
+    on newlines, whitespace runs collapsed, blank lines kept."""
+    return "\n".join(" ".join(p.split())
+                     for p in re.split(r"\r?\n", str(text or "")))
+
+
+def find_phrase_range(text, phrase, occurrence=0):
+    """story-geometry.mjs findPhraseRange: [start, end) of the
+    occurrence-th exact match, else a case-insensitive match (when
+    lower-casing keeps the length), else None."""
+    if not phrase:
+        return None
+    occ = occurrence if isinstance(occurrence, int) \
+        and not isinstance(occurrence, bool) and occurrence >= 0 else 0
+
+    def search(hay, needle):
+        frm, idx = 0, -1
+        for _ in range(occ + 1):
+            idx = hay.find(needle, frm)
+            if idx < 0:
+                return -1
+            frm = idx + len(needle)
+        return idx
+    idx = search(text, phrase)
+    if idx < 0:
+        low, plow = text.lower(), phrase.lower()
+        if len(low) == len(text) and len(plow) == len(phrase):
+            idx = search(low, plow)
+    return None if idx < 0 else (idx, idx + len(phrase))
+
+
+def _story_file_ok(v, sid, value, label, assets_dir):
+    cid = 'validator.template_caps_totals'
+    if not isinstance(value, str) or not value.strip():
+        v.add(f"{sid}: {label} must be a pool file name", check_id=cid)
+        return
+    if "://" in value or "/" in value or "\\" in value:
+        v.add(f"{sid}: {label} {value!r} must be a bare pool file name "
+              f"under img/ (no URL, no path) — renders never fetch",
+              check_id=cid)
+        return
+    if assets_dir and not (Path(assets_dir) / value).exists():
+        v.add(f"{sid}: {label} file missing on disk: "
+              f"{Path(assets_dir) / value} — a missing portrait would "
+              f"silently fall back to the monogram",
+              check_id='validator.asset_existence')
+
+
+def check_story_template(v, sid, shot, tpl, props, dur, L,
+                         assets_dir=None):
+    """DossierCastGrid / PrimaryArtifactCard strict grammar (and the
+    shared half of the second set, check_story_template_2)."""
+    cid = 'validator.template_caps_totals'
+    nframes = int(round(dur * STORY_FPS)) \
+        if isinstance(dur, (int, float)) else 0
+
+    def _int(x):
+        return isinstance(x, int) and not isinstance(x, bool)
+
+    def frame(val, what):
+        if val is None:
+            return
+        if not _int(val) or not 0 <= val < nframes:
+            v.add(f"{sid}: {tpl} {what}={val!r} must be an integer "
+                  f"frame inside the shot [0, {nframes}) at "
+                  f"{STORY_FPS} fps", check_id=cid)
+
+    for k in props:
+        if k not in _STORY_KEYS[tpl]:
+            v.add(f"{sid}: {tpl} undeclared prop {k!r} — strict "
+                  f"grammar", check_id=cid)
+    if shot.get("asset") or shot.get("asset_id"):
+        v.add(f"{sid}: {tpl} takes no shot asset — it paints its own "
+              f"backdrop; portraits/avatars are props",
+              check_id='validator.template_contracts')
+    if shot.get("credit"):
+        v.add(f"{sid}: {tpl} carries no free-text credit — its "
+              f"attribution line renders from props.source",
+              check_id='validator.credit_checks')
+    src = props.get("source")
+    if not isinstance(src, str) or not src.strip():
+        v.add(f"{sid}: {tpl} requires props.source — the on-screen "
+              f"attribution line", check_id='validator.credit_checks')
+    else:
+        if len(src) > L["source_max_chars"]:
+            v.add(f"{sid}: {tpl} source over {L['source_max_chars']} "
+                  f"chars", check_id=cid)
+        if "generated in-house" in src.lower() \
+                or "fact-check" in src.lower():
+            v.add(f"{sid}: {tpl} source {src!r} names no source "
+                  f"(production note)", check_id='validator.credit_checks')
+    if isinstance(dur, (int, float)) and dur < L["min_duration_s"] - 1e-6:
+        v.add(f"{sid}: {tpl} holds {dur}s < {L['min_duration_s']}s — "
+              f"the card must be readable", check_id=cid)
+    g = props.get("grainOpacity")
+    if g is not None and (not isinstance(g, (int, float))
+                          or isinstance(g, bool) or not 0 <= g <= 1):
+        v.add(f"{sid}: {tpl} grainOpacity must be in [0, 1]",
+              check_id=cid)
+
+    if tpl in STORY_TEMPLATES_2:
+        check_story_template_2(v, sid, tpl, props, nframes, L)
+        return
+
+    if tpl == "DossierCastGrid":
+        _str_check(v, sid, props.get("title"), L["title_max_chars"],
+                   "DossierCastGrid title")
+        if props.get("kicker") is not None:
+            _str_check(v, sid, props.get("kicker"),
+                       L["kicker_max_chars"], "DossierCastGrid kicker")
+        if props.get("layout", "grid") not in ("grid", "sequential"):
+            v.add(f"{sid}: DossierCastGrid layout must be grid | "
+                  f"sequential", check_id=cid)
+        members = props.get("members")
+        if not isinstance(members, list) or not (
+                L["min_members"] <= len(members) <= L["max_members"]):
+            v.add(f"{sid}: DossierCastGrid needs "
+                  f"{L['min_members']}..{L['max_members']} members",
+                  check_id=cid)
+            members = members if isinstance(members, list) else []
+        for i, m in enumerate(members):
+            if not isinstance(m, dict):
+                v.add(f"{sid}: DossierCastGrid member {i} must be an "
+                      f"object", check_id=cid)
+                continue
+            for k in m:
+                if k not in ("name", "role", "keyFact", "photoSrc",
+                             "status"):
+                    v.add(f"{sid}: DossierCastGrid member {i} "
+                          f"undeclared key {k!r} — strict grammar",
+                          check_id=cid)
+            _str_check(v, sid, m.get("name"), L["name_max_chars"],
+                       f"member {i} name")
+            for k, cap in (("role", "role_max_chars"),
+                           ("keyFact", "fact_max_chars")):
+                if not isinstance(m.get(k), str):
+                    v.add(f"{sid}: member {i} {k} must be a string",
+                          check_id=cid)
+                elif len(m[k]) > L[cap]:
+                    v.add(f"{sid}: member {i} {k} over {L[cap]} "
+                          f"chars", check_id=cid)
+            if m.get("photoSrc") is not None:
+                _story_file_ok(v, sid, m["photoSrc"],
+                               f"member {i} photoSrc", assets_dir)
+            st = m.get("status")
+            if st is not None:
+                if not isinstance(st, dict) \
+                        or set(st) - {"label", "tone"}:
+                    v.add(f"{sid}: member {i} status must be "
+                          f"{{label, tone}}", check_id=cid)
+                else:
+                    _str_check(v, sid, st.get("label"),
+                               L["status_max_chars"],
+                               f"member {i} status label")
+                    if st.get("tone") not in STORY_TONES:
+                        v.add(f"{sid}: member {i} status tone must be "
+                              f"crimson | gold | neutral | cream",
+                              check_id=cid)
+        n = len(members)
+        ai = props.get("activeIndex")
+        if ai is not None and (not _int(ai) or not 0 <= ai < n):
+            v.add(f"{sid}: DossierCastGrid activeIndex {ai!r} is not a "
+                  f"member index", check_id=cid)
+        cues = props.get("spotlight")
+        if cues is not None:
+            if not isinstance(cues, list):
+                v.add(f"{sid}: DossierCastGrid spotlight must be a "
+                      f"list of cues", check_id=cid)
+                cues = []
+            prev = -1
+            for i, c in enumerate(cues):
+                if not isinstance(c, dict) \
+                        or set(c) != {"fromFrame", "index"}:
+                    v.add(f"{sid}: spotlight[{i}] must be {{fromFrame, "
+                          f"index}}", check_id=cid)
+                    continue
+                frame(c["fromFrame"], f"spotlight[{i}].fromFrame")
+                if _int(c["fromFrame"]):
+                    if c["fromFrame"] <= prev:
+                        v.add(f"{sid}: DossierCastGrid spotlight cues "
+                              f"must run in strictly increasing "
+                              f"fromFrame order", check_id=cid)
+                    prev = c["fromFrame"]
+                ix = c["index"]
+                if ix is not None and (not _int(ix) or not 0 <= ix < n):
+                    v.add(f"{sid}: spotlight[{i}].index {ix!r} is not a "
+                          f"member index (null = nobody)", check_id=cid)
+        for k in ("revealDelay", "staggerFrames"):
+            frame(props.get(k), k)
+        hf = props.get("holdFrames")
+        if hf is not None and (not _int(hf) or hf <= 0):
+            v.add(f"{sid}: DossierCastGrid holdFrames must be a "
+                  f"positive integer", check_id=cid)
+        return
+
+    # PrimaryArtifactCard
+    if props.get("variant") not in STORY_VARIANTS:
+        v.add(f"{sid}: PrimaryArtifactCard variant must be tweet | "
+              f"email | headline | court_filing", check_id=cid)
+    text = props.get("text")
+    _str_check(v, sid, text, L["text_max_chars"],
+               "PrimaryArtifactCard text")
+    for k in _STORY_FIELDS:
+        if props.get(k) is not None:
+            _str_check(v, sid, props[k], L["field_max_chars"],
+                       f"PrimaryArtifactCard {k}")
+    if props.get("avatarSrc") is not None:
+        _story_file_ok(v, sid, props["avatarSrc"], "avatarSrc",
+                       assets_dir)
+    if props.get("verified") is not None \
+            and not isinstance(props["verified"], bool):
+        v.add(f"{sid}: PrimaryArtifactCard verified must be a boolean",
+              check_id=cid)
+    mt = props.get("metrics")
+    if mt is not None and (not isinstance(mt, dict)
+                           or set(mt) - {"replies", "reposts", "likes"}
+                           or not all(isinstance(x, str)
+                                      for x in mt.values())):
+        v.add(f"{sid}: PrimaryArtifactCard metrics must be "
+              f"{{replies?, reposts?, likes?}} strings", check_id=cid)
+    di = props.get("driftIntensity")
+    if di is not None and (not isinstance(di, (int, float))
+                           or isinstance(di, bool) or not 0 <= di <= 2):
+        v.add(f"{sid}: PrimaryArtifactCard driftIntensity must be in "
+              f"[0, 2]", check_id=cid)
+    if props.get("highlightColor", "gold") not in ("gold", "crimson"):
+        v.add(f"{sid}: PrimaryArtifactCard highlightColor must be gold "
+              f"| crimson", check_id=cid)
+    frame(props.get("highlightStartFrame"), "highlightStartFrame")
+    hd = props.get("highlightDurationFrames")
+    if hd is not None and (not _int(hd) or hd <= 0):
+        v.add(f"{sid}: PrimaryArtifactCard highlightDurationFrames "
+              f"must be a positive integer", check_id=cid)
+    occ = props.get("highlightOccurrence")
+    if occ is not None and (not _int(occ) or occ < 0):
+        v.add(f"{sid}: PrimaryArtifactCard highlightOccurrence must be "
+              f"an integer >= 0", check_id=cid)
+    ph = props.get("highlightPhrase")
+    if ph is not None:
+        if not isinstance(ph, str) or not ph.strip() \
+                or len(ph) > L["phrase_max_chars"]:
+            v.add(f"{sid}: PrimaryArtifactCard highlightPhrase must be "
+                  f"1..{L['phrase_max_chars']} chars", check_id=cid)
+        elif isinstance(text, str) and find_phrase_range(
+                normalize_artifact_text(text),
+                normalize_artifact_text(ph),
+                occ if _int(occ) else 0) is None:
+            v.add(f"{sid}: PrimaryArtifactCard highlightPhrase {ph!r} "
+                  f"(occurrence {occ or 0}) is not in the artifact text "
+                  f"— a highlight is never guessed",
+                  check_id='validator.text_fidelity')
+        hs = props.get("highlightStartFrame", 36)
+        hd2 = hd if _int(hd) else 30
+        if _int(hs) and hs + hd2 > nframes:
+            v.add(f"{sid}: PrimaryArtifactCard highlight ends at frame "
+                  f"{hs + hd2}, after the shot ({nframes} frames)",
+                  check_id=cid)
+
+
+# ---- Second storytelling set (owner order 2027-01-01) ----
+# FlowNetworkDiagram / MapLocationZoom / CodeSpecTerminal: validator
+# mirror of src/layout.mjs layoutStoryShot + story-geometry.mjs (strict
+# grammar, caps, frame cues inside the shot, the never-guessed code
+# match, RULES S06 citation). The measured fit (36 px floor, overlap,
+# code line width, card height) is judged by layout at render time and
+# by tools/storytelling_templates_smoke.mjs + edge_grid.mjs.
+FLOW_ICONS = ("person", "people", "bank", "building", "server",
+              "document", "coins", "chart", "shield", "hardhat",
+              "wrench", "clipboard", "exchange")
+FLOW_TONES = ("neutral", "gold", "teal", "crimson")
+CODE_LANGUAGES = ("rust", "python", "typescript", "c", "json", "sql",
+                  "yaml", "spec", "shell", "plain")
+#: RULES S06 (owner 2027-01-01): a CodeSpecTerminal shows a real, cited
+#: excerpt — a source or window title that declares the code invented
+#: ("illustrative", "reconstruction", "mock", ...) is refused.
+CODE_INVENTED_MARKERS = ("illustrative", "reconstruction", "reconstructed",
+                         "hypothetical", "mock", "mockup", "fictional",
+                         "invented", "pseudo-code", "pseudocode",
+                         "simulated")
+
+
+def _code_rows(code):
+    """story-geometry.mjs codeRows: CRLF, one trailing newline dropped,
+    tabs = 4 columns; (indent, text) per row."""
+    rows = []
+    for raw in str(code or "").replace("\r\n", "\n").removesuffix(
+            "\n").split("\n"):
+        exp = raw.replace("\t", "    ")
+        text = exp.lstrip(" ")
+        rows.append((len(exp) - len(text), text.rstrip()))
+    return rows
+
+
+def check_story_template_2(v, sid, tpl, props, nframes, L):
+    """FlowNetworkDiagram / MapLocationZoom / CodeSpecTerminal strict
+    grammar (the shared asset / credit / source / duration checks ran in
+    check_story_template)."""
+    cid = 'validator.template_caps_totals'
+
+    def _int(x):
+        return isinstance(x, int) and not isinstance(x, bool)
+
+    def _num(x):
+        return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+    def frame(val, what, upto=None):
+        if val is None:
+            return
+        hi = nframes if upto is None else upto
+        if not _int(val) or not 0 <= val < hi:
+            v.add(f"{sid}: {tpl} {what}={val!r} must be an integer "
+                  f"frame inside the shot [0, {hi}) at {STORY_FPS} fps",
+                  check_id=cid)
+
+    def pos_int(val, what):
+        if val is not None and (not _int(val) or val <= 0):
+            v.add(f"{sid}: {tpl} {what} must be a positive integer",
+                  check_id=cid)
+
+    def opt_str(val, cap, what):
+        if val is not None:
+            _str_check(v, sid, val, L[cap], f"{tpl} {what}")
+
+    def opt_bool(val, what):
+        if val is not None and not isinstance(val, bool):
+            v.add(f"{sid}: {tpl} {what} must be a boolean", check_id=cid)
+
+    opt_str(props.get("kicker"), "kicker_max_chars", "kicker")
+
+    if tpl == "FlowNetworkDiagram":
+        opt_str(props.get("title"), "title_max_chars", "title")
+        nodes = props.get("nodes")
+        if not isinstance(nodes, list) or not (
+                L["min_nodes"] <= len(nodes) <= L["max_nodes"]):
+            v.add(f"{sid}: FlowNetworkDiagram needs "
+                  f"{L['min_nodes']}..{L['max_nodes']} nodes",
+                  check_id=cid)
+            nodes = nodes if isinstance(nodes, list) else []
+        manual = props.get("layout", "auto") == "manual"
+        if props.get("layout", "auto") not in ("auto", "manual"):
+            v.add(f"{sid}: FlowNetworkDiagram layout must be auto | "
+                  f"manual", check_id=cid)
+        ids = set()
+        for i, nd in enumerate(nodes):
+            if not isinstance(nd, dict):
+                v.add(f"{sid}: FlowNetworkDiagram node {i} must be an "
+                      f"object", check_id=cid)
+                continue
+            for k in nd:
+                if k not in ("id", "label", "role", "icon", "tone", "x",
+                             "y"):
+                    v.add(f"{sid}: FlowNetworkDiagram node {i} "
+                          f"undeclared key {k!r} — strict grammar",
+                          check_id=cid)
+            nid = nd.get("id")
+            if not isinstance(nid, str) or not nid:
+                v.add(f"{sid}: FlowNetworkDiagram node {i} needs an id",
+                      check_id=cid)
+            elif nid in ids:
+                v.add(f"{sid}: FlowNetworkDiagram node id {nid!r} is not "
+                      f"unique", check_id=cid)
+            else:
+                ids.add(nid)
+            _str_check(v, sid, nd.get("label"), L["label_max_chars"],
+                       f"FlowNetworkDiagram node {i} label")
+            opt_str(nd.get("role"), "role_max_chars", f"node {i} role")
+            if nd.get("icon") is not None and nd["icon"] not in FLOW_ICONS:
+                v.add(f"{sid}: FlowNetworkDiagram node {i} icon "
+                      f"{nd['icon']!r} is not one of the drawn icons",
+                      check_id=cid)
+            if nd.get("tone") is not None and nd["tone"] not in FLOW_TONES:
+                v.add(f"{sid}: FlowNetworkDiagram node {i} tone must be "
+                      f"neutral | gold | teal | crimson", check_id=cid)
+            for k in ("x", "y"):
+                val = nd.get(k)
+                if val is not None and (not _num(val) or not 0 <= val <= 1):
+                    v.add(f"{sid}: FlowNetworkDiagram node {i} {k} must be "
+                          f"in [0, 1]", check_id=cid)
+                if manual and val is None:
+                    v.add(f"{sid}: FlowNetworkDiagram manual layout needs "
+                          f"{k} on node {i}", check_id=cid)
+        edges = props.get("edges")
+        if not isinstance(edges, list) or not (
+                1 <= len(edges) <= L["max_edges"]):
+            v.add(f"{sid}: FlowNetworkDiagram needs 1..{L['max_edges']} "
+                  f"edges", check_id=cid)
+            edges = edges if isinstance(edges, list) else []
+        for k, e in enumerate(edges):
+            if not isinstance(e, dict):
+                v.add(f"{sid}: FlowNetworkDiagram edge {k} must be an "
+                      f"object", check_id=cid)
+                continue
+            for key in e:
+                if key not in ("from", "to", "label", "value", "broken",
+                               "warning", "curve", "tone"):
+                    v.add(f"{sid}: FlowNetworkDiagram edge {k} undeclared "
+                          f"key {key!r} — strict grammar", check_id=cid)
+            if e.get("from") not in ids or e.get("to") not in ids:
+                v.add(f"{sid}: FlowNetworkDiagram edge {k} "
+                      f"{e.get('from')!r} -> {e.get('to')!r} names a node "
+                      f"that does not exist", check_id=cid)
+            elif e.get("from") == e.get("to"):
+                v.add(f"{sid}: FlowNetworkDiagram edge {k} loops on "
+                      f"{e.get('from')!r}", check_id=cid)
+            opt_str(e.get("label"), "edge_label_max_chars",
+                    f"edge {k} label")
+            opt_str(e.get("value"), "value_max_chars", f"edge {k} value")
+            opt_str(e.get("warning"), "warning_max_chars",
+                    f"edge {k} warning")
+            opt_bool(e.get("broken"), f"edge {k} broken")
+            if e.get("warning") is not None and not e.get("broken"):
+                v.add(f"{sid}: FlowNetworkDiagram edge {k} carries a "
+                      f"warning but is not broken", check_id=cid)
+            c = e.get("curve")
+            if c is not None and (not _num(c) or not -1.5 <= c <= 1.5):
+                v.add(f"{sid}: FlowNetworkDiagram edge {k} curve must be "
+                      f"in [-1.5, 1.5]", check_id=cid)
+            if e.get("tone") is not None and e["tone"] not in FLOW_TONES:
+                v.add(f"{sid}: FlowNetworkDiagram edge {k} tone must be "
+                      f"neutral | gold | teal | crimson", check_id=cid)
+        frame(props.get("startFrame"), "startFrame")
+        pos_int(props.get("stepFrames"), "stepFrames")
+        pos_int(props.get("drawFrames"), "drawFrames")
+        if props.get("revealNodes", "progressive") not in ("progressive",
+                                                           "all"):
+            v.add(f"{sid}: FlowNetworkDiagram revealNodes must be "
+                  f"progressive | all", check_id=cid)
+        opt_bool(props.get("flowParticles"), "flowParticles")
+        sf, st, df = (props.get("startFrame", 18), props.get("stepFrames", 40),
+                      props.get("drawFrames", 26))
+        es = props.get("edgeStarts")
+        if es is not None:
+            # Beat-timed edge starts (story-geometry flowEdgeStartsError).
+            if not isinstance(es, list) or len(es) != len(edges or []):
+                v.add(f"{sid}: FlowNetworkDiagram edgeStarts needs one "
+                      f"frame per edge ({len(edges or [])})", check_id=cid)
+                es = None
+            elif not all(_int(x) and x >= 0 for x in es) or any(
+                    b <= a for a, b in zip(es, es[1:])):
+                v.add(f"{sid}: FlowNetworkDiagram edgeStarts must be "
+                      f"strictly increasing integer frames >= 0",
+                      check_id=cid)
+                es = None
+        if es and _int(df):
+            end = es[-1] + df
+            if end >= nframes:
+                v.add(f"{sid}: FlowNetworkDiagram last edge finishes "
+                      f"drawing at frame {end}, not inside the shot "
+                      f"({nframes} frames)", check_id=cid)
+        elif edges and es is None and all(_int(x) for x in (sf, st, df)):
+            end = sf + (len(edges) - 1) * st + df
+            if end >= nframes:
+                v.add(f"{sid}: FlowNetworkDiagram last edge finishes "
+                      f"drawing at frame {end}, not inside the shot "
+                      f"({nframes} frames)", check_id=cid)
+        cues = props.get("spotlight")
+        if cues is not None:
+            if not isinstance(cues, list):
+                v.add(f"{sid}: FlowNetworkDiagram spotlight must be a list "
+                      f"of cues", check_id=cid)
+                cues = []
+            prev = -1
+            for i, c in enumerate(cues):
+                if not isinstance(c, dict) or set(c) != {"fromFrame",
+                                                         "nodeId"}:
+                    v.add(f"{sid}: spotlight[{i}] must be {{fromFrame, "
+                          f"nodeId}}", check_id=cid)
+                    continue
+                frame(c["fromFrame"], f"spotlight[{i}].fromFrame")
+                if _int(c["fromFrame"]):
+                    if c["fromFrame"] <= prev:
+                        v.add(f"{sid}: FlowNetworkDiagram spotlight cues "
+                              f"must run in strictly increasing fromFrame "
+                              f"order", check_id=cid)
+                    prev = c["fromFrame"]
+                if c["nodeId"] is not None and c["nodeId"] not in ids:
+                    v.add(f"{sid}: spotlight[{i}].nodeId {c['nodeId']!r} "
+                          f"is not a node (null = nobody)", check_id=cid)
+        return
+
+    if tpl == "MapLocationZoom":
+        stops = props.get("stops")
+        if not isinstance(stops, list) or not (
+                L["min_stops"] <= len(stops) <= L["max_stops"]):
+            v.add(f"{sid}: MapLocationZoom needs "
+                  f"{L['min_stops']}..{L['max_stops']} stops",
+                  check_id=cid)
+            stops = stops if isinstance(stops, list) else []
+        hold = props.get("holdFrames", 75)
+        travel = props.get("travelFrames", 60)
+        intro = props.get("introFrames", 24)
+        end = intro if _int(intro) else 0
+        for i, st in enumerate(stops):
+            if not isinstance(st, dict):
+                v.add(f"{sid}: MapLocationZoom stop {i} must be an object",
+                      check_id=cid)
+                continue
+            for k in st:
+                if k not in ("name", "lon", "lat", "zoom", "date",
+                             "caption", "holdFrames", "pinTone"):
+                    v.add(f"{sid}: MapLocationZoom stop {i} undeclared key "
+                          f"{k!r} — strict grammar", check_id=cid)
+            _str_check(v, sid, st.get("name"), L["name_max_chars"],
+                       f"MapLocationZoom stop {i} name")
+            lon, lat = st.get("lon"), st.get("lat")
+            if not _num(lon) or not -180 <= lon <= 180:
+                v.add(f"{sid}: MapLocationZoom stop {i} lon must be "
+                      f"-180..180", check_id=cid)
+            if not _num(lat) or not -84 <= lat <= 84:
+                v.add(f"{sid}: MapLocationZoom stop {i} lat must be -84..84 "
+                      f"(Mercator)", check_id=cid)
+            z = st.get("zoom")
+            if z is not None and (not _num(z) or not 0 < z <= L["max_zoom"]):
+                v.add(f"{sid}: MapLocationZoom stop {i} zoom must be in "
+                      f"(0, {L['max_zoom']}]", check_id=cid)
+            opt_str(st.get("date"), "date_max_chars", f"stop {i} date")
+            opt_str(st.get("caption"), "caption_max_chars",
+                    f"stop {i} caption")
+            pos_int(st.get("holdFrames"), f"stops[{i}].holdFrames")
+            if st.get("pinTone") is not None and st["pinTone"] not in (
+                    "gold", "teal", "crimson"):
+                v.add(f"{sid}: MapLocationZoom stop {i} pinTone must be "
+                      f"gold | teal | crimson", check_id=cid)
+            h = st.get("holdFrames", hold)
+            if _int(travel) and _int(h):
+                end += travel + h
+        if intro is not None and (not _int(intro) or intro < 0):
+            v.add(f"{sid}: MapLocationZoom introFrames must be an integer "
+                  f">= 0", check_id=cid)
+        pos_int(props.get("travelFrames"), "travelFrames")
+        pos_int(props.get("holdFrames"), "holdFrames")
+        af = props.get("arriveFrames")
+        if af is not None:
+            # Beat-pinned arrivals (story-geometry mapArriveFramesError):
+            # one integer per stop, first flight at or after frame 0,
+            # every stop held >= 18 frames before the next flight.
+            ok = isinstance(af, list) and len(af) == len(stops) \
+                and all(_int(x) for x in af) and _int(travel)
+            if ok:
+                if af[0] - travel < 0:
+                    ok = False
+                for a, b in zip(af, af[1:]):
+                    if b - travel - a < 18:
+                        ok = False
+            if not ok:
+                v.add(f"{sid}: MapLocationZoom arriveFrames must be one "
+                      f"integer frame per stop, the first flight starting "
+                      f">= 0 and every stop held >= 18 frames before the "
+                      f"next {travel}-frame flight", check_id=cid)
+            else:
+                h = stops[-1].get("holdFrames", hold) \
+                    if isinstance(stops[-1], dict) else hold
+                end = af[-1] + (h if _int(h) else 0)
+        if stops and end > nframes:
+            v.add(f"{sid}: MapLocationZoom timeline ends at frame {end}, "
+                  f"after the shot ({nframes} frames)", check_id=cid)
+        opt_bool(props.get("showRoutes"), "showRoutes")
+        opt_bool(props.get("showBorders"), "showBorders")
+        ovs = props.get("overlays")
+        if ovs is not None:
+            if not isinstance(ovs, list) or len(ovs) > L["max_overlays"]:
+                v.add(f"{sid}: MapLocationZoom overlays must be a list of "
+                      f"at most {L['max_overlays']}", check_id=cid)
+                ovs = []
+            for i, o in enumerate(ovs):
+                if not isinstance(o, dict) or set(o) - {"kind", "points",
+                                                        "label"}:
+                    v.add(f"{sid}: MapLocationZoom overlay {i} must be "
+                          f"{{kind, points, label?}}", check_id=cid)
+                    continue
+                if o.get("kind") not in ("road", "river", "border", "area"):
+                    v.add(f"{sid}: MapLocationZoom overlay {i} kind must be "
+                          f"road | river | border | area", check_id=cid)
+                pts = o.get("points")
+                if not isinstance(pts, list) or len(pts) < 2 or not all(
+                        isinstance(p, list) and len(p) == 2
+                        and all(_num(x) for x in p) for p in pts):
+                    v.add(f"{sid}: MapLocationZoom overlay {i} needs >= 2 "
+                          f"[lon, lat] points", check_id=cid)
+                opt_str(o.get("label"), "overlay_label_max_chars",
+                        f"overlay {i} label")
+        return
+
+    # CodeSpecTerminal
+    _str_check(v, sid, props.get("windowTitle"),
+               L["window_title_max_chars"], "CodeSpecTerminal windowTitle")
+    if props.get("language") not in CODE_LANGUAGES:
+        v.add(f"{sid}: CodeSpecTerminal language must be "
+              f"{' | '.join(CODE_LANGUAGES)}", check_id=cid)
+    if props.get("variant", "editor") not in ("editor", "terminal", "spec"):
+        v.add(f"{sid}: CodeSpecTerminal variant must be editor | terminal "
+              f"| spec", check_id=cid)
+    code = props.get("code")
+    rows = _code_rows(code) if isinstance(code, str) else []
+    if not isinstance(code, str) or not any(t for _, t in rows) \
+            or len(rows) > L["max_lines"]:
+        v.add(f"{sid}: CodeSpecTerminal code needs 1..{L['max_lines']} "
+              f"lines", check_id=cid)
+    first = props.get("firstLineNumber", 1)
+    if not _int(first) or first < 0:
+        v.add(f"{sid}: CodeSpecTerminal firstLineNumber must be an integer "
+              f">= 0", check_id=cid)
+        first = 1
+    if props.get("reveal", "lines") not in ("all", "lines"):
+        v.add(f"{sid}: CodeSpecTerminal reveal must be all | lines",
+              check_id=cid)
+    frame(props.get("startFrame"), "startFrame")
+    pos_int(props.get("lineRevealFrames"), "lineRevealFrames")
+    mv = props.get("maxVisibleLines")
+    if mv is not None and (not _int(mv) or not 4 <= mv <= 18):
+        v.add(f"{sid}: CodeSpecTerminal maxVisibleLines must be 4..18",
+              check_id=cid)
+    if rows and props.get("reveal", "lines") == "lines":
+        sf, lr = props.get("startFrame", 8), props.get("lineRevealFrames", 3)
+        if _int(sf) and _int(lr):
+            # Row i starts at startFrame + min(i * lr, 24) (motion.ts
+            # STAGGER.max; layout.mjs mirrors it).
+            end = sf + min((len(rows) - 1) * lr, 24) + 6
+            if end >= nframes:
+                v.add(f"{sid}: CodeSpecTerminal line reveal ends at frame "
+                      f"{end}, not inside the shot ({nframes} frames)",
+                      check_id=cid)
+    for what in ("source", "windowTitle"):
+        val = props.get(what)
+        if isinstance(val, str) and any(
+                re.search(rf"\b{re.escape(m)}\b", val.lower())
+                for m in CODE_INVENTED_MARKERS):
+            v.add(f"{sid}: CodeSpecTerminal {what} {val!r} declares the "
+                  f"excerpt invented — RULES S06: only a real, cited code / "
+                  f"spec / log excerpt is shown as the record",
+                  check_id='validator.credit_checks')
+    hls = props.get("highlights")
+    if hls is None:
+        return
+    if not isinstance(hls, list) or len(hls) > L["max_highlights"]:
+        v.add(f"{sid}: CodeSpecTerminal highlights must be a list of at "
+              f"most {L['max_highlights']}", check_id=cid)
+        return
+    prev = -1
+    for k, h in enumerate(hls):
+        if not isinstance(h, dict):
+            v.add(f"{sid}: CodeSpecTerminal highlight {k} must be an "
+                  f"object", check_id=cid)
+            continue
+        for key in h:
+            if key not in ("line", "fromFrame", "toFrame", "match", "tone",
+                           "annotation"):
+                v.add(f"{sid}: CodeSpecTerminal highlight {k} undeclared "
+                      f"key {key!r} — strict grammar", check_id=cid)
+        ln = h.get("line")
+        if not _int(ln) or not first <= ln < first + len(rows):
+            v.add(f"{sid}: CodeSpecTerminal highlight {k} line {ln!r} is "
+                  f"not a displayed line ({first}..{first + len(rows) - 1})",
+                  check_id=cid)
+            ln = None
+        fr = h.get("fromFrame")
+        frame(fr, f"highlights[{k}].fromFrame")
+        if _int(fr):
+            if fr <= prev:
+                v.add(f"{sid}: CodeSpecTerminal highlights must run in "
+                      f"strictly increasing fromFrame order", check_id=cid)
+            prev = fr
+        to = h.get("toFrame")
+        if to is not None:
+            if not _int(to) or not _int(fr) or to <= fr or to > nframes:
+                v.add(f"{sid}: CodeSpecTerminal highlight {k} toFrame "
+                      f"{to!r} must be after its fromFrame and inside the "
+                      f"shot", check_id=cid)
+            nxt = hls[k + 1] if k + 1 < len(hls) else None
+            if isinstance(nxt, dict) and _int(nxt.get("fromFrame")) \
+                    and _int(to) and to > nxt["fromFrame"]:
+                v.add(f"{sid}: CodeSpecTerminal highlight {k} ends after "
+                      f"highlight {k + 1} starts", check_id=cid)
+        m = h.get("match")
+        if m is not None:
+            if not isinstance(m, str) or not m or len(m) > L["match_max_chars"]:
+                v.add(f"{sid}: CodeSpecTerminal highlight {k} match must be "
+                      f"1..{L['match_max_chars']} chars", check_id=cid)
+            elif ln is not None and m not in rows[ln - first][1]:
+                v.add(f"{sid}: CodeSpecTerminal highlight {k} match {m!r} is "
+                      f"not on line {ln} — a highlight is never guessed",
+                      check_id='validator.text_fidelity')
+        if h.get("tone") is not None and h["tone"] not in ("gold", "teal",
+                                                           "crimson"):
+            v.add(f"{sid}: CodeSpecTerminal highlight {k} tone must be gold "
+                  f"| teal | crimson", check_id=cid)
+        a = h.get("annotation")
+        if a is not None:
+            if not isinstance(a, dict) or set(a) - {"label", "title", "body"}:
+                v.add(f"{sid}: CodeSpecTerminal highlight {k} annotation "
+                      f"must be {{label?, title, body?}}", check_id=cid)
+                continue
+            _str_check(v, sid, a.get("title"),
+                       L["annotation_title_max_chars"],
+                       f"CodeSpecTerminal highlight {k} annotation title")
+            opt_str(a.get("label"), "annotation_label_max_chars",
+                    f"highlight {k} annotation label")
+            opt_str(a.get("body"), "annotation_body_max_chars",
+                    f"highlight {k} annotation body")
+
+
 def _str_check(v: Violations, shot_id: str, value, max_chars: int, label: str):
     if not isinstance(value, str) or not value.strip():
         v.add(f"{shot_id}: {label} missing text", check_id='validator.template_caps_totals')
@@ -9180,8 +10162,21 @@ def _main_inner(v: Violations) -> int:
                 except ValueError:
                     _vo_chain = None
                 break
+        _vo_seam = None
+        _seam_seen = False
+        for _cand in (Path(args.shotlist).parent / "build"
+                      / "vo-seam.json",
+                      Path(args.shotlist).parent / "vo-seam.json"):
+            if _cand.exists():
+                _seam_seen = True
+                try:
+                    _vo_seam = json.loads(
+                        _cand.read_text(encoding="utf-8"))
+                except ValueError:
+                    _vo_seam = None
+                break
         check_voice_continuity(v, _ep_num, _voice_rows, _vo_chain,
-                               _vo_seen)
+                               _vo_seen, _vo_seam, _seam_seen)
         check_music_acts(v, shotlist, shots, _ep_num)
         check_sfx_policy(v, shots, _ep_num)
         # Alignment for the owner-viewing sync gates:
@@ -9878,6 +10873,10 @@ def _main_inner(v: Violations) -> int:
                 v.add(f"{sid}: EndCard is not the last shot", check_id='validator.endcard_position')
             with v.check('validator.template_caps_totals'):
                 check_endcard_design(v, sid, props, dur, L, lim_g)
+        elif tpl in STORY_TEMPLATES:
+            with v.check('validator.template_caps_totals'):
+                check_story_template(v, sid, s, tpl, props, dur, L,
+                                     assets_dir=args.assets_dir)
         elif tpl in CHART_TEMPLATES:
             # Format v1.4 chart family: mirror of the layout engine's
             # rules, including the totals invariants (a chart whose
@@ -10366,6 +11365,9 @@ def _main_inner(v: Violations) -> int:
                 firsts.append(min(g["at"] for g in st["groups"]))
             elif st.get("reveal"):
                 firsts.append(st["reveal"][0])
+            if tpl in STORY_TEMPLATES:
+                # The storytelling header / card paints from frame 0.
+                firsts.append(0.0)
             max_off = first_reveal_max_off
             if not firsts:
                 v.add(f"{sid}: no real-image backing and no text element — empty shot", check_id='validator.first_reveal_offset')

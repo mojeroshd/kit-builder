@@ -63,6 +63,31 @@ appearance raises `stage`, carries every earlier entry
 Amounts are claim-bound or `unknown`. Shape: docs/SCENE-AS-EVENT.md
 (Hero Object template).
 
+## Storytelling cards (owner 2027-01-01)
+A people / cast breakdown is a `DossierCastGrid` (2-5 named people:
+role, one key fact, optional status badge and archival portrait — a
+monogram stands in when none is pooled; spotlight each person on the
+beat the line names them). A tweet, email, headline or court /
+engineering filing shown as the evidence is a `PrimaryArtifactCard`
+with the artifact's exact words and the spoken phrase highlighted
+(the phrase must occur in the text; crimson for the damning line).
+Neither takes a shot asset or credit: the source line is
+`props.source` (docs/SCENE-AS-EVENT.md "Storytelling templates").
+**Second set (owner 2027-01-01):** a who-to-whom chain (money,
+approvals, a load path; 3-6 named parties, one link `broken`
+with its warning) is a `FlowNetworkDiagram`; a located event,
+a move between places or a region-to-city zoom is a
+`MapLocationZoom` (preferred over MapShot for new shotlists);
+a code line, flag, record, spec clause or terminal log shown as
+the evidence is a `CodeSpecTerminal` with the real, cited
+excerpt and the spoken token as an exact `match`. All three
+require `props.source` (RULES S06) and take no shot asset or
+credit (docs/SCENE-AS-EVENT.md "Storytelling templates, second
+set"). Before picking any of the five, read the recipe cards
+(when to use / avoid, word and size caps, 2–3 hero diagrams per
+episode, one crimson accent per frame) and time its beats to the
+spoken words: docs/storytelling-recipes.md.
+
 ## Gate (deliberate violation must block)
 Director checklist in production line: chapters declared, seam beat
 present, hero holds listed, transition vocabulary respected,

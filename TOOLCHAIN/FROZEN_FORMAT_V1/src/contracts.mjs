@@ -390,6 +390,71 @@ export const CONTRACTS = {
     "source",
     "chart"
    ]
+  },
+  "DossierCastGrid": {
+   "asset": {
+    "required": false,
+    "focal_required": false,
+    "note": "no shot asset: the template paints its own backdrop; archival portraits ride in props.members[].photoSrc (pool file names under img/), each optional \u2014 omitted or failing to load, the card paints a deterministic monogram"
+   },
+   "kinds": "props.layout grid | sequential; 2..5 members {name, role, keyFact, photoSrc?, status? {label, tone crimson|gold|neutral|cream}}; spotlight cues [{fromFrame, index|null}] strictly increasing, integer frames at 30 fps inside the shot (or a static activeIndex). Strict grammar.",
+   "required_props": [
+    "title",
+    "members",
+    "source"
+   ]
+  },
+  "PrimaryArtifactCard": {
+   "asset": {
+    "required": false,
+    "focal_required": false,
+    "note": "no shot asset: the card is typeset from props; a tweet avatar (props.avatarSrc, pool file name) is optional and falls back to initials"
+   },
+   "kinds": "props.variant tweet | email | headline | court_filing; props.text is the artifact's exact words; props.highlightPhrase must occur in the text (exact substring, case-insensitive fallback; highlightOccurrence picks a repeat) \u2014 never guessed; highlightStartFrame/highlightDurationFrames integer frames at 30 fps inside the shot. Strict grammar.",
+   "required_props": [
+    "variant",
+    "text",
+    "source"
+   ]
+  },
+  "FlowNetworkDiagram": {
+   "asset": {
+    "required": false,
+    "focal_required": false,
+    "note": "no shot asset: the diagram paints its own backdrop, nodes (stroke icons drawn in code) and edges; the attribution line renders from props.source"
+   },
+   "kinds": "props.nodes 3..6 {id (unique), label, role?, icon? person|people|bank|building|server|document|coins|chart|shield|hardhat|wrench|clipboard|exchange, tone? neutral|gold|teal|crimson, x?, y? (0..1, layout manual)}; props.edges 1..8 {from, to (node ids, from != to), label?, value?, broken?, warning? (broken edges only), curve? -1.5..1.5, tone?}; layout auto | manual; startFrame/stepFrames/drawFrames integer frames at 30 fps, the last edge drawn inside the shot; edgeStarts? (one integer frame per edge, strictly increasing \u2014 beat-timed VO cues; overrides startFrame + k * stepFrames); spotlight cues [{fromFrame, nodeId|null}] strictly increasing; revealNodes progressive | all. Labels, pills and warning callouts never overlap (fail closed). Strict grammar.",
+   "required_props": [
+    "nodes",
+    "edges",
+    "source"
+   ]
+  },
+  "MapLocationZoom": {
+   "asset": {
+    "required": false,
+    "focal_required": false,
+    "note": "no shot asset: coastlines and borders are embedded vector data (Natural Earth 1:110m, public domain) inside the component; no tiles, no network, no npm geography package"
+   },
+   "kinds": "props.stops 1..3 {name, lon -180..180, lat -84..84, zoom? (0, 2000], date?, caption?, holdFrames?, pinTone? gold|teal|crimson}; introFrames/travelFrames/holdFrames integer frames at 30 fps, the last hold inside the shot; arriveFrames? (one integer frame per stop \u2014 beat-timed VO cues; each flight starts travelFrames earlier, the first at >= 0, every stop held >= 18 frames); overlays [{kind road|river|border|area, points [[lon, lat]...] >= 2, label?}] (labels paint on the final hold only); showRoutes?, showBorders?. The canonical locator / zoom map of the storytelling family (MapShot stays registered for sealed episodes). Strict grammar.",
+   "required_props": [
+    "stops",
+    "source"
+   ]
+  },
+  "CodeSpecTerminal": {
+   "asset": {
+    "required": false,
+    "focal_required": false,
+    "note": "no shot asset: the window is typeset from props.code (a real, cited code / spec / standard excerpt or terminal log, RULES S06) in the bundled IBM Plex Mono 400 (local OFL face, CodeSpecTerminal only) at the 36 px floor"
+   },
+   "kinds": "props.windowTitle (the file / document), language rust|python|typescript|c|json|sql|yaml|spec|shell|plain, variant editor|terminal|spec, code (verbatim excerpt, <= 40 lines, each line fits the code column at 36 px \u2014 never clipped), firstLineNumber?, highlights [{line (displayed number), fromFrame, toFrame?, match? (exact substring of that line \u2014 never guessed), tone? gold|teal|crimson, annotation? {label?, title, body?}}] strictly increasing fromFrame; reveal all | lines; startFrame/lineRevealFrames integer frames at 30 fps; maxVisibleLines 4..18 (default: what fits). Strict grammar.",
+   "required_props": [
+    "windowTitle",
+    "language",
+    "code",
+    "source"
+   ]
   }
  },
  "version": "2.4"

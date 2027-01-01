@@ -40,6 +40,7 @@ Usage:
 
 The spec is the runtime scripts' spec.json shape:
 {"model": ..., "voice": ..., "max_characters_per_request": N,
+ "seed": <int, one decoding seed for every part of the episode>,
  "parts": [{"part": 1, "delivery": <text>, "chars": N,
             "words": N, "style": ...}]}
 The provider key is read from the GEMINI_API_KEY environment
@@ -248,6 +249,34 @@ def voice_lock_refusal(spec, rows, p):
     return None
 
 
+def seed_refusal_or_value(spec, rows):
+    """One decoding seed per episode (owner 2027-01-01; the E38
+    04:59 seam shift): the plan carries `seed` (an integer in
+    0..2^31-1) and every part of it is generated with that seed --
+    two stateless requests without one re-sample the performance
+    independently. A journal row of this episode already carrying a
+    different seed refuses (a part from another session cannot be
+    joined). Returns the seed or raises DispatchRefused."""
+    seed = spec.get('seed')
+    if not isinstance(seed, int) or isinstance(seed, bool) \
+            or not 0 <= seed < 2 ** 31:
+        raise DispatchRefused(
+            'the plan carries no episode decoding seed (spec.seed, an '
+            'integer in 0..2^31-1) -- both narration parts are '
+            'generated with the one seed so the seam does not shift')
+    other = sorted({r.get('seed') for r in rows
+                    if r.get('status') in ('DISPATCH', 'OK')
+                    and r.get('seed') is not None
+                    and r.get('seed') != seed}, key=str)
+    if other:
+        raise DispatchRefused(
+            'the journal already holds parts generated with seed(s) ' +
+            ', '.join(map(str, other)) + ' -- one seed per episode; '
+            'regenerate both parts under one seed in a fresh voice '
+            'work directory')
+    return seed
+
+
 def dispatch(work, spec, part, take, key_label='unknown',
              send=None, dry_run=False, environ=None):
     """Dispatch one take of one part of the narration plan.
@@ -272,6 +301,7 @@ def dispatch(work, spec, part, take, key_label='unknown',
     locked = voice_lock_refusal(spec, rows, p)
     if locked is not None:
         raise DispatchRefused(locked)
+    seed = seed_refusal_or_value(spec, rows)
     text, delivery = delivery_for_tts(work, spec, p)
     if dry_run:
         return {'status': 'DRY_RUN', 'part': part, 'take': take,
@@ -282,7 +312,7 @@ def dispatch(work, spec, part, take, key_label='unknown',
            'api_key_env': 'GEMINI_API_KEY',
            'max_characters_per_request':
                spec['max_characters_per_request'],
-           'style': p['style']}
+           'style': p['style'], 'seed': seed}
     if send is None:
         key = environ['GEMINI_API_KEY'].strip()
         send = providers.gemini_tts
@@ -294,7 +324,7 @@ def dispatch(work, spec, part, take, key_label='unknown',
                 'status': 'DISPATCH', 'spec_sha256': spec_sha,
                 'chars': p['chars'], 'words': p['words'],
                 'model': spec['model'], 'voice': spec['voice'],
-                'style': p['style'], **delivery})
+                'style': p['style'], 'seed': seed, **delivery})
     try:
         data = send(text, cfg, key)
     except Exception as exc:  # one attempt; no retry
@@ -313,6 +343,7 @@ def dispatch(work, spec, part, take, key_label='unknown',
     _log(work, {'part': part, 'take': take, 'key': key_label,
                 'status': 'OK', 'model': spec['model'],
                 'voice': spec['voice'], 'style': p['style'],
+                'seed': seed,
                 'bytes': len(data),
                 'sha256': sha(data),
                 'duration_s': round(dur, 2)})

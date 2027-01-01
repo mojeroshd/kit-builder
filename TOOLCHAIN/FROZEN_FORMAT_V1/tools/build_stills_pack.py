@@ -278,6 +278,77 @@ def build_questions(manifest, shotlist, cues, stills_by_shot):
                     "The chart is complete. What does its title "
                     "say, and what values does it show?"),
                 "expected": expected})
+        elif template == "DossierCastGrid":
+            # Storytelling cast card (2027-01-01): the props are
+            # the data of record (the card paints them verbatim).
+            members = (shot.get("props") or {}).get("members") or []
+            questions.append({
+                "qid": f"Q-{sid}", "shot_id": sid,
+                "template": template, "key_still": key,
+                "question": (
+                    "The cast card is complete. Which people does it "
+                    "show, and what role and status does each carry?"),
+                "expected": {"people": [
+                    {"name": m.get("name", ""), "role": m.get("role", ""),
+                     "status": (m.get("status") or {}).get("label", "")}
+                    for m in members if isinstance(m, dict)]}})
+        elif template == "PrimaryArtifactCard":
+            props = shot.get("props") or {}
+            questions.append({
+                "qid": f"Q-{sid}", "shot_id": sid,
+                "template": template, "key_still": key,
+                "question": (
+                    "The artifact card is complete. What kind of "
+                    "document is it (post, email, headline or filing), "
+                    "and which words are highlighted?"),
+                "expected": {"variant": props.get("variant", ""),
+                             "highlight": props.get("highlightPhrase", ""),
+                             "source": props.get("source", "")}})
+        elif template == "FlowNetworkDiagram":
+            # Second storytelling set (2027-01-01): the props are the
+            # data of record (the diagram paints them verbatim).
+            props = shot.get("props") or {}
+            questions.append({
+                "qid": f"Q-{sid}", "shot_id": sid,
+                "template": template, "key_still": key,
+                "question": (
+                    "The flow diagram is complete. Which parties does it "
+                    "connect, in what order, and which link is broken?"),
+                "expected": {
+                    "nodes": [n.get("label", "") for n in
+                              props.get("nodes") or [] if isinstance(n, dict)],
+                    "broken": [e.get("label", "") for e in
+                               props.get("edges") or []
+                               if isinstance(e, dict) and e.get("broken")],
+                    "source": props.get("source", "")}})
+        elif template == "MapLocationZoom":
+            props = shot.get("props") or {}
+            questions.append({
+                "qid": f"Q-{sid}", "shot_id": sid,
+                "template": template, "key_still": key,
+                "question": (
+                    "The map has landed. Which place is pinned, and what "
+                    "date and caption does its card show?"),
+                "expected": {"stops": [
+                    {"name": st.get("name", ""), "date": st.get("date", ""),
+                     "caption": st.get("caption", "")}
+                    for st in props.get("stops") or []
+                    if isinstance(st, dict)]}})
+        elif template == "CodeSpecTerminal":
+            props = shot.get("props") or {}
+            questions.append({
+                "qid": f"Q-{sid}", "shot_id": sid,
+                "template": template, "key_still": key,
+                "question": (
+                    "The code window is complete. Which file or document "
+                    "is it, and which token on which line is marked?"),
+                "expected": {"windowTitle": props.get("windowTitle", ""),
+                             "marks": [
+                                 {"line": h.get("line"),
+                                  "match": h.get("match", "")}
+                                 for h in props.get("highlights") or []
+                                 if isinstance(h, dict)],
+                             "source": props.get("source", "")}})
     return questions
 
 

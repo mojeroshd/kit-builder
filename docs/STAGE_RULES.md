@@ -133,7 +133,7 @@ it unblocks.
 - D8 — Give each scene one explanatory job — initial state, meaningful action, readable payoff — with at least three labeled parts attached to the objects they name, understandable with the sound muted. [advisory] Source: docs/RULES.md [S25]. Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - D9 — Plant the next episode's question in the final ~20 seconds. [line] The typed production line covers this rule for every open entry (docs/PRODUCTION-LINE.md); an attestation line is refused. Source: docs/DECISIONS.md, 2026-11-20 (lever 12).
 - D10 — The music bed covers the whole film: when a track ends, the next rotation track is placed on the timeline; the bed never runs out before the film ends (docs/RULES.md [S27]). [advisory] Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused. Source: docs/RULES.md [S27].
-- D11 — Open cold on the strongest moment or question inside the first 30 seconds, and keep every frame moving: animate data and concepts instead of showing static tables or stills where motion can carry them. [advisory] Source: docs/DECISIONS.md, 2026-11-20 (levers 1–9). Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
+- D11 — Open cold on the strongest moment or question in the 0:00–0:15 cold open — a concrete open loop before any exposition (owner 2027-01-01, docs/storytelling-recipes.md) — and keep every frame moving: animate data and concepts instead of showing static tables or stills where motion can carry them. [advisory] Source: docs/DECISIONS.md, 2026-11-20 (levers 1–9). Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - D12 — Stage the complete episode set once at sample time and run the full stage test set before the samples are reviewed; render three 20-second samples (beginning, middle, end) at 960x540 plus 1080p stills for text readability. The samples half is MEASURED, not attested (v2.12 item 6): the scene-sample record's `deliverable` block names the samples file by SHA-256 with its declared resolution, fps, frames, duration, episode duration and the three excerpt windows (beginning, middle, end), and the gate probes the file itself — 960x540, 30 fps, and a total duration equal to the sum of the three excerpt windows (60 s unless the middle window's cue snap lengthens it — E15's middle is 28.71 s over one unbroken cue, total 68.71 s; the seal judges the windows against the one implementation's recomputation from the recorded cues, never against a flat 20 s per excerpt) — and fails on any disagreement between the declaration and the measurement (E12's record declared 1920x1080 and was marked done; a declaration is not a measurement). The 1080p-stills half is measured by the stills/preflight machinery. Measured for every open entry (era deletion family 3, 2026-12-11: no measurement-era gate; closed packets hash-only). The samples are built by the ONE sample path (programme items (e)+(m)): the windows come from the single implementation (`sample_windows.py`) computed from the rule and the narration's cue boundaries — the builder cuts exactly its output and the seal recomputes from it — the samples are cut from the episode's FULL MIX (the builder measures the bed and fails closed on a narration-only file; owner rule, 2026-12-04), the build publishes the set atomically with ONE completion manifest last, and the deliverable block — generated from the manifest, never declared beside it — names the manifest as `completion_manifest` {file, sha256}; the gate consumes the manifest: it recomputes the windows from the cue spans the manifest records, binds the manifest's measured output hash to the deliverable, and cross-checks the manifest's cues hash against the bound preflight record's. [machine] Source: docs/RUNBOOK.md (sample-time full-set staging); docs/CHANNEL.md (operations); v2.12 item 6 remainder (D12 measurement); whole-system synthesis §2e/§2m (2026-12-05).
 - D13 — REMOVED (2026-12-06): sample-stage web cold review deleted; do not record `cold_review` for a scene_sample entry. [machine] Source: docs/DECISIONS.md, 2026-12-05 (removal).
 - D14 — REMOVED (2026-12-06): sample-stage stills web review deleted; do not record `stills_review` for a scene_sample entry. [machine] Source: docs/DECISIONS.md, 2026-12-05 (removal).
@@ -213,7 +213,9 @@ do not touch the music balance.
   shotlist unless: every shot template is typed, either a photo
   template (PhotoCard / PhotoFull / PhotoSplit, which must bind a
   raster) or an explicit non-photo component (charts, NumberCard,
-  KineticStatement, QuoteCard, DocPage, MapShot, EndCard); and the
+  KineticStatement, QuoteCard, DocPage, MapShot, EndCard,
+  DossierCastGrid, PrimaryArtifactCard, FlowNetworkDiagram,
+  MapLocationZoom, CodeSpecTerminal); and the
   opening 0:00–1:30 carries at least one non-photo (diagram / data /
   quote / document) shot. Photo quality and pacing are NOT judged
   here: every raster photo (a photo template's asset, or a raster
@@ -234,11 +236,15 @@ do not touch the music balance.
   document quotes use the positive format of docs/RULES.md S23 — the
   verbatim line typeset large in code (`props.quote`, the X5/X7
   proof-checked passage) on a QuoteCard with `props.excerpt`
-  {crop, highlight, aspect} (E38 delta, owner 2026-12-31: replaces
+  {crop, aspect, text[, ocr]} (E38 delta, owner 2026-12-31: replaces
   the retired `props.scan_chip`), whose `shot.asset` is the
-  content_class `document` scan shown as a readable highlighted
-  excerpt (layout `excerptGeometry`: panel >= 40% of the frame width,
-  highlighted line >= 30 px at 1080), with its credit as the citation; no
+  content_class `document` scan shown as a readable excerpt (layout
+  `excerptGeometry`: panel >= 40% of the frame width), with its credit
+  as the citation; the highlight is text-locked (owner 2027-01-01):
+  `text` is the quoted substring, verbatim in `props.quote`, marked in
+  the typeset quote; a box on the scan is derived from the OCR words
+  (`ocr.words`) that spell it exactly once inside the crop (>= 30 px at
+  1080), none without OCR; a raw `props.excerpt.highlight` refuses; no
   DocPage, and a document-class asset on any other template blocks;
   pacing — at most 6.0 s between consecutive visual events over the
   film body (a visual event is a shot start, the EndCard's start
@@ -269,7 +275,10 @@ do not touch the music balance.
   id, model, style, settings for every segment; voice_hygiene
   `voice_lock`, voice_dispatch refuses a varying plan), the packet
   carries build/vo-chain.json proving the one EQ/room-tone chain and
-  the channel loudness target over the whole VO, the shotlist
+  the channel loudness target over the whole VO and (owner
+  2027-01-01) build/vo-seam.json, a PASS `voice_hygiene.py seam`
+  record whose two part hashes are journal OK rows generated with
+  the one episode seed (voice_dispatch `spec.seed`), the shotlist
   declares `music_acts` (3-4 acts: hook, build, optional tension,
   breath under casualties/closing; music_bed.validate_acts) and any
   effect is a declared subtle motivated `sfx` (ui/scene, inside the
@@ -296,25 +305,34 @@ do not touch the music balance.
   the last word (absent, or its final token untimed) is INCOMPLETE,
   never a pass.
 
-Data-to-template map — which data goes to which template:
+Data-to-template map — which data goes to which template. Chart
+fatigue (owner 2027-01-01, from Episode 38, `check_chart_fatigue`):
+the quantitative charts — Bar (BarChart, a bar-mode NumberCard
+compare), Line, Slope, AreaCompare, Donut, Waffle — are at most 25% of
+the non-EndCard shots and never more than 2 in a row; give the rest of
+the lines to archival, document, map or diagram shots.
 
 | Data the line carries | Template |
 |---|---|
 | one series over time | AnimatedLineChart (drawn on its spoken beats) or LineChart |
 | two series diverging or converging | DualLineChart2 |
-| before and after per named item | SlopeChart2 |
+| before and after per named item, every item changing (from Episode 38 a flat line refuses) | SlopeChart2 |
 | shares of one whole | ShareDonut2 |
-| an x-of-100 proportion in units | UnitGrid2 |
+| an x-of-100 proportion, printed as a percentage (from Episode 38 a waffle counting months, people or coins refuses) | UnitGrid2 |
 | money moving between named parties | MoneyFlow2 |
 | who paid, who profited, who bore the cost — the episode's running account | HeroObject `ledger` (one `ledger_id`, cumulative `stage`s) |
 | a total built up or drawn down step by step | WaterfallChart2 |
 | how a period or total splits over time | TimeBreakdown2 |
-| two magnitudes compared as areas | AreaCompare |
+| magnitudes compared as areas (from Episode 38 never exactly two: a 1-vs-1 pair is a NumberCard2 comparison) | AreaCompare |
 | dated events in sequence | TimelineChart2 |
 | one headline figure counting against a comparison anchor | NumberCard2 (NumberCard for a static figure) |
-| a document is the evidence | QuoteCard with `props.excerpt` (verbatim line typeset, the quoted passage as a readable highlighted excerpt; DocPage only before Episode 38) |
+| a document is the evidence | QuoteCard with `props.excerpt` (verbatim line typeset, the quoted passage as a readable excerpt, highlight locked to `excerpt.text`; DocPage only before Episode 38) |
 | verbatim words are the evidence | QuoteCard (document words: `props.excerpt`) |
-| geography, a route or a region | MapShot |
+| a tweet/post, an email, a newspaper headline or a court / engineering filing is the evidence | PrimaryArtifactCard (the artifact's exact words, spoken phrase highlighted — never guessed) |
+| a people / cast breakdown (2–5 named people, role, key fact, status) | DossierCastGrid (portrait optional: monogram fallback; spotlight on the spoken beat) |
+| geography, a route or a region | MapLocationZoom (the canonical locator / zoom map; MapShot remains only for sealed episodes' raster maps) |
+| who passed what to whom: a money / decision / load-path chain between 3–6 named parties, one link broken | FlowNetworkDiagram (MoneyFlow2 when the amounts are proportional shares) |
+| a code line, config flag, database record, spec / standard clause or terminal log is the evidence | CodeSpecTerminal (the real excerpt, cited; the spoken token marked on its exact line — never guessed) |
 | a claim with no number, place or document (only with a qualifying event) | KineticStatement |
 | the named person, place or object | PhotoCard or PhotoFull (40% cap from Episode 38; continuous-tone hero photo) |
 | the next episode's question | EndCard (silent, last) |
@@ -333,14 +351,14 @@ Data-to-template map — which data goes to which template:
 
 ### Render fast path (`max-r2`, owner-approved toolchain exception 2026-12-29)
 
-The standard two-render path is: **Render #1 at `540p`** — dispatch `render.yml` with `resolution: 540p` (Remotion `--scale=0.5`, 960x540, identical 16:9 layout, full-quality audio); the film arrives as `final-540p-draft.mp4` with a `.draft.json` sidecar and goes straight to the single reviewer, Gemini web (`Neon`, `Thinking level: High`), with no 480p proxy transcode → **fix sweep** on every verified finding → **Render #2 at `1080p`** (`resolution: 1080p`, the default) — the final Neon High review and the YouTube Private upload. On a 540p draft the 1080p pixel-sharpness/OCR verdicts are advisory only (check_render's core lines, final_gates `eye_framing`, `counter_film` and the `unexpected_text_scan` blocking class); audio, duration and film-integrity legs (frame_count, av_parity, silence, black, media with the geometry scaled to 960x540, sync_offset, the join proofs and the determinism spot-check) still block. A draft is never uploadable: `youtube_upload.py` refuses — fail closed — any file named as a draft, carrying a draft sidecar, under 1080 lines high, or whose height cannot be probed. The 1080p path, `check_render.py` and `still_preflight` are unchanged. The render cap (two renders per episode) counts the 540p draft as Render #1.
+The standard two-render path is: **Render #1 at `540p`** — dispatch `render.yml` with `resolution: 540p` (Remotion `--scale=0.5`, 960x540, identical 16:9 layout, full-quality audio); the film arrives as `final-540p-draft.mp4` with a `.draft.json` sidecar and goes straight to the single reviewer, Gemini web (`Neon`, `Thinking level: High`), with no 480p proxy transcode, for **Pass 1** of the Neon High review step (the installed Gemini skill `youtube-documentary-qa`, docs/skills/cold-review/SKILL.md) → **one fix commit** (all [FIXABLE IN CUT] P0 plus the top 3 [FIXABLE IN CUT] P1; [SYSTEMIC] defects are logged for the owner, never fixed in the episode) → **Render #2 at `1080p`** (`resolution: 1080p`, the default) — **Pass 2**, the final Neon High review with `youtube-documentary-qa`, and the YouTube Private upload. On a 540p draft the 1080p pixel-sharpness/OCR verdicts are advisory only (check_render's core lines, final_gates `eye_framing`, `counter_film` and the `unexpected_text_scan` blocking class); audio, duration and film-integrity legs (frame_count, av_parity, silence, black, media with the geometry scaled to 960x540, sync_offset, the join proofs and the determinism spot-check) still block. A draft is never uploadable: `youtube_upload.py` refuses — fail closed — any file named as a draft, carrying a draft sidecar, under 1080 lines high, or whose height cannot be probed. The 1080p path, `check_render.py` and `still_preflight` are unchanged. The render cap (two renders per episode, hard `max-r2` ceiling) counts the 540p draft as Render #1. There is never an automatic Render #3: any [FIXABLE IN CUT] P0 still present after Pass 2 is escalated to the owner with its timestamps and proposed fix, with no re-render (owner order 2026-12-31).
 
 ## Publication (state stage: final_package)
 
 - P1 — Upload as private, then schedule in the next free cadence slot (docs/RULES.md C16, one home); never upload directly as public. [machine] Source: docs/RULES.md [C16]; docs/RUNBOOK.md (YouTube upload). WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.
 - P2 — Verify with `channels.list` that the upload token sees Time And Ledger before any upload; never upload with a token bound to another channel. [machine] Source: docs/RUNBOOK.md (OAuth picker rule); docs/LESSONS.md, L352. WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.
 - P3 — Deliver captions as a separate `captions.srt`, never burned in, and verify the inserted captions track by read-back before claiming it exists. [machine] Source: docs/RUNBOOK.md (captions delivered as separate captions.srt, verified by read-back); docs/DECISIONS.md, 2026-11-10 (SRT in the publication package); docs/LESSONS.md, L351. WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.
-- P4 — One title + one thumbnail by default (owner, 2026-12-11; docs/RULES.md [K24]): one story-first title (K24; HANDOFF.md packaging) — a recognizable anchor/name inside the first ~40 characters plus a twist, at most 55 characters from Episode 38 (Episodes before 38: at most 60 characters), with a specific number or contrast, never a dry textbook frame ("Explained", "What Was ..."); the query's subject words are the anchor, its question frame is never required (Phase 2 packaging order, 2026-12-25, replacing the former query-led title wording). One Flow prompt x4 composed for the phone (docs/skills/channel-taste/SKILL.md), best image picked, typeset exactly 1280×720 with at most 3 words of thumbnail text sharing under 50% of the title's words; the thumbnail proof (`thumbnail_contract.py proof --anchor A --focal-bbox x0,y0,x1,y1`) refuses a title over 55 characters, with a banned frame, without its `--anchor` or without a digit or contrast word, and a focal subject under 40% of the frame (legibility at 160×90 stays editorial) and writes real 320×180 and 160×90 previews beside the proof, which the reviewer inspects; the uploader reports an over-cap title as an advisory (docs/RULES.md [C03]). Validator requires >=1280×720 decodable JPG/PNG, at most 2,000,000 bytes, never artificially enlarged. Three concepts + Test & Compare only past the K24 threshold. Studio post-upload order has one home: docs/PRODUCTION-LINE.md station 7 (`studio_order`). [line] The typed production line covers this rule for every open entry; an attestation line is refused. Source: docs/RULES.md [K24]; docs/thumbnail-policy.md.
+- P4 — One title + one thumbnail by default (owner, 2026-12-11; docs/RULES.md [K24]): one story-first title (K24; HANDOFF.md packaging) — a recognizable anchor/name inside the first ~40 characters plus a twist, at most 55 characters from Episode 38 (Episodes before 38: at most 60 characters), with a specific number or contrast, never a dry textbook frame ("Explained", "What Was ..."); the query's subject words are the anchor, its question frame is never required (Phase 2 packaging order, 2026-12-25, replacing the former query-led title wording). One Flow prompt x4 composed for the phone (docs/skills/channel-taste/SKILL.md), best image picked, typeset exactly 1280×720 with at most 3 words of thumbnail text sharing under 50% of the title's words; the thumbnail proof (`thumbnail_contract.py proof --anchor A --focal-bbox x0,y0,x1,y1`) refuses a title over 55 characters, with a banned frame, without its `--anchor` or without a digit or contrast word, and a focal subject under 40% of the frame (legibility at 160×90 stays editorial) and writes real 320×180 and 160×90 previews beside the proof, which the reviewer inspects; the uploader reports an over-cap title as an advisory (docs/RULES.md [C03]). Validator requires >=1280×720 decodable JPG/PNG, at most 2,000,000 bytes, never artificially enlarged. Three concepts + Test & Compare only past the K24 threshold. Studio post-upload order has one home: docs/PRODUCTION-LINE.md station 7 (`studio_order`). [line] The typed production line covers this rule for every open entry; an attestation line is refused. Source: docs/RULES.md [K24]; docs/thumbnail-policy.md. Permanent packaging rules (owner 2027-01-01, docs/storytelling-recipes.md): title under 55 characters with a curiosity gap or concrete contrast (K24's cap above stays the mechanical check); thumbnail one focal face/object + at most 3 bold mobile-legible words, zero ad-suitability trigger words (no "DEAD", "KILLED").
 - P5 — Before publication the final film stands on its final checks and the independent cold pass over the exact delivered file (F6/F7), inside the six-category release decision from Episode 18 (docs/RULES.md [C03]); the one reviewer is Gemini web (`Neon`, `Thinking level: High`) (owner ruling 2026-12-29), recorded by name in `routes`. Audit finding 5a (owner order, 2026-12-10): from Episode 18 the final_package seal stands only with the same typed F7 evidence — its entry carries `cold_review` {`file_sha256` equal to the full_render film hash it packages, `routes` (the reviewer route actually run), `triage_ref`, `triage_sha256`} — and the triage hash is mandatory in the typed artifact at both stages; earlier final_package entries are never re-judged. The former Gemini API machine-QC mandate and its upload accounting block are deleted entirely, legacy route included (scatter-audit Batch B, 2026-12-10; verification round-2 Batch 1, 2026-12-11); waiver rows W6/W8 are deleted as dead (E12/E13 are closed, hash-only packets). [line] The typed production line covers this rule for every open entry (docs/PRODUCTION-LINE.md); an attestation line is refused. Source: docs/DECISIONS.md, 2026-12-10 (THE FLIP; scatter-audit Batch B); docs/RUNBOOK.md (Video review).
 - P6 — Publish verified handoffs as versioned GitHub releases under K09 (the repo is intentionally public; the K09 never-list never enters a public release); never replace an existing release. Evidence/design packs live in GitHub, never as chat attachments: every pack for external agents is committed into the repo (docs/packs/<pack-name>/), the prompt names the repo path and commit and tells the agents to fetch the files themselves, and pack files or zips are never attached to the owner. [advisory] Source: docs/RULES.md [K09]; docs/DECISIONS.md, 2026-12-10 (visibility ruling). Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - P7 — Set the video language and the title/description language to English in the upload metadata. [machine] Source: TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py (built-in defaults, 2026-11-20). WS5 (2026-12-10): machine-enforced; the attestation line is refused if present for every open entry.

@@ -125,7 +125,9 @@ _DATA_SUBTREES = {
     "faces": "declared face boxes guarding event elements",
     "words": "narration word beats for event timing",
     "excerpt": "QuoteCard document-excerpt geometry (crop, "
-               "highlight, aspect; owner 2026-12-31, E38 delta) — "
+               "aspect, the text-locked quoted substring `text` and "
+               "the scan's OCR word boxes; owner 2026-12-31 / "
+               "2027-01-01, E38) — "
                "layout's excerptGeometry places the scan crop, "
                "geometry not text",
 }
@@ -161,6 +163,103 @@ WAIVED_ELEMENTS = {
         "whether or not the shot data carries one",
 }
 
+# Storytelling shot templates (owner 2027-01-01): their display
+# text is painted from the story element's geometry labels, one label
+# per authored field (wrapped lines keep the field's whole text).
+STORY_DISPLAY = {
+    "DossierCastGrid": {"scalars": {"title", "kicker", "source"},
+                        "member": {"name", "role", "keyFact"}},
+    "PrimaryArtifactCard": {"scalars": {
+        "text", "authorName", "authorHandle", "timestamp",
+        "exhibitLabel", "from", "to", "cc", "subject", "publication",
+        "section", "dek", "byline", "court", "caseCaption",
+        "caseNumber", "documentTitle", "filedDate", "pageLabel",
+        "source"}},
+    # Second storytelling set (owner 2027-01-01): list items carry
+    # (display keys, data keys); a highlight's annotation is display.
+    "FlowNetworkDiagram": {"scalars": {"kicker", "title", "source"},
+                           "lists": {
+                               "nodes": ({"label", "role"},
+                                         {"id", "icon", "tone", "x", "y"}),
+                               "edges": ({"label", "value", "warning"},
+                                         {"from", "to", "broken", "curve",
+                                          "tone"})}},
+    "MapLocationZoom": {"scalars": {"kicker", "source"},
+                        "lists": {
+                            "stops": ({"name", "date", "caption"},
+                                      {"lon", "lat", "zoom", "holdFrames",
+                                       "pinTone"}),
+                            "overlays": ({"label"}, {"kind", "points"})}},
+    "CodeSpecTerminal": {"scalars": {"kicker", "windowTitle", "source"},
+                         "lists": {
+                             "highlights": (set(),
+                                            {"line", "fromFrame", "toFrame",
+                                             "match", "tone"})}},
+}
+STORY_DATA = {
+    "layout": "DossierCastGrid layout enum (grid | sequential)",
+    "activeIndex": "DossierCastGrid static spotlight index",
+    "spotlight": "DossierCastGrid timed spotlight cues (frames)",
+    "holdFrames": "DossierCastGrid sequential hold (frames)",
+    "revealDelay": "DossierCastGrid reveal timing (frames)",
+    "staggerFrames": "DossierCastGrid reveal stagger (frames)",
+    "grainOpacity": "storytelling film-grain opacity",
+    "variant": "PrimaryArtifactCard variant enum",
+    "highlightPhrase": "a substring of props.text (the highlight "
+                       "selection, painted inside the body label; "
+                       "layout refuses a phrase not in the text)",
+    "highlightOccurrence": "which repeat of the phrase",
+    "highlightColor": "highlight marker token (gold | crimson)",
+    "highlightStartFrame": "highlight timing (frames)",
+    "highlightDurationFrames": "highlight timing (frames)",
+    "avatarSrc": "tweet avatar pool file (image, not text)",
+    "verified": "tweet verified badge flag (a glyph, not text)",
+    "metrics": "tweet metrics — painted as '<value> <Label>' "
+               "metric labels from the story geometry",
+    "driftIntensity": "PrimaryArtifactCard 3D drift amount",
+    "startFrame": "storytelling timing (frames)",
+    "stepFrames": "FlowNetworkDiagram edge cadence (frames)",
+    "drawFrames": "FlowNetworkDiagram edge draw time (frames)",
+    "edgeStarts": "FlowNetworkDiagram beat-timed edge starts (frames)",
+    "arriveFrames": "MapLocationZoom beat-pinned stop arrivals (frames)",
+    "revealNodes": "FlowNetworkDiagram node reveal enum",
+    "flowParticles": "FlowNetworkDiagram particle flag",
+    "introFrames": "MapLocationZoom timing (frames)",
+    "travelFrames": "MapLocationZoom timing (frames)",
+    "showRoutes": "MapLocationZoom route flag",
+    "showBorders": "MapLocationZoom border flag",
+    "language": "CodeSpecTerminal tokenizer enum (the badge word)",
+    "code": "CodeSpecTerminal excerpt — painted row by row from "
+            "props.code verbatim (rows scroll; each row's fit is "
+            "judged by layout)",
+    "firstLineNumber": "CodeSpecTerminal gutter start (format)",
+    "reveal": "CodeSpecTerminal reveal enum",
+    "lineRevealFrames": "CodeSpecTerminal reveal cadence (frames)",
+    "maxVisibleLines": "CodeSpecTerminal window rows",
+}
+# Storytelling labels drawn from format constants or derived from
+# a carried field rather than copied from one (emitted side only).
+STORY_WAIVED_ROLES = {
+    "index": "card number / 'NN / NN' counter (format)",
+    "monogram": "initials derived from the member name",
+    "avatar-initials": "initials derived from props.authorName",
+    "roster": "last name derived from the member name",
+    "line-number": "filing line numbers (format)",
+    "field-label": "email row labels From/To/Cc/Sent/Subject (format)",
+    "kicker": "the 'Email message' header (format); the cast kicker "
+              "is still judged on the carried side",
+    "stamp": "the FILED stamp word (format); filedDate / "
+             "exhibitLabel are judged on the carried side",
+    "metric": "'<value> <Label>' built from props.metrics",
+    "status": "the member status label, upper-cased",
+    "coords": "the stop's coordinate line, derived from lon/lat",
+    "badge": "the code window's language / tty badge (enum)",
+    "spec-label": "the 'Specification' title-bar word (format)",
+    "code": "a row of props.code (verbatim, indent as a column stop)",
+    "warning-head": "the broken edge's label, or the format's "
+                    "'Broken link'",
+}
+
 _MIN_SUBSTRING = 12
 
 
@@ -183,6 +282,66 @@ def classify_carried(shot):
     props = shot.get("props") or {}
     if not isinstance(props, dict):
         return leaves, ["props (not an object)"]
+    story = STORY_DISPLAY.get(shot.get("template"))
+    if story is not None:
+        for key, value in props.items():
+            path = f"props.{key}"
+            if key in story["scalars"]:
+                if isinstance(value, str):
+                    leaves.append((path, value))
+                else:
+                    unclassified.append(f"{path} (a display field "
+                                        f"carrying a "
+                                        f"{type(value).__name__}, "
+                                        f"not text)")
+            elif key == "members" and "member" in story \
+                    and isinstance(value, list):
+                for i, m in enumerate(value):
+                    if not isinstance(m, dict):
+                        unclassified.append(f"{path}[{i}]")
+                        continue
+                    for sub, sv in m.items():
+                        if sub in story["member"] and isinstance(sv, str):
+                            leaves.append((f"{path}[{i}].{sub}", sv))
+                        elif sub == "status" and isinstance(sv, dict) \
+                                and isinstance(sv.get("label"), str):
+                            leaves.append((f"{path}[{i}].status.label",
+                                           sv["label"]))
+                        elif sub == "photoSrc":
+                            continue  # portrait pool file (image)
+                        elif sub not in story["member"]:
+                            unclassified.append(f"{path}[{i}].{sub}")
+            elif key in story.get("lists", {}) and isinstance(value, list):
+                disp, data = story["lists"][key]
+                for i, it in enumerate(value):
+                    if not isinstance(it, dict):
+                        unclassified.append(f"{path}[{i}]")
+                        continue
+                    for sub, sv in it.items():
+                        if sub in disp and isinstance(sv, str):
+                            leaves.append((f"{path}[{i}].{sub}", sv))
+                        elif sub in data:
+                            continue
+                        elif sub == "annotation" and key == "highlights" \
+                                and isinstance(sv, dict):
+                            for ak, av in sv.items():
+                                if ak in ("label", "title", "body") \
+                                        and isinstance(av, str):
+                                    leaves.append(
+                                        (f"{path}[{i}].annotation.{ak}", av))
+                                else:
+                                    unclassified.append(
+                                        f"{path}[{i}].annotation.{ak}")
+                        else:
+                            unclassified.append(f"{path}[{i}].{sub}")
+            elif key in STORY_DATA:
+                continue
+            else:
+                unclassified.append(path)
+        credit = shot.get("credit")
+        if credit is not None:
+            leaves.append(("credit", credit))
+        return leaves, unclassified
 
     def leaf(path, value):
         if isinstance(value, str):
@@ -309,6 +468,15 @@ def check(shotlist_doc, manifest_doc):
         elements = [el for el in mshot.get("elements", [])
                     if isinstance(el.get("text"), str)
                     and el.get("text").strip()]
+        # Storytelling element: its painted labels are its text
+        # elements (story geometry, one label per field).
+        for el in mshot.get("elements", []):
+            if el.get("kind") == "story":
+                for lb in (el.get("geometry") or {}).get("labels") or []:
+                    if isinstance(lb.get("text"), str) and lb["text"].strip():
+                        elements.append({"kind": "story-label",
+                                         "role": lb.get("role"),
+                                         "text": lb["text"]})
         element_norms = [_norm(el["text"]) for el in elements]
         joined = " ".join(element_norms)
         for path, text in leaves:
@@ -328,6 +496,9 @@ def check(shotlist_doc, manifest_doc):
             checked += 1
             role = el.get("role")
             if (tpl, role) in WAIVED_ELEMENTS:
+                continue
+            if el.get("kind") == "story-label" \
+                    and role in STORY_WAIVED_ROLES:
                 continue
             enorm = _norm(el["text"])
             if not _element_matches(enorm, leaf_norms,

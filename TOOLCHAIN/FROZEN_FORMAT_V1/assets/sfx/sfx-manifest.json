@@ -1,0 +1,22 @@
+{
+ "comment": "Licensed SFX bank for subtle, motivated UI/scene effects (RULES S27; docs/storytelling-recipes.md, owner order 2027-01-01 07:36 EST). Ships EMPTY: no audio asset is committed until one is cleared. Each entry: {file, sha256, bytes, licence (CC0 | a named licence with its terms URL), source_url, kind (ui | scene — never a refused kind; validate_shotlist.BANNED_SFX refuses these words), note}. An effect still needs its shot declaration (kind, motivated_by, at inside the shot >= 0.25 s from the cut, gain_db <= -18, <= 1 per shot, <= 8 per episode) checked by tools/validate_shotlist.py check_sfx_policy.",
+ "schema_version": 1,
+ "allowed_licences": [
+  "CC0-1.0",
+  "licensed (terms URL recorded per entry)"
+ ],
+ "refused_kinds": [
+  "slap",
+  "shutter",
+  "whoosh",
+  "swoosh",
+  "impact",
+  "riser",
+  "boom",
+  "hit",
+  "stinger",
+  "horn",
+  "braam"
+ ],
+ "entries": []
+}

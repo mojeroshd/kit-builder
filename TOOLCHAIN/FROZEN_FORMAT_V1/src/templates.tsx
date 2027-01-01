@@ -29,6 +29,15 @@ import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_
 // pilot prep step; see docs/FROZEN_FORMAT_V1.md.
 // @ts-ignore - vendored package, no bundled types resolution in host
 import { fitText as luFitText, fitTextOnNLines } from '@remotion/layout-utils';
+// Storytelling shot templates (owner 2027-01-01): the two registered
+// components, imported by file (the standalone STORYTELLING_REGISTRY
+// index stays out of the render path).
+import { DossierCastGrid as DossierCastGridView } from './templates/storytelling/DossierCastGrid';
+import { PrimaryArtifactCard as PrimaryArtifactCardView } from './templates/storytelling/PrimaryArtifactCard';
+// Second storytelling set (owner 2027-01-01), by file likewise.
+import { FlowNetworkDiagram as FlowNetworkDiagramView } from './templates/storytelling/FlowNetworkDiagram';
+import { MapLocationZoom as MapLocationZoomView } from './templates/storytelling/MapLocationZoom';
+import { CodeSpecTerminal as CodeSpecTerminalView } from './templates/storytelling/CodeSpecTerminal';
 
 export type ShotData = {
   shot_id: string;
@@ -215,9 +224,34 @@ const TextEl: React.FC<{ el: El; color?: string; align?: string; letterSpacing?:
         letterSpacing, textAlign: align as any, opacity: elOpacity(frame, el),
         textShadow: shadow ? '0 2px 10px rgba(0,0,0,0.85)' : undefined,
         whiteSpace: elLines <= 1 ? 'nowrap' : 'pre-wrap', overflow: 'hidden',
-      }}>{el.text}</div>
+      }}>{markedText(el, frame)}</div>
     );
   };
+
+// Text-locked highlight (owner 2027-01-01): a text element carrying
+// `highlight: {start, end}` (layout.mjs: the exact span of
+// props.excerpt.text in the quote) paints a gold mark behind exactly
+// those characters. The mark is a background on an inline span — no
+// padding, no border — so it changes no glyph position, no line break
+// and no width the layout measured; it sweeps on left to right.
+function markedText(el: El, frame: number): React.ReactNode {
+  const hl = (el as any).highlight as { start: number; end: number } | undefined;
+  const t = el.text ?? '';
+  if (!hl || !(hl.start >= 0 && hl.end > hl.start && hl.end <= t.length)) return t;
+  const f0 = el.frames?.from ?? 0;
+  const p = interpolate(frame, [f0 + 10, f0 + 24], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return (
+    <>
+      {t.slice(0, hl.start)}
+      <span style={{
+        backgroundImage: 'linear-gradient(rgba(201,170,115,0.38), rgba(201,170,115,0.38))',
+        backgroundRepeat: 'no-repeat', backgroundSize: `${p * 100}% 100%`,
+        boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone',
+      }}>{t.slice(hl.start, hl.end)}</span>
+      {t.slice(hl.end)}
+    </>
+  );
+}
 
 const PlateEl: React.FC<{ el: El; radius?: number }> = ({ el, radius = 3 }) => {
   const frame = useCurrentFrame();
@@ -788,9 +822,13 @@ const ScanChip: React.FC<{ chip: { file: string; bbox: { x: number; y: number; w
 
 // Document excerpt (owner 2026-12-31, E38 delta; amends S23's scan
 // chip): the quoted passage of the real scan, cropped and panelled at
-// a legible size with the quoted line highlighted in the channel gold.
-type ExcerptGeo = { file: string; crop: { x: number; y: number; w: number; h: number };
-  highlight: { x: number; y: number; w: number; h: number }; bbox: { x: number; y: number; w: number; h: number } };
+// a legible size. TEXT-LOCKED (owner 2027-01-01): the gold boxes are
+// the layout's `boxes` — the per-line union of the OCR words that
+// spell props.excerpt.text (layout.mjs excerptOcrBoxes) — and there
+// are none when the scan has no OCR layer; a hand-typed pixel
+// rectangle never reaches this component (layout refuses it).
+type FracBox = { x: number; y: number; w: number; h: number };
+type ExcerptGeo = { file: string; crop: FracBox; boxes: FracBox[]; bbox: FracBox };
 const ExcerptPanel: React.FC<{ ex: ExcerptGeo }> = ({ ex }) => {
   const frame = useCurrentFrame();
   const o = interpolate(frame, [0, 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -807,12 +845,14 @@ const ExcerptPanel: React.FC<{ ex: ExcerptGeo }> = ({ ex }) => {
         position: 'absolute', left: -ex.crop.x * imgW, top: -ex.crop.y * imgH,
         width: imgW, height: imgH, maxWidth: 'none', filter: GRADE_FILTER,
       }} />
-      <div style={{
-        position: 'absolute', left: ex.highlight.x * ex.bbox.w, top: ex.highlight.y * ex.bbox.h,
-        width: ex.highlight.w * ex.bbox.w * hl, height: ex.highlight.h * ex.bbox.h,
-        background: 'rgba(201,170,115,0.30)', mixBlendMode: 'multiply',
-        borderBottom: `3px solid ${GOLD}`,
-      }} />
+      {(ex.boxes ?? []).map((b, i) => (
+        <div key={i} style={{
+          position: 'absolute', left: b.x * ex.bbox.w, top: b.y * ex.bbox.h,
+          width: b.w * ex.bbox.w * hl, height: b.h * ex.bbox.h,
+          background: 'rgba(201,170,115,0.30)', mixBlendMode: 'multiply',
+          borderBottom: `3px solid ${GOLD}`,
+        }} />
+      ))}
     </div>
   );
 };
@@ -1700,10 +1740,56 @@ export const TimelineChart2: React.FC<{ shot: ShotData }> = ChartShot;
 // render time; the successor suite now checks the order).
 export const NumberCard2: React.FC<{ shot: ShotData }> = NumberCard;
 
+// Storytelling shot templates (owner 2027-01-01). The components
+// (src/templates/storytelling/) paint from the geometry layoutShot
+// recorded on the shot's 'story' element — the boxes layout judged.
+// A portrait/avatar is a pool file name under img/ (staticFile); the
+// host's grade wrapper carries the grain, so the template's own film
+// grain is off unless the shot sets grainOpacity.
+const storyImg = (f?: string) => (!f ? undefined : /^(https?:|data:|\/)/.test(f) ? f : staticFile(`img/${f}`));
+export const DossierCastGrid: React.FC<{ shot: ShotData }> = ({ shot }) => {
+  const { elements } = useLayout(shot);
+  const el = elements.find((e) => e.kind === 'story') as any;
+  const p = shot.props ?? {};
+  return (
+    <DossierCastGridView
+      {...p}
+      members={(p.members ?? []).map((m: any) => ({ ...m, photoSrc: storyImg(m.photoSrc) }))}
+      grainOpacity={p.grainOpacity ?? 0}
+      geometry={el.geometry}
+    />
+  );
+};
+export const PrimaryArtifactCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
+  const { elements } = useLayout(shot);
+  const el = elements.find((e) => e.kind === 'story') as any;
+  const p = shot.props ?? {};
+  return <PrimaryArtifactCardView {...p} avatarSrc={storyImg(p.avatarSrc)} grainOpacity={p.grainOpacity ?? 0} geometry={el.geometry} />;
+};
+// Second storytelling set (owner 2027-01-01): self-painting, no image
+// props (the map's geography is embedded vector data).
+const storyGeometryOf = (shot: ShotData) => (useLayout(shot).elements.find((e) => e.kind === 'story') as any).geometry;
+export const FlowNetworkDiagram: React.FC<{ shot: ShotData }> = ({ shot }) => {
+  const geometry = storyGeometryOf(shot);
+  const p = shot.props ?? {};
+  return <FlowNetworkDiagramView {...p} grainOpacity={p.grainOpacity ?? 0} geometry={geometry} />;
+};
+export const MapLocationZoom: React.FC<{ shot: ShotData }> = ({ shot }) => {
+  const geometry = storyGeometryOf(shot);
+  const p = shot.props ?? {};
+  return <MapLocationZoomView {...p} grainOpacity={p.grainOpacity ?? 0} geometry={geometry} />;
+};
+export const CodeSpecTerminal: React.FC<{ shot: ShotData }> = ({ shot }) => {
+  const geometry = storyGeometryOf(shot);
+  const p = shot.props ?? {};
+  return <CodeSpecTerminalView {...p} grainOpacity={p.grainOpacity ?? 0} geometry={geometry} />;
+};
+
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, NumberCard2, QuoteCard, KineticStatement, EndCard,
   MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, HeroObject, WaterfallChart, WaterfallChart2, SlopeChart, SlopeChart2, AreaCompare,
   ShareDonut, ShareDonut2, TimeBreakdown, TimeBreakdown2, UnitGrid, UnitGrid2, TimelineChart, TimelineChart2,
+  DossierCastGrid, PrimaryArtifactCard, FlowNetworkDiagram, MapLocationZoom, CodeSpecTerminal,
 };
 
 /* ---------------- scene-as-event paint (motion prototype) ----------------

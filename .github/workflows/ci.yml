@@ -247,6 +247,9 @@ jobs:
             visual_spec_negative_tests \
             broadcast_standard_tests \
             e38_delta_tests \
+            e38_render3_fixes_tests \
+            storytelling_registry_tests \
+            storytelling_templates_tests \
             word_sync_negative_tests; do
             echo "== $suite"
             python3 -B "TOOLCHAIN/FROZEN_FORMAT_V1/tools/$suite.py" || exit 1
@@ -377,3 +380,59 @@ jobs:
         # ledger) from the same provisioned tree. A test, not a gate;
         # exit 3 (cannot run) fails the step.
         run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/hero_object_smoke.mjs --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
+      - name: Storytelling registry render smoke (owner 2027-01-01)
+        # Every src/templates/storytelling/ standalone component (none
+        # since the LocatorMap retirement, 2027-01-01) validates its
+        # sample and server-renders it at five frames; the contract's
+        # palette is theme.ts's, unchanged. Exit 3 (no tree) fails.
+        run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/storytelling_smoke.mjs --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
+  # Storytelling shot templates smoke (owner 2027-01-01): bundles
+  # the real library and renders DossierCastGrid + PrimaryArtifactCard
+  # and the second set FlowNetworkDiagram + MapLocationZoom +
+  # CodeSpecTerminal (HTML byte-identical per frame, stills twice within
+  # tolerance, a one-box 1 px shift must fail the tolerance)
+  # — pure helpers, markup at fixed frames (multi-line highlight sweep,
+  # spotlight before/during/after a cue, monogram), then real headless-
+  # Chrome stills (a 404 portrait must fall back to the monogram without
+  # hanging; the marker on both wrapped lines; two renders identical).
+  # A test, not a gate. Exit 3 (no Remotion tree) fails the job.
+  storytelling-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.11.1"
+          cache: npm
+          cache-dependency-path: TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/package-lock.json
+      - name: Install Remotion tree (bootstrap lockfile)
+        working-directory: TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap
+        run: npm ci --no-audit --no-fund
+      - name: Storytelling templates smoke (unit + markup + stills)
+        run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/storytelling_templates_smoke.mjs --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
+      # Storytelling guardrails (owner order 2027-01-01 07:36 EST, PR
+      # storytelling-guardrails): Remotion version consistency, the
+      # static frame-purity linter, the contrast gate, the worst-case
+      # stress matrix, the VO cue sheet resolver and the rendered
+      # frame-purity determinism test. The .test.ts files run on Node
+      # 24's own type stripping (no new dependency).
+      - name: Remotion packages on one version (npx remotion versions)
+        working-directory: TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap
+        run: |
+          set -o pipefail
+          npx --no-install remotion versions 2>&1 | tee remotion-versions.log
+          grep -q "All packages have the correct version." remotion-versions.log
+      - name: Remotion guardrail linter (src/templates/**) + red tests
+        run: |
+          node TOOLCHAIN/FROZEN_FORMAT_V1/tools/lint-remotion.mjs
+          node TOOLCHAIN/FROZEN_FORMAT_V1/tools/lint-remotion.mjs --self-test
+      - name: Storytelling contrast gate (WCAG) + red tests
+        run: |
+          node TOOLCHAIN/FROZEN_FORMAT_V1/tools/contrast-check.mjs
+          node TOOLCHAIN/FROZEN_FORMAT_V1/tools/contrast-check.mjs --self-test
+      - name: Storytelling stress matrix (worst-case inputs, five templates)
+        run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/stress-matrix.test.ts --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
+      - name: Word-level VO cue sheet (schema + resolver)
+        run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/vo-cues.test.ts --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
+      - name: Frame-purity determinism (stills last/0/mid/last; concurrency 1 vs 4 SSIM)
+        run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/determinism.test.ts --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules

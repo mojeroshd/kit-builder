@@ -20,6 +20,7 @@ import {
 import { createAnimatedLineChartBuilder } from './animated-line-chart.mjs';
 import { createHeroObjectBuilder } from './hero-object.mjs';
 import { defaultDrift } from './camera.mjs';
+import { STORY_FPS, STORY_MIN_HOLD_FRAMES, STORY_STAGGER_MAX, createStoryGeometry, effectiveCues, flowEdgeStartsError, flowTimeline, mapArriveFramesError, mapTimeline } from './templates/storytelling/story-geometry.mjs';
 import {
   ICONS, ICON_NAMES, PARALLAX_GAIN, boxesOverlap, cameraPathAt, hasEventProps, insideSafe,
   mapRawBox, parallaxKeys, parallaxLayer, resolveBeat, unionBox as unionBoxes,
@@ -834,6 +835,34 @@ const { buildAnimatedLineChart } = createAnimatedLineChartBuilder({ measureText,
 // template (2.5D cross_section failure progression / Living
 // Ledger money flow) lives in src/hero-object.mjs, same factory.
 const { buildHeroObject } = createHeroObjectBuilder({ measureText, LimitError, chartLabel });
+// Storytelling shot templates (owner 2027-01-01): DossierCastGrid and
+// PrimaryArtifactCard. ONE geometry instance, shared with the React
+// components (src/templates/storytelling/*.tsx import it from here),
+// so the boxes layout registers and judges are the boxes painted.
+const STORY_GEOMETRY = createStoryGeometry({ measureText, wrapText, FONT_METRICS, LimitError, G });
+export const STORY_TEMPLATES = new Set(['DossierCastGrid', 'PrimaryArtifactCard', 'FlowNetworkDiagram', 'MapLocationZoom', 'CodeSpecTerminal']);
+/** Geometry of a DossierCastGrid (props as the component takes them). */
+export function dossierGeometry(props, env = { width: 1920, height: 1080 }) {
+  return STORY_GEOMETRY.dossierGeometry(props, env, templateLimits('DossierCastGrid') ?? {});
+}
+/** Geometry of a PrimaryArtifactCard (props as the component takes them). */
+export function artifactGeometry(props, env = { width: 1920, height: 1080 }) {
+  return STORY_GEOMETRY.artifactGeometry(props, env, templateLimits('PrimaryArtifactCard') ?? {});
+}
+// Second storytelling set (owner order 2027-01-01): the same shared
+// geometry for FlowNetworkDiagram / MapLocationZoom / CodeSpecTerminal.
+/** Geometry of a FlowNetworkDiagram (props as the component takes them). */
+export function flowGeometry(props, env = { width: 1920, height: 1080 }) {
+  return STORY_GEOMETRY.flowGeometry(props, env, templateLimits('FlowNetworkDiagram') ?? {});
+}
+/** Geometry of a MapLocationZoom (props as the component takes them). */
+export function mapGeometry(props, env = { width: 1920, height: 1080 }) {
+  return STORY_GEOMETRY.mapGeometry(props, env, templateLimits('MapLocationZoom') ?? {});
+}
+/** Geometry of a CodeSpecTerminal (props as the component takes them). */
+export function codeGeometry(props, env = { width: 1920, height: 1080 }) {
+  return STORY_GEOMETRY.codeGeometry(props, env, templateLimits('CodeSpecTerminal') ?? {});
+}
 
 // Pushes photo + chart plate + optional title (+ optional bottom
 // caption), returns { plot, win } for the caller's geometry builder.
@@ -1104,7 +1133,31 @@ const ELEMENT_REGISTRATION_ROLES = {
   // that declare an event prop.
   icon: 'event-icon', 'diagram-node': 'event-node', 'diagram-edge': 'event-edge',
   'diagram-lift': 'occluder', 'compare-bar': 'event-bar',
+  // Storytelling shot templates (owner 2027-01-01): the self-painting
+  // host; its text lines and portraits register as internal records.
+  story: 'story-host',
 };
+
+// Internal registration of a storytelling element: every painted text
+// block (role = its label role) and every portrait/avatar box.
+function storyRegistration(shot, el) {
+  const out = [];
+  const g = el.geometry ?? {};
+  (g.labels ?? []).forEach((l, i) => {
+    out.push({ id: `${el.id}:label-${i}`, shot_id: shot.shot_id, kind: 'story-label', role: `story-${l.role}`,
+      space: 'frame', bbox: { x: l.x, y: l.y, w: l.w, h: l.h }, frames: el.frames, basis: 'story-geometry' });
+  });
+  const boxes = [];
+  if (g.grid) g.grid.cards.forEach((c, i) => boxes.push([`portrait-${i}`, c.portrait]));
+  if (g.sequential) boxes.push(['portrait', g.sequential.portrait]);
+  if (g.card && g.kind === 'PrimaryArtifactCard') boxes.push(['card', g.card]);
+  for (const sf of g.surfaces ?? []) boxes.push([sf.key, sf]);
+  for (const [k, b] of boxes) {
+    out.push({ id: `${el.id}:${k}`, shot_id: shot.shot_id, kind: 'story-surface', role: 'story-surface',
+      space: 'frame', bbox: { x: b.x, y: b.y, w: b.w, h: b.h }, frames: el.frames, basis: 'story-geometry' });
+  }
+  return out;
+}
 
 function regBox(o) {
   return { x: o.x, y: o.y, w: o.w, h: o.h };
@@ -1388,6 +1441,7 @@ export function registrationFor(shot, elements) {
       records.push(...cr.records);
       for (const r of cr.residuals) residuals.push({ ...r, elementId: el.id });
     }
+    if (el.kind === 'story') records.push(...storyRegistration(shot, el));
   }
   return { registration: records, registration_residuals: residuals };
 }
@@ -1419,6 +1473,9 @@ export function assertRegistrationComplete(shotId, elements, registration, resid
     }
   }
   for (const el of elements) {
+    if (el.kind === 'story' && !registration.some((r) => r.id.startsWith(el.id + ':'))) {
+      throw new LimitError(`${shotId}: storytelling element ${el.id} registered no internal drawables — registration is incomplete`);
+    }
     if (el.kind !== 'chart') continue;
     const internal = registration.some((r) => r.id.startsWith(el.id + ':'));
     const named = (residuals ?? []).some((r) => r.elementId === el.id);
@@ -4962,6 +5019,12 @@ export function assertPaintedText(shotId, elements, ctx) {
       check(e.id, e.bbox, e.fontSize, true);
     } else if (e.kind === 'text' && e.text !== undefined) {
       check(e.id, e.bbox, e.fontSize, e.role === 'attribution');
+    } else if (e.kind === 'story' && e.geometry) {
+      // Storytelling templates: every painted line block, the
+      // attribution line judged at the credit/attribution floor.
+      for (const l of e.geometry.labels ?? []) {
+        check(`${e.id}:${l.role} ${JSON.stringify(l.text)}`, l, l.size, l.attribution === true);
+      }
     } else if (e.kind === 'chart' && e.geometry) {
       const walk = (node) => {
         if (!node || typeof node !== 'object') return;
@@ -4991,18 +5054,36 @@ const SCAN_CHIP_H_OVER_W = 1.29;
 
 // Document excerpt (owner 2026-12-31, E38 delta; amends S23's small
 // scan chip): a QuoteCard shows the quoted passage of the real
-// document as a clean, READABLE highlighted excerpt — a crop of the
-// scan around the passage (`props.excerpt.crop`, fractions of the
-// image; `aspect` = the crop's pixel width/height) with the quoted
-// line highlighted (`highlight`, fractions of the crop) — panelled at
-// the top of the frame, the verbatim line typeset below it, the
-// citation kept (attribution + credit). Minimum legible size: the
-// panel is at least EXCERPT_MIN_WIDTH_FRAC of the frame width and the
-// highlighted line at least EXCERPT_MIN_LINE_PX_AT_1080 tall on screen.
+// document as a clean, READABLE excerpt — a crop of the scan around
+// the passage (`props.excerpt.crop`, fractions of the image;
+// `aspect` = the crop's pixel width/height) — panelled at the top of
+// the frame, the verbatim line typeset below it, the citation kept
+// (attribution + credit). Minimum legible size: the panel is at
+// least EXCERPT_MIN_WIDTH_FRAC of the frame width.
+//
+// TEXT-LOCKED HIGHLIGHT (owner 2027-01-01, from E38 Render #3: at
+// 02:49 the gold box sat on blank whitespace — E38_27 copied E38_24's
+// hand-typed highlight y/h after its crop moved). A highlight is
+// never a hand-typed pixel box any more:
+//   * `props.excerpt.text` is the quoted substring, verbatim; it
+//     must occur in props.quote.text, and the typeset quote marks
+//     exactly that substring's character span (quote element
+//     `highlight: {start, end}`) — deterministic, locked to text;
+//   * a box ON THE SCAN exists only when the scan carries an OCR
+//     word layer (`props.excerpt.ocr.words`: [{text, x, y, w, h}],
+//     fractions of the full image): the box is the per-line union of
+//     the bboxes of the OCR words that spell the quoted substring,
+//     found exactly once inside the crop. No OCR layer = no box on
+//     the scan (the typeset mark still shows the words); a substring
+//     the OCR words do not spell, or spell twice, refuses;
+//   * a raw `props.excerpt.highlight` rectangle is refused outright
+//     (EXCERPT_RAW_HIGHLIGHT_REFUSAL) — no pixel coords without a
+//     text lock.
 export const EXCERPT_MIN_WIDTH_FRAC = 0.40;
 export const EXCERPT_MAX_WIDTH_FRAC = 0.62;
 export const EXCERPT_MAX_HEIGHT_FRAC = 0.40;
 export const EXCERPT_MIN_LINE_PX_AT_1080 = 30;
+export const EXCERPT_RAW_HIGHLIGHT_REFUSAL = 'raw pixel highlight has no text lock';
 
 function fracBox(shot, b, what) {
   const ok = b && ['x', 'y', 'w', 'h'].every((k) => typeof b[k] === 'number' && Number.isFinite(b[k]))
@@ -5011,11 +5092,103 @@ function fracBox(shot, b, what) {
   return b;
 }
 
+// One comparison fold for quote text and OCR words: case-folded,
+// curly quotes/dashes straightened, every non-alphanumeric run a
+// token boundary. The typeset span uses the raw characters; only the
+// OCR word match uses these tokens.
+export function excerptTokens(text) {
+  return String(text ?? '')
+    .normalize('NFKC')
+    .replace(/[\u2018\u2019\u201B\u2032]/g, "'")
+    .replace(/[\u201C\u201D\u2033]/g, '"')
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+}
+
+// The [start, end) character span of the quoted substring inside the
+// quote text, whitespace runs matched loosely and nothing else.
+export function excerptSpan(quoteText, sub) {
+  const q = String(quoteText ?? '');
+  const parts = String(sub ?? '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return null;
+  const esc = parts.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const m = new RegExp(esc.join('\\s+'), 'u').exec(q);
+  return m ? { start: m.index, end: m.index + m[0].length } : null;
+}
+
+// Per-line boxes (fractions of the CROP) of the OCR words spelling
+// the quoted substring, or throws. Words count as inside the crop
+// when their centre is.
+export function excerptOcrBoxes(shot, ex, crop) {
+  const words = ex.ocr?.words;
+  if (!Array.isArray(words) || !words.length) {
+    throw new LimitError(`${shot.shot_id}: excerpt.ocr.words must be a non-empty list of {text, x, y, w, h}`);
+  }
+  const inside = [];
+  words.forEach((w, i) => {
+    const b = fracBox(shot, w, `ocr word ${i}`);
+    if (typeof w.text !== 'string' || !w.text.trim()) throw new LimitError(`${shot.shot_id}: excerpt ocr word ${i} has no text`);
+    const cx = b.x + b.w / 2;
+    const cy = b.y + b.h / 2;
+    if (cx >= crop.x && cx <= crop.x + crop.w && cy >= crop.y && cy <= crop.y + crop.h) {
+      for (const t of excerptTokens(w.text)) inside.push({ t, w });
+    }
+  });
+  const want = excerptTokens(ex.text);
+  const hits = [];
+  for (let i = 0; i + want.length <= inside.length; i++) {
+    if (want.every((t, k) => inside[i + k].t === t)) hits.push(i);
+  }
+  if (hits.length !== 1) {
+    throw new LimitError(`${shot.shot_id}: excerpt text ${JSON.stringify(ex.text)} is spelled by the OCR words inside the crop ${hits.length} times (exactly 1 required) — the box derives from the OCR words of the exact quoted substring, never from typed coordinates`);
+  }
+  const run = [];
+  for (let k = 0; k < want.length; k++) {
+    const w = inside[hits[0] + k].w;
+    if (run[run.length - 1] !== w) run.push(w);
+  }
+  // Group into lines: a word joins the current line when its
+  // vertical centre lies inside that line's vertical extent.
+  const lines = [];
+  for (const w of run) {
+    const cy = w.y + w.h / 2;
+    const cur = lines[lines.length - 1];
+    if (cur && cy >= cur.y0 && cy <= cur.y1) {
+      cur.x0 = Math.min(cur.x0, w.x); cur.x1 = Math.max(cur.x1, w.x + w.w);
+      cur.y0 = Math.min(cur.y0, w.y); cur.y1 = Math.max(cur.y1, w.y + w.h);
+    } else {
+      lines.push({ x0: w.x, x1: w.x + w.w, y0: w.y, y1: w.y + w.h });
+    }
+  }
+  return lines.map((l) => {
+    const x0 = Math.max(l.x0, crop.x);
+    const x1 = Math.min(l.x1, crop.x + crop.w);
+    const y0 = Math.max(l.y0, crop.y);
+    const y1 = Math.min(l.y1, crop.y + crop.h);
+    return {
+      x: round2(((x0 - crop.x) / crop.w) * 10000) / 10000,
+      y: round2(((y0 - crop.y) / crop.h) * 10000) / 10000,
+      w: round2(((x1 - x0) / crop.w) * 10000) / 10000,
+      h: round2(((y1 - y0) / crop.h) * 10000) / 10000,
+    };
+  });
+}
+
 export function excerptGeometry(shot, env) {
   const ex = shot.props.excerpt;
   const { W, H, s, safe } = baseEnv(env);
+  if (ex.highlight !== undefined) {
+    throw new LimitError(`${shot.shot_id}: props.excerpt.highlight is refused — ${EXCERPT_RAW_HIGHLIGHT_REFUSAL}; give props.excerpt.text (the quoted substring) and, for a box on the scan, the scan's OCR words (props.excerpt.ocr.words)`);
+  }
   const crop = fracBox(shot, ex.crop, 'crop');
-  const hl = fracBox(shot, ex.highlight, 'highlight');
+  if (typeof ex.text !== 'string' || !ex.text.trim()) {
+    throw new LimitError(`${shot.shot_id}: props.excerpt.text (the quoted substring, verbatim) is required — the highlight is locked to text`);
+  }
+  const span = excerptSpan(shot.props.quote?.text, ex.text);
+  if (!span) {
+    throw new LimitError(`${shot.shot_id}: excerpt text ${JSON.stringify(ex.text)} is not a verbatim substring of props.quote.text`);
+  }
   if (!(typeof ex.aspect === 'number' && ex.aspect > 0.3 && ex.aspect < 8)) {
     throw new LimitError(`${shot.shot_id}: excerpt aspect (crop pixel width/height) must be a number in 0.3..8`);
   }
@@ -5025,12 +5198,134 @@ export function excerptGeometry(shot, env) {
   if (pw < W * EXCERPT_MIN_WIDTH_FRAC - 0.5) {
     throw new LimitError(`${shot.shot_id}: excerpt panel ${round2(pw)}px is under the legible minimum ${EXCERPT_MIN_WIDTH_FRAC * 100}% of the frame width — crop a wider, shorter passage`);
   }
-  const lineH = hl.h * ph;
-  if (lineH < EXCERPT_MIN_LINE_PX_AT_1080 * s - 0.01) {
-    throw new LimitError(`${shot.shot_id}: excerpt highlighted line is ${round2(lineH)}px tall on screen, under the legible ${EXCERPT_MIN_LINE_PX_AT_1080}px@1080 — crop tighter around the quoted line`);
+  const boxes = ex.ocr !== undefined ? excerptOcrBoxes(shot, ex, crop) : [];
+  let lineH = null;
+  if (boxes.length) {
+    lineH = round2(Math.max(...boxes.map((b) => b.h)) * ph);
+    if (lineH < EXCERPT_MIN_LINE_PX_AT_1080 * s - 0.01) {
+      throw new LimitError(`${shot.shot_id}: excerpt highlighted line is ${lineH}px tall on screen, under the legible ${EXCERPT_MIN_LINE_PX_AT_1080}px@1080 — crop tighter around the quoted line`);
+    }
   }
   const bbox = { x: round2((W - pw) / 2), y: round2(safe.y), w: round2(pw), h: round2(ph) };
-  return { crop, highlight: hl, bbox, lineH: round2(lineH) };
+  return { crop, boxes, span, bbox, lineH, source: boxes.length ? 'ocr' : 'none' };
+}
+
+// Storytelling shot templates (owner 2027-01-01). The component
+// paints its own backdrop, header, cards and attribution from the
+// shared geometry; the shot carries no asset and no free-text credit
+// (portraits/avatars ride in props, credits in props.source), no event
+// props, and every frame cue inside the shot.
+function layoutStoryShot(shot, ctx, elements, L, credit) {
+  const sid = shot.shot_id;
+  const tpl = shot.template;
+  const p = shot.props ?? {};
+  if (shot.asset) throw new LimitError(`${sid}: ${tpl} takes no shot asset — it paints its own backdrop; portraits/avatars are props (file names under img/)`);
+  if (credit || shot.credit) throw new LimitError(`${sid}: ${tpl} carries no free-text credit — its attribution line renders from props.source`);
+  if (hasEventProps(shot)) throw new LimitError(`${sid}: ${tpl} does not paint the event layer (diagram/compare/parallax/camera_path)`);
+  if (ctx.fps !== STORY_FPS) throw new LimitError(`${sid}: ${tpl} frame cues are authored at ${STORY_FPS} fps (env fps ${ctx.fps})`);
+  const dur = Math.round(shot.duration_s * ctx.fps);
+  if (L.min_duration_s !== undefined && shot.duration_s < L.min_duration_s - 1e-6) {
+    throw new LimitError(`${sid}: ${tpl} holds ${shot.duration_s}s < ${L.min_duration_s}s — the card must be readable`);
+  }
+  const frameCue = (v, what) => {
+    if (v === undefined || v === null) return;
+    if (!Number.isInteger(v) || v < 0 || v >= dur) throw new LimitError(`${sid}: ${tpl} ${what}=${v} must be an integer frame inside the shot [0, ${dur})`);
+  };
+  let geometry;
+  const env = { width: ctx.W, height: ctx.H };
+  if (tpl === 'DossierCastGrid') {
+    if (!p.title) throw new LimitError(`${sid}: DossierCastGrid requires props.title`);
+    if (!p.source) throw new LimitError(`${sid}: DossierCastGrid requires props.source (the attribution line; portrait credits go here)`);
+    // A blank member name refuses here as it does in the schema and the
+    // validator (never a nameless card with a guessed monogram).
+    (Array.isArray(p.members) ? p.members : []).forEach((m, i) => {
+      if (typeof m?.name !== 'string' || !m.name.trim()) throw new LimitError(`${sid}: DossierCastGrid member ${i} name missing text`);
+    });
+    geometry = STORY_GEOMETRY.dossierGeometry(p, env, L);
+    const n = p.members.length;
+    for (const k of ['revealDelay', 'staggerFrames']) frameCue(p[k], k);
+    if (p.holdFrames !== undefined && !(Number.isInteger(p.holdFrames) && p.holdFrames > 0)) throw new LimitError(`${sid}: DossierCastGrid holdFrames must be a positive integer`);
+    if (p.activeIndex !== undefined && p.activeIndex !== null && !(Number.isInteger(p.activeIndex) && p.activeIndex >= 0 && p.activeIndex < n)) {
+      throw new LimitError(`${sid}: DossierCastGrid activeIndex ${p.activeIndex} is not a member index`);
+    }
+    if (p.spotlight !== undefined) {
+      if (!Array.isArray(p.spotlight)) throw new LimitError(`${sid}: DossierCastGrid spotlight must be a list of cues`);
+      let prev = -1;
+      p.spotlight.forEach((c, i) => {
+        frameCue(c.fromFrame, `spotlight[${i}].fromFrame`);
+        if (c.fromFrame <= prev) throw new LimitError(`${sid}: DossierCastGrid spotlight cues must run in strictly increasing fromFrame order`);
+        prev = c.fromFrame;
+        if (c.index !== null && !(Number.isInteger(c.index) && c.index >= 0 && c.index < n)) {
+          throw new LimitError(`${sid}: DossierCastGrid spotlight[${i}].index ${c.index} is not a member index (null = nobody)`);
+        }
+      });
+    }
+    geometry.cues = effectiveCues(p, n);
+  } else if (tpl === 'FlowNetworkDiagram') {
+    if (!p.source) throw new LimitError(`${sid}: FlowNetworkDiagram requires props.source (the attribution line — RULES S06: the flow is cited)`);
+    geometry = STORY_GEOMETRY.flowGeometry(p, env, L);
+    for (const k of ['startFrame']) frameCue(p[k], k);
+    for (const k of ['stepFrames', 'drawFrames']) {
+      if (p[k] !== undefined && !(Number.isInteger(p[k]) && p[k] > 0)) throw new LimitError(`${sid}: FlowNetworkDiagram ${k} must be a positive integer`);
+    }
+    const esErr = flowEdgeStartsError(p);
+    if (esErr) throw new LimitError(`${sid}: FlowNetworkDiagram ${esErr}`);
+    const tl = flowTimeline(p);
+    if (tl.end >= dur) throw new LimitError(`${sid}: FlowNetworkDiagram last edge finishes drawing at frame ${tl.end}, not inside the shot (${dur} frames) — lengthen the shot or tighten stepFrames`);
+    if (p.spotlight !== undefined) {
+      if (!Array.isArray(p.spotlight)) throw new LimitError(`${sid}: FlowNetworkDiagram spotlight must be a list of cues`);
+      const ids = new Set((p.nodes ?? []).map((nd) => nd.id));
+      let prev = -1;
+      p.spotlight.forEach((c, i) => {
+        frameCue(c.fromFrame, `spotlight[${i}].fromFrame`);
+        if (c.fromFrame <= prev) throw new LimitError(`${sid}: FlowNetworkDiagram spotlight cues must run in strictly increasing fromFrame order`);
+        prev = c.fromFrame;
+        if (c.nodeId !== null && !ids.has(c.nodeId)) throw new LimitError(`${sid}: FlowNetworkDiagram spotlight[${i}].nodeId ${JSON.stringify(c.nodeId)} is not a node (null = nobody)`);
+      });
+    }
+  } else if (tpl === 'MapLocationZoom') {
+    if (!p.source) throw new LimitError(`${sid}: MapLocationZoom requires props.source (the attribution line — RULES S06: the map is cited)`);
+    geometry = STORY_GEOMETRY.mapGeometry(p, env, L);
+    if (p.introFrames !== undefined && !(Number.isInteger(p.introFrames) && p.introFrames >= 0)) throw new LimitError(`${sid}: MapLocationZoom introFrames must be an integer >= 0`);
+    for (const [k, v] of [['travelFrames', p.travelFrames], ['holdFrames', p.holdFrames], ...(p.stops ?? []).map((st, i) => [`stops[${i}].holdFrames`, st.holdFrames])]) {
+      if (v !== undefined && !(Number.isInteger(v) && v > 0)) throw new LimitError(`${sid}: MapLocationZoom ${k} must be a positive integer`);
+    }
+    const afErr = mapArriveFramesError(p, STORY_MIN_HOLD_FRAMES);
+    if (afErr) throw new LimitError(`${sid}: MapLocationZoom ${afErr}`);
+    const tl = mapTimeline(p);
+    if (tl.end > dur) throw new LimitError(`${sid}: MapLocationZoom timeline ends at frame ${tl.end}, after the shot (${dur} frames) — the last stop must hold inside the shot`);
+  } else if (tpl === 'CodeSpecTerminal') {
+    if (!p.source) throw new LimitError(`${sid}: CodeSpecTerminal requires props.source (RULES S06: a real, cited code / spec excerpt)`);
+    geometry = STORY_GEOMETRY.codeGeometry(p, env, L);
+    frameCue(p.startFrame, 'startFrame');
+    if (p.lineRevealFrames !== undefined && !(Number.isInteger(p.lineRevealFrames) && p.lineRevealFrames > 0)) throw new LimitError(`${sid}: CodeSpecTerminal lineRevealFrames must be a positive integer`);
+    if ((p.reveal ?? 'lines') === 'lines') {
+      const n = geometry.rows.length;
+      // Row i starts at startFrame + min(i * lineRevealFrames, STAGGER.max)
+      // (motion.ts STAGGER; story-geometry STORY_STAGGER_MAX).
+      const end = (p.startFrame ?? 8) + Math.min((n - 1) * (p.lineRevealFrames ?? 3), STORY_STAGGER_MAX) + 6;
+      if (end >= dur) throw new LimitError(`${sid}: CodeSpecTerminal line reveal ends at frame ${end}, not inside the shot (${dur} frames)`);
+    }
+    (p.highlights ?? []).forEach((h, i) => {
+      frameCue(h.fromFrame, `highlights[${i}].fromFrame`);
+      if (h.toFrame !== undefined && h.toFrame !== null && !(Number.isInteger(h.toFrame) && h.toFrame <= dur)) throw new LimitError(`${sid}: CodeSpecTerminal highlights[${i}].toFrame=${h.toFrame} must be an integer frame inside the shot (<= ${dur})`);
+    });
+  } else {
+    if (!p.source) throw new LimitError(`${sid}: PrimaryArtifactCard requires props.source (the attribution line)`);
+    geometry = STORY_GEOMETRY.artifactGeometry(p, env, L);
+    frameCue(p.highlightStartFrame, 'highlightStartFrame');
+    if (p.highlightDurationFrames !== undefined && !(Number.isInteger(p.highlightDurationFrames) && p.highlightDurationFrames > 0)) {
+      throw new LimitError(`${sid}: PrimaryArtifactCard highlightDurationFrames must be a positive integer`);
+    }
+    const hs = p.highlightStartFrame ?? 36;
+    const hd = p.highlightDurationFrames ?? 30;
+    if (p.highlightPhrase && hs + hd > dur) throw new LimitError(`${sid}: PrimaryArtifactCard highlight ends at frame ${hs + hd}, after the shot (${dur} frames)`);
+  }
+  elements.push({
+    id: `${sid}:story`, shot_id: sid, kind: 'story', storyKind: tpl,
+    bbox: { x: 0, y: 0, w: ctx.W, h: ctx.H }, frames: frames(ctx.fps, 0, shot.duration_s), plate: false,
+    geometry,
+  });
 }
 
 export function layoutShot(shot, env) {
@@ -6037,7 +6332,7 @@ export function layoutShot(shot, env) {
         }
         if (excerpt) {
           const g = excerptGeometry(shot, env);
-          bd.excerpt = { file: shot.asset.file, crop: g.crop, highlight: g.highlight, bbox: g.bbox, lineH: g.lineH };
+          bd.excerpt = { file: shot.asset.file, crop: g.crop, boxes: g.boxes, source: g.source, bbox: g.bbox, lineH: g.lineH };
         }
         elements.push(bd);
       }
@@ -6121,6 +6416,9 @@ export function layoutShot(shot, env) {
         text: q.text, fontKey: 'garamond400i', fontSize: round2(fit.size), plate: photoBacked,
         bbox: { x: round2((W - blockW) / 2), y: round2(by), w: round2(blockW), h: round2(fit.height) },
         frames: frames(env.fps, win.rs, win.out),
+        // Text-locked highlight: the exact character span of
+        // props.excerpt.text inside the typeset quote.
+        ...(excerpt ? { highlight: { ...excerptGeometry(shot, env).span, text: shot.props.excerpt.text } } : {}),
       });
       if (attrFit) {
         if (photoBacked) {
@@ -6632,6 +6930,14 @@ export function layoutShot(shot, env) {
       pushChart(shot, ctx, elements, 'TimelineChart2', plot, win, geometry);
       break;
     }
+    case 'DossierCastGrid':
+    case 'PrimaryArtifactCard':
+    case 'FlowNetworkDiagram':
+    case 'MapLocationZoom':
+    case 'CodeSpecTerminal': {
+      layoutStoryShot(shot, ctx, elements, L, credit);
+      break;
+    }
     default:
       throw new LimitError(`${shot.shot_id}: unhandled template ${shot.template}`);
   }
@@ -6679,7 +6985,7 @@ export function validateTransitions(shots, env) {
     const win = Math.round(tr.dur_s * env.fps);
     const inc = layoutShot(shots[i], env).elements;
     for (const e of inc) {
-      if (['text', 'plate', 'diagram-node', 'diagram-edge', 'compare-bar'].includes(e.kind) && e.frames.from < win) {
+      if (['text', 'plate', 'diagram-node', 'diagram-edge', 'compare-bar', 'story'].includes(e.kind) && e.frames.from < win) {
         throw new LimitError(`${sid}: TRANSITION-OVERLAP ${e.kind}${e.role ? '/' + e.role : ''} (${e.id}) appears at frame ${e.frames.from}, inside the ${tr.kind} window (${win} frames) — text would cross-fade over the outgoing shot; reveal it after the transition`);
       }
     }
