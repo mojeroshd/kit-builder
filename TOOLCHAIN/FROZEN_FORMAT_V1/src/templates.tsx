@@ -215,9 +215,34 @@ const TextEl: React.FC<{ el: El; color?: string; align?: string; letterSpacing?:
         letterSpacing, textAlign: align as any, opacity: elOpacity(frame, el),
         textShadow: shadow ? '0 2px 10px rgba(0,0,0,0.85)' : undefined,
         whiteSpace: elLines <= 1 ? 'nowrap' : 'pre-wrap', overflow: 'hidden',
-      }}>{el.text}</div>
+      }}>{markedText(el, frame)}</div>
     );
   };
+
+// Text-locked highlight (owner 2027-01-01): a text element carrying
+// `highlight: {start, end}` (layout.mjs: the exact span of
+// props.excerpt.text in the quote) paints a gold mark behind exactly
+// those characters. The mark is a background on an inline span — no
+// padding, no border — so it changes no glyph position, no line break
+// and no width the layout measured; it sweeps on left to right.
+function markedText(el: El, frame: number): React.ReactNode {
+  const hl = (el as any).highlight as { start: number; end: number } | undefined;
+  const t = el.text ?? '';
+  if (!hl || !(hl.start >= 0 && hl.end > hl.start && hl.end <= t.length)) return t;
+  const f0 = el.frames?.from ?? 0;
+  const p = interpolate(frame, [f0 + 10, f0 + 24], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return (
+    <>
+      {t.slice(0, hl.start)}
+      <span style={{
+        backgroundImage: 'linear-gradient(rgba(201,170,115,0.38), rgba(201,170,115,0.38))',
+        backgroundRepeat: 'no-repeat', backgroundSize: `${p * 100}% 100%`,
+        boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone',
+      }}>{t.slice(hl.start, hl.end)}</span>
+      {t.slice(hl.end)}
+    </>
+  );
+}
 
 const PlateEl: React.FC<{ el: El; radius?: number }> = ({ el, radius = 3 }) => {
   const frame = useCurrentFrame();
@@ -788,9 +813,13 @@ const ScanChip: React.FC<{ chip: { file: string; bbox: { x: number; y: number; w
 
 // Document excerpt (owner 2026-12-31, E38 delta; amends S23's scan
 // chip): the quoted passage of the real scan, cropped and panelled at
-// a legible size with the quoted line highlighted in the channel gold.
-type ExcerptGeo = { file: string; crop: { x: number; y: number; w: number; h: number };
-  highlight: { x: number; y: number; w: number; h: number }; bbox: { x: number; y: number; w: number; h: number } };
+// a legible size. TEXT-LOCKED (owner 2027-01-01): the gold boxes are
+// the layout's `boxes` — the per-line union of the OCR words that
+// spell props.excerpt.text (layout.mjs excerptOcrBoxes) — and there
+// are none when the scan has no OCR layer; a hand-typed pixel
+// rectangle never reaches this component (layout refuses it).
+type FracBox = { x: number; y: number; w: number; h: number };
+type ExcerptGeo = { file: string; crop: FracBox; boxes: FracBox[]; bbox: FracBox };
 const ExcerptPanel: React.FC<{ ex: ExcerptGeo }> = ({ ex }) => {
   const frame = useCurrentFrame();
   const o = interpolate(frame, [0, 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -807,12 +836,14 @@ const ExcerptPanel: React.FC<{ ex: ExcerptGeo }> = ({ ex }) => {
         position: 'absolute', left: -ex.crop.x * imgW, top: -ex.crop.y * imgH,
         width: imgW, height: imgH, maxWidth: 'none', filter: GRADE_FILTER,
       }} />
-      <div style={{
-        position: 'absolute', left: ex.highlight.x * ex.bbox.w, top: ex.highlight.y * ex.bbox.h,
-        width: ex.highlight.w * ex.bbox.w * hl, height: ex.highlight.h * ex.bbox.h,
-        background: 'rgba(201,170,115,0.30)', mixBlendMode: 'multiply',
-        borderBottom: `3px solid ${GOLD}`,
-      }} />
+      {(ex.boxes ?? []).map((b, i) => (
+        <div key={i} style={{
+          position: 'absolute', left: b.x * ex.bbox.w, top: b.y * ex.bbox.h,
+          width: b.w * ex.bbox.w * hl, height: b.h * ex.bbox.h,
+          background: 'rgba(201,170,115,0.30)', mixBlendMode: 'multiply',
+          borderBottom: `3px solid ${GOLD}`,
+        }} />
+      ))}
     </div>
   );
 };

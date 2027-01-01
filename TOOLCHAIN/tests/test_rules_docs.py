@@ -46,6 +46,7 @@ CLASSIFICATION = {
     'docs/BASELINES.md': ('active', 'pins'),
     'docs/CHANNEL.md': ('active', 'creative direction'),
     'docs/FRICTION_LOG.md': ('history', 'historical friction log'),
+    'docs/TEMPLATE_ARCHAEOLOGY.md': ('history', 'template archaeology record (owner 2027-01-01)'),
     'docs/RULES.md': ('rules', 'canonical active rules'),
     'docs/STAGE_RULES.md': ('rules', 'stage hard-rules checklists'),
     'docs/STORY_FORMAT.md': ('rules', 'locked story format'),

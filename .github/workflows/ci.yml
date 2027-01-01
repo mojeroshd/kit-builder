@@ -247,6 +247,8 @@ jobs:
             visual_spec_negative_tests \
             broadcast_standard_tests \
             e38_delta_tests \
+            e38_render3_fixes_tests \
+            storytelling_registry_tests \
             word_sync_negative_tests; do
             echo "== $suite"
             python3 -B "TOOLCHAIN/FROZEN_FORMAT_V1/tools/$suite.py" || exit 1
@@ -377,3 +379,8 @@ jobs:
         # ledger) from the same provisioned tree. A test, not a gate;
         # exit 3 (cannot run) fails the step.
         run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/hero_object_smoke.mjs --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
+      - name: Storytelling registry render smoke (owner 2027-01-01)
+        # Every src/templates/storytelling/ component validates its
+        # sample and server-renders it at five frames; the contract's
+        # palette is theme.ts's, unchanged. Exit 3 (no tree) fails.
+        run: node TOOLCHAIN/FROZEN_FORMAT_V1/tools/storytelling_smoke.mjs --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
