@@ -1,0 +1,65 @@
+{
+  "video_id": "taDOj2wLfuQ",
+  "url": "https://youtu.be/taDOj2wLfuQ",
+  "title": "FTX Customers Were Offered 118%. He's in Prison",
+  "channel_id": "UC60bHFNe0g4hlUEC1dyTdog",
+  "privacy": "private",
+  "publishAt": null,
+  "uploadStatus": "processed",
+  "duration": "PT9M48S",
+  "video_sha256": "4e10780ece265d2b34b041839e3e108763289b8283f4b95a827f252799ba2a74",
+  "duration_s": 587.71,
+  "source": "runtime/e38/render/e38-render3-1080p.mp4 1920x1080",
+  "render": "Render #3 run 53110450380 fix bc8ec888",
+  "thumbnail": "PAID BACK?",
+  "thumbnail_sha256": "0a2bfdf84254bd059ca2c76ec66aebfe7317bec3d71858f7698738ae4ec8e511",
+  "thumbnails": {
+    "default": {
+      "url": "https://i9.ytimg.com/vi/taDOj2wLfuQ/default.jpg?sqp=CLDD3dkG&rs=AOn4CLCl-vhyvxFf2Diuv56j_qNyPpesoA",
+      "width": 120,
+      "height": 90
+    },
+    "medium": {
+      "url": "https://i9.ytimg.com/vi/taDOj2wLfuQ/mqdefault.jpg?sqp=CLDD3dkG&rs=AOn4CLDzcDzNa6r0ZBwWeneN0AyaMdFpuw",
+      "width": 320,
+      "height": 180
+    },
+    "high": {
+      "url": "https://i9.ytimg.com/vi/taDOj2wLfuQ/hqdefault.jpg?sqp=CLDD3dkG&rs=AOn4CLDfbzlJo_G52cyz-VqjTJRcX0ewwA",
+      "width": 480,
+      "height": 360
+    },
+    "standard": {
+      "url": "https://i9.ytimg.com/vi/taDOj2wLfuQ/sddefault.jpg?sqp=CLDD3dkG&rs=AOn4CLA64U2pk8QA2nWDuYzVnJSuJyM6zA",
+      "width": 640,
+      "height": 480
+    },
+    "maxres": {
+      "url": "https://i9.ytimg.com/vi/taDOj2wLfuQ/maxresdefault.jpg?sqp=CLDD3dkG&rs=AOn4CLAw-tTUUNNf37dUh2VNEhKLXth5Ow",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "captions_cues": 96,
+  "captions_sha256": "c790b74eb477e3461dd8119570ba24cfd759beb63c788c25c9a79ca45cf61b79",
+  "captions_tracks": [
+    {
+      "language": "en",
+      "trackKind": "standard",
+      "isDraft": false,
+      "status": "serving"
+    }
+  ],
+  "tags": [
+    "Alameda Research",
+    "Caroline Ellison",
+    "FTX",
+    "Sam Bankman-Fried",
+    "Time And Ledger",
+    "bankruptcy",
+    "crypto fraud",
+    "financial history"
+  ],
+  "description_chapters": true,
+  "note": "Private viewing upload, no schedule, awaiting owner approval; no Render #4"
+}
