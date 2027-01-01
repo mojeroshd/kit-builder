@@ -1,0 +1,41 @@
+{
+ "run": 53110450380,
+ "resolution": "1080p",
+ "fix_commit": "bc8ec888",
+ "inputs_tag": "e38-render3-inputs-bc8ec888",
+ "inputs_sha256": "29bda7c28bec363761a0b8ef315dd04a073d2ce0856ed4e5959965917cfcb1e9",
+ "duration_s": 587.71,
+ "split_s": 293.85,
+ "assembled": {
+  "path": "runtime/e38/render/e38-render3-1080p.mp4",
+  "sha256": "4e10780ece265d2b34b041839e3e108763289b8283f4b95a827f252799ba2a74",
+  "bytes": 488120678,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frames": 17631
+ },
+ "halves_small": {
+  "half1": {
+   "path": "runtime/e38/render/halves-small-render3/e38-render3-half1-480p.mp4",
+   "sha256": "61ac0571752ee48601909c9fe9cac352c4fe3920dfbc7de4e44b0fae360257b5",
+   "duration_s": 293.867,
+   "bytes": 8630030
+  },
+  "half2": {
+   "path": "runtime/e38/render/halves-small-render3/e38-render3-half2-480p.mp4",
+   "sha256": "918ee849df58413a46513c37b760b0cb32a82b904d1c585475cca1efadf3dc24",
+   "duration_s": 293.867,
+   "bytes": 7008255,
+   "offset_s": 293.85
+  }
+ },
+ "chunks": 21,
+ "validator": "PASS 94 shots",
+ "preflight": "PASS exit 0 (advisory spec_parity 6 MoneyFlow caption divergences; window_gates_advisory plate_lead/first_reveal)",
+ "mix": {
+  "sha256": "5c4b5941ca87e15017b77132518672e6bdb774d997dc412ff109ecedd31586fa"
+ },
+ "note": "Owner-authorized ONE surgical Render #3 (8 P0s); assembled locally from 21 chunk artifacts + mix-mastered.wav AAC192k; no Neon, no upload in this task; never render again without owner approval",
+ "join_gate": "FAIL (run conclusion failure, join job): join refused before assembly - preflight record binds no data_sha256 (preflight run omitted --data); all 6 render jobs + plan success, 21 chunks; artifacts + inputs prerelease deleted after local assembly, verified 0 artifacts / release not found"
+}
