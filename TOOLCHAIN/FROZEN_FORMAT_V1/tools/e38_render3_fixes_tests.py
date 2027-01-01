@@ -461,6 +461,116 @@ with tempfile.TemporaryDirectory() as td:
     check("dispatch: a second part under another seed refuses",
           "one seed per episode" in why, why)
 
+
+# ---- temperature lock (owner 2027-01-01, parity with Blueprint Error) ----
+sent.clear()
+try:
+    providers.gemini_tts("x", dict(cfg, temperature=0.7), "FAKE", fake_send)
+except providers.Blocked:
+    pass
+check("provider: the request carries generation_config.temperature",
+      sent["payload"]["generation_config"].get("temperature") == 0.7
+      and sent["payload"]["generation_config"].get("seed") == 380101, sent)
+for bad in ("0.7", 2.5, True):
+    try:
+        providers.gemini_tts("x", dict(cfg, temperature=bad), "FAKE",
+                             fake_send)
+        why = "no refusal"
+    except providers.Blocked as exc:
+        why = str(exc)
+    check("provider: temperature %r is refused" % (bad,),
+          "temperature" in why, why)
+
+with tempfile.TemporaryDirectory() as td:
+    base = {"model": "gemini-3.8-flash-tts", "voice": "Charon",
+            "max_characters_per_request": 16000, "seed": 7,
+            "parts": [{"part": i, "delivery": d, "chars": len(d),
+                       "words": len(d.split()),
+                       "style": "Investigative, conversational"}
+                      for i, d in ((1, "The clerk checked the ledger "
+                                    "again and wrote the total down. "
+                                    * 24),
+                                   (2, "The auditor read the page twice "
+                                    "and signed the final report. " * 24))]}
+    try:
+        vd.dispatch(td, dict(base, episode=39), 1, "main",
+                    send=lambda *a: P1)
+        why = "dispatched"
+    except vd.DispatchRefused as exc:
+        why = str(exc)
+    check("dispatch: from E39 a plan without a temperature refuses",
+          "sampling temperature" in why, why)
+    check("dispatch: E38 (in flight) without a temperature still passes",
+          vd.temperature_refusal_or_value(dict(base, episode=38), [])
+          is None)
+    seen = {}
+
+    def send_t(text, c, key):
+        seen["cfg"] = c
+        return P1
+
+    vd.dispatch(td, dict(base, episode=39, temperature=0.7), 1, "main",
+                send=send_t)
+    rows = vd.journal_rows(td)
+    check("dispatch: the temperature reaches the provider with the seed",
+          seen["cfg"].get("temperature") == 0.7
+          and seen["cfg"].get("seed") == 7, seen)
+    check("dispatch: DISPATCH and OK rows journal the temperature",
+          [r.get("temperature") for r in rows] == [0.7, 0.7], rows)
+    try:
+        vd.dispatch(td, dict(base, episode=39, temperature=1.0), 2, "main",
+                    send=send_t)
+        why = "dispatched"
+    except vd.DispatchRefused as exc:
+        why = str(exc)
+    check("dispatch: a second part at another temperature refuses",
+          "one sampling session" in why, why)
+
+t = vh.seam_record_problems(same, [dict(journal[0], temperature=0.7),
+                                   dict(journal[1], temperature=1.0)])
+check("seam record: parts at different temperatures refuse",
+      any("different temperatures" in p for p in t), t)
+legacy = [{"status": "DISPATCH", "part": 1, "take": "main", "seed": 7},
+          {"status": "OK", "part": 1, "take": "main", "sha256": h1},
+          {"status": "DISPATCH", "part": 2, "take": "main", "seed": 7},
+          {"status": "OK", "part": 2, "take": "main", "sha256": h2}]
+check("seam record: an OK row inherits its session from its DISPATCH row",
+      vh.seam_record_problems(same, legacy) == [],
+      vh.seam_record_problems(same, legacy))
+
+
+# ---- live seed probe (tts_seed_probe.py), exercised with a fake provider ----
+import base64 as _b64  # noqa: E402
+import tts_seed_probe as probe  # noqa: E402
+
+
+def _fake_provider(waves):
+    it = iter(waves)
+
+    def send(url, headers, body):
+        data = _b64.b64encode(next(it)).decode()
+        return json.dumps({"steps": [{"type": "model_output", "content": [
+            {"type": "audio", "data": data}]}]}).encode()
+    return send
+
+
+_pspec = {"model": "gemini-tts", "voice": "Charon", "seed": 11,
+          "temperature": 0.7, "parts": [{"part": 1, "style": "calm"}]}
+_r = probe.run(_pspec, "hello", 2, "FAKE",
+               _fake_provider([wav_bytes(110.0)] * 2 + [wav_bytes(140.0)]))
+check("probe: identical same-seed takes read BYTE_IDENTICAL",
+      _r["verdict"] == "BYTE_IDENTICAL" and _r["temperature"] == 0.7, _r)
+_r = probe.run(_pspec, "hello", 2, "FAKE",
+               _fake_provider([wav_bytes(110.0), wav_bytes(110.4),
+                               wav_bytes(140.0)]))
+check("probe: near-identical takes read ACOUSTIC_MATCH",
+      _r["verdict"] == "ACOUSTIC_MATCH", _r)
+_r = probe.run(_pspec, "hello", 2, "FAKE",
+               _fake_provider([wav_bytes(110.0), wav_bytes(126.0),
+                               wav_bytes(140.0)]))
+check("probe: a same-seed pitch drift reads SEED_NOT_HONOURED",
+      _r["verdict"] == "SEED_NOT_HONOURED", _r)
+
 print(f"e38_render3_fixes_tests: {'ALL PASS' if not FAILS else 'FAIL'} "
       f"({RAN[0]} cases)")
 sys.exit(1 if FAILS else 0)

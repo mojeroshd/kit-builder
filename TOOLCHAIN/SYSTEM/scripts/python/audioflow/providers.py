@@ -95,6 +95,7 @@ def validate_tts_config(cfg):
     if not isinstance(limit,int) or isinstance(limit,bool) or limit<1:raise Blocked('Explicit TTS request text limit required')
     if 'style' in cfg and not isinstance(cfg['style'],str):raise Blocked('TTS style must be separate text metadata')
     if 'seed' in cfg and (not isinstance(cfg['seed'],int) or isinstance(cfg['seed'],bool) or not 0<=cfg['seed']<2**31):raise Blocked('TTS decoding seed must be an integer in 0..2^31-1')
+    if 'temperature' in cfg and (not isinstance(cfg['temperature'],(int,float)) or isinstance(cfg['temperature'],bool) or not 0<=cfg['temperature']<=2):raise Blocked('TTS temperature must be a number in 0..2')
 
 def gemini_tts(text,cfg,key,send=request):
     validate_tts_config(cfg)
@@ -109,6 +110,11 @@ def gemini_tts(text,cfg,key,send=request):
     # without a seed each re-samples its performance. Interactions API
     # GenerationConfig.seed: 'Seed used in decoding for reproducibility'.
     if 'seed' in cfg:payload['generation_config']['seed']=cfg['seed']
+    # Temperature lock (owner 2027-01-01, parity with Blueprint Error):
+    # the seed alone leaves the sampling temperature at the provider
+    # default, which may change under us; the locked value rides every
+    # part's request with the seed.
+    if 'temperature' in cfg:payload['generation_config']['temperature']=cfg['temperature']
     raw=send('https://generativelanguage.googleapis.com/v1beta/interactions',{'x-goog-api-key':key,'Content-Type':'application/json'},canonical(payload))
     try:
         doc=json.loads(raw);parts=[c for step in doc['steps'] if step.get('type')=='model_output' for c in step.get('content',[]) if c.get('type')=='audio']

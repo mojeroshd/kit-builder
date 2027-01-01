@@ -702,10 +702,33 @@ def seam_gain_db(p1_raw, p2_raw, p1_words, p2_words,
                            window_s)['part2_gain_db']
 
 
+def _seam_session_rows(journal_rows):
+    """sha256 -> the sampling session (seed, temperature) of each OK
+    journal row. An OK row that does not carry the session itself
+    inherits it from the latest DISPATCH row of the same part and
+    take before it (older journals log the session on DISPATCH)."""
+    last, out = {}, {}
+    for r in journal_rows or []:
+        if not isinstance(r, dict):
+            continue
+        key = (r.get('part'), r.get('take'))
+        if r.get('status') == 'DISPATCH':
+            last[key] = r
+        elif r.get('status') == 'OK' and r.get('sha256'):
+            d = last.get(key) or {}
+            out[r['sha256']] = {
+                'part': r.get('part'),
+                'seed': r['seed'] if 'seed' in r else d.get('seed'),
+                'temperature': (r['temperature'] if 'temperature' in r
+                                else d.get('temperature'))}
+    return out
+
+
 def seam_record_problems(record, journal_rows):
-    """BLOCKING (from Episode 38): the packet's vo-seam.json is a PASS
-    seam record, and both part hashes it binds are journal OK rows
-    generated with the same episode decoding seed."""
+    """BLOCKING: the packet's vo-seam.json is a PASS seam record, and
+    both part hashes it binds are journal OK rows generated in one
+    sampling session: the same episode decoding seed and, when either
+    part carries one, the same temperature."""
     if not isinstance(record, dict):
         return ['no seam record (build/vo-seam.json) -- the two-part '
                 'join carries no measured continuity (voice_hygiene.py '
@@ -720,12 +743,10 @@ def seam_record_problems(record, journal_rows):
     if len(parts) != 2:
         out.append('seam record binds %d parts, not 2' % len(parts))
         return out
-    ok_rows = {r.get('sha256'): r for r in journal_rows or []
-               if isinstance(r, dict) and r.get('status') == 'OK'
-               and r.get('sha256')}
-    seeds = []
+    rows = _seam_session_rows(journal_rows)
+    seeds, temps = [], []
     for p in parts:
-        row = ok_rows.get(p.get('sha256'))
+        row = rows.get(p.get('sha256'))
         if row is None:
             out.append('seam part %s (sha256 %s) is no OK row of the TTS '
                        'journal -- a part from another session or cache '
@@ -738,9 +759,14 @@ def seam_record_problems(record, journal_rows):
                        '-- every part carries the one episode seed '
                        '(voice_dispatch spec.seed)' % p.get('part'))
         seeds.append(sd)
+        temps.append(row.get('temperature'))
     if len(seeds) == 2 and seeds[0] != seeds[1]:
         out.append('seam parts were generated with different seeds '
                    '(%r != %r) -- one seed per episode' % tuple(seeds))
+    if len(temps) == 2 and temps[0] != temps[1]:
+        out.append('seam parts were generated with different temperatures '
+                   '(%r != %r) -- one sampling session per episode'
+                   % tuple(temps))
     return out
 
 
