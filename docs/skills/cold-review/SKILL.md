@@ -1,6 +1,6 @@
 ---
 name: cold-review
-description: Use when the finished film is ready for its cold first-viewer review before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the Gate 4 sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when the cold-review route (Gemini web `Neon`, `Thinking level: High` — the single reviewer, owner ruling 2026-12-29; AI Studio fallback) is invoked, fails, or returns findings.
+description: Use for every 540p draft and 1080p final render — the Tier-1 broadcast audit (six pillars, P0/P1/P2 timestamped defects) plus the cold first-viewer review — when the finished film is ready for its cold first-viewer review before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the Gate 4 sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when the cold-review route (Gemini web `Neon`, `Thinking level: High` — the single reviewer, owner ruling 2026-12-29; AI Studio fallback) is invoked, fails, or returns findings.
 ---
 
 # Cold Review — the cold first-viewer review of rendered video samples
@@ -24,6 +24,90 @@ description: Use when the finished film is ready for its cold first-viewer revie
 > full_render (F7) and the stills-pack review at full_render (F8),
 > exactly as written below. docs/STAGE_RULES.md D13/D14 carry the
 > removal; docs/DECISIONS.md 2026-12-05 records it.
+
+## Tier-1 broadcast audit — every 540p and 1080p render (owner order 2026-12-31)
+
+Every render of an episode — the 540p draft (Render #1) and the 1080p
+final (Render #2) — is audited against Tier-1 broadcast documentary
+standards (PBS NOVA / BBC Horizon / HBO) before the owner sees it. The
+audit runs on the exact rendered file (the 540p draft itself, no
+proxy; the 1080p final or its one 480p review copy) and its output is
+the defect list below. It sits beside the cold first-viewer review:
+the cold prompt stays verbatim and blind; the audit is a second,
+separate message to the same reviewer (Gemini web `Neon`, `Thinking
+level: High`; AI Studio fallback) plus the agent's own pass, and every
+defect is frame/audio-verified on the file before it is accepted
+(Triage rules).
+
+### The six pillars
+
+1. **Narrative Pacing** — a hook with an outcome or tension inside the
+   first 5 s; one explanatory job per scene; a visual event at least
+   every 6.0 s; chapter turns land on the argument's turns; no held
+   dead frame, no rushed payoff; the close lands on the human cost.
+2. **Visual / Diagram Integrity** — every diagram is specific to the
+   episode and accurate (2-3 HeroObject hero diagrams, real archival
+   evidence); charts plot true quantities on zero-based scales with a
+   labelled axis unit and exact values; a percentage difference reads
+   as baseline vs total (100 vs 125); bar counts match the copy; one
+   spatial orientation held across shots (no mirrored diagram, maps
+   north-up); no generic fallback metaphor (snapping box-beam, water
+   waves under land structures, unlabeled scale, empty conference
+   circles, envelope for a voicemail); source credit in the fixed
+   lower-left title-safe corner, clear of geometry and branding.
+3. **Narration-to-Screen Factual & Polarity Sync** — every on-screen
+   figure, date, name and quote equals the claim ledger and the locked
+   narration; every callout is authored copy, never a mid-phrase slice
+   of the narration; negations survive verbatim; negative status
+   (NOT QUALIFIED, MISSING, FAILED TO CLOSE) shows the red cross,
+   positive/verified the gold check; archival evidence appears on its
+   exact spoken line.
+4. **Voiceover Continuity** — one voice from first word to last: same
+   timbre, pace, room and loudness across the part seam and every
+   pickup; no prompt leak, clipped word or tail burst; slash numbers
+   and technical abbreviations spoken in their normalized form.
+5. **Sound Design / Mix** — narration clearly on top at the approved
+   bed ratio; the bed moves through its acts (hook, analytical build,
+   pre-failure tension, low or silent breath under the casualties/
+   closing) with no abrupt level jumps; no cut, chapter or transition
+   sound (slap, shutter, whoosh, impact, riser) and no horn; any
+   effect is subtle and motivated by a visible event.
+6. **Immersion Breakers** — anything that pulls a viewer out: text
+   collisions or cut-off text, unreadable text, wrong-era or
+   contradicting assets, stepped counters, black or empty stretches,
+   crossfade flashes, watermark/credit clutter, a face cut by a plate.
+
+### The audit prompt (sent as its own message after the cold review)
+
+```
+Audit this documentary render against Tier-1 broadcast documentary standards (PBS NOVA, BBC Horizon, HBO). Go through it from start to finish under six pillars: 1 Narrative Pacing, 2 Visual/Diagram Integrity, 3 Narration-to-Screen Factual & Polarity Sync, 4 Voiceover Continuity, 5 Sound Design/Mix, 6 Immersion Breakers. List every defect as one line: severity (P0 = breaks trust or accuracy, must fix before release; P1 = clearly below broadcast standard, fix this round; P2 = polish), timestamp (m:ss or m:ss-m:ss), pillar number, what is on screen or in the sound, and why it falls short. Sort by timestamp. Do not list strengths. If a pillar has no defect, write "pillar N: no defect".
+```
+
+### The output: a P0/P1/P2 timestamped defect list
+
+The audit record (beside the cold-review record of the same render)
+is one list, sorted by timestamp, one defect per line:
+
+```
+P0 | 3:42      | pillar 3 | card "FUNDS TOUCHED" drops the narration's "not" | source: narration cue E38_024
+P1 | 0:51-0:58 | pillar 5 | bed stays at build level under the casualties; no breath
+P2 | 7:10      | pillar 6 | credit text crowds the lower-left plate edge
+```
+
+- **P0** — accuracy, polarity or trust breaks (a wrong figure, a dropped
+  negation, a mirrored diagram, a voice change, a cut/transition sound):
+  blocks the next stage; fixed before any delivery.
+- **P1** — below broadcast standard (pacing holes, a generic metaphor,
+  an unlabelled axis, a level jump): fixed in this sweep.
+- **P2** — polish: fixed when it is cheap, otherwise recorded.
+
+Each line is frame/audio-verified on the file before it enters the
+fix sweep; a line the frames or the sound do not confirm is struck
+with its reason. The 540p audit drives the fix sweep before Render #2;
+the 1080p audit must carry no open P0 or P1 before the Private upload.
+The machine checks behind pillars 2, 3, 4 and 5 run pre-render
+(docs/STAGE_RULES.md broadcast standard); the audit is the
+eyes-and-ears check on the rendered file.
 
 ## What "cold" means
 
@@ -204,8 +288,9 @@ below has been checked on the file itself:
       texture is fine).
 - [ ] **Music audibility:** music is not inaudible in narration gaps, and not off
       the approved bed ratio.
-- [ ] **No sound effects:** no sound effect is present. SFX are removed;
-      narration + music only.
+- [ ] **Sound effects:** no cut, chapter or transition sound (slap,
+      shutter, whoosh, impact, riser) and no horn; any effect present is
+      subtle and motivated by a visible on-screen event (RULES S27).
 - [ ] **Counters:** no counter that steps instead of counting, and no counter that
       vanishes at its final value instead of holding it to be read.
 - [ ] **Documents:** no document that starts unreadably small, and no document cut
@@ -237,7 +322,7 @@ acting on it:
   eyes govern.
 - **Settled owner decisions outrank reviewer suggestions.** A suggestion that
   contradicts a settled ruling is rejected on that basis — for example a reviewer
-  asking for banned SFX, or for dropping the word-by-word reveal. Do not re-open
+  asking for cut/transition SFX, or for dropping the word-by-word reveal. Do not re-open
   settled questions because a cold reviewer raised them.
 - **A failed route is reported, never silently skipped.** If a route cannot run
   (login expired, provider error, budget exhausted), the delivery report names

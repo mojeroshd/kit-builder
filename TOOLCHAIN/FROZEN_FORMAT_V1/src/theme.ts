@@ -5,6 +5,14 @@ export const INK = '#f2ece1';
 export const MUTED = '#b8b0a0';
 export const CHARCOAL = '#14161a';
 export const PLATE_BG = 'rgba(12,13,16,0.88)';
+// Status-mark polarity (broadcast standard, owner 2026-12-31): the
+// palette above is unchanged; these colour only the check/cross
+// status marks. Positive/verified items keep the channel GOLD; a
+// violation, omission or missing item gets the warm stamp red.
+export const STAMP_RED = '#b3473a';
+export const POLARITY_COLOR: Record<string, string> = {
+  positive: GOLD, negative: STAMP_RED, neutral: GOLD,
+};
 // Frosted text-backing plate (format v1.7, pilot iteration -07; owner
 // approved the treatment 2026-11-22): translucent warm-dark tint with
 // the background blurred beneath it (PlateEl applies backdrop-filter),

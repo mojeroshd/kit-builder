@@ -98,6 +98,16 @@ export const ICONS = {
     'M20 70 L28 70', 'M40 70 L48 70', 'M60 70 L68 70',
     'M80 14 C80 8 86 6 90 4',
   ],
+  // Status marks (broadcast standard, owner 2026-12-31): a check for
+  // a positive/verified item, a cross for a violation, omission,
+  // disqualification or missing item. Their colour follows the
+  // node's polarity (theme POLARITY_COLOR).
+  check: [
+    'M14 52 L40 78 L88 22',
+  ],
+  cross: [
+    'M20 20 L80 80', 'M80 20 L20 80',
+  ],
 };
 export const ICON_NAMES = Object.keys(ICONS);
 

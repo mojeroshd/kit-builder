@@ -207,5 +207,39 @@ class RateParity(unittest.TestCase):
                                      '--out', str(td / 'in.wav')]), 2)
 
 
+class VoiceLockAndChain(unittest.TestCase):
+    """Broadcast standard (owner 2026-12-31): one locked voice
+    session, one VO chain over the whole voiceover."""
+    SEG = {'status': 'DISPATCH', 'model': 'm', 'voice': 'Charon',
+           'style': 'Investigative, conversational'}
+
+    def test_same_voice_passes(self):
+        r = H.voice_lock([dict(self.SEG, part=1), dict(self.SEG, part=2)])
+        self.assertEqual(r['verdict'], 'PASS')
+
+    def test_other_voice_or_model_fails(self):
+        for k, v in (('voice', 'Puck'), ('model', 'other'),
+                     ('style', 'Urgent'), ('settings', {'speed': 1.1})):
+            r = H.voice_lock([dict(self.SEG, part=1),
+                              dict(self.SEG, part=2, **{k: v})])
+            self.assertEqual(r['verdict'], 'FAIL', k)
+
+    def test_lock_cli_exit_code(self):
+        with tempfile.TemporaryDirectory() as td:
+            j = Path(td) / 'j.jsonl'
+            j.write_text(json.dumps(dict(self.SEG, part=1)) + '\n'
+                         + json.dumps(dict(self.SEG, part=2, voice='Kore'))
+                         + '\n')
+            self.assertEqual(H.main(['lock', '--journal', str(j)]), 1)
+
+    def test_vo_chain_record_rules(self):
+        good = {'scope': 'whole_vo', 'chain_id': H.VO_CHAIN_ID,
+                'loudness_target_lufs': H.VO_LOUDNESS_TARGET_LUFS}
+        self.assertEqual(H.vo_chain_problems(good), [])
+        self.assertTrue(H.vo_chain_problems(dict(good, scope='segment')))
+        self.assertTrue(H.vo_chain_problems(dict(good, chain_id='x')))
+        self.assertTrue(H.vo_chain_problems(None))
+
+
 if __name__ == '__main__':
     unittest.main()

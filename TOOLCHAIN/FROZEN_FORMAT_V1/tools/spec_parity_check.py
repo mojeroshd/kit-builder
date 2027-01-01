@@ -124,6 +124,10 @@ _DATA_SUBTREES = {
     "camera_path": "scene-as-event keyed camera path",
     "faces": "declared face boxes guarding event elements",
     "words": "narration word beats for event timing",
+    "excerpt": "QuoteCard document-excerpt geometry (crop, "
+               "highlight, aspect; owner 2026-12-31, E38 delta) — "
+               "layout's excerptGeometry places the scan crop, "
+               "geometry not text",
 }
 _DATA_SCALARS = {
     "band_none": "declaration, not a visual prop "
@@ -141,6 +145,9 @@ _DATA_SCALARS = {
                  "(w/h) the DocPage layout requires",
     "pathWindow": "MapShot route draw window (reveal/out "
                   "timing for props.path)",
+    "scan_chip": "the S23 scan-chip switch (boolean) — layout "
+                 "draws the scan small as provenance, not text; "
+                 "retired from Episode 38 for props.excerpt",
 }
 
 # Elements the layout emits from format constants rather

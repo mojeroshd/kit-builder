@@ -345,6 +345,13 @@ SUPERSEDED_PHRASES = (
     'the ChatGPT web route is required', 'up to two synthesis requests',
     'at most five synthesis requests', 'Bodoni Moda',
     'tie sparse varied sound effects', 'SFX varied, sparse',
+    # Owner 2026-12-31 (RULES S27 broadcast standard): the blanket
+    # no-SFX wording is replaced by the subtle-motivated-SFX spec.
+    'no sound effects of any kind', 'all sound effects removed 2026-11-21',
+    # Owner 2026-12-31 (E38 delta, RULES S23 amendment): the small
+    # provenance-chip wording is replaced by the readable excerpt.
+    'small provenance chip beside its citation',
+    'small scan chip (QuoteCard',
     # Owner 2026-12-30 (RULES S23 document quote format): the
     # scan-highlight and no-retype-text wordings are replaced.
     'highlighted on the original scan',

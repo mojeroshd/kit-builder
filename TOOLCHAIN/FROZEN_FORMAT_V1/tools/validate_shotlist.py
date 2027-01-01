@@ -135,8 +135,10 @@ and in-production episodes never re-judged):
     visual events (shot starts + in-shot beats); the opening shot
     is animated and the next event lands before 5.0 s
   * HERO PHOTO QUALITY (check_hero_photo_quality, --assets-dir):
-    PhotoCard/PhotoFull files >=1200 px wide, >=32 populated gray
-    levels, >=15% midtones
+    PhotoCard/PhotoFull files (and every other raster photo the
+    visual allowlist types as a photo) >=1200 px wide, >=540 px
+    tall, >=32 populated gray levels, >=15% midtones; one finding
+    per bad photo — the only photo-quality rule
   * PHOTO CAP 40% of non-EndCard shots (55% for Episodes 34-37);
     the director pass's asset-backed runtime >=55% floor retired
 
@@ -2230,28 +2232,14 @@ def check_cinematic_floor(v, shots, ep_num):
 # never re-judged), pre-render, validator-only:
 #   1. every shot template is TYPED: a photo template
 #      (VISUAL_PHOTO_TEMPLATES) or an explicit non-photo component
-#      (VISUAL_NONPHOTO_TEMPLATES); an untyped template is refused.
-#   2. every raster photo — the asset of a PhotoCard / PhotoFull /
-#      PhotoSplit, or a raster bound as a photo background to any
-#      other template — is high resolution (>= VISUAL_PHOTO_MIN_W x
-#      VISUAL_PHOTO_MIN_H px) and continuous-tone: >=
-#      VISUAL_MIN_GREY_LEVELS distinct luminance levels AND >=
-#      VISUAL_MIN_MIDTONE_SHARE of pixels with luminance in
-#      [VISUAL_MIDTONE_LO, VISUAL_MIDTONE_HI]. This blocks 1-bit /
-#      xeroxed PDF photo scans by construction.
-#      Exempt from the continuous-tone check ONLY: explicit
-#      non-photo components — DocPage (archival text highlights),
-#      MapShot, EndCard, asset-less structured graphics (charts,
-#      NumberCard, KineticStatement, QuoteCard), an .svg vector
-#      asset, or, on a non-photo template, a pool entry typed
-#      visual_type diagram/chart/vector/document/map.
-#   3. opening pacing: over 0:00-1:30 the average shot duration
-#      (window seconds / shots overlapping the window) is <=
-#      VISUAL_OPENING_MAX_AVG_S and at least one non-photo
-#      (diagram / data / quote / document) shot appears.
-# Photos are measured on disk: no --assets-dir, or a missing /
-# file is INCOMPLETE (never a pass); an undecodable file is
-# owned by the asset checks.
+#      (VISUAL_NONPHOTO_TEMPLATES); an untyped template is refused;
+#      a photo template must bind a raster.
+#   2. the opening 0:00-1:30 carries at least one non-photo
+#      (diagram / data / quote / document) shot.
+# Deduplicated (owner 2026-12-30): photo resolution / continuous
+# tone and opening pacing are judged ONCE, by the visual spec's
+# unified rules — check_hero_photo_quality (it measures every
+# raster visual_photo_role calls a photo) and check_visual_pacing.
 VISUAL_ALLOWLIST_FROM_EPISODE = 38
 VISUAL_PHOTO_TEMPLATES = frozenset({"PhotoCard", "PhotoFull",
                                     "PhotoSplit"})
@@ -2263,41 +2251,7 @@ VISUAL_ASSET_EXEMPT_TEMPLATES = frozenset({"DocPage", "MapShot",
                                            "EndCard"})
 VISUAL_NONPHOTO_TYPES = frozenset({"diagram", "chart", "vector",
                                    "document", "map"})
-VISUAL_PHOTO_MIN_W = 1000
-VISUAL_PHOTO_MIN_H = 540
-VISUAL_MIN_GREY_LEVELS = 32
-VISUAL_MIDTONE_LO = 30
-VISUAL_MIDTONE_HI = 225
-VISUAL_MIN_MIDTONE_SHARE = 0.15
 VISUAL_OPENING_WINDOW_S = 90.0
-VISUAL_OPENING_MAX_AVG_S = 7.0
-
-
-def photo_clarity_problem(path):
-    """None, or why the raster at `path` is not a high-resolution
-    continuous-tone photograph (visual allowlist rule 2)."""
-    from PIL import Image
-    with Image.open(path) as im:
-        w, h = im.size
-        hist = im.convert("L").histogram()
-    problems = []
-    if w < VISUAL_PHOTO_MIN_W or h < VISUAL_PHOTO_MIN_H:
-        problems.append(f"resolution {w}x{h} is below the "
-                        f"{VISUAL_PHOTO_MIN_W}x{VISUAL_PHOTO_MIN_H} "
-                        f"minimum")
-    total = float(sum(hist)) or 1.0
-    levels = sum(1 for n in hist if n)
-    mid = sum(hist[VISUAL_MIDTONE_LO:VISUAL_MIDTONE_HI + 1]) / total
-    if levels < VISUAL_MIN_GREY_LEVELS \
-            or mid < VISUAL_MIN_MIDTONE_SHARE:
-        problems.append(
-            f"not continuous-tone: {levels} distinct grey level(s) "
-            f"(need >= {VISUAL_MIN_GREY_LEVELS}) and {mid:.1%} "
-            f"midtone pixels (luminance {VISUAL_MIDTONE_LO}-"
-            f"{VISUAL_MIDTONE_HI}; need >= "
-            f"{VISUAL_MIN_MIDTONE_SHARE:.0%}) — the continuous-tone "
-            f"requirement refuses 1-bit / binarized / xeroxed scans")
-    return "; ".join(problems) or None
 
 
 def _allowlist_asset(shot, pool_assets):
@@ -2313,8 +2267,9 @@ def _allowlist_asset(shot, pool_assets):
 
 
 def visual_photo_role(shot, pool_assets=None):
-    """'photo' when the shot's bound raster must pass the
-    continuous-tone photo check, else None (explicit non-photo)."""
+    """'photo' when the shot's bound raster must pass the hero
+    photo check (check_hero_photo_quality), else None (explicit
+    non-photo)."""
     pool_assets = pool_assets if isinstance(pool_assets, dict) else {}
     tpl = shot.get("template")
     name, entry = _allowlist_asset(shot, pool_assets)
@@ -2325,7 +2280,8 @@ def visual_photo_role(shot, pool_assets=None):
     # A QuoteCard scan chip (RULES S23 document quote format) shows
     # its document scan small as provenance, never as a photo.
     if tpl == "QuoteCard" and isinstance(shot.get("props"), dict) \
-            and shot["props"].get("scan_chip") is True:
+            and (shot["props"].get("scan_chip") is True
+                 or isinstance(shot["props"].get("excerpt"), dict)):
         return None
     if tpl not in VISUAL_PHOTO_TEMPLATES and str(
             entry.get("visual_type") or "").strip().lower() \
@@ -2334,8 +2290,7 @@ def visual_photo_role(shot, pool_assets=None):
     return "photo"
 
 
-def check_visual_allowlist(v, shots, ep_num, pool_assets=None,
-                           assets_dir=None):
+def check_visual_allowlist(v, shots, ep_num, pool_assets=None):
     if ep_num is None or ep_num < VISUAL_ALLOWLIST_FROM_EPISODE:
         return
     era = (f"visual allowlist (owner 2026-12-30, from episode "
@@ -2345,7 +2300,8 @@ def check_visual_allowlist(v, shots, ep_num, pool_assets=None,
     cid_type = 'validator.template_contracts'
     cid_photo = 'validator.asset_binding_audit'
 
-    # 1. every template typed photo / non-photo
+    # 1. every template typed photo / non-photo; a photo template
+    #    binds a raster (its quality is check_hero_photo_quality's)
     for s in seq:
         tpl = s.get("template")
         if tpl not in VISUAL_PHOTO_TEMPLATES \
@@ -2354,70 +2310,27 @@ def check_visual_allowlist(v, shots, ep_num, pool_assets=None,
                   f"not typed as a photo or an explicit non-photo "
                   f"component — only allowlisted templates render",
                   check_id=cid_type)
+        elif tpl in VISUAL_PHOTO_TEMPLATES \
+                and not _allowlist_asset(s, pool_assets)[0]:
+            v.add(f"{s.get('shot_id')}: {era}: {tpl} binds no raster "
+                  f"photo", check_id=cid_photo)
 
-    # 2. photos: resolution + continuous tone, measured on disk
-    judged = {}
-    for s in seq:
-        sid = s.get("shot_id")
-        tpl = s.get("template")
-        name, _entry = _allowlist_asset(s, pool_assets)
-        if tpl in VISUAL_PHOTO_TEMPLATES and not name:
-            v.add(f"{sid}: {era}: {tpl} binds no raster photo",
-                  check_id=cid_photo)
-            continue
-        if visual_photo_role(s, pool_assets) != "photo":
-            continue
-        if not assets_dir:
-            v.add_incomplete(
-                f"{sid}: {era}: {name} unmeasured — no --assets-dir; "
-                f"photo clarity is never assumed", check_id=cid_photo)
-            continue
-        if name not in judged:
-            f = Path(assets_dir) / name
-            if not f.is_file():
-                judged[name] = ("missing", None)
-            else:
-                try:
-                    judged[name] = ("ok", photo_clarity_problem(f))
-                except Exception:  # undecodable: the asset checks
-                    judged[name] = ("ok", None)  # own it
-        state, why = judged[name]
-        if state == "missing":
-            v.add_incomplete(f"{sid}: {era}: {name} not found under "
-                             f"--assets-dir; photo clarity unmeasured",
-                             check_id=cid_photo)
-        elif why:
-            v.add(f"{sid}: {era}: {tpl} photo {name}: {why} — "
-                  f"re-source a high-resolution continuous-tone "
-                  f"photograph, or use an explicit non-photo "
-                  f"component (QuoteCard scan chip / chart / diagram)",
-                  check_id=cid_photo)
-
-    # 3. opening 90 s pacing
+    # 2. the opening 0:00-1:30 carries a non-photo shot (its pacing
+    #    is check_visual_pacing's)
     win = VISUAL_OPENING_WINDOW_S
-    opening = []
-    for s in seq:
-        st, en = s.get("start"), s.get("end")
-        if not all(isinstance(x, (int, float))
-                   and not isinstance(x, bool) for x in (st, en)):
-            continue
-        if st < win and en > st:
-            opening.append((s, st, min(en, win)))
-    if opening:
-        covered = sum(en - st for _s, st, en in opening)
-        avg = covered / len(opening)
-        if avg > VISUAL_OPENING_MAX_AVG_S + 1e-9:
-            v.add(f"{era}: opening 0:00-1:30 averages {avg:.2f}s per "
-                  f"shot over {len(opening)} shot(s) — cap "
-                  f"{VISUAL_OPENING_MAX_AVG_S:.1f}s; cut the opening "
-                  f"faster", check_id=cid_type)
-        nonphoto = [s.get("shot_id") for s, _a, _b in opening
-                    if s.get("template") in VISUAL_NONPHOTO_TEMPLATES
-                    and s.get("template") != "EndCard"]
-        if not nonphoto:
-            v.add(f"{era}: opening 0:00-1:30 has no non-photo "
-                  f"visual (diagram / data / quote / document) shot "
-                  f"— at least 1 is required", check_id=cid_type)
+    opening = [s for s in seq
+               if all(isinstance(s.get(k), (int, float))
+                      and not isinstance(s.get(k), bool)
+                      for k in ("start", "end"))
+               and s["start"] < win and s["end"] > s["start"]]
+    if opening and not any(
+            s.get("template") in VISUAL_NONPHOTO_TEMPLATES
+            and s.get("template") != "EndCard" for s in opening):
+        v.add(f"{era}: opening 0:00-1:30 has no non-photo "
+              f"visual (diagram / data / quote / document) shot "
+              f"— at least 1 is required", check_id=cid_type)
+
+
 # VISUAL SPEC (owner order 2026-12-30; hard from Episode 38 —
 # E37 is the highest episode already in production on its
 # episode branch, so Episodes 1-37 are never re-judged). One
@@ -2436,8 +2349,13 @@ def check_visual_allowlist(v, shots, ep_num, pool_assets=None,
 #      over the whole film, and the opening carries an animated
 #      event (see _visual_event_times / check_visual_pacing).
 #   3. HERO PHOTO QUALITY (check_hero_photo_quality): every
-#      PhotoCard/PhotoFull asset is a continuous-tone photo at
-#      least HERO_PHOTO_MIN_WIDTH wide (needs --assets-dir).
+#      PhotoCard/PhotoFull asset — and every other raster
+#      visual_photo_role calls a photo (PhotoSplit, a raster photo
+#      background) — is a continuous-tone photo at least
+#      HERO_PHOTO_MIN_WIDTH x HERO_PHOTO_MIN_HEIGHT (needs
+#      --assets-dir); one finding per bad photo per shot. The
+#      single photo-quality rule (the visual allowlist's own
+#      1000x540 / 30-225 check was folded in, owner 2026-12-30).
 #   4. PHOTO CAP: PhotoCard/PhotoFull at most
 #      PHOTO_SHARE_CAP_PCT_V2 (40%) of non-EndCard shots —
 #      check_template_diversity (55% stays for Episodes 34-37);
@@ -2448,6 +2366,7 @@ VISUAL_SPEC_FROM_EPISODE = 38
 PACING_MAX_GAP_S = 6.0
 OPENING_EVENT_BEFORE_S = 5.0
 HERO_PHOTO_MIN_WIDTH = 1200
+HERO_PHOTO_MIN_HEIGHT = 540  # the visual allowlist's height floor, folded in
 HERO_PHOTO_MIN_GRAY_LEVELS = 32
 HERO_PHOTO_LEVEL_MIN_SHARE = 0.001   # a level is populated at >=0.1% of pixels
 HERO_PHOTO_MIDTONE_RANGE = (64, 191)  # inclusive, luminance 0..255
@@ -2695,7 +2614,10 @@ def check_document_quote_format(v, shots, ep_num, pool):
         props = s.get("props") if isinstance(s.get("props"), dict) else {}
         entry = _pool_entry(pool, s)
         is_doc = bool(entry and entry.get("content_class") == "document")
-        chip = tpl == "QuoteCard" and props.get("scan_chip") is True
+        chip = tpl == "QuoteCard" and (
+            props.get("scan_chip") is True
+            or (isinstance(props.get("excerpt"), dict)
+                and _delta_active(ep_num)))
         if tpl == "DocPage":
             v.add(f"{sid}: {era}: DocPage shows the scan full-frame — "
                   f"a document is evidence as a QuoteCard with the "
@@ -2731,7 +2653,8 @@ def check_document_quote_format(v, shots, ep_num, pool):
 
 def hero_photo_problems(path):
     """Problems (empty = passes) for one hero archival photo
-    file: width >= HERO_PHOTO_MIN_WIDTH px; at least
+    file: width >= HERO_PHOTO_MIN_WIDTH px and height >=
+    HERO_PHOTO_MIN_HEIGHT px; at least
     HERO_PHOTO_MIN_GRAY_LEVELS populated gray levels, a level
     being one of the 256 luminance values (Pillow 'L') held by
     at least HERO_PHOTO_LEVEL_MIN_SHARE (0.1%) of the pixels;
@@ -2742,7 +2665,7 @@ def hero_photo_problems(path):
     try:
         with Image.open(path) as im:
             im = ImageOps.exif_transpose(im)
-            width = im.width
+            width, height = im.width, im.height
             hist = im.convert("L").histogram()
     except Exception as exc:  # noqa: BLE001 — reported, never passed
         return [f"not a decodable image ({type(exc).__name__})"]
@@ -2750,6 +2673,8 @@ def hero_photo_problems(path):
     total = float(sum(hist)) or 1.0
     if width < HERO_PHOTO_MIN_WIDTH:
         out.append(f"{width} px wide, under {HERO_PHOTO_MIN_WIDTH} px")
+    if height < HERO_PHOTO_MIN_HEIGHT:
+        out.append(f"{height} px tall, under {HERO_PHOTO_MIN_HEIGHT} px")
     levels = sum(1 for c in hist if c / total >= HERO_PHOTO_LEVEL_MIN_SHARE)
     if levels < HERO_PHOTO_MIN_GRAY_LEVELS:
         out.append(f"{levels} populated gray levels (>=0.1% of pixels "
@@ -2764,17 +2689,26 @@ def hero_photo_problems(path):
 
 def check_hero_photo_quality(v, shots, ep_num, pool, assets_dir):
     """From VISUAL_SPEC_FROM_EPISODE, with --assets-dir: every
-    PhotoCard/PhotoFull asset file passes hero_photo_problems;
-    a missing file blocks. Without --assets-dir the file cannot
-    be read and the check does not run (the pool-asset checks'
-    convention)."""
+    PhotoCard/PhotoFull asset file, and every other raster that
+    visual_photo_role calls a photo (PhotoSplit, a raster photo
+    background on a non-photo template), passes
+    hero_photo_problems; a missing file blocks. ONE finding per
+    shot carries all of its photo's problems — this is the single
+    photo-quality rule (owner 2026-12-30 dedupe). Without
+    --assets-dir the file cannot be read and the check does not
+    run (the pool-asset checks' convention)."""
     if ep_num is None or ep_num < VISUAL_SPEC_FROM_EPISODE \
             or not assets_dir:
         return
     cid = 'validator.template_contracts'
+    pool_assets = (pool.get("assets") or {}) \
+        if isinstance(pool, dict) else {}
     seen = {}
     for s in shots or []:
-        if not isinstance(s, dict) or s.get("template") not in PHOTO_TEMPLATES:
+        if not isinstance(s, dict):
+            continue
+        if s.get("template") not in PHOTO_TEMPLATES \
+                and visual_photo_role(s, pool_assets) != "photo":
             continue
         f = (s.get("asset") or {}).get("file") \
             if isinstance(s.get("asset"), dict) else None
@@ -2787,8 +2721,9 @@ def check_hero_photo_quality(v, shots, ep_num, pool, assets_dir):
             p = Path(assets_dir) / f
             seen[f] = (hero_photo_problems(p) if p.is_file()
                        else [f"file not found in --assets-dir"])
-        for prob in seen[f]:
-            v.add(f"{s.get('shot_id')}: hero photo {f!r}: {prob} — "
+        if seen[f]:
+            v.add(f"{s.get('shot_id')}: hero photo {f!r}: "
+                  f"{'; '.join(seen[f])} — "
                   f"hero archival photos must be continuous-tone "
                   f"(owner 2026-12-30, from episode "
                   f"{VISUAL_SPEC_FROM_EPISODE}); find a better scan "
@@ -2866,6 +2801,1057 @@ def check_hero_ledger_stages(v, shots):
 # shotlists, E27 starts its EndCard at 591.12 s while the last
 # word 'owed.' ends at 591.54 s and E28 at 569.29 s against
 # 'camp.' ending 569.67 s — the card covers the final word. From
+# ---- Broadcast standard (owner 2026-12-31), from Episode 38 ----
+# Tier-1 documentary floor (PBS NOVA / BBC Horizon / HBO), written as
+# positive specifications. Every check below judges Episode 38 on
+# (E38 FTX is re-rendered under it; E37 and earlier are sealed and
+# never re-judged):
+#   AUDIO   one locked voice session (voice_hygiene.voice_lock over the
+#           TTS journal), one VO chain record (vo_chain_problems), the
+#           bed in 3-4 acts (music_bed.validate_acts over the
+#           shotlist's music_acts), and only subtle motivated UI/scene
+#           SFX (check_sfx_policy) -- never a cut/transition sound.
+#   COPY    every on-screen callout carries authored structured copy
+#           (check_authored_copy): narration is never sliced mid-phrase
+#           into a callout; polarity and negations follow the copy and
+#           its source line (check_copy_polarity), status icons are a
+#           gold check for positive and a red cross for negative.
+#   CHARTS  comparison charts state their axis unit and plot quantities
+#           (a +25% overestimate is 100 vs 125, never a 25 bar), an
+#           item count in the copy equals the bars drawn
+#           (check_chart_scale); one spatial orientation per episode
+#           (check_spatial_lock); no generic fallback metaphors
+#           (check_generic_metaphors); 2-3 HeroObject hero diagrams
+#           plus archival evidence timed to its spoken word
+#           (check_hero_anchor).
+BROADCAST_STANDARD_FROM_EPISODE = 38
+
+CALLOUT_KEYS = ("card", "caption", "label", "statement", "quote",
+                "title", "status")
+COPY_ROLES = frozenset({"headline", "status", "label", "caption",
+                        "quote", "question", "kicker"})
+COPY_POLARITIES = frozenset({"positive", "negative", "neutral"})
+#: Words that make on-screen copy read negative (a red stamp must
+#: carry one; positive copy carries none).
+NEGATIVE_MARKERS = frozenset({
+    "not", "no", "never", "none", "cannot", "nor", "neither",
+    "nothing", "nowhere", "nobody", "missing", "failed", "fail",
+    "fails", "failure", "disqualified", "unqualified", "violation",
+    "violations", "violated", "omitted", "omission", "unpaid",
+    "denied", "rejected", "without", "invalid", "unverified", "false"})
+POLARITY_ICONS = {"positive": "check", "negative": "cross"}
+NARRATION_SLICE_MIN_TOKENS = 3
+_COPY_EDGE = "\"'“”‘’()[]{}«»"
+
+
+def _bs_active(ep_num):
+    return ep_num is not None and ep_num >= BROADCAST_STANDARD_FROM_EPISODE
+
+
+def _copy_tokens(text):
+    out = []
+    for raw in str(text or "").split():
+        t = raw.strip(_COPY_EDGE).rstrip(".,;:!?…").strip(_COPY_EDGE)
+        t = t.replace("’", "'").lower()
+        if t:
+            out.append(t)
+    return out
+
+
+def _has_negative(tokens):
+    return any(t in NEGATIVE_MARKERS or t.endswith("n't") for t in tokens)
+
+
+def _callouts(shot):
+    """[(key, obj, text)] for every on-screen callout object."""
+    props = shot.get("props") or {}
+    out = []
+    for key in CALLOUT_KEYS:
+        obj = props.get(key)
+        if not isinstance(obj, dict):
+            continue
+        if key == "card":
+            text = " ".join(str(obj[k]) for k in ("title", "subline")
+                            if isinstance(obj.get(k), str))
+        else:
+            text = obj.get("text") if isinstance(obj.get("text"), str) \
+                else ""
+        if text.strip():
+            out.append((key, obj, text))
+    return out
+
+
+def _cue_raw_tokens(shot, cues):
+    toks = []
+    for cid in _shot_cue_ids(shot):
+        c = (cues or {}).get(cid) or {}
+        toks += str(c.get("text") or "").split()
+    return toks
+
+
+def _clause_edge(tok):
+    core = tok.strip(_COPY_EDGE)
+    return core in ("—", "–", "--") or bool(
+        _re.search(r"[.!?…,;:—–]['\"”’)\]]*$", tok))
+
+
+def narration_slice(text, raw_tokens):
+    """(start, end) of a mid-phrase narration slice the callout text
+    reproduces, or None. A callout that repeats a whole clause or
+    sentence of the narration is not a slice."""
+    want = _copy_tokens(text)
+    if len(want) < NARRATION_SLICE_MIN_TOKENS:
+        return None
+    norm = [(_copy_tokens(t) or [""])[0] for t in raw_tokens]
+    n = len(want)
+    for j in range(0, len(norm) - n + 1):
+        if norm[j:j + n] != want:
+            continue
+        starts = j == 0 or _clause_edge(raw_tokens[j - 1])
+        ends = (j + n == len(norm)) or _clause_edge(raw_tokens[j + n - 1]) \
+            or raw_tokens[j + n].strip(_COPY_EDGE) in ("—", "–", "--")
+        if not (starts and ends):
+            return (j, j + n)
+    return None
+
+
+def check_authored_copy(v, shots, ep_num, cues=None):
+    """From BROADCAST_STANDARD_FROM_EPISODE: every callout object
+    (card, caption, label, statement, quote, title, status) carries
+    its authored structured copy record `copy` {role, polarity,
+    source_line?}; narration is never sliced mid-phrase into a
+    callout; a quote is a verbatim line of its cited document."""
+    if not _bs_active(ep_num):
+        return
+    for s in shots:
+        sid = s.get("shot_id")
+        props = s.get("props") or {}
+        raw = _cue_raw_tokens(s, cues)
+        for key, obj, text in _callouts(s):
+            copy = obj.get("copy")
+            if not isinstance(copy, dict):
+                v.add(f"{sid}: callout props.{key} {text!r} carries no "
+                      f"authored copy -- author it in the shotlist as "
+                      f"props.{key}.copy {{role, polarity, source_line}} "
+                      f"(broadcast standard, from Episode "
+                      f"{BROADCAST_STANDARD_FROM_EPISODE})")
+                continue
+            role, pol = copy.get("role"), copy.get("polarity")
+            if role not in COPY_ROLES:
+                v.add(f"{sid}: props.{key}.copy role {role!r} is not one "
+                      f"of {sorted(COPY_ROLES)}")
+            if pol not in COPY_POLARITIES:
+                v.add(f"{sid}: props.{key}.copy polarity {pol!r} is not "
+                      f"one of {sorted(COPY_POLARITIES)}")
+            src = copy.get("source_line")
+            if src is not None and (not isinstance(src, str)
+                                    or not src.strip()):
+                v.add(f"{sid}: props.{key}.copy source_line must be the "
+                      f"verbatim line the copy restates")
+                src = None
+            if role == "quote":
+                doc = bool(props.get("scan_chip") or props.get("excerpt")
+                           or obj.get("claim")
+                           or s.get("asset") or s.get("asset_id"))
+                if not src:
+                    v.add(f"{sid}: quote copy {text!r} names no "
+                          f"source_line -- a quote is a verbatim line "
+                          f"of its cited document")
+                elif " ".join(_copy_tokens(text)) not in \
+                        " ".join(_copy_tokens(src)):
+                    v.add(f"{sid}: quote copy {text!r} is not verbatim "
+                          f"in its source_line {src!r}")
+                if not doc:
+                    v.add(f"{sid}: quote copy {text!r} cites no document "
+                          f"(scan_chip, claim or asset)")
+                continue
+            hit = narration_slice(text, raw)
+            if hit is not None:
+                v.add(f"{sid}: callout props.{key} {text!r} is narration "
+                      f"sliced mid-phrase ({' '.join(raw[hit[0]:hit[1]])!r})"
+                      f" -- on-screen copy is authored: a concise "
+                      f"headline/status/label, or a whole spoken clause")
+
+
+def _negations_of(tokens):
+    return [t for t in tokens
+            if t in _NEGATIONS or t.endswith("n't")]
+
+
+def check_copy_polarity(v, shots, ep_num):
+    """From BROADCAST_STANDARD_FROM_EPISODE: polarity follows the
+    copy. Negative copy (violations, omissions, disqualifications,
+    missing items) carries a negative word and a red cross; positive
+    copy carries none and a gold check; every negation of the source
+    line is preserved verbatim in the copy."""
+    if not _bs_active(ep_num):
+        return
+    for s in shots:
+        sid = s.get("shot_id")
+        for key, obj, text in _callouts(s):
+            copy = obj.get("copy")
+            if not isinstance(copy, dict):
+                continue
+            toks = _copy_tokens(text)
+            neg = _has_negative(toks)
+            pol = copy.get("polarity")
+            if pol == "negative" and not neg:
+                v.add(f"{sid}: props.{key} {text!r} is declared negative "
+                      f"but carries no negative word (NOT, MISSING, "
+                      f"FAILED...) -- polarity mismatch")
+            if pol == "positive" and neg:
+                v.add(f"{sid}: props.{key} {text!r} is declared positive "
+                      f"but reads negative -- polarity mismatch")
+            src = copy.get("source_line")
+            if isinstance(src, str):
+                for ng in _negations_of(_copy_tokens(src)):
+                    need = {ng}
+                    if ng.endswith("n't"):
+                        need |= {"not"}
+                    if not need & set(toks):
+                        v.add(f"{sid}: props.{key} {text!r} drops the "
+                              f"negation {ng!r} of its source line "
+                              f"{src!r} -- negations are preserved "
+                              f"verbatim")
+        dg = (s.get("props") or {}).get("diagram")
+        nodes = dg.get("nodes") if isinstance(dg, dict) else None
+        for i, nd in enumerate(nodes or []):
+            if not isinstance(nd, dict):
+                continue
+            pol, icon = nd.get("polarity"), nd.get("icon")
+            if pol is None and icon not in ("check", "cross"):
+                continue
+            words = _copy_tokens(f"{nd.get('text', '')} {nd.get('sub', '')}")
+            neg = _has_negative(words)
+            if pol is not None and pol not in COPY_POLARITIES:
+                v.add(f"{sid}: diagram node {i} polarity {pol!r} is not "
+                      f"one of {sorted(COPY_POLARITIES)}")
+                continue
+            want = POLARITY_ICONS.get(pol)
+            if want and icon != want:
+                v.add(f"{sid}: diagram node {i} is {pol} but its icon is "
+                      f"{icon!r} -- {pol} status carries the {want} mark")
+            if icon == "check" and neg:
+                v.add(f"{sid}: diagram node {i} {nd.get('text')!r} reads "
+                      f"negative under a check mark -- polarity mismatch")
+            if icon == "cross" and not neg:
+                v.add(f"{sid}: diagram node {i} {nd.get('text')!r} carries "
+                      f"a red cross but no negative word -- stamp it "
+                      f"(NOT QUALIFIED, MISSING, FAILED TO CLOSE)")
+            if pol == "negative" and not neg:
+                v.add(f"{sid}: diagram node {i} is negative but its text "
+                      f"carries no negative word")
+
+
+# --- charts ---
+_SIGNED_PCT = _re.compile(r"^\s*[+\-−]\s*\d[\d,.]*\s*%\s*$")
+_DELTA_LABEL = _re.compile(
+    r"\b(over|under)[- ]?estimate[sd]?\b|\boverrun\b|\bpremium\b",
+    _re.I)
+_COUNT_NUMWORDS = {"two": 2, "three": 3, "four": 4, "five": 5,
+                   "six": 6, "seven": 7, "eight": 8, "nine": 9,
+                   "ten": 10, "eleven": 11, "twelve": 12}
+_COUNT_EXEMPT_NOUNS = {
+    "years", "months", "days", "weeks", "hours", "minutes", "seconds",
+    "percent", "points", "times", "millions", "billions", "thousands",
+    "trillions", "dollars", "cents", "shares", "cases", "counts"}
+_COUNT_RE = _re.compile(r"\b(\d{1,2}|" + "|".join(_COUNT_NUMWORDS)
+                        + r")\s+([A-Za-z]+S)\b", _re.I)
+DELTA_EXEMPT_TEMPLATES = frozenset({"WaterfallChart", "WaterfallChart2"})
+UNIT_SEP = _re.compile(r"·\s*\S")
+
+
+def _bar_items(shot):
+    """(kind, items) of a comparison drawn as bars/areas, or None."""
+    props = shot.get("props") or {}
+    cmp_ = props.get("compare")
+    if isinstance(cmp_, dict) and isinstance(cmp_.get("items"), list):
+        return "compare", [i for i in cmp_["items"] if isinstance(i, dict)]
+    ch = props.get("chart")
+    if shot.get("template") == "AreaCompare" and isinstance(ch, dict):
+        return "area", [x for x in (ch.get("before"), ch.get("after"))
+                        if isinstance(x, dict)]
+    if shot.get("template") in ("BarChart",) and isinstance(ch, dict):
+        return "bars", [b for b in ch.get("bars") or [] if isinstance(b, dict)]
+    return None
+
+
+def _item_text(it):
+    for k in ("text", "valueText"):
+        if isinstance(it.get(k), str):
+            return it[k]
+    return ""
+
+
+def _copy_texts(shot):
+    props = shot.get("props") or {}
+    out = []
+    cmp_ = props.get("compare")
+    if isinstance(cmp_, dict) and isinstance(cmp_.get("title"), str):
+        out.append(cmp_["title"])
+    for key in ("title", "caption"):
+        o = props.get(key)
+        if isinstance(o, dict) and isinstance(o.get("text"), str):
+            out.append(o["text"])
+    return out
+
+
+def check_chart_scale(v, shots, ep_num):
+    """From BROADCAST_STANDARD_FROM_EPISODE: a comparison chart plots
+    true quantities on a zero-based scale with its axis unit stated
+    ('<QUANTITY> · <UNIT>' in its title or source line) and exact
+    values on every bar; a percentage difference is plotted as the
+    baseline and the compared total (+25% overestimate = 100 vs 125);
+    an item count stated in the chart copy equals the bars drawn."""
+    if not _bs_active(ep_num):
+        return
+    for s in shots:
+        sid = s.get("shot_id")
+        got = _bar_items(s)
+        props = s.get("props") or {}
+        if got is not None:
+            kind, items = got
+            unit_src = _copy_texts(s) + [props.get("source") or ""]
+            if not any(UNIT_SEP.search(str(t)) for t in unit_src):
+                v.add(f"{sid}: comparison chart states no axis unit -- "
+                      f"label the axis as '<QUANTITY> · <UNIT>' in its "
+                      f"title or source line")
+            for i, it in enumerate(items):
+                txt = _item_text(it)
+                if not txt or not isinstance(it.get("value"),
+                                             (int, float)):
+                    v.add(f"{sid}: bar {i} carries no exact value and "
+                          f"value text")
+            for t in _copy_texts(s):
+                for m in _COUNT_RE.finditer(t):
+                    if m.group(2).lower() in _COUNT_EXEMPT_NOUNS:
+                        continue
+                    raw = m.group(1).lower()
+                    n = int(raw) if raw.isdigit() else _COUNT_NUMWORDS.get(raw)
+                    if n is not None and n != len(items):
+                        v.add(f"{sid}: chart copy {t!r} counts {n} "
+                              f"{m.group(2).lower()} but {len(items)} "
+                              f"bars are drawn -- the stated count "
+                              f"equals the bars")
+        if s.get("template") in DELTA_EXEMPT_TEMPLATES:
+            continue
+        for blob in (props.get("chart"), props.get("compare")):
+            for node in _walk_dicts(blob):
+                if not isinstance(node.get("value"), (int, float)):
+                    continue
+                txt = _item_text(node)
+                lab = str(node.get("label") or "")
+                if _SIGNED_PCT.match(txt) or (
+                        _DELTA_LABEL.search(lab) and txt.strip()
+                        .endswith("%") and node["value"] < 100):
+                    v.add(f"{sid}: {lab or 'a bar'} plots the difference "
+                          f"{txt!r} as a quantity -- plot the baseline "
+                          f"and the compared total (a +25% overestimate "
+                          f"is 100 vs 125)")
+
+
+def _walk_dicts(node):
+    if isinstance(node, dict):
+        yield node
+        for val in node.values():
+            yield from _walk_dicts(val)
+    elif isinstance(node, list):
+        for val in node:
+            yield from _walk_dicts(val)
+
+
+# --- spatial lock ---
+MIRROR_KEYS = frozenset({"mirror", "flip", "flipX", "flip_x", "flipY",
+                         "flip_y", "mirrored"})
+
+
+def _ordered_actors(shot):
+    props = shot.get("props") or {}
+    ch = props.get("chart")
+    if shot.get("template") == "HeroObject" and isinstance(ch, dict):
+        acc = ch.get("accounts") or ch.get("actors") or []
+        return [str(a.get("label")).strip().upper() for a in acc
+                if isinstance(a, dict) and a.get("label")]
+    dg = props.get("diagram")
+    if isinstance(dg, dict) and dg.get("layout") in (None, "chain"):
+        return [str(n.get("text")).strip().upper()
+                for n in dg.get("nodes") or []
+                if isinstance(n, dict) and n.get("text")]
+    return []
+
+
+def check_spatial_lock(v, shotlist, shots, ep_num):
+    """From BROADCAST_STANDARD_FROM_EPISODE: the episode declares its
+    spatial orientation once (`spatial_lock` {order: [actors left to
+    right], map: 'north_up'}) and every diagram keeps it: named
+    parties keep their left-right order in every shot, no shot
+    mirrors or flips, maps stay north-up."""
+    if not _bs_active(ep_num):
+        return
+    lock = (shotlist or {}).get("spatial_lock")
+    orders = [(s.get("shot_id"), _ordered_actors(s)) for s in shots]
+    orders = [(sid, o) for sid, o in orders if len(o) >= 2]
+    if orders and not isinstance(lock, dict):
+        v.add("shotlist declares no spatial_lock -- declare the "
+              "episode's orientation once ({order: [actors left to "
+              "right], map: 'north_up'}) so no diagram mirrors between "
+              "shots")
+    lock_order = [str(x).strip().upper() for x in
+                  ((lock or {}).get("order") or [])] \
+        if isinstance(lock, dict) else []
+    rank = {name: i for i, name in enumerate(lock_order)}
+    seen = {}
+    for sid, order in orders:
+        pos = {name: i for i, name in enumerate(order)}
+        listed = [n for n in order if n in rank]
+        if [rank[n] for n in listed] != sorted(rank[n] for n in listed):
+            v.add(f"{sid}: actors {listed} break the episode spatial_lock "
+                  f"order {lock_order} -- the diagram is mirrored")
+        for a in order:
+            for b in order:
+                if pos[a] < pos[b]:
+                    prev = seen.get((b, a))
+                    if prev:
+                        v.add(f"{sid}: {a} sits left of {b}, but {prev} "
+                              f"put {b} left of {a} -- one orientation "
+                              f"per episode, no mirrored diagrams")
+                    seen.setdefault((a, b), sid)
+    for s in shots:
+        sid = s.get("shot_id")
+        for node in _walk_dicts(s.get("props") or {}):
+            for k in MIRROR_KEYS & set(node):
+                if node[k]:
+                    v.add(f"{sid}: {k} is set -- shots keep the episode "
+                          f"orientation and never mirror")
+        if s.get("template") == "MapShot" and isinstance(lock, dict) \
+                and lock.get("map", "north_up") == "north_up":
+            p = s.get("props") or {}
+            for k in ("rotation", "bearing", "rotate"):
+                if p.get(k) not in (None, 0, 0.0):
+                    v.add(f"{sid}: map {k} {p.get(k)!r} -- maps stay "
+                          f"north-up as the spatial_lock declares")
+
+
+# --- generic metaphors ---
+GENERIC_METAPHORS = (
+    (_re.compile(r"hollow\s+box[- ]?beam|box[- ]?beam|snapping\s+beam",
+                 _re.I), "a snapping hollow box-beam"),
+    (_re.compile(r"water\s+waves?|waves?\s+(under|beneath|below)", _re.I),
+     "water waves under land structures"),
+    (_re.compile(r"unlabel+ed\s+scales?|empty\s+scales?|balance\s+scales?",
+                 _re.I), "an unlabeled scale"),
+    (_re.compile(r"conference\s+(table\s+)?circles?|empty\s+circles?|"
+                 r"meeting\s+circles?", _re.I), "empty conference circles"),
+)
+_METAPHOR_FIELDS = ("motif", "metaphor", "visual", "description",
+                    "prompt", "generated_prompt", "purpose")
+_PLACEHOLDER_NODE = _re.compile(
+    r"^(person|people|member|members|executive|exec|official|someone|"
+    r"party|user|\?+|x|a|b|c)$", _re.I)
+_VOICEMAIL = _re.compile(r"voice\s?mail|phone|call(ed|s)?\b", _re.I)
+
+
+def check_generic_metaphors(v, shots, ep_num, pool=None):
+    """From BROADCAST_STANDARD_FROM_EPISODE: every visual is specific
+    to its episode. Refused as generic fallbacks: a snapping hollow
+    box-beam, water waves under land structures, an unlabeled scale,
+    empty conference circles (nodes name the real parties), and an
+    envelope/mail icon for a voicemail or call."""
+    if not _bs_active(ep_num):
+        return
+    entries = {}
+    for a in ((pool or {}).get("assets") or []) if isinstance(pool, dict) \
+            else []:
+        if isinstance(a, dict) and a.get("id"):
+            entries[a["id"]] = a
+    for s in shots:
+        sid = s.get("shot_id")
+        blobs = [s] + [entries.get(s.get("asset_id"), {})]
+        texts = []
+        for b in blobs:
+            for node in _walk_dicts(b):
+                for k in _METAPHOR_FIELDS:
+                    if isinstance(node.get(k), str):
+                        texts.append(node[k])
+        for t in texts:
+            for rx, what in GENERIC_METAPHORS:
+                if rx.search(t):
+                    v.add(f"{sid}: {what} is a generic fallback metaphor "
+                          f"({t[:60]!r}) -- show the episode's own "
+                          f"object, document or diagram")
+        dg = (s.get("props") or {}).get("diagram")
+        for i, nd in enumerate((dg or {}).get("nodes") or []
+                               if isinstance(dg, dict) else []):
+            if not isinstance(nd, dict):
+                continue
+            if _PLACEHOLDER_NODE.match(str(nd.get("text") or "").strip()):
+                v.add(f"{sid}: diagram node {i} {nd.get('text')!r} is a "
+                      f"placeholder -- nodes name the real parties")
+            if nd.get("icon") in ("envelope", "mail") and _VOICEMAIL.search(
+                    f"{nd.get('text', '')} {nd.get('sub', '')}"):
+                v.add(f"{sid}: diagram node {i} draws an envelope for a "
+                      f"voicemail/call -- show the real record")
+
+
+# --- hero anchor + archival evidence ---
+HERO_DIAGRAMS_MIN = 2
+HERO_DIAGRAMS_MAX = 3
+EVIDENCE_TEMPLATES = frozenset({"QuoteCard", "PhotoCard", "PhotoFull",
+                                "PhotoSplit"})
+
+
+def check_hero_anchor(v, shots, ep_num, cues=None):
+    """From BROADCAST_STANDARD_FROM_EPISODE: the episode is anchored on
+    2-3 hero diagrams (distinct HeroObject identities; a staged ledger
+    counts once by its ledger_id) plus real archival evidence, and
+    every document quote is timed to its exact spoken word
+    (quote.sync {cue, word}, the word spoken in that cue)."""
+    if not _bs_active(ep_num):
+        return
+    heroes = set()
+    for s in shots:
+        if s.get("template") != "HeroObject":
+            continue
+        ch = (s.get("props") or {}).get("chart") or {}
+        heroes.add(ch.get("ledger_id") or ch.get("hero_id")
+                   or s.get("shot_id"))
+    if not HERO_DIAGRAMS_MIN <= len(heroes) <= HERO_DIAGRAMS_MAX:
+        v.add(f"episode carries {len(heroes)} hero diagram(s) "
+              f"{sorted(map(str, heroes))} -- anchor it on "
+              f"{HERO_DIAGRAMS_MIN}-{HERO_DIAGRAMS_MAX} accurate "
+              f"HeroObject diagrams (a staged ledger counts once)")
+    evidence = [s for s in shots if s.get("template") in EVIDENCE_TEMPLATES
+                and (s.get("asset") or s.get("asset_id"))]
+    if not evidence:
+        v.add("episode carries no archival evidence shot (a real photo or "
+              "a cited document quote)")
+    for s in shots:
+        if s.get("template") != "QuoteCard":
+            continue
+        sid = s.get("shot_id")
+        q = (s.get("props") or {}).get("quote") or {}
+        sync = q.get("sync") if isinstance(q, dict) else None
+        if not isinstance(sync, dict) or not sync.get("word"):
+            v.add(f"{sid}: the quote is not timed to its spoken line -- "
+                  f"give quote.sync {{cue, word}}")
+            continue
+        cue = (cues or {}).get(sync.get("cue")) if cues else None
+        if cues and cue is None:
+            v.add(f"{sid}: quote.sync cue {sync.get('cue')!r} is not a "
+                  f"cue of this episode")
+        elif cue is not None:
+            spoken = _copy_tokens(cue.get("text"))
+            for w in _copy_tokens(sync["word"]):
+                if w not in spoken:
+                    v.add(f"{sid}: quote.sync word {sync['word']!r} is "
+                          f"not spoken in cue {sync.get('cue')}")
+                    break
+
+
+# --- sound ---
+SFX_KINDS = frozenset({"ui", "scene"})
+SFX_MAX_GAIN_DB = -18.0
+SFX_MAX_PER_SHOT = 1
+SFX_MAX_PER_EPISODE = 8
+SFX_CUT_GUARD_S = 0.25
+BANNED_SFX = _re.compile(
+    r"slap|shutter|whoosh|swoosh|impact|riser|boom|\bhit\b|stinger|horn|"
+    r"braam|transition|chapter|cut\b", _re.I)
+
+
+def check_sfx_policy(v, shots, ep_num):
+    """From BROADCAST_STANDARD_FROM_EPISODE: sound is narration, the
+    act-shaped music bed, and at most a few subtle motivated UI/scene
+    effects. An effect is declared on its shot as sfx [{kind: ui|scene,
+    name, motivated_by, at, gain_db}]: motivated by a visible on-screen
+    event, inside the shot (never on the cut), at least 18 dB under
+    the voice; cut, chapter and transition sounds (slap, shutter,
+    whoosh, impact, riser, horn) are not part of the channel sound."""
+    if not _bs_active(ep_num):
+        return
+    total = 0
+    for s in shots:
+        sid = s.get("shot_id")
+        lst = s.get("sfx")
+        if lst is None:
+            lst = (s.get("props") or {}).get("sfx")
+        if lst is None:
+            continue
+        if not isinstance(lst, list):
+            v.add(f"{sid}: sfx must be a list of declared effects")
+            continue
+        total += len(lst)
+        if len(lst) > SFX_MAX_PER_SHOT:
+            v.add(f"{sid}: {len(lst)} sound effects -- at most "
+                  f"{SFX_MAX_PER_SHOT} subtle effect per shot")
+        dur = float(s.get("duration_s") or 0)
+        for i, fx in enumerate(lst):
+            if not isinstance(fx, dict):
+                v.add(f"{sid}: sfx {i} is not an object")
+                continue
+            words = " ".join(str(fx.get(k) or "") for k in
+                             ("name", "kind", "motivated_by", "file"))
+            if BANNED_SFX.search(words):
+                v.add(f"{sid}: sfx {i} ({words.strip()!r}) is a cut/"
+                      f"transition sound -- the channel carries only "
+                      f"subtle motivated UI/scene effects")
+            if fx.get("kind") not in SFX_KINDS:
+                v.add(f"{sid}: sfx {i} kind {fx.get('kind')!r} is not "
+                      f"ui or scene")
+            if not str(fx.get("motivated_by") or "").strip():
+                v.add(f"{sid}: sfx {i} names no on-screen event it is "
+                      f"motivated by")
+            at = fx.get("at")
+            if not isinstance(at, (int, float)) or at < SFX_CUT_GUARD_S \
+                    or (dur and at > dur - SFX_CUT_GUARD_S):
+                v.add(f"{sid}: sfx {i} at {at!r} sits on a cut -- an "
+                      f"effect lands on its event inside the shot")
+            g = fx.get("gain_db")
+            if not isinstance(g, (int, float)) or g > SFX_MAX_GAIN_DB:
+                v.add(f"{sid}: sfx {i} gain {g!r} dB -- subtle effects "
+                      f"sit at or under {SFX_MAX_GAIN_DB} dB below the "
+                      f"voice")
+    if total > SFX_MAX_PER_EPISODE:
+        v.add(f"episode declares {total} sound effects -- at most "
+              f"{SFX_MAX_PER_EPISODE}, each motivated")
+
+
+def check_music_acts(v, shotlist, shots, ep_num):
+    """From BROADCAST_STANDARD_FROM_EPISODE: the shotlist declares the
+    bed's 3-4 acts (music_acts; grammar: music_bed.validate_acts)."""
+    if not _bs_active(ep_num):
+        return
+    import music_bed as _mb
+    end = max((float(s.get("end") or 0) for s in shots), default=0.0)
+    for p in _mb.validate_acts((shotlist or {}).get("music_acts"), end):
+        v.add("music_acts: " + p)
+
+
+def _voice_hygiene():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]
+                           / "SYSTEM" / "scripts" / "python"))
+    import voice_hygiene as _vh
+    return _vh
+
+
+def check_voice_continuity(v, ep_num, voice_rows, vo_chain_record,
+                           vo_chain_seen=True):
+    """From BROADCAST_STANDARD_FROM_EPISODE: one locked voice session
+    over every TTS segment, and the one VO chain record."""
+    if not _bs_active(ep_num):
+        return
+    vh = _voice_hygiene()
+    lock = vh.voice_lock(voice_rows or [])
+    for p in lock["problems"]:
+        v.add("voice lock: " + p)
+    for p in vh.vo_chain_problems(vo_chain_record if vo_chain_seen
+                                  else None):
+        v.add("VO chain: " + p + " (packet build/vo-chain.json)")
+
+
+# ---- E38 delta (owner 2026-12-31), from Episode 38 ----
+# Seven review findings on the E38 render, written as checks that
+# judge Episode 38 on (E37 and earlier are sealed, never re-judged;
+# same era key as the broadcast standard above):
+#   1 TICKS     an axis unit is a currency prefix and/or a scale/%
+#               suffix (check_tick_units); layout prints ticks as
+#               $2B / $1.5B / 200% (format.mjs formatTick).
+#   2 SLOPE     a slope chart shows real change over time: time
+#               endpoints in order, never flat (check_slope_change).
+#   3 BARS      no duplicate or synonymous bars (check_duplicate_bars,
+#               BAR_SYNONYMS).
+#   4 CENTRING  a single waffle/bar chart is centred in the 16:9 frame
+#               (layout.mjs unitGridGroupX; tested by the delta suite).
+#   5 COPY      no double qualifiers, dangling labels, keyword-chunk
+#               boxes or spelled-out numeral subtitles
+#               (check_copy_hygiene).
+#   6 ARCHIVAL  one archival photo at most ARCHIVAL_MAX_USES times per
+#               episode, each use synced to its spoken line
+#               (check_archival_reuse).
+#   7 EXCERPT   a document QuoteCard shows a readable highlighted
+#               excerpt (props.excerpt), not the S23 scan chip
+#               (check_quote_excerpt; legibility in layout.mjs
+#               excerptGeometry).
+E38_DELTA_FROM_EPISODE = BROADCAST_STANDARD_FROM_EPISODE
+
+
+def _delta_active(ep_num):
+    return ep_num is not None and ep_num >= E38_DELTA_FROM_EPISODE
+
+
+# --- 1 ticks ---
+TICK_UNIT_RE = _re.compile(
+    r"^\s*[$€£¥]?\s*(?:[KMBT]|bn|%|x|[A-Za-z]{3,})?\s*$")
+TICK_UNIT_TEMPLATES = frozenset({"AnimatedLineChart", "LineChart",
+                                 "DualLineChart", "DualLineChart2"})
+
+
+def check_tick_units(v, shots, ep_num):
+    """From E38: a chart's axis unit reads as a broadcast figure -- an
+    optional currency prefix ($ EUR GBP JPY marks) then an optional
+    scale or percent suffix (K M B T, %, x, a word): '$B' ticks print
+    $2B, '%' ticks print 200%. A unit that puts the scale or percent
+    first ('B$', '%$') or carries digits is refused."""
+    if not _delta_active(ep_num):
+        return
+    for s in shots:
+        if s.get("template") not in TICK_UNIT_TEMPLATES:
+            continue
+        ch = (s.get("props") or {}).get("chart")
+        if not isinstance(ch, dict) or ch.get("unit") in (None, ""):
+            continue
+        u = ch.get("unit")
+        if not isinstance(u, str) or not TICK_UNIT_RE.match(u):
+            v.add(f"{s.get('shot_id')}: axis unit {u!r} does not read "
+                  f"as a broadcast figure -- currency prefix then "
+                  f"scale/percent suffix ('$B' -> $2B, '%' -> 200%)")
+
+
+# --- 2 slope ---
+_TIME_MARK = _re.compile(
+    r"\b(1[5-9]\d\d|20\d\d|'\d\d)s?\b|\bQ[1-4]\b|\bH[12]\b|\bFY\s?\d|"
+    r"\b(JAN|FEB|MAR|APR|MAY|JUNE?|JULY?|AUG|SEPT?|OCT|NOV|DEC)[A-Z]*\b|"
+    r"\b(DAY|WEEK|MONTH|YEAR)\s+\d+\b|\b\d+\s+(DAYS?|WEEKS?|MONTHS?|"
+    r"YEARS?)\s+(LATER|AFTER|ON)\b", _re.I)
+_YEAR = _re.compile(r"\b(1[5-9]\d\d|20\d\d)\b")
+SLOPE_TEMPLATES = frozenset({"SlopeChart", "SlopeChart2"})
+
+
+def check_slope_change(v, shots, ep_num):
+    """From E38: a slope chart is only for real change over time.
+    Both endpoint labels name a time (a year, quarter, month, fiscal
+    year, 'DAY 3', '2 YEARS LATER'), they differ and run forward, and
+    at least one line actually moves (before != after); a chart whose
+    lines are all flat or whose endpoints are identical is refused --
+    use a NumberCard or a BarChart."""
+    if not _delta_active(ep_num):
+        return
+    for s in shots:
+        if s.get("template") not in SLOPE_TEMPLATES:
+            continue
+        sid = s.get("shot_id")
+        ch = (s.get("props") or {}).get("chart") or {}
+        bl, al = str(ch.get("beforeLabel") or ""), str(ch.get("afterLabel") or "")
+        for side, lab in (("beforeLabel", bl), ("afterLabel", al)):
+            if not _TIME_MARK.search(lab):
+                v.add(f"{sid}: slope {side} {lab!r} names no time -- a "
+                      f"slope chart plots change over time (a year, "
+                      f"quarter, month or 'DAY n'); compare categories "
+                      f"with a BarChart")
+        if bl and " ".join(bl.upper().split()) == " ".join(al.upper().split()):
+            v.add(f"{sid}: slope endpoints are the same label {bl!r} -- "
+                  f"no change over time")
+        yb, ya = _YEAR.findall(bl), _YEAR.findall(al)
+        if yb and ya and int(ya[-1]) < int(yb[-1]):
+            v.add(f"{sid}: slope runs {bl!r} -> {al!r} -- time runs "
+                  f"forward, left to right")
+        lines = [ln for ln in ch.get("lines") or [] if isinstance(ln, dict)]
+        moving = [ln for ln in lines
+                  if ln.get("before") != ln.get("after")
+                  and str(ln.get("beforeText")) != str(ln.get("afterText"))]
+        if lines and not moving:
+            v.add(f"{sid}: every slope line is flat (identical "
+                  f"endpoints) -- a slope chart shows real change; "
+                  f"state a flat figure on a NumberCard")
+
+
+# --- 3 duplicate / synonymous bars ---
+#: Labels that name the same quantity. Each group collapses to its
+#: first member before comparison (plurals and punctuation folded).
+BAR_SYNONYMS = (
+    ("REVENUE", "SALES", "TURNOVER", "TOP LINE", "INCOME FROM SALES"),
+    ("PROFIT", "EARNINGS", "NET INCOME", "BOTTOM LINE", "NET PROFIT"),
+    ("LOSS", "DEFICIT", "NET LOSS", "SHORTFALL"),
+    ("DEBT", "LIABILITY", "BORROWING", "OBLIGATION", "AMOUNT OWED"),
+    ("ASSET", "HOLDING"),
+    ("DEPOSIT", "CUSTOMER FUND", "CLIENT FUND", "CUSTOMER DEPOSIT",
+     "CLIENT DEPOSIT", "USER FUND"),
+    ("COST", "EXPENSE", "SPENDING", "EXPENDITURE", "OUTLAY"),
+    ("CUSTOMER", "CLIENT"),
+    ("INVESTOR", "BACKER", "FUNDER"),
+    ("SHAREHOLDER", "STOCKHOLDER"),
+    ("EMPLOYEE", "STAFF", "WORKER", "HEADCOUNT"),
+    ("VALUATION", "VALUE", "WORTH", "MARKET VALUE"),
+    ("PRICE", "SHARE PRICE", "STOCK PRICE"),
+    ("UNITED STATES", "US", "USA", "AMERICA", "U S"),
+    ("UNITED KINGDOM", "UK", "BRITAIN", "GREAT BRITAIN", "U K"),
+)
+_BAR_STOP = frozenset({"THE", "OF", "AND", "A", "AN", "TOTAL", "IN"})
+
+
+def _fold_word(w):
+    if len(w) > 3 and w.endswith("IES"):
+        return w[:-3] + "Y"
+    if len(w) > 3 and w.endswith("S") and not w.endswith("SS"):
+        return w[:-1]
+    return w
+
+
+def _bar_key(label):
+    words = _re.sub(r"[^A-Z0-9 ]+", " ", str(label or "").upper()).split()
+    words = [_fold_word(w) for w in words if w not in _BAR_STOP]
+    key = " ".join(words)
+    for group in BAR_SYNONYMS:
+        forms = {" ".join(_fold_word(w) for w in g.split()) for g in group}
+        if key in forms:
+            return group[0]
+    return key
+
+
+def check_duplicate_bars(v, shots, ep_num):
+    """From E38: every bar in a comparison is a distinct quantity. Two
+    bars whose labels are identical, or synonyms by BAR_SYNONYMS
+    (REVENUE/SALES, DEBT/LIABILITIES, CUSTOMER FUNDS/DEPOSITS...),
+    draw the same thing twice and are refused."""
+    if not _delta_active(ep_num):
+        return
+    for s in shots:
+        got = _bar_items(s)
+        if got is None:
+            continue
+        seen = {}
+        for it in got[1]:
+            lab = it.get("label") or it.get("text")
+            if not isinstance(lab, str) or not lab.strip():
+                continue
+            k = _bar_key(lab)
+            if k in seen:
+                v.add(f"{s.get('shot_id')}: bars {seen[k]!r} and {lab!r} "
+                      f"are the same quantity (duplicate or synonym) -- "
+                      f"each bar is a distinct figure")
+            else:
+                seen[k] = lab
+
+
+# --- 5 copy hygiene ---
+_WORD_QUAL = (r"(?:OVER|MORE\s+THAN|ABOVE|UNDER|LESS\s+THAN|BELOW|"
+              r"NEARLY|ALMOST|ABOUT|AROUND|ROUGHLY|APPROXIMATELY|"
+              r"APPROX\.?|UP\s+TO|AT\s+LEAST|AT\s+MOST|SOME|CIRCA)")
+_SYM_QUAL = r"[><≥≤~≈]"
+DOUBLE_QUALIFIER = _re.compile(
+    r"\b" + _WORD_QUAL + r"\s*" + _SYM_QUAL
+    + r"|\b" + _WORD_QUAL + r"\s+" + _WORD_QUAL + r"\b"
+    + r"|" + _SYM_QUAL + r"\s*[$€£¥]?\d[\d,.]*\s*[KMBT%]?\s*\+"
+    + r"|\b" + _WORD_QUAL + r"\s+[$€£¥]?\d[\d,.]*\s*[KMBT%]?\s*\+", _re.I)
+DANGLING_TAIL = frozenset({
+    "OVER", "UP", "OFF", "OUT", "BY", "OF", "TO", "FOR", "WITH", "FROM",
+    "IN", "ON", "AT", "INTO", "ONTO", "AND", "OR", "BUT", "THE", "A",
+    "AN", "AS", "THAN", "VIA", "PER"})
+DISCOURSE_MARKERS = frozenset({
+    "MEANWHILE", "HOWEVER", "MOREOVER", "FURTHERMORE", "THEREFORE",
+    "THUS", "HENCE", "NEVERTHELESS", "NONETHELESS", "ADDITIONALLY",
+    "CONSEQUENTLY", "INSTEAD", "BESIDES", "ALSO", "FINALLY",
+    "SUBSEQUENTLY", "LIKEWISE", "OTHERWISE", "ANYWAY", "INDEED"})
+_NUMBER_WORDS = frozenset({
+    "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT",
+    "NINE", "TEN", "ELEVEN", "TWELVE", "THIRTEEN", "FOURTEEN",
+    "FIFTEEN", "SIXTEEN", "SEVENTEEN", "EIGHTEEN", "NINETEEN",
+    "TWENTY", "THIRTY", "FORTY", "FIFTY", "SIXTY", "SEVENTY", "EIGHTY",
+    "NINETY", "HUNDRED", "THOUSAND", "MILLION", "BILLION", "TRILLION"})
+_PCT_WORD = frozenset({"%", "PERCENT", "PER CENT"})
+COPY_HYGIENE_QUOTE_ROLES = frozenset({"quote"})
+
+
+def _display_copy(shot):
+    """[(where, text)] of short on-screen copy: callouts, diagram
+    nodes and bar labels. A document quote (copy role 'quote' or a
+    QuoteCard quote) is verbatim evidence and is not re-worded."""
+    out = []
+    props = shot.get("props") or {}
+    for key, obj, text in _callouts(shot):
+        role = (obj.get("copy") or {}).get("role") \
+            if isinstance(obj.get("copy"), dict) else None
+        if role in COPY_HYGIENE_QUOTE_ROLES or key == "quote":
+            continue
+        out.append((f"props.{key}", text))
+    dg = props.get("diagram")
+    for i, nd in enumerate((dg or {}).get("nodes") or []
+                           if isinstance(dg, dict) else []):
+        if isinstance(nd, dict):
+            for k in ("text", "sub"):
+                if isinstance(nd.get(k), str) and nd[k].strip():
+                    out.append((f"diagram node {i} {k}", nd[k]))
+    got = _bar_items(shot)
+    for i, it in enumerate(got[1] if got else []):
+        if isinstance(it.get("label"), str) and it["label"].strip():
+            out.append((f"bar {i} label", it["label"]))
+    return out
+
+
+def copy_hygiene_problems(text):
+    """Problems (empty = clean) for one piece of on-screen copy."""
+    probs = []
+    t = str(text or "")
+    if DOUBLE_QUALIFIER.search(t):
+        probs.append("double qualifier -- one qualifier per figure "
+                     "('OVER $8B' or '>$8B', never both)")
+    words = [w.strip(_COPY_EDGE).rstrip(".,;:!?…").upper()
+             for w in t.split()]
+    words = [w for w in words if w]
+    if 1 <= len(words) <= 4 and words[-1] in DANGLING_TAIL:
+        probs.append(f"dangling label ending in {words[-1]!r} -- a label "
+                     f"is a complete phrase with its object "
+                     f"('TAKEN OVER BY FTX', not 'TAKEN OVER')")
+    marks = [w for w in words if w in DISCOURSE_MARKERS]
+    if marks:
+        probs.append(f"keyword-chunk box carries the narration connective "
+                     f"{marks[0]!r} -- a box names one thing in concise "
+                     f"copy, never a chunk of the spoken sentence")
+    run = best = 0
+    for i, w in enumerate(words):
+        if w in _NUMBER_WORDS or (w == "AND" and run and i + 1 < len(words)
+                                  and words[i + 1] in _NUMBER_WORDS):
+            run += 1
+            best = max(best, run)
+        else:
+            run = 0
+    pct = any(words[i] in _NUMBER_WORDS and words[i + 1] in _PCT_WORD
+              for i in range(len(words) - 1))
+    if best >= 2 or pct or ("%" in t and any(w in _NUMBER_WORDS
+                                             for w in words)):
+        probs.append("spelled-out numeral subtitle -- print the numeral "
+                     "with concise context ('118% RETURN'), never "
+                     "'ONE HUNDRED EIGHTEEN %'")
+    return probs
+
+
+def check_copy_hygiene(v, shots, ep_num):
+    """From E38: on-screen copy is concise broadcast copy. Refused:
+    double qualifiers ('OVER >$8B'), dangling or concatenated labels
+    ('TAKEN OVER'), keyword-chunk boxes carrying a narration
+    connective ('INVESTORS MEANWHILE') and spelled-out numeral
+    subtitles ('ONE HUNDRED EIGHTEEN %') -- pair the numeral with
+    concise context instead."""
+    if not _delta_active(ep_num):
+        return
+    for s in shots:
+        for where, text in _display_copy(s):
+            for p in copy_hygiene_problems(text):
+                v.add(f"{s.get('shot_id')}: {where} {text!r}: {p}")
+
+
+# --- 6 archival reuse ---
+ARCHIVAL_MAX_USES = 2
+
+
+def _archival_key(shot):
+    if shot.get("template") not in VISUAL_PHOTO_TEMPLATES:
+        return None
+    a = shot.get("asset")
+    f = a.get("file") if isinstance(a, dict) else None
+    return shot.get("asset_id") or f
+
+
+def check_archival_reuse(v, shots, ep_num, cues=None):
+    """From E38: one archival photo appears at most ARCHIVAL_MAX_USES
+    times per episode, and every use is linked to the narration line
+    it illustrates: shot.asset_sync {cue, words}, the words spoken
+    verbatim in that cue (and that cue one of the shot's own)."""
+    if not _delta_active(ep_num):
+        return
+    uses = {}
+    for s in shots:
+        k = _archival_key(s)
+        if not k:
+            continue
+        sid = s.get("shot_id")
+        uses.setdefault(k, []).append(sid)
+        sync = s.get("asset_sync")
+        if not isinstance(sync, dict) or not str(sync.get("words") or "").strip() \
+                or not sync.get("cue"):
+            v.add(f"{sid}: archival photo {k!r} is not linked to its "
+                  f"spoken line -- give shot.asset_sync {{cue, words}}")
+            continue
+        own = _shot_cue_ids(s)
+        if own and sync["cue"] not in own:
+            v.add(f"{sid}: asset_sync cue {sync['cue']!r} is not one of "
+                  f"the shot's cues {own}")
+        cue = (cues or {}).get(sync["cue"]) if cues else None
+        if cues and cue is None:
+            v.add(f"{sid}: asset_sync cue {sync['cue']!r} is not a cue "
+                  f"of this episode")
+        elif cue is not None:
+            want = " ".join(_copy_tokens(sync["words"]))
+            if want not in " ".join(_copy_tokens(cue.get("text"))):
+                v.add(f"{sid}: asset_sync words {sync['words']!r} are not "
+                      f"spoken in cue {sync['cue']}")
+    for k, sids in uses.items():
+        if len(sids) > ARCHIVAL_MAX_USES:
+            v.add(f"archival photo {k!r} is used {len(sids)} times "
+                  f"({', '.join(map(str, sids))}) -- at most "
+                  f"{ARCHIVAL_MAX_USES} uses per episode")
+
+
+# --- 7 quote excerpt ---
+def _frac_box_ok(b):
+    return isinstance(b, dict) and all(
+        isinstance(b.get(k), (int, float)) and not isinstance(b.get(k), bool)
+        for k in "xywh") and b["x"] >= 0 and b["y"] >= 0 and b["w"] > 0 \
+        and b["h"] > 0 and b["x"] + b["w"] <= 1 + 1e-9 \
+        and b["y"] + b["h"] <= 1 + 1e-9
+
+
+def check_quote_excerpt(v, shots, ep_num, pool=None):
+    """From E38 (amends S23's scan chip): a document QuoteCard shows
+    the quoted passage as a readable highlighted excerpt,
+    props.excerpt {crop, highlight, aspect} -- crop and highlight are
+    {x,y,w,h} fractions, aspect the crop's pixel width/height; the
+    legible minimum size is enforced by layout.mjs excerptGeometry.
+    The tiny corner chip (props.scan_chip) is retired; the quote and
+    the citation (credit) stay."""
+    if not _delta_active(ep_num):
+        return
+    for s in shots:
+        if s.get("template") != "QuoteCard":
+            continue
+        sid = s.get("shot_id")
+        props = s.get("props") or {}
+        entry = _pool_entry(pool, s)
+        is_doc = bool(entry and entry.get("content_class") == "document")
+        ex = props.get("excerpt")
+        if props.get("scan_chip") is not None:
+            v.add(f"{sid}: props.scan_chip is retired from Episode "
+                  f"{E38_DELTA_FROM_EPISODE} -- show the quoted passage "
+                  f"as a readable highlighted excerpt (props.excerpt "
+                  f"{{crop, highlight, aspect}})")
+        if is_doc and ex is None:
+            v.add(f"{sid}: document QuoteCard carries no props.excerpt -- "
+                  f"the quoted passage is shown readable and highlighted, "
+                  f"never as a tiny corner thumbnail")
+        if ex is None:
+            continue
+        if not isinstance(ex, dict):
+            v.add(f"{sid}: props.excerpt must be {{crop, highlight, aspect}}")
+            continue
+        if not s.get("asset"):
+            v.add(f"{sid}: props.excerpt needs shot.asset (the document "
+                  f"scan)")
+        for k in ("crop", "highlight"):
+            if not _frac_box_ok(ex.get(k)):
+                v.add(f"{sid}: props.excerpt.{k} must be {{x,y,w,h}} "
+                      f"fractions inside 0..1")
+        a = ex.get("aspect")
+        if not isinstance(a, (int, float)) or not 0.3 < a < 8:
+            v.add(f"{sid}: props.excerpt.aspect (crop pixel width/height) "
+                  f"must be a number in 0.3..8")
+        q = props.get("quote")
+        if not (isinstance(q, dict) and str(q.get("text") or "").strip()):
+            v.add(f"{sid}: an excerpt QuoteCard typesets the verbatim line "
+                  f"in props.quote")
+        if not str(s.get("credit") or "").strip():
+            v.add(f"{sid}: an excerpt QuoteCard keeps the document's "
+                  f"citation as its credit")
+
+
+def check_e38_delta(v, shots, ep_num, cues=None, pool=None):
+    check_tick_units(v, shots, ep_num)
+    check_slope_change(v, shots, ep_num)
+    check_duplicate_bars(v, shots, ep_num)
+    check_copy_hygiene(v, shots, ep_num)
+    check_archival_reuse(v, shots, ep_num, cues)
+    check_quote_excerpt(v, shots, ep_num, pool)
+
+
 # TEMPLATE_DIVERSITY_FROM_EPISODE (same era key): the last shot
 # MUST be an EndCard, NO EndCard may carry cue_ids, and the
 # EndCard starts at least ENDCARD_SILENCE_GAP_S after the last
@@ -8115,6 +9101,20 @@ def _main_inner(v: Violations) -> int:
         # Owner 2026-12-30: the HeroObject ledger grows
         # cumulatively across its staged appearances.
         check_hero_ledger_stages(v, shots)
+    # Owner 2026-12-31: broadcast standard, from episode 38
+    # (E37 and earlier are sealed and never re-judged).
+    with v.check('validator.template_contracts'):
+        check_chart_scale(v, shots, _ep_num)
+        check_spatial_lock(v, shotlist, shots, _ep_num)
+        check_generic_metaphors(v, shots, _ep_num, pool)
+        check_hero_anchor(v, shots, _ep_num, cues)
+    with v.check('validator.text_fidelity'):
+        check_authored_copy(v, shots, _ep_num, cues)
+        check_copy_polarity(v, shots, _ep_num)
+    # Owner 2026-12-31: E38 delta (ticks, slope, duplicate bars,
+    # copy hygiene, archival reuse, quote excerpt), from episode 38.
+    with v.check('validator.template_contracts'):
+        check_e38_delta(v, shots, _ep_num, cues, pool)
     with v.check('validator.motion_checklist'):
         _director = shotlist.get("director_pass")
         if _director is None:
@@ -8164,6 +9164,26 @@ def _main_inner(v: Violations) -> int:
         check_direction(v, shots, _ep_num, _director,
                             voice_rows=_voice_rows,
                             pool=pool)
+        # Owner 2026-12-31 broadcast standard (from episode 38):
+        # one locked voice, one VO chain, the bed in acts, only
+        # subtle motivated SFX.
+        _vo_chain = None
+        _vo_seen = False
+        for _cand in (Path(args.shotlist).parent / "build"
+                      / "vo-chain.json",
+                      Path(args.shotlist).parent / "vo-chain.json"):
+            if _cand.exists():
+                _vo_seen = True
+                try:
+                    _vo_chain = json.loads(
+                        _cand.read_text(encoding="utf-8"))
+                except ValueError:
+                    _vo_chain = None
+                break
+        check_voice_continuity(v, _ep_num, _voice_rows, _vo_chain,
+                               _vo_seen)
+        check_music_acts(v, shotlist, shots, _ep_num)
+        check_sfx_policy(v, shots, _ep_num)
         # Alignment for the owner-viewing sync gates:
         # explicit --alignment wins; else the packet's
         # narration-alignment.json beside the shotlist.
@@ -8468,11 +9488,12 @@ def _main_inner(v: Violations) -> int:
     check_silent_endcard(v, shots, _ep_num, alignment=_alignment)
 
     # Owner 2026-12-30: positive visual allowlist (typed
-    # templates, continuous-tone >=1000x540 photos, opening 90 s
-    # pacing) from VISUAL_ALLOWLIST_FROM_EPISODE.
+    # templates, a non-photo shot in the opening) from
+    # VISUAL_ALLOWLIST_FROM_EPISODE; photo quality and pacing are
+    # the visual spec's (check_hero_photo_quality /
+    # check_visual_pacing), judged once.
     check_visual_allowlist(v, shots, _ep_num,
-                           pool_assets=pool.get("assets", {}),
-                           assets_dir=args.assets_dir)
+                           pool_assets=pool.get("assets", {}))
 
     # ---- v2.7 A3: build-time text fidelity (statements/quotes
     # vs the locked narration; see check_text_fidelity) ----

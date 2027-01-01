@@ -123,7 +123,7 @@ it unblocks.
 
 ## Scene design and samples (state stage: scene_sample)
 
-- D1 — Designate two or three hero moments in the design and give them disproportionate craft (parallax, atmosphere, scored music; no sound effects, S27). [advisory] Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused. Source: docs/DECISIONS.md, 2026-11-20 (lever 10).
+- D1 — Designate two or three hero moments in the design and give them disproportionate craft (parallax, atmosphere, the act-shaped music bed; sound per S27). [advisory] Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused. Source: docs/DECISIONS.md, 2026-11-20 (lever 10).
 - D2 — Carry the series motif: the period map returns and lights up the new region, and data appears in the consistent ledger card style. [advisory] Source: docs/DECISIONS.md, 2026-11-20 (lever 11). Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - D3 — Show chains and flows as map flow; never use the two-big-black-boxes chain treatment. [advisory] Source: docs/DECISIONS.md, 2026-11-20 (map-flow standard). Advisory for every open entry (reason in `ADVISORY_ATTESTATION_REASONS`); an attestation line is refused.
 - D4 — Use only licensed published content (PD, CC0, CC BY or CC BY-SA), period-accurate to about ten years, and never repeat an image within the episode. Image-stage discovery: search Arkivism (arkivism.com) as the discovery front-end before archive-by-archive hunting and record `arkivism_searched: Y/N` in the pool record (N only with the reason); Arkivism's public-domain label is a pre-filter, never proof — every image's licence binds from the ORIGINAL source page only, never from Arkivism's label. [line] The typed production line covers this rule for every open entry (docs/PRODUCTION-LINE.md); an attestation line is refused. Source: docs/RULES.md [S06]; docs/DECISIONS.md, 2026-12-05 (Arkivism adopted) and 2026-12-10 (image-stage checklist).
@@ -211,23 +211,20 @@ do not touch the music balance.
   from Episode 38; earlier episodes, E37 included, are never
   re-judged) — `validate_shotlist.check_visual_allowlist` blocks the
   shotlist unless: every shot template is typed, either a photo
-  template (PhotoCard / PhotoFull / PhotoSplit) or an explicit
-  non-photo component (charts, NumberCard, KineticStatement,
-  QuoteCard, DocPage, MapShot, EndCard); every raster photo (a photo
-  template's asset, or a raster bound as a photo background to any
-  other template) is at least 1000x540 px and continuous-tone — at
-  least 32 distinct luminance levels AND at least 15% of pixels with
-  luminance 30–225, which refuses 1-bit / xeroxed PDF photo scans;
-  and the opening 0:00–1:30 averages at most 7.0 s per shot (window
-  seconds / shots overlapping it) with at least one non-photo
-  (diagram / data / quote / document) shot. Only explicit non-photo
-  components are exempt from the continuous-tone check: DocPage,
-  MapShot, EndCard, asset-less structured graphics, an `.svg`
+  template (PhotoCard / PhotoFull / PhotoSplit, which must bind a
+  raster) or an explicit non-photo component (charts, NumberCard,
+  KineticStatement, QuoteCard, DocPage, MapShot, EndCard); and the
+  opening 0:00–1:30 carries at least one non-photo (diagram / data /
+  quote / document) shot. Photo quality and pacing are NOT judged
+  here: every raster photo (a photo template's asset, or a raster
+  bound as a photo background to any other template) is judged once
+  by the visual spec's hero photo rule below, and the opening's
+  pacing once by its pacing rule. Only explicit non-photo components
+  are exempt from the photo rule: DocPage, MapShot, EndCard,
+  asset-less structured graphics, a QuoteCard excerpt, an `.svg`
   vector asset, or on a non-photo template a pool entry with
   `visual_type` diagram / chart / vector / document / map (never on
-  a photo template). Photos are measured on disk: run the validator
-  with `--assets-dir` (still_preflight does); a missing directory or
-  file is INCOMPLETE, never a pass.
+  a photo template).
 - Visual spec (owner order 2026-12-30, HARD pre-render gate from
   Episode 38; E37 is in production and E01–E37 are never re-judged)
   — `validate_shotlist.check_document_quote_format`,
@@ -236,9 +233,12 @@ do not touch the music balance.
   validator.template_contracts):
   document quotes use the positive format of docs/RULES.md S23 — the
   verbatim line typeset large in code (`props.quote`, the X5/X7
-  proof-checked passage) on a QuoteCard with `props.scan_chip: true`,
-  whose `shot.asset` is the content_class `document` scan drawn small
-  top-right as provenance, with its credit as the citation; no
+  proof-checked passage) on a QuoteCard with `props.excerpt`
+  {crop, highlight, aspect} (E38 delta, owner 2026-12-31: replaces
+  the retired `props.scan_chip`), whose `shot.asset` is the
+  content_class `document` scan shown as a readable highlighted
+  excerpt (layout `excerptGeometry`: panel >= 40% of the frame width,
+  highlighted line >= 30 px at 1080), with its credit as the citation; no
   DocPage, and a document-class asset on any other template blocks;
   pacing — at most 6.0 s between consecutive visual events over the
   film body (a visual event is a shot start, the EndCard's start
@@ -254,11 +254,39 @@ do not touch the music balance.
   0:00 lands before 5.0 s; the mix targets about 65-70% coded visuals
   and 30-35% hero archival photos with PhotoCard/PhotoFull at most
   40% of non-EndCard shots (55% for Episodes 34-37); with
-  `--assets-dir`, every PhotoCard/PhotoFull file is at least 1200 px
-  wide with at least 32 populated gray levels (a luminance level
-  holding at least 0.1% of pixels) and at least 15% of pixels at
-  luminance 64-191 (a missing file blocks). The director pass's
+  `--assets-dir`, every PhotoCard/PhotoFull file — and every other
+  raster the visual allowlist types as a photo (PhotoSplit, a raster
+  photo background) — is at least 1200 px wide and 540 px tall with
+  at least 32 populated gray levels (a luminance level holding at
+  least 0.1% of pixels) and at least 15% of pixels at luminance
+  64-191 (a missing file blocks); one finding per bad photo per
+  shot, the only photo-quality rule. The director pass's
   asset-backed runtime >=55% floor does not apply from Episode 38.
+- Broadcast standard (owner order 2026-12-31, HARD pre-render gate
+  from Episode 38; E37 and earlier are sealed and never re-judged;
+  docs/RULES.md S27 + S48):
+  audio — the TTS journal shows one locked voice session (same voice
+  id, model, style, settings for every segment; voice_hygiene
+  `voice_lock`, voice_dispatch refuses a varying plan), the packet
+  carries build/vo-chain.json proving the one EQ/room-tone chain and
+  the channel loudness target over the whole VO, the shotlist
+  declares `music_acts` (3-4 acts: hook, build, optional tension,
+  breath under casualties/closing; music_bed.validate_acts) and any
+  effect is a declared subtle motivated `sfx` (ui/scene, inside the
+  shot, at least 18 dB under the voice; cut/transition sounds refuse)
+  — validator.motion_checklist;
+  copy — every callout carries `copy` {role, polarity, source_line};
+  narration is never sliced mid-phrase into a callout; quotes are
+  verbatim in their source line; negative status reads negative with
+  the red `cross` mark, positive with the gold `check`; source-line
+  negations are preserved verbatim — validator.text_fidelity;
+  charts and diagrams — comparison charts state '<QUANTITY> · <UNIT>',
+  plot baseline vs total for a percentage difference and draw as many
+  bars as the copy counts; one `spatial_lock` per episode, no mirrored
+  or flipped diagram; no generic fallback metaphor; 2-3 HeroObject
+  hero diagrams plus archival evidence with every quote on quote.sync
+  — validator.template_contracts; the credit sits in the fixed
+  title-safe lower-left corner clear of geometry (geometry_check.mjs).
 - Silent EndCard — every episode ends on a silent EndCard: the last
   shot is an EndCard, no EndCard carries cue_ids, and the EndCard
   starts at least 0.8 s after the last spoken word ends in the
@@ -284,8 +312,8 @@ Data-to-template map — which data goes to which template:
 | two magnitudes compared as areas | AreaCompare |
 | dated events in sequence | TimelineChart2 |
 | one headline figure counting against a comparison anchor | NumberCard2 (NumberCard for a static figure) |
-| a document is the evidence | QuoteCard with `props.scan_chip` (verbatim line typeset, scan as a small chip; DocPage only before Episode 38) |
-| verbatim words are the evidence | QuoteCard (document words: `props.scan_chip`) |
+| a document is the evidence | QuoteCard with `props.excerpt` (verbatim line typeset, the quoted passage as a readable highlighted excerpt; DocPage only before Episode 38) |
+| verbatim words are the evidence | QuoteCard (document words: `props.excerpt`) |
 | geography, a route or a region | MapShot |
 | a claim with no number, place or document (only with a qualifying event) | KineticStatement |
 | the named person, place or object | PhotoCard or PhotoFull (40% cap from Episode 38; continuous-tone hero photo) |
