@@ -1,0 +1,50 @@
+{
+ "run": 53097330158,
+ "resolution": "1080p",
+ "fix_commit": "977f3507",
+ "inputs_tag": "e38-pass2-inputs-977f3507",
+ "inputs_sha256": "25786a4aedc9a7a92878dd869e464ddbeacc2a509f146095af4780438235e0b9",
+ "duration_s": 587.7,
+ "split_s": 293.85,
+ "assembled": {
+  "path": "runtime/e38/render/e38-pass2-1080p.mp4",
+  "sha256": "60c34588bf1942cbe7e8fbbd8c8df2ef0d5f09555cd930024658df33805b0f9d",
+  "bytes": 487883139,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frames": 17631
+ },
+ "halves_small": {
+  "half1": {
+   "path": "runtime/e38/render/halves-small-pass2/e38-pass2-half1-480p.mp4",
+   "sha256": "56a70147348a759489df8f18be479a2dcb8317aa29268ee6d088c6160460d8e6",
+   "duration_s": 293.867,
+   "bytes": 8613349
+  },
+  "half2": {
+   "path": "runtime/e38/render/halves-small-pass2/e38-pass2-half2-480p.mp4",
+   "sha256": "93538113ec0088ebb4c01e1577f91eb62da3b878395de96a44b2504d3a9d0a8d",
+   "duration_s": 293.867,
+   "bytes": 8747341,
+   "offset_s": 293.85
+  }
+ },
+ "chunks": 21,
+ "validator": "PASS 94 shots (template caps: NumberCard2 8, KineticStatement 3)",
+ "preflight": "PASS exit 0 (advisory spec_parity 6 MoneyFlow caption divergences; window_gates_advisory plate_lead/first_reveal)",
+ "mix": {
+  "sha256": "5c4b5941ca87e15017b77132518672e6bdb774d997dc412ff109ecedd31586fa"
+ },
+ "note": "Pass2 final render (max-r2, never render again); assembled locally from chunk artifacts + mix-mastered.wav; no upload, no Neon in this task",
+ "workflow_final": {
+  "path": "runtime/e38/render/e38-pass2-workflow-final.mp4",
+  "sha256": "c74d23a66872ae1e4aa266e4f8eb5a3be339a1006a1e591da3285ff284a5d0df",
+  "bytes": 758341903,
+  "duration_s": 587.712,
+  "width": 1920,
+  "height": 1080,
+  "frames": 17631
+ },
+ "join_gate": "FAIL (run conclusion failure, join job): final_gates:final FAIL exit 1 on workflow final.mp4; advisory small_speaker_check=FAIL, unexpected_text_scan=INCOMPLETE; all 6 render jobs + plan success, 21 chunks"
+}
